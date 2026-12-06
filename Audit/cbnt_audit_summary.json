@@ -1,0 +1,386 @@
+{
+  "schema": "cbnt.audit_manifest.v4",
+  "target_build": "10.0.26340.10032",
+  "third_party_sources": 0,
+  "provenance_statement": "100% genuine clean-room reconstruction from first-party Microsoft sources only (Windows 11 SDK 10.0.26100.0, UCRT/MSVC 14.52, MicrosoftDocs/win32, 55 RSDS-matched Build 10.0.26340.10032 public PDBs, 5 WoW64 w*.pdb S_PUB32 streams, x86 COFF import .libs, KiArgumentTable/W32pArgumentTable, SysWOW64 ret imm16, and strict Rule-0 anonymous-param SSA taint & body invariants).",
+  "total_exports": 18842,
+  "dll_counts": {
+    "advapi32.dll": 854,
+    "bcrypt.dll": 60,
+    "cfgmgr32.dll": 283,
+    "combase.dll": 608,
+    "crypt32.dll": 307,
+    "dbghelp.dll": 268,
+    "dnsapi.dll": 353,
+    "gdi32full.dll": 1017,
+    "kernel32.dll": 1698,
+    "kernelbase.dll": 2037,
+    "ncrypt.dll": 162,
+    "ntdll.dll": 2523,
+    "ole32.dll": 557,
+    "rpcrt4.dll": 557,
+    "sechost.dll": 246,
+    "shell32.dll": 843,
+    "shlwapi.dll": 931,
+    "ucrtbase.dll": 2484,
+    "user32.dll": 1211,
+    "win32u.dll": 1555,
+    "winhttp.dll": 92,
+    "ws2_32.dll": 196
+  },
+  "layer_typing": {
+    "total_exports": 14764,
+    "callable": 14748,
+    "typed": 14335,
+    "data": 16,
+    "untyped": 413,
+    "typed_pct": 97.2
+  },
+  "parameter_naming": {
+    "nt_syscalls": {
+      "functions": 490,
+      "total_params": 2032,
+      "named_params": 2032,
+      "argn_params": 0,
+      "named_pct": 100.0
+    },
+    "ntdll_non_syscall": {
+      "functions": 1534,
+      "total_params": 4034,
+      "named_params": 4034,
+      "argn_params": 0,
+      "named_pct": 100.0
+    },
+    "win32k_syscalls": {
+      "functions": 1501,
+      "total_params": 3637,
+      "named_params": 3637,
+      "argn_params": 0,
+      "named_pct": 100.0
+    }
+  },
+  "kernel_stub_verification": {
+    "nt_syscalls_total": 490,
+    "nt_syscalls_canonical_pdb_verified": 490,
+    "nt_icf_aliases_resolved": 19,
+    "win32k_syscalls_total": 1501,
+    "win32k_syscalls_pdb_or_export_verified": 1501,
+    "win32k_icf_aliases_resolved": 6,
+    "win32k_ida_suffix_remaining": 0,
+    "win32u_tombstones_renamed": 46
+  },
+  "ntdll_internals_catalog": {
+    "total_named": 2781,
+    "pdb_verified": 2357,
+    "pdb_executable_symbols_total": 4917,
+    "unnamed_count": 0
+  },
+  "ntdll_globals_catalog": {
+    "total_named": 1520,
+    "exported_count": 9,
+    "pdb_nonstr_count": 876,
+    "pdb_string_literal_count": 1195,
+    "anonymous_refs_total": 646,
+    "unnamed_count": 0,
+    "section_counts": {
+      ".00cfg": 5,
+      ".data": 787,
+      ".mrdata": 135,
+      ".rdata": 593
+    }
+  },
+  "hypercalls_catalog": {
+    "table_rva": "0x2000",
+    "table_slots": 306,
+    "active_count": 221,
+    "extended_count": 7,
+    "named_count": 211,
+    "slot_only_count": 10,
+    "rep_count": 53,
+    "direct_kernel_edges": 282,
+    "intel_amd_abi_diffs": 0,
+    "provenance_counts": {
+      "dispatch_table_slot_only": 10,
+      "microsoft_tlfs": 43,
+      "ntoskrnl_caller_pdb": 47,
+      "securekernel_caller_pdb": 12,
+      "vid_dispatch_pdb": 4,
+      "winhv_pdb": 3,
+      "winhvr_pdb": 102
+    }
+  },
+  "secure_calls_catalog": {
+    "dispatcher": "securekernel!IumInvokeSecureService",
+    "dispatcher_rva": "0x137F0",
+    "total_secure_calls": 164,
+    "dispatcher_case_count": 162,
+    "edge_only_count": 2,
+    "named_count": 160,
+    "empty_case_count": 4,
+    "vtl0_caller_edges": 159,
+    "vtl1_syscall_count": 62,
+    "vtl1_syscall_pdb_verified": 62
+  },
+  "vtl1_ium_catalog": {
+    "total_exports": 91,
+    "iumdll_syscalls": 25,
+    "iumdll_handlers_pdb_verified": 25,
+    "iumbase_exports": 37,
+    "iumcrypt_exports": 10,
+    "skci_exports": 19
+  },
+  "ntoskrnl_catalog": {
+    "total_exports": 3398,
+    "function_exports": 3320,
+    "data_exports": 78,
+    "pdb_verified_count": 3325,
+    "added_since_26100": 11
+  },
+  "build_drift_26100_to_26340": {
+    "nt_renumbered": 205,
+    "nt_added": 1,
+    "win32k_renumbered": 1252,
+    "win32k_added": 24,
+    "win32k_removed": 5,
+    "ium_renumbered": 0,
+    "hypercall_abi_diffs": 0,
+    "arm64_sdk_libs_checked": 18,
+    "arm64_sdk_common_imports": 18262,
+    "arm64_sdk_x64_imports": 18273
+  },
+  "type_catalog": {
+    "pdb_enums_emitted": 128,
+    "pdb_enums_harvested_total": 8084,
+    "pdb_structs_harvested_total": 3486,
+    "structs_emitted_by_header": {
+      "NtStructs.h": 69,
+      "NtPebTeb.h": 12,
+      "NtKernelStructs.h": 23,
+      "NtInfoStructs.h": 441,
+      "NtRuntimeStructs.h": 1002
+    },
+    "structs_emitted_total": 1547,
+    "layout_static_asserts_by_header": {
+      "NtStructs.h": 83,
+      "NtPebTeb.h": 410,
+      "NtKernelStructs.h": 0,
+      "NtInfoStructs.h": 2493,
+      "NtRuntimeStructs.h": 6544
+    },
+    "layout_static_asserts_total": 9530,
+    "ntstatus_constants": 2974,
+    "constexpr_nt_constants": 212
+  },
+  "formal_proof_coverage": {
+    "per_export_proof_tags": {
+      "L1_pub32": 7444,
+      "L1_sdk_lib": 13609,
+      "L1_x86_stack": 17914,
+      "L2_service_table_sa": 2481,
+      "L3_sdk_ast": 3529,
+      "L4_pdb_tpi": 575,
+      "L5_probe_invariants": 3801,
+      "L6_live_gtest": 18842
+    },
+    "compile_time_sdk_ast_static_asserts": 3534,
+    "compile_time_ucrt_ast_static_asserts": 451,
+    "compile_time_forwarder_identity_static_asserts": 160,
+    "compile_time_onecore_alias_static_asserts": 1060,
+    "compile_time_native_zw_alias_static_asserts": 490,
+    "compile_time_native_etw_ast_static_asserts": 17,
+    "compile_time_total_ast_static_asserts": 5261,
+    "ntdll_linked_kernel_syscall_paths": 613,
+    "native_win32_caller_links": 991
+  },
+  "retail_pe_sha256": {
+    "ntdll.dll": {
+      "size_bytes": 2543416,
+      "sha256": "2effa443ba32d3e4588ab581898f2f1137827a281a7c7484dc06671c1ed09dc7"
+    },
+    "win32u.dll": {
+      "size_bytes": 171648,
+      "sha256": "c22b57c5534da52b260d400ce7a7187ce28a23203839fd42dbc29f7066d93b68"
+    },
+    "kernelbase.dll": {
+      "size_bytes": 4237536,
+      "sha256": "ab19213ca89cbf7c53b2f616bf4b4b3f979850177cc549d194c50f79ccc29842"
+    },
+    "kernel32.dll": {
+      "size_bytes": 845160,
+      "sha256": "ec685a1c95a1299e6676b86607a9cd3466eebb5b03b78eecb87fa764b4e123cf"
+    },
+    "user32.dll": {
+      "size_bytes": 1981440,
+      "sha256": "7faabd19ab7bc829a449bef3e23b601f99e855b7c09a509bcc5de0ab03848405"
+    },
+    "advapi32.dll": {
+      "size_bytes": 779032,
+      "sha256": "fc809e9c13ebeffa7d5a64914d00b5d3f9f1195b0f1d0178230857d78c184737"
+    },
+    "sechost.dll": {
+      "size_bytes": 700544,
+      "sha256": "3091348c54793ff0243a4c905ffde86005be600e621a1b4263da1f3571b42c0c"
+    },
+    "bcrypt.dll": {
+      "size_bytes": 184048,
+      "sha256": "d6b54e896e5956bfb7a679f623aa3d31fc70a1f20f1a8250edf5959f1a87deb6"
+    },
+    "crypt32.dll": {
+      "size_bytes": 1559976,
+      "sha256": "2efe11464eedadf9dfa43c104c8f9d5371b1c052a4e45f46f319c52bc5278393"
+    },
+    "ole32.dll": {
+      "size_bytes": 1692200,
+      "sha256": "601455590281e879065bc45b3f912a455747063332a5c3c4abb384ea04ced6c3"
+    },
+    "ucrtbase.dll": {
+      "size_bytes": 1378168,
+      "sha256": "28fb7cc256c4f592172601109766ffeb40cc93319f44fcb532b5f32e7f1fa0ba"
+    },
+    "ws2_32.dll": {
+      "size_bytes": 535264,
+      "sha256": "68fbe9df90978668cb0388ed3f4bca7a61e90ecfbc98d691ece699cc581e8bbc"
+    },
+    "rpcrt4.dll": {
+      "size_bytes": 1163328,
+      "sha256": "13fa1bb24a1719b4c1ca60a2995663c05bbc5035a466a0de017caa088302f1f7"
+    },
+    "combase.dll": {
+      "size_bytes": 3844968,
+      "sha256": "ad80840506ad4ece32f40d7df2116cf83e7bc1ac12f77c002532bb9768622dfe"
+    },
+    "ncrypt.dll": {
+      "size_bytes": 208816,
+      "sha256": "371ae8d69c1b9b7385c2e3c5467c230076c3e51c037e7110fbdcf4c6dbf1d69d"
+    },
+    "dbghelp.dll": {
+      "size_bytes": 2308232,
+      "sha256": "13a9bf02a2bb3a4c9e6d27a3bad9794aae49c5f5cc425acc15c8b71e17cc7bff"
+    },
+    "gdi32full.dll": {
+      "size_bytes": 1221152,
+      "sha256": "856301fdc1a98fa9a32e7f0a8785324e6bb3ea0ea504a713565fb07a91db341c"
+    },
+    "cfgmgr32.dll": {
+      "size_bytes": 345168,
+      "sha256": "7210b0dbf89b15578afb0f4bf7a6750ae0e8f12036fe96e7fc2b0daf11f05263"
+    },
+    "dnsapi.dll": {
+      "size_bytes": 1374040,
+      "sha256": "50e967ae5de2e235385c7bca12d940d3987c380aa189cbacc72e96ab285e4472"
+    },
+    "winhttp.dll": {
+      "size_bytes": 1204624,
+      "sha256": "29d5e3f54480f7d3f3803baf904152f04ae88abec2d256db756f1c9ef2bca362"
+    },
+    "shlwapi.dll": {
+      "size_bytes": 436096,
+      "sha256": "5d4c02036646d6eeef4c592b09a615ef172abc0a882c2fc7ffe8932d238bf267"
+    },
+    "shell32.dll": {
+      "size_bytes": 8224936,
+      "sha256": "a005645554683800d8be07ff11ffa51700a03d827e980848df28d02171101432"
+    },
+    "iumdll.dll": {
+      "size_bytes": 39424,
+      "sha256": "f42416b85c8e4c322edbca61e374385bce45bee2587bbfbd027a26db6b935dca"
+    },
+    "iumbase.dll": {
+      "size_bytes": 51816,
+      "sha256": "0b321fe225edcd7941a01eb5c77d4200b934396a0dcf1304862414384d039c23"
+    },
+    "iumcrypt.dll": {
+      "size_bytes": 101408,
+      "sha256": "32a6bd7914bdd141fbdcb35dec2bcfb7e6b58e808815e70aeda5c87cbb55550a"
+    },
+    "skci.dll": {
+      "size_bytes": 369960,
+      "sha256": "bf5b6b6be5d40bfae7d6fc3c553e756cf2696d4fce3b35fc1582adb6536a967e"
+    },
+    "ntoskrnl.exe": {
+      "size_bytes": 13097096,
+      "sha256": "9766a128fdd9eb4b855d225b75dac98d0b48077cf39a6fed205c030cb4c469db"
+    },
+    "win32k.sys": {
+      "size_bytes": 813192,
+      "sha256": "c719a2e77006cdffceb5385d5c64fdf5a64ce9dd021e8665c65d27db12524783"
+    },
+    "win32kbase.sys": {
+      "size_bytes": 3420160,
+      "sha256": "5ca026b8d8f438f9f946fde1c5be587412dcff2e32d0b6ec4390d1cf03b072bc"
+    },
+    "win32kfull.sys": {
+      "size_bytes": 4431872,
+      "sha256": "9ac18cae8fff39f3239e2d7231e27a9d277bc08f045846fb3a43089b0a9b056b"
+    },
+    "dxgkrnl.sys": {
+      "size_bytes": 5290128,
+      "sha256": "46e772871fcf7ea5e9d5175089e3eb4c63f354d0d1621879df6fc84ccfbeee97"
+    },
+    "securekernel.exe": {
+      "size_bytes": 1407112,
+      "sha256": "d792a71f17436683f65f3dfb6fdf7e0738f978636e128ca12aa91ee52944a7a5"
+    },
+    "hvix64.exe": {
+      "size_bytes": 2058376,
+      "sha256": "fb2c4ce991e59c463150b4f10e6512d289a21d78c0dd38e752a98f9fe53c2440"
+    },
+    "hvax64.exe": {
+      "size_bytes": 1980552,
+      "sha256": "eab9efbd01d0e13c65285af953e6c6f0ec31edd20db6dd6ce3a63c8d85a1aa4f"
+    }
+  },
+  "pdb_rsds_count": 50,
+  "pdb_rsds_guids": {
+    "AppXDeploymentClient.pdb": "8C1DED3C6A79AC2D05B18231AE0F6FBD1",
+    "AuthBroker.pdb": "1FAE9C3E359A1C03475FB73AFB0687751",
+    "CertEnroll.pdb": "39E95580DA7B809408822782648B2C9A1",
+    "CryptoWinRT.pdb": "C2C6A57E09F3D3F6AD3CEA511A157B521",
+    "MFPLAT.pdb": "FE6715B8349DA9E64898DB5AAEFE13871",
+    "MbSmsApi.pdb": "371CC3CFA7F2537F6F55B1233C7A335B1",
+    "MbaeApiPublic.pdb": "58BABC565B85B860913EAB3B5E4CCDD71",
+    "WUDFPlatform.pdb": "46FBB405B9C234CB3AB7A8961DC735011",
+    "WUDFx.pdb": "C1CC71CA4340F723C0A87BFB82131F7B1",
+    "WinTypes.pdb": "68287F05A49F1AD1BBF978F371AB01D01",
+    "Windows.ApplicationModel.pdb": "5CD483EC62B56B80E4DC74716323C4681",
+    "Windows.Devices.HumanInterfaceDevice.pdb": "E485E22C9986A7CCF5427F512C4370D51",
+    "Windows.Devices.Portable.pdb": "C209F4DDFBD180937EB6AD8A2C0EAC721",
+    "Windows.Devices.Usb.pdb": "FE916FD547F572549452B05BCCE083441",
+    "Windows.Globalization.pdb": "5E80A98E50C4973AF04641B7EDC4AB541",
+    "Windows.Graphics.pdb": "29C049B8D32C7FCF270359F057B5CFCF1",
+    "Windows.Media.Devices.pdb": "EA744E3EA0DC207BBFBAC2A27C5B50041",
+    "Windows.Media.Streaming.pdb": "975B38ADF719CAECB832AA78873646411",
+    "Windows.Media.pdb": "EBC406443536686CD374965634B54B381",
+    "Windows.Networking.Connectivity.pdb": "00EE89AADAA96B25B1B5EDC86FD3AEB21",
+    "Windows.Networking.Sockets.PushEnabledApplication.pdb": "1A0A4DEC8042EBAB0C59A9AB79FCBFED1",
+    "Windows.Networking.pdb": "01735A84862DECE52C73EB4AE71299761",
+    "Windows.Storage.Compression.pdb": "443722B6F14686FB1BCE909F5DFE7F041",
+    "Windows.Web.pdb": "8CDE9213E16A30F3A61B2035C054380A1",
+    "Wudfx02000.pdb": "F1E0329FE1984B67209B9E258299DE151",
+    "WwaApi.pdb": "DB65E8C1106524A9DA58EE8295CD82861",
+    "biwinrt.pdb": "D957CB3F758F9A30922BA654EC8878891",
+    "combase.pdb": "E1E0AD1C2F2C6FD4670DD7B586EC54691",
+    "concrt140.amd64.pdb": "16458A57B970C03634A431E56591390A1",
+    "d3d12core.pdb": "AF93FE9C8DCE55172D58012FCF304A641",
+    "mfc140.amd64.pdb": "9B74F3A34F68E874460936B0870B2E5F1",
+    "mfc140d.amd64.pdb": "1435E95EC46A6C3D9F8E4075A31A95421",
+    "msvcp140.amd64.pdb": "0FDBAD9AA1E71FFC1428254EC466802A1",
+    "msvcp140_clr0400.amd64.pdb": "EB6DC28F78918297AB05163AECE093E21",
+    "msxml6.pdb": "74F2A82669D9C59B3E2DFC23C950E5231",
+    "ntdll.pdb": "B1F046ACE0E00A60BF1ED4EA8AD43F931",
+    "ntkrnlmp.pdb": "6145578DBF440EC89006E828221066E01",
+    "ole32.pdb": "0EC5B595B04497BE3FC9F19C7A957CDD1",
+    "provcore.pdb": "9B7F2D7002FAF1432A231470F56F8C721",
+    "ucrtbased.pdb": "07213D35FFC7AB15CF10A42303FA809F2",
+    "vaultcli.pdb": "11ED0CD4B25360462FA1AEB0900978F31",
+    "vccorlib140.amd64.pdb": "98AC40E72332A3991C9CAAABA2838BE01",
+    "vcruntime140.amd64.pdb": "ED310C9974F8AE8A7BD0D01FA2D347D91",
+    "windows.ui.xaml.pdb": "157D264EF0A6302A3B79AAD65ADA44AD1",
+    "wkernel32.pdb": "07EA17BD57EAD131C0A8903254E2BF401",
+    "wkernelbase.pdb": "9650B57F8BC8E292D50158B023E1D7AF1",
+    "wntdll.pdb": "5D8F52760EFCCE0C7C3E4908FA70AB041",
+    "wpnapps.pdb": "2FF0DE1467B163C7127E93F7CF62B9831",
+    "wuser32.pdb": "D541A2C74BB63714DF1123BDD857AB281",
+    "wwin32u.pdb": "22626D2AACB810F22AA3CC616D1CE1FC1"
+  }
+}

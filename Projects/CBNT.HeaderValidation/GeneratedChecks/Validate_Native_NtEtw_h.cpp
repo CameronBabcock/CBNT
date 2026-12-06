@@ -1,0 +1,6 @@
+﻿// Auto-generated standalone header validation unit for <Native/NtEtw.h>
+// Verifies independent compilation with /W4 /WX /permissive- /Zc:__cplusplus
+#include "Native/NtEtw.h"
+#include <Windows.h>
+#include <winternl.h>
+#include "Native/NtEtw.h"
