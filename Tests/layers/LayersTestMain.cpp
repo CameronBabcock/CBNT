@@ -1,0 +1,240 @@
+/// @file LayersTestMain.cpp
+/// @brief 3-tier Google Test runner for all 10 intermediate DLL layers above ntdll/win32u
+///        (20 DLLs, 14,764 exports; 14,483/14,747 callable typed = 98.21% [100.00% live callable]:
+///         14,483 semantic + 0 guarded oracle slot-count; 264 retired shell forwarders, 0 untyped):
+///          - Tier 1 (`--mode=light`)         : `Light_*` catalog, ABI, undocumented chains, & parity
+///          - Tier 2 (`--mode=per-function`)  : `PerFunction_*` 14,764 dedicated per-export tests
+///          - Tier 3 (`--mode=deep`)          : `Deep_*` calibrated enum sweeps, bounds, & NIST/RFC matrices
+///          - Combined (`--mode=all`, default): All three tiers with honest accounting summary.
+
+#include "LayerTestHarness.h"
+#include "../Common/TestAutoUpdate.h"
+
+#include <gtest/gtest.h>
+
+#include <cstdio>
+#include <cstdlib>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace
+{
+void __cdecl SuppressInvalidParameter(
+    const wchar_t*,
+    const wchar_t*,
+    const wchar_t*,
+    unsigned int,
+    std::uintptr_t)
+{
+}
+
+void PrintHelpModes()
+{
+    std::puts(
+        "layers.Tests.exe - 3-Tier Above-NTDLL Intermediate Layer Google Test Suite (14,764 exports / 20 DLLs; 14,764 all-20 Tier 2 tests)\n"
+        "  --mode=light         (--light)         Tier 1: catalog, ABI static_asserts, undocumented round-trips\n"
+        "  --mode=per-function  (--per-function)  Tier 2: 1 dedicated test per export (14,764 tests, 1,489 live)\n"
+        "  --mode=deep          (--deep)          Tier 3: calibrated enum sweeps (+1..+5, UINT32_MAX) & bounds\n"
+        "  --mode=all           (--all)           All 3 tiers (default)\n"
+        "  --strict-no-skip                       Return exit code 2 if any test is skipped\n"
+        "  --strict-cross-build                   Fail (instead of skipping) on cross-build behavioral drift vs Build 26100\n"
+        "  --export-baseline=<file.json>          Export live per-DLL export presence & drift snapshot JSON\n"
+        "  --export-diffs=<file.json>             Export compact detected differences JSON\n"
+        "  --update-tests[=<dir>]                 Auto-update drifted rows in LayerPerFunction/Deep .cpp files\n"
+        "  --update-dry-run                       Preview auto-updates without modifying any file");
+}
+} // namespace
+
+int main(int argc, char** argv)
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
+    _set_invalid_parameter_handler(SuppressInvalidParameter);
+
+    std::string mode = "all";
+    bool strictNoSkip = false;
+    bool listOnly = false;
+    bool hasUserFilter = false;
+    std::string baselinePath;
+    std::string diffsPath;
+    bool updateTests = false;
+    bool updateDryRun = false;
+    std::string updateTestsDir;
+    std::vector<char*> gtestArgv;
+    gtestArgv.push_back(argv[0]);
+
+    for (int i = 1; i < argc; ++i)
+    {
+        const std::string_view arg{ argv[i] };
+        if (arg == "--help-modes")
+        {
+            PrintHelpModes();
+            return 0;
+        }
+        if (arg == "--light" || arg == "--mode=light")
+        {
+            mode = "light";
+            continue;
+        }
+        if (arg == "--per-function" || arg == "--mode=per-function")
+        {
+            mode = "per-function";
+            continue;
+        }
+        if (arg == "--deep" || arg == "--mode=deep")
+        {
+            mode = "deep";
+            continue;
+        }
+        if (arg == "--all" || arg == "--mode=all")
+        {
+            mode = "all";
+            continue;
+        }
+        if (arg == "--strict-no-skip")
+        {
+            strictNoSkip = true;
+            continue;
+        }
+        if (arg == "--strict-cross-build")
+        {
+            CbNt::Layers::Tests::SetStrictCrossBuildMode(true);
+            continue;
+        }
+        if (arg.starts_with("--export-baseline="))
+        {
+            baselinePath = std::string{ arg.substr(18U) };
+            continue;
+        }
+        if (arg.starts_with("--export-diffs="))
+        {
+            diffsPath = std::string{ arg.substr(15U) };
+            continue;
+        }
+        if (arg == "--update-tests" || arg == "--update-baselines" || arg == "--auto-update")
+        {
+            updateTests = true;
+            continue;
+        }
+        if (arg.starts_with("--update-tests="))
+        {
+            updateTests = true;
+            updateTestsDir = std::string{ arg.substr(15U) };
+            continue;
+        }
+        if (arg.starts_with("--update-baselines="))
+        {
+            updateTests = true;
+            updateTestsDir = std::string{ arg.substr(19U) };
+            continue;
+        }
+        if (arg == "--update-dry-run")
+        {
+            updateTests = true;
+            updateDryRun = true;
+            continue;
+        }
+        if (arg == "--gtest_list_tests")
+        {
+            listOnly = true;
+        }
+        if (arg.starts_with("--gtest_filter="))
+        {
+            hasUserFilter = true;
+        }
+        gtestArgv.push_back(argv[i]);
+    }
+
+    int gtestArgc = static_cast<int>(gtestArgv.size());
+    ::testing::InitGoogleTest(&gtestArgc, gtestArgv.data());
+
+    CbNt::Layers::Tests::RegisterAllLayerPerFunctionTests();
+    CbNt::Layers::Tests::RegisterAllLayerDeepSweepTests();
+
+    if (!hasUserFilter && mode != "all")
+    {
+        if (mode == "light")
+        {
+            ::testing::GTEST_FLAG(filter) = "Light_*";
+        }
+        else if (mode == "per-function")
+        {
+            ::testing::GTEST_FLAG(filter) = "PerFunction_*";
+        }
+        else if (mode == "deep")
+        {
+            ::testing::GTEST_FLAG(filter) = "Deep_*";
+        }
+    }
+
+    if (!updateTests && CbNt::TestSupport::IsAutoUpdateEnvEnabled())
+    {
+        updateTests = true;
+    }
+    if (updateTests && !updateDryRun)
+    {
+        CbNt::Layers::Tests::SetLayerAutoUpdateMode(true);
+    }
+    const int rc = RUN_ALL_TESTS();
+    if (!listOnly)
+    {
+        const auto* const ut = ::testing::UnitTest::GetInstance();
+        if (ut != nullptr)
+        {
+            const auto& c = CbNt::Layers::Tests::GetLayerAccountingCounters();
+            const int skipped = ut->skipped_test_count();
+            const int passed = ut->successful_test_count();
+            const int failed = ut->failed_test_count();
+            const int total = ut->test_to_run_count();
+            std::fprintf(
+                stdout,
+                "[LayersTests] Honest accounting: passed_live=%d | skipped_total=%d "
+                "(abi_verified_only=%u, newer_build=%u, cross_build_drift=%u, arch_unsupported=%u) "
+                "| failed=%d | total_ran=%d\n",
+                passed,
+                skipped,
+                c.skippedAbiOnly.load(std::memory_order_relaxed),
+                c.skippedNewerBuild.load(std::memory_order_relaxed),
+                c.skippedCrossBuildDrift.load(std::memory_order_relaxed),
+                c.skippedArchUnsupported.load(std::memory_order_relaxed),
+                failed,
+                total);
+
+            if (!baselinePath.empty())
+            {
+                if (CbNt::Layers::Tests::WriteLayersBaselineJson(baselinePath, ut))
+                {
+                    std::fprintf(stdout, "[LayersTests] Exported live baseline JSON -> %s\n", baselinePath.c_str());
+                }
+                else
+                {
+                    std::fprintf(stderr, "[LayersTests] Failed to write baseline JSON -> %s\n", baselinePath.c_str());
+                    return 2;
+                }
+            }
+            if (!diffsPath.empty())
+            {
+                if (!CbNt::Layers::Tests::WriteLayersDiffsJson(diffsPath))
+                {
+                    std::fprintf(stderr, "[LayersTests] Failed to write diffs JSON -> %s\n", diffsPath.c_str());
+                    return 2;
+                }
+                std::fprintf(stdout, "[LayersTests] Exported diffs JSON -> %s\n", diffsPath.c_str());
+            }
+            if (updateTests)
+            {
+                const std::string argv0Str = (argc > 0 && argv != nullptr && argv[0] != nullptr) ? std::string{ argv[0] } : std::string{};
+                const int updated = CbNt::Layers::Tests::ApplyLayerAutoUpdates(updateTestsDir, argv0Str, updateDryRun);
+                if (updated < 0)
+                {
+                    return 2;
+                }
+            }
+            if (strictNoSkip && skipped > 0)
+            {
+                return 2;
+            }
+        }
+    }
+    return rc;
+}
