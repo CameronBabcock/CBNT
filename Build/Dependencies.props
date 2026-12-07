@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    Native MSBuild dependency configuration (no CMake).
+    Google Test is compiled as a native Visual Studio static library project
+    (ThirdParty\googletest\GoogleTest.vcxproj) using the exact same MSVC toolset,
+    C++23 standard, and runtime library as all module test projects.
+  -->
+  <PropertyGroup Label="GoogleTestPaths">
+    <GoogleTestRoot>$(CbNtThirdPartyDir)googletest\</GoogleTestRoot>
+    <GoogleTestIncludeDir>$(GoogleTestRoot)include\</GoogleTestIncludeDir>
+    <GoogleTestProject>$(GoogleTestRoot)GoogleTest.vcxproj</GoogleTestProject>
+  </PropertyGroup>
+</Project>

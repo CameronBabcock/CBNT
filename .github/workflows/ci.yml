@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout CBNT
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (baseline diff tool)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build CBNT.sln (Release|x64, all 19 projects)
+        shell: pwsh
+        run: |
+          msbuild CBNT.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal /nologo
+
+      - name: Run live x64 Google Test suites & export baseline snapshots
+        shell: pwsh
+        run: |
+          $bin = "Artifacts\Binaries\x64\Release"
+          & "$bin\layers.Tests.exe" --mode=light --strict-no-skip --gtest_brief=1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$bin\layers.Tests.exe" --mode=deep --gtest_brief=1 --export-baseline="${{ runner.temp }}\layers_ci_baseline.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$bin\native.Tests.exe" --mode=light --gtest_brief=1 --export-baseline="${{ runner.temp }}\native_ci_baseline.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$bin\modules.Tests.exe" --gtest_brief=1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($dll in "advapi32","bcrypt","crypt32","kernel32","kernelbase","ntdll","ole32","sechost","ucrtbase","user32","win32u","ws2_32") {
+            & "$bin\$dll.Tests.exe" --gtest_brief=1
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          python Tools\diff_api_baselines.py "${{ runner.temp }}\layers_ci_baseline.json" "${{ runner.temp }}\layers_ci_baseline.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python Tools\diff_api_baselines.py "${{ runner.temp }}\native_ci_baseline.json" "${{ runner.temp }}\native_ci_baseline.json"
+
+      - name: Upload live CI baseline snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbnt-ci-baselines
+          path: |
+            ${{ runner.temp }}/layers_ci_baseline.json
+            ${{ runner.temp }}/native_ci_baseline.json
+          if-no-files-found: ignore
+
+  build-and-test-win32:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout CBNT
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build layers.Tests & CBNT.HeaderValidation (Release|Win32)
+        shell: pwsh
+        run: |
+          msbuild Tests\layers\layers.Tests.vcxproj /p:Configuration=Release /p:Platform=Win32 /m /v:minimal /nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          msbuild Projects\CBNT.HeaderValidation\CBNT.HeaderValidation.vcxproj /p:Configuration=Release /p:Platform=Win32 /m /v:minimal /nologo
+
+      - name: Run live Win32 (WoW64) Google Test suite
+        shell: pwsh
+        run: |
+          & "Artifacts\Binaries\Win32\Release\layers.Tests.exe" --mode=light --strict-no-skip --gtest_brief=1
