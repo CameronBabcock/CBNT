@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test-x64:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout CBNT
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (baseline diff tool)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build CBNT.sln (Release|x64, all 19 projects)
+        shell: pwsh
+        run: |
+          msbuild CBNT.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal /nologo
+
+      - name: Run live x64 Google Test suites & export baseline snapshots
+        shell: pwsh
+        run: |
+          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 120) {
+            $ts = (Get-Date).ToString("HH:mm:ss")
+            Write-Host "=== [$ts] $Label ==="
+            $outLog = Join-Path "${{ runner.temp }}" ("out_" + [Guid]::NewGuid().ToString("N") + ".log")
+            $errLog = Join-Path "${{ runner.temp }}" ("err_" + [Guid]::NewGuid().ToString("N") + ".log")
+            $p = Start-Process -FilePath $Exe -ArgumentList $ArgList -NoNewWindow -PassThru -RedirectStandardOutput $outLog -RedirectStandardError $errLog
+            if (-not $p.WaitForExit($TimeoutSec * 1000)) {
+              Write-Host "::error::$Label timed out after ${TimeoutSec}s - killing PID $($p.Id)"
+              try { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue } catch {}
+              if (Test-Path $outLog) { Get-Content $outLog -Tail 60 | Out-Host }
+              if (Test-Path $errLog) { Get-Content $errLog -Tail 40 | Out-Host }
+              exit 124
+            }
+            if (Test-Path $outLog) { Get-Content $outLog | Out-Host; Remove-Item -Force $outLog -ErrorAction SilentlyContinue }
+            if (Test-Path $errLog) {
+              $errText = Get-Content $errLog -Raw
+              if ($errText) { Write-Host $errText }
+              Remove-Item -Force $errLog -ErrorAction SilentlyContinue
+            }
+            if ($p.ExitCode -ne 0) {
+              Write-Host "::error::$Label failed with exit code $($p.ExitCode)"
+              exit $p.ExitCode
+            }
+          }
+          $bin = "Artifacts\Binaries\x64\Release"
+          Invoke-TimedExe "layers.Tests --mode=light --strict-no-skip" "$bin\layers.Tests.exe" @("--mode=light", "--strict-no-skip", "--gtest_brief=1")
+          Invoke-TimedExe "layers.Tests --mode=deep" "$bin\layers.Tests.exe" @("--mode=deep", "--gtest_brief=1")
+          Invoke-TimedExe "layers.Tests --mode=all" "$bin\layers.Tests.exe" @("--mode=all", "--gtest_brief=1", "--export-baseline=${{ runner.temp }}\layers_ci_baseline.json")
+          Invoke-TimedExe "native.Tests --mode=all" "$bin\native.Tests.exe" @("--mode=all", "--gtest_brief=1", "--export-baseline=${{ runner.temp }}\native_ci_baseline.json")
+          Invoke-TimedExe "modules.Tests" "$bin\modules.Tests.exe" @("--gtest_brief=1")
+          foreach ($dll in "advapi32","bcrypt","crypt32","kernel32","kernelbase","ntdll","ole32","sechost","ucrtbase","user32","win32u","ws2_32") {
+            Invoke-TimedExe "$dll.Tests" "$bin\$dll.Tests.exe" @("--gtest_brief=1")
+          }
+          python Tools\diff_api_baselines.py "${{ runner.temp }}\layers_ci_baseline.json" "${{ runner.temp }}\layers_ci_baseline.json" --fail-on-enum-alerts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python Tools\diff_api_baselines.py "${{ runner.temp }}\native_ci_baseline.json" "${{ runner.temp }}\native_ci_baseline.json" --fail-on-enum-alerts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python Tools\cbnt_doc.py --stats
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python Tools\cbnt_doc.py kernelbase!ReadFile | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python Tools\cbnt_doc.py ntdll!NtReadFile | Out-Null
+
+      - name: Upload live CI baseline snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbnt-ci-baselines
+          path: |
+            ${{ runner.temp }}/layers_ci_baseline.json
+            ${{ runner.temp }}/native_ci_baseline.json
+          if-no-files-found: ignore
+
+  build-and-test-win32:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout CBNT
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build layers.Tests & CBNT.HeaderValidation (Release|Win32)
+        shell: pwsh
+        run: |
+          msbuild Tests\layers\layers.Tests.vcxproj /p:Configuration=Release /p:Platform=Win32 /m /v:minimal /nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          msbuild Projects\CBNT.HeaderValidation\CBNT.HeaderValidation.vcxproj /p:Configuration=Release /p:Platform=Win32 /m /v:minimal /nologo
+
+      - name: Run live Win32 (WoW64) Google Test suite
+        shell: pwsh
+        run: |
+          & "Artifacts\Binaries\Win32\Release\layers.Tests.exe" --mode=light --strict-no-skip --gtest_brief=1

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    CBNT Consumer Property Sheet (native MSBuild).
+
+    Usage in any consumer .vcxproj (import AFTER Microsoft.Cpp.props):
+      <PropertyGroup>
+        <CbNtEnableModules>true</CbNtEnableModules>
+      </PropertyGroup>
+      <Import Project="path\to\CBNT\Build\CBNT.Consume.props" />
+
+    Works identically both inside the full CBNT repository AND inside the
+    exported standalone SDK package.
+  -->
+  <PropertyGroup Label="CbNtConsumerPaths">
+    <CbNtPackageRoot Condition="'$(CbNtPackageRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</CbNtPackageRoot>
+    <CbNtIncludePath Condition="'$(CbNtIncludePath)' == '' and Exists('$(CbNtPackageRoot)Include\CBNT.h')">$(CbNtPackageRoot)Include\</CbNtIncludePath>
+    <CbNtIncludePath Condition="'$(CbNtIncludePath)' == '' and Exists('$(CbNtPackageRoot)include\CBNT.h')">$(CbNtPackageRoot)include\</CbNtIncludePath>
+    <CbNtEnableModules Condition="'$(CbNtEnableModules)' == ''">false</CbNtEnableModules>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(CbNtIncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(CbNtEnableModules)' == 'true'">
+    <ClCompile>
+      <ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>
