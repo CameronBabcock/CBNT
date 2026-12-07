@@ -1,0 +1,28 @@
+* text=auto eol=lf
+
+# Visual Studio / MSBuild files expect CRLF
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+*.props text eol=crlf
+*.targets text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source, headers, modules, docs, CI use LF
+*.h text eol=lf
+*.hpp text eol=lf
+*.inc text eol=lf
+*.c text eol=lf
+*.cc text eol=lf
+*.cpp text eol=lf
+*.ixx text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.cmake text eol=lf
+*.nuspec text eol=lf
+*.gz binary
+.clang-format text eol=lf

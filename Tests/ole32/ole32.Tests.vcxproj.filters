@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6BBB9BB3-5BF2-537C-9ADD-80AC8C485B66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Family Tests">
+      <UniqueIdentifier>{27B0D050-06DF-55EB-AA5C-6DF3C095094D}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Ole32Tests.cpp">
+      <Filter>Source Files\Family Tests</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

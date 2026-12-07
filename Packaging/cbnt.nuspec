@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>CBNT</id>
+    <version>0.4.0</version>
+    <authors>Cameron Babcock</authors>
+    <projectUrl>https://github.com/CameronBabcock/CBNT</projectUrl>
+    <repository type="git" url="https://github.com/CameronBabcock/CBNT.git" />
+    <description>Clean-room ISO C++23 Windows NT + Win32 header and named-module library (22 user DLLs, 18,842 audited exports [14,483/14,483 callable layers 100% semantic typed, 0 slot wrappers, 0 untyped], 51,678/51,678 named params, 91 VTL1 IUM/SKCI, 3,398 ntoskrnl, 218/221 named Hyper-V hypercalls + 314 payload structs [100%], 161/161 active VTL1 secure calls, _KERNEL_MODE, 8,832 dual-arch compiler AST proofs, 9,818 struct layout asserts, 25,566 bottom-up clean-room function docs, 31,751 GTests + enum drift detector, 25 C++23 modules).</description>
+    <tags>native cpp23 windows ntdll win32 modules hyper-v vtl1 clean-room msbuild</tags>
+  </metadata>
+  <files>
+    <file src="..\Include\**\*" target="build\native\include\" />
+    <file src="..\Build\*" target="build\native\" />
+    <file src="..\Audit\AUDIT_REPORT.md" target="content\Audit\" />
+    <file src="..\Audit\TEST_COVERAGE_CHECKLIST.md" target="content\Audit\" />
+    <file src="..\Audit\cbnt_audit_summary.json" target="content\Audit\" />
+    <file src="..\NOTICE.md" target="" />
+    <file src="..\README.md" target="" />
+  </files>
+</package>

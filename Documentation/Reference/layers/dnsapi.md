@@ -1,0 +1,7918 @@
+# CBNT Tier 3 `dnsapi.dll` Reference (`DnsApiExports.h` — `353` exports)
+
+Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow reference for every exported symbol in `dnsapi.dll` (`CbNt::Layers::DnsApi`).
+
+**Total Documented Entries:** `353` | **Build:** `10.0.26340.10032` (x64 + WoW64 x86 ABI) | **Third-Party Headers:** `0`
+
+---
+
+### `dnsapi!AdaptiveTimeout_ClearInterfaceSpecificConfiguration`
+
+**Kind:** `Function` | **Ordinal:** `11` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Adaptive Timeout Clear Interface Specific Configuration`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!NotifyThread`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Callers (1 across corpus):** `dnsrslvr!NotifyThread`
+- **Signature:** `void CBNT_WINAPI AdaptiveTimeout_ClearInterfaceSpecificConfiguration()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeAdaptiveTimeout_ClearInterfaceSpecificConfiguration(); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!AdaptiveTimeout_ResetAdaptiveTimeout`
+
+**Kind:** `Function` | **Ordinal:** `12` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Adaptive Timeout Reset Adaptive Timeout`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `dnsrslvr!Cache_Flush`.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (1 across corpus):** `dnsrslvr!Cache_Flush`
+- **Signature:** `void CBNT_WINAPI AdaptiveTimeout_ResetAdaptiveTimeout()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeAdaptiveTimeout_ResetAdaptiveTimeout(); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!AddRefQueryBlobEx`
+
+**Kind:** `Function` | **Ordinal:** `13` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Adds ref query blob ex; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_lsdqd`
+- **Callers (25 across corpus):** `dnsapi!DnsNbt_ResolveAddr`, `dnsapi!DnsNbt_ResolveName`, `dnsapi!NetworkQuery_BuildNetworkQueryBlob`, `dnsapi!NetworkQuery_QueueParallelQuery`, `dnsapi!Query_AllocateQueryBlob`, `dnsapi!Query_BroadcastStart`
+- **Signature:** `void CBNT_WINAPI AddRefQueryBlobEx(std::int32_t* mem, const char* arg2, std::uintptr_t arg3, std::int32_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
+| 1 | `arg2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::int32_t memVal{};
+if (auto res = CbNt::Layers::DnsApi::InvokeAddRefQueryBlobEx(&memVal, "", 0ULL, 0); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!BreakRecordsIntoBlob`
+
+**Kind:** `RetiredStub` | **Ordinal:** `14` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!BreakRecordsIntoBlob` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI BreakRecordsIntoBlob(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeBreakRecordsIntoBlob(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Coalesce_UpdateNetVersion`
+
+**Kind:** `Function` | **Ordinal:** `15` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Coalesce Update Net Version`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!Ip_NotifyAddressChange`, `dnsrslvr!NS_Process`.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Callers (2 across corpus):** `dnsapi!Ip_NotifyAddressChange`, `dnsrslvr!NS_Process`
+- **Signature:** `void CBNT_WINAPI Coalesce_UpdateNetVersion()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeCoalesce_UpdateNetVersion(); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!CombineRecordsInBlob`
+
+**Kind:** `RetiredStub` | **Ordinal:** `16` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!CombineRecordsInBlob` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI CombineRecordsInBlob(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeCombineRecordsInBlob(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!CreateSendBlob`
+
+**Kind:** `RetiredStub` | **Ordinal:** `17` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!CreateSendBlob` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateSendBlob(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeCreateSendBlob(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DeRefQueryBlobEx`
+
+**Kind:** `Function` | **Ordinal:** `18` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `De Ref Query Blob Ex`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `dnsapi!DeRefMDNSContext`, `dnsapi!DnsNbt_Cancel`, `dnsapi!DnsNbt_Close`.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_lsdqd`, `dnsapi!DnsApiFree`, `kernelbase!CloseHandle`, `dnsapi!Query_RemoveFromGlobalList`, `dnsapi!Dns_RecordListFree_New`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (36 across corpus):** `dnsapi!DeRefMDNSContext`, `dnsapi!DnsNbt_Cancel`, `dnsapi!DnsNbt_Close`, `dnsapi!DnsNbt_IoCompletionCallback`, `dnsapi!InProc_ProcessQueryCallback`, `dnsapi!NetworkQuery_ProcessComplete`
+- **Signature:** `void CBNT_WINAPI DeRefQueryBlobEx(std::int32_t* mem, const char* arg2, std::uintptr_t arg3, std::int32_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
+| 1 | `arg2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    std::int32_t memVal{};
+if (auto res = CbNt::Layers::DnsApi::InvokeDeRefQueryBlobEx(&memVal, "", 0ULL, 0); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DelaySortDAServerlist`
+
+**Kind:** `Function` | **Ordinal:** `19` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Delay Sort DAServerlist`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!HandleConfigChange`, `dnsrslvr!HandleInterfaceChangeNotification`, `dnsrslvr!HandleRouteChangeNotification`.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Callers (3 across corpus):** `dnsrslvr!HandleConfigChange`, `dnsrslvr!HandleInterfaceChangeNotification`, `dnsrslvr!HandleRouteChangeNotification`
+- **Signature:** `void CBNT_WINAPI DelaySortDAServerlist()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDelaySortDAServerlist(); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsAcquireContextHandle_A`
+
+**Kind:** `Function` | **Ordinal:** `20` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_a)
+
+The DnsAcquireContextHandle function type acquires a context handle to a set of credentials.
+
+- **Direct Callees:** `dnsapi!Dns_CreateAPIContext`, `dnsapi!WPP_SF_Dqq`, `sspicli!SspiEncodeAuthIdentityAsStrings`, `sspicli!SspiEncodeStringsAsAuthIdentity`, `sspicli!SspiLocalFree`, `dnsapi!WPP_SF_d`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAcquireContextHandle_A(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `credentialFlags` | `std::uint32_t` | `in` | `4/4B` | A flag that indicates the character encoding. Set to TRUE for Unicode, FALSE for ANSI. |
+| 1 | `credentials` | `void*` | `in, opt` | `8/4B` | A pointer to a SEC_WINNT_AUTH_IDENTITY_W structure or a SEC_WINNT_AUTH_IDENTITY_A structure that contains the name, domain, and password of the account to be used in a secure dynamic update. |
+| 2 | `pContext` | `HANDLE*` | `out` | `8/4B` | A pointer to a handle pointing to the returned credentials. |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+HANDLE pContextVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAcquireContextHandle_A(0U, nullptr, &pContextVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAcquireContextHandle_W`
+
+**Kind:** `Function` | **Ordinal:** `21` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_w)
+
+The DnsAcquireContextHandle function type acquires a context handle to a set of credentials.
+
+- **Direct Callees:** `dnsapi!Dns_CreateAPIContext`, `dnsapi!WPP_SF_Dqq`, `sspicli!SspiCopyAuthIdentity`, `dnsapi!WPP_SF_d`
+- **Callers (1 across corpus):** `dnsapi!DnsDhcpSrvRegisterInitEx`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAcquireContextHandle_W(std::uint32_t credentialFlags, void* credentials, HANDLE* pContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `credentialFlags` | `std::uint32_t` | `in` | `4/4B` | A flag that indicates the character encoding. Set to TRUE for Unicode, FALSE for ANSI. |
+| 1 | `credentials` | `void*` | `in, opt` | `8/4B` | A pointer to a SEC_WINNT_AUTH_IDENTITY_W structure or a SEC_WINNT_AUTH_IDENTITY_A structure that contains the name, domain, and password of the account to be used in a secure dynamic update. |
+| 2 | `pContext` | `HANDLE*` | `out` | `8/4B` | A pointer to a handle pointing to the returned credentials. |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+HANDLE pContextVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAcquireContextHandle_W(0U, nullptr, &pContextVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAddrArrayAddAddr`
+
+**Kind:** `RetiredStub` | **Ordinal:** `22` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrArrayAddAddr` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAddrArrayAddAddr(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrArrayAddAddr(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAddrArrayAddIp4`
+
+**Kind:** `RetiredStub` | **Ordinal:** `23` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrArrayAddIp4` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAddrArrayAddIp4(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrArrayAddIp4(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAddrArrayCreate`
+
+**Kind:** `RetiredStub` | **Ordinal:** `24` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrArrayCreate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAddrArrayCreate(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrArrayCreate(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAddrBuildFromDnsRecord`
+
+**Kind:** `RetiredStub` | **Ordinal:** `25` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAddrBuildFromDnsRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAddrBuildFromDnsRecord(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAddrBuildFromDnsRecord(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAllocateRecord`
+
+**Kind:** `RetiredStub` | **Ordinal:** `26` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAllocateRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAllocateRecord(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAllocateRecord(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsApiAlloc`
+
+**Kind:** `Function` | **Ordinal:** `27` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Api Alloc`.
+
+- **Signature:** `void* CBNT_WINAPI DnsApiAlloc(std::size_t size)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
+
+- **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsApiAlloc(0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsApiAllocZero`
+
+**Kind:** `Function` | **Ordinal:** `28` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Api Alloc Zero`.
+
+- **Signature:** `void* CBNT_WINAPI DnsApiAllocZero(std::size_t size)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
+
+- **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsApiAllocZero(0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsApiFree`
+
+**Kind:** `Function` | **Ordinal:** `29` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Api Free`; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `dnsapi!1CallbackContext`, `dnsapi!1WnfParams`, `dnsapi!CreateInstance@DdrServerNode`.
+
+- **Direct Callees:** `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (319 across corpus):** `dnsapi!1CallbackContext`, `dnsapi!1WnfParams`, `dnsapi!CreateInstance@DdrServerNode`, `dnsapi!DnsGetDdrInfoCallbackV1`, `dnsapi!DnsGetDdrInfoCallbackV2`
+- **Signature:** `void CBNT_WINAPI DnsApiFree(void* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsApiFree(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsApiHeapReset`
+
+**Kind:** `RetiredStub` | **Ordinal:** `30` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsApiHeapReset` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsApiHeapReset(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsApiHeapReset(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsApiOnNetworkChange`
+
+**Kind:** `Function` | **Ordinal:** `31` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Api On Network Change`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!DnsFlushResolverCacheInternal`, `dnsrslvr!HandleInterfaceChangeNotification`, `dnsrslvr!HandleRADnsConfigChangeNotification`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Type & 0xF`.
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!WPP_SF_i`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsCleanupUdpSocketsCache`, `dnsapi!DnsCleanupTcpConnectionsEx`, `dnsapi!DotCacheCleanupIdleConnections`, `dnsapi!DnsCleanupDdrAsync`
+- **Callers (7 across corpus):** `dnsrslvr!DnsFlushResolverCacheInternal`, `dnsrslvr!HandleInterfaceChangeNotification`, `dnsrslvr!HandleRADnsConfigChangeNotification`, `dnsrslvr!HandleRouteChangeNotification`, `dnsrslvr!Ip_NotifyThread`, `dnsrslvr!NotifyThread`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsApiOnNetworkChange(std::uint64_t flags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsApiOnNetworkChange(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsApiRealloc`
+
+**Kind:** `Function` | **Ordinal:** `32` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Api Realloc`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `kernelbase!GetProcessHeap`, `ntdll!RtlReAllocateHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `void* CBNT_WINAPI DnsApiRealloc(void* mem, std::size_t dwBytes)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+| 1 | `dwBytes` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of bytes. |
+
+- **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsApiRealloc(nullptr, 0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsApiSetDebugGlobals`
+
+**Kind:** `RetiredStub` | **Ordinal:** `33` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsApiSetDebugGlobals` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsApiSetDebugGlobals(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsApiSetDebugGlobals(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAsyncRegisterHostAddrs`
+
+**Kind:** `RetiredStub` | **Ordinal:** `34` | **CC:** `stdcall` | **x86 stack:** `40B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAsyncRegisterHostAddrs` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `40B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAsyncRegisterHostAddrs(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAsyncRegisterHostAddrs(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAsyncRegisterInit`
+
+**Kind:** `RetiredStub` | **Ordinal:** `35` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsAsyncRegisterInit` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsAsyncRegisterInit(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAsyncRegisterInit(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsAsyncRegisterTerm`
+
+**Kind:** `Function` | **Ordinal:** `36` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Async Register Term`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsAsyncRegisterTerm()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsAsyncRegisterTerm();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsBuildDotHost`
+
+**Kind:** `RetiredStub` | **Ordinal:** `37` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsBuildDotHost` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsBuildDotHost(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsBuildDotHost(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCancelQuery`
+
+**Kind:** `Function` | **Ordinal:** `38` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnscancelquery)
+
+The DnsCancelQuery function can be used to cancel a pending query to the DNS namespace.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `dnsapi!ResolverAddRefQueryBlob`, `ntdll!RtlLeaveCriticalSection`, `dnsapi!McTemplateU0z_EtwEventWriteTransfer`, `dnsapi!ResolverQueryCancel`, `dnsapi!ResolverDeRefQueryBlob`, `dnsapi!AddRefRpcAsyncContext`, `rpcrt4!RpcAsyncCancelCall`, `dnsapi!Rpc_QueryComplete`, `dnsapi!DeRefRpcAsyncContext`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (13 across corpus):** `dnsapi!CancelQuery@BrowseContext`, `dnsapi!CancelQuery@ResolveContext`, `dnsapi!DnsCancelQueryRaw`, `dnsapi!DnsGetDdrInfoCancel`, `dnsrslvr!CancelProbe@ZtProbeNode`, `dnsrslvr!SendProbe@ZtProbeNode`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCancelQuery(void* pCancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to a DNS_QUERY_CANCEL structure used to cancel an asynchronous DNS query. The structure must have been returned in the pCancelHandle parameter of a previous call to DnsQueryEx . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCancelQuery(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCancelQueryRaw`
+
+**Kind:** `Function` | **Ordinal:** `39` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsCancelQuery` (the DnsCancelQuery function can be used to cancel a pending query to the DNS namespace).
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!DnsCancelQuery`, `dnsapi!WPP_SF_d`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (1 across corpus):** `dnsrslvr!DnsFwCleanup`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCancelQueryRaw(void* cancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `cancelHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCancelQueryRaw(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCheckNrptRuleIntegrity`
+
+**Kind:** `RetiredStub` | **Ordinal:** `40` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCheckNrptRuleIntegrity` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCheckNrptRuleIntegrity(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCheckNrptRuleIntegrity(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCheckNrptRules`
+
+**Kind:** `RetiredStub` | **Ordinal:** `41` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCheckNrptRules` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCheckNrptRules(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCheckNrptRules(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCleanupTcpConnections`
+
+**Kind:** `RetiredStub` | **Ordinal:** `42` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCleanupTcpConnections` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsCleanupTcpConnections(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCleanupTcpConnections(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionDeletePolicyEntries`
+
+**Kind:** `Function` | **Ordinal:** `43` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Delete Policy Entries`; delegates to `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`, `dnsapi!GetDnsRpcBindingHandleRef`; invoked by `winhttp!ConnectionDeletePolicyEntries`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_d`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `dnsapi!R_DnsDeleteConnectionPolicyInfo`, `dnsapi!TraceRpcException`
+- **Callers (1 across corpus):** `winhttp!ConnectionDeletePolicyEntries`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionDeletePolicyEntries(std::uint32_t policyEntryTag)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `policyEntryTag` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying policy entry tag. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionDeletePolicyEntries(0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionDeletePolicyEntriesByAppSid`
+
+**Kind:** `Function` | **Ordinal:** `44` | **CC:** `stdcall` | **Min Build:** `26340`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Delete Policy Entries By App Sid`; delegates to `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!WX_WIN32_FROM_HR`; invoked by `winhttp!ConnectionDeletePolicyEntries`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_dq`, `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!DnsConnectionDeletePolicyEntriesCommon`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`
+- **Callers (1 across corpus):** `winhttp!ConnectionDeletePolicyEntries`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionDeletePolicyEntriesByAppSid(std::uint32_t flags, std::uint8_t* outputData)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `outputData` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output data on output. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionDeletePolicyEntriesByAppSid(0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionDeletePolicyEntriesPrivate`
+
+**Kind:** `Function` | **Ordinal:** `45` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Delete Policy Entries Private`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`; invoked by `dnsrslvr!R_DnsDeleteConnectionPolicyInfo`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!$Write@U?$_tlgWrapperByVal@$07`, `dnsapi!Dns_ConnectionDeletePolicyEntriesPrivate`
+- **Callers (1 across corpus):** `dnsrslvr!R_DnsDeleteConnectionPolicyInfo`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionDeletePolicyEntriesPrivate(std::uint32_t flags, std::uint32_t flags2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionDeletePolicyEntriesPrivate(0U, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionDeleteProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `46` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Delete Proxy Info`; delegates to `dnsapi!WxConnectionDeleteProxyInfo`; invoked by `winhttp!WinHttpConnectionDeleteProxyInfoInternal`.
+
+- **Direct Callees:** `dnsapi!WxConnectionDeleteProxyInfo`
+- **Callers (1 across corpus):** `winhttp!WinHttpConnectionDeleteProxyInfoInternal`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionDeleteProxyInfo(const wchar_t* pwszConnectionName, std::uint32_t type)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionDeleteProxyInfo(L"", 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionFreeNameList`
+
+**Kind:** `Function` | **Ordinal:** `47` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Free Name List`; delegates to `dnsapi!WxFreeHeapEx`; invoked by `winhttp!WinHttpConnectionFreeNameList`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!WxFreeHeapEx`, `dnsapi!WPP_SF_`
+- **Callers (1 across corpus):** `winhttp!WinHttpConnectionFreeNameList`
+- **Signature:** `void CBNT_WINAPI DnsConnectionFreeNameList(void* pNameList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pNameList` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving name list on output. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeNameList(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsConnectionFreeProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `48` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Free Proxy Info`; delegates to `dnsapi!WxConnectionFreeProxyInfo`; invoked by `winhttp!ConnectionDeleteProxyCredentials`, `winhttp!WinHttpConnectionFreeProxyInfo`.
+
+- **Direct Callees:** `dnsapi!WxConnectionFreeProxyInfo`
+- **Callers (2 across corpus):** `winhttp!ConnectionDeleteProxyCredentials`, `winhttp!WinHttpConnectionFreeProxyInfo`
+- **Signature:** `void CBNT_WINAPI DnsConnectionFreeProxyInfo(void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyInfo(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsConnectionFreeProxyInfoEx`
+
+**Kind:** `Function` | **Ordinal:** `49` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Free Proxy Info Ex`; delegates to `dnsapi!WxConnectionFreeProxyInfo`, `dnsapi!$WxHeapFree@G`, `kernelbase!CloseHandle`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`; invoked by `winhttp!GetProxyForUrl@ConnectionManagerResolver`.
+
+- **Direct Callees:** `dnsapi!WxConnectionFreeProxyInfo`, `dnsapi!$WxHeapFree@G`, `kernelbase!CloseHandle`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceControl`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`
+- **Callers (1 across corpus):** `winhttp!GetProxyForUrl@ConnectionManagerResolver`
+- **Signature:** `void CBNT_WINAPI DnsConnectionFreeProxyInfoEx(void* pProxyInfoEx)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyInfoEx` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing proxy info ex storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyInfoEx(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsConnectionFreeProxyList`
+
+**Kind:** `Function` | **Ordinal:** `50` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Free Proxy List`; delegates to `dnsapi!WxConnectionFreeProxyList`; invoked by `winhttp!WinHttpConnectionFreeProxyList`.
+
+- **Direct Callees:** `dnsapi!WxConnectionFreeProxyList`
+- **Callers (1 across corpus):** `winhttp!WinHttpConnectionFreeProxyList`
+- **Signature:** `void CBNT_WINAPI DnsConnectionFreeProxyList(void* pProxyList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionFreeProxyList(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsConnectionGetHandleForHostUrlPrivate`
+
+**Kind:** `Function` | **Ordinal:** `51` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Get Handle For Host Url Private`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!InitializeOnce@DnsConnectionManager`; invoked by `dnsapi!FixNetworkInfoForConnectionPolicy`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_SS`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!$Write@U?$_tlgWrapperByVal@$07`, `dnsapi!InitializeOnce@DnsConnectionManager`, `dnsapi!GetConnectionHandleForUrl@DnsConnectionManager`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`
+- **Callers (1 across corpus):** `dnsapi!FixNetworkInfoForConnectionPolicy`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetHandleForHostUrlPrivate(const wchar_t* arg1, const wchar_t* stringCopy_W, void* arg3, std::uint32_t arg4, std::uint32_t* arg5, void** arg6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 1 | `stringCopy_W` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string copy w. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
+| 4 | `arg5` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg5 storage. |
+| 5 | `arg6` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg6. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `S_OK`, `ERROR_CALL_NOT_IMPLEMENTED`
+```cpp
+std::uint32_t arg5Val{};
+void* arg6Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetHandleForHostUrlPrivate(L"", L"", nullptr, 0U, &arg5Val, &arg6Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionGetNameList`
+
+**Kind:** `Function` | **Ordinal:** `52` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Get Name List`; delegates to `dnsapi!WxConnectionGetNameList`; invoked by `winhttp!WinHttpConnectionGetNameList`.
+
+- **Direct Callees:** `dnsapi!WxConnectionGetNameList`
+- **Callers (1 across corpus):** `winhttp!WinHttpConnectionGetNameList`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetNameList(void* pNameList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pNameList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing name list storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetNameList(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionGetProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `53` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Get Proxy Info`; delegates to `dnsapi!WxConnectionGetProxyInfo`; invoked by `winhttp!ConnectionDeleteProxyCredentials`, `winhttp!WinHttpConnectionGetProxyInfo`.
+
+- **Direct Callees:** `dnsapi!WxConnectionGetProxyInfo`
+- **Callers (2 across corpus):** `winhttp!ConnectionDeleteProxyCredentials`, `winhttp!WinHttpConnectionGetProxyInfo`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetProxyInfo(const wchar_t* pwszConnectionName, std::uint32_t type, void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+| 2 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyInfo(L"", 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionGetProxyInfoForHostUrl`
+
+**Kind:** `Function` | **Ordinal:** `54` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Get Proxy Info For Host Url`; delegates to `dnsapi!DnsConnectionGetProxyInfoForHostUrlEx`, `dnsapi!WX_WIN32_FROM_HR`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionGetProxyInfoForHostUrlEx`, `dnsapi!WX_WIN32_FROM_HR`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetProxyInfoForHostUrl(const wchar_t* pwszHostUrl, std::uint8_t* pSelectionContext, std::uint32_t dwSelectionContextLength, std::uint32_t dwExplicitInterfaceIndex, void* pProxyInfoEx)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszHostUrl` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz host url. |
+| 1 | `pSelectionContext` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing selection context storage. |
+| 2 | `dwSelectionContextLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of selection context length. |
+| 3 | `dwExplicitInterfaceIndex` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying explicit interface index. |
+| 4 | `pProxyInfoEx` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info ex storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyInfoForHostUrl(L"", nullptr, 0U, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionGetProxyInfoForHostUrlEx`
+
+**Kind:** `Function` | **Ordinal:** `55` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Get Proxy Info For Host Url Ex`; delegates to `dnsapi!InitializeOnce@DnsConnectionManager`, `dnsapi!GetConnectionConfigForUrl@DnsConnectionManager`, `dnsapi!WX_WIN32_FROM_HR`; invoked by `dnsapi!DnsConnectionGetProxyInfoForHostUrl`, `winhttp!GetProxyForUrl@ConnectionManagerResolver`.
+
+- **Direct Callees:** `dnsapi!InitializeOnce@DnsConnectionManager`, `dnsapi!GetConnectionConfigForUrl@DnsConnectionManager`, `dnsapi!WX_WIN32_FROM_HR`
+- **Callers (2 across corpus):** `dnsapi!DnsConnectionGetProxyInfoForHostUrl`, `winhttp!GetProxyForUrl@ConnectionManagerResolver`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetProxyInfoForHostUrlEx(wchar_t* pwszHostUrl, std::uint8_t* pSelectionContext, std::uint32_t dwSelectionContextLength, std::uint32_t dwExplicitInterfaceIndex, std::uint16_t* arg5, void* pProxyInfoEx)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszHostUrl` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for pwsz host url. |
+| 1 | `pSelectionContext` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing selection context storage. |
+| 2 | `dwSelectionContextLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of selection context length. |
+| 3 | `dwExplicitInterfaceIndex` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying explicit interface index. |
+| 4 | `arg5` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg5. |
+| 5 | `pProxyInfoEx` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info ex storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+wchar_t pwszHostUrlBuf[64]{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyInfoForHostUrlEx(pwszHostUrlBuf, nullptr, 0U, 0U, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionGetProxyList`
+
+**Kind:** `Function` | **Ordinal:** `56` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Get Proxy List`; delegates to `dnsapi!WxConnectionGetProxyList`; invoked by `winhttp!WinHttpConnectionGetProxyList`.
+
+- **Direct Callees:** `dnsapi!WxConnectionGetProxyList`
+- **Callers (1 across corpus):** `winhttp!WinHttpConnectionGetProxyList`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionGetProxyList(const wchar_t* pwszConnectionName, void* pProxyList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionGetProxyList(L"", nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionSetPolicyEntries`
+
+**Kind:** `Function` | **Ordinal:** `57` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Set Policy Entries`; delegates to `dnsapi!DnsConnectionSetPolicyEntriesCommon`, `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!WX_WIN32_FROM_HR`; invoked by `winhttp!ConnectionSetPolicyEntries`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionSetPolicyEntriesCommon`, `dnsapi!WPP_SF_dq`, `dnsapi!WPP_SF_`, `dnsapi!WxIsSidBufferParamsValid`, `dnsapi!WPP_SF_d`, `dnsapi!WX_WIN32_FROM_HR`
+- **Callers (1 across corpus):** `winhttp!ConnectionSetPolicyEntries`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionSetPolicyEntries(std::uint32_t policyEntryTag, void* pPolicyEntryList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `policyEntryTag` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying policy entry tag. |
+| 1 | `pPolicyEntryList` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing policy entry list storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionSetPolicyEntries(0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionSetPolicyEntriesPrivate`
+
+**Kind:** `Function` | **Ordinal:** `58` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Set Policy Entries Private`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!Dns_ConnectionSetPolicyEntriesPrivate`; invoked by `dnsrslvr!R_DnsSetConnectionPolicyInfo`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!$Write@U?$_tlgWrapperByVal@$07`, `dnsapi!Dns_ConnectionSetPolicyEntriesPrivate`
+- **Callers (1 across corpus):** `dnsrslvr!R_DnsSetConnectionPolicyInfo`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionSetPolicyEntriesPrivate(std::uint32_t arg1, void* arg2, std::uint32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionSetPolicyEntriesPrivate(0U, nullptr, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionSetProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `59` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Set Proxy Info`; delegates to `dnsapi!WxConnectionSetProxyInfo`; invoked by `winhttp!WinHttpConnectionSetProxyInfoInternal`.
+
+- **Direct Callees:** `dnsapi!WxConnectionSetProxyInfo`
+- **Callers (1 across corpus):** `winhttp!WinHttpConnectionSetProxyInfoInternal`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionSetProxyInfo(const wchar_t* pwszConnectionName, std::uint32_t type, const void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+| 2 | `pProxyInfo` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying proxy info input data. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionSetProxyInfo(L"", 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsConnectionUpdateIfIndexTable`
+
+**Kind:** `Function` | **Ordinal:** `60` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Connection Update If Index Table`; delegates to `dnsapi!InitializeOnce@DnsConnectionManager`, `dnsapi!ConnectionUpdateIfIndexTable@DnsConnectionManager`, `dnsapi!WX_WIN32_FROM_HR`; invoked by `winhttp!ConnectionUpdateIfIndexTable`.
+
+- **Direct Callees:** `dnsapi!InitializeOnce@DnsConnectionManager`, `dnsapi!ConnectionUpdateIfIndexTable@DnsConnectionManager`, `dnsapi!WX_WIN32_FROM_HR`
+- **Callers (1 across corpus):** `winhttp!ConnectionUpdateIfIndexTable`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsConnectionUpdateIfIndexTable(void* pConnectionIfIndexEntries)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pConnectionIfIndexEntries` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing connection if index entries storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsConnectionUpdateIfIndexTable(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCopyStringEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `61` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCopyStringEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCopyStringEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCopyStringEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCreateReverseNameStringForIpAddress`
+
+**Kind:** `RetiredStub` | **Ordinal:** `62` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCreateReverseNameStringForIpAddress` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCreateReverseNameStringForIpAddress(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCreateReverseNameStringForIpAddress(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCreateStandardDnsNameCopy`
+
+**Kind:** `RetiredStub` | **Ordinal:** `63` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCreateStandardDnsNameCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCreateStandardDnsNameCopy(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCreateStandardDnsNameCopy(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsCreateStringCopy`
+
+**Kind:** `RetiredStub` | **Ordinal:** `64` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsCreateStringCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsCreateStringCopy(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsCreateStringCopy(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDeRegisterLocal`
+
+**Kind:** `RetiredStub` | **Ordinal:** `65` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDeRegisterLocal` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDeRegisterLocal(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDeRegisterLocal(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDeleteSettings`
+
+**Kind:** `Function` | **Ordinal:** `66` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Deletes settings; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (1 across corpus):** `nshdnsclient!NshDnsDeleteGlobal`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDeleteSettings(std::uint64_t flags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDeleteSettings(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDeleteWellKnownServerProperty`
+
+**Kind:** `Function` | **Ordinal:** `67` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Deletes well known server property; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (1 across corpus):** `nshdnsclient!NshDnsDeleteEncryption`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDeleteWellKnownServerProperty(std::uintptr_t arg1, std::int32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDeleteWellKnownServerProperty(0ULL, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpRegisterAddrs`
+
+**Kind:** `Function` | **Ordinal:** `68` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Dhcp Register Addrs`; delegates to `dnsapi!DnsDhcpTriggerAdapterRegistration`, `kernelbase!SetEvent`; reaches syscall(s) `NtSetEvent`; invoked by `dhcpcore!DhcpDynDnsDeregisterAdapter`, `dhcpcore!DhcpDynDnsRegisterAdapter`, `dhcpcore6!Dhcpv6DynDnsDeregisterAdapter`.
+
+- **Synchronization / Locks:** `Event / Wait`
+- **Direct Callees:** `dnsapi!DnsDhcpTriggerAdapterRegistration`, `kernelbase!SetEvent`, `dnsapi!WPP_SF_qSSqD`
+- **Syscall Reach:** `NtSetEvent`
+- **Callers (4 across corpus):** `dhcpcore!DhcpDynDnsDeregisterAdapter`, `dhcpcore!DhcpDynDnsRegisterAdapter`, `dhcpcore6!Dhcpv6DynDnsDeregisterAdapter`, `dhcpcore6!Dhcpv6DynDnsRegisterAdapter`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDhcpRegisterAddrs(std::uintptr_t param)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterAddrs(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpRegisterHostAddrs`
+
+**Kind:** `RetiredStub` | **Ordinal:** `69` | **CC:** `stdcall` | **x86 stack:** `40B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpRegisterHostAddrs` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `40B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpRegisterHostAddrs(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterHostAddrs(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpRegisterInit`
+
+**Kind:** `Function` | **Ordinal:** `70` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsQueryConfigDword` (queries config dword; delegates to `dnsapi!Reg_GetDword`).
+
+- **Direct Callees:** `dnsapi!DnsQueryConfigDword`
+- **Callers (1 across corpus):** `dhcpcore!SystemInitialize`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpRegisterInit()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterInit();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpRegisterTerm`
+
+**Kind:** `Function` | **Ordinal:** `71` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Dhcp Register Term`.
+
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpRegisterTerm()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRegisterTerm();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpRemoveRegistrations`
+
+**Kind:** `Function` | **Ordinal:** `72` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsResolverOp` (internal/undocumented `dnsapi.dll` routine implementing `Dns Resolver Op`; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`; invoked by `dnsapi!DnsDhcpRemoveRegistrations`, `dnsapi!DnsDhcpTriggerAdapterRegistration`, `dnsapi!DnsNotifyResolverEx`).
+
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!DnsResolverOp`, `dnsapi!WPP_SF_d`
+- **Callers (1 across corpus):** `dhcpcore!RpcSrvRemoveDnsRegistrations`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpRemoveRegistrations()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpRemoveRegistrations();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterHostAddr`
+
+**Kind:** `RetiredStub` | **Ordinal:** `73` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterHostAddr` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterHostAddr(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterHostAddr(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterHostAddrEx`
+
+**Kind:** `Function` | **Ordinal:** `74` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Dhcp Srv Register Host Addr Ex`; delegates to `dnsapi!DhcpSrv_RegisterHostAddr`; invoked by `dnsapi!DnsDhcpSrvRegisterHostNameEx`.
+
+- **Direct Callees:** `dnsapi!DhcpSrv_RegisterHostAddr`
+- **Callers (1 across corpus):** `dnsapi!DnsDhcpSrvRegisterHostNameEx`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDhcpSrvRegisterHostAddrEx(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterHostAddrEx(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterHostName`
+
+**Kind:** `RetiredStub` | **Ordinal:** `75` | **CC:** `stdcall` | **x86 stack:** `48B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterHostName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `48B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterHostName(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10, std::uintptr_t unused11, std::uintptr_t unused12)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 10 | `unused11` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 11 | `unused12` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterHostName(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterHostNameEx`
+
+**Kind:** `Function` | **Ordinal:** `76` | **CC:** `stdcall` | **x86 stack:** `60B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Dhcp Srv Register Host Name Ex`; delegates to `ucrtbase!memset`, `dnsapi!Dns_CreateIpArray`, `ucrtbase!memmove`, `dnsapi!DnsAddrArray_CreateFromIp4Array`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `mprddm!sub_1800582B0`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_CreateIpArray`, `ucrtbase!memmove`, `dnsapi!DnsAddrArray_CreateFromIp4Array`, `dnsapi!DnsAddr_BuildFromIp4`, `dnsapi!DnsDhcpSrvRegisterHostAddrEx`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `mprddm!sub_1800582B0`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsDhcpSrvRegisterHostNameEx(HostAddrEntry20 hostAddress, const wchar_t* hostName, std::uint32_t leaseTime, std::uint32_t flags, void* callback, void* callbackParam, const wchar_t* dnsServerName, std::uint32_t serverCount, std::int32_t doForward, std::int32_t doReverse, void* credentials)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hostAddress` | `HostAddrEntry20` | `in` | `20/20B` | By-value 20-byte DNS host-address entry (`HostAddrEntry20`) specifying host address. |
+| 1 | `hostName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying host name. |
+| 2 | `leaseTime` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying lease time. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `callback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
+| 5 | `callbackParam` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback param storage. |
+| 6 | `dnsServerName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying dns server name. |
+| 7 | `serverCount` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of server count. |
+| 8 | `doForward` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying do forward. |
+| 9 | `doReverse` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying do reverse. |
+| 10 | `credentials` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing credentials storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterHostNameEx(HostAddrEntry20{}, L"", 0U, 0U, nullptr, nullptr, L"", 0U, 0, 0, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterInit`
+
+**Kind:** `RetiredStub` | **Ordinal:** `77` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterInit` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterInit(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterInit(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterInitEx`
+
+**Kind:** `Function` | **Ordinal:** `78` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Dhcp Srv Register Init Ex`; delegates to `ntdll!RtlEnterCriticalSection`, `kernelbase!CreateEventW`, `kernelbase!GetLastError`, `kernelbase!CreateSemaphoreExW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `mprddm!sub_1800561F4`.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `kernelbase!CreateEventW`, `kernelbase!GetLastError`, `kernelbase!CreateSemaphoreExW`, `ntdll!RtlInitializeCriticalSection`, `dnsapi!DhcpSrv_InitializeQueues`, `dnsapi!DnsAcquireContextHandle_W`, `dnsapi!Dns_AllocateCredentials`, `dnsapi!Dns_RefreshSSpiCredentialsHandle`, `kernel32!CreateThreadStub`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (1 across corpus):** `mprddm!sub_1800561F4`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterInitEx(void* arg1, std::uint32_t arg2, std::uint32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_BAD_PATHNAME`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_REPARSE_OBJECT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterInitialize`
+
+**Kind:** `RetiredStub` | **Ordinal:** `79` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDhcpSrvRegisterInitialize` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDhcpSrvRegisterInitialize(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterInitialize(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDhcpSrvRegisterTerm`
+
+**Kind:** `Function` | **Ordinal:** `80` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Dhcp Srv Register Term`; delegates to `ntdll!RtlEnterCriticalSection`, `kernelbase!SetEvent`, `kernelbase!WaitForSingleObject`, `kernelbase!CloseHandle`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `mprddm!sub_1800593C4`.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `WaitForSingleObject`, `Critical Section`, `Event / Wait`
+- **Direct Callees:** `dnsapi!WPP_SF_`, `ntdll!RtlEnterCriticalSection`, `kernelbase!SetEvent`, `kernelbase!WaitForSingleObject`, `kernelbase!CloseHandle`, `dnsapi!DhcpSrv_PrivateCleanup`, `dnsapi!Dns_TimeoutSecurityContextList`, `ntdll!RtlLeaveCriticalSection`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (1 across corpus):** `mprddm!sub_1800593C4`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsDhcpSrvRegisterTerm()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDhcpSrvRegisterTerm();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDisableIdnEncoding`
+
+**Kind:** `Function` | **Ordinal:** `81` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Disables idn encoding; delegates to `dnsapi!DnsValidateName_W`, `dnsapi!StringCbCopyW`, `dnsapi!StringCbLengthW`, `dnsapi!DnsGetPolicyTableInfo`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+
+- **Direct Callees:** `dnsapi!DnsValidateName_W`, `dnsapi!StringCbCopyW`, `dnsapi!StringCbLengthW`, `dnsapi!DnsGetPolicyTableInfo`, `dnsapi!wcsicmp_ThatWorks`, `rpcrt4!UuidCreate`, `dnsapi!Dns_GuidToString`, `dnsapi!CreatePersistedRegistryKeyHelper`, `kernelbase!RegCreateKeyExW`, `kernelbase!RegSetValueExW`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (2 across corpus):** `netjoin!NetpDisableIDNEncoding`, `netjoin!NetpJoinDomainOnDs`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDisableIdnEncoding(std::int32_t value, const wchar_t* text)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDisableIdnEncoding(0, L"");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsDowncaseDnsNameLabel`
+
+**Kind:** `RetiredStub` | **Ordinal:** `82` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsDowncaseDnsNameLabel` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsDowncaseDnsNameLabel(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsDowncaseDnsNameLabel(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsExtractRecordsFromMessage_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `83` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsextractrecordsfrommessage_utf8)
+
+The DnsExtractRecordsFromMessage function type extracts resource records (RR) from a DNS message, and stores those records in a DNS_RECORD structure.
+
+- **Direct Callees:** `dnsapi!Dns_ExtractRecordsFromBuffer`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsExtractRecordsFromMessage_UTF8(void* pDnsBuffer, std::uint16_t wMessageLength, void* ppRecord)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pDnsBuffer` | `void*` | `in` | `8/4B` | A pointer to a DNS_MESSAGE_BUFFER structure that contains the DNS response message. |
+| 1 | `wMessageLength` | `std::uint16_t` | `in` | `2/2B` | The size, in bytes, of the message in pDnsBuffer . |
+| 2 | `ppRecord` | `void*` | `out` | `8/4B` | A pointer to a DNS_RECORD structure that contains the list of extracted RRs. To free these records, use the DnsRecordListFree function. |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsExtractRecordsFromMessage_UTF8(nullptr, 0U, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsExtractRecordsFromMessage_W`
+
+**Kind:** `Function` | **Ordinal:** `84` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsextractrecordsfrommessage_w)
+
+The DnsExtractRecordsFromMessage function type extracts resource records (RR) from a DNS message, and stores those records in a DNS_RECORD structure.
+
+- **Direct Callees:** `dnsapi!Dns_ExtractRecordsFromBuffer`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsExtractRecordsFromMessage_W(void* pDnsBuffer, std::uint16_t wMessageLength, void* ppRecord)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pDnsBuffer` | `void*` | `in` | `8/4B` | A pointer to a DNS_MESSAGE_BUFFER structure that contains the DNS response message. |
+| 1 | `wMessageLength` | `std::uint16_t` | `in` | `2/2B` | The size, in bytes, of the message in pDnsBuffer . |
+| 2 | `ppRecord` | `void*` | `out` | `8/4B` | A pointer to a DNS_RECORD structure that contains the list of extracted RRs. To free these records, use the DnsRecordListFree function. |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsExtractRecordsFromMessage_W(nullptr, 0U, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFindAuthoritativeZone`
+
+**Kind:** `RetiredStub` | **Ordinal:** `85` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsFindAuthoritativeZone` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsFindAuthoritativeZone(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsFindAuthoritativeZone(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFlushResolverCache`
+
+**Kind:** `Function` | **Ordinal:** `86` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Flushes resolver cache; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!WPP_SF_d`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (3 across corpus):** `dnsapi!BuildSearchList`, `netprofmsvc!ProcessCallbackResult@HttpsProbes`, `netprofmsvc!std::_Func_impl_no_alloc<``NetworkListManager::T`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsFlushResolverCache()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCache();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFlushResolverCacheEntry_A`
+
+**Kind:** `Function` | **Ordinal:** `87` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Flushes resolver cache entry a; delegates to `dnsapi!FlushResolverCacheEntryNarrow`.
+
+- **Direct Callees:** `dnsapi!FlushResolverCacheEntryNarrow`
+- **Callers (2 across corpus):** `doclient!_ResolveHost@CCdnAddrPool`, `domiprov!_ResolveHost@CCdnAddrPool`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsFlushResolverCacheEntry_A(const char* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg1. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCacheEntry_A("");
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFlushResolverCacheEntry_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `88` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Flushes resolver cache entry utf8; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!FlushResolverCacheEntryNarrow`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!FlushResolverCacheEntryNarrow`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsFlushResolverCacheEntry_UTF8(const char* pszDest)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszDest` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying dest. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCacheEntry_UTF8("");
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFlushResolverCacheEntry_W`
+
+**Kind:** `Function` | **Ordinal:** `89` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Flushes resolver cache entry w; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `kSimd_DnsFlushResolverCacheEntry_W_BF60 & 0x40`.
+- **Direct Callees:** `dnsapi!WPP_SF_S`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (4 across corpus):** `dnsapi!FlushResolverCacheEntryNarrow`, `dnsapi!Update_FazSendFlush`, `wsp_fs!0Pinger@cxl`, `wsp_fs!findEndpoints@Pinger@cxl`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsFlushResolverCacheEntry_W(const wchar_t* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsFlushResolverCacheEntry_W(L"");
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFree`
+
+**Kind:** `Function` | **Ordinal:** `90` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsfree)
+
+The DnsFree function frees memory allocated for DNS records that was obtained using the DnsQuery function.
+
+- **Internal Behavior / Modes:** Dispatches `switch (FreeType)` across 4 case(s) (incl. `1`, `2`, `65539`, `65860`).
+- **Direct Callees:** `dnsapi!Dns_FreeNetinfoProperties`, `dnsapi!Config_FreeSearchList`, `dnsapi!Dns_FreeParsedMessageFields`, `dnsapi!Dns_RecordListFree_New`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (92 across corpus):** `activesyncprovider!sub_1800CA378`, `dafdnssd!BrowseBeforeResolveCallback@CDnsSdQuery`, `dafdnssd!BrowseQueryCallback@CDnsSdQuery`, `dnsapi!1ResolveContext`, `dnsapi!DnsGetDdrInfoCallbackV1`, `dnsapi!DnsGetDdrInfoCallbackV2`
+- **Signature:** `void CBNT_WINAPI DnsFree(void* pData, std::uint32_t freeType)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pData` | `void*` | `inout` | `8/4B` | A pointer to the DNS data to be freed. |
+| 1 | `freeType` | `std::uint32_t` | `in` | `4/4B` | A value that specifies the type of DNS data in pData . For more information and a list of values, see the DNS_FREE_TYPE enumeration. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFree(nullptr, 0U); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeAdaptersInfo`
+
+**Kind:** `Function` | **Ordinal:** `91` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases adapters info; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (2 across corpus):** `dnsrslvr!R_DnsGetAdaptersInfo`, `iphlpapi!AddDnsConfiguration`
+- **Signature:** `void CBNT_WINAPI DnsFreeAdaptersInfo(std::uint32_t arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    void* arg2Out = nullptr;
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeAdaptersInfo(0U, &arg2Out); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeConfigStructure`
+
+**Kind:** `RetiredStub` | **Ordinal:** `92` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsFreeConfigStructure` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsFreeConfigStructure(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsFreeConfigStructure(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFreeCustomServers`
+
+**Kind:** `Function` | **Ordinal:** `93` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases custom servers; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (10 across corpus):** `dnsapi!ConvertAddrArrayToCustomServers`, `dnsapi!ConvertZtTrustedServersToCustomServers`, `dnsapi!CopyCustomServers`, `dnsapi!DeRefRpcAsyncContext`, `dnsapi!DnsQueryRaw`, `dnsapi!DnsSetApplicationSettings`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsFreeCustomServers(std::uint32_t* arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint32_t arg1Val{};
+void* arg2Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsFreeCustomServers(&arg1Val, &arg2Out);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsFreeNetworkServers`
+
+**Kind:** `Function` | **Ordinal:** `94` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases network servers; delegates to `dnsapi!DnsFreeNetworkServersInternal`.
+
+- **Direct Callees:** `dnsapi!DnsFreeNetworkServersInternal`
+- **Callers (1 across corpus):** `ipxlatcfg!GetRemotePrefix@IPxlatInterface`
+- **Signature:** `void CBNT_WINAPI DnsFreeNetworkServers(std::uint32_t* arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+    void* arg2Out = nullptr;
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNetworkServers(&arg1Val, &arg2Out); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeNrptRule`
+
+**Kind:** `Function` | **Ordinal:** `95` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsApiFree` (internal/undocumented `dnsapi.dll` routine implementing `Dns Api Free`; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `dnsapi!1CallbackContext`, `dnsapi!1WnfParams`, `dnsapi!CreateInstance@DdrServerNode`).
+
+- **Direct Callees:** `dnsapi!DnsApiFree`, `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_q`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (5 across corpus):** `dnsapi!DnsGetNrptRule`, `dnsapi!DnsSetNrptRules`, `dnsapi!Dns_ReadNrptRuleFromRegistry`, `dnsapi!GetDnsRulePolicyConfig`, `dnsrslvr!R_DnsSetNrptRules`
+- **Signature:** `void CBNT_WINAPI DnsFreeNrptRule(std::uintptr_t mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNrptRule(0ULL); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeNrptRuleNamesList`
+
+**Kind:** `Function` | **Ordinal:** `96` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsApiFree` (internal/undocumented `dnsapi.dll` routine implementing `Dns Api Free`; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `dnsapi!1CallbackContext`, `dnsapi!1WnfParams`, `dnsapi!CreateInstance@DdrServerNode`).
+
+- **Direct Callees:** `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (5 across corpus):** `dnsapi!DnsGetNrptRuleNamesList`, `firewallapi!RasRemoveNrptRules`, `mpssvc!RasRemoveNrptRules`, `rascustom!RasRemoveNrptRules`, `rasmans!RasRemoveNrptRules`
+- **Signature:** `void CBNT_WINAPI DnsFreeNrptRuleNamesList(void* arg1, std::uint32_t cSubKeys)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `cSubKeys` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying c sub keys. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeNrptRuleNamesList(nullptr, 0U); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreePolicyConfig`
+
+**Kind:** `Function` | **Ordinal:** `97` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsApiFree` (internal/undocumented `dnsapi.dll` routine implementing `Dns Api Free`; delegates to `ntdll!RtlFreeHeap`, `kernelbase!GetProcessHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `dnsapi!1CallbackContext`, `dnsapi!1WnfParams`, `dnsapi!CreateInstance@DdrServerNode`).
+
+- **Direct Callees:** `dnsapi!DnsApiFree`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (9 across corpus):** `dnsapi!CreateDnsPolicyConfigFromConfigNode`, `dnsapi!DnsDisableIdnEncoding`, `dnsapi!GetPolicyTableInfo`, `dnsrslvr!isDirectAccessConfigured`, `gpsvc!IsDAEnabled@CGroupPolicySession`, `ncasvc!sub_1800143D4`
+- **Signature:** `void CBNT_WINAPI DnsFreePolicyConfig(std::uintptr_t mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreePolicyConfig(0ULL); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeProxyName`
+
+**Kind:** `Function` | **Ordinal:** `98` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsfreeproxyname)
+
+The DnsFreeProxyName function frees memory allocated for the proxyName member of a DNS_PROXY_INFORMATION structure obtained using the DnsGetProxyInformation function.
+
+- **Direct Callees:** `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (6 across corpus):** `dnsapi!DnsGetProxyInformationEx`, `mpssvc!FwMoneisDiagOperationGetEnterpriseId`, `winethc!sub_180003014`, `winethc!sub_18000D7A0`, `winethc!sub_18000E660`, `winhttp!1DaAsyncContext`
+- **Signature:** `void CBNT_WINAPI DnsFreeProxyName(wchar_t* proxyName)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `proxyName` | `wchar_t*` | `inout` | `8/4B` | A pointer to the proxyName string to be freed. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    wchar_t proxyNameBuf[64]{};
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeProxyName(proxyNameBuf); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeWellKnownServerProperty`
+
+**Kind:** `Function` | **Ordinal:** `99` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases well known server property; delegates to `dnsapi!DnsFreeServerPropertyDoh`.
+
+- **Direct Callees:** `dnsapi!DnsFreeServerPropertyDoh`, `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`
+- **Callers (13 across corpus):** `ethernetmediamanager!sub_180040108`, `ethernetmediamanager!sub_1800402B4`, `mbmediamanager!GetWellKnownDnsServerTemplate`, `mbmediamanager!wil::details::lambda_call<<lambda_8243f15871760d`, `networkmobilesettings!GetFormattedDnsString`, `networkmobilesettings!GetWellKnownDnsServerTemplate`
+- **Signature:** `void CBNT_WINAPI DnsFreeWellKnownServerProperty(void** mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned mem. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    void* memOut = nullptr;
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServerProperty(&memOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeWellKnownServerPropertyEx`
+
+**Kind:** `Function` | **Ordinal:** `100` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases well known server property ex; delegates to `dnsapi!DnsFreeServerPropertyDoh`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!WPP_SF_`, `dnsapi!DnsFreeServerPropertyDoh`
+- **Callers (4 across corpus):** `dnsapi!DnrGetServerPropertiesFromInstance`, `dnsapi!DnsFreeWellKnownServers`, `dnsrslvr!DnrGetServerPropertiesFromInstance`, `nshdnsclient!NshDnsShowEncryption`
+- **Signature:** `void CBNT_WINAPI DnsFreeWellKnownServerPropertyEx(void** mem, std::int32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned mem. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    void* memOut = nullptr;
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServerPropertyEx(&memOut, 0); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeWellKnownServers`
+
+**Kind:** `Function` | **Ordinal:** `101` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases well known servers; delegates to `dnsapi!DnsApiFree`, `dnsapi!DnsFreeWellKnownServerPropertyEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!DnsApiFree`, `dnsapi!DnsFreeWellKnownServerPropertyEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (2 across corpus):** `dnsrslvr!DnsGetAllDnsWellKnownServers`, `nshdnsclient!DisplayAllDnsServers`
+- **Signature:** `void CBNT_WINAPI DnsFreeWellKnownServers(std::uint32_t arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    void* arg2Out = nullptr;
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeWellKnownServers(0U, &arg2Out); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeZtClientCertConfig`
+
+**Kind:** `Function` | **Ordinal:** `102` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases zt client cert config; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsFreeZtClientCertConfigMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsFreeZtClientCertConfigMembers`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (24 across corpus):** `dnsapi!DnsFreeZtSettings`, `dnsclientcsp!ApplyCertConfigChanges@ZtDnsCSP`, `dnsclientcsp!GetZtdnsCertConfigField@ZtDnsCSP`, `dnsrslvr!ZtCertUpdateAclIfNeeded`, `dnsrslvr!ZtCleanupClientCerts`, `dnsrslvr!ZtCopyClientCertConfig`
+- **Signature:** `void CBNT_WINAPI DnsFreeZtClientCertConfig(void* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtClientCertConfig(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeZtConfig`
+
+**Kind:** `Function` | **Ordinal:** `103` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases zt config; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (8 across corpus):** `dnsapi!DnsFreeZtSettings`, `dnsapi!DnsGetZtConfig`, `dnsapi!DnsIsZtEnabled`, `dnsclientcsp!GetZtdnsConfigOption@ZtDnsCSP`, `dnsrslvr!ZtApplySettings`, `nshdnsclient!DisplayZtStagingPendingPromotion`
+- **Signature:** `void CBNT_WINAPI DnsFreeZtConfig(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtConfig(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeZtRules`
+
+**Kind:** `Function` | **Ordinal:** `104` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases zt rules; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsFreeZtRuleMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsFreeZtRuleMembers`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (19 across corpus):** `dnsapi!DnsFreeZtSettings`, `dnsclientcsp!ApplyExceptionListChanges@ZtDnsCSP`, `dnsclientcsp!BuildExceptionList@ExceptionListChangeMap`, `dnsclientcsp!CheckExceptionNodeValidity`, `dnsclientcsp!ClearMembers@ZtDnsCSP`, `dnsclientcsp!GetExceptionListNames`
+- **Signature:** `void CBNT_WINAPI DnsFreeZtRules(std::uint32_t arg1, char* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    char arg2Buf[64]{};
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtRules(0U, arg2Buf); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeZtSettings`
+
+**Kind:** `Function` | **Ordinal:** `105` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases zt settings; delegates to `dnsapi!ZtFreeTrustedServers`, `dnsapi!DnsFreeZtRuleMembers`, `dnsapi!DnsApiFree`, `dnsapi!DnsFreeZtClientCertConfigMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!ZtFreeTrustedServers`, `dnsapi!DnsFreeZtRuleMembers`, `dnsapi!DnsApiFree`, `dnsapi!DnsFreeZtClientCertConfigMembers`, `dnsapi!DnsFreeZtTrustedServers`, `dnsapi!DnsFreeZtRules`, `dnsapi!DnsFreeZtTrustedCa`, `dnsapi!DnsFreeZtClientCertConfig`, `dnsapi!DnsFreeZtConfig`, `dnsapi!ZtFreeProbeConfig`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (39 across corpus):** `dnsapi!DnsIsZtEnabled`, `dnsclientcsp!ApplyCertConfigChanges@ZtDnsCSP`, `dnsclientcsp!ApplyExceptionListChanges@ZtDnsCSP`, `dnsclientcsp!ApplyTrustedServerChanges@ZtDnsCSP`, `dnsclientcsp!BuildZtSettings@ZtDnsCSP`, `dnsclientcsp!CheckExceptionNodeValidity`
+- **Signature:** `void CBNT_WINAPI DnsFreeZtSettings(std::uint32_t* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing mem storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    std::uint32_t memVal{};
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtSettings(&memVal); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeZtTrustedCa`
+
+**Kind:** `Function` | **Ordinal:** `106` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases zt trusted ca; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (21 across corpus):** `dnsapi!DnsFreeZtSettings`, `dnsclientcsp!GetZtdnsTrustedCAs@ZtDnsCSP`, `dnsrslvr!CleanupZtdns`, `dnsrslvr!ZtCopyTrustedCa`, `dnsrslvr!ZtInitTrustedCa`, `dnsrslvr!ZtNotifySettingsChange`
+- **Signature:** `void CBNT_WINAPI DnsFreeZtTrustedCa(void* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtTrustedCa(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsFreeZtTrustedServers`
+
+**Kind:** `Function` | **Ordinal:** `107` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases zt trusted servers; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!DnsFreeZtTrustedServerMembers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsFreeZtTrustedServerMembers`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (37 across corpus):** `dnsapi!DnsFreeZtSettings`, `dnsapi!IpHelp_GetZtdnsAddrsAndProperties`, `dnsapi!NetInfo_CreateFromZtTrustedServers`, `dnsapi!ResolverZtGetTrustedServers`, `dnsclientcsp!ApplyTrustedServerChanges@ZtDnsCSP`, `dnsclientcsp!BuildTrustedServersList@TrustedServerChangeMap`
+- **Signature:** `void CBNT_WINAPI DnsFreeZtTrustedServers(std::uint32_t arg1, char* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    char arg2Buf[64]{};
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsFreeZtTrustedServers(0U, arg2Buf); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsGetAdaptersInfo`
+
+**Kind:** `Function` | **Ordinal:** `108` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retrieves adapters info; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!WPP_SF_DID`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
+- **Callers (1 across corpus):** `iphlpapi!AddDnsConfiguration`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetAdaptersInfo(std::uint32_t family, std::uint64_t flags, std::uint32_t interfaceIndex, void* reserved, void** outAdapters)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `family` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying family. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `interfaceIndex` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying interface index. |
+| 3 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`void*`); ignored by the retired stub. |
+| 4 | `outAdapters` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out adapters. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outAdaptersOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetAdaptersInfo(0U, 0ULL, 0U, nullptr, &outAdaptersOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetApplicationIdentifier`
+
+**Kind:** `RetiredStub` | **Ordinal:** `109` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetApplicationIdentifier` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetApplicationIdentifier(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetApplicationIdentifier(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetApplicationSettings`
+
+**Kind:** `Function` | **Ordinal:** `110` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves application settings; delegates to `ntdll!RtlAcquireSRWLockShared`, `dnsapi!CopyCustomServers`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+
+- **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
+- **Direct Callees:** `dnsapi!WPP_SF_qq`, `dnsapi!WPP_SF_Dd`, `ntdll!RtlAcquireSRWLockShared`, `dnsapi!CopyCustomServers`, `dnsapi!WPP_SF_d`, `ntdll!RtlReleaseSRWLockShared`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtRaiseException`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetApplicationSettings(std::uint32_t* arg1, std::uint64_t* arg2, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SERIAL_MORE_WRITES`, `STATUS_INVALID_HANDLE`
+```cpp
+std::uint32_t arg1Val{};
+std::uint64_t arg2Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetApplicationSettings(&arg1Val, &arg2Val, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetBufferLengthForStringCopy`
+
+**Kind:** `RetiredStub` | **Ordinal:** `111` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetBufferLengthForStringCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetBufferLengthForStringCopy(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetBufferLengthForStringCopy(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetCacheDataTable`
+
+**Kind:** `Function` | **Ordinal:** `112` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsGetCacheDataTableEx` (retrieves cache data table ex; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`).
+
+- **Direct Callees:** `dnsapi!DnsGetCacheDataTableEx`
+- **Callers (1 across corpus):** `mpecm!Refresh@DnsCache@Mpecm@Diagnostics@Microsoft`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetCacheDataTable(std::uint64_t* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg1 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint64_t arg1Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetCacheDataTable(&arg1Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetCacheDataTableEx`
+
+**Kind:** `Function` | **Ordinal:** `113` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves cache data table ex; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_iq`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!WPP_SF_qD`
+- **Callers (1 across corpus):** `dnsapi!DnsGetCacheDataTable`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetCacheDataTableEx(std::uint64_t flags, void** outTable)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 1 | `outTable` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out table. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outTableOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetCacheDataTableEx(0ULL, &outTableOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetCacheRecords`
+
+**Kind:** `Function` | **Ordinal:** `114` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves cache records; delegates to `dnsapi!Dns_IsCallerIpconfig`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_iq`, `dnsapi!Dns_IsCallerIpconfig`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!Rpc_ProcessQueryRecords`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetCacheRecords(std::uint64_t flags, void** outRecords)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 1 | `outRecords` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out records. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outRecordsOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetCacheRecords(0ULL, &outRecordsOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetDdrInfo`
+
+**Kind:** `Function` | **Ordinal:** `115` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves ddr info; delegates to `dnsapi!DnsGetDdrInfoPrivate`, `dnsapi!WX_WIN32_FROM_HR`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_qqq`, `dnsapi!WPP_SF_Sddd`, `dnsapi!DnsGetDdrInfoPrivate`, `dnsapi!WX_WIN32_FROM_HR`, `dnsapi!WPP_SF_Dd`
+- **Callers (1 across corpus):** `networkmobilesettings!RegisterDdrCallbackAndWait@CIpFamilyConfig@DataM`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetDdrInfo(wchar_t* arg1, std::uint32_t* parameter, void* pCancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
+| 1 | `parameter` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing parameter storage. |
+| 2 | `pCancelHandle` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+wchar_t arg1Buf[64]{};
+std::uint32_t parameterVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDdrInfo(arg1Buf, &parameterVal, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetDdrInfoCancel`
+
+**Kind:** `Function` | **Ordinal:** `116` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsCancelQuery` (the DnsCancelQuery function can be used to cancel a pending query to the DNS namespace).
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!DnsCancelQuery`, `dnsapi!WPP_SF_d`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (6 across corpus):** `networkmobilesettings!1?$unique_struct@U_DDR_INFO_CANCEL`, `networkmobilesettings!1CIpFamilyConfig@DataModel@SystemSettings`, `networkmobilesettings!RegisterDdrCallbackAndWait@CIpFamilyConfig@DataM`, `networkmobilesettings!reset@?$unique_struct@U_DDR_INFO_CANCEL`, `networkmobilesettings!`SystemSettings::DataModel::CIpFamilyConfig::CIp`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetDdrInfoCancel(void* pCancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pCancelHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDdrInfoCancel(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetDdrInfoInternal`
+
+**Kind:** `Function` | **Ordinal:** `117` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves ddr info internal; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!$WxZeroOut@U_DDR_SERVER_INFO_RPC`; invoked by `dnsrslvr!R_DnsGetDdrInfo`.
+
+- **Direct Callees:** `dnsapi!WPP_SF__SOCKADDR_dq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!$Write@U?$_tlgWrapperByVal@$07`, `dnsapi!$WxZeroOut@U_DDR_SERVER_INFO_RPC`, `dnsapi!DnsConvertSockAddrToServerKey`, `dnsapi!CreateInstance@DdrServerNode`, `dnsapi!Lock@AutoCritSec`, `dnsapi!DdrInitOnDemand`
+- **Callers (1 across corpus):** `dnsrslvr!R_DnsGetDdrInfo`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetDdrInfoInternal(std::int16_t* arg1, std::int32_t arg2, void** arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int16_t*` | `in` | `8/4B` | Pointer (`std::int16_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_CALL_NOT_IMPLEMENTED`
+```cpp
+void* arg3Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDdrInfoInternal(nullptr, 0, &arg3Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetDnsServerList`
+
+**Kind:** `RetiredStub` | **Ordinal:** `118` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetDnsServerList` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetDnsServerList(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDnsServerList(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetDomainName`
+
+**Kind:** `RetiredStub` | **Ordinal:** `119` | **CC:** `fastcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetDomainName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL DnsGetDomainName(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetDomainName(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetInterfaceSettings`
+
+**Kind:** `Function` | **Ordinal:** `120` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retrieves interface settings; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
+- **Callers (1 across corpus):** `iphlpapi!GetInterfaceDnsSettings`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetInterfaceSettings(GUID interfaceGuid, void* settings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `interfaceGuid` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `interface guid`, 16 bytes). |
+| 1 | `settings` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing settings storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetInterfaceSettings(GUID{}, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetInterfaceSettingsInProc`
+
+**Kind:** `Function` | **Ordinal:** `121` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retrieves interface settings in proc; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF__guid_`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_GuidToString`, `dnsapi!WPP_SF_`, `dnsapi!StringCchPrintfExW`, `dnsapi!WPP_SF_d`
+- **Callers (8 across corpus):** `dnsapi!AdapterInfo_GetStaticDnsServerConfig`, `dnsapi!CreateIpAdaptersInfoList`, `dnsapi!FillAdapterInfo`, `dnsapi!Reg_ReadAdapterInfo`, `dnsapi!Reg_ReadIpAdapterInfoEx`, `dnsrslvr!DnsFwConfig`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetInterfaceSettingsInProc(GUID interfaceGuid, void* settings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `interfaceGuid` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `interface guid`, 16 bytes). |
+| 1 | `settings` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing settings storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetInterfaceSettingsInProc(GUID{}, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetLastFailedUpdateInfo`
+
+**Kind:** `RetiredStub` | **Ordinal:** `122` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetLastFailedUpdateInfo` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetLastFailedUpdateInfo(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetLastFailedUpdateInfo(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetNetworkServers`
+
+**Kind:** `Function` | **Ordinal:** `123` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retrieves network servers; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!WPP_SF__guid_`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (1 across corpus):** `ipxlatcfg!GetRemotePrefix@IPxlatInterface`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetNetworkServers(GUID interfaceGuid, std::uint32_t* outCount, void** outServers)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `interfaceGuid` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `interface guid`, 16 bytes). |
+| 1 | `outCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out count on output. |
+| 2 | `outServers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out servers. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t outCountVal{};
+void* outServersOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetNetworkServers(GUID{}, &outCountVal, &outServersOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetNrptRule`
+
+**Kind:** `Function` | **Ordinal:** `124` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retrieves nrpt rule; delegates to `ucrtbase!memset`, `dnsapi!CreatePersistedRegistryKeyHelper`, `kernelbase!RegOpenKeyExW`, `dnsapi!Dns_ReadNrptRuleFromRegistry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_qq`, `dnsapi!CreatePersistedRegistryKeyHelper`, `kernelbase!RegOpenKeyExW`, `dnsapi!WPP_SF_S`, `dnsapi!Dns_ReadNrptRuleFromRegistry`, `dnsapi!WPP_SF_`, `dnsapi!DnsFreeNrptRule`, `kernelbase!RegCloseKey`, `dnsapi!WPP_SF_d`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetNrptRule(const wchar_t* subKey, void* dst)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `subKey` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying sub key. |
+| 1 | `dst` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving dst on output. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetNrptRule(L"", nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetNrptRuleNamesList`
+
+**Kind:** `Function` | **Ordinal:** `125` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retrieves nrpt rule names list; delegates to `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!StringCbCopyW`, `dnsapi!WX_WIN32_FROM_HR`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+
+- **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`.
+- **Direct Callees:** `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!StringCbCopyW`, `dnsapi!WX_WIN32_FROM_HR`, `kernelbase!RegCloseKey`, `kernelbase!RegQueryInfoKeyW`, `dnsapi!Dns_Allocate`, `kernelbase!RegEnumKeyExW`, `kernelbase!RegOpenKeyExInternalW`, `dnsapi!DnsFreeNrptRuleNamesList`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtQueryValueKey`
+- **Callers (4 across corpus):** `firewallapi!RasRemoveNrptRules`, `mpssvc!RasRemoveNrptRules`, `rascustom!RasRemoveNrptRules`, `rasmans!RasRemoveNrptRules`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetNrptRuleNamesList(std::uint64_t* arg1, std::uint32_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_GEN_FAILURE`, `ERROR_MORE_DATA`, `ERROR_NOACCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+```cpp
+std::uint64_t arg1Val{};
+std::uint32_t arg2Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetNrptRuleNamesList(&arg1Val, &arg2Val);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetPolicyTableInfo`
+
+**Kind:** `Function` | **Ordinal:** `126` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves policy table info; delegates to `dnsapi!DnsGetPolicyTableInfoRpc`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_SDqq`, `dnsapi!DnsGetPolicyTableInfoRpc`, `dnsapi!WPP_SF_d`
+- **Callers (6 across corpus):** `dnsapi!DnsDisableIdnEncoding`, `gpsvc!IsDAEnabled@CGroupPolicySession`, `ncasvc!sub_1800143D4`, `nshdnsclient!NshDnsShowState`, `nshdnsclient!NshNamespaceShowEffectivepolicy`, `nshdnsclient!NshNamespaceShowPolicy`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetPolicyTableInfo(const wchar_t* src, std::int32_t arg2, std::uint64_t* arg3, std::int32_t* arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `src` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying src. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+| 3 | `arg4` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg4 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
+```cpp
+std::uint64_t arg3Val{};
+std::int32_t arg4Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetPolicyTableInfo(L"", 0, &arg3Val, &arg4Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetPolicyTableInfoPrivate`
+
+**Kind:** `Function` | **Ordinal:** `127` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves policy table info private; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!WPP_SF_SDqq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetPolicyTableInfo`, `dnsapi!WPP_SF_d`
+- **Callers (2 across corpus):** `dnsrslvr!R_DnsGetPolicyTableInfo`, `dnsrslvr!isDirectAccessConfigured`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetPolicyTableInfoPrivate(wchar_t* src, char arg2, void** arg3, std::int32_t* arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `src` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for src. |
+| 1 | `arg2` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying arg2. |
+| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 3 | `arg4` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg4 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t srcBuf[64]{};
+void* arg3Out = nullptr;
+std::int32_t arg4Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetPolicyTableInfoPrivate(srcBuf, char{}, &arg3Out, &arg4Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetPrimaryDomainName_A`
+
+**Kind:** `Function` | **Ordinal:** `128` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Retrieves primary domain name a; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsGetPrimaryDomainName_A()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetPrimaryDomainName_A();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetProxyInfoPrivate`
+
+**Kind:** `Function` | **Ordinal:** `129` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves proxy info private; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_StringToDnsAddrEx`, `dnsapi!Dns_AddressToReverseName_W`, `kernelbase!GetLastError`, `dnsapi!FindDnsPolicyConfigInfoPrivate`, `dnsapi!DnsPolicyGetProxyType`
+- **Callers (1 across corpus):** `dnsrslvr!R_DnsGetProxyInformation`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetProxyInfoPrivate(wchar_t* addressString, std::uintptr_t arg2, std::uintptr_t arg3, std::uint32_t* arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `addressString` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for address string. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg4 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`
+```cpp
+wchar_t addressStringBuf[64]{};
+std::uint32_t arg4Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetProxyInfoPrivate(addressStringBuf, 0ULL, 0ULL, &arg4Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetProxyInformation`
+
+**Kind:** `Function` | **Ordinal:** `130` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsgetproxyinformation)
+
+The DnsGetProxyInformation function returns the proxy information for a DNS server's name resolution policy table.
+
+- **Direct Callees:** `dnsapi!DnsGetProxyInformationEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (2 across corpus):** `mpssvc!FwMoneisDiagOperationGetEnterpriseId`, `winethc!sub_18000E660`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetProxyInformation(const wchar_t* hostName, void* proxyInformation, void* defaultProxyInformation, void* completionRoutine, void* completionContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hostName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that represents the name of the DNS server whose proxy information is returned. |
+| 1 | `proxyInformation` | `void*` | `inout` | `8/4B` | A pointer to a DNS_PROXY_INFORMATION structure that contains the proxy information for hostName . |
+| 2 | `defaultProxyInformation` | `void*` | `inout, opt` | `8/4B` | A pointer to a DNS_PROXY_INFORMATION structure that contains the default proxy information for hostName . This proxy information is for the wildcard DNS policy. |
+| 3 | `completionRoutine` | `void*` | `in, opt` | `8/4B` | Reserved. Do not use. |
+| 4 | `completionContext` | `void*` | `in, opt` | `8/4B` | Reserved. Do not use. |
+
+- **Returns:** The DnsGetProxyInformation function returns the appropriate DNS-specific error code as defined in Winerror.h. The following are possible return values:
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetProxyInformation(L"", nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetProxyInformationEx`
+
+**Kind:** `Function` | **Ordinal:** `131` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Retrieves proxy information ex; delegates to `kernelbase!GetTickCount64`, `dnsapi!DnsGetProxyInformationRpc`, `dnsapi!DnsFreeProxyName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `kernelbase!GetTickCount64`, `dnsapi!DnsGetProxyInformationRpc`, `dnsapi!WPP_SF_d`, `dnsapi!WPP_SF_ddS`, `dnsapi!DnsFreeProxyName`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (2 across corpus):** `dnsapi!DnsGetProxyInformation`, `winhttp!GetProxyForUrl@DirectAccessResolver`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetProxyInformationEx(const wchar_t* hostName, std::uint64_t flags, void* proxyInformation, void* defaultProxyInformation, void* completionRoutine, void* completionContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hostName` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying host name. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `proxyInformation` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy information storage. |
+| 3 | `defaultProxyInformation` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving default proxy information on output. |
+| 4 | `completionRoutine` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving completion routine on output. |
+| 5 | `completionContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing completion context storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetProxyInformationEx(L"", 0ULL, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetQueryRetryTimeouts`
+
+**Kind:** `RetiredStub` | **Ordinal:** `132` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsGetQueryRetryTimeouts` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `24B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsGetQueryRetryTimeouts(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetQueryRetryTimeouts(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetSettings`
+
+**Kind:** `Function` | **Ordinal:** `133` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retrieves settings; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
+- **Callers (1 across corpus):** `iphlpapi!GetDnsSettings`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetSettings(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetSettings(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetWellKnownServerProperty`
+
+**Kind:** `Function` | **Ordinal:** `134` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves well known server property; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
+- **Callers (8 across corpus):** `ethernetmediamanager!sub_1800402B4`, `mbmediamanager!GetWellKnownDnsServerTemplate`, `networkmobilesettings!GetFormattedDnsString`, `networkmobilesettings!GetWellKnownDnsServerTemplate`, `networkuxbroker!sub_18003D154`, `nshdnsclient!NshDnsShowEncryption`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetWellKnownServerProperty(std::uintptr_t arg1, std::int32_t arg2, std::uint64_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint64_t arg3Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetWellKnownServerProperty(0ULL, 0, &arg3Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetWellKnownServers`
+
+**Kind:** `Function` | **Ordinal:** `135` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves well known servers; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (1 across corpus):** `nshdnsclient!DisplayAllDnsServers`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetWellKnownServers(std::uint64_t flags, std::uint32_t* outCount, void** outServers)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 1 | `outCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out count on output. |
+| 2 | `outServers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out servers. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t outCountVal{};
+void* outServersOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetWellKnownServers(0ULL, &outCountVal, &outServersOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetZtClientCertConfig`
+
+**Kind:** `Function` | **Ordinal:** `136` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves zt client cert config; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (4 across corpus):** `dnsclientcsp!ApplyCertConfigChanges@ZtDnsCSP`, `dnsclientcsp!GetZtdnsCertConfigField@ZtDnsCSP`, `nshdnsclient!GetZtClientCertsJson`, `nshdnsclient!NshZtdnsShowClientCertConfig`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtClientCertConfig(std::int32_t arg1, std::uint32_t arg2, std::uint32_t arg3, std::uint64_t* arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+| 3 | `arg4` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg4 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint64_t arg4Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtClientCertConfig(0, 0U, 0U, &arg4Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetZtConfig`
+
+**Kind:** `Function` | **Ordinal:** `137` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves zt config; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_Allocate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_ddq`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (5 across corpus):** `dnsapi!DnsIsZtEnabled`, `dnsclientcsp!GetZtdnsConfigOption@ZtDnsCSP`, `nshdnsclient!DisplayZtStagingPendingPromotion`, `nshdnsclient!GetZtConfigJson`, `nshdnsclient!NshZtdnsShowState`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtConfig(std::int32_t arg1, std::int32_t arg2, std::uint64_t* pAuthData)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `pAuthData` | `std::uint64_t*` | `out, opt` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving auth data on output. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint64_t pAuthDataVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtConfig(0, 0, &pAuthDataVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetZtFilterIds`
+
+**Kind:** `Function` | **Ordinal:** `138` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retrieves zt filter ids; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtFilterIds(std::uintptr_t arg1, std::uintptr_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtFilterIds(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetZtRules`
+
+**Kind:** `Function` | **Ordinal:** `139` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retrieves zt rules; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (7 across corpus):** `dnsclientcsp!ApplyExceptionListChanges@ZtDnsCSP`, `dnsclientcsp!CheckExceptionNodeValidity`, `dnsclientcsp!GetExceptionListNames`, `dnsclientcsp!LoadAddresses`, `dnsclientcsp!LoadDescription`, `nshdnsclient!DisplayZtException`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtRules(std::uint32_t version, std::uint64_t flags, std::uint32_t ruleType, std::uint32_t* outCount, void** outRules)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `version` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying version. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `ruleType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying rule type. |
+| 3 | `outCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out count on output. |
+| 4 | `outRules` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out rules. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t outCountVal{};
+void* outRulesOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtRules(0U, 0ULL, 0U, &outCountVal, &outRulesOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetZtSettings`
+
+**Kind:** `Function` | **Ordinal:** `140` | **CC:** `stdcall` | **Min Build:** `26340`
+
+Retrieves zt settings; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (30 across corpus):** `dnsapi!DnsIsZtEnabled`, `dnsclientcsp!ApplyCertConfigChanges@ZtDnsCSP`, `dnsclientcsp!ApplyExceptionListChanges@ZtDnsCSP`, `dnsclientcsp!ApplyTrustedServerChanges@ZtDnsCSP`, `dnsclientcsp!BuildZtSettings@ZtDnsCSP`, `dnsclientcsp!CheckExceptionNodeValidity`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtSettings(std::uint32_t version, std::uint64_t flags, std::uint32_t settingType, void* buffer, void* outSettings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `version` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying version. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `settingType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying setting type. |
+| 3 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
+| 4 | `outSettings` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out settings on output. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtSettings(0U, 0ULL, 0U, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetZtTrustedCa`
+
+**Kind:** `Function` | **Ordinal:** `141` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retrieves zt trusted ca; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (3 across corpus):** `dnsclientcsp!GetZtdnsTrustedCAs@ZtDnsCSP`, `nshdnsclient!GetZtTrustedCasJson`, `nshdnsclient!NshZtdnsShowTrustedCa`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtTrustedCa(std::uint32_t version, std::uint64_t flags, std::uint32_t caType, void** outTrustedCa)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `version` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying version. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `caType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying ca type. |
+| 3 | `outTrustedCa` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out trusted ca. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outTrustedCaOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtTrustedCa(0U, 0ULL, 0U, &outTrustedCaOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGetZtTrustedServers`
+
+**Kind:** `Function` | **Ordinal:** `142` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retrieves zt trusted servers; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!GetDnsRpcBindingHandleRef`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (8 across corpus):** `dnsclientcsp!ApplyTrustedServerChanges@ZtDnsCSP`, `dnsclientcsp!FindTrustedAddress`, `dnsclientcsp!GetTrustedServerAddresses`, `dnsclientcsp!LoadParameter`, `dnsclientcsp!LoadPort`, `dnsclientcsp!LoadPriority`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsGetZtTrustedServers(std::uint32_t version, std::uint64_t flags, std::uint32_t serverType, std::uint32_t* outCount, void** outServers)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `version` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying version. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `serverType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying server type. |
+| 3 | `outCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out count on output. |
+| 4 | `outServers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out servers. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t outCountVal{};
+void* outServersOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeDnsGetZtTrustedServers(0U, 0ULL, 0U, &outCountVal, &outServersOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsGlobals`
+
+**Kind:** `DataExport` | **Ordinal:** `143`
+
+Exported data global `dnsapi!DnsGlobals` (ordinal `#143`). Not a callable function entry point.
+
+
+- **Returns:** Address of exported data symbol.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto* desc = CbNt::Layers::FindExportByOrdinal(CbNt::Layers::DnsApi::kExports, 143U);
+```
+
+### `dnsapi!DnsIp6AddressToReverseNameW`
+
+**Kind:** `Function` | **Ordinal:** `144` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Ip6 Address To Reverse Name W`; delegates to `dnsapi!Dns_Ip6AddressToReverseName_W`; invoked by `mswsock!Rnr_GetHostByAddr`.
+
+- **Direct Callees:** `dnsapi!Dns_Ip6AddressToReverseName_W`
+- **Callers (1 across corpus):** `mswsock!Rnr_GetHostByAddr`
+- **Signature:** `wchar_t* CBNT_WINAPI DnsIp6AddressToReverseNameW(wchar_t* buffer, GUID ip6Address)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
+| 1 | `ip6Address` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `ip6 address`, 16 bytes). |
+
+- **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t bufferBuf[64]{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIp6AddressToReverseNameW(bufferBuf, GUID{});
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIp6ReverseNameToAddressW`
+
+**Kind:** `Function` | **Ordinal:** `145` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Ip6 Reverse Name To Address W`; delegates to `dnsapi!Dns_Ip6ReverseNameToAddress_W`; invoked by `iphlpsvc!Dns64MatchAndProcessLocalPtrRequest`, `mswsock!DnsStringToDnsAddr`.
+
+- **Direct Callees:** `dnsapi!Dns_Ip6ReverseNameToAddress_W`
+- **Callers (2 across corpus):** `iphlpsvc!Dns64MatchAndProcessLocalPtrRequest`, `mswsock!DnsStringToDnsAddr`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsIp6ReverseNameToAddressW(void* terminator, const wchar_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `terminator` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing terminator storage. |
+| 1 | `arg2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIp6ReverseNameToAddressW(nullptr, L"");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIpv6AddressToString`
+
+**Kind:** `RetiredStub` | **Ordinal:** `146` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIpv6AddressToString` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsIpv6AddressToString(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIpv6AddressToString(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIpv6StringToAddress`
+
+**Kind:** `RetiredStub` | **Ordinal:** `147` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIpv6StringToAddress` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsIpv6StringToAddress(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIpv6StringToAddress(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIsAMailboxType`
+
+**Kind:** `RetiredStub` | **Ordinal:** `148` | **CC:** `fastcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsAMailboxType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL DnsIsAMailboxType(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIsAMailboxType(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIsFlatRecord`
+
+**Kind:** `Function` | **Ordinal:** `149` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Tests whether flat record.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Dl`, `dnsapi!WPP_SF_Di`
+- **Callers (2 across corpus):** `dnsrslvr!DnsZtRecordCountIpAddresses`, `dnsrslvr!FillZtAddressesFromSVCBandHTTPSRecord`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsIsFlatRecord(void* pRecord, std::uint64_t ullFlags, std::int32_t* pfFlat)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRecord` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing record storage. |
+| 1 | `ullFlags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `pfFlat` | `std::int32_t*` | `out, opt` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving pf flat on output. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::int32_t pfFlatVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIsFlatRecord(nullptr, 0ULL, &pfFlatVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIsNSECType`
+
+**Kind:** `RetiredStub` | **Ordinal:** `150` | **CC:** `fastcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsNSECType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL DnsIsNSECType(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIsNSECType(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIsStatusRcode`
+
+**Kind:** `RetiredStub` | **Ordinal:** `151` | **CC:** `fastcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsStatusRcode` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL DnsIsStatusRcode(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIsStatusRcode(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIsStringCountValidForTextType`
+
+**Kind:** `RetiredStub` | **Ordinal:** `152` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsIsStringCountValidForTextType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsIsStringCountValidForTextType(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIsStringCountValidForTextType(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsIsZtEnabled`
+
+**Kind:** `Function` | **Ordinal:** `10` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Tests whether zt enabled; delegates to `dnsapi!DnsGetZtSettings`, `dnsapi!DnsGetZtConfig`, `dnsapi!DnsFreeZtSettings`, `dnsapi!DnsFreeZtConfig`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!DnsGetZtSettings`, `dnsapi!DnsGetZtConfig`, `dnsapi!WPP_SF_d`, `dnsapi!DnsFreeZtSettings`, `dnsapi!DnsFreeZtConfig`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsIsZtEnabled()`
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsIsZtEnabled();
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsLogEvent`
+
+**Kind:** `Function` | **Ordinal:** `153` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Logs event; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!EtwEventEnabled`, `ntdll!EtwEventWrite`, `dnsapi!WPP_SF_d`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (2 across corpus):** `dnsrslvr!ResolverInitFailureNoShutdown`, `dnsrslvr!areg_LogRegistration`
+- **Signature:** `void CBNT_WINAPI DnsLogEvent(const void* eventDescriptor, std::uint32_t arg2, std::int64_t* arg3, std::int32_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `eventDescriptor` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying event descriptor input data. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing arg3 storage. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+    std::int64_t arg3Val{};
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsLogEvent(nullptr, 0U, &arg3Val, 0); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsMapRcodeToStatus`
+
+**Kind:** `RetiredStub` | **Ordinal:** `154` | **CC:** `fastcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsMapRcodeToStatus` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL DnsMapRcodeToStatus(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsMapRcodeToStatus(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsModifyRecordsInSet_A`
+
+**Kind:** `Function` | **Ordinal:** `155` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsmodifyrecordsinset_a)
+
+The DnsModifyRecordsInSet function adds, modifies or removes a Resource Record (RR) set that may have been previously registered with DNS servers.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!modifyRecordsInSetPrivate`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsModifyRecordsInSet_A(void* pAddRecords, void* pDeleteRecords, std::uint32_t options, HANDLE hCredentials, void* pExtraList, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pAddRecords` | `void*` | `in, opt` | `8/4B` | A pointer to the DNS_RECORD structure that contains the RRs to be added to the RR set. |
+| 1 | `pDeleteRecords` | `void*` | `in, opt` | `8/4B` | A pointer to the DNS_RECORD structure that contains the RRs to be deleted from the RR set. |
+| 2 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Update Options . Options can be combined and all options override DNS_UPDATE_SECURITY_USE_DEFAULT . |
+| 3 | `hCredentials` | `HANDLE` | `in, opt` | `8/4B` | A handle to the credentials of a specific account. Used when secure dynamic update is required. This parameter is optional. |
+| 4 | `pExtraList` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 5 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsModifyRecordsInSet_A(nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsModifyRecordsInSet_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `156` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsmodifyrecordsinset_utf8)
+
+The DnsModifyRecordsInSet function adds, modifies or removes a Resource Record (RR) set that may have been previously registered with DNS servers.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!modifyRecordsInSetPrivate`
+- **Callers (2 across corpus):** `netlogon!NlDnsUpdate`, `netlogon!NlDnsUpdateRequestWorker`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsModifyRecordsInSet_UTF8(void* pAddRecords, void* pDeleteRecords, std::uint32_t options, HANDLE hCredentials, void* pExtraList, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pAddRecords` | `void*` | `in, opt` | `8/4B` | A pointer to the DNS_RECORD structure that contains the RRs to be added to the RR set. |
+| 1 | `pDeleteRecords` | `void*` | `in, opt` | `8/4B` | A pointer to the DNS_RECORD structure that contains the RRs to be deleted from the RR set. |
+| 2 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Update Options . Options can be combined and all options override DNS_UPDATE_SECURITY_USE_DEFAULT . |
+| 3 | `hCredentials` | `HANDLE` | `in, opt` | `8/4B` | A handle to the credentials of a specific account. Used when secure dynamic update is required. This parameter is optional. |
+| 4 | `pExtraList` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 5 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsModifyRecordsInSet_UTF8(nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsModifyRecordsInSet_W`
+
+**Kind:** `Function` | **Ordinal:** `157` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsmodifyrecordsinset_w)
+
+The DnsModifyRecordsInSet function adds, modifies or removes a Resource Record (RR) set that may have been previously registered with DNS servers.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!modifyRecordsInSetPrivate`
+- **Callers (5 across corpus):** `dnsapi!InvokeCallback@RegisterContext`, `dnsapi!DynDnsDeleteEntry`, `dnsrslvr!areg_DoRemoveUpdate`, `dnsrslvr!areg_ModifyAdapterRegistration`, `dnsrslvr!areg_UpdatePtrRecords`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsModifyRecordsInSet_W(void* pAddRecords, void* pDeleteRecords, std::uint32_t options, HANDLE hCredentials, void* pExtraList, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pAddRecords` | `void*` | `in, opt` | `8/4B` | A pointer to the DNS_RECORD structure that contains the RRs to be added to the RR set. |
+| 1 | `pDeleteRecords` | `void*` | `in, opt` | `8/4B` | A pointer to the DNS_RECORD structure that contains the RRs to be deleted from the RR set. |
+| 2 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Update Options . Options can be combined and all options override DNS_UPDATE_SECURITY_USE_DEFAULT . |
+| 3 | `hCredentials` | `HANDLE` | `in, opt` | `8/4B` | A handle to the credentials of a specific account. Used when secure dynamic update is required. This parameter is optional. |
+| 4 | `pExtraList` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 5 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, it returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsModifyRecordsInSet_W(nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCompareEx_A`
+
+**Kind:** `Function` | **Ordinal:** `158` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Name Compare Ex A`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_NameCompareEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_NameCompareEx`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNameCompareEx_A(const char* name1, const char* name2, std::uint32_t reserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `name1` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying name1. |
+| 1 | `name2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying name2. |
+| 2 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompareEx_A("", "", 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCompareEx_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `159` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Name Compare Ex UTF8`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_NameCompareEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_NameCompareEx`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNameCompareEx_UTF8(const char* name1, const char* name2, std::uint32_t reserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `name1` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying name1. |
+| 1 | `name2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying name2. |
+| 2 | `reserved` | `std::uint32_t` | `in, opt` | `4/4B` | Reserved ABI parameter (`std::uint32_t`); ignored by the retired stub. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompareEx_UTF8("", "", 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCompareEx_W`
+
+**Kind:** `Function` | **Ordinal:** `160` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Name Compare Ex W`; delegates to `dnsapi!Dns_NameCompareEx`; invoked by `netid!sub_180010C14`.
+
+- **Direct Callees:** `dnsapi!Dns_NameCompareEx`
+- **Callers (1 across corpus):** `netid!sub_180010C14`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsNameCompareEx_W(const wchar_t* wideCharStr, const wchar_t* string2, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
+| 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompareEx_W(L"", L"", 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCompare_A`
+
+**Kind:** `Function` | **Ordinal:** `161` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsnamecompare_a)
+
+The DnsNameCompare function compares two DNS names. Like many DNS functions, the DnsNameCompare function type is implemented in multiple forms to facilitate different character encoding.
+
+- **Direct Callees:** `dnsapi!Dns_NameCompare_A`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNameCompare_A(const char* pName1, const char* pName2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pName1` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the first DNS name of the comparison pair. |
+| 1 | `pName2` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the second DNS name of the comparison pair. |
+
+- **Returns:** Returns TRUE if the compared names are equivalent, FALSE if they are not.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompare_A("", "");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCompare_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `162` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Name Compare UTF8`; delegates to `dnsapi!Dns_NameCompare_UTF8`; invoked by `kerberos!NetpSrvProcessARecords`, `logoncli!NetpSrvProcessARecords`, `netlogon!NetpSrvProcessARecords`.
+
+- **Direct Callees:** `dnsapi!Dns_NameCompare_UTF8`
+- **Callers (7 across corpus):** `kerberos!NetpSrvProcessARecords`, `logoncli!NetpSrvProcessARecords`, `netlogon!NetpSrvProcessARecords`, `netlogon!NlEqualDnsNameUtf8`, `netlogon!NlGetLocalPingResponse`, `netlogon!NlGetTrustedDomainNames`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNameCompare_UTF8(const wchar_t* string1, const wchar_t* string2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `string1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string1. |
+| 1 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompare_UTF8(L"", L"");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCompare_W`
+
+**Kind:** `Function` | **Ordinal:** `163` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsnamecompare_w)
+
+The DnsNameCompare function compares two DNS names. Like many DNS functions, the DnsNameCompare function type is implemented in multiple forms to facilitate different character encoding.
+
+- **Direct Callees:** `kernelbase!CompareStringW`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (34 across corpus):** `dnsrslvr!CacheRecord@QTableNode`, `dnsrslvr!MDnsGetLocalAandAAAARecords`, `dnsrslvr!Cache_IsEntryMatched`, `dnsrslvr!CompareRecords`, `dnsrslvr!GetPreferedEntry`, `dsauth!DhcpDsDelServer`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNameCompare_W(const wchar_t* pName1, const wchar_t* pName2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pName1` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that represents the first DNS name of the comparison pair. |
+| 1 | `pName2` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that represents the second DNS name of the comparison pair. |
+
+- **Returns:** Returns TRUE if the compared names are equivalent, FALSE if they are not.
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCompare_W(L"", L"");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCopy`
+
+**Kind:** `RetiredStub` | **Ordinal:** `164` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNameCopy` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `24B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNameCopy(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCopy(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNameCopyAllocate`
+
+**Kind:** `RetiredStub` | **Ordinal:** `165` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNameCopyAllocate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNameCopyAllocate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNameCopyAllocate(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNetworkInfo_CreateFromFAZ`
+
+**Kind:** `RetiredStub` | **Ordinal:** `166` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNetworkInfo_CreateFromFAZ` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNetworkInfo_CreateFromFAZ(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNetworkInfo_CreateFromFAZ(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNetworkInformation_CreateFromFAZ`
+
+**Kind:** `RetiredStub` | **Ordinal:** `167` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNetworkInformation_CreateFromFAZ` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNetworkInformation_CreateFromFAZ(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNetworkInformation_CreateFromFAZ(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNotifyProxyConfigChangePrivate`
+
+**Kind:** `Function` | **Ordinal:** `168` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Delivers notification for proxy config change private; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_Dl`, `ntdll!RtlPublishWnfStateData`, `dnsapi!WPP_SF_d`
+- **Syscall Reach:** `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
+- **Callers (1 across corpus):** `dnsrslvr!HandleConfigChange`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsNotifyProxyConfigChangePrivate()`
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_WAIT_1`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNotifyProxyConfigChangePrivate();
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNotifyResolver`
+
+**Kind:** `Function` | **Ordinal:** `169` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Delivers notification for resolver; delegates to `dnsapi!Dns_SendServiceControl`, `dnsapi!Dns_IsMicrosoftDnsServer`, `kernelbase!GetTickCount`, `kernelbase!Sleep`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+
+- **Direct Callees:** `dnsapi!Dns_SendServiceControl`, `dnsapi!Dns_IsMicrosoftDnsServer`, `kernelbase!GetTickCount`, `dnsapi!WPP_SF_Dqd`, `kernelbase!Sleep`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (10 across corpus):** `dhcpcore!DhcpAddIPv4Address`, `dhcpcore!DhcpDynDnsRegisterDhcpOrRasAdapter`, `dhcpcore!DhcpNotifyDNS`, `dhcpcore!DhcpProcessAdapterOnlyApiCall`, `dhcpcore!DhcpUninitializeInterface`, `dhcpcore!InitializeInterface`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsNotifyResolver(std::int32_t arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `WAIT_IO_COMPLETION`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNotifyResolver(0, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNotifyResolverClusterIp`
+
+**Kind:** `RetiredStub` | **Ordinal:** `170` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsNotifyResolverClusterIp` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsNotifyResolverClusterIp(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNotifyResolverClusterIp(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsNotifyResolverEx`
+
+**Kind:** `Function` | **Ordinal:** `171` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsResolverOp` (internal/undocumented `dnsapi.dll` routine implementing `Dns Resolver Op`; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`; invoked by `dnsapi!DnsDhcpRemoveRegistrations`, `dnsapi!DnsDhcpTriggerAdapterRegistration`, `dnsapi!DnsNotifyResolverEx`).
+
+- **Direct Callees:** `dnsapi!DnsResolverOp`, `dnsapi!WPP_SF_DDDq`
+- **Callers (3 across corpus):** `dnsapi!DnsSetConfigValue`, `ncsi!DnsPoke`, `netprofmsvc!std::_Func_impl_no_alloc<``NetworkListManager::T`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsNotifyResolverEx(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::uintptr_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsNotifyResolverEx(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryConfig`
+
+**Kind:** `Function` | **Ordinal:** `172` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsqueryconfig)
+
+The DnsQueryConfig function enables application programmers to query for the configuration of the local computer or a specific adapter.
+
+- **Internal Behavior / Modes:** Dispatches `switch (Config)` across 5 case(s) (incl. `DnsConfigAddressRegistrationMaxCount`, `DnsConfigPrimaryDomainName_W`, `DnsConfigPrimaryDomainName_A`, `DnsConfigPrimaryDomainName_UTF8`, `DnsConfigDnsServerList`).
+- **Direct Callees:** `dnsapi!WPP_SF_dDDSq`, `dnsapi!Config_GetDnsServerListIp4`, `kernelbase!GetLastError`, `dnsapi!Reg_GetPrimaryDomainName`, `dnsapi!LookupDwordConfigValue`, `dnsapi!WPP_SF_d`, `dnsapi!Reg_GetFullHostName`, `dnsapi!Reg_GetHostName`, `dnsapi!Config_GetDnsServerList`, `dnsapi!DnsAddrArray_Sizeof`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (4 across corpus):** `dnsapi!DnsQueryConfigAllocEx`, `iphlpapi!AllocateAndGetFixedInfo`, `iphlpapi!AllocateAndGetPerAdapterInfo`, `netid!sub_180013840`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQueryConfig(std::uint32_t config, std::uint32_t flag, const wchar_t* pwsAdapterName, void* pReserved, void* pBuffer, std::uint32_t* pBufLen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `config` | `std::uint32_t` | `in` | `4/4B` | A DNS_CONFIG_TYPE value that specifies the configuration type of the information to be queried. |
+| 1 | `flag` | `std::uint32_t` | `in` | `4/4B` | A value that specifies whether to allocate memory for the configuration information. Set Flag to DNS_CONFIG_FLAG_ALLOC to allocate memory; otherwise, set it to 0. Note Free the allocated memory with LocalFree . |
+| 2 | `pwsAdapterName` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a string that represents the adapter name against which the query is run. |
+| 3 | `pReserved` | `void*` | `in, opt` | `8/4B` | Reserved for future use. |
+| 4 | `pBuffer` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the query response. The following table shows the data type of the buffer for each of the Config parameter values. |
+| 5 | `pBufLen` | `std::uint32_t*` | `inout` | `8/4B` | The length of the buffer, in bytes. If the buffer provided is not sufficient, an error is returned and pBufferLength contains the minimum necessary buffer size. Ignored on input if Flag is set to TRUE . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+std::uint32_t pBufLenVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryConfig(0U, 0U, L"", nullptr, nullptr, &pBufLenVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryConfigAllocEx`
+
+**Kind:** `Function` | **Ordinal:** `173` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Queries config alloc ex; delegates to `dnsapi!DnsQueryConfig`, `dnsapi!DnsGetConfigRpc`, `dnsapi!Dns_GetNetinfoProperties`, `dnsapi!Config_GetSearchList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Internal Behavior / Modes:** Dispatches `switch (Config)` across 4 case(s) (incl. `65539`, `65860`, `65861`, `66048`).
+- **Direct Callees:** `dnsapi!WPP_SF_dDSd`, `dnsapi!DnsQueryConfig`, `dnsapi!DnsGetConfigRpc`, `dnsapi!Dns_GetNetinfoProperties`, `dnsapi!Config_GetSearchList`, `dnsapi!DnsFreeConfigRpc`, `ntdll!RtlSetLastWin32Error`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (7 across corpus):** `ipnathlp!DhcpRmBindInterface`, `ipnathlp!V2DhcpRmBindInterface`, `ipnathlp!NatQuerySharedConnectionDomainName`, `mswsock!Dns_NSPStartup`, `mswsock!Rnr_DoHostnameLookup`, `mswsock!SaBlob_Query`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsQueryConfigAllocEx(std::uint32_t config, const wchar_t* pwsAdapterName, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `config` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying config. |
+| 1 | `pwsAdapterName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pws adapter name. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** `std::uintptr_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryConfigAllocEx(0U, L"", 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryConfigDword`
+
+**Kind:** `Function` | **Ordinal:** `174` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Queries config dword; delegates to `dnsapi!Reg_GetDword`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_dS`, `dnsapi!Reg_GetDword`, `dnsapi!WPP_SF_DddS`
+- **Callers (12 across corpus):** `dhcpcore!DhcpAppendHostNameOption`, `dhcpcore!DhcpDynDnsGetDynDNSOption`, `dhcpcore!DhcpDynDnsRegisterDhcpOrRasAdapter`, `dhcpcore!GetPerAdapterRegConfig`, `dhcpcore6!Dhcpv6AppendParamRequestList`, `dhcpcore6!Dhcpv6DynDnsGetDynDNSOption`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQueryConfigDword(std::uint32_t flags, const wchar_t* text)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryConfigDword(0U, L"");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryEx`
+
+**Kind:** `Function` | **Ordinal:** `175` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsqueryex)
+
+The DnsQueryEx function is the asynchronous generic query interface to the DNS namespace. It provides application developers with a DNS query resolution interface. Like DnsQuery , DnsQueryEx can be used to make synchronous queries to the DNS namespace as well.
+
+- **Direct Callees:** `ucrtbase!memset`, `ntdll!RtlQueryPerformanceCounter`, `dnsapi!ValidateDnsQueryExParameters`, `dnsapi!GetCustomServersFromSettings`, `dnsapi!Query_PrivateExW`, `dnsapi!DnsApiFree`, `dnsapi!Trace_LogQueryDurationFromStart`, `dnsapi!WPP_SF_d`, `dnsapi!DnsAddrArray_CopyAndExpand`, `dnsapi!Dns_Allocate`
+- **Syscall Reach:** `NtQueryPerformanceCounter`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryVirtualMemory`
+- **Callers (16 across corpus):** `dnsapi!StartDnsQueries@ResolveContext`, `dnsapi!DnsGetDdrInfoSendQuery`, `dnsapi!DnsServiceBrowse`, `dnsapi!Query_Private`, `dnsrslvr!Hijack_Complete1`, `dnsrslvr!Hijack_Start`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQueryEx(void* pQueryRequest, void* pQueryResults, void* pCancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pQueryRequest` | `void*` | `in` | `8/4B` | A pointer to a DNS_QUERY_REQUEST or DNS_QUERY_REQUEST3 structure that contains the query request information. |
+| 1 | `pQueryResults` | `void*` | `inout` | `8/4B` | A pointer to a DNS_QUERY_RESULT structure that contains the results of the query. |
+| 2 | `pCancelHandle` | `void*` | `inout, opt` | `8/4B` | A pointer to a DNS_QUERY_CANCEL structure that can be used to cancel a pending asynchronous query. Note An application should not free this structure until the DNS_QUERY_COMPLETION_ROUTINE callback is invoked. |
+
+- **Returns:** The DnsQueryEx function has the following possible return values:
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `DNS_INFO_NO_RECORDS`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryEx(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryExA`
+
+**Kind:** `RetiredStub` | **Ordinal:** `176` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsqueryex)
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsQueryExA` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQueryExA(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryExA(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryExUTF8`
+
+**Kind:** `RetiredStub` | **Ordinal:** `177` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsQueryExUTF8` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQueryExUTF8(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryExUTF8(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryExW`
+
+**Kind:** `RetiredStub` | **Ordinal:** `178` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsqueryex)
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsQueryExW` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQueryExW(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryExW(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryRaw`
+
+**Kind:** `Function` | **Ordinal:** `179` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Queries raw; delegates to `ucrtbase!memset`, `ntdll!RtlQueryPerformanceCounter`, `dnsapi!DnsRawValidateDnsQueryRawParameters`, `dnsapi!DnsRawExtractQueryInfo`; reaches syscall(s) `NtQueryPerformanceCounter`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_qq`, `ntdll!RtlQueryPerformanceCounter`, `dnsapi!DnsRawValidateDnsQueryRawParameters`, `dnsapi!DnsRawExtractQueryInfo`, `dnsapi!GetCustomServersFromSettings`, `dnsapi!DnsRawCreateQueryResult`, `dnsapi!DnsRawCreatePrivateResult`, `dnsapi!Query_PrivateExW`, `dnsapi!DnsRawStartInlineCompletion`
+- **Syscall Reach:** `NtQueryPerformanceCounter`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsrslvr!DnsFwQuery`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQueryRaw(void* queryRequest, void* cancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `queryRequest` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing query request storage. |
+| 1 | `cancelHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing cancel handle storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_NOTHING_TO_TERMINATE`, `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQueryRaw(nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQueryRawResultFree`
+
+**Kind:** `Function` | **Ordinal:** `180` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Queries raw result free; delegates to `dnsapi!DnsRawFreeQueryRawResultMembers`, `dnsapi!DnsApiFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!DnsRawFreeQueryRawResultMembers`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (3 across corpus):** `dnsrslvr!DnsFwDerefContext`, `dnsrslvr!DnsFwKeepaliveContext`, `dnsrslvr!DnsFwQueryCommonCompletionRoutine`
+- **Signature:** `void CBNT_WINAPI DnsQueryRawResultFree(void* queryResults)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `queryResults` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving query results on output. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsQueryRawResultFree(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsQuery_A`
+
+**Kind:** `Function` | **Ordinal:** `181` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsquery_a)
+
+The DnsQuery function type is the generic query interface to the DNS namespace, and provides application developers with a DNS query resolution interface.
+
+- **Direct Callees:** `dnsapi!Query_Shim`
+- **Callers (9 across corpus):** `libsmartscreenn!IpLookupHost@wp`, `libsmartscreenn!NameserverHost@wp`, `libsmartscreenn!DnsQuery_A_0`, `smartscreen!DnsQuery_A`, `smartscreen!sub_1800BD4BC`, `smartscreen!sub_1800BD8DC`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQuery_A(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszName` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the DNS name to query. |
+| 1 | `wType` | `std::uint16_t` | `in` | `2/2B` | A value that represents the Resource Record (RR) DNS Record Type that is queried. |
+| 2 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Query Options to use in the DNS query. Options can be combined and all options override DNS_QUERY_STANDARD . |
+| 3 | `pExtra` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 4 | `ppQueryResults` | `void*` | `out, opt` | `8/4B` | Optional. A pointer to a pointer that points to the list of RRs that comprise the response. For more information, see the Remarks section. |
+| 5 | `pReserved` | `void*` | `out, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQuery_A("", 0U, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQuery_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `182` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsquery_utf8)
+
+The DnsQuery function type is the generic query interface to the DNS namespace, and provides application developers with a DNS query resolution interface.
+
+- **Direct Callees:** `dnsapi!Query_Shim`
+- **Callers (7 across corpus):** `kerberos!NetpSrvNext`, `kerberos!NetpSrvOpen`, `logoncli!NetpSrvNext`, `logoncli!NetpSrvOpen`, `netlogon!NetpSrvNext`, `netlogon!NetpSrvOpen`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQuery_UTF8(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszName` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the DNS name to query. |
+| 1 | `wType` | `std::uint16_t` | `in` | `2/2B` | A value that represents the Resource Record (RR) DNS Record Type that is queried. |
+| 2 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Query Options to use in the DNS query. Options can be combined and all options override DNS_QUERY_STANDARD . |
+| 3 | `pExtra` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 4 | `ppQueryResults` | `void*` | `out, opt` | `8/4B` | Optional. A pointer to a pointer that points to the list of RRs that comprise the response. For more information, see the Remarks section. |
+| 5 | `pReserved` | `void*` | `out, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQuery_UTF8("", 0U, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsQuery_W`
+
+**Kind:** `Function` | **Ordinal:** `183` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsquery_w)
+
+The DnsQuery function type is the generic query interface to the DNS namespace, and provides application developers with a DNS query resolution interface.
+
+- **Direct Callees:** `ntdll!RtlQueryPerformanceCounter`, `ucrtbase!memset`, `dnsapi!Query_PrivateExW`, `ntdll!RtlFreeHeap`, `dnsapi!Trace_LogQueryDuration`, `kernelbase!GetProcessHeap`, `dnsapi!ExtraInfo_GetServerListUnknownFormat`
+- **Syscall Reach:** `NtQueryPerformanceCounter`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryVirtualMemory`
+- **Callers (19 across corpus):** `activesyncprovider!sub_1800CA378`, `dnsrslvr!Mcast_VerifyName`, `fwpuclnt!FwpGetExpandedPeerName`, `ieapfltr!sub_18003ED9C`, `ieapfltr!sub_18003F398`, `ieapfltr!sub_18008F178`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsQuery_W(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that represents the DNS name to query. |
+| 1 | `wType` | `std::uint16_t` | `in` | `2/2B` | A value that represents the Resource Record (RR) DNS Record Type that is queried. |
+| 2 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Query Options to use in the DNS query. Options can be combined and all options override DNS_QUERY_STANDARD . |
+| 3 | `pExtra` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 4 | `ppQueryResults` | `void*` | `out, opt` | `8/4B` | Optional. A pointer to a pointer that points to the list of RRs that comprise the response. For more information, see the Remarks section. |
+| 5 | `pReserved` | `void*` | `out, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsQuery_W(L"", 0U, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordBuild_UTF8`
+
+**Kind:** `RetiredStub` | **Ordinal:** `184` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRecordBuild_UTF8` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsRecordBuild_UTF8(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordBuild_UTF8(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordBuild_W`
+
+**Kind:** `Function` | **Ordinal:** `185` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Record Build W`; delegates to `dnsapi!Dns_RecordBuild_W`; invoked by `iphlpsvc!Dns64SynthesizeQARecordFromA`.
+
+- **Direct Callees:** `dnsapi!Dns_RecordBuild_W`
+- **Callers (1 across corpus):** `iphlpsvc!Dns64SynthesizeQARecordFromA`
+- **Signature:** `std::uint16_t* CBNT_WINAPI DnsRecordBuild_W(std::uintptr_t arg1, const wchar_t* arg2, std::uintptr_t arg3, std::int32_t arg4, std::uint8_t arg5, std::uint32_t arg6, std::uintptr_t arg7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 4 | `arg5` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying arg5. |
+| 5 | `arg6` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg6. |
+| 6 | `arg7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg7. |
+
+- **Returns:** `std::uint16_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordBuild_W(0ULL, L"", 0ULL, 0, 0U, 0U, 0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordCompare`
+
+**Kind:** `Function` | **Ordinal:** `186` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsrecordcompare)
+
+The DnsRecordCompare function compares two DNS resource records (RR).
+
+- **Direct Callees:** `dnsapi!Dns_RecordCompare`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsRecordCompare(void* pRecord1, void* pRecord2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRecord1` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the first DNS RR of the comparison pair. |
+| 1 | `pRecord2` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the second DNS RR of the comparison pair. |
+
+- **Returns:** Returns TRUE if the compared records are equivalent, FALSE if they are not.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordCompare(nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordCopyEx`
+
+**Kind:** `Function` | **Ordinal:** `187` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsrecordcopyex)
+
+The DnsRecordCopyEx function creates a copy of a specified resource record (RR). The DnsRecordCopyEx function is also capable of converting the character encoding during the copy operation.
+
+- **Direct Callees:** `dnsapi!Dns_RecordCopyEx`
+- **Callers (4 across corpus):** `dnsrslvr!GetRecordCopy@MDnsTree`, `dnsrslvr!MDnsSendRecord`, `iphlpsvc!Dns64RequestCopyRecordsList`, `iphlpsvc!Dns64RequestSynthesizeQARecordsListFromA`
+- **Signature:** `void* CBNT_WINAPI DnsRecordCopyEx(void* pRecord, std::uint32_t charSetIn, std::uint32_t charSetOut)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRecord` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the RR to be copied. |
+| 1 | `charSetIn` | `std::uint32_t` | `in` | `4/4B` | A DNS_CHARSET value that specifies the character encoding of the source RR. |
+| 2 | `charSetOut` | `std::uint32_t` | `in` | `4/4B` | A DNS_CHARSET value that specifies the character encoding required of the destination record. |
+
+- **Returns:** Successful execution returns a pointer to the (newly created) destination record. Otherwise, returns null.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordCopyEx(nullptr, 0U, 0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordListFree`
+
+**Kind:** `Function` | **Ordinal:** `188` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsrecordlistfree)
+
+The DnsRecordListFree function frees memory allocated for DNS records obtained using the DnsQuery function.
+
+- **Direct Callees:** `dnsapi!Dns_RecordListFreeEx`
+- **Signature:** `void CBNT_WINAPI DnsRecordListFree(void* pRecordList, std::uint32_t freeType)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRecordList` | `void*` | `inout, opt` | `8/4B` | A pointer to a DNS_RECORD structure that contains the list of DNS records to be freed. |
+| 1 | `freeType` | `std::uint32_t` | `in` | `4/4B` | A specifier of how the record list should be freed. The only type currently supported is a deep freeing of the entire record list. For more information and a list of values, see the DNS_FREE_TYPE enumeration. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsRecordListFree(nullptr, 0U); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsRecordListUnmapV4MappedAAAAInPlace`
+
+**Kind:** `Function` | **Ordinal:** `189` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Record List Unmap V4 Mapped AAAAIn Place`; delegates to `dnsapi!Dns_RecordListUnmapV4MappedAAAAInPlace`; invoked by `ncsi!DnsQueryOverInterfaceOrGlobal`, `windows.networking!WapDnsQueryOverInterface`, `xblgamesaveext!sub_1800103B8`.
+
+- **Direct Callees:** `dnsapi!Dns_RecordListUnmapV4MappedAAAAInPlace`
+- **Callers (3 across corpus):** `ncsi!DnsQueryOverInterfaceOrGlobal`, `windows.networking!WapDnsQueryOverInterface`, `xblgamesaveext!sub_1800103B8`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsRecordListUnmapV4MappedAAAAInPlace(std::uintptr_t param)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordListUnmapV4MappedAAAAInPlace(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordSetCompare`
+
+**Kind:** `Function` | **Ordinal:** `190` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsrecordsetcompare)
+
+The DnsRecordSetCompare function compares two RR sets.
+
+- **Direct Callees:** `dnsapi!Dns_RecordSetCompareEx`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsRecordSetCompare(void* pRR1, void* pRR2, void* ppDiff1, void* ppDiff2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRR1` | `void*` | `inout` | `8/4B` | A pointer to a DNS_RECORD structure that contains the first DNS RR set of the comparison pair. |
+| 1 | `pRR2` | `void*` | `inout` | `8/4B` | A pointer to a DNS_RECORD structure that contains the second DNS resource record set of the comparison pair. |
+| 2 | `ppDiff1` | `void*` | `out, opt` | `8/4B` | A pointer to a DNS_RECORD pointer that contains the list of resource records built as a result of the arithmetic performed on them: pRRSet1 minus pRRSet2 . |
+| 3 | `ppDiff2` | `void*` | `out, opt` | `8/4B` | A pointer to a DNS_RECORD pointer that contains the list of resource records built as a result of the arithmetic performed on them: pRRSet2 minus pRRSet1 . |
+
+- **Returns:** Returns TRUE if the compared record sets are equivalent, FALSE if they are not.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordSetCompare(nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordSetCopyEx`
+
+**Kind:** `Function` | **Ordinal:** `191` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsrecordsetcopyex)
+
+The DnsRecordSetCopyEx function creates a copy of a specified resource record set. The DnsRecordSetCopyEx function is also capable of converting the character encoding during the copy operation.
+
+- **Direct Callees:** `dnsapi!Dns_RecordListCopyEx`
+- **Callers (1 across corpus):** `windows.networking!InitializeRemoteAddresses@StreamSocketTcpConnect`
+- **Signature:** `void* CBNT_WINAPI DnsRecordSetCopyEx(void* pRecordSet, std::uint32_t charSetIn, std::uint32_t charSetOut)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRecordSet` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the resource record set to be copied. |
+| 1 | `charSetIn` | `std::uint32_t` | `in` | `4/4B` | A DNS_CHARSET value that specifies the character encoding of the source resource record set. |
+| 2 | `charSetOut` | `std::uint32_t` | `in` | `4/4B` | A DNS_CHARSET value that specifies the character encoding required of the destination record set. |
+
+- **Returns:** Successful execution returns a pointer to the newly created destination record set. Otherwise, it returns null.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordSetCopyEx(nullptr, 0U, 0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordSetDetach`
+
+**Kind:** `Function` | **Ordinal:** `192` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsrecordsetdetach)
+
+The DnsRecordSetDetach function detaches the first record set from a specified list of DNS records.
+
+- **Direct Callees:** `dnsapi!Dns_RecordSetDetach`
+- **Signature:** `void* CBNT_WINAPI DnsRecordSetDetach(void* pRecordList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRecordList` | `void*` | `inout` | `8/4B` | A pointer, on input, to a DNS_RECORD structure that contains the list prior to the detachment of the first DNS record in the list of DNS records. |
+
+- **Returns:** On return, the DnsRecordSetDetach function points to the detached DNS record set.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordSetDetach(nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordStringForType`
+
+**Kind:** `Function` | **Ordinal:** `193` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Record String For Type`; delegates to `dnsapi!Dns_RecordStringForType`.
+
+- **Direct Callees:** `dnsapi!Dns_RecordStringForType`
+- **Signature:** `const char* CBNT_WINAPI DnsRecordStringForType(std::uint16_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg1. |
+
+- **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordStringForType(0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordStringForWritableType`
+
+**Kind:** `RetiredStub` | **Ordinal:** `194` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRecordStringForWritableType` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsRecordStringForWritableType(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordStringForWritableType(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRecordTypeForName`
+
+**Kind:** `RetiredStub` | **Ordinal:** `195` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRecordTypeForName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsRecordTypeForName(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRecordTypeForName(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRegisterLocal`
+
+**Kind:** `RetiredStub` | **Ordinal:** `196` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsRegisterLocal` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsRegisterLocal(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRegisterLocal(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsReleaseContextHandle`
+
+**Kind:** `Function` | **Ordinal:** `197` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsreleasecontexthandle)
+
+The DnsReleaseContextHandle function releases memory used to store the credentials of a specific account.
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `sspicli!SspiFreeAuthIdentity`, `dnsapi!WPP_SF_`, `dnsapi!Dns_TimeoutSecurityContextList`, `dnsapi!Dns_FreeAuthIdentityCredentials`, `dnsapi!Dns_FreeSecurityContext`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsapi!DhcpSrv_PrivateCleanup`
+- **Signature:** `void CBNT_WINAPI DnsReleaseContextHandle(HANDLE hContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hContext` | `HANDLE` | `in` | `8/4B` | The credentials handle of a specific account. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsReleaseContextHandle(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsRemoveNrptRule`
+
+**Kind:** `Function` | **Ordinal:** `198` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Removes nrpt rule; delegates to `ucrtbase!memset`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!HRESULT_FROM_NTSTATUS`, `dnsapi!StringCbCopyW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`.
+
+- **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`.
+- **Direct Callees:** `dnsapi!WPP_SF_S`, `ucrtbase!memset`, `dnsapi!WPP_SF_SSSqd`, `ntdll!RtlGetPersistedStateLocation`, `dnsapi!WPP_SF_SSSd`, `dnsapi!HRESULT_FROM_NTSTATUS`, `dnsapi!StringCbCopyW`, `dnsapi!WPP_SF_d`, `dnsapi!WPP_SF_SSSS`, `dnsapi!WX_WIN32_FROM_HR`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenKey`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtQueryValueKey`
+- **Callers (4 across corpus):** `firewallapi!RasRemoveNrptRules`, `mpssvc!RasRemoveNrptRules`, `rascustom!RasRemoveNrptRules`, `rasmans!RasRemoveNrptRules`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsRemoveNrptRule(const wchar_t* subKey)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `subKey` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying sub key. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_SUCCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER_3`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_INTEGER_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRemoveNrptRule(L"");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsRemoveRegistrations`
+
+**Kind:** `Function` | **Ordinal:** `199` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Removes registrations; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsRemoveRegistrations()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsRemoveRegistrations();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsReplaceRecordSetA`
+
+**Kind:** `Function` | **Ordinal:** `200` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsreplacerecordseta)
+
+The DnsReplaceRecordSet function type replaces an existing resource record (RR) set.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!replaceRecordSetPrivate`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsReplaceRecordSetA(void* pReplaceSet, std::uint32_t options, HANDLE hContext, void* pExtraInfo, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pReplaceSet` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the RR set that replaces the existing set. The specified RR set is replaced with the contents of pNewSet . To delete a RR set, specify the set in pNewSet , but set RDATA to NULL . |
+| 1 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Update Options . Options can be combined and all options override DNS_UPDATE_SECURITY_USE_DEFAULT . |
+| 2 | `hContext` | `HANDLE` | `in, opt` | `8/4B` | The handle to the credentials of a specific account. Used when secure dynamic update is required. This parameter is optional. |
+| 3 | `pExtraInfo` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 4 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsReplaceRecordSetA(nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsReplaceRecordSetUTF8`
+
+**Kind:** `Function` | **Ordinal:** `201` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsreplacerecordsetutf8)
+
+The DnsReplaceRecordSet function type replaces an existing resource record (RR) set.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!replaceRecordSetPrivate`
+- **Callers (2 across corpus):** `netlogon!NlDnsUpdate`, `netlogon!NlDnsUpdateRequestWorker`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsReplaceRecordSetUTF8(void* pReplaceSet, std::uint32_t options, HANDLE hContext, void* pExtraInfo, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pReplaceSet` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the RR set that replaces the existing set. The specified RR set is replaced with the contents of pNewSet . To delete a RR set, specify the set in pNewSet , but set RDATA to NULL . |
+| 1 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Update Options . Options can be combined and all options override DNS_UPDATE_SECURITY_USE_DEFAULT . |
+| 2 | `hContext` | `HANDLE` | `in, opt` | `8/4B` | The handle to the credentials of a specific account. Used when secure dynamic update is required. This parameter is optional. |
+| 3 | `pExtraInfo` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 4 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsReplaceRecordSetUTF8(nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsReplaceRecordSetW`
+
+**Kind:** `Function` | **Ordinal:** `202` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsreplacerecordsetw)
+
+The DnsReplaceRecordSet function type replaces an existing resource record (RR) set.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!replaceRecordSetPrivate`
+- **Callers (2 across corpus):** `dnsapi!DynDnsAddEntry`, `dnsrslvr!areg_UpdatePtrRecords`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsReplaceRecordSetW(void* pReplaceSet, std::uint32_t options, HANDLE hContext, void* pExtraInfo, void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pReplaceSet` | `void*` | `in` | `8/4B` | A pointer to a DNS_RECORD structure that contains the RR set that replaces the existing set. The specified RR set is replaced with the contents of pNewSet . To delete a RR set, specify the set in pNewSet , but set RDATA to NULL . |
+| 1 | `options` | `std::uint32_t` | `in` | `4/4B` | A value that contains a bitmap of DNS Update Options . Options can be combined and all options override DNS_UPDATE_SECURITY_USE_DEFAULT . |
+| 2 | `hContext` | `HANDLE` | `in, opt` | `8/4B` | The handle to the credentials of a specific account. Used when secure dynamic update is required. This parameter is optional. |
+| 3 | `pExtraInfo` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+| 4 | `pReserved` | `void*` | `inout, opt` | `8/4B` | This parameter is reserved for future use and must be set to NULL . |
+
+- **Returns:** Returns success confirmation upon successful completion. Otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsReplaceRecordSetW(nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsResetQueryRetryTimeouts`
+
+**Kind:** `RetiredStub` | **Ordinal:** `203` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsResetQueryRetryTimeouts` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsResetQueryRetryTimeouts(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsResetQueryRetryTimeouts(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsResolverOp`
+
+**Kind:** `Function` | **Ordinal:** `204` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Resolver Op`; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`; invoked by `dnsapi!DnsDhcpRemoveRegistrations`, `dnsapi!DnsDhcpTriggerAdapterRegistration`, `dnsapi!DnsNotifyResolverEx`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!WPP_SF_DDS`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
+- **Callers (5 across corpus):** `dnsapi!DnsDhcpRemoveRegistrations`, `dnsapi!DnsDhcpTriggerAdapterRegistration`, `dnsapi!DnsNotifyResolverEx`, `ncsi!DnsUpdateCaptivePortal`, `tcpipcfg!HrReconfigDns@CTcpip6cfg`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsResolverOp(std::uintptr_t arg1, std::uintptr_t arg2, const wchar_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsResolverOp(0ULL, 0ULL, L"");
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsResolverQueryHvsi`
+
+**Kind:** `Function` | **Ordinal:** `205` | **CC:** `stdcall` | **x86 stack:** `32B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Resolver Query Hvsi`; delegates to `ntdll!RtlQueryPerformanceCounter`, `dnsapi!SyncResolverQueryRpc`, `dnsapi!Dns_FreeMsgBufRpc`, `dnsapi!Trace_LogQueryDuration`; reaches syscall(s) `NtQueryPerformanceCounter`.
+
+- **Direct Callees:** `ntdll!RtlQueryPerformanceCounter`, `dnsapi!WPP_SF_SDDDD`, `dnsapi!SyncResolverQueryRpc`, `dnsapi!WPP_SF_Dd`, `dnsapi!WPP_SF_d`, `dnsapi!Dns_FreeMsgBufRpc`, `dnsapi!Trace_LogQueryDuration`
+- **Syscall Reach:** `NtQueryPerformanceCounter`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsResolverQueryHvsi(const wchar_t* arg1, std::uint16_t arg2, std::int32_t arg3, std::int32_t arg4, std::int32_t arg5, std::uintptr_t arg6, std::uintptr_t arg7, std::uintptr_t arg8)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 1 | `arg2` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg2. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
+| 6 | `arg7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg7. |
+| 7 | `arg8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg8. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_WX86_EXCEPTION_CONTINUE`, `STATUS_DATATYPE_MISALIGNMENT`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsResolverQueryHvsi(L"", 0U, 0, 0, 0, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsScreenLocalAddrsForRegistration`
+
+**Kind:** `RetiredStub` | **Ordinal:** `206` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsScreenLocalAddrsForRegistration` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsScreenLocalAddrsForRegistration(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsScreenLocalAddrsForRegistration(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceBrowse`
+
+**Kind:** `Function` | **Ordinal:** `207` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsservicebrowse)
+
+Used to initiate a DNS-SD discovery for services running on the local network.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!IsServiceNameLocal`, `dnsapi!CreateInstance@BrowseContext`, `dnsapi!DnsStartMulticastQuery`, `dnsapi!deref@CallbackContext`, `dnsapi!WPP_SF_qq`, `dnsapi!WPP_SF_SDD`, `kernelbase!CreateEventW`, `kernelbase!GetLastError`, `dnsapi!DnsQueryEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`
+- **Callers (2 across corpus):** `dafdnssd!StartBrowseQuery@CDnsSdQuery`, `doclient!_Start@CDnsSearcher`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsServiceBrowse(void* pRequest, void* pCancel)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRequest` | `void*` | `in` | `8/4B` | A pointer to a DNS_SERVICE_BROWSE_REQUEST structure that contains the browse request information. |
+| 1 | `pCancel` | `void*` | `in` | `8/4B` | A pointer to a DNS_SERVICE_CANCEL structure that can be used to cancel a pending asynchronous browsing operation. This handle must remain valid until the query is canceled. |
+
+- **Returns:** If successful, returns DNS_REQUEST_PENDING; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_UNSUCCESSFUL`, `STATUS_TOO_LATE`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ALERTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceBrowse(nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceBrowseCancel`
+
+**Kind:** `Function` | **Ordinal:** `208` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsservicebrowsecancel)
+
+Used to cancel a running DNS-SD discovery query.
+
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_S`
+- **Callers (2 across corpus):** `dafdnssd!EndQuery@CDnsSdQuery`, `doclient!Stop@CDnsSearcher`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsServiceBrowseCancel(void* pCancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_CANCEL structure that was passed to the DnsServiceBrowse call that is to be cancelled. |
+
+- **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceBrowseCancel(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceConstructInstance`
+
+**Kind:** `Function` | **Ordinal:** `209` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsserviceconstructinstance)
+
+Used to build a DNS_SERVICE_INSTANCE structure from data that describes it.
+
+- **Direct Callees:** `ntdll!RtlAllocateHeap`, `dnsapi!Dns_CreateStringCopy_W`, `dnsapi!Dns_Allocate`, `dnsapi!WPP_SF_`, `kernelbase!GetProcessHeap`, `dnsapi!WPP_SF_SS_IPV4__IPV6_DDDDD`, `dnsapi!WPP_SF_DSS`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (8 across corpus):** `dafdnssd!ProcessServiceInstancesFromPTR@CDnsSdQuery`, `dnsapi!buildServiceInstance@CallbackContext`, `dnsapi!DnsServiceCopyInstance`, `doclient!_Register@CDnsRegistrar`, `wifidisplay!PublishDnsSdService@CMiracastSinkSessionMgr`, `windows.networking!CopyDnsServiceInstance@DnsHelper`
+- **Signature:** `void* CBNT_WINAPI DnsServiceConstructInstance(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, void* keys, void* values)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pServiceName` | `const wchar_t*` | `in` | `8/4B` | A string that represents the name of the service. |
+| 1 | `pHostName` | `const wchar_t*` | `in` | `8/4B` | A string that represents the name of the host of the service. |
+| 2 | `pIp4` | `void*` | `in` | `8/4B` | A pointer to an IP4_ADDRESS structure that represents the service-associated IPv4 address. |
+| 3 | `pIp6` | `void*` | `in` | `8/4B` | A pointer to an IP6_ADDRESS structure that represents the service-associated IPv6 address. |
+| 4 | `wPort` | `std::uint16_t` | `in` | `2/2B` | A value that represents the port on which the service is running. |
+| 5 | `wPriority` | `std::uint16_t` | `in` | `2/2B` | A value that represents the service priority. |
+| 6 | `wWeight` | `std::uint16_t` | `in` | `2/2B` | A value that represents the service weight. |
+| 7 | `dwPropertiesCount` | `std::uint32_t` | `in` | `4/4B` | The number of properties&mdash;defines the number of elements in the arrays of the keys and values parameters. |
+| 8 | `keys` | `void*` | `in` | `8/4B` | A pointer to an array of string values that represent the property keys. |
+| 9 | `values` | `void*` | `in` | `8/4B` | A pointer to an array of string values that represent the corresponding property values. |
+
+- **Returns:** A pointer to a newly allocated DNS_SERVICE_INSTANCE structure, built from the passed-in parameters. Your application is responsible for freeing the associated memory by calling DnsServiceFreeInstance.
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceConstructInstance(L"", L"", nullptr, nullptr, 0U, 0U, 0U, 0U, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceCopyInstance`
+
+**Kind:** `Function` | **Ordinal:** `210` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsservicecopyinstance)
+
+Used to copy a DNS_SERVICE_INSTANCE structure.
+
+- **Direct Callees:** `dnsapi!DnsServiceConstructInstance`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (5 across corpus):** `dnsapi!Initialize@McastRegisterContext`, `dnsapi!Initialize@RegisterContext`, `dnsapi!InvokeCallback@McastRegisterContext`, `dnsapi!InvokeCallback@RegisterContext`, `ncbservice!CopyDnsRegistrationData@SharedSocket`
+- **Signature:** `void* CBNT_WINAPI DnsServiceCopyInstance(void* pOrig)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pOrig` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_INSTANCE structure that is to be copied. |
+
+- **Returns:** A pointer to a newly allocated DNS_SERVICE_INSTANCE structure that's a copy of pOrig. Your application is responsible for freeing the associated memory by calling DnsServiceFreeInstance.
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceCopyInstance(nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceDeRegister`
+
+**Kind:** `Function` | **Ordinal:** `211` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsservicederegister)
+
+Used to remove a registered service.
+
+- **Direct Callees:** `dnsapi!WPP_SF_SSddll`, `dnsapi!WPP_SF_`, `dnsapi!svcRegDeregUnicast`, `dnsapi!svcRegDeregMulticast`, `dnsapi!WPP_SF_d`
+- **Callers (3 across corpus):** `doclient!_Deregister@CDnsRegistrar`, `wifidisplay!StopInfraCastListener@CMiracastSinkSessionMgr`, `windows.networking!DeRegisterAndDeAllocateDnsServiceInstance@DnsHel`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsServiceDeRegister(void* pRequest, void* pCancel)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRequest` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_REGISTER_REQUEST structure that was used to register the service. |
+| 1 | `pCancel` | `void*` | `in` | `8/4B` | Must be nullptr. |
+
+- **Returns:** If successful, returns DNS_REQUEST_PENDING; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceDeRegister(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceFreeInstance`
+
+**Kind:** `Function` | **Ordinal:** `212` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsservicefreeinstance)
+
+Used to free the resources associated with a DNS_SERVICE_INSTANCE structure.
+
+- **Direct Callees:** `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (15 across corpus):** `dafdnssd!ProcessServiceInstancesFromPTR@CDnsSdQuery`, `dafdnssd!ResolveQueryCallback@CDnsSdQuery`, `dnsapi!1McastRegisterContext`, `dnsapi!1RegisterContext`, `doclient!1CDnsRegistrar`, `doclient!_OnComplete@CDnsRegistrar`
+- **Signature:** `void CBNT_WINAPI DnsServiceFreeInstance(void* pInstance)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pInstance` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_INSTANCE structure that is to be freed. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsServiceFreeInstance(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsServiceRegister`
+
+**Kind:** `Function` | **Ordinal:** `213` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsserviceregister)
+
+Used to register a discoverable service on this device.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_S`, `iphlpapi!GetIfEntry2Ex`, `dnsapi!MDns_IsInterfaceEligible`, `dnsapi!WPP_SF_SSddll`, `dnsapi!WPP_SF_`, `dnsapi!svcRegDeregUnicast`, `dnsapi!IsServiceNameLocal`, `dnsapi!svcRegDeregMulticast`, `dnsapi!WPP_SF_d`
+- **Callers (4 across corpus):** `doclient!_Register@CDnsRegistrar`, `ncbservice!DnsServiceDeregistration@SharedSocket`, `wifidisplay!PublishDnsSdService@CMiracastSinkSessionMgr`, `windows.networking.servicediscovery.dnssd!sub_18000D3F0`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsServiceRegister(void* pRequest, void* pCancel)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRequest` | `void*` | `in` | `8/4B` | A pointer to a DNS_SERVICE_REGISTER_REQUEST structure that contains information about the service to be registered. |
+| 1 | `pCancel` | `void*` | `in, opt` | `8/4B` | An optional (it can be nullptr) pointer to a DNS_SERVICE_CANCEL structure that can be used to cancel a pending asynchronous registration operation. If not nullptr, then this handle must remain valid until the registration is canceled. |
+
+- **Returns:** If successful, returns DNS_REQUEST_PENDING; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceRegister(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceRegisterCancel`
+
+**Kind:** `Function` | **Ordinal:** `214` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsserviceregistercancel)
+
+Used to cancel a pending registration operation.
+
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_S`
+- **Callers (1 across corpus):** `windows.networking!DnsServiceInstanceDeRegistrationCallback@DnsHelp`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsServiceRegisterCancel(void* pCancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_CANCEL structure that was passed to the DnsServiceRegister call that is to be cancelled. |
+
+- **Returns:** If successful, returns ERROR_SUCCESS. Returns ERROR_CANCELLED if the operation was already cancelled, or ERROR_INVALID_PARAMETER if the handle is invalid.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_CANCELLED`, `ERROR_INVALID_PARAMETER`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceRegisterCancel(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceResolve`
+
+**Kind:** `Function` | **Ordinal:** `215` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsserviceresolve)
+
+Used to obtain more information about a service advertised on the local network.
+
+- **Direct Callees:** `dnsapi!IsServiceNameLocal`, `dnsapi!StartMulticastQueries@ResolveContext`, `dnsapi!StartDnsQueries@ResolveContext`, `dnsapi!WPP_SF_S`, `dnsapi!WPP_SF_Dd`, `dnsapi!WPP_SF_d`
+- **Callers (2 across corpus):** `dafdnssd!BrowseBeforeResolveCallback@CDnsSdQuery`, `dafdnssd!ThreadWork@CDnsSdQuery`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsServiceResolve(void* pRequest, void* pCancel)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRequest` | `void*` | `in` | `8/4B` | A pointer to a DNS_SERVICE_RESOLVE_REQUEST structure that contains the resolve request information. |
+| 1 | `pCancel` | `void*` | `in` | `8/4B` | A pointer to a DNS_SERVICE_CANCEL structure that can be used to cancel a pending asynchronous resolve operation. This handle must remain valid until the query is canceled. |
+
+- **Returns:** If successful, returns DNS_REQUEST_PENDING; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceResolve(nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsServiceResolveCancel`
+
+**Kind:** `Function` | **Ordinal:** `216` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsserviceresolvecancel)
+
+Used to cancel a running DNS-SD resolve query.
+
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_S`
+- **Callers (1 across corpus):** `dafdnssd!EndQuery@CDnsSdQuery`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsServiceResolveCancel(void* pCancelHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pCancelHandle` | `void*` | `in` | `8/4B` | A pointer to the DNS_SERVICE_CANCEL structure that was passed to the DnsServiceResolve call that is to be cancelled. |
+
+- **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_CANCELLED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceResolveCancel(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetApplicationSettings`
+
+**Kind:** `Function` | **Ordinal:** `217` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Updates or configures application settings; delegates to `dnsapi!TraceCustomServers`, `dnsapi!ValidateCustomServers`, `dnsapi!CopyCustomServers`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+
+- **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
+- **Direct Callees:** `dnsapi!WPP_SF_dqq`, `dnsapi!TraceCustomServers`, `dnsapi!ValidateCustomServers`, `dnsapi!WPP_SF_Di`, `dnsapi!WPP_SF_Dd`, `dnsapi!CopyCustomServers`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `dnsapi!WPP_SF_d`, `dnsapi!DnsFreeCustomServers`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsSetApplicationSettings(std::int32_t arg1, const wchar_t* mem, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `mem` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying mem. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetApplicationSettings(0, L"", 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetConfigDword`
+
+**Kind:** `Function` | **Ordinal:** `218` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsSetConfigValue` (updates or configures config value; delegates to `dnsapi!GetConfigToRegistryMapping`, `dnsapi!Reg_SetValue`, `dnsapi!DnsNotifyResolverEx`).
+
+- **Direct Callees:** `dnsapi!DnsSetConfigValue`
+- **Callers (9 across corpus):** `mprddm!sub_1800515A4`, `rascustom!ApplyIpv4Settings@NicHelper`, `rascustom!ApplyIpv6Settings@NicHelper`, `rasppp!IpcpProjectionNotification`, `rasppp!Ipv6cpActivateRoute`, `tcpipcfg!HrSaveTcpipRegistry@CTcpipcfg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsSetConfigDword(std::int32_t arg1, const wchar_t* addressString, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `addressString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying address string. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetConfigDword(0, L"", 0);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetConfigValue`
+
+**Kind:** `Function` | **Ordinal:** `219` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Updates or configures config value; delegates to `dnsapi!GetConfigToRegistryMapping`, `dnsapi!Reg_SetValue`, `dnsapi!DnsNotifyResolverEx`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Sdd`, `dnsapi!GetConfigToRegistryMapping`, `dnsapi!Reg_SetValue`, `dnsapi!DnsNotifyResolverEx`
+- **Callers (1 across corpus):** `dnsapi!DnsSetConfigDword`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsSetConfigValue(std::int32_t arg1, const wchar_t* addressString, std::uint32_t dwType, std::uint8_t* data, std::uint32_t cbData)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `addressString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying address string. |
+| 2 | `dwType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+| 3 | `data` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing data storage. |
+| 4 | `cbData` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of data. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetConfigValue(0, L"", 0U, nullptr, 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetInterfaceSettings`
+
+**Kind:** `Function` | **Ordinal:** `220` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Updates or configures interface settings; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`
+- **Callers (1 across corpus):** `iphlpapi!SetInterfaceDnsSettings`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetInterfaceSettings(GUID interfaceGuid, const void* settings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `interfaceGuid` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `interface guid`, 16 bytes). |
+| 1 | `settings` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying settings input data. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetInterfaceSettings(GUID{}, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetNrptRule`
+
+**Kind:** `RetiredStub` | **Ordinal:** `221` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsSetNrptRule` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsSetNrptRule(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetNrptRule(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetNrptRules`
+
+**Kind:** `Function` | **Ordinal:** `222` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Updates or configures nrpt rules; delegates to `dnsapi!Dns_SetNrptRulesPrivate`, `dnsapi!Dns_CheckNrptRuleIntegrity`, `dnsapi!Dns_Allocate`, `dnsapi!CopyNrptRule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_dqql`, `dnsapi!Dns_SetNrptRulesPrivate`, `dnsapi!WPP_SF_d`, `dnsapi!Dns_CheckNrptRuleIntegrity`, `dnsapi!Dns_Allocate`, `dnsapi!CopyNrptRule`, `dnsapi!PrepareNrptRuleForRpc`, `dnsapi!DnsSetNrptRulesRpc`, `dnsapi!DnsFreeNrptRule`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (5 across corpus):** `dnsrslvr!R_DnsSetNrptRules`, `firewallapi!RasAddNrptRulesEx`, `mpssvc!RasAddNrptRulesEx`, `rascustom!RasAddNrptRulesEx`, `rasmans!RasAddNrptRulesEx`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsSetNrptRules(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::uint32_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetNrptRules(0ULL, 0ULL, 0ULL, 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetQueryRetryTimeouts`
+
+**Kind:** `RetiredStub` | **Ordinal:** `223` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsSetQueryRetryTimeouts` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `24B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsSetQueryRetryTimeouts(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetQueryRetryTimeouts(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetSettings`
+
+**Kind:** `Function` | **Ordinal:** `224` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Updates or configures settings; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (1 across corpus):** `iphlpapi!SetDnsSettings`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetSettings(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetSettings(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetWellKnownServerProperty`
+
+**Kind:** `Function` | **Ordinal:** `225` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Updates or configures well known server property; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (2 across corpus):** `nshdnsclient!ApplyDohEncryption`, `nshdnsclient!ApplyDotEncryption`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetWellKnownServerProperty(std::uintptr_t arg1, std::int32_t arg2, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetWellKnownServerProperty(0ULL, 0, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSetZtSettings`
+
+**Kind:** `Function` | **Ordinal:** `226` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Updates or configures zt settings; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`.
+
+- **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
+- **Callers (14 across corpus):** `dnsclientcsp!ConfigManagerNotification@ZtDnsCSP`, `nshdnsclient!DeleteZtExceptionsJson`, `nshdnsclient!NshZtdnsAddException`, `nshdnsclient!NshZtdnsAddTrustedServer`, `nshdnsclient!NshZtdnsDeleteClientCertConfig`, `nshdnsclient!NshZtdnsDeleteException`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsSetZtSettings(std::uint64_t flags, const void* settings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 1 | `settings` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying settings input data. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSetZtSettings(0ULL, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsSplitDotHost`
+
+**Kind:** `RetiredStub` | **Ordinal:** `227` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsSplitDotHost` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsSplitDotHost(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsSplitDotHost(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsStartMulticastQuery`
+
+**Kind:** `Function` | **Ordinal:** `228` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsstartmulticastquery)
+
+Used to register a discoverable service on this device.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!CopyMdnsQueryRequestToRpcQueryRequest`, `dnsapi!Dns_Allocate`, `dnsapi!DnsPinModule`, `dnsapi!DnsStartMdnsQuery`, `dnsapi!AddMDnsMQueryEntry`, `dnsapi!CopyMdnsRpcQueryHandleToQueryHandle`, `dnsapi!WPP_SF_Dd`, `dnsapi!2@YAPEAX_K@Z`, `dnsapi!Initialize@WnfParams`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`
+- **Callers (6 across corpus):** `dnsapi!StartMulticastAddressQueries@ResolveContext`, `dnsapi!StartMulticastQueries@ResolveContext`, `dnsapi!DnsServiceBrowse`, `dnsapi!Dns_RegisterLocal`, `dnsapi!Query_MDNS`, `dnsapi!Query_MDNSStartSerialDual`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsStartMulticastQuery(void* pQueryRequest, void* pHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pQueryRequest` | `void*` | `in` | `8/4B` | A pointer to an MDNS_QUERY_REQUEST structure that contains information about the query to be performed. |
+| 1 | `pHandle` | `void*` | `in` | `8/4B` | A pointer to an MDNS_QUERY_HANDLE structure that will be populated with the necessary data. This structure is to be passed later to DnsStopMulticastQuery to stop the query. |
+
+- **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsStartMulticastQuery(nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsStatusString`
+
+**Kind:** `Function` | **Ordinal:** `229` | **CC:** `fastcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Status String`; invoked by `netid!sub_180013720`.
+
+- **Callers (1 across corpus):** `netid!sub_180013720`
+- **Signature:** `std::uintptr_t CBNT_FASTCALL DnsStatusString(std::int32_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsStatusString(0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsStopMulticastQuery`
+
+**Kind:** `Function` | **Ordinal:** `230` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsstopmulticastquery)
+
+Used to stop a running DnsStartMulticastQuery operation.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!RemoveMDnsMQueryEntry`, `dnsapi!CopyMdnsQueryHandleToRpcQueryHandle`, `dnsapi!DnsStopMdnsQuery`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`, `dnsapi!_GWnfParams`, `dnsapi!WPP_SF_`, `rpcrt4!RpcSmDestroyClientContext`, `ntdll!RtlNtStatusToDosError`, `dnsapi!WPP_SF_d`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtSubscribeWnfStateChange`, `NtTraceEvent`, `NtUnsubscribeWnfStateChange`
+- **Callers (7 across corpus):** `dnsapi!CancelQuery@BrowseContext`, `dnsapi!CancelQuery@ResolveContext`, `dnsapi!DnsStartMulticastQuery`, `dnsapi!Dns_RegisterLocal`, `dnsapi!Query_MDNSComplete`, `dnsapi!Query_MDNSStartSerialDual`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsStopMulticastQuery(void* pHandle)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pHandle` | `void*` | `in` | `8/4B` | A pointer to the MDNS_QUERY_HANDLE structure that was passed to the DnsStartMulticastQuery call that is to be stopped. |
+
+- **Returns:** If successful, returns ERROR_SUCCESS; otherwise, returns the appropriate DNS-specific error code as defined in Winerror.h. For extended error information, call GetLastError.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_WRITE_PROTECT`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsStopMulticastQuery(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsStringCopyAllocateEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `231` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsStringCopyAllocateEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsStringCopyAllocateEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsStringCopyAllocateEx(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsStringToAddress`
+
+**Kind:** `Function` | **Ordinal:** `232` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns String To Address`; delegates to `dnsapi!Dns_StringToAddressEx`; invoked by `mswsock!Rnr_GetHostByAddr`.
+
+- **Direct Callees:** `dnsapi!Dns_StringToAddressEx`
+- **Callers (1 across corpus):** `mswsock!Rnr_GetHostByAddr`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsStringToAddress(std::uint32_t* terminator, std::int32_t* arg2, const wchar_t* addressString, std::int32_t* arg4, std::int32_t arg5, std::int32_t arg6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `terminator` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing terminator storage. |
+| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
+| 2 | `addressString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying address string. |
+| 3 | `arg4` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg4 storage. |
+| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t terminatorVal{};
+std::int32_t arg2Val{};
+std::int32_t arg4Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsStringToAddress(&terminatorVal, &arg2Val, L"", &arg4Val, 0, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsTraceServerConfig`
+
+**Kind:** `Function` | **Ordinal:** `233` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Records trace telemetry for server config; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+
+- **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qlD`, `dnsapi!NetInfo_Get`, `dnsapi!DNSETW_TRACE_SERVER_CONFIG`, `ntdll!RtlAcquireSRWLockExclusive`, `dnsapi!DnsCheckServerConfig`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`
+- **Callers (5 across corpus):** `dnsapi!McGenControlCallbackV2`, `dnsrslvr!GrabNetworkInfo`, `dnsrslvr!GrabZtProbeNetworkInfo`, `dnsrslvr!Reg_DoRegisterAdapter`, `dnsrslvr!ResolverInitialize`
+- **Signature:** `void CBNT_WINAPI DnsTraceServerConfig(void** arg1, std::int32_t arg2, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+    void* arg1Out = nullptr;
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsTraceServerConfig(&arg1Out, 0, 0); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsUnicodeToUtf8`
+
+**Kind:** `RetiredStub` | **Ordinal:** `234` | **CC:** `fastcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsUnicodeToUtf8` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL DnsUnicodeToUtf8(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsUnicodeToUtf8(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsUpdate`
+
+**Kind:** `RetiredStub` | **Ordinal:** `235` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsUpdate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsUpdate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdate(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsUpdateCaptivePortalPresence`
+
+**Kind:** `Function` | **Ordinal:** `236` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Updates captive portal presence; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+
+- **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
+- **Direct Callees:** `dnsapi!WPP_SF_d`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`
+- **Callers (1 across corpus):** `dnsrslvr!R_ResolverSimpleOp`
+- **Signature:** `void CBNT_WINAPI DnsUpdateCaptivePortalPresence(std::uint32_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateCaptivePortalPresence(0U); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!DnsUpdateMachinePresence`
+
+**Kind:** `Function` | **Ordinal:** `237` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Updates machine presence; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+
+- **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `nsi!NsiAllocateAndGetTable`, `dnsapi!WPP_SF_d`, `dnsapi!IsInterfaceConnected`, `dnsapi!IsInterfaceVirtual`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`
+- **Callers (4 across corpus):** `dnsapi!Query_InProcess`, `dnsrslvr!HandleConfigChange`, `dnsrslvr!HandleInterfaceChangeNotification`, `dnsrslvr!R_ResolverSimpleOp`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsUpdateMachinePresence()`
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateMachinePresence();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsUpdateTest_A`
+
+**Kind:** `Function` | **Ordinal:** `238` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Updates test a; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_StringCopyAllocate_New`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_s`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_StringCopyAllocate_New`, `dnsapi!DnsUpdateTest_W`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsUpdateTest_A(HANDLE arg1, const char* multiByteStr, std::int32_t arg3, std::uint32_t* pExtra)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target arg1. |
+| 1 | `multiByteStr` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying multi byte str. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint32_t pExtraVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateTest_A(nullptr, "", 0, &pExtraVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsUpdateTest_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `239` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Updates test utf8; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_StringCopyAllocate_New`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_s`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_StringCopyAllocate_New`, `dnsapi!DnsUpdateTest_W`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsUpdateTest_UTF8(HANDLE arg1, const char* multiByteStr, std::int32_t arg3, std::uint32_t* pExtra)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target arg1. |
+| 1 | `multiByteStr` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying multi byte str. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint32_t pExtraVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateTest_UTF8(nullptr, "", 0, &pExtraVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsUpdateTest_W`
+
+**Kind:** `Function` | **Ordinal:** `240` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Updates test w; delegates to `ucrtbase!memset`, `dnsapi!Update_Rpc`, `dnsapi!Update_Private`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_S`, `dnsapi!Update_Rpc`, `dnsapi!Update_Private`, `dnsapi!WPP_SF_d`
+- **Callers (2 across corpus):** `dnsapi!DnsUpdateTest_A`, `dnsapi!DnsUpdateTest_UTF8`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsUpdateTest_W(HANDLE arg1, const wchar_t* arg2, std::int32_t arg3, std::uint32_t* pExtra)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target arg1. |
+| 1 | `arg2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t pExtraVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsUpdateTest_W(nullptr, L"", 0, &pExtraVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsUtf8ToUnicode`
+
+**Kind:** `RetiredStub` | **Ordinal:** `241` | **CC:** `fastcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsUtf8ToUnicode` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL DnsUtf8ToUnicode(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsUtf8ToUnicode(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateNameOrIp_TempW`
+
+**Kind:** `RetiredStub` | **Ordinal:** `242` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsValidateNameOrIp_TempW` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsValidateNameOrIp_TempW(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateNameOrIp_TempW(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateName_A`
+
+**Kind:** `Function` | **Ordinal:** `243` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsvalidatename_a)
+
+The DnsValidateName function validates the status of a specified DNS name. Like many DNS functions, the DnsValidateName function type is implemented in multiple forms to facilitate different character encoding.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_StringCopy`, `dnsapi!DnsValidateName_W`, `dnsapi!Dns_ValidateName_UTF8`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (1 across corpus):** `msdtctm!getTmId@CImpTipConnection`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsValidateName_A(const char* pszName, std::uint32_t format)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszName` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the DNS name to be examined. |
+| 1 | `format` | `std::uint32_t` | `in` | `4/4B` | A DNS_NAME_FORMAT value that specifies the format of the name to be examined. |
+
+- **Returns:** The DnsValidateName function has the following possible return values:
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateName_A("", 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateName_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `244` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsvalidatename_utf8)
+
+The DnsValidateName function validates the status of a specified DNS name. Like many DNS functions, the DnsValidateName function type is implemented in multiple forms to facilitate different character encoding.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_StringCopy`, `dnsapi!DnsValidateName_W`, `dnsapi!Dns_ValidateName_UTF8`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (3 across corpus):** `iphlpapi!ParseNetworkString`, `netlogon!NlDnsInitialize`, `netlogon!NlSetSiteName`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsValidateName_UTF8(const char* pszName, std::uint32_t format)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszName` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the DNS name to be examined. |
+| 1 | `format` | `std::uint32_t` | `in` | `4/4B` | A DNS_NAME_FORMAT value that specifies the format of the name to be examined. |
+
+- **Returns:** The DnsValidateName function has the following possible return values:
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateName_UTF8("", 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateName_W`
+
+**Kind:** `Function` | **Ordinal:** `245` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsvalidatename_w)
+
+The DnsValidateName function validates the status of a specified DNS name. Like many DNS functions, the DnsValidateName function type is implemented in multiple forms to facilitate different character encoding.
+
+- **Synchronization / Locks:** `InitOnce`
+- **Direct Callees:** `kernelbase!InitOnceExecuteOnce`, `dnsapi!Reg_GetDword`, `dnsapi!Dns_ValidateName_W`, `dnsapi!Dns_GetTldForNameW`, `dnsapi!ValidateQueryTld`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (55 across corpus):** `bfe!BfeIPsecTunnelEndPointsValidate`, `bfe!BfeIkeExtKerberosAuthenticationValidate`, `clusapi!s_GetDCFlags@ClusterADLdap`, `credui!CredpValidateDnsString`, `dnsapi!BuildServerArrayAndList`, `dnsapi!DnsDisableIdnEncoding`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsValidateName_W(const wchar_t* pszName, std::uint32_t format)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that represents the DNS name to be examined. |
+| 1 | `format` | `std::uint32_t` | `in` | `4/4B` | A DNS_NAME_FORMAT value that specifies the format of the name to be examined. |
+
+- **Returns:** The DnsValidateName function has the following possible return values:
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `DNS_ERROR_NUMERIC_NAME`, `DNS_ERROR_NON_RFC_NAME`, `DNS_ERROR_INVALID_NAME_CHAR`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateName_W(L"", 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateServerArray_A`
+
+**Kind:** `Function` | **Ordinal:** `246` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Validates server array a; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_Allocate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!Dns_StringCopyU`, `dnsapi!DnsValidateServerArray_W`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServerArray_A(std::uintptr_t arg1, const wchar_t* wideCharStr, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_REQUIREMENTS_CHANGED`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ALERTED`, `STATUS_REPARSE`, `STATUS_DATA_OVERWRITTEN`, `STATUS_ABANDONED`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_PROCESS_CLONED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateServerArray_A(0ULL, L"", 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateServerArray_W`
+
+**Kind:** `Function` | **Ordinal:** `247` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Wrapper in `dnsapi.dll` around `dnsapi!DnsValidateServer_W` (validates server w; delegates to `ucrtbase!memset`, `kernelbase!GetTickCount`, `dnsapi!Query_Shim`, `dnsapi!DnsFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`).
+
+- **Direct Callees:** `dnsapi!DnsValidateServer_W`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsapi!DnsValidateServerArray_A`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServerArray_W(std::uintptr_t arg1, const wchar_t* addressString, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `addressString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying address string. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_REQUIREMENTS_CHANGED`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ALERTED`, `STATUS_REPARSE`, `STATUS_DATA_OVERWRITTEN`, `STATUS_ABANDONED`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_PROCESS_CLONED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateServerArray_W(0ULL, L"", 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateServerStatus`
+
+**Kind:** `Function` | **Ordinal:** `248` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnsvalidateserverstatus)
+
+The DnsValidateServerStatus function validates an IP address as a suitable DNS server.
+
+- **Direct Callees:** `ucrtbase!memset`, `ucrtbase!memmove`, `dnsapi!DnsValidateServer_W`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsValidateServerStatus(void* server, const wchar_t* queryName, std::uint32_t* serverStatus)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `server` | `void*` | `in` | `8/4B` | A pointer to a SOCKADDR that contains the DNS server IPv4 or IPv6 address to be examined. |
+| 1 | `queryName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a Unicode string that represents the fully qualified domain name (FQDN) of the owner of the record set that is queried. |
+| 2 | `serverStatus` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a DWORD that represents the query validation status. |
+
+- **Returns:** The DnsValidateServerStatus function has the following possible return values:
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_REQUIREMENTS_CHANGED`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ALERTED`, `STATUS_REPARSE`, `STATUS_DATA_OVERWRITTEN`, `STATUS_ABANDONED`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_PROCESS_CLONED`
+```cpp
+std::uint32_t serverStatusVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateServerStatus(nullptr, L"", &serverStatusVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateServer_A`
+
+**Kind:** `Function` | **Ordinal:** `249` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Validates server a; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_Allocate`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_Allocate`, `dnsapi!Dns_StringCopyU`, `dnsapi!DnsValidateServer_W`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServer_A(std::uintptr_t arg1, const wchar_t* wideCharStr, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `wideCharStr` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide char str. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_NAME`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_REQUIREMENTS_CHANGED`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ALERTED`, `STATUS_REPARSE`, `STATUS_DATA_OVERWRITTEN`, `STATUS_ABANDONED`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_PROCESS_CLONED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateServer_A(0ULL, L"", 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateServer_W`
+
+**Kind:** `Function` | **Ordinal:** `250` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Validates server w; delegates to `ucrtbase!memset`, `kernelbase!GetTickCount`, `dnsapi!Query_Shim`, `dnsapi!DnsFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ucrtbase!memset`, `kernelbase!GetTickCount`, `dnsapi!Query_Shim`, `dnsapi!DnsFree`, `dnsapi!McTemplateU0qbr0_EtwEventWriteTransfer`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (4 across corpus):** `dnsapi!DnsValidateServerArray_W`, `dnsapi!DnsValidateServerStatus`, `dnsapi!DnsValidateServer_A`, `nshdnsclient!ValidateDnsServer`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsValidateServer_W(std::uintptr_t arg1, const wchar_t* addressString, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `addressString` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying address string. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_RESOURCE_REQUIREMENTS_CHANGED`, `STATUS_RESOURCEMANAGER_READ_ONLY`, `STATUS_ALERTED`, `STATUS_REPARSE`, `STATUS_DATA_OVERWRITTEN`, `STATUS_ABANDONED`, `STATUS_INTERRUPT_STILL_CONNECTED`, `STATUS_PROCESS_CLONED`, `STATUS_VALID_CATALOG_HASH`, `STATUS_RING_PREVIOUSLY_FULL`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateServer_W(0ULL, L"", 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsValidateUtf8Byte`
+
+**Kind:** `RetiredStub` | **Ordinal:** `251` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsValidateUtf8Byte` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsValidateUtf8Byte(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsValidateUtf8Byte(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsWriteQuestionToBuffer_UTF8`
+
+**Kind:** `Function` | **Ordinal:** `252` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8)
+
+The DnsWriteQuestionToBuffer function type creates a DNS query message and stores it in a DNS_MESSAGE_BUFFER structure.
+
+- **Direct Callees:** `dnsapi!Packet_WriteDottedNameToPacket`, `ws2_32!inline_ntohs`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsWriteQuestionToBuffer_UTF8(void* pDnsBuffer, std::uint32_t* pdwBufferSize, const char* pszName, std::uint16_t wType, std::uint16_t xid, std::int32_t fRecursionDesired)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pDnsBuffer` | `void*` | `inout` | `8/4B` | A pointer to a DNS_MESSAGE_BUFFER structure that contains a DNS query message stored in a buffer. |
+| 1 | `pdwBufferSize` | `std::uint32_t*` | `inout` | `8/4B` | The size, in bytes, of the buffer allocated to store pDnsBuffer . If the buffer size is insufficient to contain the message, FALSE is returned and pdwBufferSize contains the minimum required buffer size. |
+| 2 | `pszName` | `const char*` | `in` | `8/4B` | A pointer to a string that represents the name of the owner of the record set being queried. |
+| 3 | `wType` | `std::uint16_t` | `in` | `2/2B` | A value that represents the RR DNS Record Type . wType determines the format of Data . For example, if the value of wType is DNS_TYPE_A , the data type of Data is DNS_A_DATA . |
+| 4 | `xid` | `std::uint16_t` | `in` | `2/2B` | A value that specifies the unique DNS query identifier. |
+| 5 | `fRecursionDesired` | `std::int32_t` | `in` | `4/4B` | A BOOL that specifies whether recursive name query should be used by the DNS name server. Set to TRUE to request recursive name query, FALSE to request iterative name query. |
+
+- **Returns:** Returns TRUE upon successful execution, otherwise FALSE .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t pdwBufferSizeVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteQuestionToBuffer_UTF8(nullptr, &pdwBufferSizeVal, "", 0U, 0U, 0);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsWriteQuestionToBuffer_W`
+
+**Kind:** `Function` | **Ordinal:** `253` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w)
+
+The DnsWriteQuestionToBuffer function type creates a DNS query message and stores it in a DNS_MESSAGE_BUFFER structure.
+
+- **Direct Callees:** `dnsapi!Packet_WriteDottedNameToPacket`, `ws2_32!inline_ntohs`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsWriteQuestionToBuffer_W(void* pDnsBuffer, std::uint32_t* pdwBufferSize, const wchar_t* pszName, std::uint16_t wType, std::uint16_t xid, std::int32_t fRecursionDesired)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pDnsBuffer` | `void*` | `inout` | `8/4B` | A pointer to a DNS_MESSAGE_BUFFER structure that contains a DNS query message stored in a buffer. |
+| 1 | `pdwBufferSize` | `std::uint32_t*` | `inout` | `8/4B` | The size, in bytes, of the buffer allocated to store pDnsBuffer . If the buffer size is insufficient to contain the message, FALSE is returned and pdwBufferSize contains the minimum required buffer size. |
+| 2 | `pszName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that represents the name of the owner of the record set being queried. |
+| 3 | `wType` | `std::uint16_t` | `in` | `2/2B` | A value that represents the RR DNS Record Type . wType determines the format of Data . For example, if the value of wType is DNS_TYPE_A , the data type of Data is DNS_A_DATA . |
+| 4 | `xid` | `std::uint16_t` | `in` | `2/2B` | A value that specifies the unique DNS query identifier. |
+| 5 | `fRecursionDesired` | `std::int32_t` | `in` | `4/4B` | A BOOL that specifies whether recursive name query should be used by the DNS name server. Set to TRUE to request recursive name query, FALSE to request iterative name query. |
+
+- **Returns:** Returns TRUE upon successful execution, otherwise FALSE .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t pdwBufferSizeVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteQuestionToBuffer_W(nullptr, &pdwBufferSizeVal, L"", 0U, 0U, 0);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsWriteReverseNameStringForIpAddress`
+
+**Kind:** `RetiredStub` | **Ordinal:** `254` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!DnsWriteReverseNameStringForIpAddress` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI DnsWriteReverseNameStringForIpAddress(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteReverseNameStringForIpAddress(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsWriteReverseNameStringForIpAddressW`
+
+**Kind:** `Function` | **Ordinal:** `255` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Writes reverse name string for ip address w; delegates to `dnsapi!Dns_Ip4AddressToReverseName_W`.
+
+- **Direct Callees:** `dnsapi!Dns_Ip4AddressToReverseName_W`
+- **Callers (2 across corpus):** `iphlpsvc!Dns64RequestNAorPtrIssue`, `mswsock!Rnr_GetHostByAddr`
+- **Signature:** `wchar_t* CBNT_WINAPI DnsWriteReverseNameStringForIpAddressW(wchar_t* dstBuf, std::uint32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dstBuf` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dst buf. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+
+- **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t dstBufBuf[64]{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsWriteReverseNameStringForIpAddressW(dstBufBuf, 0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsZtHelperGetSettings`
+
+**Kind:** `Function` | **Ordinal:** `256` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Zt Helper Get Settings`; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`; invoked by `dnsrslvr!ZtInitZtdnsSettings`.
+
+- **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
+- **Callers (1 across corpus):** `dnsrslvr!ZtInitZtdnsSettings`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsZtHelperGetSettings(std::uint32_t version, std::uint64_t flags, std::uint32_t settingType, void* buffer, void* outSettings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `version` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying version. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `settingType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying setting type. |
+| 3 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
+| 4 | `outSettings` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving out settings on output. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsZtHelperGetSettings(0U, 0ULL, 0U, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsZtHelperProcessClientCerts`
+
+**Kind:** `Function` | **Ordinal:** `257` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Zt Helper Process Client Certs`; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`; invoked by `dnsrslvr!ZtCertUpdateAclIfNeeded`.
+
+- **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
+- **Callers (1 across corpus):** `dnsrslvr!ZtCertUpdateAclIfNeeded`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsZtHelperProcessClientCerts(std::uint32_t arg1, std::uintptr_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsZtHelperProcessClientCerts(0U, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsZtHelperPromoteConfig`
+
+**Kind:** `Function` | **Ordinal:** `258` | **CC:** `stdcall` | **Min Build:** `26340`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Zt Helper Promote Config`; delegates to `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`; invoked by `dnsrslvr!ZtProbeThread`, `dnsrslvr!ZtNotifySettingsChange`, `dnsrslvr!ZtNotifySettingsChange_Old`.
+
+- **Direct Callees:** `dnsapi!GetZtHelperRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindZtHelperRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseZtHelperRpcBindingHandle`
+- **Callers (3 across corpus):** `dnsrslvr!ZtProbeThread`, `dnsrslvr!ZtNotifySettingsChange`, `dnsrslvr!ZtNotifySettingsChange_Old`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DnsZtHelperPromoteConfig(std::uintptr_t param, std::uint32_t* outValue)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDnsZtHelperPromoteConfig(0ULL, &outValueVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!DnsZtNotifyDnscache`
+
+**Kind:** `Function` | **Ordinal:** `259` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Zt Notify Dnscache`; delegates to `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!TraceRpcException`; invoked by `zthelper!ZtNotifyDnscache`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_dqq`, `dnsapi!GetDnsRpcBindingHandleRef`, `dnsapi!ReleaseAndRebindDnsRpcGlobalBindingHandle`, `rpcrt4!NdrClientCall3`, `dnsapi!WPP_SF_d`, `dnsapi!TraceRpcException`, `dnsapi!ReleaseDnsRpcBindingHandle`
+- **Callers (1 across corpus):** `zthelper!ZtNotifyDnscache`
+- **Signature:** `std::uint32_t CBNT_WINAPI DnsZtNotifyDnscache(std::uintptr_t arg1, const wchar_t* arg2, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDnsZtNotifyDnscache(0ULL, L"", 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_AddRecordsToMessage`
+
+**Kind:** `RetiredStub` | **Ordinal:** `260` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_AddRecordsToMessage` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_AddRecordsToMessage(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_AddRecordsToMessage(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_AllocateMsgBuf`
+
+**Kind:** `RetiredStub` | **Ordinal:** `261` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_AllocateMsgBuf` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_AllocateMsgBuf(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_AllocateMsgBuf(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_BuildPacket`
+
+**Kind:** `Function` | **Ordinal:** `262` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Build Packet`; delegates to `dnsapi!Dns_BuildPacketInternal`; invoked by `iphlpsvc!Dns64TcpTransportRequestComplete`, `iphlpsvc!Dns64UdpTransportRequestComplete`, `ipnathlp!DnsProcessQueryMessage`.
+
+- **Direct Callees:** `dnsapi!Dns_BuildPacketInternal`
+- **Callers (3 across corpus):** `iphlpsvc!Dns64TcpTransportRequestComplete`, `iphlpsvc!Dns64UdpTransportRequestComplete`, `ipnathlp!DnsProcessQueryMessage`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Dns_BuildPacket(const wchar_t* src, std::int32_t arg2, char* pszName, std::uint16_t hostshort, void* mem, std::uint32_t arg6, std::uint32_t arg7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `src` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying src. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `pszName` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for name. |
+| 3 | `hostshort` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying hostshort. |
+| 4 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+| 5 | `arg6` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg6. |
+| 6 | `arg7` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg7. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+char pszNameBuf[64]{};
+const auto res = CbNt::Layers::DnsApi::InvokeDns_BuildPacket(L"", 0, pszNameBuf, 0U, nullptr, 0U, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CacheServiceCleanup`
+
+**Kind:** `Function` | **Ordinal:** `263` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Cache Service Cleanup`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`; invoked by `dnsrslvr!ResolverShutdown`.
+
+- **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsCleanupDdr`, `dnsapi!Release@UdpSocketsMap`, `dnsapi!DnsDestroySocketClosingWork`, `dnsapi!DnsCleanupDnsWinhttpSessionsMap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`, `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtTerminateProcess`, `NtTraceEvent`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsrslvr!ResolverShutdown`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Dns_CacheServiceCleanup()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEINPROGRESS`, `WSA_OPERATION_ABORTED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceCleanup();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CacheServiceInit`
+
+**Kind:** `Function` | **Ordinal:** `264` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Cache Service Init`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Dns_CacheServiceInit()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceInit();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CacheServiceInitEx`
+
+**Kind:** `Function` | **Ordinal:** `265` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Cache Service Init Ex`; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`; invoked by `dnsrslvr!InitDnsApi`.
+
+- **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!WPP_SF_dqd`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `kernelbase!CreateSemaphoreW`, `dnsapi!DnsCreateSocketClosingWork`, `ws2_32!WSAStartup`, `dnsapi!DnsInitDdr`
+- **Syscall Reach:** `NtOpenProcessToken`, `NtClose`, `NtOpenThreadToken`, `NtSetInformationThread`, `NtCreateSemaphore`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtTerminateProcess`
+- **Callers (1 across corpus):** `dnsrslvr!InitDnsApi`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_CacheServiceInitEx(std::int32_t arg1, void* ptrTypeRecord, std::size_t size)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `ptrTypeRecord` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing ptr type record storage. |
+| 2 | `size` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of size. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_ALREADY_EXISTS`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_ACCESS_DENIED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_GEN_FAILURE`, `WSASYSNOTREADY`, `WSAVERNOTSUPPORTED`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_QUOTA_EXCEEDED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceInitEx(0, nullptr, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CacheServiceStopIssued`
+
+**Kind:** `Function` | **Ordinal:** `266` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Cache Service Stop Issued`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!ResolverShutdown`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Callers (1 across corpus):** `dnsrslvr!ResolverShutdown`
+- **Signature:** `void CBNT_WINAPI Dns_CacheServiceStopIssued()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeDns_CacheServiceStopIssued(); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!Dns_CleanupWinsock`
+
+**Kind:** `Function` | **Ordinal:** `267` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Cleanup Winsock`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_CleanupWinsock()`
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CleanupWinsock();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CloseConnection`
+
+**Kind:** `RetiredStub` | **Ordinal:** `268` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CloseConnection` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_CloseConnection(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CloseConnection(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CloseSocket`
+
+**Kind:** `RetiredStub` | **Ordinal:** `269` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CloseSocket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_CloseSocket(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CloseSocket(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CreateMulticastSocket`
+
+**Kind:** `RetiredStub` | **Ordinal:** `270` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CreateMulticastSocket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_CreateMulticastSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CreateMulticastSocket(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CreateSocket`
+
+**Kind:** `RetiredStub` | **Ordinal:** `271` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CreateSocket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_CreateSocket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CreateSocket(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_CreateSocketEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `272` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_CreateSocketEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_CreateSocketEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_CreateSocketEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_ExtractRecordsFromMessage`
+
+**Kind:** `RetiredStub` | **Ordinal:** `273` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ExtractRecordsFromMessage` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_ExtractRecordsFromMessage(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_ExtractRecordsFromMessage(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_FindAuthoritativeZoneLib`
+
+**Kind:** `RetiredStub` | **Ordinal:** `274` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_FindAuthoritativeZoneLib` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_FindAuthoritativeZoneLib(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_FindAuthoritativeZoneLib(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_FreeMsgBuf`
+
+**Kind:** `Function` | **Ordinal:** `275` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Free Msg Buf`; delegates to `dnsapi!Packet_FreeMsgBuf`; invoked by `iphlpsvc!Dns64RequestFreeEx`, `iphlpsvc!Dns64UdpTransportRequestComplete`, `ipnathlp!DnsProcessQueryMessage`.
+
+- **Direct Callees:** `dnsapi!Packet_FreeMsgBuf`
+- **Callers (5 across corpus):** `iphlpsvc!Dns64RequestFreeEx`, `iphlpsvc!Dns64UdpTransportRequestComplete`, `ipnathlp!DnsProcessQueryMessage`, `mswsock!Rnr_DoDnsLookup`, `mswsock!SaBlob_Query`
+- **Signature:** `void CBNT_WINAPI Dns_FreeMsgBuf(char* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for mem. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    char memBuf[64]{};
+if (auto res = CbNt::Layers::DnsApi::InvokeDns_FreeMsgBuf(memBuf); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!Dns_GetRandomXid`
+
+**Kind:** `RetiredStub` | **Ordinal:** `276` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_GetRandomXid` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_GetRandomXid(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_GetRandomXid(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_InitializeMsgBuf`
+
+**Kind:** `RetiredStub` | **Ordinal:** `277` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_InitializeMsgBuf` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_InitializeMsgBuf(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_InitializeMsgBuf(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_InitializeMsgRemoteSockaddr`
+
+**Kind:** `RetiredStub` | **Ordinal:** `278` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_InitializeMsgRemoteSockaddr` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_InitializeMsgRemoteSockaddr(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_InitializeMsgRemoteSockaddr(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_InitializeWinsock`
+
+**Kind:** `Function` | **Ordinal:** `279` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Initialize Winsock`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Dns_InitializeWinsock()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_InitializeWinsock();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_OpenTcpConnectionAndSend`
+
+**Kind:** `RetiredStub` | **Ordinal:** `280` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_OpenTcpConnectionAndSend` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_OpenTcpConnectionAndSend(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_OpenTcpConnectionAndSend(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_ParseMessage`
+
+**Kind:** `Function` | **Ordinal:** `281` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Parse Message`; delegates to `dnsapi!Packet_ParseMessage`; invoked by `iphlpsvc!Dns64TcpTransportReceiveComplete`, `iphlpsvc!Dns64UdpTransportReceiveComplete`, `ipnathlp!DnsProcessQueryMessage`.
+
+- **Direct Callees:** `dnsapi!Packet_ParseMessage`
+- **Callers (3 across corpus):** `iphlpsvc!Dns64TcpTransportReceiveComplete`, `iphlpsvc!Dns64UdpTransportReceiveComplete`, `ipnathlp!DnsProcessQueryMessage`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_ParseMessage(std::int64_t* dst, std::uintptr_t mem, std::int32_t arg3, std::uint32_t arg4, std::int32_t arg5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dst` | `std::int64_t*` | `inout` | `8/4B` | Pointer (`std::int64_t*`) referencing dst storage. |
+| 1 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
+| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::int64_t dstVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeDns_ParseMessage(&dstVal, 0ULL, 0, 0U, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_ParsePacketRecord`
+
+**Kind:** `RetiredStub` | **Ordinal:** `282` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ParsePacketRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_ParsePacketRecord(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_ParsePacketRecord(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_PingAdapterServers`
+
+**Kind:** `RetiredStub` | **Ordinal:** `283` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_PingAdapterServers` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_PingAdapterServers(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_PingAdapterServers(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_ReadPacketName`
+
+**Kind:** `RetiredStub` | **Ordinal:** `284` | **CC:** `fastcall` | **x86 stack:** `28B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ReadPacketName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL Dns_ReadPacketName(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_ReadPacketName(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_ReadPacketNameAllocate`
+
+**Kind:** `RetiredStub` | **Ordinal:** `285` | **CC:** `fastcall` | **x86 stack:** `28B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ReadPacketNameAllocate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL Dns_ReadPacketNameAllocate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_ReadPacketNameAllocate(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_ReadRecordStructureFromPacket`
+
+**Kind:** `RetiredStub` | **Ordinal:** `286` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ReadRecordStructureFromPacket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_ReadRecordStructureFromPacket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_ReadRecordStructureFromPacket(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_RecvTcp`
+
+**Kind:** `Function` | **Ordinal:** `287` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Dns Recv Tcp`; delegates to `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsapi!Recv_ProcessTcpMessage`, `dnsapi!Send_AndRecvTcp`, `dnsrslvr!Mcast_Recv`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qPddd`, `ws2_32!select`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_d`, `dnsapi!Trace_LogRecvEvent`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (3 across corpus):** `dnsapi!Recv_ProcessTcpMessage`, `dnsapi!Send_AndRecvTcp`, `dnsrslvr!Mcast_Recv`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_RecvTcp(void* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_INVALID_PARAMETER`, `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAEFAULT`, `WSAENETDOWN`, `WSAEINVAL`, `WSAEINTR`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSA_IO_PENDING`, `WSAECONNABORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_RecvTcp(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_ResetNetworkInfo`
+
+**Kind:** `RetiredStub` | **Ordinal:** `288` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_ResetNetworkInfo` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_ResetNetworkInfo(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_ResetNetworkInfo(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SendAndRecvUdp`
+
+**Kind:** `RetiredStub` | **Ordinal:** `289` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SendAndRecvUdp` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_SendAndRecvUdp(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SendAndRecvUdp(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SendEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `290` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SendEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_SendEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SendEx(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SetRecordDatalength`
+
+**Kind:** `RetiredStub` | **Ordinal:** `291` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordDatalength` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordDatalength(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordDatalength(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SetRecordsScopeId`
+
+**Kind:** `RetiredStub` | **Ordinal:** `292` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordsScopeId` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordsScopeId(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordsScopeId(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SetRecordsSection`
+
+**Kind:** `RetiredStub` | **Ordinal:** `293` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordsSection` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordsSection(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordsSection(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SetRecordsTtl`
+
+**Kind:** `RetiredStub` | **Ordinal:** `294` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SetRecordsTtl` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Dns_SetRecordsTtl(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SetRecordsTtl(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SkipPacketName`
+
+**Kind:** `RetiredStub` | **Ordinal:** `295` | **CC:** `fastcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SkipPacketName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL Dns_SkipPacketName(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SkipPacketName(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_SkipToRecord`
+
+**Kind:** `RetiredStub` | **Ordinal:** `296` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_SkipToRecord` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_SkipToRecord(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_SkipToRecord(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_UpdateLib`
+
+**Kind:** `RetiredStub` | **Ordinal:** `297` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_UpdateLib` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_UpdateLib(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_UpdateLib(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_UpdateLibEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `298` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_UpdateLibEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_UpdateLibEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_UpdateLibEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_WriteDottedNameToPacket`
+
+**Kind:** `RetiredStub` | **Ordinal:** `299` | **CC:** `fastcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_WriteDottedNameToPacket` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_FASTCALL Dns_WriteDottedNameToPacket(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_WriteDottedNameToPacket(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_WriteQuestionToMessage`
+
+**Kind:** `RetiredStub` | **Ordinal:** `300` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_WriteQuestionToMessage` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_WriteQuestionToMessage(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_WriteQuestionToMessage(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Dns_WriteRecordStructureToPacketEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `301` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Dns_WriteRecordStructureToPacketEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Dns_WriteRecordStructureToPacketEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeDns_WriteRecordStructureToPacketEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!ExtraInfo_Init`
+
+**Kind:** `RetiredStub` | **Ordinal:** `302` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!ExtraInfo_Init` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI ExtraInfo_Init(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeExtraInfo_Init(0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Faz_AreServerListsInSameNameSpace`
+
+**Kind:** `Function` | **Ordinal:** `303` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Faz Are Server Lists In Same Name Space`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!areg_GetPreviousRegistrationInfo`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsAddrArray_IsIntersection`, `dnsapi!Faz_PrivateEx`, `dnsapi!Faz_CompareTwoAdaptersForSameNameSpace`, `dnsapi!NetInfo_Free`
+- **Callers (1 across corpus):** `dnsrslvr!areg_GetPreviousRegistrationInfo`
+- **Signature:** `std::int32_t CBNT_WINAPI Faz_AreServerListsInSameNameSpace(wchar_t* string2, void* serverListUnknownFormat, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `string2` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string2. |
+| 1 | `serverListUnknownFormat` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing server list unknown format storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t string2Buf[64]{};
+const auto res = CbNt::Layers::DnsApi::InvokeFaz_AreServerListsInSameNameSpace(string2Buf, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!FlushDnsPolicyUnreachableStatus`
+
+**Kind:** `Function` | **Ordinal:** `304` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Flushes dns policy unreachable status; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+
+- **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
+- **Direct Callees:** `dnsapi!WPP_SF_`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlAcquireSRWLockExclusive`, `dnsapi!FlushDnsPolicyUnreachableStatusUnlocked`, `ntdll!RtlReleaseSRWLockExclusive`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`
+- **Callers (2 across corpus):** `dnsrslvr!HandleConfigChange`, `dnsrslvr!Reg_DoRegisterAdapter`
+- **Signature:** `void CBNT_WINAPI FlushDnsPolicyUnreachableStatus()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeFlushDnsPolicyUnreachableStatus(); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!GetCurrentTimeInSeconds`
+
+**Kind:** `Function` | **Ordinal:** `305` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Retrieves current time in seconds; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetCurrentTimeInSeconds()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeGetCurrentTimeInSeconds();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!HostsFile_Close`
+
+**Kind:** `RetiredStub` | **Ordinal:** `306` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!HostsFile_Close` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI HostsFile_Close(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeHostsFile_Close(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!HostsFile_Open`
+
+**Kind:** `RetiredStub` | **Ordinal:** `307` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!HostsFile_Open` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI HostsFile_Open(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeHostsFile_Open(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!HostsFile_ReadLine`
+
+**Kind:** `RetiredStub` | **Ordinal:** `308` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!HostsFile_ReadLine` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI HostsFile_ReadLine(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeHostsFile_ReadLine(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!IpHelp_IsAddrOnLink`
+
+**Kind:** `RetiredStub` | **Ordinal:** `309` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!IpHelp_IsAddrOnLink` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI IpHelp_IsAddrOnLink(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeIpHelp_IsAddrOnLink(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Local_GetRecordsForLocalName`
+
+**Kind:** `RetiredStub` | **Ordinal:** `310` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Local_GetRecordsForLocalName` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Local_GetRecordsForLocalName(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeLocal_GetRecordsForLocalName(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Local_GetRecordsForLocalNameEx`
+
+**Kind:** `Function` | **Ordinal:** `311` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Local Get Records For Local Name Ex`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!Query_SingleNamePrivate`, `dnsrslvr!Mcast_Query`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!local_GetLocalPtrRecord`, `dnsapi!local_GetLocalAddressRecord`
+- **Callers (2 across corpus):** `dnsapi!Query_SingleNamePrivate`, `dnsrslvr!Mcast_Query`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Local_GetRecordsForLocalNameEx(std::int32_t* mem, wchar_t string2, const wchar_t* arg3, std::uintptr_t arg4, std::int32_t arg5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
+| 1 | `string2` | `wchar_t` | `in` | `2/2B` | Value parameter (`wchar_t`) specifying string2. |
+| 2 | `arg3` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
+| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
+| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::int32_t memVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeLocal_GetRecordsForLocalNameEx(&memVal, wchar_t{}, L"", 0ULL, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_Build`
+
+**Kind:** `RetiredStub` | **Ordinal:** `312` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!NetInfo_Build` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_Build(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Build(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_BuildEx`
+
+**Kind:** `Function` | **Ordinal:** `313` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Build Ex`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!NetInfo_Get`, `dnsrslvr!GrabNetworkInfo`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_NetInfo_BuildExState_B72C & 0x10000000`.
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_BuildEx2`, `dnsapi!WPP_SF_d`, `dnsapi!Reg_OpenSession`, `dnsapi!WPP_SF_`, `dnsapi!Reg_ReadGlobalInfo`
+- **Callers (2 across corpus):** `dnsapi!NetInfo_Get`, `dnsrslvr!GrabNetworkInfo`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_BuildEx(std::uint32_t arg1, std::uint32_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg2Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_BuildEx(0U, &arg2Val, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_Clean`
+
+**Kind:** `Function` | **Ordinal:** `314` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Clean`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!Query_NextName`, `dnsapi!Query_ProcessQuery`, `dnsapi!Query_SendDualAddressQuery`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_qD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_`
+- **Callers (6 across corpus):** `dnsapi!Query_NextName`, `dnsapi!Query_ProcessQuery`, `dnsapi!Query_SendDualAddressQuery`, `dnsapi!Query_Start`, `dnsapi!sendUdpToNextDnsServers`, `dnsrslvr!UpdateNetworkInfo`
+- **Signature:** `char CBNT_WINAPI NetInfo_Clean(void** arg1, std::int32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+
+- **Returns:** Returns `char`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* arg1Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Clean(&arg1Out, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_Copy`
+
+**Kind:** `Function` | **Ordinal:** `315` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Copy`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!NetInfo_Get`, `dnsrslvr!CreateServerMapView`, `dnsrslvr!GrabNetworkInfo`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_CopyInternal`
+- **Callers (3 across corpus):** `dnsapi!NetInfo_Get`, `dnsrslvr!CreateServerMapView`, `dnsrslvr!GrabNetworkInfo`
+- **Signature:** `void** CBNT_WINAPI NetInfo_Copy(void** arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+
+- **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* arg1Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Copy(&arg1Out);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_CopyNetworkIndex`
+
+**Kind:** `Function` | **Ordinal:** `316` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Copy Network Index`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!Query_InProcess`, `dnsrslvr!ResolverGrabNetworkInfo`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_CopyNode`
+- **Callers (2 across corpus):** `dnsapi!Query_InProcess`, `dnsrslvr!ResolverGrabNetworkInfo`
+- **Signature:** `void** CBNT_WINAPI NetInfo_CopyNetworkIndex(void** arg1, std::int32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+
+- **Returns:** `void**`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* arg1Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_CopyNetworkIndex(&arg1Out, 0);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_CreatePerNetworkNetinfo`
+
+**Kind:** `Function` | **Ordinal:** `317` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Create Per Network Netinfo`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!NetInfo_Get`, `dnsapi!UpdateDnsConfig`, `dnsrslvr!GrabNetworkInfo`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_qq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_GetNetworkAdapterList`, `dnsapi!NetInfo_CopyNonAdapterInfo`, `dnsapi!AdapterInfo_IsDnsIgnored`, `dnsapi!AdapterInfo_Copy`
+- **Callers (6 across corpus):** `dnsapi!NetInfo_Get`, `dnsapi!UpdateDnsConfig`, `dnsrslvr!GrabNetworkInfo`, `dnsrslvr!GrabZtProbeNetworkInfo`, `dnsrslvr!UpdateNetworkProperties`, `dnsrslvr!mDns_HandleNetworkChange`
+- **Signature:** `std::uint32_t CBNT_WINAPI NetInfo_CreatePerNetworkNetinfo(void** arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* arg1Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_CreatePerNetworkNetinfo(&arg1Out, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_Free`
+
+**Kind:** `Function` | **Ordinal:** `318` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Free`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!DdrSendAndRecv`, `dnsapi!CreateCustomNetInfo`, `dnsapi!DeRefSendBlob`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!NetInfo_FreeNode`
+- **Callers (66 across corpus):** `dnsapi!DdrSendAndRecv`, `dnsapi!CreateCustomNetInfo`, `dnsapi!DeRefSendBlob`, `dnsapi!DnsSendSecureUpdate`, `dnsapi!DnsTraceServerConfig`, `dnsapi!Faz_AreServerListsInSameNameSpace`
+- **Signature:** `void CBNT_WINAPI NetInfo_Free(void* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeNetInfo_Free(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!NetInfo_GetAdapterByAddress`
+
+**Kind:** `Function` | **Ordinal:** `319` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Get Adapter By Address`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsrslvr!Mcast_SetConflict`, `dnsrslvr!Mcast_Tcp`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_qqD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsAddrArray_ContainsAddr`, `ntdll!RtlSetLastWin32Error`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (2 across corpus):** `dnsrslvr!Mcast_SetConflict`, `dnsrslvr!Mcast_Tcp`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_GetAdapterByAddress(std::uintptr_t mem, void* buf1, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
+| 1 | `buf1` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buf1 storage. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_GetAdapterByAddress(0ULL, nullptr, 0);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_GetAdapterByInterfaceIndex`
+
+**Kind:** `Function` | **Ordinal:** `320` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Get Adapter By Interface Index`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsapi!CreateCustomNetInfo`, `dnsapi!DnsEtwTraceSecureQuery`, `dnsapi!NRPTLookupDdrServerProperty`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_qDD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlSetLastWin32Error`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (15 across corpus):** `dnsapi!CreateCustomNetInfo`, `dnsapi!DnsEtwTraceSecureQuery`, `dnsapi!NRPTLookupDdrServerProperty`, `dnsapi!NetInfo_FindPropertyOnBestAdapter`, `dnsapi!Packet_SetRecordsScopeId`, `dnsapi!Send_FallbackToDotRequired`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_GetAdapterByInterfaceIndex(void* mem, std::uint32_t pdwBestIfIndex, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+| 1 | `pdwBestIfIndex` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying best if index. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_GetAdapterByInterfaceIndex(nullptr, 0U, 0);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_GetAdapterByName`
+
+**Kind:** `Function` | **Ordinal:** `321` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Get Adapter By Name`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsapi!NetInfo_CreateLocalAddrArray`, `dnsapi!local_GetLocalAddressRecord`, `dnsapi!local_GetLocalPtrRecord`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!wcsicmp_ThatWorks`, `ntdll!RtlSetLastWin32Error`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (4 across corpus):** `dnsapi!NetInfo_CreateLocalAddrArray`, `dnsapi!local_GetLocalAddressRecord`, `dnsapi!local_GetLocalPtrRecord`, `dnsrslvr!Reg_DoRegisterAdapter`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_GetAdapterByName(void** mem, const wchar_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned mem. |
+| 1 | `arg2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+
+- **Returns:** `std::int32_t`: non-zero on success; `0` on failure with thread last-error set (`GetLastError()`).
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+void* memOut = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_GetAdapterByName(&memOut, L"");
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_IsAddrConfig`
+
+**Kind:** `Function` | **Ordinal:** `322` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Is Addr Config`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!HostsFile_Query`, `dnsapi!Query_IsAddrConfigAllowedToSendQuery`, `dnsapi!Query_ProcessDualAddressResults`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Callers (5 across corpus):** `dnsapi!HostsFile_Query`, `dnsapi!Query_IsAddrConfigAllowedToSendQuery`, `dnsapi!Query_ProcessDualAddressResults`, `dnsapi!readHostIpAddressFromRecordListFAZ`, `dnsrslvr!Cache_Query`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_IsAddrConfig(void** arg1, std::int16_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 1 | `arg2` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying arg2. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* arg1Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_IsAddrConfig(&arg1Out, 0);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_IsForUpdate`
+
+**Kind:** `RetiredStub` | **Ordinal:** `323` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!NetInfo_IsForUpdate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI NetInfo_IsForUpdate(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_IsForUpdate(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_IsTcpipConfigChange`
+
+**Kind:** `Function` | **Ordinal:** `324` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Is Tcpip Config Change`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `dnsrslvr!NotifyThread`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_GetStaticDnsServerConfig`, `dnsapi!wcsicmp_ThatWorks`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsrslvr!NotifyThread`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_IsTcpipConfigChange(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_IsTcpipConfigChange(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_ResetServerPriorities`
+
+**Kind:** `Function` | **Ordinal:** `325` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Reset Server Priorities`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!NetInfo_BuildEx`, `dnsapi!NetInfo_BuildEx2`, `dnsrslvr!GrabNetworkInfo`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_qD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_SockAddrIsLoopback`, `dnsapi!DnsAddr_IsIp6DefaultDns`, `dnsapi!LocalIp_IsAddrLocal`
+- **Callers (4 across corpus):** `dnsapi!NetInfo_BuildEx`, `dnsapi!NetInfo_BuildEx2`, `dnsrslvr!GrabNetworkInfo`, `dnsrslvr!NetInfo_CheckCacheValidity`
+- **Signature:** `char CBNT_WINAPI NetInfo_ResetServerPriorities(void** arg1, std::int32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+
+- **Returns:** Returns `char`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* arg1Out = nullptr;
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_ResetServerPriorities(&arg1Out, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_UpdateDnsInterfaceConfigChange`
+
+**Kind:** `Function` | **Ordinal:** `326` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Update Dns Interface Config Change`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!NotifyThread`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AdapterInfo_UpdateDnsInterfaceConfig`
+- **Callers (1 across corpus):** `dnsrslvr!NotifyThread`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateDnsInterfaceConfigChange(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_UpdateNetworkProperties`
+
+**Kind:** `Function` | **Ordinal:** `327` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Update Network Properties`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!UpdateNetworkProperties`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_`, `dnsapi!WPP_SF_d`, `dnsapi!NetInfo_GetPerNetworkAdapter`
+- **Callers (1 across corpus):** `dnsrslvr!UpdateNetworkProperties`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateNetworkProperties(std::uint32_t arg1, std::int32_t arg2, std::int32_t arg3, void* arg4, std::uintptr_t arg5, std::int64_t* arg6, std::uint32_t* arg7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
+| 5 | `arg6` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing arg6 storage. |
+| 6 | `arg7` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg7 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::int64_t arg6Val{};
+std::uint32_t arg7Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, nullptr, 0ULL, &arg6Val, &arg7Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!NetInfo_UpdateServerReachability`
+
+**Kind:** `Function` | **Ordinal:** `328` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Net Info Update Server Reachability`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!NetInfo_Get`, `dnsrslvr!UpdateNetInfoReachableServers`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qD`, `dnsapi!netinfo_StrikeOutUnreachableDnsServers`, `dnsapi!WPP_SF_d`
+- **Callers (2 across corpus):** `dnsapi!NetInfo_Get`, `dnsrslvr!UpdateNetInfoReachableServers`
+- **Signature:** `std::uintptr_t CBNT_WINAPI NetInfo_UpdateServerReachability(std::uintptr_t mem, std::uintptr_t arg2, char* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg3. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+char arg3Buf[64]{};
+const auto res = CbNt::Layers::DnsApi::InvokeNetInfo_UpdateServerReachability(0ULL, 0ULL, arg3Buf);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!QueryDirectEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `329` | **CC:** `stdcall` | **x86 stack:** `40B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!QueryDirectEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `40B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI QueryDirectEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 7 | `unused8` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 8 | `unused9` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 9 | `unused10` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeQueryDirectEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Query_Cancel`
+
+**Kind:** `Function` | **Ordinal:** `330` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Query Cancel`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `dnsapi!NetworkQuery_ProcessComplete`, `dnsrslvr!ResolverCancelQuery`.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `dnsapi!WPP_SF_qDD`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!AddRefQueryBlobEx`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `dnsapi!Query_CancelBroadcast`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (2 across corpus):** `dnsapi!NetworkQuery_ProcessComplete`, `dnsrslvr!ResolverCancelQuery`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Query_Cancel(std::int32_t* mem, std::int32_t arg2, std::int32_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing mem storage. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::int32_t memVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeQuery_Cancel(&memVal, 0, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Query_InProcSetCompletion`
+
+**Kind:** `Function` | **Ordinal:** `331` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Query In Proc Set Completion`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `dnsapi!InProc_ProcessQueryResult`, `dnsrslvr!UnreachableServerCache_ProcessQueryResult`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `prevValue & 0x800`.
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_q`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (2 across corpus):** `dnsapi!InProc_ProcessQueryResult`, `dnsrslvr!UnreachableServerCache_ProcessQueryResult`
+- **Signature:** `void CBNT_WINAPI Query_InProcSetCompletion(void* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeQuery_InProcSetCompletion(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!Query_Main`
+
+**Kind:** `Function` | **Ordinal:** `332` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Query Main`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `dnsapi!Query_InProcess`, `dnsrslvr!SendQuery@ZtProbeNode`, `dnsrslvr!ResolverQuery`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `NameAttributesW & 0x1000000`.
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_q`, `dnsapi!Query_AddToGlobalList`, `dnsapi!AddRefQueryBlobEx`, `dnsapi!Dns_GetNameAttributesW`, `dnsapi!CreateCustomNetInfo`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (4 across corpus):** `dnsapi!Query_InProcess`, `dnsrslvr!SendQuery@ZtProbeNode`, `dnsrslvr!ResolverQuery`, `dnsrslvr!UnreachableServerCache_SendQuery`
+- **Signature:** `std::uint32_t CBNT_WINAPI Query_Main(std::uint32_t* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing mem storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_EXE_FORMAT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::uint32_t memVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeQuery_Main(&memVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Reg_FreeUpdateInfo`
+
+**Kind:** `Function` | **Ordinal:** `333` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Reg Free Update Info`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `dnsrslvr!Areg_RegisterAddrs`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!DnsApiFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsrslvr!Areg_RegisterAddrs`
+- **Signature:** `void CBNT_WINAPI Reg_FreeUpdateInfo(void* mem, std::int32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing mem storage. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeReg_FreeUpdateInfo(nullptr, 0); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!Reg_GetValueEx`
+
+**Kind:** `RetiredStub` | **Ordinal:** `334` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Reg_GetValueEx` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `28B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Reg_GetValueEx(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 5 | `unused6` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 6 | `unused7` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeReg_GetValueEx(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Reg_ReadGlobalsEx`
+
+**Kind:** `Function` | **Ordinal:** `335` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Reg Read Globals Ex`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `dnsapi!NetInfo_Get`, `dnsapi!QueryRequiresTCP`, `dnsapi!Reg_ReadGlobalInfo`.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `AcquireSRWLockShared`, `Critical Section`, `SRW Lock`
+- **Direct Callees:** `dnsapi!WPP_SF_dq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlEnterCriticalSection`, `dnsapi!Reg_OpenSession`, `dnsapi!Dns_IsMicrosoftDnsServer`, `dnsapi!Reg_GetDword`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (9 across corpus):** `dnsapi!NetInfo_Get`, `dnsapi!QueryRequiresTCP`, `dnsapi!Reg_ReadGlobalInfo`, `dnsapi!UpdateDnsConfigPolicyTable`, `dnsapi!Update_Private`, `dnsapi!Update_PrivateOld`
+- **Signature:** `std::int32_t CBNT_WINAPI Reg_ReadGlobalsEx(std::uint32_t arg1, HKEY* mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `mem` | `HKEY*` | `in` | `8/4B` | Pointer (`HKEY*`) referencing mem storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeReg_ReadGlobalsEx(0U, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Reg_ReadUpdateInfo`
+
+**Kind:** `Function` | **Ordinal:** `336` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Reg Read Update Info`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `dnsrslvr!Areg_RegisterAddrs`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Sq`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Reg_OpenSession`, `dnsapi!Reg_ReadGlobalInfo`, `dnsapi!Reg_ReadAdapterInfoEx`, `dnsapi!WPP_SF_S`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
+- **Callers (1 across corpus):** `dnsrslvr!Areg_RegisterAddrs`
+- **Signature:** `std::int32_t CBNT_WINAPI Reg_ReadUpdateInfo(const wchar_t* sourceString, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `sourceString` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying source string. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeReg_ReadUpdateInfo(L"", nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Security_ContextListTimeout`
+
+**Kind:** `Function` | **Ordinal:** `337` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Security Context List Timeout`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!Dns_IsCallerDns`; invoked by `dnsrslvr!Areg_RegisterTerm`, `dnsrslvr!Areg_RegistrationThread`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Dns_IsCallerDns`, `dnsapi!Dns_TimeoutSecurityContextList`
+- **Callers (2 across corpus):** `dnsrslvr!Areg_RegisterTerm`, `dnsrslvr!Areg_RegistrationThread`
+- **Signature:** `void CBNT_WINAPI Security_ContextListTimeout(std::int32_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeSecurity_ContextListTimeout(0); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!Send_AndRecvUdpWithParam`
+
+**Kind:** `RetiredStub` | **Ordinal:** `338` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Send_AndRecvUdpWithParam` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Send_AndRecvUdpWithParam(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSend_AndRecvUdpWithParam(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Send_MessagePrivate`
+
+**Kind:** `RetiredStub` | **Ordinal:** `339` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Send_MessagePrivate` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Send_MessagePrivate(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSend_MessagePrivate(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Send_MessagePrivateEx`
+
+**Kind:** `Function` | **Ordinal:** `340` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Send Message Private Ex`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!Recv_ProcessUdpResponse`, `dnsapi!Send_TcpConnectComplete`, `dnsapi!sendUsingServerInfo`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!WPP_SF_qPqdd`, `dnsapi!Send_SetMsgRemoteSockaddr`, `dnsapi!DnsEtwTraceSendQueryToDnsServer`, `dnsapi!Send_IsServerOptExclude`, `dnsapi!WPP_SF_`
+- **Callers (7 across corpus):** `dnsapi!Recv_ProcessUdpResponse`, `dnsapi!Send_TcpConnectComplete`, `dnsapi!sendUsingServerInfo`, `dnsrslvr!SendResponse@MDnsLookupInfo`, `dnsrslvr!MDnsSendMessage`, `dnsrslvr!MDnsSendMessageOnAllInterfaces`
+- **Signature:** `std::uint32_t CBNT_WINAPI Send_MessagePrivateEx(void* msgBuf_New, void* buf1, std::uintptr_t arg3, std::int32_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `msgBuf_New` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing msg buf new storage. |
+| 1 | `buf1` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing buf1 storage. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSend_MessagePrivateEx(nullptr, nullptr, 0ULL, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Send_OpenTcpConnectionAndSend`
+
+**Kind:** `RetiredStub` | **Ordinal:** `341` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Send_OpenTcpConnectionAndSend` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `12B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Send_OpenTcpConnectionAndSend(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSend_OpenTcpConnectionAndSend(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_CacheCleanup`
+
+**Kind:** `Function` | **Ordinal:** `342` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Cache Cleanup`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_CacheCleanup()`
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_CacheCleanup();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_CacheInit`
+
+**Kind:** `RetiredStub` | **Ordinal:** `343` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_CacheInit` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Socket_CacheInit(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_CacheInit(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_CleanupWinsock`
+
+**Kind:** `Function` | **Ordinal:** `344` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Cleanup Winsock`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_CleanupWinsock()`
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_CleanupWinsock();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_ClearMessageSockets`
+
+**Kind:** `Function` | **Ordinal:** `345` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Clear Message Sockets`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!Send_AndRecvTcp`, `dnsapi!Send_AndRecvTcpComplete`, `dnsapi!Send_AndRecvUdpComplete`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Callers (4 across corpus):** `dnsapi!Send_AndRecvTcp`, `dnsapi!Send_AndRecvTcpComplete`, `dnsapi!Send_AndRecvUdpComplete`, `dnsapi!Socket_CloseMessageSocketsEx`
+- **Signature:** `void CBNT_WINAPI Socket_ClearMessageSockets(std::uint64_t* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg1 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint64_t arg1Val{};
+if (auto res = CbNt::Layers::DnsApi::InvokeSocket_ClearMessageSockets(&arg1Val); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!Socket_CloseEx`
+
+**Kind:** `Function` | **Ordinal:** `346` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Close Ex`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsapi!DnsCloseDnsSocket`, `dnsapi!DnsCloseTcpSocket`, `dnsapi!Faz_IsIpFamilyRunning`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Pl`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!shutdown`, `ws2_32!closesocket`, `dnsapi!DnsShutdownWinsock`, `dnsapi!WPP_SF_`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (7 across corpus):** `dnsapi!DnsCloseDnsSocket`, `dnsapi!DnsCloseTcpSocket`, `dnsapi!Faz_IsIpFamilyRunning`, `dnsapi!Socket_CloseMessageSocketsHelper`, `dnsapi!TcpConnectionConnect`, `dnsrslvr!Mcast_CreateIoContext`
+- **Signature:** `void CBNT_WINAPI Socket_CloseEx(std::uintptr_t param, std::uintptr_t param2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSAECONNABORTED`, `WSAECONNRESET`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETDOWN`, `WSAENOTCONN`, `WSAENOTSOCK`, `WSANOTINITIALISED`, `WSAEINTR`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+if (auto res = CbNt::Layers::DnsApi::InvokeSocket_CloseEx(0ULL, 0ULL); !res.has_value()) { /* handle load error */ }
+```
+
+### `dnsapi!Socket_CloseMessageSockets`
+
+**Kind:** `RetiredStub` | **Ordinal:** `347` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_CloseMessageSockets` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_CloseMessageSockets(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_CloseMessageSockets(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_Create`
+
+**Kind:** `Function` | **Ordinal:** `348` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Create`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsapi!Faz_IsIpFamilyRunning`, `dnsrslvr!Mcast_CreateIoContext`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!Socket_CreateEx`
+- **Callers (2 across corpus):** `dnsapi!Faz_IsIpFamilyRunning`, `dnsrslvr!Mcast_CreateIoContext`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_Create(std::uint32_t af, std::uint32_t type, const wchar_t* targetHandle, std::uint16_t arg4, std::uint32_t dwFlags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `af` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying af. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+| 2 | `targetHandle` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying target handle. |
+| 3 | `arg4` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg4. |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_Create(0U, 0U, L"", 0U, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_CreateMulticast`
+
+**Kind:** `RetiredStub` | **Ordinal:** `349` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_CreateMulticast` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `20B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ntdll!RtlSetLastWin32Error`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Signature:** `std::int32_t CBNT_WINAPI Socket_CreateMulticast(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 4 | `unused5` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_CreateMulticast(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_InitWinsock`
+
+**Kind:** `RetiredStub` | **Ordinal:** `350` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!Socket_InitWinsock` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `4B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI Socket_InitWinsock(std::uintptr_t unused1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_InitWinsock(0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_JoinMulticast`
+
+**Kind:** `Function` | **Ordinal:** `351` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Join Multicast`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsrslvr!Mcast_CreateIoContext`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Pdqdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!htonl`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (1 across corpus):** `dnsrslvr!Mcast_CreateIoContext`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_JoinMulticast(std::uintptr_t s, std::uint32_t hostlong, std::uintptr_t arg3, std::int32_t arg4, std::int32_t arg5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
+| 1 | `hostlong` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying hostlong. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_JoinMulticast(0ULL, 0U, 0ULL, 0, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_RecvFrom`
+
+**Kind:** `Function` | **Ordinal:** `352` | **CC:** `stdcall` | **x86 stack:** `40B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Recv From`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `dnsrslvr!Mcast_Recv`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!WSAIoctl`, `ucrtbase!memmove`, `dnsapi!WPP_SF_q`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsrslvr!Mcast_Recv`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_RecvFrom(std::uintptr_t mem, std::int32_t arg2, std::uintptr_t arg3, std::int32_t arg4, std::int32_t* arg5, const wchar_t* src, std::int32_t* arg7, char* dst, std::uintptr_t arg9, std::uint32_t* arg10)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 4 | `arg5` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg5 storage. |
+| 5 | `src` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying src. |
+| 6 | `arg7` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg7 storage. |
+| 7 | `dst` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
+| 8 | `arg9` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg9. |
+| 9 | `arg10` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg10 storage. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::int32_t arg5Val{};
+std::int32_t arg7Val{};
+char dstBuf[64]{};
+std::uint32_t arg10Val{};
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_RecvFrom(0ULL, 0, 0ULL, 0, &arg5Val, L"", &arg7Val, dstBuf, 0ULL, &arg10Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_SetMulticastInterface`
+
+**Kind:** `Function` | **Ordinal:** `353` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Set Multicast Interface`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsapi!SendUdpMessagePrivate`, `dnsapi!Socket_CreateMessageSocket`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Pddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!htonl`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (2 across corpus):** `dnsapi!SendUdpMessagePrivate`, `dnsapi!Socket_CreateMessageSocket`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_SetMulticastInterface(std::uintptr_t s, std::uintptr_t arg2, std::uintptr_t arg3, std::uint32_t hostlong)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `hostlong` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying hostlong. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_SetMulticastInterface(0ULL, 0ULL, 0ULL, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_SetMulticastLoopBack`
+
+**Kind:** `Function` | **Ordinal:** `354` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Set Multicast Loop Back`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `dnsrslvr!Mcast_CreateIoContext`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Pdd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!WSAIoctl`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `dnsrslvr!Mcast_CreateIoContext`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_SetMulticastLoopBack(std::uintptr_t s, std::uintptr_t arg2, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSA_IO_PENDING`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINVAL`, `WSAEINPROGRESS`, `WSAENOTSOCK`, `WSAEOPNOTSUPP`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_SetMulticastLoopBack(0ULL, 0ULL, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_SetTtl`
+
+**Kind:** `Function` | **Ordinal:** `355` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Set Ttl`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsapi!SendUdpMessagePrivate`, `dnsrslvr!Mcast_CreateIoContext`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_Pdddd`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!setsockopt`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (2 across corpus):** `dnsapi!SendUdpMessagePrivate`, `dnsrslvr!Mcast_CreateIoContext`
+- **Signature:** `std::uint32_t CBNT_WINAPI Socket_SetTtl(std::uintptr_t s, std::uintptr_t arg2, std::uintptr_t arg3, std::int32_t arg4, std::int32_t arg5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `s` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying s. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEFAULT`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAENETRESET`, `WSAENOPROTOOPT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_SetTtl(0ULL, 0ULL, 0ULL, 0, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Socket_TcpListen`
+
+**Kind:** `Function` | **Ordinal:** `356` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Socket Tcp Listen`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dnsrslvr!Mcast_CreateIoContext`.
+
+- **Direct Callees:** `dnsapi!WPP_SF_q`, `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `ws2_32!listen`, `ws2_32!WSAGetLastError`, `dnsapi!WPP_SF_Pd`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (1 across corpus):** `dnsrslvr!Mcast_CreateIoContext`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Socket_TcpListen(std::uintptr_t mem)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mem` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying mem. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** `SOCKET_ERROR`, `WSANOTINITIALISED`, `WSAENETDOWN`, `WSAEADDRINUSE`, `WSAEINPROGRESS`, `WSAEINVAL`, `WSAEISCONN`, `WSAEMFILE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeSocket_TcpListen(0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!ThreadPool_QueueWork`
+
+**Kind:** `RetiredStub` | **Ordinal:** `357` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!ThreadPool_QueueWork` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `8B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI ThreadPool_QueueWork(std::uintptr_t unused1, std::uintptr_t unused2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeThreadPool_QueueWork(0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `dnsapi!Trace_Reset`
+
+**Kind:** `Function` | **Ordinal:** `358` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Trace Reset`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uint32_t CBNT_WINAPI Trace_Reset()`
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeTrace_Reset();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Update_ReplaceAddressRecordsW`
+
+**Kind:** `Function` | **Ordinal:** `359` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Update Replace Address Records W`; delegates to `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`; invoked by `dnsrslvr!areg_ModifyAdapterRegistration`.
+
+- **Direct Callees:** `dnsapi!Dns_IsCallerDns`, `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`, `dnsapi!up_ReplaceAddressRecordsPrivate`
+- **Callers (1 across corpus):** `dnsrslvr!areg_ModifyAdapterRegistration`
+- **Signature:** `std::uint32_t CBNT_WINAPI Update_ReplaceAddressRecordsW(std::uint64_t* pRecordSet, std::int32_t arg2, std::uintptr_t arg3, std::uint32_t* pExtra, std::uintptr_t arg5)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pRecordSet` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing record set storage. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `pExtra` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing extra storage. |
+| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
+
+- **Returns:** `std::uint32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint64_t pRecordSetVal{};
+std::uint32_t pExtraVal{};
+const auto res = CbNt::Layers::DnsApi::InvokeUpdate_ReplaceAddressRecordsW(&pRecordSetVal, 0, 0ULL, &pExtraVal, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Util_IsIp6Running`
+
+**Kind:** `Function` | **Ordinal:** `360` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Util Is Ip6 Running`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Util_IsIp6Running()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeUtil_IsIp6Running();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!Util_IsRunningOnXboxOne`
+
+**Kind:** `Function` | **Ordinal:** `361` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `dnsapi.dll` routine implementing `Util Is Running On Xbox One`; delegates to `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`.
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Util_IsRunningOnXboxOne()`
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeUtil_IsRunningOnXboxOne();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `dnsapi!WriteDnsNrptRulesToRegistry`
+
+**Kind:** `RetiredStub` | **Ordinal:** `362` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retired Build 26340 TraceLogging tombstone stub `dnsapi!WriteDnsNrptRulesToRegistry` (`AbiSource::RetiredStubOracleVerified`): logs caller binary via `Dns_GetCallerBinary` / `tlgWriteAgg` and returns `0` without reading its parameters (preserving exact x86 stack cleanup `16B`).
+
+- **Direct Callees:** `ucrtbase!memset`, `dnsapi!Dns_GetCallerBinary`, `dnsapi!_tlgCreate1Sz_wchar_t`, `dnsapi!_tlgWriteAgg`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteDnsNrptRulesToRegistry(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unused1` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 1 | `unused2` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 2 | `unused3` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+| 3 | `unused4` | `std::uintptr_t` | `in, opt` | `8/4B` | Reserved ABI parameter (`std::uintptr_t`); ignored by the retired stub. |
+
+- **Returns:** Always returns constant `0` (retired Build 26340 tombstone stub).
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::DnsApi::InvokeWriteDnsNrptRulesToRegistry(0ULL, 0ULL, 0ULL, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```

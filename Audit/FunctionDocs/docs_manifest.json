@@ -1,0 +1,262 @@
+{
+  "schema": "cbnt.function_docs_manifest.v1",
+  "build": "10.0.26340.10032",
+  "third_party_sources": 0,
+  "total_documented_entries": 25566,
+  "total_parameters_documented": 65139,
+  "total_msdn_backed": 8653,
+  "domains": {
+    "hypercalls": {
+      "count": 228,
+      "params": 506,
+      "msdn_backed": 0,
+      "json_gz": "ring_minus1_docs.json.gz",
+      "json_gz_bytes": 28122,
+      "md": "hypercalls.md",
+      "md_bytes": 476297
+    },
+    "vtl1_secure_calls": {
+      "count": 226,
+      "params": 164,
+      "msdn_backed": 0,
+      "json_gz": "vtl1_docs.json.gz",
+      "json_gz_bytes": 22563,
+      "md": "vtl1_secure_calls.md",
+      "md_bytes": 287178
+    },
+    "vtl1_ium": {
+      "count": 91,
+      "params": 48,
+      "msdn_backed": 10,
+      "json_gz": "vtl1_ium_docs.json.gz",
+      "json_gz_bytes": 8044,
+      "md": "vtl1_ium.md",
+      "md_bytes": 71413
+    },
+    "ntoskrnl": {
+      "count": 3398,
+      "params": 3851,
+      "msdn_backed": 1350,
+      "json_gz": "ntoskrnl_docs.json.gz",
+      "json_gz_bytes": 485305,
+      "md": "ntoskrnl.md",
+      "md_bytes": 3760454
+    },
+    "nt_syscalls": {
+      "count": 980,
+      "params": 4064,
+      "msdn_backed": 236,
+      "json_gz": "nt_syscalls_docs.json.gz",
+      "json_gz_bytes": 240160,
+      "md": "nt_syscalls.md",
+      "md_bytes": 3208550
+    },
+    "win32u": {
+      "count": 1555,
+      "params": 3755,
+      "msdn_backed": 156,
+      "json_gz": "win32k_syscalls_docs.json.gz",
+      "json_gz_bytes": 312440,
+      "md": "win32u.md",
+      "md_bytes": 3434353
+    },
+    "ntdll_exports": {
+      "count": 1543,
+      "params": 4034,
+      "msdn_backed": 272,
+      "json_gz": "ntdll_docs.json.gz",
+      "json_gz_bytes": 330846,
+      "md": "ntdll_exports.md",
+      "md_bytes": 2602904
+    },
+    "ntdll_internals": {
+      "count": 2781,
+      "params": 6742,
+      "msdn_backed": 0,
+      "json_gz": "ntdll_internals_docs.json.gz",
+      "json_gz_bytes": 423961,
+      "md": "ntdll_internals.md",
+      "md_bytes": 4630053
+    },
+    "ucrtbase": {
+      "count": 2484,
+      "params": 5052,
+      "msdn_backed": 0,
+      "json_gz": "layers/ucrtbase_docs.json.gz",
+      "json_gz_bytes": 242407,
+      "md": "layers/ucrtbase.md",
+      "md_bytes": 3021115
+    },
+    "kernelbase": {
+      "count": 2037,
+      "params": 5969,
+      "msdn_backed": 1317,
+      "json_gz": "layers/kernelbase_docs.json.gz",
+      "json_gz_bytes": 551447,
+      "md": "layers/kernelbase.md",
+      "md_bytes": 4176267
+    },
+    "sechost": {
+      "count": 246,
+      "params": 906,
+      "msdn_backed": 124,
+      "json_gz": "layers/sechost_docs.json.gz",
+      "json_gz_bytes": 68901,
+      "md": "layers/sechost.md",
+      "md_bytes": 571738
+    },
+    "kernel32": {
+      "count": 1698,
+      "params": 4931,
+      "msdn_backed": 1185,
+      "json_gz": "layers/kernel32_docs.json.gz",
+      "json_gz_bytes": 380457,
+      "md": "layers/kernel32.md",
+      "md_bytes": 3075014
+    },
+    "advapi32": {
+      "count": 854,
+      "params": 3449,
+      "msdn_backed": 575,
+      "json_gz": "layers/advapi32_docs.json.gz",
+      "json_gz_bytes": 183510,
+      "md": "layers/advapi32.md",
+      "md_bytes": 1701891
+    },
+    "bcrypt": {
+      "count": 60,
+      "params": 289,
+      "msdn_backed": 55,
+      "json_gz": "layers/bcrypt_docs.json.gz",
+      "json_gz_bytes": 19981,
+      "md": "layers/bcrypt.md",
+      "md_bytes": 151609
+    },
+    "ncrypt": {
+      "count": 162,
+      "params": 830,
+      "msdn_backed": 125,
+      "json_gz": "layers/ncrypt_docs.json.gz",
+      "json_gz_bytes": 43539,
+      "md": "layers/ncrypt.md",
+      "md_bytes": 385822
+    },
+    "crypt32": {
+      "count": 307,
+      "params": 1240,
+      "msdn_backed": 230,
+      "json_gz": "layers/crypt32_docs.json.gz",
+      "json_gz_bytes": 99450,
+      "md": "layers/crypt32.md",
+      "md_bytes": 733415
+    },
+    "gdi32full": {
+      "count": 1017,
+      "params": 3305,
+      "msdn_backed": 393,
+      "json_gz": "layers/gdi32full_docs.json.gz",
+      "json_gz_bytes": 172562,
+      "md": "layers/gdi32full.md",
+      "md_bytes": 1591725
+    },
+    "user32": {
+      "count": 1211,
+      "params": 3065,
+      "msdn_backed": 735,
+      "json_gz": "layers/user32_docs.json.gz",
+      "json_gz_bytes": 245471,
+      "md": "layers/user32.md",
+      "md_bytes": 1912958
+    },
+    "ws2_32": {
+      "count": 196,
+      "params": 687,
+      "msdn_backed": 159,
+      "json_gz": "layers/ws2_32_docs.json.gz",
+      "json_gz_bytes": 56499,
+      "md": "layers/ws2_32.md",
+      "md_bytes": 467262
+    },
+    "dnsapi": {
+      "count": 353,
+      "params": 932,
+      "msdn_backed": 48,
+      "json_gz": "layers/dnsapi_docs.json.gz",
+      "json_gz_bytes": 53106,
+      "md": "layers/dnsapi.md",
+      "md_bytes": 567139
+    },
+    "rpcrt4": {
+      "count": 557,
+      "params": 1445,
+      "msdn_backed": 267,
+      "json_gz": "layers/rpcrt4_docs.json.gz",
+      "json_gz_bytes": 94314,
+      "md": "layers/rpcrt4.md",
+      "md_bytes": 857479
+    },
+    "combase": {
+      "count": 608,
+      "params": 1266,
+      "msdn_backed": 185,
+      "json_gz": "layers/combase_docs.json.gz",
+      "json_gz_bytes": 92018,
+      "md": "layers/combase.md",
+      "md_bytes": 818320
+    },
+    "ole32": {
+      "count": 557,
+      "params": 1377,
+      "msdn_backed": 236,
+      "json_gz": "layers/ole32_docs.json.gz",
+      "json_gz_bytes": 94114,
+      "md": "layers/ole32.md",
+      "md_bytes": 825243
+    },
+    "winhttp": {
+      "count": 92,
+      "params": 309,
+      "msdn_backed": 40,
+      "json_gz": "layers/winhttp_docs.json.gz",
+      "json_gz_bytes": 27224,
+      "md": "layers/winhttp.md",
+      "md_bytes": 192332
+    },
+    "cfgmgr32": {
+      "count": 283,
+      "params": 1222,
+      "msdn_backed": 133,
+      "json_gz": "layers/cfgmgr32_docs.json.gz",
+      "json_gz_bytes": 54328,
+      "md": "layers/cfgmgr32.md",
+      "md_bytes": 603825
+    },
+    "dbghelp": {
+      "count": 268,
+      "params": 1111,
+      "msdn_backed": 197,
+      "json_gz": "layers/dbghelp_docs.json.gz",
+      "json_gz_bytes": 42182,
+      "md": "layers/dbghelp.md",
+      "md_bytes": 509157
+    },
+    "shlwapi": {
+      "count": 931,
+      "params": 2509,
+      "msdn_backed": 359,
+      "json_gz": "layers/shlwapi_docs.json.gz",
+      "json_gz_bytes": 120148,
+      "md": "layers/shlwapi.md",
+      "md_bytes": 1250266
+    },
+    "shell32": {
+      "count": 843,
+      "params": 2081,
+      "msdn_backed": 266,
+      "json_gz": "layers/shell32_docs.json.gz",
+      "json_gz_bytes": 126447,
+      "md": "layers/shell32.md",
+      "md_bytes": 1140768
+    }
+  }
+}

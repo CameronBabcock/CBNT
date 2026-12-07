@@ -1,0 +1,12093 @@
+# CBNT Tier 3 `ole32.dll` Reference (`Ole32Exports.h` — `557` exports)
+
+Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow reference for every exported symbol in `ole32.dll` (`CbNt::Layers::Ole32`).
+
+**Total Documented Entries:** `557` | **Build:** `10.0.26340.10032` (x64 + WoW64 x86 ABI) | **Third-Party Headers:** `0`
+
+---
+
+### `ole32!Ordinal_800`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `800` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Undocumented ordinal-only routine (`Ordinal_800`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_800(void** outPointer)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_800(&outPointerOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!Ordinal_801`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `801` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Undocumented ordinal-only routine (`Ordinal_801`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_801()`
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_801();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!Ordinal_803`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `803` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Undocumented ordinal-only routine (`Ordinal_803`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_803()`
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_803();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!Ordinal_804`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `804` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Undocumented ordinal-only routine (`Ordinal_804`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_804(void** outPointer)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_804(&outPointerOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!Ordinal_820`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `820` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Undocumented ordinal-only routine (`Ordinal_820`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_820(HWND window, void* context)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_820(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!Ordinal_821`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `821` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Undocumented ordinal-only routine (`Ordinal_821`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_821(void* context)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_821(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!Ordinal_822`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `822` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Undocumented ordinal-only routine (`Ordinal_822`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_822(void* context, std::uint32_t flags, void** outPointer)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_822(nullptr, 0U, &outPointerOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!Ordinal_823`
+
+**Kind:** `OrdinalOnly` | **Ordinal:** `823` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Undocumented ordinal-only routine (`Ordinal_823`) in `ole32.dll`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_823(void* context, std::int32_t value, const void* inputBuffer, void** outPointer, std::uintptr_t param)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+| 4 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOrdinal_823(nullptr, 0, nullptr, &outPointerOut, 0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!BindMoniker`
+
+**Kind:** `Function` | **Ordinal:** `836` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-bindmoniker)
+
+Locates an object by means of its moniker, activates the object if it is inactive, and retrieves a pointer to the specified interface on that object.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `ole32!Create@CBindCtx`
+- **Callers (7 across corpus):** `jscript!GetObjectFromMoniker`, `jscript9!GetObjectFromMoniker@ScriptSite`, `jscript9legacy!GetObjectFromMoniker@ScriptSite`, `ole32!wCreateFromFileEx`, `ole32!wCreateLinkEx`, `ole32!OleCreateLinkFromDataEx`
+- **Signature:** `std::int32_t CBNT_WINAPI BindMoniker(void* pmk, std::uint32_t grfOpt, const void* iidResult, void* ppvResult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pmk` | `void*` | `in` | `8/4B` | A pointer to the object's moniker. See IMoniker . |
+| 1 | `grfOpt` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use and must be 0. |
+| 2 | `iidResult` | `const void*` | `in` | `8/4B` | The interface identifier to be used to communicate with the object. |
+| 3 | `ppvResult` | `void*` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in iidResult . |
+
+- **Returns:** This function can return the following error codes, or any of the error values returned by the IMoniker::BindToObject method.
+- **Possible Error / Status Codes:** `S_OK`, `MK_E_NOOBJECT`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeBindMoniker(nullptr, 0U, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `837` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.CLIPFORMAT_UserFree` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/oleidl/nf-oleidl-clipformat_userfree)
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserFree`. Frees resources on the server side when called by RPC stub files.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserFree`
+- **Signature:** `void CBNT_WINAPI CLIPFORMAT_UserFree(std::uint32_t* arg1, std::uint16_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | The data used by RPC. |
+| 1 | `arg2` | `std::uint16_t*` | `in` | `8/4B` | The object. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CLIPFORMAT_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `838` | **CC:** `stdcall` | **Forwards to:** `COMBASE.CLIPFORMAT_UserFree64` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/oleidl/nf-oleidl-clipformat_userfree64)
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserFree64`. Frees resources on the server side when called by RPC stub files.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserFree64`
+- **Signature:** `void CBNT_WINAPI CLIPFORMAT_UserFree64(std::uint32_t* arg1, std::uint16_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | The data used by RPC. |
+| 1 | `arg2` | `std::uint16_t*` | `in` | `8/4B` | The object. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CLIPFORMAT_UserFreeExt`
+
+**Kind:** `Function` | **Ordinal:** `805` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `CLIPFORMAT User Free Ext`.
+
+- **Signature:** `void CBNT_WINAPI CLIPFORMAT_UserFreeExt(std::uint32_t* arg1, std::uint16_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserFreeExt(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CLIPFORMAT_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `839` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.CLIPFORMAT_UserMarshal` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/oleidl/nf-oleidl-clipformat_usermarshal)
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserMarshal`. Marshals a CLIPFORMAT object into the RPC buffer.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserMarshal`
+- **Syscall Reach:** `NtUserGetClipboardFormatName`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | The data used by RPC. |
+| 1 | `arg2` | `std::uint8_t*` | `inout` | `8/4B` | The current buffer. This pointer may or may not be aligned on entry. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | The object. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `840` | **CC:** `stdcall` | **Forwards to:** `COMBASE.CLIPFORMAT_UserMarshal64`
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `CLIPFORMAT User Marshal64`; delegates to `combase!IsInSendMessageExPresent`, `combase!AlignAndZeroGap`, `combase!REMOTE_CALL`, `user32!GetClipboardFormatNameW`; reaches syscall(s) `NtUserGetClipboardFormatName`; invoked by `edgehtml!CLIPFORMAT_UserMarshal64_0`, `msctfp!CLIPFORMAT_UserMarshal64`.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserMarshal64`
+- **Syscall Reach:** `NtUserGetClipboardFormatName`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserMarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `806` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `CLIPFORMAT User Marshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserMarshalExt(std::uint32_t* arg1, std::uint8_t* arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserMarshalExt(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `841` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.CLIPFORMAT_UserSize`
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserSize`: Internal/undocumented `combase.dll` routine implementing `CLIPFORMAT User Size`; delegates to `combase!IsInSendMessageExPresent`, `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!$AdditionThrow@V?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!REMOTE_CALL`; reaches syscall(s) `NtUserGetClipboardFormatName`; invoked by `edgehtml!CLIPFORMAT_UserSize_0`, `msctfp!CLIPFORMAT_UserSize`, `ole32!CLIPFORMAT_UserSizeExt`.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserSize`
+- **Syscall Reach:** `NtUserGetClipboardFormatName`
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize(std::uint32_t* arg1, std::uint32_t arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `842` | **CC:** `stdcall` | **Forwards to:** `COMBASE.CLIPFORMAT_UserSize64`
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserSize64`: Internal/undocumented `combase.dll` routine implementing `CLIPFORMAT User Size64`; delegates to `combase!IsInSendMessageExPresent`, `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!REMOTE_CALL`, `rpcrt4!RpcRaiseException`; reaches syscall(s) `NtUserGetClipboardFormatName`; invoked by `edgehtml!CLIPFORMAT_UserSize64_0`, `msctfp!CLIPFORMAT_UserSize64`.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserSize64`
+- **Syscall Reach:** `NtUserGetClipboardFormatName`
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserSizeExt`
+
+**Kind:** `Function` | **Ordinal:** `807` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `CLIPFORMAT User Size Ext`.
+
+- **Signature:** `std::uint32_t CBNT_WINAPI CLIPFORMAT_UserSizeExt(std::uint32_t* arg1, std::uint32_t arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserSizeExt(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `843` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.CLIPFORMAT_UserUnmarshal`
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `CLIPFORMAT User Unmarshal`; delegates to `combase!IsInSendMessageExPresent`, `combase!0CUserMarshalInfo`, `rpcrt4!RpcRaiseException`, `combase!REMOTE_CALL`; reaches syscall(s) `NtUserRegisterWindowMessage`; invoked by `edgehtml!CLIPFORMAT_UserUnmarshal_0`, `msctfp!CLIPFORMAT_UserUnmarshal`, `ole32!CLIPFORMAT_UserUnmarshalExt`.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserUnmarshal`
+- **Syscall Reach:** `NtUserRegisterWindowMessage`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `STATUS_BUFFER_OVERFLOW`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `844` | **CC:** `stdcall` | **Forwards to:** `COMBASE.CLIPFORMAT_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.CLIPFORMAT_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `CLIPFORMAT User Unmarshal64`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!NdrGetUserMarshalInfo`, `rpcrt4!RpcRaiseException`, `combase!REMOTE_CALL`; reaches syscall(s) `NtUserRegisterWindowMessage`; invoked by `edgehtml!CLIPFORMAT_UserUnmarshal64_0`, `msctfp!CLIPFORMAT_UserUnmarshal64`.
+
+- **Direct Callees:** `combase!CLIPFORMAT_UserUnmarshal64`
+- **Syscall Reach:** `NtUserRegisterWindowMessage`
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`, `ERROR_INVALID_USER_BUFFER`, `STATUS_BUFFER_OVERFLOW`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CLIPFORMAT_UserUnmarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `808` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `CLIPFORMAT User Unmarshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI CLIPFORMAT_UserUnmarshalExt(std::uint32_t* arg1, std::uint8_t* arg2, std::uint16_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCLIPFORMAT_UserUnmarshalExt(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CLSIDFromOle1Class`
+
+**Kind:** `Forwarded` | **Ordinal:** `845` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CLSIDFromOle1Class`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CLSIDFromOle1Class`: Internal/undocumented `combase.dll` routine implementing `CLSIDFrom Ole1 Class`; delegates to `combase!wCLSIDFromOle1Class`; invoked by `clbcatq!IsSelfRegProgID`, `ole32!GetEmbedSourceFromOle1@CClipDataObject`, `ole32!GetLinkSourceFromOle1@CClipDataObject`.
+
+- **Direct Callees:** `combase!CLSIDFromOle1Class`
+- **Signature:** `std::int32_t CBNT_WINAPI CLSIDFromOle1Class(wchar_t* lpsz, void* lpclsid, std::int32_t fForceAssign)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `lpsz` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for lpsz. |
+| 1 | `lpclsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing lpclsid storage. |
+| 2 | `fForceAssign` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying force assign. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_CLASSSTRING`
+```cpp
+wchar_t lpszBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeCLSIDFromOle1Class(lpszBuf, nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CLSIDFromProgID`
+
+**Kind:** `Forwarded` | **Ordinal:** `846` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CLSIDFromProgID` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-clsidfromprogid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CLSIDFromProgID`. Looks up a CLSID in the registry, given a ProgID.
+
+- **Direct Callees:** `combase!CLSIDFromProgID`
+- **Signature:** `std::int32_t CBNT_WINAPI CLSIDFromProgID(const wchar_t* progID, const void* lpclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `progID` | `const wchar_t*` | `in` | `8/4B` | A pointer to the ProgID whose CLSID is requested. |
+| 1 | `lpclsid` | `const void*` | `out` | `8/4B` | Receives a pointer to the retrieved CLSID on return. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCLSIDFromProgID(L"", nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CLSIDFromProgIDEx`
+
+**Kind:** `Forwarded` | **Ordinal:** `847` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-2.CLSIDFromProgIDEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-clsidfromprogidex)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-2.CLSIDFromProgIDEx`. Triggers automatic installation if the COMClassStore policy is enabled. This is analogous to the behavior of CoCreateInstance when neither CLSCTX_ENABLE_CODE_DOWNLOAD nor CLSCTX_NO_CODE_DOWNLOAD are specified.
+
+- **Direct Callees:** `combase!CLSIDFromProgIDEx`
+- **Signature:** `std::int32_t CBNT_WINAPI CLSIDFromProgIDEx(const wchar_t* progID, const void* lpclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `progID` | `const wchar_t*` | `in` | `8/4B` | A pointer to the ProgID whose CLSID is requested. |
+| 1 | `lpclsid` | `const void*` | `out` | `8/4B` | Receives a pointer to the retrieved CLSID on return. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_CLASSSTRING`, `REGDB_E_WRITEREGDB`, `E_INVALIDARG`, `E_UNEXPECTED`, `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCLSIDFromProgIDEx(L"", nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CLSIDFromString`
+
+**Kind:** `Forwarded` | **Ordinal:** `848` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CLSIDFromString` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-clsidfromstring)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CLSIDFromString`. Converts a string generated by the StringFromCLSID function back into the original CLSID.
+
+- **Direct Callees:** `combase!CLSIDFromString`
+- **Signature:** `std::int32_t CBNT_WINAPI CLSIDFromString(const wchar_t* lpsz, const void* pclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `lpsz` | `const wchar_t*` | `in` | `8/4B` | The zero terminated string representation of the CLSID or the ProgID or NULL . |
+| 1 | `pclsid` | `const void*` | `out` | `8/4B` | A pointer to the CLSID. |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_CLASSSTRING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCLSIDFromString(L"", nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CStdAsyncStubBuffer2_Connect`
+
+**Kind:** `Forwarded` | **Ordinal:** `849` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer2_Connect` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer2_connect)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer2_Connect`. [CStdAsyncStubBuffer2_Connect is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Connect method and connects the server object to the stub.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer2_Connect`
+- **Signature:** `std::int32_t CBNT_WINAPI CStdAsyncStubBuffer2_Connect(void* pthis, void* pUnkServer)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+| 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
+
+- **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer2_Connect(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CStdAsyncStubBuffer2_Disconnect`
+
+**Kind:** `Forwarded` | **Ordinal:** `850` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer2_Disconnect` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer2_disconnect)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer2_Disconnect`. [CStdAsyncStubBuffer2_Disconnect is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Disconnect method and disconnects the server object from the stub.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer2_Disconnect`
+- **Signature:** `void CBNT_WINAPI CStdAsyncStubBuffer2_Disconnect(void* pthis)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer2_Disconnect(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CStdAsyncStubBuffer2_Release`
+
+**Kind:** `Forwarded` | **Ordinal:** `851` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer2_Release` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer2_release)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer2_Release`. [CStdAsyncStubBuffer2_Release is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Release method.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer2_Release`
+- **Signature:** `std::uint32_t CBNT_WINAPI CStdAsyncStubBuffer2_Release(void* pthis)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+
+- **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer2_Release(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CStdAsyncStubBuffer_AddRef`
+
+**Kind:** `Forwarded` | **Ordinal:** `852` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_AddRef` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer_addref)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_AddRef`. [CStdAsyncStubBuffer_AddRef is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::AddRef method.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer_AddRef`
+- **Signature:** `std::uint32_t CBNT_WINAPI CStdAsyncStubBuffer_AddRef(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+
+- **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_AddRef(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CStdAsyncStubBuffer_Connect`
+
+**Kind:** `Forwarded` | **Ordinal:** `853` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Connect` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer_connect)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Connect`. [CStdAsyncStubBuffer_Connect is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Connect method and connects the server object to the stub.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer_Connect`
+- **Signature:** `std::int32_t CBNT_WINAPI CStdAsyncStubBuffer_Connect(void* pthis, void* pUnkServer)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+| 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
+
+- **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Connect(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CStdAsyncStubBuffer_Disconnect`
+
+**Kind:** `Forwarded` | **Ordinal:** `854` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Disconnect` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer_disconnect)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Disconnect`. [CStdAsyncStubBuffer_Disconnect is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Disconnect method and disconnects the server object from the stub.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer_Disconnect`
+- **Signature:** `void CBNT_WINAPI CStdAsyncStubBuffer_Disconnect(void* pthis)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Disconnect(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CStdAsyncStubBuffer_Invoke`
+
+**Kind:** `Forwarded` | **Ordinal:** `855` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Invoke` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer_invoke)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Invoke`. [CStdAsyncStubBuffer_Invoke is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Invoke method.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer_Invoke`
+- **Signature:** `std::int32_t CBNT_WINAPI CStdAsyncStubBuffer_Invoke(void* pthis, void* prpcmsg, void* pRpcChannelBuffer)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+| 1 | `prpcmsg` | `void*` | `in` | `8/4B` | Pointer to the RPCOLEMESSAGE structure. On input, the structure contains the marshalled input parameters. On output, the structure contains the marshalled output and return values. |
+| 2 | `pRpcChannelBuffer` | `void*` | `in` | `8/4B` | Interface pointer to an IRpcChannelBuffer object. Channel used for communication between the client and server. |
+
+- **Returns:** Returns S_OK on success.
+- **Possible Error / Status Codes:** `S_OK`, `RPC_S_INVALID_BINDING`, `ERROR_OUTOFMEMORY`, `RPC_S_INTERNAL_ERROR`, `RPC_S_UNSUPPORTED_TRANS_SYN`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Invoke(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CStdAsyncStubBuffer_QueryInterface`
+
+**Kind:** `Forwarded` | **Ordinal:** `856` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_QueryInterface` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer_queryinterface)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_QueryInterface`. [CStdAsyncStubBuffer_QueryInterface is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::QueryInterface method.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer_QueryInterface`
+- **Signature:** `std::int32_t CBNT_WINAPI CStdAsyncStubBuffer_QueryInterface(void* pthis, const void* riid, void** ppvObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | IID of the interface to be queried. |
+| 2 | `ppvObject` | `void**` | `out` | `8/4B` | Address to a pointer whose interface is queried or NULL when an interface is not supported. |
+
+- **Returns:** Returns S_OK on success.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+```cpp
+void* ppvObjectOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_QueryInterface(nullptr, nullptr, &ppvObjectOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CStdAsyncStubBuffer_Release`
+
+**Kind:** `Forwarded` | **Ordinal:** `857` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Release` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdasyncstubbuffer_release)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdAsyncStubBuffer_Release`. [CStdAsyncStubBuffer_Release is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Release method.
+
+- **Direct Callees:** `combase!CStdAsyncStubBuffer_Release`
+- **Signature:** `std::uint32_t CBNT_WINAPI CStdAsyncStubBuffer_Release(void* pthis)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+
+- **Returns:** Returns an integer from 1 to n , indicating the value of the new reference count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdAsyncStubBuffer_Release(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CStdStubBuffer2_Connect`
+
+**Kind:** `Forwarded` | **Ordinal:** `858` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_Connect` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdstubbuffer2_connect)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_Connect`. [CStdStubBuffer2_Connect is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Connect method and connects the server object to the stub.
+
+- **Direct Callees:** `combase!CStdStubBuffer2_Connect`
+- **Signature:** `std::int32_t CBNT_WINAPI CStdStubBuffer2_Connect(void* pthis, void* pUnkServer)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+| 1 | `pUnkServer` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the server object. |
+
+- **Returns:** Returns S_OK if success. Returns E_NOINTERFACE on error.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_Connect(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CStdStubBuffer2_CountRefs`
+
+**Kind:** `Forwarded` | **Ordinal:** `859` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_CountRefs` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdstubbuffer2_countrefs)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_CountRefs`. [CStdStubBuffer2_CountRefs is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::CountRefs method.
+
+- **Direct Callees:** `combase!CStdStubBuffer2_CountRefs`
+- **Signature:** `std::uint32_t CBNT_WINAPI CStdStubBuffer2_CountRefs(void* pthis)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+
+- **Returns:** Returns the number of server objects connected to the stub.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_CountRefs(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CStdStubBuffer2_Disconnect`
+
+**Kind:** `Forwarded` | **Ordinal:** `860` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_Disconnect` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdstubbuffer2_disconnect)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_Disconnect`. [CStdStubBuffer2_Disconnect is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::Disconnect method and disconnects the server object from the stub.
+
+- **Direct Callees:** `combase!CStdStubBuffer2_Disconnect`
+- **Signature:** `void CBNT_WINAPI CStdStubBuffer2_Disconnect(void* pthis)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pthis` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_Disconnect(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CStdStubBuffer2_QueryInterface`
+
+**Kind:** `Forwarded` | **Ordinal:** `861` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_QueryInterface` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rpcproxy/nf-rpcproxy-cstdstubbuffer2_queryinterface)
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.CStdStubBuffer2_QueryInterface`. [CStdStubBuffer2_QueryInterface is not supported and may be altered or unavailable in the future.] Implements the IRpcStubBuffer::QueryInterface method.
+
+- **Direct Callees:** `combase!CStdStubBuffer2_QueryInterface`
+- **Signature:** `std::int32_t CBNT_WINAPI CStdStubBuffer2_QueryInterface(void* arg1, const void* riid, void** ppvObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer to the IRpcStubBuffer object. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | IID of the interface to be queried. |
+| 2 | `ppvObject` | `void**` | `out` | `8/4B` | Address to a pointer whose interface is queried or NULL when an interface is not supported. |
+
+- **Returns:** Returns S_OK on success.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`
+```cpp
+void* ppvObjectOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCStdStubBuffer2_QueryInterface(nullptr, nullptr, &ppvObjectOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CheckInitDde`
+
+**Kind:** `Function` | **Ordinal:** `862` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Checks init dde; delegates to `ole32!Request@COleStaticMutexSem`, `ole32!DDELibMain`, `ole32!Release@COleStaticMutexSem`, `combase!InternalTlsAllocData`.
+
+- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Direct Callees:** `ole32!Request@COleStaticMutexSem`, `ole32!DDELibMain`, `ole32!Release@COleStaticMutexSem`, `combase!InternalTlsAllocData`, `ole32!CreateCommonDdeWindow`
+- **Callers (3 across corpus):** `combase!EnsureObjServerCreated`, `ole32!Register@CRunningObjectTable`, `ole32!OleInitializeEx`
+- **Signature:** `std::int32_t CBNT_WINAPI CheckInitDde(std::int32_t param1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying param1. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_OLE1DDE_DISABLED`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCheckInitDde(0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CleanROTForApartment`
+
+**Kind:** `Function` | **Ordinal:** `863` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `ole32.dll` routine implementing `Clean ROTFor Apartment`; delegates to `ole32!GetCurrentApartmentId`, `ole32!CleanupApartment@CRunningObjectTable`; invoked by `combase!ObjectMethodExceptionHandlingAction<<lambda_db4e`.
+
+- **Direct Callees:** `ole32!GetCurrentApartmentId`, `ole32!CleanupApartment@CRunningObjectTable`
+- **Callers (1 across corpus):** `combase!ObjectMethodExceptionHandlingAction<<lambda_db4e`
+- **Signature:** `void CBNT_WINAPI CleanROTForApartment()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCleanROTForApartment(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ClipboardProcessUninitialize`
+
+**Kind:** `Function` | **Ordinal:** `809` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `ole32.dll` routine implementing `Clipboard Process Uninitialize`.
+
+- **Signature:** `void CBNT_WINAPI ClipboardProcessUninitialize()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeClipboardProcessUninitialize(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoAddRefServerProcess`
+
+**Kind:** `Forwarded` | **Ordinal:** `864` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoAddRefServerProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coaddrefserverprocess)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoAddRefServerProcess`. Increments a global per-process reference count.
+
+- **Direct Callees:** `combase!CoAddRefServerProcess`
+- **Signature:** `std::uint32_t CBNT_WINAPI CoAddRefServerProcess()`
+
+- **Returns:** The current reference count.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoAddRefServerProcess();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoAicGetTokenForCOM`
+
+**Kind:** `Function` | **Ordinal:** `865` | **CC:** `stdcall` | **x86 stack:** `48B`
+
+Internal/undocumented `ole32.dll` routine implementing `Co Aic Get Token For COM`; delegates to `ole32!AicGetTokenForCOM`; invoked by `rpcss!ActivateFromPropertiesPreamble`.
+
+- **Direct Callees:** `ole32!AicGetTokenForCOM`
+- **Callers (1 across corpus):** `rpcss!ActivateFromPropertiesPreamble`
+- **Signature:** `std::uintptr_t CBNT_WINAPI CoAicGetTokenForCOM(void* hwndParent, const wchar_t* desktop, void* guid, const wchar_t* friendlyName, const wchar_t* serverBinary, const wchar_t* iconReference, const wchar_t* requestorPath, std::uint32_t dwRunLevel, std::uint32_t dwClientFlags, std::int32_t fAdjustTokenSD, HANDLE hTokenIn, void** phNewToken)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hwndParent` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing hwnd parent storage. |
+| 1 | `desktop` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying desktop. |
+| 2 | `guid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing guid storage. |
+| 3 | `friendlyName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying friendly name. |
+| 4 | `serverBinary` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying server binary. |
+| 5 | `iconReference` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying icon reference. |
+| 6 | `requestorPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying requestor path. |
+| 7 | `dwRunLevel` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying run level. |
+| 8 | `dwClientFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling client flags behavior. |
+| 9 | `fAdjustTokenSD` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying adjust token sd. |
+| 10 | `hTokenIn` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target token in. |
+| 11 | `phNewToken` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ph new token. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* phNewTokenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoAicGetTokenForCOM(nullptr, L"", nullptr, L"", L"", L"", L"", 0U, 0U, 0, nullptr, &phNewTokenOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoAllowSetForegroundWindow`
+
+**Kind:** `Function` | **Ordinal:** `866` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coallowsetforegroundwindow)
+
+This function passes the foreground privilege (the privilege to set the foreground window) from one process to another. The process that has the foreground privilege can call this function to pass that privilege on to a local COM server process.
+
+- **Direct Callees:** `ole32!IsValidInterface`
+- **Callers (168 across corpus):** `apisethost.appexecutionalias!<lambda_8f68228c3417552bad88c133b8d028f2>::opera`, `apisethost.appexecutionalias!<lambda_d633dd4a9a49a84a3c9428bd0b0a3282>::opera`, `appinstallerprompt.desktop!sub_18000691C`, `appresolver!sub_180030C20`, `appresolver!sub_180083C34`, `appresolver!sub_180085AB8`
+- **Signature:** `std::int32_t CBNT_WINAPI CoAllowSetForegroundWindow(void* pUnk, void* lpvReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the proxy of the target COM server. |
+| 1 | `lpvReserved` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`, `E_ACCESSDENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoAllowSetForegroundWindow(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoAllowUnmarshalerCLSID`
+
+**Kind:** `Forwarded` | **Ordinal:** `867` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoAllowUnmarshalerCLSID` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coallowunmarshalerclsid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoAllowUnmarshalerCLSID`. Adds an unmarshaler CLSID to the allowed list for the calling process only.
+
+- **Direct Callees:** `combase!CoAllowUnmarshalerCLSID`
+- **Signature:** `std::int32_t CBNT_WINAPI CoAllowUnmarshalerCLSID(const void* clsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | The CLSID of the unmarshaler to be added to the per-process allowed list. |
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `E_FAIL`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoAllowUnmarshalerCLSID(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoBuildVersion`
+
+**Kind:** `Function` | **Ordinal:** `868` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Constructs version.
+
+- **Signature:** `std::uint32_t CBNT_WINAPI CoBuildVersion()`
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoBuildVersion();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoCancelCall`
+
+**Kind:** `Forwarded` | **Ordinal:** `869` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoCancelCall` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocancelcall)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoCancelCall`. Requests cancellation of an outbound DCOM method call pending on a specified thread.
+
+- **Direct Callees:** `combase!CoCancelCall`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCancelCall(std::uint32_t dwThreadId, std::uint32_t ulTimeout)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread on which the pending DCOM call is to be canceled. If this parameter is 0, the call is on the current thread. |
+| 1 | `ulTimeout` | `std::uint32_t` | `in` | `4/4B` | The number of seconds CoCancelCall waits for the server to complete the outbound call after the client requests cancellation. |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_CALL_COMPLETE`, `RPC_E_CALL_CANCELED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoCancelCall(0U, 0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoCheckElevationEnabled`
+
+**Kind:** `Function` | **Ordinal:** `870` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Wrapper in `ole32.dll` around `kernel32!CheckElevationEnabled` (checks elevation enabled; delegates to `ntdll!RtlQueryElevationFlags`, `ntdll!RtlNtStatusToDosErrorNoTeb`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`).
+
+- **Direct Callees:** `kernel32!CheckElevationEnabled`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint32_t CBNT_WINAPI CoCheckElevationEnabled(std::int32_t* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg1 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+```cpp
+std::int32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCoCheckElevationEnabled(&arg1Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoCopyProxy`
+
+**Kind:** `Forwarded` | **Ordinal:** `871` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoCopyProxy` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocopyproxy)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoCopyProxy`. Makes a private copy of the specified proxy.
+
+- **Direct Callees:** `combase!CoCopyProxy`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCopyProxy(void* pProxy, void** ppCopy)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxy` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the proxy to be copied. This parameter cannot be NULL . |
+| 1 | `ppCopy` | `void**` | `out` | `8/4B` | Address of the pointer variable that receives the interface pointer to the copy of the proxy. This parameter cannot be NULL . |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`
+```cpp
+void* ppCopyOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoCopyProxy(nullptr, &ppCopyOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoCreateFreeThreadedMarshaler`
+
+**Kind:** `Forwarded` | **Ordinal:** `872` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoCreateFreeThreadedMarshaler` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreatefreethreadedmarshaler)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoCreateFreeThreadedMarshaler`. Creates an aggregatable object capable of context-dependent marshaling.
+
+- **Direct Callees:** `combase!CoCreateFreeThreadedMarshaler`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateFreeThreadedMarshaler(void* punkOuter, void* ppunkMarshal)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `punkOuter` | `void*` | `in` | `8/4B` | A pointer to the aggregating object's controlling IUnknown . |
+| 1 | `ppunkMarshal` | `void*` | `out` | `8/4B` | Address of the pointer variable that receives the interface pointer to the aggregatable marshaler. |
+
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following value.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `RPC_E_WRONG_THREAD`, `E_INVALIDARG`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoCreateFreeThreadedMarshaler(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoCreateGuid`
+
+**Kind:** `Forwarded` | **Ordinal:** `873` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoCreateGuid` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateguid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoCreateGuid`. Creates a GUID, a unique 128-bit integer used for CLSIDs and interface identifiers.
+
+- **Direct Callees:** `combase!CoCreateGuid`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateGuid(void* pguid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pguid` | `void*` | `out` | `8/4B` | A pointer to the requested GUID. |
+
+- **Returns:** Errors returned by UuidCreate are wrapped as an HRESULT .
+- **Possible Error / Status Codes:** `S_OK`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_INVALIDARG`, `RPC_S_OK`, `RPC_S_UUID_LOCAL_ONLY`, `RPC_S_UUID_NO_ADDRESS`, `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoCreateGuid(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoCreateInstance`
+
+**Kind:** `Forwarded` | **Ordinal:** `874` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoCreateInstance` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoCreateInstance`. Creates and default-initializes a single object of the class associated with a specified CLSID.
+
+- **Direct Callees:** `combase!CoCreateInstance`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateInstance(const void* rclsid, void* pUnkOuter, std::uint32_t dwClsContext, const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID associated with the data and code that will be used to create the object. |
+| 1 | `pUnkOuter` | `void*` | `in` | `8/4B` | If NULL , indicates that the object is not being created as part of an aggregate. If non- NULL , pointer to the aggregate object's IUnknown interface (the controlling IUnknown ). |
+| 2 | `dwClsContext` | `std::uint32_t` | `in` | `4/4B` | Context in which the code that manages the newly created object will run. The values are taken from the enumeration CLSCTX . |
+| 3 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface to be used to communicate with the object. |
+| 4 | `ppv` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppv contains the requested interface pointer. Upon failure, * ppv contains NULL . |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoCreateInstance(nullptr, nullptr, 0U, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoCreateInstanceEx`
+
+**Kind:** `Forwarded` | **Ordinal:** `875` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoCreateInstanceEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstanceex)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoCreateInstanceEx`. Creates an instance of a specific class on a specific computer.
+
+- **Direct Callees:** `combase!CoCreateInstanceEx`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateInstanceEx(const void* clsid, void* punkOuter, std::uint32_t dwClsCtx, void* pServerInfo, std::uint32_t dwCount, void* pResults)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | The CLSID of the object to be created. |
+| 1 | `punkOuter` | `void*` | `in` | `8/4B` | If this parameter non- NULL , indicates the instance is being created as part of an aggregate, and punkOuter is to be used as the new instance's controlling IUnknown . |
+| 2 | `dwClsCtx` | `std::uint32_t` | `in` | `4/4B` | A value from the CLSCTX enumeration. |
+| 3 | `pServerInfo` | `void*` | `in` | `8/4B` | Information about the computer on which to instantiate the object. See COSERVERINFO . |
+| 4 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This value must be greater than 0. |
+| 5 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `ERROR_POSSIBLE_DEADLOCK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoCreateInstanceEx(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoCreateInstanceFromApp`
+
+**Kind:** `Forwarded` | **Ordinal:** `876` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoCreateInstanceFromApp` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstancefromapp)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoCreateInstanceFromApp`. Creates an instance of a specific class on a specific computer from within an app container.
+
+- **Direct Callees:** `combase!CoCreateInstanceFromApp`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateInstanceFromApp(const void* clsid, void* punkOuter, std::uint32_t dwClsCtx, void* reserved, std::uint32_t dwCount, void* pResults)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | The CLSID of the object to be created. |
+| 1 | `punkOuter` | `void*` | `in, opt` | `8/4B` | If this parameter non- NULL , indicates the instance is being created as part of an aggregate, and punkOuter is to be used as the new instance's controlling IUnknown . |
+| 2 | `dwClsCtx` | `std::uint32_t` | `in` | `4/4B` | A value from the CLSCTX enumeration. |
+| 3 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved for future use. |
+| 4 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This value must be greater than 0. |
+| 5 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoCreateInstanceFromApp(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoCreateObjectInContext`
+
+**Kind:** `Forwarded` | **Ordinal:** `877` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoCreateObjectInContext`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoCreateObjectInContext`: Creates object in context; delegates to `combase!IsNotImplInterface@CStdWrapper`, `combase!InitChannelIfNecessary`, `combase!GetCurrentContext`, `combase!PerformCallback`.
+
+- **Direct Callees:** `combase!CoCreateObjectInContext`
+- **Signature:** `std::int32_t CBNT_WINAPI CoCreateObjectInContext(void* arg1, std::uintptr_t arg2, const void* riid, void** arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
+| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_NOINTERFACE`, `E_INVALIDARG`
+```cpp
+void* arg4Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoCreateObjectInContext(nullptr, 0ULL, nullptr, &arg4Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoDeactivateObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `878` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoDeactivateObject`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoDeactivateObject`: Deactivates object; delegates to `combase!Request@COleStaticMutexSem`, `combase!GetCurrentContext`, `combase!Lookup@CPIDTable`, `combase!Deactivate@CIDObject`.
+
+- **Direct Callees:** `combase!CoDeactivateObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoDeactivateObject(void* arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `CO_E_OBJNOTCONNECTED`
+```cpp
+void* arg2Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoDeactivateObject(nullptr, &arg2Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoDecodeProxy`
+
+**Kind:** `Forwarded` | **Ordinal:** `879` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoDecodeProxy` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-codecodeproxy)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoDecodeProxy`. Locates the implementation of a Component Object Model (COM) interface in a server process given an interface to a proxied object.
+
+- **Direct Callees:** `combase!CoDecodeProxy`
+- **Signature:** `std::int32_t CBNT_WINAPI CoDecodeProxy(std::uint32_t param1, std::uint64_t param2, void* param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t` | `in` | `4/4B` | The process ID of the process that contains the proxy. |
+| 1 | `param2` | `std::uint64_t` | `in` | `8/8B` | The address of an interface on a proxy to the object. ui64ProxyAddress is considered a 64-bit value type, rather than a pointer to a 64-bit value, and isn't a pointer to an object in the debugger process. |
+| 2 | `param3` | `void*` | `out` | `8/4B` | A structure that contains the process ID, the thread ID, and the address of the server. |
+
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `RPC_E_INVALID_IPID`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoDecodeProxy(0U, 0ULL, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoDecrementMTAUsage`
+
+**Kind:** `Forwarded` | **Ordinal:** `880` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoDecrementMTAUsage` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-codecrementmtausage)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoDecrementMTAUsage`. Releases the increment made by a previous call to the CoIncrementMTAUsage function.
+
+- **Direct Callees:** `combase!CoDecrementMTAUsage`
+- **Signature:** `std::int32_t CBNT_WINAPI CoDecrementMTAUsage(void* cookie)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `cookie` | `void*` | `in` | `8/4B` | A PVOID variable that was set by a previous call to the CoIncrementMTAUsage function. |
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`, `ERROR_POSSIBLE_DEADLOCK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoDecrementMTAUsage(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoDisableCallCancellation`
+
+**Kind:** `Forwarded` | **Ordinal:** `881` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoDisableCallCancellation` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-codisablecallcancellation)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoDisableCallCancellation`. Undoes the action of a call to CoEnableCallCancellation . Disables cancellation of synchronous calls on the calling thread when all calls to CoEnableCallCancellation are balanced by calls to CoDisableCallCancellation .
+
+- **Direct Callees:** `combase!CoDisableCallCancellation`
+- **Signature:** `std::int32_t CBNT_WINAPI CoDisableCallCancellation(void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_CANCEL_DISABLED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoDisableCallCancellation(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoDisconnectContext`
+
+**Kind:** `Forwarded` | **Ordinal:** `882` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoDisconnectContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-codisconnectcontext)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoDisconnectContext`. Disconnects all proxy connections that are being maintained on behalf of all interface pointers that point to objects in the current context. This function blocks connections until all objects are successfully disconnected or the time-out expires. Only the context that actually manages the objects should call CoDisconnectContext .
+
+- **Direct Callees:** `combase!CoDisconnectContext`
+- **Signature:** `std::int32_t CBNT_WINAPI CoDisconnectContext(std::uint32_t dwTimeout)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwTimeout` | `std::uint32_t` | `in` | `4/4B` | The time in milliseconds after which CoDisconnectContext returns even if the proxy connections for all objects have not been disconnected. INFINITE is an acceptable value for this parameter. |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `RPC_E_TIMEOUT`, `CO_E_NOTSUPPORTED`, `RPC_E_NO_CONTEXT`, `CO_E_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoDisconnectContext(0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoDisconnectObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `883` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoDisconnectObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-codisconnectobject)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoDisconnectObject`. Disconnects all remote process connections being maintained on behalf of all the interface pointers that point to a specified object. Only the process that actually manages the object should call CoDisconnectObject .
+
+- **Direct Callees:** `combase!CoDisconnectObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoDisconnectObject(void* pUnk, std::uint32_t dwReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to any interface derived from IUnknown on the object to be disconnected. |
+| 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
+
+- **Returns:** This function returns S_OK to indicate that all connections to remote processes were successfully deleted.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_OBJNOTCONNECTED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoDisconnectObject(nullptr, 0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoDosDateTimeToFileTime`
+
+**Kind:** `Function` | **Ordinal:** `884` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-codosdatetimetofiletime)
+
+Converts the MS-DOS representation of the time and date to a FILETIME structure used by Windows. Note This function is provided for compatibility with 16-bit Windows.
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `kernel32!DosDateTimeToFileTime`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI CoDosDateTimeToFileTime(std::uint16_t nDosDate, std::uint16_t nDosTime, void* fileTime)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `nDosDate` | `std::uint16_t` | `in` | `2/2B` | The MS-DOS date. |
+| 1 | `nDosTime` | `std::uint16_t` | `in` | `2/2B` | The MS-DOS time. |
+| 2 | `fileTime` | `void*` | `out` | `8/4B` | A pointer to the FILETIME structure. |
+
+- **Returns:** If the function succeeds, the return value is TRUE ; otherwise, it is FALSE , probably because of invalid arguments.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoDosDateTimeToFileTime(0U, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoEnableCallCancellation`
+
+**Kind:** `Forwarded` | **Ordinal:** `885` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoEnableCallCancellation` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coenablecallcancellation)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoEnableCallCancellation`. Enables cancellation of synchronous calls on the calling thread.
+
+- **Direct Callees:** `combase!CoEnableCallCancellation`
+- **Signature:** `std::int32_t CBNT_WINAPI CoEnableCallCancellation(void* pReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** This function can return the standard return values S_OK, E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY.
+- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoEnableCallCancellation(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoFileTimeNow`
+
+**Kind:** `Forwarded` | **Ordinal:** `886` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-2.CoFileTimeNow` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cofiletimenow)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-2.CoFileTimeNow`. Returns the current time as a FILETIME structure. Note This function is provided for compatibility with 16-bit Windows.
+
+- **Direct Callees:** `combase!CoFileTimeNow`
+- **Signature:** `std::int32_t CBNT_WINAPI CoFileTimeNow(void* fileTime)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `fileTime` | `void*` | `out` | `8/4B` | A pointer to the FILETIME structure that receives the current time. |
+
+- **Returns:** This function returns S_OK to indicate success.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoFileTimeNow(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoFileTimeToDosDateTime`
+
+**Kind:** `Function` | **Ordinal:** `887` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cofiletimetodosdatetime)
+
+Converts a FILETIME into MS-DOS date and time values. Note This function is provided for compatibility with 16-bit Windows.
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `kernel32!FileTimeToDosDateTime`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI CoFileTimeToDosDateTime(void* fileTime, std::uint16_t* dosDate, std::uint16_t* dosTime)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `fileTime` | `void*` | `in` | `8/4B` | A pointer to the FILETIME structure. |
+| 1 | `dosDate` | `std::uint16_t*` | `out` | `8/4B` | Receives the MS-DOS date. |
+| 2 | `dosTime` | `std::uint16_t*` | `out` | `8/4B` | Receives the MS-DOS time. |
+
+- **Returns:** If the function succeeds, the return value is TRUE ; otherwise, it is FALSE .
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoFileTimeToDosDateTime(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoFreeAllLibraries`
+
+**Kind:** `Function` | **Ordinal:** `888` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cofreealllibraries)
+
+Frees all the DLLs that have been loaded with the CoLoadLibrary function (called internally by CoGetClassObject ), regardless of whether they are currently in use.
+
+- **Signature:** `void CBNT_WINAPI CoFreeAllLibraries()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoFreeAllLibraries(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoFreeLibrary`
+
+**Kind:** `Function` | **Ordinal:** `889` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cofreelibrary)
+
+Frees a library that, when loaded, was specified to be freed explicitly. Note This function is provided for compatibility with 16-bit Windows.
+
+- **Direct Callees:** `ole32!FreeLibraryWithLogging`
+- **Callers (5 across corpus):** `odbcconf!Action_ConfigDSN`, `odbcconf!Action_InstallDriver`, `odbcconf!Action_RegSvr`, `odbcconf!ExecuteAction`, `odbcconf!GetCPFunction`
+- **Signature:** `void CBNT_WINAPI CoFreeLibrary(HINSTANCE hInst)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInst` | `HINSTANCE` | `in` | `8/4B` | A handle to the library module to be freed, as returned by the CoLoadLibrary function. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoFreeLibrary(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoFreeUnusedLibraries`
+
+**Kind:** `Forwarded` | **Ordinal:** `890` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoFreeUnusedLibraries` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cofreeunusedlibraries)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoFreeUnusedLibraries`. Unloads any DLLs that are no longer in use, probably because the DLL no longer has any instantiated COM objects outstanding. Note This function is provided for compatibility with 16-bit Windows.
+
+- **Direct Callees:** `combase!CoFreeUnusedLibraries`
+- **Signature:** `void CBNT_WINAPI CoFreeUnusedLibraries()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoFreeUnusedLibraries(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoFreeUnusedLibrariesEx`
+
+**Kind:** `Forwarded` | **Ordinal:** `891` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoFreeUnusedLibrariesEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cofreeunusedlibrariesex)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoFreeUnusedLibrariesEx`. Unloads any DLLs that are no longer in use and whose unload delay has expired.
+
+- **Direct Callees:** `combase!CoFreeUnusedLibrariesEx`
+- **Signature:** `void CBNT_WINAPI CoFreeUnusedLibrariesEx(std::uint32_t dwUnloadDelay, std::uint32_t dwReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwUnloadDelay` | `std::uint32_t` | `in` | `4/4B` | The delay in milliseconds between the time that the DLL has stated it can be unloaded until it becomes a candidate to unload. |
+| 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `S_FALSE`, `S_OK`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoFreeUnusedLibrariesEx(0U, 0U); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoGetActivationState`
+
+**Kind:** `Forwarded` | **Ordinal:** `892` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetActivationState`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetActivationState`: Retrieves activation state; delegates to `combase!QueryPIDForActivation@CRpcResolver`.
+
+- **Direct Callees:** `combase!CoGetActivationState`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetActivationState(GUID gUID, std::uint32_t param2, std::uint32_t* param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `gUID` | `GUID` | `in` | `16/16B` | By-value 128-bit globally unique identifier (`GUID`, `g uid`, 16 bytes). |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `param3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param3 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+std::uint32_t param3Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetActivationState(GUID{}, 0U, &param3Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetApartmentID`
+
+**Kind:** `Forwarded` | **Ordinal:** `893` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetApartmentID`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetApartmentID`: Retrieves apartment id; delegates to `combase!IsApartmentInitialized`, `combase!GetCurrentContext`, `combase!GetEmptyContext`, `combase!GetOrCreateCOMActivatorForCurrentApartment@CApartmentHashTable`.
+
+- **Direct Callees:** `combase!CoGetApartmentID`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetApartmentID(std::int32_t arg1, std::uint32_t* hCOMActivator)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `hCOMActivator` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing com activator storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_NOTIMPL`, `CO_E_NOTINITIALIZED`
+```cpp
+std::uint32_t hCOMActivatorVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetApartmentID(0, &hCOMActivatorVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetApartmentType`
+
+**Kind:** `Forwarded` | **Ordinal:** `894` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetApartmentType` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetapartmenttype)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetApartmentType`. Returns the current apartment type and type qualifier.
+
+- **Direct Callees:** `combase!CoGetApartmentType`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetApartmentType(void* pAptType, void* pAptQualifier)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pAptType` | `void*` | `out` | `8/4B` | APTTYPE enumeration value that specifies the type of the current apartment. |
+| 1 | `pAptQualifier` | `void*` | `out` | `8/4B` | APTTYPEQUALIFIER enumeration value that specifies the type qualifier of the current apartment. |
+
+- **Returns:** Returns S_OK if the call succeeded. Otherwise, one of the following error codes is returned.
+- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `STATUS_OBJECT_NAME_EXISTS`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetApartmentType(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetCallContext`
+
+**Kind:** `Forwarded` | **Ordinal:** `895` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetCallContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetcallcontext)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetCallContext`. Retrieves the context of the current call on the current thread.
+
+- **Direct Callees:** `combase!CoGetCallContext`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetCallContext(const void* riid, void** ppInterface)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `riid` | `const void*` | `in` | `8/4B` | Interface identifier (IID) of the call context that is being requested. If you are using the default call context supported by standard marshaling, IID_IServerSecurity is available. |
+| 1 | `ppInterface` | `void**` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppInterface contains the requested interface pointer. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+void* ppInterfaceOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetCallContext(nullptr, &ppInterfaceOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetCallState`
+
+**Kind:** `Forwarded` | **Ordinal:** `896` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetCallState`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetCallState`: Retrieves call state.
+
+- **Direct Callees:** `combase!CoGetCallState`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetCallState(std::uint32_t arg1, std::uint32_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+```cpp
+std::uint32_t arg2Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetCallState(0U, &arg2Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetCallerTID`
+
+**Kind:** `Forwarded` | **Ordinal:** `897` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetCallerTID` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetcallertid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetCallerTID`. Returns a pointer to a DWORD that contains the apartment ID of the caller's thread.
+
+- **Direct Callees:** `combase!CoGetCallerTID`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetCallerTID(std::uint32_t* lpdwTID)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `lpdwTID` | `std::uint32_t*` | `out` | `8/4B` | Receives the apartment ID of the caller's thread. For a single threaded apartment (STA), this is the current thread ID. For a multithreaded apartment (MTA), the value is 0. For a neutral apartment (NA), the value is -1. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_FALSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`
+```cpp
+std::uint32_t lpdwTIDVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetCallerTID(&lpdwTIDVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetCancelObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `898` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetCancelObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetcancelobject)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetCancelObject`. Obtains a pointer to a call control interface, normally ICancelMethodCalls , on the cancel object corresponding to an outbound COM method call pending on the same or another client thread.
+
+- **Direct Callees:** `combase!CoGetCancelObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetCancelObject(std::uint32_t dwThreadId, const void* iid, void** ppUnk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwThreadId` | `std::uint32_t` | `in` | `4/4B` | The identifier of the thread on which the pending COM call is to be canceled. If this parameter is 0, the call is on the current thread. |
+| 1 | `iid` | `const void*` | `in` | `8/4B` | The globally unique identifier of an interface on the cancel object for the call to be canceled. This argument is usually IID_ICancelMethodCalls. |
+| 2 | `ppUnk` | `void**` | `out` | `8/4B` | Receives the address of a pointer to the interface specified by riid . |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_CANCEL_DISABLED`, `RPC_E_NO_CONTEXT`
+```cpp
+void* ppUnkOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetCancelObject(0U, nullptr, &ppUnkOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetClassObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `899` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetClassObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetclassobject)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetClassObject`. Provides a pointer to an interface on a class object associated with a specified CLSID.
+
+- **Direct Callees:** `combase!CoGetClassObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassObject(const void* rclsid, std::uint32_t dwClsContext, void* pvReserved, const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID associated with the data and code that you will use to create the objects. |
+| 1 | `dwClsContext` | `std::uint32_t` | `in` | `4/4B` | The context in which the executable code is to be run. To enable a remote activation, include CLSCTX_REMOTE_SERVER. For more information on the context values and their use, see the CLSCTX enumeration. |
+| 2 | `pvReserved` | `void*` | `in, opt` | `8/4B` | A pointer to computer on which to instantiate the class object. If this parameter is NULL , the class object is instantiated on the current computer or at the computer specified under the class's RemoteServerName key, according to the interpretation of the... |
+| 3 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface, which will be supplied in _ppv_ on successful return. |
+| 4 | `ppv` | `void*` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppv contains the requested interface pointer. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `CO_E_APPDIDNTREG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetClassObject(nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetClassVersion`
+
+**Kind:** `Forwarded` | **Ordinal:** `900` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetClassVersion`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetClassVersion`: Retrieves class version; delegates to `combase!GetComCatalogObject`.
+
+- **Direct Callees:** `combase!CoGetClassVersion`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetClassVersion(void* param1, std::uint32_t* param2, std::uint32_t* param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param2 storage. |
+| 2 | `param3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param3 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+std::uint32_t param2Val{};
+std::uint32_t param3Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetClassVersion(nullptr, &param2Val, &param3Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetComCatalog`
+
+**Kind:** `Forwarded` | **Ordinal:** `901` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.GetCatalogHelper`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.GetCatalogHelper`: Retrieves catalog helper; delegates to `combase!InitializeCatalogIfNecessary@CComCatalog`, `combase!QueryInterface@CComCatalog`, `combase!Return_Hr@in1diag3@details@wil`.
+
+- **Direct Callees:** `combase!GetCatalogHelper`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetComCatalog(void* arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+void* arg2Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetComCatalog(nullptr, &arg2Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetContextToken`
+
+**Kind:** `Forwarded` | **Ordinal:** `902` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetContextToken` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetcontexttoken)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetContextToken`. Returns a pointer to an implementation of IObjContext for the current context.
+
+- **Direct Callees:** `combase!CoGetContextToken`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetContextToken(std::uintptr_t* pToken)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pToken` | `std::uintptr_t*` | `out` | `8/4B` | A pointer to an implementation of IObjContext for the current context. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_POINTER`, `CO_E_NOTINITIALIZED`
+```cpp
+std::uintptr_t pTokenVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetContextToken(&pTokenVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetCurrentLogicalThreadId`
+
+**Kind:** `Forwarded` | **Ordinal:** `903` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetCurrentLogicalThreadId` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetcurrentlogicalthreadid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetCurrentLogicalThreadId`. Returns the logical thread identifier of the current physical thread.
+
+- **Direct Callees:** `combase!CoGetCurrentLogicalThreadId`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetCurrentLogicalThreadId(void* pguid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pguid` | `void*` | `out` | `8/4B` | A pointer to a GUID that contains the logical thread ID on return. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetCurrentLogicalThreadId(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetCurrentProcess`
+
+**Kind:** `Forwarded` | **Ordinal:** `904` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetCurrentProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetcurrentprocess)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetCurrentProcess`. Returns a value that is unique to the current thread. CoGetCurrentProcess can be used to avoid thread ID reuse problems.
+
+- **Direct Callees:** `combase!CoGetCurrentProcess`
+- **Signature:** `std::uint32_t CBNT_WINAPI CoGetCurrentProcess()`
+
+- **Returns:** The function returns the unique identifier of the current thread.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetCurrentProcess();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoGetDefaultContext`
+
+**Kind:** `Forwarded` | **Ordinal:** `905` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetDefaultContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetdefaultcontext)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetDefaultContext`. Retrieves a reference to the default context of the specified apartment.
+
+- **Direct Callees:** `combase!CoGetDefaultContext`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetDefaultContext(std::int32_t param1, const void* gUID, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::int32_t` | `in` | `4/4B` | The apartment type of the default context that is being requested. This parameter can be one of the following values. |
+| 1 | `gUID` | `const void*` | `in` | `8/4B` | The interface identifier (IID) of the interface that is being requested on the default context. Typically, the caller requests IID_IObjectContext. The default context does not support all of the normal object context interfaces. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | A reference to the interface specified by riid on the default context. If the object's component is non-configured, (that is, the object's component has not been imported into a COM+ application), or if the CoGetDefaultContext function is called from a... |
+
+- **Returns:** This method can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `E_NOINTERFACE`
+```cpp
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetDefaultContext(0, nullptr, &param3Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetInstanceFromFile`
+
+**Kind:** `Forwarded` | **Ordinal:** `906` | **CC:** `stdcall` | **x86 stack:** `32B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetInstanceFromFile` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cogetinstancefromfile)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetInstanceFromFile`. Creates a new object and initializes it from a file using IPersistFile::Load .
+
+- **Direct Callees:** `combase!CoGetInstanceFromFile`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetInstanceFromFile(void* pServerInfo, void* pClsid, void* punkOuter, std::uint32_t dwClsCtx, std::uint32_t grfMode, wchar_t* pwszName, std::uint32_t dwCount, void* pResults)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pServerInfo` | `void*` | `in, opt` | `8/4B` | A pointer to a COSERVERINFO structure that specifies the computer on which to instantiate the object and the authentication setting to be used. |
+| 1 | `pClsid` | `void*` | `in, opt` | `8/4B` | A pointer to the class identifier of the object to be created. This parameter can be NULL , in which case there is a call to GetClassFile , using pwszName as its parameter to get the class of the object to be instantiated. |
+| 2 | `punkOuter` | `void*` | `in, opt` | `8/4B` | When non- NULL , indicates the instance is being created as part of an aggregate, and punkOuter is to be used as the pointer to the new instance's controlling IUnknown . |
+| 3 | `dwClsCtx` | `std::uint32_t` | `in` | `4/4B` | Values from the CLSCTX enumeration. |
+| 4 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Specifies how the file is to be opened. See STGM Constants . |
+| 5 | `pwszName` | `wchar_t*` | `in` | `8/4B` | The file used to initialize the object with IPersistFile::Load . This parameter cannot be NULL . |
+| 6 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This parameter must be greater than 0. |
+| 7 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+```cpp
+wchar_t pwszNameBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetInstanceFromFile(nullptr, nullptr, nullptr, 0U, 0U, pwszNameBuf, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetInstanceFromIStorage`
+
+**Kind:** `Forwarded` | **Ordinal:** `907` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetInstanceFromIStorage` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cogetinstancefromistorage)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetInstanceFromIStorage`. Creates a new object and initializes it from a storage object through an internal call to IPersistFile::Load .
+
+- **Direct Callees:** `combase!CoGetInstanceFromIStorage`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetInstanceFromIStorage(void* pServerInfo, void* pClsid, void* punkOuter, std::uint32_t dwClsCtx, void* pstg, std::uint32_t dwCount, void* pResults)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pServerInfo` | `void*` | `in, opt` | `8/4B` | A pointer to a COSERVERINFO structure that specifies the computer on which to instantiate the object and the authentication setting to be used. |
+| 1 | `pClsid` | `void*` | `in, opt` | `8/4B` | A pointer to the class identifier of the object to be created. This parameter can be NULL , in which case there is a call to IStorage::Stat to find the class of the object. |
+| 2 | `punkOuter` | `void*` | `in, opt` | `8/4B` | When non- NULL , indicates the instance is being created as part of an aggregate, and punkOuter is to be used as the pointer to the new instance's controlling IUnknown . |
+| 3 | `dwClsCtx` | `std::uint32_t` | `in` | `4/4B` | Values from the CLSCTX enumeration. |
+| 4 | `pstg` | `void*` | `in` | `8/4B` | A pointer to the storage object used to initialize the object with IPersistFile::Load . This parameter cannot be NULL . |
+| 5 | `dwCount` | `std::uint32_t` | `in` | `4/4B` | The number of structures in pResults . This parameter must be greater than 0. |
+| 6 | `pResults` | `void*` | `inout` | `8/4B` | An array of MULTI_QI structures. Each structure has three members: the identifier for a requested interface ( pIID ), the location to return the interface pointer ( pItf ) and the return value of the call to QueryInterface ( hr ). |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`, `CO_E_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetInstanceFromIStorage(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetInterceptor`
+
+**Kind:** `Function` | **Ordinal:** `908` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/callobj/nf-callobj-cogetinterceptor)
+
+Instantiates the appropriate interceptor for the specified interface to be intercepted and returns the newly created interceptor.
+
+- **Direct Callees:** `ole32!For@Interceptor`
+- **Callers (4 across corpus):** `comsvcs!GetInterceptor@CPlayer`, `comsvcs!HandleQueryInterface@CBabyJitInterceptor`, `comsvcs!Init2@CInterfaceManager`, `msdtctm!Init@CAscInterceptor`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetInterceptor(const void* iidIntercepted, void* punkOuter, const void* iid, void** ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iidIntercepted` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface for which an interceptor is to be returned. |
+| 1 | `punkOuter` | `void*` | `in` | `8/4B` | If this parameter is NULL , the object is not being created as part of an aggregate. Otherwise, this parameter is a pointer to the aggregate object's IUnknown interface (the controlling IUnknown ). |
+| 2 | `iid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface desired on the interceptor. |
+| 3 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in iid . Upon successful return, ppv contains the requested interceptor pointer. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`
+```cpp
+void* ppvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetInterceptor(nullptr, nullptr, nullptr, &ppvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetInterceptorForOle32`
+
+**Kind:** `Function` | **Ordinal:** `909` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves interceptor for ole32; delegates to `kernelbase!InitOnceExecuteOnce`, `ole32!GetInterfaceHelperClsid`, `ole32!TryCreateFromTypeInfo@Interceptor`, `ole32!CreateInstance@?$GenericInstantiator@UDISPATCH_INTERCEPTOR`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+
+- **Synchronization / Locks:** `InitOnce`
+- **Direct Callees:** `kernelbase!InitOnceExecuteOnce`, `ole32!GetInterfaceHelperClsid`, `ole32!TryCreateFromTypeInfo@Interceptor`, `ole32!CreateInstance@?$GenericInstantiator@UDISPATCH_INTERCEPTOR`, `kernelbase!GetLastError`, `combase!CoGetClassObject`, `ole32!Return_Hr@in1diag3@details@wil`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (1 across corpus):** `combase!CreateLightPS@CStdWrapper`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetInterceptorForOle32(void* iidIntercepted, void* punkOuter, void* iid, char** ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iidIntercepted` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing iid intercepted storage. |
+| 1 | `punkOuter` | `void*` | `out, opt` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving punk outer on output. |
+| 2 | `iid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing iid storage. |
+| 3 | `ppv` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned ppv. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_SERVICE_DISABLED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `REGDB_E_READREGDB`, `CO_E_DLLNOTFOUND`, `CO_E_APPNOTFOUND`, `E_ACCESSDENIED`, `CO_E_ERRORINDLL`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+char* ppvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetInterceptorForOle32(nullptr, nullptr, nullptr, &ppvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetInterceptorFromTypeInfo`
+
+**Kind:** `Function` | **Ordinal:** `910` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Retrieves interceptor from type info; delegates to `ole32!ForTypeInfo@Interceptor`.
+
+- **Direct Callees:** `ole32!ForTypeInfo@Interceptor`
+- **Callers (1 across corpus):** `es!CreateEventInterceptor@FiringAgent`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetInterceptorFromTypeInfo(const void* iidIntercepted, void* punkOuter, void* typeInfo, const void* iid, void** ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iidIntercepted` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying iid intercepted input data. |
+| 1 | `punkOuter` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving punk outer on output. |
+| 2 | `typeInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing type info storage. |
+| 3 | `iid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying iid input data. |
+| 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetInterceptorFromTypeInfo(nullptr, nullptr, nullptr, nullptr, &ppvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetInterfaceAndReleaseStream`
+
+**Kind:** `Forwarded` | **Ordinal:** `911` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetInterfaceAndReleaseStream` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetinterfaceandreleasestream)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetInterfaceAndReleaseStream`. Unmarshals a buffer containing an interface pointer and releases the stream when an interface pointer has been marshaled from another thread to the calling thread.
+
+- **Direct Callees:** `combase!CoGetInterfaceAndReleaseStream`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetInterfaceAndReleaseStream(void* pStm, const void* iid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStm` | `void*` | `in` | `8/4B` | A pointer to the IStream interface on the stream to be unmarshaled. |
+| 1 | `iid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface requested from the unmarshaled object. |
+| 2 | `ppv` | `void*` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer to the unmarshaled interface. |
+
+- **Returns:** This function can return the standard return values S_OK and E_INVALIDARG, as well as any of the values returned by CoUnmarshalInterface .
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `ERROR_POSSIBLE_DEADLOCK`, `E_FAIL`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetInterfaceAndReleaseStream(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetMalloc`
+
+**Kind:** `Forwarded` | **Ordinal:** `912` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetMalloc` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetmalloc)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetMalloc`. Retrieves a pointer to the default OLE task memory allocator (which supports the system implementation of the IMalloc interface) so applications can call its methods to manage memory.
+
+- **Direct Callees:** `combase!CoGetMalloc`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetMalloc(std::uint32_t dwMemContext, void* ppMalloc)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwMemContext` | `std::uint32_t` | `in` | `4/4B` | This parameter must be 1. |
+| 1 | `ppMalloc` | `void*` | `out` | `8/4B` | The address of an IMalloc* pointer variable that receives the interface pointer to the memory allocator. |
+
+- **Returns:** This function can return the standard return values S_OK, E_INVALIDARG, and E_OUTOFMEMORY.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetMalloc(0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetMarshalSizeMax`
+
+**Kind:** `Forwarded` | **Ordinal:** `913` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetMarshalSizeMax` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetmarshalsizemax)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetMarshalSizeMax`. Returns an upper bound on the number of bytes needed to marshal the specified interface pointer to the specified object.
+
+- **Direct Callees:** `combase!CoGetMarshalSizeMax`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetMarshalSizeMax(std::uint32_t* pulSize, const void* riid, void* pUnk, std::uint32_t dwDestContext, void* pvDestContext, std::uint32_t mshlflags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pulSize` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the upper-bound value on the size, in bytes, of the data packet to be written to the marshaling stream. If this parameter is 0, the size of the packet is unknown. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface whose pointer is to be marshaled. This interface must be derived from the IUnknown interface. |
+| 2 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the interface to be marshaled. This interface must be derived from the IUnknown interface. |
+| 3 | `dwDestContext` | `std::uint32_t` | `in` | `4/4B` | The destination context where the specified interface is to be unmarshaled. Values for dwDestContext come from the enumeration MSHCTX . |
+| 4 | `pvDestContext` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+| 5 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the data to be marshaled is to be transmitted back to the client process the normal case or written to a global table, where it can be retrieved by multiple clients. Values come from the enumeration MSHLFLAGS . |
+
+- **Returns:** This function can return the standard return value E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+```cpp
+std::uint32_t pulSizeVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetMarshalSizeMax(&pulSizeVal, nullptr, nullptr, 0U, nullptr, 0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetModuleType`
+
+**Kind:** `Forwarded` | **Ordinal:** `914` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetModuleType`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetModuleType`: Retrieves module type; delegates to `combase!CoGetModuleArchitecture`, `combase!IsWppLevelEnabled`, `combase!$ComTraceMessageT@PEAGJ`; reaches syscall(s) `NtQueryInformationFile`, `NtCreateSection`, `NtAlertThreadByThreadIdEx`.
+
+- **Direct Callees:** `combase!CoGetModuleType`
+- **Syscall Reach:** `NtQueryInformationFile`, `NtCreateSection`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetModuleType(wchar_t* fileName, std::uint32_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `fileName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for file name. |
+| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_BAD_EXE_FORMAT`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_BAD_LENGTH`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_IO_PENDING`, `ERROR_ALERTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PENDING`, `STATUS_ALERTED`, `STATUS_USER_APC`, `STATUS_INVALID_INFO_CLASS`, `STATUS_FILE_HANDLE_REVOKED`
+```cpp
+wchar_t fileNameBuf[64]{};
+std::uint32_t arg2Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetModuleType(fileNameBuf, &arg2Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetObject`
+
+**Kind:** `Function` | **Ordinal:** `915` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cogetobject)
+
+Converts a display name into a moniker that identifies the object named, and then binds to the object identified by the moniker.
+
+- **Direct Callees:** `ole32!Create@CBindCtx`, `ole32!MkParseDisplayName`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (77 across corpus):** `accessibilitycpl!CoCreateInstanceAsAdmin`, `acgenral!CoCreateInstanceAsAdmin`, `acppage!ElevateCompatibilityTab`, `bdeui!BuisCreateElevatedProxyObject`, `cdp!DesktopGetHandlerInternal@ComObjectCreator@share`, `certenroll!CertEnrollWebAsAdminCreateComObject@CX509Machine`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetObject(const wchar_t* pszName, void* pBindOptions, const void* riid, void** ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszName` | `const wchar_t*` | `in` | `8/4B` | The display name of the object to be created. |
+| 1 | `pBindOptions` | `void*` | `in, opt` | `8/4B` | The binding options used to create a moniker that creates the actual object. For details, see BIND_OPTS . This parameter can be NULL . |
+| 2 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of an interface that is implemented on the object to be created. |
+| 3 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer to the interface specified by riid on the object that is created. |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `MK_E_SYNTAX`, `MK_E_NOOBJECT`, `MK_E_EXCEEDEDDEADLINE`, `MK_E_CONNECTMANUALLY`, `MK_E_INTERMEDIATEINTERFACENOTSUPPORTED`, `E_INVALIDARG`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+void* ppvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetObject(L"", nullptr, nullptr, &ppvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetObjectContext`
+
+**Kind:** `Forwarded` | **Ordinal:** `916` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetObjectContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetobjectcontext)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetObjectContext`. Returns the context for the current object.
+
+- **Direct Callees:** `combase!CoGetObjectContext`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetObjectContext(const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `riid` | `const void*` | `in` | `8/4B` | A reference to the ID of an interface that is implemented on the context object. For objects running within COM applications, IID_IComThreadingInfo, IID_IContext, and IID_IContextCallback are available. |
+| 1 | `ppv` | `void*` | `out` | `8/4B` | The address of a pointer to the interface specified by riid on the context object. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOINTERFACE`, `CO_E_NOTINITIALIZED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetObjectContext(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetPSClsid`
+
+**Kind:** `Forwarded` | **Ordinal:** `917` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetPSClsid` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetpsclsid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetPSClsid`. Returns the CLSID of the DLL that implements the proxy and stub for the specified interface.
+
+- **Direct Callees:** `combase!CoGetPSClsid`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetPSClsid(const void* riid, void* pClsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `riid` | `const void*` | `in` | `8/4B` | The interface whose proxy/stub CLSID is to be returned. |
+| 1 | `pClsid` | `void*` | `out` | `8/4B` | Specifies where to store the proxy/stub CLSID for the interface specified by riid . |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `REGDB_E_IIDNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetPSClsid(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetProcessIdentifier`
+
+**Kind:** `Forwarded` | **Ordinal:** `918` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetProcessIdentifier`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetProcessIdentifier`: Retrieves process identifier.
+
+- **Direct Callees:** `combase!CoGetProcessIdentifier`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetProcessIdentifier(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetProcessIdentifier(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetStandardMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `919` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetStandardMarshal` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetstandardmarshal)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetStandardMarshal`. Creates a default, or standard, marshaling object in either the client process or the server process, depending on the caller, and returns a pointer to that object's IMarshal implementation.
+
+- **Direct Callees:** `combase!CoGetStandardMarshal`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetStandardMarshal(const void* riid, void* pUnk, std::uint32_t dwDestContext, void* pvDestContext, std::uint32_t mshlflags, void* ppMarshal)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface whose pointer is to be marshaled. This interface must be derived from the IUnknown interface. |
+| 1 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the interface to be marshaled. |
+| 2 | `dwDestContext` | `std::uint32_t` | `in` | `4/4B` | The destination context where the specified interface is to be unmarshaled. Values come from the enumeration MSHCTX . |
+| 3 | `pvDestContext` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+| 4 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | Indicates whether the data to be marshaled is to be transmitted back to the client process (the normal case) or written to a global table where it can be retrieved by multiple clients. Values come from the MSHLFLAGS enumeration. |
+| 5 | `ppMarshal` | `void*` | `out` | `8/4B` | The address of IMarshal* pointer variable that receives the interface pointer to the standard marshaler. |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetStandardMarshal(nullptr, nullptr, 0U, nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetStdMarshalEx`
+
+**Kind:** `Forwarded` | **Ordinal:** `920` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetStdMarshalEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogetstdmarshalex)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetStdMarshalEx`. Creates an aggregated standard marshaler for use with lightweight client-side handlers.
+
+- **Direct Callees:** `combase!CoGetStdMarshalEx`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetStdMarshalEx(void* pUnkOuter, std::uint32_t smexflags, void* ppUnkInner)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnkOuter` | `void*` | `in` | `8/4B` | A pointer to the controlling IUnknown . |
+| 1 | `smexflags` | `std::uint32_t` | `in` | `4/4B` | One of two values indicating whether the aggregated standard marshaler is on the client side or the server side. These flags are defined in the STDMSHLFLAGS enumeration. |
+| 2 | `ppUnkInner` | `void*` | `out` | `8/4B` | On successful return, address of pointer to the IUnknown interface on the newly-created aggregated standard marshaler. If an error occurs, this value is NULL . |
+
+- **Returns:** This function returns S_OK.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetStdMarshalEx(nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetSystemSecurityPermissions`
+
+**Kind:** `Forwarded` | **Ordinal:** `921` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetSystemSecurityPermissions` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cogetsystemsecuritypermissions)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetSystemSecurityPermissions`. Returns the default values of the Security Descriptors of the machine-wide launch and access permissions, as well as launch and access limits.
+
+- **Direct Callees:** `combase!CoGetSystemSecurityPermissions`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetSystemSecurityPermissions(std::int32_t param1, void** param2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::int32_t` | `in` | `4/4B` | A value from the COMSD enumeration. Specifies the type of the requested system security permissions, such as launch permissions, access permissions, launch restrictions, and access restrictions. |
+| 1 | `param2` | `void**` | `out` | `8/4B` | Pointer to a caller-supplied variable that this routine sets to the address of a buffer containing the SECURITY_DESCRIPTOR for the system security permissions. |
+
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_FAIL`, `E_OUTOFMEMORY`
+```cpp
+void* param2Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoGetSystemSecurityPermissions(0, &param2Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoGetSystemWow64DirectoryW`
+
+**Kind:** `Function` | **Ordinal:** `922` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Wrapper in `ole32.dll` around `kernelbase!GetSystemWow64DirectoryW` (retrieves the path of the system directory used by WOW64).
+
+- **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
+- **Direct Callees:** `kernelbase!GetSystemWow64DirectoryW`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Signature:** `std::uint32_t CBNT_WINAPI CoGetSystemWow64DirectoryW(wchar_t* buffer, std::uint32_t uSize)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of size. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_BAD_ARGUMENTS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+```cpp
+wchar_t bufferBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeCoGetSystemWow64DirectoryW(bufferBuf, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoGetTreatAsClass`
+
+**Kind:** `Forwarded` | **Ordinal:** `923` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoGetTreatAsClass` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cogettreatasclass)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoGetTreatAsClass`. Returns the CLSID of an object that can emulate the specified object.
+
+- **Direct Callees:** `combase!CoGetTreatAsClass`
+- **Signature:** `std::int32_t CBNT_WINAPI CoGetTreatAsClass(const void* clsidOld, const void* pClsidNew)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsidOld` | `const void*` | `in` | `8/4B` | The CLSID of the object that can be emulated (treated as) an object with a different CLSID. |
+| 1 | `pClsidNew` | `const void*` | `out` | `8/4B` | A pointer to where the CLSID that can emulate clsidOld objects is retrieved. This parameter cannot be NULL . If there is no emulation information for clsidOld objects, the clsidOld parameter is supplied. |
+
+- **Returns:** This function can return the following values, as well as any error values returned by the CLSIDFromString function.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `REGDB_E_READREGDB`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoGetTreatAsClass(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoHandlePriorityEventsFromMessagePump`
+
+**Kind:** `Forwarded` | **Ordinal:** `924` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `COMBASE.#111` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/messagedispatcherapi/nf-messagedispatcherapi-cohandlepriorityeventsfrommessagepump)
+
+PE export forwarder to `COMBASE.#111`. Called by message dispatchers on an ASTA thread after dispatching a windows message to provide an opportunity for short-running infrastructural COM calls and other high-priority or short-running COM work to be dispatched between messages.
+
+- **Direct Callees:** `combase!#111`
+- **Signature:** `void CBNT_WINAPI CoHandlePriorityEventsFromMessagePump()`
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoHandlePriorityEventsFromMessagePump(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoImpersonateClient`
+
+**Kind:** `Forwarded` | **Ordinal:** `925` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoImpersonateClient` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coimpersonateclient)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoImpersonateClient`. Enables the server to impersonate the client of the current call for the duration of the call.
+
+- **Direct Callees:** `combase!CoImpersonateClient`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
+- **Signature:** `std::int32_t CBNT_WINAPI CoImpersonateClient()`
+
+- **Returns:** This function supports the standard return values, including S_OK.
+- **Possible Error / Status Codes:** `S_OK`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoImpersonateClient();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoIncrementMTAUsage`
+
+**Kind:** `Forwarded` | **Ordinal:** `926` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoIncrementMTAUsage` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coincrementmtausage)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoIncrementMTAUsage`. Keeps MTA support active when no MTA threads are running.
+
+- **Direct Callees:** `combase!CoIncrementMTAUsage`
+- **Signature:** `std::int32_t CBNT_WINAPI CoIncrementMTAUsage(void* pCookie)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pCookie` | `void*` | `out` | `8/4B` | Address of a PVOID variable that receives the cookie for the CoDecrementMTAUsage function, or NULL if the call fails. |
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `ERROR_POSSIBLE_DEADLOCK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoIncrementMTAUsage(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoInitialize`
+
+**Kind:** `Function` | **Ordinal:** `927` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coinitialize)
+
+Initializes the COM library on the current thread and identifies the concurrency model as single-thread apartment (STA). New applications should call CoInitializeEx instead of CoInitialize. If you want to use the Windows Runtime, you must call RoInitialize or Windows::Foundation::Initialize instead.
+
+- **Direct Callees:** `combase!CoInitializeEx`
+- **Callers (306 across corpus):** `aclui!EditConditionInternal`, `aclui!EditSecurityEx2`, `aclui!GetGroupCommonNameFromFQDN@CSidCache`, `aclui!InternalLookupNames@CSidCache`, `aclui!SqmStartSession@CSecurityDialogData`, `aclui!_DlgProc@CSecurityPage`
+- **Signature:** `std::int32_t CBNT_WINAPI CoInitialize(void* pvReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pvReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoInitialize(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoInitializeEx`
+
+**Kind:** `Forwarded` | **Ordinal:** `928` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoInitializeEx` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoInitializeEx`. Initializes the COM library for use by the calling thread, sets the thread's concurrency model, and creates a new apartment for the thread if one is required.
+
+- **Direct Callees:** `combase!CoInitializeEx`
+- **Signature:** `std::int32_t CBNT_WINAPI CoInitializeEx(void* pvReserved, std::uint32_t dwCoInit)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pvReserved` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+| 1 | `dwCoInit` | `std::uint32_t` | `in` | `4/4B` | The concurrency model and initialization options for the thread. Values for this parameter are taken from the COINIT enumeration. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoInitializeEx(nullptr, 0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoInitializeSecurity`
+
+**Kind:** `Forwarded` | **Ordinal:** `929` | **CC:** `stdcall` | **x86 stack:** `36B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoInitializeSecurity` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coinitializesecurity)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoInitializeSecurity`. Registers security and sets the default security values for the process.
+
+- **Direct Callees:** `combase!CoInitializeSecurity`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CoInitializeSecurity(void* pSecDesc, std::int32_t cAuthSvc, void* asAuthSvc, void* pReserved1, std::uint32_t dwAuthnLevel, std::uint32_t dwImpLevel, void* pAuthList, std::uint32_t dwCapabilities, void* pReserved3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSecDesc` | `void*` | `in, opt` | `8/4B` | The access permissions that a server will use to receive calls. This parameter is used by COM only when a server calls CoInitializeSecurity . |
+| 1 | `cAuthSvc` | `std::int32_t` | `in` | `4/4B` | The count of entries in the asAuthSvc parameter. This parameter is used by COM only when a server calls CoInitializeSecurity . |
+| 2 | `asAuthSvc` | `void*` | `in, opt` | `8/4B` | An array of authentication services that a server is willing to use to receive a call. This parameter is used by COM only when a server calls CoInitializeSecurity . For more information, see SOLE_AUTHENTICATION_SERVICE . |
+| 3 | `pReserved1` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+| 4 | `dwAuthnLevel` | `std::uint32_t` | `in` | `4/4B` | The default authentication level for the process. Both servers and clients use this parameter when they call CoInitializeSecurity . |
+| 5 | `dwImpLevel` | `std::uint32_t` | `in` | `4/4B` | The default impersonation level for proxies. The value of this parameter is used only when the process is a client. |
+| 6 | `pAuthList` | `void*` | `in, opt` | `8/4B` | A pointer to SOLE_AUTHENTICATION_LIST , which is an array of SOLE_AUTHENTICATION_INFO structures. |
+| 7 | `dwCapabilities` | `std::uint32_t` | `in` | `4/4B` | Additional capabilities of the client or server, specified by setting one or more EOLE_AUTHENTICATION_CAPABILITIES values. |
+| 8 | `pReserved3` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `RPC_E_TOO_LATE`, `RPC_E_NO_GOOD_SECURITY_PACKAGES`, `E_OUT_OF_MEMORY`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `CO_E_NOTINITIALIZED`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoInitializeSecurity(nullptr, 0, nullptr, nullptr, 0U, 0U, nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoInitializeWOW`
+
+**Kind:** `Function` | **Ordinal:** `930` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Wrapper in `ole32.dll` around `combase!CoInitializeWOW` (initializes wow; delegates to `combase!TLSAllocData@COleTls`, `ntdll!RtlEndStrongEnumerationHashTable`, `combase!CoInitializeEx`).
+
+- **Direct Callees:** `combase!CoInitializeWOW`
+- **Signature:** `std::int32_t CBNT_WINAPI CoInitializeWOW(void* mallocInterface, void* wowThunk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mallocInterface` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing malloc interface storage. |
+| 1 | `wowThunk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing wow thunk storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `CO_E_INIT_TLS`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoInitializeWOW(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoInstall`
+
+**Kind:** `Function` | **Ordinal:** `931` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coinstall)
+
+[This function is not supported and may be altered or unavailable in the future.] Installs the requested COM server application.
+
+- **Direct Callees:** `advapi32!InstallApplication`, `ole32!IsWppLevelEnabled`, `ole32!ComTraceMessage`
+- **Signature:** `std::int32_t CBNT_WINAPI CoInstall(void* pbc, std::uint32_t dwFlags, void* pClassSpec, void* pQuery, wchar_t* pszCodeBase)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pbc` | `void*` | `in` | `8/4B` | Reserved for future use; this value must be NULL . |
+| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use; this value must be 0. |
+| 2 | `pClassSpec` | `void*` | `in` | `8/4B` | A pointer to a uCLSSPEC union. The tyspec member must be set to TYSPEC_CLSID and the clsid member must be set to the CLSID to be installed. For more information, see TYSPEC . |
+| 3 | `pQuery` | `void*` | `in` | `8/4B` | A pointer to a QUERYCONTEXT structure. The dwContext field must be set to the desired CLSCTX value. For more information, see QUERYCONTEXT . |
+| 4 | `pszCodeBase` | `wchar_t*` | `in` | `8/4B` | Reserved for future use; this value must be NULL . |
+
+- **Returns:** This function supports the standard return value E_INVALIDARG, as well as the following.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_SUCCESS`
+```cpp
+wchar_t pszCodeBaseBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeCoInstall(nullptr, 0U, nullptr, nullptr, pszCodeBaseBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoInvalidateRemoteMachineBindings`
+
+**Kind:** `Forwarded` | **Ordinal:** `932` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoInvalidateRemoteMachineBindings` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coinvalidateremotemachinebindings)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoInvalidateRemoteMachineBindings`. Tells the service control manager to flush any cached RPC binding handles for the specified computer. Only administrators may call this function.
+
+- **Direct Callees:** `combase!CoInvalidateRemoteMachineBindings`
+- **Signature:** `std::int32_t CBNT_WINAPI CoInvalidateRemoteMachineBindings(wchar_t* pszMachineName)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszMachineName` | `wchar_t*` | `in` | `8/4B` | The computer name for which binding handles should be flushed, or an empty string to signify that all handles in the cache should be flushed. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_ACCESSDENIED`, `E_INVALIDARG`
+```cpp
+wchar_t pszMachineNameBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeCoInvalidateRemoteMachineBindings(pszMachineNameBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoIsHandlerConnected`
+
+**Kind:** `Forwarded` | **Ordinal:** `933` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoIsHandlerConnected` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coishandlerconnected)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoIsHandlerConnected`. Determines whether a remote object is connected to the corresponding in-process object.
+
+- **Direct Callees:** `combase!CoIsHandlerConnected`
+- **Signature:** `std::int32_t CBNT_WINAPI CoIsHandlerConnected(void* pUnk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the controlling IUnknown interface on the remote object. |
+
+- **Returns:** If the object is not remote or if it is remote and still connected, the return value is TRUE ; otherwise, it is FALSE .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoIsHandlerConnected(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoIsOle1Class`
+
+**Kind:** `Forwarded` | **Ordinal:** `934` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-3-1.CoIsOle1Class` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coisole1class)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-3-1.CoIsOle1Class`. Determines whether the specified CLSID represents an OLE 1 object.
+
+- **Direct Callees:** `combase!CoIsOle1Class`
+- **Signature:** `std::int32_t CBNT_WINAPI CoIsOle1Class(const void* rclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID to be checked. |
+
+- **Returns:** If the CLSID refers to an OLE 1 object, the return value is TRUE ; otherwise, it is FALSE .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoIsOle1Class(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoLoadLibrary`
+
+**Kind:** `Function` | **Ordinal:** `935` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coloadlibrary)
+
+Loads a specific DLL into the caller's process. CoLoadLibrary is equivalent to LoadLibraryEx . CoLoadLibrary does not affect the lifetime of the library.
+
+- **Direct Callees:** `ole32!LoadLibraryWithLogging`
+- **Callers (3 across corpus):** `odbcconf!Action_RegSvr`, `scansetting!sub_1800124F4`, `windows.ui.creddialogcontroller!OnPublisherCertificateLinkClicked_BGThread@Conse`
+- **Signature:** `HINSTANCE CBNT_WINAPI CoLoadLibrary(wchar_t* libName, std::int32_t bAutoFree)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `libName` | `wchar_t*` | `in` | `8/4B` | The name of the library to be loaded. |
+| 1 | `bAutoFree` | `std::int32_t` | `in` | `4/4B` | This parameter is maintained for compatibility with 16-bit applications, but is ignored. |
+
+- **Returns:** If the function succeeds, the return value is a handle to the loaded library; otherwise, it is NULL .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t libNameBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeCoLoadLibrary(libNameBuf, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoLockObjectExternal`
+
+**Kind:** `Forwarded` | **Ordinal:** `936` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoLockObjectExternal` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-colockobjectexternal)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoLockObjectExternal`. Called either to lock an object to ensure that it stays in memory, or to release such a lock.
+
+- **Direct Callees:** `combase!CoLockObjectExternal`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
+- **Signature:** `std::int32_t CBNT_WINAPI CoLockObjectExternal(void* pUnk, std::int32_t fLock, std::int32_t fLastUnlockReleases)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the object to be locked or unlocked. |
+| 1 | `fLock` | `std::int32_t` | `in` | `4/4B` | Indicates whether the object is to be locked or released. If this parameter is TRUE , the object is kept in memory, independent of AddRef / Release operations, registrations, or revocations. |
+| 2 | `fLastUnlockReleases` | `std::int32_t` | `in` | `4/4B` | If the lock is the last reference that is supposed to keep an object alive, specify TRUE to release all pointers to the object (there may be other references that are not supposed to keep it alive). |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, E_UNEXPECTED, and S_OK.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoLockObjectExternal(nullptr, 0, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoMarshalHresult`
+
+**Kind:** `Forwarded` | **Ordinal:** `937` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoMarshalHresult` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-comarshalhresult)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoMarshalHresult`. Marshals an HRESULT to the specified stream, from which it can be unmarshaled using the CoUnmarshalHresult function.
+
+- **Direct Callees:** `combase!CoMarshalHresult`
+- **Signature:** `std::int32_t CBNT_WINAPI CoMarshalHresult(void* pstm, std::int32_t hresult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the marshaling stream. See IStream . |
+| 1 | `hresult` | `std::int32_t` | `in` | `4/4B` | The HRESULT in the originating process. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `STG_E_MEDIUMFULL`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoMarshalHresult(nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoMarshalInterThreadInterfaceInStream`
+
+**Kind:** `Forwarded` | **Ordinal:** `938` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoMarshalInterThreadInterfaceInStream` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-comarshalinterthreadinterfaceinstream)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoMarshalInterThreadInterfaceInStream`. Marshals an interface pointer from one thread to another thread in the same process.
+
+- **Direct Callees:** `combase!CoMarshalInterThreadInterfaceInStream`
+- **Signature:** `std::int32_t CBNT_WINAPI CoMarshalInterThreadInterfaceInStream(const void* riid, void* pUnk, void* ppStm)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface to be marshaled. |
+| 1 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the interface to be marshaled, which must be derived from IUnknown . This parameter can be NULL . |
+| 2 | `ppStm` | `void*` | `out` | `8/4B` | The address of the IStream * pointer variable that receives the interface pointer to the stream that contains the marshaled interface. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoMarshalInterThreadInterfaceInStream(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoMarshalInterface`
+
+**Kind:** `Forwarded` | **Ordinal:** `939` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoMarshalInterface` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-comarshalinterface)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoMarshalInterface`. Writes into a stream the data required to initialize a proxy object in some client process.
+
+- **Direct Callees:** `combase!CoMarshalInterface`
+- **Signature:** `std::int32_t CBNT_WINAPI CoMarshalInterface(void* pStm, const void* riid, void* pUnk, std::uint32_t dwDestContext, void* pvDestContext, std::uint32_t mshlflags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStm` | `void*` | `in` | `8/4B` | A pointer to the stream to be used during marshaling. See IStream . |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface to be marshaled. This interface must be derived from the IUnknown interface. |
+| 2 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the interface to be marshaled. This interface must be derived from the IUnknown interface. |
+| 3 | `dwDestContext` | `std::uint32_t` | `in` | `4/4B` | The destination context where the specified interface is to be unmarshaled. The possible values come from the enumeration MSHCTX . |
+| 4 | `pvDestContext` | `void*` | `in, opt` | `8/4B` | This parameter is reserved and must be NULL . |
+| 5 | `mshlflags` | `std::uint32_t` | `in` | `4/4B` | The flags that specify whether the data to be marshaled is to be transmitted back to the client process (the typical case) or written to a global table, where it can be retrieved by multiple clients. The possible values come from the MSHLFLAGS enumeration. |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_OUTOFMEMORY, and E_UNEXPECTED, the stream-access error values returned by IStream , as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoMarshalInterface(nullptr, nullptr, nullptr, 0U, nullptr, 0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoPopServiceDomain`
+
+**Kind:** `Forwarded` | **Ordinal:** `940` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoPopServiceDomain`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoPopServiceDomain`: Pops service domain; delegates to `combase!LeaveServiceDomain`.
+
+- **Direct Callees:** `combase!CoPopServiceDomain`
+- **Signature:** `std::int32_t CBNT_WINAPI CoPopServiceDomain(void** ppObjContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ppObjContext` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned obj context. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+void* ppObjContextOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoPopServiceDomain(&ppObjContextOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoPushServiceDomain`
+
+**Kind:** `Forwarded` | **Ordinal:** `941` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoPushServiceDomain`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoPushServiceDomain`: Pushes service domain; delegates to `combase!IsValidInterface`, `combase!IsApartmentInitialized`, `combase!CoVrfNotifyEnterServiceDomain`.
+
+- **Direct Callees:** `combase!CoPushServiceDomain`
+- **Signature:** `std::int32_t CBNT_WINAPI CoPushServiceDomain(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `CO_E_NOTINITIALIZED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoPushServiceDomain(0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoQueryAuthenticationServices`
+
+**Kind:** `Forwarded` | **Ordinal:** `942` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoQueryAuthenticationServices` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coqueryauthenticationservices)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoQueryAuthenticationServices`. Retrieves a list of the authentication services registered when the process called CoInitializeSecurity .
+
+- **Direct Callees:** `combase!CoQueryAuthenticationServices`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CoQueryAuthenticationServices(std::uint32_t* pcAuthSvc, void** asAuthSvc)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pcAuthSvc` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of entries returned in the asAuthSvc array. |
+| 1 | `asAuthSvc` | `void**` | `out` | `8/4B` | A pointer to an array of SOLE_AUTHENTICATION_SERVICE structures. The list is allocated through a call to the CoTaskMemAlloc function. The caller must free the list when finished with it by calling the CoTaskMemFree function. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+std::uint32_t pcAuthSvcVal{};
+void* asAuthSvcOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryAuthenticationServices(&pcAuthSvcVal, &asAuthSvcOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoQueryClientBlanket`
+
+**Kind:** `Forwarded` | **Ordinal:** `943` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoQueryClientBlanket` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coqueryclientblanket)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoQueryClientBlanket`. Called by the server to find out about the client that invoked the method executing on the current thread. This is a helper function for IServerSecurity::QueryBlanket .
+
+- **Direct Callees:** `combase!CoQueryClientBlanket`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
+- **Signature:** `std::int32_t CBNT_WINAPI CoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pAuthnSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication service. This will be a single value taken from the authentication service constants . If the caller specifies NULL , the current authentication service is not retrieved. |
+| 1 | `pAuthzSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authorization service. This will be a single value taken from the authorization constants . If the caller specifies NULL , the current authorization service is not retrieved. |
+| 2 | `pServerPrincName` | `void*` | `out, opt` | `8/4B` | The current principal name. The string will be allocated by the callee using CoTaskMemAlloc , and must be freed by the caller using CoTaskMemFree . |
+| 3 | `pAuthnLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication level. This will be a single value taken from the authentication level constants . If the caller specifies NULL , the current authentication level is not retrieved. |
+| 4 | `pImpLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | This parameter must be NULL . |
+| 5 | `pPrivs` | `void*` | `out, opt` | `8/4B` | A pointer to a handle that receives the privilege information for the client application. |
+| 6 | `pCapabilities` | `std::uint32_t*` | `inout, opt` | `8/4B` | A pointer to return flags indicating capabilities of the call. To request that the principal name be returned in fullsic form if Schannel is the authentication service, the caller can set the EOAC_MAKE_FULLSIC flag in this parameter. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+std::uint32_t pAuthnSvcVal{};
+std::uint32_t pAuthzSvcVal{};
+std::uint32_t pAuthnLevelVal{};
+std::uint32_t pImpLevelVal{};
+std::uint32_t pCapabilitiesVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryClientBlanket(&pAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitiesVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoQueryProxyBlanket`
+
+**Kind:** `Forwarded` | **Ordinal:** `944` | **CC:** `stdcall` | **x86 stack:** `32B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoQueryProxyBlanket` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coqueryproxyblanket)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoQueryProxyBlanket`. Retrieves the authentication information the client uses to make calls on the specified proxy. This is a helper function for IClientSecurity::QueryBlanket .
+
+- **Direct Callees:** `combase!CoQueryProxyBlanket`
+- **Signature:** `std::int32_t CBNT_WINAPI CoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxy` | `void*` | `in` | `8/4B` | A pointer indicating the proxy to query. This parameter cannot be NULL . For more information, see the Remarks section. |
+| 1 | `pwAuthnSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication service. This will be a single value taken from the authentication service constants . This parameter cannot be NULL . |
+| 2 | `pAuthzSvc` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authorization service. This will be a single value taken from the authorization constants . If the caller specifies NULL , the current authorization service is not retrieved. |
+| 3 | `pServerPrincName` | `void*` | `out, opt` | `8/4B` | The current principal name. The string will be allocated by the callee using CoTaskMemAlloc , and must be freed by the caller using CoTaskMemFree . |
+| 4 | `pAuthnLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current authentication level. This will be a single value taken from the authentication level constants . If the caller specifies NULL , the current authentication level is not retrieved. |
+| 5 | `pImpLevel` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the current impersonation level. This will be a single value taken from the impersonation level constants . If the caller specifies NULL , the current impersonation level is not retrieved. |
+| 6 | `pAuthInfo` | `void*` | `out, opt` | `8/4B` | A pointer to a handle that receives the identity of the client that was passed to the last IClientSecurity::SetBlanket call (or the default value). |
+| 7 | `pCapabilites` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the capabilities of the proxy. If the caller specifies NULL , the current capability flags are not retrieved. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`
+```cpp
+std::uint32_t pwAuthnSvcVal{};
+std::uint32_t pAuthzSvcVal{};
+std::uint32_t pAuthnLevelVal{};
+std::uint32_t pImpLevelVal{};
+std::uint32_t pCapabilitesVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryProxyBlanket(nullptr, &pwAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitesVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoQueryReleaseObject`
+
+**Kind:** `Function` | **Ordinal:** `945` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Queries release object.
+
+- **Signature:** `std::uintptr_t CBNT_WINAPI CoQueryReleaseObject(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryReleaseObject(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoReactivateObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `946` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoReactivateObject`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoReactivateObject`: Internal/undocumented `combase.dll` routine implementing `Co Reactivate Object`; delegates to `combase!Reactivate@CIDObject`, `combase!Release@CIDObject`; invoked by `comsvcs!CreateNextObject@CJITActivation`.
+
+- **Direct Callees:** `combase!CoReactivateObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoReactivateObject(void* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoReactivateObject(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterActivationFilter`
+
+**Kind:** `Forwarded` | **Ordinal:** `947` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoRegisterActivationFilter` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coregisteractivationfilter)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoRegisterActivationFilter`. Registers a process-wide filter to process activation requests.
+
+- **Direct Callees:** `combase!CoRegisterActivationFilter`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterActivationFilter(void* pActivationFilter)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pActivationFilter` | `void*` | `in` | `8/4B` | Pointer to the filter to register. |
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterActivationFilter(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterChannelHook`
+
+**Kind:** `Forwarded` | **Ordinal:** `948` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.#112` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coregisterchannelhook)
+
+PE export forwarder to `COMBASE.#112`. Registers a channel hook.
+
+- **Direct Callees:** `combase!#112`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterChannelHook(const void* extensionUuid, void* pChannelHook)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `extensionUuid` | `const void*` | `in` | `8/4B` | The extension to register. |
+| 1 | `pChannelHook` | `void*` | `in` | `8/4B` | The channel hook to register. |
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterChannelHook(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterClassObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `949` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoRegisterClassObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coregisterclassobject)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoRegisterClassObject`. Registers an EXE class object with OLE so other applications can connect to it.
+
+- **Direct Callees:** `combase!CoRegisterClassObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterClassObject(const void* rclsid, void* pUnk, std::uint32_t dwClsContext, std::uint32_t flags, std::uint32_t* lpdwRegister)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID to be registered. |
+| 1 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the class object whose availability is being published. |
+| 2 | `dwClsContext` | `std::uint32_t` | `in` | `4/4B` | The context in which the executable code is to be run. For information on these context values, see the CLSCTX enumeration. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Indicates how connections are made to the class object. For information on these flags, see the REGCLS enumeration. |
+| 4 | `lpdwRegister` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a value that identifies the class object registered; later used by the CoRevokeClassObject function to revoke the registration. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `REGDB_E_CLASSNOTREG`
+```cpp
+std::uint32_t lpdwRegisterVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterClassObject(nullptr, nullptr, 0U, 0U, &lpdwRegisterVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterInitializeSpy`
+
+**Kind:** `Forwarded` | **Ordinal:** `950` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoRegisterInitializeSpy` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coregisterinitializespy)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoRegisterInitializeSpy`. Registers an implementation of the IInitializeSpy interface. The IInitializeSpy interface is defined to allow developers to perform initialization and cleanup on COM apartments.
+
+- **Direct Callees:** `combase!CoRegisterInitializeSpy`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterInitializeSpy(void* pSpy, void* puliCookie)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSpy` | `void*` | `in` | `8/4B` | A pointer to an instance of the IInitializeSpy implementation. |
+| 1 | `puliCookie` | `void*` | `out` | `8/4B` | The address at which to store a cookie that identifies this registration. |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `CO_E_INIT_TLS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterInitializeSpy(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterMallocSpy`
+
+**Kind:** `Forwarded` | **Ordinal:** `951` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoRegisterMallocSpy` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coregistermallocspy)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoRegisterMallocSpy`. Registers an implementation of the IMallocSpy interface, thereafter requiring OLE to call its wrapper methods around every call to the corresponding IMalloc method.
+
+- **Direct Callees:** `combase!CoRegisterMallocSpy`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterMallocSpy(void* pMallocSpy)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pMallocSpy` | `void*` | `in` | `8/4B` | A pointer to an instance of the IMallocSpy implementation. |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `CO_E_OBJISREG`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterMallocSpy(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterMessageFilter`
+
+**Kind:** `Function` | **Ordinal:** `952` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-coregistermessagefilter)
+
+Registers with OLE the instance of an IMessageFilter interface, which is to be used for handling concurrency issues on the current thread. Only one message filter can be registered for each thread. Threads in multithreaded apartments cannot have message filters.
+
+- **Direct Callees:** `combase!CoRegisterMessageFilter`
+- **Callers (14 across corpus):** `mfc140!Register@COleMessageFilter`, `mfc140!Revoke@COleMessageFilter`, `mfc140d!Register@COleMessageFilter`, `mfc140d!Revoke@COleMessageFilter`, `mfc140u!Register@COleMessageFilter`, `mfc140u!Revoke@COleMessageFilter`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterMessageFilter(void* messageFilter, void* lplpMessageFilter)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `messageFilter` | `void*` | `in, opt` | `8/4B` | A pointer to the IMessageFilter interface on the message filter. This message filter should be registered on the current thread, replacing the previous message filter (if any). |
+| 1 | `lplpMessageFilter` | `void*` | `out, opt` | `8/4B` | Address of the IMessageFilter * pointer variable that receives the interface pointer to the previously registered message filter. If there was no previously registered message filter for the current thread, the value of * lplpMessageFilter is NULL . |
+
+- **Returns:** If the instance was registered or revoked successfully, the return value is S_OK; otherwise, it is S_FALSE.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterMessageFilter(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterPSClsid`
+
+**Kind:** `Forwarded` | **Ordinal:** `953` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoRegisterPSClsid` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coregisterpsclsid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoRegisterPSClsid`. Enables a downloaded DLL to register its custom interfaces within its running process so that the marshaling code will be able to marshal those interfaces.
+
+- **Direct Callees:** `combase!CoRegisterPSClsid`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterPSClsid(const void* riid, const void* rclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `riid` | `const void*` | `in` | `8/4B` | A pointer to the IID of the interface to be registered. |
+| 1 | `rclsid` | `const void*` | `in` | `8/4B` | A pointer to the CLSID of the DLL that contains the proxy/stub code for the custom interface specified by riid . |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterPSClsid(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterSurrogate`
+
+**Kind:** `Forwarded` | **Ordinal:** `954` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoRegisterSurrogate` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coregistersurrogate)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoRegisterSurrogate`. Registers the surrogate process through its ISurrogate interface pointer.
+
+- **Direct Callees:** `combase!CoRegisterSurrogate`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterSurrogate(void* pSurrogate)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSurrogate` | `void*` | `in` | `8/4B` | A pointer to the ISurrogate interface on the surrogate process to be registered. |
+
+- **Returns:** This function returns S_OK to indicate that the surrogate process was registered successfully.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_NOTINITIALIZED`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterSurrogate(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRegisterSurrogateEx`
+
+**Kind:** `Function` | **Ordinal:** `955` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Wrapper in `ole32.dll` around `combase!CoRegisterSurrogateEx` (registers surrogate ex; delegates to `combase!IsApartmentInitialized`, `ntdll!RtlAllocateHeap`, `combase!0CSurrogateProcessActivator`, `combase!Initialize@CSurrogateProcessActivator`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`).
+
+- **Direct Callees:** `combase!CoRegisterSurrogateEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRegisterSurrogateEx(void* rguidProcessID, void* pISurrogate)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rguidProcessID` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rguid process id storage. |
+| 1 | `pISurrogate` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing i surrogate storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `CO_E_ALREADYINITIALIZED`, `CO_E_NOTINITIALIZED`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRegisterSurrogateEx(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoReleaseMarshalData`
+
+**Kind:** `Forwarded` | **Ordinal:** `956` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoReleaseMarshalData` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coreleasemarshaldata)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoReleaseMarshalData`. Destroys a previously marshaled data packet.
+
+- **Direct Callees:** `combase!CoReleaseMarshalData`
+- **Signature:** `std::int32_t CBNT_WINAPI CoReleaseMarshalData(void* pStm)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStm` | `void*` | `in` | `8/4B` | A pointer to the stream that contains the data packet to be destroyed. See IStream . |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoReleaseMarshalData(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoReleaseServerProcess`
+
+**Kind:** `Forwarded` | **Ordinal:** `957` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoReleaseServerProcess` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coreleaseserverprocess)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoReleaseServerProcess`. Decrements the global per-process reference count.
+
+- **Direct Callees:** `combase!CoReleaseServerProcess`
+- **Signature:** `std::uint32_t CBNT_WINAPI CoReleaseServerProcess()`
+
+- **Returns:** If the server application should initiate its cleanup, the function returns 0; otherwise, the function returns a nonzero value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoReleaseServerProcess();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CoResumeClassObjects`
+
+**Kind:** `Forwarded` | **Ordinal:** `958` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoResumeClassObjects` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coresumeclassobjects)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoResumeClassObjects`. Called by a server that can register multiple class objects to inform the SCM about all registered classes, and permits activation requests for those class objects.
+
+- **Direct Callees:** `combase!CoResumeClassObjects`
+- **Signature:** `std::int32_t CBNT_WINAPI CoResumeClassObjects()`
+
+- **Returns:** This function returns S_OK to indicate that the CLSID was retrieved successfully.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoResumeClassObjects();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRetireServer`
+
+**Kind:** `Forwarded` | **Ordinal:** `959` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoRetireServer`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoRetireServer`: Internal/undocumented `combase.dll` routine implementing `Co Retire Server`; delegates to `combase!RetireServer@CRpcResolver`; invoked by `comsvcs!AppHangTerminateProcess@CTrackerServerImpl`, `comsvcs!RecycleProcessInternal@CTrackerServerImpl`.
+
+- **Direct Callees:** `combase!CoRetireServer`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRetireServer(void* gUID)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `gUID` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing g uid storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRetireServer(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRevertToSelf`
+
+**Kind:** `Forwarded` | **Ordinal:** `960` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoRevertToSelf` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coreverttoself)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoRevertToSelf`. Restores the authentication information on a thread of execution.
+
+- **Direct Callees:** `combase!CoRevertToSelf`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRevertToSelf()`
+
+- **Returns:** This function supports the standard return values, including S_OK to indicate success.
+- **Possible Error / Status Codes:** `S_OK`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRevertToSelf();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRevokeClassObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `961` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoRevokeClassObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-corevokeclassobject)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoRevokeClassObject`. Informs OLE that a class object, previously registered with the CoRegisterClassObject function, is no longer available for use.
+
+- **Direct Callees:** `combase!CoRevokeClassObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRevokeClassObject(std::uint32_t dwRegister)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwRegister` | `std::uint32_t` | `in` | `4/4B` | A token previously returned from the CoRegisterClassObject function. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTREG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRevokeClassObject(0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRevokeInitializeSpy`
+
+**Kind:** `Forwarded` | **Ordinal:** `962` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoRevokeInitializeSpy` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-corevokeinitializespy)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoRevokeInitializeSpy`. Revokes a registered implementation of the IInitializeSpy interface.
+
+- **Direct Callees:** `combase!CoRevokeInitializeSpy`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRevokeInitializeSpy(ULARGE_INTEGER uliCookie)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `uliCookie` | `ULARGE_INTEGER` | `in` | `8/8B` | A ULARGE_INTEGER cookie identifying the registration. |
+
+- **Returns:** This function can return the standard return value E_INVALIDARG, as well as S_OK to indicate success.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `CO_E_INIT_TLS`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRevokeInitializeSpy(ULARGE_INTEGER{});
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoRevokeMallocSpy`
+
+**Kind:** `Forwarded` | **Ordinal:** `963` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoRevokeMallocSpy` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-corevokemallocspy)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoRevokeMallocSpy`. Revokes a registered IMallocSpy object.
+
+- **Direct Callees:** `combase!CoRevokeMallocSpy`
+- **Signature:** `std::int32_t CBNT_WINAPI CoRevokeMallocSpy()`
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `CO_E_OBJNOTREG`, `E_ACCESSDENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoRevokeMallocSpy();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoSetCancelObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `964` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoSetCancelObject` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cosetcancelobject)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoSetCancelObject`. Sets (registers) or resets (unregisters) a cancel object for use during subsequent cancel operations on the current thread.
+
+- **Direct Callees:** `combase!CoSetCancelObject`
+- **Signature:** `std::int32_t CBNT_WINAPI CoSetCancelObject(void* pUnk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnk` | `void*` | `in, opt` | `8/4B` | Pointer to the IUnknown interface on the cancel object to be set or reset on the current thread. If this parameter is NULL , the topmost cancel object is reset. |
+
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_ACCESSDENIED`, `E_NOINTERFACE`, `E_NOTIMPL`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoSetCancelObject(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoSetMessageDispatcher`
+
+**Kind:** `Forwarded` | **Ordinal:** `965` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `COMBASE.#110` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/messagedispatcherapi/nf-messagedispatcherapi-cosetmessagedispatcher)
+
+PE export forwarder to `COMBASE.#110`. Registers or unregisters the per-thread message dispatcher that is to be invoked when there are window messages available to dispatch within COM wait APIs on an ASTA thread.
+
+- **Direct Callees:** `combase!#110`
+- **Signature:** `void CBNT_WINAPI CoSetMessageDispatcher(void* iMessageDispatcher)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iMessageDispatcher` | `void*` | `in, opt` | `8/4B` | If non-null, message dispatcher object to register. This object must also implement IWeakReferenceSource . If null, unregisters the current message dispatcher. |
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoSetMessageDispatcher(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoSetProxyBlanket`
+
+**Kind:** `Forwarded` | **Ordinal:** `966` | **CC:** `stdcall` | **x86 stack:** `32B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoSetProxyBlanket` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cosetproxyblanket)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoSetProxyBlanket`. Sets the authentication information that will be used to make calls on the specified proxy. This is a helper function for IClientSecurity::SetBlanket .
+
+- **Direct Callees:** `combase!CoSetProxyBlanket`
+- **Signature:** `std::int32_t CBNT_WINAPI CoSetProxyBlanket(void* pProxy, std::uint32_t dwAuthnSvc, std::uint32_t dwAuthzSvc, wchar_t* pServerPrincName, std::uint32_t dwAuthnLevel, std::uint32_t dwImpLevel, void* pAuthInfo, std::uint32_t dwCapabilities)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxy` | `void*` | `in` | `8/4B` | The proxy to be set. |
+| 1 | `dwAuthnSvc` | `std::uint32_t` | `in` | `4/4B` | The authentication service to be used. For a list of possible values, see Authentication Service Constants . |
+| 2 | `dwAuthzSvc` | `std::uint32_t` | `in` | `4/4B` | The authorization service to be used. For a list of possible values, see Authorization Constants . |
+| 3 | `pServerPrincName` | `wchar_t*` | `in, opt` | `8/4B` | The server principal name to be used with the authentication service. If COLE_DEFAULT_PRINCIPAL is specified, DCOM will pick a principal name using its security blanket negotiation algorithm. |
+| 4 | `dwAuthnLevel` | `std::uint32_t` | `in` | `4/4B` | The authentication level to be used. For a list of possible values, see Authentication Level Constants . |
+| 5 | `dwImpLevel` | `std::uint32_t` | `in` | `4/4B` | The impersonation level to be used. For a list of possible values, see Impersonation Level Constants . |
+| 6 | `pAuthInfo` | `void*` | `in, opt` | `8/4B` | A pointer to an RPC_AUTH_IDENTITY_HANDLE value that establishes the identity of the client. |
+| 7 | `dwCapabilities` | `std::uint32_t` | `in` | `4/4B` | The capabilities of this proxy. For a list of possible values, see the EOLE_AUTHENTICATION_CAPABILITIES enumeration. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_NOINTERFACE`
+```cpp
+wchar_t pServerPrincNameBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeCoSetProxyBlanket(nullptr, 0U, 0U, pServerPrincNameBuf, 0U, 0U, nullptr, 0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoSetState`
+
+**Kind:** `Function` | **Ordinal:** `967` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Updates or configures state.
+
+- **Signature:** `std::int32_t CBNT_WINAPI CoSetState(void* stateObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `stateObject` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing state object storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoSetState(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoSuspendClassObjects`
+
+**Kind:** `Forwarded` | **Ordinal:** `968` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoSuspendClassObjects` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cosuspendclassobjects)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoSuspendClassObjects`. Prevents any new activation requests from the SCM on all class objects registered within the process.
+
+- **Direct Callees:** `combase!CoSuspendClassObjects`
+- **Signature:** `std::int32_t CBNT_WINAPI CoSuspendClassObjects()`
+
+- **Returns:** This function returns S_OK to indicate that the activation of class objects was successfully suspended.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoSuspendClassObjects();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoSwitchCallContext`
+
+**Kind:** `Forwarded` | **Ordinal:** `969` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoSwitchCallContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-coswitchcallcontext)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoSwitchCallContext`. Switches the call context object used by CoGetCallContext .
+
+- **Direct Callees:** `combase!CoSwitchCallContext`
+- **Signature:** `std::int32_t CBNT_WINAPI CoSwitchCallContext(void* pNewObject, void** ppOldObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pNewObject` | `void*` | `in, opt` | `8/4B` | A pointer to an interface on the new call context object. COM stores this pointer without adding a reference to the pointer until CoSwitchCallContext is called with another object. |
+| 1 | `ppOldObject` | `void**` | `out` | `8/4B` | The address of pointer variable that receives a pointer to the call context object of the call currently in progress. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUT_OF_MEMORY`
+```cpp
+void* ppOldObjectOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoSwitchCallContext(nullptr, &ppOldObjectOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoTaskMemAlloc`
+
+**Kind:** `Forwarded` | **Ordinal:** `970` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoTaskMemAlloc` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemalloc)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoTaskMemAlloc`. Allocates a block of task memory in the same way that IMalloc::Alloc does.
+
+- **Direct Callees:** `combase!CoTaskMemAlloc`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `void* CBNT_WINAPI CoTaskMemAlloc(std::size_t cb)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `cb` | `std::size_t` | `in` | `8/4B` | The size of the memory block to be allocated, in bytes. |
+
+- **Returns:** If the function succeeds, it returns the allocated memory block. Otherwise, it returns NULL .
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoTaskMemAlloc(0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CoTaskMemFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `971` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoTaskMemFree` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoTaskMemFree`. Frees a block of task memory previously allocated through a call to the CoTaskMemAlloc or CoTaskMemRealloc function.
+
+- **Direct Callees:** `combase!CoTaskMemFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `void CBNT_WINAPI CoTaskMemFree(void* pv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pv` | `void*` | `in, opt` | `8/4B` | A pointer to the memory block to be freed. If this parameter is NULL , the function has no effect. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoTaskMemFree(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoTaskMemRealloc`
+
+**Kind:** `Forwarded` | **Ordinal:** `972` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoTaskMemRealloc` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemrealloc)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoTaskMemRealloc`. Changes the size of a previously allocated block of task memory.
+
+- **Direct Callees:** `combase!CoTaskMemRealloc`
+- **Signature:** `void* CBNT_WINAPI CoTaskMemRealloc(void* pv, std::size_t cb)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pv` | `void*` | `in, opt` | `8/4B` | A pointer to the memory block to be reallocated. This parameter can be NULL , as discussed in Remarks. |
+| 1 | `cb` | `std::size_t` | `in` | `8/4B` | The size of the memory block to be reallocated, in bytes. This parameter can be 0, as discussed in Remarks. |
+
+- **Returns:** If the function succeeds, it returns the reallocated memory block. Otherwise, it returns NULL .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoTaskMemRealloc(nullptr, 0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!CoTestCancel`
+
+**Kind:** `Forwarded` | **Ordinal:** `973` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoTestCancel` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cotestcancel)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoTestCancel`. Determines whether the call being executed on the server has been canceled by the client.
+
+- **Direct Callees:** `combase!CoTestCancel`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
+- **Signature:** `std::int32_t CBNT_WINAPI CoTestCancel()`
+
+- **Returns:** This function can return the standard return values E_FAIL, E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `RPC_S_CALLPENDING`, `RPC_E_CALL_CANCELED`, `S_OK`, `E_NOINTERFACE`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoTestCancel();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoTreatAsClass`
+
+**Kind:** `Forwarded` | **Ordinal:** `974` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-3-1.CoTreatAsClass` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-cotreatasclass)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-3-1.CoTreatAsClass`. Establishes or removes an emulation, in which objects of one class are treated as objects of a different class.
+
+- **Direct Callees:** `combase!CoTreatAsClass`
+- **Signature:** `std::int32_t CBNT_WINAPI CoTreatAsClass(const void* clsidOld, const void* clsidNew)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsidOld` | `const void*` | `in` | `8/4B` | The CLSID of the object to be emulated. |
+| 1 | `clsidNew` | `const void*` | `in` | `8/4B` | The CLSID of the object that should emulate the original object. This replaces any existing emulation for clsidOld . This parameter can be CLSID_NULL, in which case any existing emulation for clsidOld is removed. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoTreatAsClass(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoTryGetInterceptorForAppModelVirtualization`
+
+**Kind:** `Function` | **Ordinal:** `975` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Internal/undocumented `ole32.dll` routine implementing `Co Try Get Interceptor For App Model Virtualization`; delegates to `ole32!TryForAppModelVirtualization@Interceptor`; invoked by `daxexec!TryCreateInterceptor@InterceptedInterface@Interc`.
+
+- **Direct Callees:** `ole32!TryForAppModelVirtualization@Interceptor`
+- **Callers (1 across corpus):** `daxexec!TryCreateInterceptor@InterceptedInterface@Interc`
+- **Signature:** `std::int32_t CBNT_WINAPI CoTryGetInterceptorForAppModelVirtualization(void* iidIntercepted, void* punkOuter, const void* iid, char** ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iidIntercepted` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing iid intercepted storage. |
+| 1 | `punkOuter` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving punk outer on output. |
+| 2 | `iid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying iid input data. |
+| 3 | `ppv` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned ppv. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+char* ppvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCoTryGetInterceptorForAppModelVirtualization(nullptr, nullptr, nullptr, &ppvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoUninitialize`
+
+**Kind:** `Forwarded` | **Ordinal:** `976` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoUninitialize` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-couninitialize)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoUninitialize`. Closes the COM library on the current thread, unloads all DLLs loaded by the thread, frees any other resources that the thread maintains, and forces all RPC connections on the thread to close.
+
+- **Direct Callees:** `combase!CoUninitialize`
+- **Syscall Reach:** `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
+- **Signature:** `void CBNT_WINAPI CoUninitialize()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoUninitialize(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoUnloadingWOW`
+
+**Kind:** `Function` | **Ordinal:** `977` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `ole32.dll` routine implementing `Co Unloading WOW`; delegates to `combase!Commit@CNdrStream`.
+
+- **Direct Callees:** `combase!Commit@CNdrStream`
+- **Signature:** `std::int32_t CBNT_WINAPI CoUnloadingWOW(std::int32_t param1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying param1. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoUnloadingWOW(0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoUnmarshalHresult`
+
+**Kind:** `Forwarded` | **Ordinal:** `978` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoUnmarshalHresult` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-counmarshalhresult)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoUnmarshalHresult`. Unmarshals an HRESULT type from the specified stream.
+
+- **Direct Callees:** `combase!CoUnmarshalHresult`
+- **Signature:** `std::int32_t CBNT_WINAPI CoUnmarshalHresult(void* pstm, std::int32_t* phresult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | A pointer to the stream from which the HRESULT is to be unmarshaled. |
+| 1 | `phresult` | `std::int32_t*` | `out` | `8/4B` | A pointer to the unmarshaled HRESULT . |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `STG_E_INVALIDPOINTER`, `E_INVALIDARG`
+```cpp
+std::int32_t phresultVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoUnmarshalHresult(nullptr, &phresultVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoUnmarshalInterface`
+
+**Kind:** `Forwarded` | **Ordinal:** `979` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoUnmarshalInterface` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-counmarshalinterface)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoUnmarshalInterface`. Initializes a newly created proxy using data written into the stream by a previous call to the CoMarshalInterface function, and returns an interface pointer to that proxy.
+
+- **Direct Callees:** `combase!CoUnmarshalInterface`
+- **Signature:** `std::int32_t CBNT_WINAPI CoUnmarshalInterface(void* pStm, const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStm` | `void*` | `in` | `8/4B` | A pointer to the stream from which the interface is to be unmarshaled. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface to be unmarshaled. For IID_NULL , the returned interface is the one defined by the stream, objref.iid. |
+| 2 | `ppv` | `void*` | `out` | `8/4B` | The address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer for the unmarshaled interface. |
+
+- **Returns:** This function can return the standard return value E_FAIL, errors returned by CoCreateInstance , and the following values.
+- **Possible Error / Status Codes:** `E_FAIL`, `S_OK`, `STG_E_INVALIDPOINTER`, `CO_E_NOTINITIALIZED`, `CO_E_OBJNOTCONNECTED`, `REGDB_E_CLASSNOTREG`, `E_NOINTERFACE`, `ERROR_POSSIBLE_DEADLOCK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoUnmarshalInterface(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoVrfCheckThreadState`
+
+**Kind:** `Forwarded` | **Ordinal:** `980` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoVrfCheckThreadState`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoVrfCheckThreadState`: Internal/undocumented `combase.dll` routine implementing `Co Vrf Check Thread State`; delegates to `combase!VerifyThreadStateEnabled@ComVerifierSettings`, `combase!StringCchCopyA`, `combase!CoVrfFormatInitUninitMessagesWithStacks`, `ntdll!RtlApplicationVerifierStop`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+
+- **Direct Callees:** `combase!CoVrfCheckThreadState`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`
+- **Signature:** `std::int32_t CBNT_WINAPI CoVrfCheckThreadState(void* param1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param1 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCoVrfCheckThreadState(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoVrfGetThreadState`
+
+**Kind:** `Forwarded` | **Ordinal:** `981` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoVrfGetThreadState`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoVrfGetThreadState`: Internal/undocumented `combase.dll` routine implementing `Co Vrf Get Thread State`; delegates to `combase!VerifyThreadStateEnabled@ComVerifierSettings`, `combase!TLSAllocData@COleTls`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `combase!CoVrfGetThreadState`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CoVrfGetThreadState(std::uint64_t* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg1 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+std::uint64_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeCoVrfGetThreadState(&arg1Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoVrfReleaseThreadState`
+
+**Kind:** `Forwarded` | **Ordinal:** `982` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoVrfReleaseThreadState`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoVrfReleaseThreadState`: Internal/undocumented `combase.dll` routine implementing `Co Vrf Release Thread State`; delegates to `combase!3@YAXPEAX_K@Z`.
+
+- **Direct Callees:** `combase!CoVrfReleaseThreadState`
+- **Signature:** `void CBNT_WINAPI CoVrfReleaseThreadState(void* block)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `block` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing block storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeCoVrfReleaseThreadState(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!CoWaitForMultipleHandles`
+
+**Kind:** `Forwarded` | **Ordinal:** `983` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoWaitForMultipleHandles` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cowaitformultiplehandles)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoWaitForMultipleHandles`. Waits for specified handles to be signaled or for a specified timeout period to elapse.
+
+- **Direct Callees:** `combase!CoWaitForMultipleHandles`
+- **Signature:** `std::int32_t CBNT_WINAPI CoWaitForMultipleHandles(std::uint32_t dwFlags, std::uint32_t dwTimeout, std::uint32_t cHandles, HANDLE* pHandles, std::uint32_t* lpdwindex)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The wait options. Possible values are taken from the COWAIT_FLAGS enumeration. |
+| 1 | `dwTimeout` | `std::uint32_t` | `in` | `4/4B` | The timeout period, in milliseconds. |
+| 2 | `cHandles` | `std::uint32_t` | `in` | `4/4B` | The number of elements in the pHandles array. |
+| 3 | `pHandles` | `HANDLE*` | `in` | `8/4B` | An array of handles. |
+| 4 | `lpdwindex` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that, when the returned status is S_OK, receives a value indicating the event that caused the function to return. |
+
+- **Returns:** This function can return the following values. Note The return value of CoWaitForMultipleHandles can be nondeterministic if the COWAIT_ALERTABLE flag is set in dwFlags , or if pHandles includes one or more handles to mutex objects.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `S_OK`, `E_INVALIDARG`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`
+```cpp
+HANDLE pHandlesVal{};
+std::uint32_t lpdwindexVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoWaitForMultipleHandles(0U, 0U, 0U, &pHandlesVal, &lpdwindexVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CoWaitForMultipleObjects`
+
+**Kind:** `Forwarded` | **Ordinal:** `984` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CoWaitForMultipleObjects` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-cowaitformultipleobjects)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CoWaitForMultipleObjects`. A replacement for CoWaitForMultipleHandles . This replacement API hides the options for CoWaitForMultipleHandles that are not supported in ASTA.
+
+- **Direct Callees:** `combase!CoWaitForMultipleObjects`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Signature:** `std::int32_t CBNT_WINAPI CoWaitForMultipleObjects(std::uint32_t dwFlags, std::uint32_t dwTimeout, std::uint32_t cHandles, const HANDLE* pHandles, std::uint32_t* lpdwindex)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | CWMO_FLAGS flag controlling whether call/window message reentrancy is enabled from this wait. By default, neither COM calls nor window messages are dispatched from CoWaitForMultipleObjects in ASTA. |
+| 1 | `dwTimeout` | `std::uint32_t` | `in` | `4/4B` | The timeout in milliseconds of the wait. |
+| 2 | `cHandles` | `std::uint32_t` | `in` | `4/4B` | The length of the pHandles array. Must be &lt;= 56. |
+| 3 | `pHandles` | `const HANDLE*` | `in` | `8/4B` | An array of handles to waitable kernel objects. |
+| 4 | `lpdwindex` | `std::uint32_t*` | `out` | `8/4B` | Receives the index of the handle that satisfied the wait. |
+
+- **Returns:** Same return values as CoWaitForMultipleHandles , except the ASTA-specific CO_E_NOTSUPPORTED cases instead return E_INVALIDARG from all apartment types.
+- **Possible Error / Status Codes:** `CO_E_NOTSUPPORTED`, `E_INVALIDARG`, `ERROR_SUCCESS`, `S_OK`, `RPC_E_NO_SYNC`, `RPC_S_CALLPENDING`, `CO_E_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+std::uint32_t lpdwindexVal{};
+const auto res = CbNt::Layers::Ole32::InvokeCoWaitForMultipleObjects(0U, 0U, 0U, nullptr, &lpdwindexVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ComPs_NdrDllCanUnloadNow`
+
+**Kind:** `Function` | **Ordinal:** `985` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `ole32.dll` routine implementing `Com Ps Ndr Dll Can Unload Now`.
+
+- **Signature:** `std::uintptr_t CBNT_WINAPI ComPs_NdrDllCanUnloadNow(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeComPs_NdrDllCanUnloadNow(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!ComPs_NdrDllGetClassObject`
+
+**Kind:** `Function` | **Ordinal:** `986` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `ole32.dll` routine implementing `Com Ps Ndr Dll Get Class Object`; delegates to `combase!NdrOleDllGetClassObject`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `msdtctm!InitUIServer@CDtcTmManager`, `msdtctm!DllGetClassObject`, `msdtctm!MapGwTxDllGetClassObject`.
+
+- **Direct Callees:** `combase!NdrOleDllGetClassObject`, `ntdll!RtlAllocateHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (4 across corpus):** `msdtctm!InitUIServer@CDtcTmManager`, `msdtctm!DllGetClassObject`, `msdtctm!MapGwTxDllGetClassObject`, `msdtctm!MapTxDllGetClassObject`
+- **Signature:** `std::int32_t CBNT_WINAPI ComPs_NdrDllGetClassObject(const void* buf2, std::uintptr_t arg2, std::uintptr_t arg3, void** arg4, std::uint64_t* arg5, void* arg6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `buf2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buf2 input data. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 4 | `arg5` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg5 storage. |
+| 5 | `arg6` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg6 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`, `E_NOINTERFACE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+void* arg4Out = nullptr;
+std::uint64_t arg5Val{};
+const auto res = CbNt::Layers::Ole32::InvokeComPs_NdrDllGetClassObject(nullptr, 0ULL, 0ULL, &arg4Out, &arg5Val, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ComPs_NdrDllRegisterProxy`
+
+**Kind:** `Function` | **Ordinal:** `987` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `ole32.dll` routine implementing `Com Ps Ndr Dll Register Proxy`; delegates to `ole32!RegisterUnregisterProxy`.
+
+- **Direct Callees:** `ole32!RegisterUnregisterProxy`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ComPs_NdrDllRegisterProxy(void* hDll, void** pProxyFileList, void* pclsid, void** rgiidNoCallFrame, void** rgiidNoMarshal)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hDll` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing dll storage. |
+| 1 | `pProxyFileList` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned proxy file list. |
+| 2 | `pclsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pclsid storage. |
+| 3 | `rgiidNoCallFrame` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned rgiid no call frame. |
+| 4 | `rgiidNoMarshal` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned rgiid no marshal. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* pProxyFileListOut = nullptr;
+void* rgiidNoCallFrameOut = nullptr;
+void* rgiidNoMarshalOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeComPs_NdrDllRegisterProxy(nullptr, &pProxyFileListOut, nullptr, &rgiidNoCallFrameOut, &rgiidNoMarshalOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!ComPs_NdrDllUnregisterProxy`
+
+**Kind:** `Function` | **Ordinal:** `988` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `ole32.dll` routine implementing `Com Ps Ndr Dll Unregister Proxy`; delegates to `ole32!RegisterUnregisterProxy`.
+
+- **Direct Callees:** `ole32!RegisterUnregisterProxy`
+- **Signature:** `std::uintptr_t CBNT_WINAPI ComPs_NdrDllUnregisterProxy(void* hDll, void** pProxyFileList, void* pclsid, void** rgiidNoCallFrame, void** rgiidNoMarshal)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hDll` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing dll storage. |
+| 1 | `pProxyFileList` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned proxy file list. |
+| 2 | `pclsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pclsid storage. |
+| 3 | `rgiidNoCallFrame` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned rgiid no call frame. |
+| 4 | `rgiidNoMarshal` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned rgiid no marshal. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* pProxyFileListOut = nullptr;
+void* rgiidNoCallFrameOut = nullptr;
+void* rgiidNoMarshalOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeComPs_NdrDllUnregisterProxy(nullptr, &pProxyFileListOut, nullptr, &rgiidNoCallFrameOut, &rgiidNoMarshalOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!CreateAntiMoniker`
+
+**Kind:** `Function` | **Ordinal:** `989` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createantimoniker)
+
+Creates and returns a new anti-moniker.
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ntdll!RtlAllocateHeap`, `ole32!0CAntiMoniker`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (7 across corpus):** `comsvcs!Inverse@CNewMoniker`, `devenum!sub_18000AB80`, `hlink!HrParseAntiMonikerString`, `ole32!CAntiMonikerCF_CreateInstance`, `ole32!Inverse@CFileMoniker`, `ole32!Inverse@CItemMoniker`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateAntiMoniker(void* ppmk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new anti-moniker. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateAntiMoniker(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateBindCtx`
+
+**Kind:** `Function` | **Ordinal:** `990` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createbindctx)
+
+Returns a pointer to an implementation of IBindCtx (a bind context object). This object stores information about a particular moniker-binding operation.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `reserved & 0xFFFFFFFE`.
+- **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!0CBindCtx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (496 across corpus):** `activeds!AllocatePathnameObject@CPathname`, `activeds!GetObjectW`, `activeds!Set@CPathname`, `activeds!ADsGetObject`, `appresolver!sub_180029B90`, `appresolver!sub_18002F670`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateBindCtx(std::uint32_t reserved, void* ppbc)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `reserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
+| 1 | `ppbc` | `void*` | `out` | `8/4B` | Address of an IBindCtx * pointer variable that receives the interface pointer to the new bind context object. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateBindCtx(0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateClassMoniker`
+
+**Kind:** `Function` | **Ordinal:** `991` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createclassmoniker)
+
+Creates a class moniker that refers to the specified class.
+
+- **Direct Callees:** `ntdll!RtlAllocateHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (18 across corpus):** `bdehdcfglib!sub_18000F3DC`, `developeroptionssettingshandlers!ExecuteAdminComObject@DataModel@SystemSettings`, `newdev!RegisterForIQueryCancelAutoplay`, `secureassessmenthandlers!ExecuteAdminComObject@DataModel@SystemSettings`, `settingshandlers_language!CheckForLanguageFeaturesInstallProgress@CLanguag`, `settingshandlers_language!ExecuteAdminComObject@DataModel@SystemSettings`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateClassMoniker(const void* rclsid, void* ppmk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | A reference to the CLSID of the object type to which this moniker binds. |
+| 1 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new class moniker. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateClassMoniker(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateDataAdviseHolder`
+
+**Kind:** `Function` | **Ordinal:** `992` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createdataadviseholder)
+
+Retrieves a pointer to the OLE implementation of IDataAdviseHolder on the data advise holder object.
+
+- **Internal Behavior / Modes:** Uses SEH (`__try`/`__except`) around user-mode memory access.
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `ntdll!RtlAllocateHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (31 across corpus):** `cic!DAdvise@?$IDataObjectImpl@VCSysColorCtrl`, `comsnap!sub_18000DFE0`, `edgehtml!DAdvise@CServer`, `ieframe!DAdvise@CShellEmbedding`, `inked!sub_180005520`, `mfc140!DAdvise@XDataObject@COleControl`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateDataAdviseHolder(void* ppDAHolder)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ppDAHolder` | `void*` | `out` | `8/4B` | Address of an IDataAdviseHolder pointer variable that receives the interface pointer to the new advise holder object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateDataAdviseHolder(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateDataCache`
+
+**Kind:** `Function` | **Ordinal:** `993` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createdatacache)
+
+Retrieves a pointer to a new instance of an OLE-provided implementation of a data cache.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `ole32!IsValidPtrOut`, `ntdll!RtlAllocateHeap`, `ole32!0COleCache`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (9 across corpus):** `edgehtml!EnsureCache@CServer`, `mfc140!QueryDefHandler@COleControl`, `mfc140d!QueryDefHandler@COleControl`, `mfc140u!QueryDefHandler@COleControl`, `mfc140ud!QueryDefHandler@COleControl`, `mfc42!QueryDefHandler@COleControl`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateDataCache(void* pUnkOuter, const void* rclsid, const void* iid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnkOuter` | `void*` | `in` | `8/4B` | If the cache is to be created as part of an aggregate, pointer to the controlling IUnknown of the aggregate. If not, the parameter should be NULL . |
+| 1 | `rclsid` | `const void*` | `in` | `8/4B` | CLSID used to generate icon labels. This value is typically CLSID_NULL. |
+| 2 | `iid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface the caller wants to use to communicate with the cache. This value is typically IID_IOleCache (defined in the OLE headers to equal the interface identifier for IOleCache ). |
+| 3 | `ppv` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer to the supplied cache object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateDataCache(nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateErrorInfo`
+
+**Kind:** `Forwarded` | **Ordinal:** `994` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoCreateErrorInfo` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/oleauto/nf-oleauto-createerrorinfo)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoCreateErrorInfo`. Creates an instance of a generic error object.
+
+- **Direct Callees:** `combase!CoCreateErrorInfo`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateErrorInfo(void** pperrinfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pperrinfo` | `void**` | `out` | `8/4B` | A system-implemented generic error object. |
+
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+void* pperrinfoOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCreateErrorInfo(&pperrinfoOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateFileMoniker`
+
+**Kind:** `Function` | **Ordinal:** `995` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createfilemoniker)
+
+Creates a file moniker based on the specified path.
+
+- **Direct Callees:** `ucrtbase!memset`, `ole32!IsAbsoluteNonUNCPath`, `ole32!FindUNCEndServer`, `ole32!InternalGetLongPathNameW`, `ole32!Create@CFileMoniker`, `kernelbase!GetFullPathNameW`, `ole32!VerifyStackAvailable`, `ole32!ExpandUNCName`, `ntdll!RtlFreeHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtSetInformationThread`, `NtTraceEvent`
+- **Callers (48 across corpus):** `appventsubsystems64!CoGetInstanceFromFile@com_hooks`, `dxtrans!sub_18001CA30`, `hlink!HrComposeHlinkMonikers`, `hlink!HrConvertRelStartUrlMkToFileMk`, `hlink!HrGetRelativePathHlinkMonikers`, `hlink!HrGetRootDirFileMk`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateFileMoniker(const wchar_t* pathName, void* ppmk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pathName` | `const wchar_t*` | `in` | `8/4B` | The path on which this moniker is to be based. This parameter can specify a relative path, a UNC path, or a drive-letter-based path. If based on a relative path, the resulting moniker must be composed onto another file moniker before it can be bound. |
+| 1 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new file moniker. |
+
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `MK_E_SYNTAX`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`, `STATUS_NAME_TOO_LONG`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateFileMoniker(L"", nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateGenericComposite`
+
+**Kind:** `Function` | **Ordinal:** `996` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-creategenericcomposite)
+
+Performs a generic composition of two monikers and supplies a pointer to the resulting composite moniker.
+
+- **Direct Callees:** `ole32!IsCompositeMoniker`, `ole32!Create@CCompositeMoniker`, `ole32!First@CCompositeMoniker`, `ole32!AllButFirst@CCompositeMoniker`, `ole32!Concatenate`, `ole32!AllButLast@CCompositeMoniker`, `ole32!Last@CCompositeMoniker`, `ole32!CreateGenericComposite`
+- **Callers (46 across corpus):** `comsvcs!ComposeWith@CPartitionMoniker`, `comsvcs!ComposeWith@CQueueMoniker`, `comsvcs!GetCompositeMonikerStreamSize@CQCComClassInfo`, `comsvcs!ParseDisplayName@CQueueMoniker`, `hlink!HrMkParseDisplayNameLoop`, `hlink!HrNormalizeMoniker@HLBC`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateGenericComposite(void* pmkFirst, void* pmkRest, void* ppmkComposite)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pmkFirst` | `void*` | `in, opt` | `8/4B` | A pointer to the moniker to be composed to the left of the moniker that pmkRest points to. Can point to any kind of moniker, including a generic composite. |
+| 1 | `pmkRest` | `void*` | `in, opt` | `8/4B` | A pointer to the moniker to be composed to the right of the moniker to which pmkFirst points. Can point to any kind of moniker compatible with the type of the pmkRest moniker, including a generic composite. |
+| 2 | `ppmkComposite` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the composite moniker object that is the result of composing pmkFirst and pmkRest . |
+
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `MK_E_SYNTAX`, `MK_E_NEEDGENERIC`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateGenericComposite(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateILockBytesOnHGlobal`
+
+**Kind:** `Function` | **Ordinal:** `997` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-createilockbytesonhglobal)
+
+The CreateILockBytesOnHGlobal function creates a byte array object that uses an HGLOBAL memory handle to store the bytes intended for in-memory storage of a compound file.
+
+- **Signature:** `std::int32_t CBNT_WINAPI CreateILockBytesOnHGlobal(HGLOBAL hGlobal, std::int32_t fDeleteOnRelease, void* pplkbyt)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hGlobal` | `HGLOBAL` | `in` | `8/4B` | A memory handle allocated by the GlobalAlloc function, or if NULL a new handle is to be allocated instead. The handle must be allocated as moveable and nondiscardable. |
+| 1 | `fDeleteOnRelease` | `std::int32_t` | `in` | `4/4B` | A flag that specifies whether the underlying handle for this byte array object should be automatically freed when the object is released. |
+| 2 | `pplkbyt` | `void*` | `out` | `8/4B` | The address of ILockBytes pointer variable that receives the interface pointer to the new byte array object. |
+
+- **Returns:** This function supports the standard return values E_INVALIDARG and E_OUTOFMEMORY , as well as the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateILockBytesOnHGlobal(nullptr, 0, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateItemMoniker`
+
+**Kind:** `Function` | **Ordinal:** `998` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createitemmoniker)
+
+Creates an item moniker that identifies an object within a containing object (typically a compound document).
+
+- **Direct Callees:** `ole32!Create@CItemMoniker`
+- **Callers (39 across corpus):** `hlink!HrGetMonikerForThisContext@HLBC`, `hlink!HrParseItemMonikerString`, `mfc140!GetMoniker@XOleClientSite@COleClientItem`, `mfc140!GetMoniker@XOleObject@COleServerItem`, `mfc140!ParseDisplayName@XOleItemContainer@COleLinkingDo`, `mfc140!SetLinkSource@COleUILinkInfo`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateItemMoniker(const wchar_t* delim, const wchar_t* item, void* ppmk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `delim` | `const wchar_t*` | `in` | `8/4B` | A pointer to a wide character string (two bytes per character) zero-terminated string containing the delimiter (typically "!") used to separate this item's display name from the display name of its containing object. |
+| 1 | `item` | `const wchar_t*` | `in` | `8/4B` | A pointer to a zero-terminated string indicating the containing object's name for the object being identified. This name can later be used to retrieve a pointer to the object in a call to IOleItemContainer::GetObject . |
+| 2 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the item moniker. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateItemMoniker(L"", L"", nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateObjrefMoniker`
+
+**Kind:** `Function` | **Ordinal:** `999` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createobjrefmoniker)
+
+Creates an OBJREF moniker based on a pointer to an object.
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!Create@CObjrefMoniker`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateObjrefMoniker(void* punk, void* ppmk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `punk` | `void*` | `in, opt` | `8/4B` | A pointer to the IUnknown interface on the object that the moniker is to represent. |
+| 1 | `ppmk` | `void*` | `out` | `8/4B` | Address of a pointer to the IMoniker interface on the OBJREF moniker that was created. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY, E_UNEXPECTED, and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateObjrefMoniker(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateOleAdviseHolder`
+
+**Kind:** `Function` | **Ordinal:** `1000` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-createoleadviseholder)
+
+Creates an advise holder object for managing compound document notifications. It returns a pointer to the object's OLE implementation of the IOleAdviseHolder interface.
+
+- **Internal Behavior / Modes:** Uses SEH (`__try`/`__except`) around user-mode memory access.
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `ntdll!RtlAllocateHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (37 across corpus):** `cic!IOleObject_Advise@CComControlBase@ATL`, `comsnap!sub_18000B160`, `edgehtml!Advise@CServer`, `ieframe!Advise@?$IOleObjectImpl@VCNscTree`, `ieframe!Advise@CShellEmbedding`, `inked!sub_180003FB0`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateOleAdviseHolder(void* ppOAHolder)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ppOAHolder` | `void*` | `out` | `8/4B` | Address of IOleAdviseHolder pointer variable that receives the interface pointer to the new advise holder object. |
+
+- **Returns:** This function returns S_OK on success and supports the standard return value E_OUTOFMEMORY.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateOleAdviseHolder(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreatePointerMoniker`
+
+**Kind:** `Function` | **Ordinal:** `1001` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-createpointermoniker)
+
+Creates a pointer moniker based on a pointer to an object.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `ntdll!RtlAllocateHeap`, `ole32!0CPointerMoniker`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (4 across corpus):** `activeds!ResolvePathName@CADsProvider`, `adsldp!sub_180004940`, `adsnt!sub_18002F680`, `ole32!CPointerMonikerCF_CreateInstance`
+- **Signature:** `std::int32_t CBNT_WINAPI CreatePointerMoniker(void* punk, void* ppmk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `punk` | `void*` | `in, opt` | `8/4B` | A pointer to an IUnknown interface on the object to be identified by the resulting moniker. |
+| 1 | `ppmk` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new pointer moniker. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY, E_UNEXPECTED, and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreatePointerMoniker(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateStdProgressIndicator`
+
+**Kind:** `Function` | **Ordinal:** `1002` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Creates std progress indicator; delegates to `ntdll!RtlAllocateHeap`, `ole32!0DefaultIBindStatusCallback`, `ole32!Init@DefaultIBindStatusCallback`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!0DefaultIBindStatusCallback`, `ole32!Init@DefaultIBindStatusCallback`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (1 across corpus):** `ole32!AsyncGetClassBits@CUrlMonWrapper`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStdProgressIndicator(HWND hwndParent, const wchar_t* pszTitle, void* pIbscCaller, void** ppIbsc)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hwndParent` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd parent. |
+| 1 | `pszTitle` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying title. |
+| 2 | `pIbscCaller` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ibsc caller storage. |
+| 3 | `ppIbsc` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ibsc. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_UNEXPECTED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+void* ppIbscOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeCreateStdProgressIndicator(nullptr, L"", nullptr, &ppIbscOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!CreateStreamOnHGlobal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1003` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.CreateStreamOnHGlobal` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-createstreamonhglobal)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.CreateStreamOnHGlobal`. The CreateStreamOnHGlobal function creates a stream object that uses an HGLOBAL memory handle to store the stream contents.
+
+- **Direct Callees:** `combase!CreateStreamOnHGlobal`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStreamOnHGlobal(HGLOBAL hGlobal, std::int32_t fDeleteOnRelease, void* ppstm)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hGlobal` | `HGLOBAL` | `in` | `8/4B` | A memory handle allocated by the GlobalAlloc function, or if NULL a new handle is to be allocated instead. The handle must be allocated as moveable and nondiscardable. |
+| 1 | `fDeleteOnRelease` | `std::int32_t` | `in` | `4/4B` | A value that indicates whether the underlying handle for this stream object should be automatically freed when the stream object is released. |
+| 2 | `ppstm` | `void*` | `out` | `8/4B` | The address of IStream * pointer variable that receives the interface pointer to the new stream object. Its value cannot be NULL . |
+
+- **Returns:** This function supports the standard return values E_INVALIDARG and E_OUTOFMEMORY, as well as the following.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeCreateStreamOnHGlobal(nullptr, 0, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!DcomChannelSetHResult`
+
+**Kind:** `Forwarded` | **Ordinal:** `1004` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.DcomChannelSetHResult`
+
+PE export forwarder to `COMBASE.DcomChannelSetHResult`: Internal/undocumented `combase.dll` routine implementing `Dcom Channel Set HResult`; delegates to `combase!DcomChannelSetHResultInternal`; invoked by `oleaut32!IDispatch_Invoke_Stub`.
+
+- **Direct Callees:** `combase!DcomChannelSetHResult`
+- **Signature:** `std::int32_t CBNT_WINAPI DcomChannelSetHResult(void* pvReserved, std::uint32_t* pulReserved, std::int32_t appsHR)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pvReserved` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pv reserved storage. |
+| 1 | `pulReserved` | `std::uint32_t*` | `in, opt` | `8/4B` | Pointer (`std::uint32_t*`) referencing pul reserved storage. |
+| 2 | `appsHR` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying apps hr. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t pulReservedVal{};
+const auto res = CbNt::Layers::Ole32::InvokeDcomChannelSetHResult(nullptr, &pulReservedVal, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!DdeBindToObject`
+
+**Kind:** `Function` | **Ordinal:** `1005` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `ole32.dll` routine implementing `Dde Bind To Object`; delegates to `ole32!safe_lstrlenW`, `kernelbase!GetShortPathNameW`, `ole32!StringCbCopyW`, `ole32!wGlobalAddAtom`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`; invoked by `combase!GetInstanceHelper`, `ole32!BindToObject@CFileMoniker`, `ole32!BindToObject@CPackagerMoniker`.
+
+- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Direct Callees:** `ole32!safe_lstrlenW`, `kernelbase!GetShortPathNameW`, `ole32!StringCbCopyW`, `ole32!wGlobalAddAtom`, `ole32!Create@CDdeObject`, `ole32!DocumentLevelConnect@CDdeObject`, `ole32!AllocDdeChannel@CDdeObject`, `ole32!StringCbCatW`, `ole32!SetTopic@CDdeObject`, `ole32!InitSysConv@CDdeObject`
+- **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
+- **Callers (3 across corpus):** `combase!GetInstanceHelper`, `ole32!BindToObject@CFileMoniker`, `ole32!BindToObject@CPackagerMoniker`
+- **Signature:** `std::int32_t CBNT_WINAPI DdeBindToObject(wchar_t* pszSrc, void* clsid, std::int32_t arg3, void* tempPath, void** ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszSrc` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for src. |
+| 1 | `clsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing clsid storage. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `tempPath` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing temp path storage. |
+| 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `CO_E_APPDIDNTREG`, `CO_E_APPNOTFOUND`, `CO_E_OLE1DDE_DISABLED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+```cpp
+wchar_t pszSrcBuf[64]{};
+void* ppvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeDdeBindToObject(pszSrcBuf, nullptr, 0, nullptr, &ppvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!DeletePatternAndExtensionTables`
+
+**Kind:** `Function` | **Ordinal:** `1006` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Deletes pattern and extension tables; delegates to `ole32!Request@COleStaticMutexSem`, `combase!ClearCleanupFlag`, `ole32!InternalRelease@?$ComPtr@UIUnknown`, `ole32!Release@COleStaticMutexSem`.
+
+- **Direct Callees:** `ole32!Request@COleStaticMutexSem`, `combase!ClearCleanupFlag`, `ole32!InternalRelease@?$ComPtr@UIUnknown`, `ole32!Release@COleStaticMutexSem`
+- **Callers (1 across corpus):** `combase!ProcessUninitialize`
+- **Signature:** `void CBNT_WINAPI DeletePatternAndExtensionTables()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeDeletePatternAndExtensionTables(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!DestroyRunningObjectTable`
+
+**Kind:** `Function` | **Ordinal:** `1007` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Destroys running object table; delegates to `combase!ClearCleanupFlag`, `ole32!Request@COleStaticMutexSem`, `ole32!1CRunningObjectTable`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `combase!ClearCleanupFlag`, `ole32!Request@COleStaticMutexSem`, `ole32!1CRunningObjectTable`, `ntdll!RtlFreeHeap`, `ole32!Release@COleStaticMutexSem`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `combase!ProcessUninitialize`
+- **Signature:** `void CBNT_WINAPI DestroyRunningObjectTable()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeDestroyRunningObjectTable(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!DllDebugObjectRPCHook`
+
+**Kind:** `Forwarded` | **Ordinal:** `1008` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.DllDebugObjectRPCHook`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.DllDebugObjectRPCHook`: Internal/undocumented `combase.dll` routine implementing `Dll Debug Object RPCHook`.
+
+- **Direct Callees:** `combase!DllDebugObjectRPCHook`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DllDebugObjectRPCHook(std::int32_t arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeDllDebugObjectRPCHook(0, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!DllGetClassObject`
+
+**Kind:** `Function` | **Ordinal:** `1009` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-dllgetclassobject)
+
+Retrieves the class object from a DLL object handler or object application. OLE does not provide this function. DLLs that support the OLE Component Object Model (COM) must implement DllGetClassObject in OLE object handlers or DLL applications.
+
+- **Direct Callees:** `ole32!InternalDllGetClassObject`, `ole32!MonikerDllGetClassObject`, `ole32!Ole232DllGetClassObject`
+- **Callers (1 across corpus):** `ole32!Ole32DllGetClassObject`
+- **Signature:** `std::int32_t CBNT_WINAPI DllGetClassObject(const void* rclsid, const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID that will associate the correct data and code. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
+| 2 | `ppv` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeDllGetClassObject(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!DllGetClassObjectWOW`
+
+**Kind:** `Function` | **Ordinal:** `1010` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `Dll Get Class Object WOW`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI DllGetClassObjectWOW(const void* rclsid, const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rclsid input data. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
+| 2 | `ppv` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppv storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeDllGetClassObjectWOW(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!DllRegisterServer`
+
+**Kind:** `Function` | **Ordinal:** `1011` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/olectl/nf-olectl-dllregisterserver)
+
+Instructs an in-process server to create its registry entries for all classes supported in this server module.
+
+- **Signature:** `std::int32_t CBNT_WINAPI DllRegisterServer()`
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `E_NOTIMPL`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeDllRegisterServer();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!DoDragDrop`
+
+**Kind:** `Function` | **Ordinal:** `1012` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-dodragdrop)
+
+Carries out an OLE drag and drop operation. Note You must call OleInitialize before calling this function.
+
+- **Direct Callees:** `ole32!IsOleInitialized`, `combase!InternalNotifyDDStartOrStop`, `ole32!0CDragOperation`, `ole32!RuntimeClassInitialize@CDragOperation`, `ole32!UpdateTarget@CDragOperation`, `ole32!DragOver@CDragOperation`, `ole32!HandleMessages@CDragOperation`, `ole32!IsDropAllowed@CDragOperation`, `ole32!CompleteDrop@CDragOperation`, `ole32!1CDragOperation`
+- **Callers (13 across corpus):** `cryptui!CertMgrUIStartDragDrop`, `dskquoui!OnLVN_BeginDrag@DetailsView`, `ieframe!CreateShortcutAndDoDragDrop`, `ieframe!PerformDoDragDropThreadProc@CShdocvwBroker`, `mfc140!DoDragDrop@COleDataSource`, `mfc140d!DoDragDrop@COleDataSource`
+- **Signature:** `std::int32_t CBNT_WINAPI DoDragDrop(void* pDataObj, void* pDropSource, std::uint32_t dwOKEffects, std::uint32_t* pdwEffect)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on a data object that contains the data being dragged. |
+| 1 | `pDropSource` | `void*` | `in` | `8/4B` | Pointer to an implementation of the IDropSource interface, which is used to communicate with the source during the drag operation. |
+| 2 | `dwOKEffects` | `std::uint32_t` | `in` | `4/4B` | Effects the source allows in the OLE drag-and-drop operation. Most significant is whether it permits a move. The dwOKEffects and pdwEffect parameters obtain values from the DROPEFFECT enumeration. For a list of values, see DROPEFFECT . |
+| 3 | `pdwEffect` | `std::uint32_t*` | `out` | `8/4B` | Pointer to a value that indicates how the OLE drag-and-drop operation affected the source data. The pdwEffect parameter is set only if the operation is not canceled. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_UNSPEC`, `E_INVALIDARG`, `CO_E_NOTINITIALIZED`, `OLE_E_ADVISENOTSUPPORTED`, `E_FAIL`
+```cpp
+std::uint32_t pdwEffectVal{};
+const auto res = CbNt::Layers::Ole32::InvokeDoDragDrop(nullptr, nullptr, 0U, &pdwEffectVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!DragDropSetFDT`
+
+**Kind:** `Function` | **Ordinal:** `1013` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `ole32.dll` routine implementing `Drag Drop Set FDT`; invoked by `combase!_NotifyFDT`, `dataexchange!OnHostDragEnter@DragDropContainerProxy`.
+
+- **Callers (2 across corpus):** `combase!_NotifyFDT`, `dataexchange!OnHostDragEnter@DragDropContainerProxy`
+- **Signature:** `std::uintptr_t CBNT_WINAPI DragDropSetFDT(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeDragDropSetFDT(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!EnableHookObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `1014` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.EnableHookObject`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.EnableHookObject`: Enables hook object; delegates to `combase!HkFindAndLoadDll`.
+
+- **Direct Callees:** `combase!EnableHookObject`
+- **Signature:** `std::int32_t CBNT_WINAPI EnableHookObject(std::int32_t arg1, std::int32_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`
+```cpp
+std::int32_t arg2Val{};
+const auto res = CbNt::Layers::Ole32::InvokeEnableHookObject(0, &arg2Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!FindExt`
+
+**Kind:** `Function` | **Ordinal:** `1015` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Searches for ext; delegates to `kernelbase!lstrlenW`, `kernelbase!CharPrevW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+
+- **Direct Callees:** `kernelbase!lstrlenW`, `kernelbase!CharPrevW`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (2 across corpus):** `combase!DownloadClass`, `ole32!GetClassFileEx`
+- **Signature:** `wchar_t* CBNT_WINAPI FindExt(const wchar_t* start)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `start` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying start. |
+
+- **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeFindExt(L"");
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!FmtIdToPropStgName`
+
+**Kind:** `Function` | **Ordinal:** `1016` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-fmtidtopropstgname)
+
+The FmtIdToPropStgName function converts a property set format identifier (FMTID) to its storage or stream name.
+
+- **Signature:** `std::int32_t CBNT_WINAPI FmtIdToPropStgName(const void* pfmtid, wchar_t* oszName)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pfmtid` | `const void*` | `in` | `8/4B` | A pointer to the FMTID of the property set. |
+| 1 | `oszName` | `wchar_t*` | `out` | `8/4B` | A pointer to a null-terminated string that receives the storage or stream name of the property set identified by pfmtid . The array allocated for this string must be at least CCH_MAX_PROPSTG_NAME (32) characters in length. |
+
+- **Returns:** This function supports the standard return value E_INVALIDARG as well as the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+wchar_t oszNameBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeFmtIdToPropStgName(nullptr, oszNameBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!FreePropVariantArray`
+
+**Kind:** `Forwarded` | **Ordinal:** `1017` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.FreePropVariantArray` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-freepropvariantarray)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.FreePropVariantArray`. The FreePropVariantArray function calls PropVariantClear on each of the PROPVARIANT structures in the rgvars array to make the value zero for each of the members of the array.
+
+- **Direct Callees:** `combase!FreePropVariantArray`
+- **Signature:** `std::int32_t CBNT_WINAPI FreePropVariantArray(std::uint32_t cVariants, void* rgvars)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `cVariants` | `std::uint32_t` | `in` | `4/4B` | Count of elements in the PROPVARIANT array ( rgvars ). |
+| 1 | `rgvars` | `void*` | `in` | `8/4B` | Pointer to an initialized array of PROPVARIANT structures for which any deallocatable elements are to be freed. On exit, all zeroes are written to the PROPVARIANT structure (thus tagging them as VT_EMPTY). |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** `STG_E_INVALIDPARAMETER`, `S_OK`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeFreePropVariantArray(0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetActiveObjectExt`
+
+**Kind:** `Function` | **Ordinal:** `1018` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Retrieves active object ext; delegates to `ole32!CreateActiveObjectMoniker`, `ole32!GetRunningObjectTable`.
+
+- **Direct Callees:** `ole32!CreateActiveObjectMoniker`, `ole32!GetRunningObjectTable`
+- **Callers (1 across corpus):** `oleaut32!GetActiveObject`
+- **Signature:** `std::int32_t CBNT_WINAPI GetActiveObjectExt(const void* rclsid, std::uintptr_t arg2, std::uintptr_t arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rclsid input data. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetActiveObjectExt(nullptr, 0ULL, 0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetClassFile`
+
+**Kind:** `Function` | **Ordinal:** `1019` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-getclassfile)
+
+Returns the CLSID associated with the specified file name.
+
+- **Direct Callees:** `ole32!GetClassFileEx`
+- **Callers (17 across corpus):** `appventsubsystems64!CoGetInstanceFromFile@com_hooks`, `combase!GetInstanceHelper`, `mfc140!DoModal@COleInsertDialog`, `mfc140d!DoModal@COleInsertDialog`, `mfc140u!DoModal@COleInsertDialog`, `mfc140ud!DoModal@COleInsertDialog`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClassFile(const wchar_t* szFilename, void* pclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `szFilename` | `const wchar_t*` | `in` | `8/4B` | A pointer to the filename for which you are requesting the associated CLSID. |
+| 1 | `pclsid` | `void*` | `out` | `8/4B` | A pointer to the location where the associated CLSID is written on return. |
+
+- **Returns:** This function can return any of the file system errors, as well as the following values.
+- **Possible Error / Status Codes:** `S_OK`, `MK_E_CANTOPENFILE`, `MK_E_INVALIDEXTENSION`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetClassFile(L"", nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetConvertStg`
+
+**Kind:** `Function` | **Ordinal:** `1020` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-getconvertstg)
+
+The GetConvertStg function returns the current value of the convert bit for the specified storage object.
+
+- **Signature:** `std::int32_t CBNT_WINAPI GetConvertStg(void* pStg)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStg` | `void*` | `in` | `8/4B` | IStorage pointer to the storage object from which the convert bit is to be retrieved. |
+
+- **Returns:** IStorage::OpenStream , IStorage::OpenStorage , and ISequentialStream::Read storage and stream access errors.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetConvertStg(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetDocumentBitStg`
+
+**Kind:** `Function` | **Ordinal:** `1021` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retrieves document bit stg.
+
+- **Signature:** `std::int32_t CBNT_WINAPI GetDocumentBitStg(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetDocumentBitStg(0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetErrorInfo`
+
+**Kind:** `Forwarded` | **Ordinal:** `1022` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoGetErrorInfo` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/oleauto/nf-oleauto-geterrorinfo)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoGetErrorInfo`. Obtains the error information pointer set by the previous call to SetErrorInfo in the current logical thread.
+
+- **Direct Callees:** `combase!CoGetErrorInfo`
+- **Signature:** `std::int32_t CBNT_WINAPI GetErrorInfo(std::uint32_t dwReserved, void** pperrinfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use. Must be zero. |
+| 1 | `pperrinfo` | `void**` | `out` | `8/4B` | An error object. |
+
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+```cpp
+void* pperrinfoOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeGetErrorInfo(0U, &pperrinfoOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetHGlobalFromILockBytes`
+
+**Kind:** `Function` | **Ordinal:** `1023` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-gethglobalfromilockbytes)
+
+The GetHGlobalFromILockBytes function retrieves a global memory handle to a byte array object created using the CreateILockBytesOnHGlobal function.
+
+- **Signature:** `std::int32_t CBNT_WINAPI GetHGlobalFromILockBytes(void* plkbyt, void* phglobal)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `plkbyt` | `void*` | `in` | `8/4B` | Pointer to the ILockBytes interface on the byte-array object previously created by a call to the CreateILockBytesOnHGlobal function. |
+| 1 | `phglobal` | `void*` | `out` | `8/4B` | Pointer to the current memory handle used by the specified byte-array object. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetHGlobalFromILockBytes(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetHGlobalFromStream`
+
+**Kind:** `Forwarded` | **Ordinal:** `1024` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.GetHGlobalFromStream` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-gethglobalfromstream)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.GetHGlobalFromStream`. The GetHGlobalFromStream function retrieves the global memory handle to a stream that was created through a call to the CreateStreamOnHGlobal function.
+
+- **Direct Callees:** `combase!GetHGlobalFromStream`
+- **Signature:** `std::int32_t CBNT_WINAPI GetHGlobalFromStream(void* pstm, void* phglobal)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstm` | `void*` | `in` | `8/4B` | IStream pointer to the stream object previously created by a call to the CreateStreamOnHGlobal function. |
+| 1 | `phglobal` | `void*` | `out` | `8/4B` | Pointer to the current memory handle used by the specified stream object. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetHGlobalFromStream(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetHookInterface`
+
+**Kind:** `Forwarded` | **Ordinal:** `1025` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.GetHookInterface`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.GetHookInterface`: Retrieves hook interface.
+
+- **Direct Callees:** `combase!GetHookInterface`
+- **Signature:** `std::int32_t CBNT_WINAPI GetHookInterface(void** outHookInterface)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `outHookInterface` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out hook interface. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
+```cpp
+void* outHookInterfaceOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeGetHookInterface(&outHookInterfaceOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetObjectFromRotByPath`
+
+**Kind:** `Function` | **Ordinal:** `1026` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retrieves object from rot by path; delegates to `ole32!GetRunningObjectTable`, `ole32!IGetObjectByPath@CRunningObjectTable`.
+
+- **Direct Callees:** `ole32!GetRunningObjectTable`, `ole32!IGetObjectByPath@CRunningObjectTable`
+- **Callers (1 across corpus):** `combase!GetInstanceHelper`
+- **Signature:** `std::int32_t CBNT_WINAPI GetObjectFromRotByPath(void* lpstrPath, void* ppunkObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `lpstrPath` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing lpstr path storage. |
+| 1 | `ppunkObject` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppunk object storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_FALSE`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetObjectFromRotByPath(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!GetRunningObjectTable`
+
+**Kind:** `Function` | **Ordinal:** `1027` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-getrunningobjecttable)
+
+Returns a pointer to the IRunningObjectTable interface on the local running object table (ROT).
+
+- **Direct Callees:** `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!Create@CRunningObjectTable`
+- **Callers (59 across corpus):** `appventsubsystems64!CoGetInstanceFromFile@com_hooks`, `bdehdcfglib!sub_18000F3DC`, `bdehdcfglib!sub_18000F760`, `developeroptionssettingshandlers!ExecuteAdminComObject@DataModel@SystemSettings`, `edgecontent!Create@BCW`, `hlink!Create@BCW`
+- **Signature:** `std::int32_t CBNT_WINAPI GetRunningObjectTable(std::uint32_t reserved, void* pprot)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `reserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
+| 1 | `pprot` | `void*` | `out` | `8/4B` | The address of an IRunningObjectTable * pointer variable that receives the interface pointer to the local ROT. When the function is successful, the caller is responsible for calling Release on the interface pointer. If an error occurs, * pprot is undefined. |
+
+- **Returns:** This function can return the standard return values E_UNEXPECTED and S_OK.
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeGetRunningObjectTable(0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!HACCEL_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1028` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HACCEL_UserFree`
+
+PE export forwarder to `COMBASE.HACCEL_UserFree`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Free`.
+
+- **Direct Callees:** `combase!HACCEL_UserFree`
+- **Signature:** `void CBNT_WINAPI HACCEL_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HACCEL_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1029` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HACCEL_UserFree64`
+
+PE export forwarder to `COMBASE.HACCEL_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Free64`.
+
+- **Direct Callees:** `combase!HACCEL_UserFree64`
+- **Signature:** `void CBNT_WINAPI HACCEL_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HACCEL_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1030` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HACCEL_UserMarshal`
+
+PE export forwarder to `COMBASE.HACCEL_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Marshal`.
+
+- **Direct Callees:** `combase!HACCEL_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HACCEL_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1031` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HACCEL_UserMarshal64`
+
+PE export forwarder to `COMBASE.HACCEL_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Marshal64`.
+
+- **Direct Callees:** `combase!HACCEL_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HACCEL_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1032` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HACCEL_UserSize`
+
+PE export forwarder to `COMBASE.HACCEL_UserSize`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Size`.
+
+- **Direct Callees:** `combase!HACCEL_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HACCEL_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1033` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HACCEL_UserSize64`
+
+PE export forwarder to `COMBASE.HACCEL_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Size64`.
+
+- **Direct Callees:** `combase!HACCEL_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HACCEL_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HACCEL_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1034` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HACCEL_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HACCEL_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Unmarshal`.
+
+- **Direct Callees:** `combase!HACCEL_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HACCEL_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1035` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HACCEL_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HACCEL_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HACCEL User Unmarshal64`.
+
+- **Direct Callees:** `combase!HACCEL_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HACCEL_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHACCEL_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBITMAP_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1036` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HBITMAP_UserFree`
+
+PE export forwarder to `COMBASE.HBITMAP_UserFree`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Free`; delegates to `combase!IsDeleteObjectPresent`, `gdi32!DeleteObject`, `rpcrt4!RpcRaiseException`; invoked by `actxprxy!HBITMAP_UserFree_0`, `ieproxy!HBITMAP_UserFree`, `msctfp!HBITMAP_UserFree`.
+
+- **Direct Callees:** `combase!HBITMAP_UserFree`
+- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HBITMAP_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1037` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBITMAP_UserFree64`
+
+PE export forwarder to `COMBASE.HBITMAP_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Free64`; delegates to `combase!IsDeleteObjectPresent`, `gdi32!DeleteObject`, `rpcrt4!RpcRaiseException`; invoked by `actxprxy!HBITMAP_UserFree64_0`, `ieproxy!HBITMAP_UserFree64`, `msctfp!HBITMAP_UserFree64`.
+
+- **Direct Callees:** `combase!HBITMAP_UserFree64`
+- **Signature:** `void CBNT_WINAPI HBITMAP_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HBITMAP_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1038` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HBITMAP_UserMarshal`
+
+PE export forwarder to `COMBASE.HBITMAP_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Marshal`; delegates to `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetObjectW`; reaches syscall(s) `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`; invoked by `actxprxy!HBITMAP_UserMarshal_0`, `combase!STGMEDIUM_UserMarshal`, `ieframe!Pack@CStoredBitmapRaw`.
+
+- **Direct Callees:** `combase!HBITMAP_UserMarshal`
+- **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBITMAP_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1039` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBITMAP_UserMarshal64`
+
+PE export forwarder to `COMBASE.HBITMAP_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Marshal64`; delegates to `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetObjectW`; reaches syscall(s) `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`; invoked by `actxprxy!HBITMAP_UserMarshal64_0`, `combase!STGMEDIUM_UserMarshal64`, `ieproxy!HBITMAP_UserMarshal64`.
+
+- **Direct Callees:** `combase!HBITMAP_UserMarshal64`
+- **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`, `NtGdiGetBitmapBits`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBITMAP_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1040` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HBITMAP_UserSize`
+
+PE export forwarder to `COMBASE.HBITMAP_UserSize`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Size`; delegates to `combase!IsGetObjectWPresent`, `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `rpcrt4!RpcRaiseException`, `combase!$AdditionThrow@V?$SafeIntExceptionHandler@VSafeIntTransmitException`; reaches syscall(s) `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`; invoked by `actxprxy!HBITMAP_UserSize_0`, `combase!STGMEDIUM_UserSize`, `ieframe!GetPackSize@CStoredBitmapRaw`.
+
+- **Direct Callees:** `combase!HBITMAP_UserSize`
+- **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HBITMAP_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1041` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBITMAP_UserSize64`
+
+PE export forwarder to `COMBASE.HBITMAP_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Size64`; delegates to `combase!IsGetObjectWPresent`, `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `rpcrt4!RpcRaiseException`, `gdi32full!GetObjectW`; reaches syscall(s) `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`; invoked by `actxprxy!HBITMAP_UserSize64_0`, `combase!STGMEDIUM_UserSize64`, `ieproxy!HBITMAP_UserSize64`.
+
+- **Direct Callees:** `combase!HBITMAP_UserSize64`
+- **Syscall Reach:** `NtGdiExtGetObjectW`, `NtGdiEnsureDpiDepDefaultGuiFontForPlateau`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBITMAP_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HBITMAP_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1042` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HBITMAP_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HBITMAP_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Unmarshal`; delegates to `combase!IsCreateBitmapPresent`, `rpcrt4!RpcRaiseException`, `combase!0CUserMarshalInfo`, `combase!HBITMAP_UserUnmarshalWorker`; invoked by `actxprxy!HBITMAP_UserUnmarshal_0`, `ieframe!Unpack@CStoredBitmapRaw`, `ieproxy!HBITMAP_UserUnmarshal`.
+
+- **Direct Callees:** `combase!HBITMAP_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBITMAP_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1043` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBITMAP_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HBITMAP_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HBITMAP User Unmarshal64`; delegates to `combase!IsCreateBitmapPresent`, `combase!0CUserMarshalInfo`, `combase!HBITMAP_UserUnmarshalWorker64`, `rpcrt4!RpcRaiseException`; invoked by `actxprxy!HBITMAP_UserUnmarshal64_0`, `ieproxy!HBITMAP_UserUnmarshal64`, `msctfp!HBITMAP_UserUnmarshal64`.
+
+- **Direct Callees:** `combase!HBITMAP_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBITMAP_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBITMAP_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBRUSH_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1044` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HBRUSH_UserFree`
+
+PE export forwarder to `COMBASE.HBRUSH_UserFree`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Free`.
+
+- **Direct Callees:** `combase!HBRUSH_UserFree`
+- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree(std::uint32_t* param1, void** hBRUSH)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* hBRUSHOut = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserFree(&param1Val, &hBRUSHOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HBRUSH_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1045` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBRUSH_UserFree64`
+
+PE export forwarder to `COMBASE.HBRUSH_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Free64`.
+
+- **Direct Callees:** `combase!HBRUSH_UserFree64`
+- **Signature:** `void CBNT_WINAPI HBRUSH_UserFree64(std::uint32_t* param1, void** hBRUSH)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* hBRUSHOut = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserFree64(&param1Val, &hBRUSHOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HBRUSH_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1046` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HBRUSH_UserMarshal`
+
+PE export forwarder to `COMBASE.HBRUSH_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Marshal`.
+
+- **Direct Callees:** `combase!HBRUSH_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBRUSH_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1047` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBRUSH_UserMarshal64`
+
+PE export forwarder to `COMBASE.HBRUSH_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Marshal64`.
+
+- **Direct Callees:** `combase!HBRUSH_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserMarshal64(std::uint32_t* param1, std::uint8_t* param2, void** hBRUSH)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hBRUSHOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserMarshal64(&param1Val, nullptr, &hBRUSHOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBRUSH_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1048` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HBRUSH_UserSize`
+
+PE export forwarder to `COMBASE.HBRUSH_UserSize`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Size`.
+
+- **Direct Callees:** `combase!HBRUSH_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HBRUSH_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1049` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBRUSH_UserSize64`
+
+PE export forwarder to `COMBASE.HBRUSH_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Size64`.
+
+- **Direct Callees:** `combase!HBRUSH_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HBRUSH_UserSize64(std::uint32_t* param1, std::uint32_t param2, void** hBRUSH)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hBRUSHOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserSize64(&param1Val, 0U, &hBRUSHOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HBRUSH_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1050` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HBRUSH_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HBRUSH_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Unmarshal`.
+
+- **Direct Callees:** `combase!HBRUSH_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HBRUSH_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1051` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HBRUSH_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HBRUSH_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HBRUSH User Unmarshal64`.
+
+- **Direct Callees:** `combase!HBRUSH_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HBRUSH_UserUnmarshal64(std::uint32_t* param1, std::uint8_t* param2, void** hBRUSH)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hBRUSH` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned brush. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hBRUSHOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHBRUSH_UserUnmarshal64(&param1Val, nullptr, &hBRUSHOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HDC_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1052` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HDC_UserFree`
+
+PE export forwarder to `COMBASE.HDC_UserFree`: Internal/undocumented `combase.dll` routine implementing `HDC User Free`.
+
+- **Direct Callees:** `combase!HDC_UserFree`
+- **Signature:** `void CBNT_WINAPI HDC_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHDC_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HDC_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1053` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HDC_UserFree64`
+
+PE export forwarder to `COMBASE.HDC_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HDC User Free64`.
+
+- **Direct Callees:** `combase!HDC_UserFree64`
+- **Signature:** `void CBNT_WINAPI HDC_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHDC_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HDC_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1054` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HDC_UserMarshal`
+
+PE export forwarder to `COMBASE.HDC_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HDC User Marshal`.
+
+- **Direct Callees:** `combase!HDC_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHDC_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HDC_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1055` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HDC_UserMarshal64`
+
+PE export forwarder to `COMBASE.HDC_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HDC User Marshal64`.
+
+- **Direct Callees:** `combase!HDC_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHDC_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HDC_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1056` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HDC_UserSize`
+
+PE export forwarder to `COMBASE.HDC_UserSize`: Internal/undocumented `combase.dll` routine implementing `HDC User Size`.
+
+- **Direct Callees:** `combase!HDC_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHDC_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HDC_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1057` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HDC_UserSize64`
+
+PE export forwarder to `COMBASE.HDC_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HDC User Size64`.
+
+- **Direct Callees:** `combase!HDC_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HDC_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHDC_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HDC_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1058` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HDC_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HDC_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HDC User Unmarshal`.
+
+- **Direct Callees:** `combase!HDC_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHDC_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HDC_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1059` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HDC_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HDC_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HDC User Unmarshal64`.
+
+- **Direct Callees:** `combase!HDC_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HDC_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHDC_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HENHMETAFILE_UserFree`
+
+**Kind:** `Function` | **Ordinal:** `1060` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Free`.
+
+- **Signature:** `void CBNT_WINAPI HENHMETAFILE_UserFree(std::uint32_t* param1, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* hENHMETAFILEOut = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserFree(&param1Val, &hENHMETAFILEOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HENHMETAFILE_UserFree64`
+
+**Kind:** `Function` | **Ordinal:** `1061` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Free64`; delegates to `combase!HENHMETAFILE_UserFree64`.
+
+- **Direct Callees:** `combase!HENHMETAFILE_UserFree64`
+- **Signature:** `void CBNT_WINAPI HENHMETAFILE_UserFree64(std::uint32_t* param1, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* hENHMETAFILEOut = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserFree64(&param1Val, &hENHMETAFILEOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HENHMETAFILE_UserMarshal`
+
+**Kind:** `Function` | **Ordinal:** `1062` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Marshal`; delegates to `combase!HENHMETAFILE_UserMarshal`.
+
+- **Direct Callees:** `combase!HENHMETAFILE_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserMarshal(std::uint32_t* param1, std::uint8_t* param2, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hENHMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserMarshal(&param1Val, nullptr, &hENHMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HENHMETAFILE_UserMarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1063` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Marshal64`; delegates to `combase!HENHMETAFILE_UserMarshal64`.
+
+- **Direct Callees:** `combase!HENHMETAFILE_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserMarshal64(std::uint32_t* param1, std::uint8_t* param2, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hENHMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserMarshal64(&param1Val, nullptr, &hENHMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HENHMETAFILE_UserSize`
+
+**Kind:** `Function` | **Ordinal:** `1064` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Size`; delegates to `combase!HENHMETAFILE_UserSize`.
+
+- **Direct Callees:** `combase!HENHMETAFILE_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HENHMETAFILE_UserSize(std::uint32_t* param1, std::uint32_t param2, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hENHMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserSize(&param1Val, 0U, &hENHMETAFILEOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HENHMETAFILE_UserSize64`
+
+**Kind:** `Function` | **Ordinal:** `1065` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Size64`; delegates to `combase!HENHMETAFILE_UserSize64`.
+
+- **Direct Callees:** `combase!HENHMETAFILE_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HENHMETAFILE_UserSize64(std::uint32_t* param1, std::uint32_t param2, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hENHMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserSize64(&param1Val, 0U, &hENHMETAFILEOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HENHMETAFILE_UserUnmarshal`
+
+**Kind:** `Function` | **Ordinal:** `1066` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Unmarshal`; delegates to `combase!HENHMETAFILE_UserUnmarshal`.
+
+- **Direct Callees:** `combase!HENHMETAFILE_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserUnmarshal(std::uint32_t* param1, std::uint8_t* param2, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hENHMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserUnmarshal(&param1Val, nullptr, &hENHMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HENHMETAFILE_UserUnmarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1067` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HENHMETAFILE User Unmarshal64`; delegates to `combase!HENHMETAFILE_UserUnmarshal64`.
+
+- **Direct Callees:** `combase!HENHMETAFILE_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HENHMETAFILE_UserUnmarshal64(std::uint32_t* param1, std::uint8_t* param2, void** hENHMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hENHMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned enhmetafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hENHMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHENHMETAFILE_UserUnmarshal64(&param1Val, nullptr, &hENHMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HGLOBAL_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1068` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HGLOBAL_UserFree`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserFree`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Free`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `kernelbase!GlobalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `ieproxy!HGLOBAL_UserFree`, `ieproxy!HGLOBAL_UserFree64`, `onecoreuapcommonproxystub!HGLOBAL_UserFree64_0`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HGLOBAL_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1069` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HGLOBAL_UserFree64`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Free64`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserFree64`
+- **Signature:** `void CBNT_WINAPI HGLOBAL_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HGLOBAL_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1070` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HGLOBAL_UserMarshal`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Marshal`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `kernelbase!GlobalSize`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `combase!STGMEDIUM_UserMarshal`, `ieproxy!HGLOBAL_UserMarshal`, `onecoreuapcommonproxystub!HGLOBAL_UserMarshal_0`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserMarshal`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HGLOBAL_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1071` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HGLOBAL_UserMarshal64`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Marshal64`; delegates to `combase!IsInSendMessageExPresent`, `combase!AlignAndZeroGap`, `kernelbase!GlobalSize`, `kernelbase!GlobalLock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `combase!STGMEDIUM_UserMarshal64`, `ieproxy!HGLOBAL_UserMarshal64`, `onecoreuapcommonproxystub!HGLOBAL_UserMarshal64_0`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserMarshal64`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HGLOBAL_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1072` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HGLOBAL_UserSize`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserSize`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Size`; delegates to `combase!IsInSendMessageExPresent`, `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!$AdditionThrow@V?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!$?H_K@?$SafeInt@KV?$SafeIntExceptionHandler@VSafeIntTransmitException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `combase!STGMEDIUM_UserSize`, `ieproxy!HGLOBAL_UserSize`, `onecoreuapcommonproxystub!HGLOBAL_UserSize_0`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserSize`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HGLOBAL_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1073` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HGLOBAL_UserSize64`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Size64`; delegates to `combase!IsInSendMessageExPresent`, `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `kernelbase!GlobalSize`, `rpcrt4!RpcRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `combase!STGMEDIUM_UserSize64`, `ieproxy!HGLOBAL_UserSize64`, `onecoreuapcommonproxystub!HGLOBAL_UserSize64_0`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserSize64`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::uint32_t CBNT_WINAPI HGLOBAL_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HGLOBAL_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1074` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HGLOBAL_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Unmarshal`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!0CUserMarshalInfo`, `combase!GetBufferSize@CUserMarshalInfo`; invoked by `ieproxy!HGLOBAL_UserUnmarshal`, `onecoreuapcommonproxystub!HGLOBAL_UserUnmarshal_0`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HGLOBAL_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1075` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HGLOBAL_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HGLOBAL_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HGLOBAL User Unmarshal64`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!0CUserMarshalInfo`, `combase!GetBufferSize@CUserMarshalInfo`; invoked by `ieproxy!HGLOBAL_UserUnmarshal64`, `onecoreuapcommonproxystub!HGLOBAL_UserUnmarshal64_0`.
+
+- **Direct Callees:** `combase!HGLOBAL_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HGLOBAL_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHGLOBAL_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HICON_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1076` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HICON_UserFree`
+
+PE export forwarder to `COMBASE.HICON_UserFree`: Internal/undocumented `combase.dll` routine implementing `HICON User Free`.
+
+- **Direct Callees:** `combase!HICON_UserFree`
+- **Signature:** `void CBNT_WINAPI HICON_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHICON_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HICON_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1077` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HICON_UserFree64`
+
+PE export forwarder to `COMBASE.HICON_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HICON User Free64`.
+
+- **Direct Callees:** `combase!HICON_UserFree64`
+- **Signature:** `void CBNT_WINAPI HICON_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHICON_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HICON_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1078` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HICON_UserMarshal`
+
+PE export forwarder to `COMBASE.HICON_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HICON User Marshal`.
+
+- **Direct Callees:** `combase!HICON_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHICON_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HICON_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1079` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HICON_UserMarshal64`
+
+PE export forwarder to `COMBASE.HICON_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HICON User Marshal64`.
+
+- **Direct Callees:** `combase!HICON_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHICON_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HICON_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1080` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HICON_UserSize`
+
+PE export forwarder to `COMBASE.HICON_UserSize`: Internal/undocumented `combase.dll` routine implementing `HICON User Size`.
+
+- **Direct Callees:** `combase!HICON_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHICON_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HICON_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1081` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HICON_UserSize64`
+
+PE export forwarder to `COMBASE.HICON_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HICON User Size64`; delegates to `combase!WdtpRemotableHandle_UserSize`; invoked by `acppage!HWND_UserSize64_0`, `acppage!HWND_UserSize_0`, `actioncenter!HWND_UserSize64_0`.
+
+- **Direct Callees:** `combase!HICON_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HICON_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHICON_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HICON_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1082` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HICON_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HICON_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HICON User Unmarshal`.
+
+- **Direct Callees:** `combase!HICON_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHICON_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HICON_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1083` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HICON_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HICON_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HICON User Unmarshal64`.
+
+- **Direct Callees:** `combase!HICON_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HICON_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHICON_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMENU_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1084` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HMENU_UserFree`
+
+PE export forwarder to `COMBASE.HMENU_UserFree`: Internal/undocumented `combase.dll` routine implementing `HMENU User Free`.
+
+- **Direct Callees:** `combase!HMENU_UserFree`
+- **Signature:** `void CBNT_WINAPI HMENU_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHMENU_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMENU_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1085` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMENU_UserFree64`
+
+PE export forwarder to `COMBASE.HMENU_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HMENU User Free64`.
+
+- **Direct Callees:** `combase!HMENU_UserFree64`
+- **Signature:** `void CBNT_WINAPI HMENU_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHMENU_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMENU_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1086` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HMENU_UserMarshal`
+
+PE export forwarder to `COMBASE.HMENU_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HMENU User Marshal`.
+
+- **Direct Callees:** `combase!HMENU_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMENU_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1087` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMENU_UserMarshal64`
+
+PE export forwarder to `COMBASE.HMENU_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HMENU User Marshal64`.
+
+- **Direct Callees:** `combase!HMENU_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMENU_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1088` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HMENU_UserSize`
+
+PE export forwarder to `COMBASE.HMENU_UserSize`: Internal/undocumented `combase.dll` routine implementing `HMENU User Size`.
+
+- **Direct Callees:** `combase!HMENU_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMENU_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1089` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMENU_UserSize64`
+
+PE export forwarder to `COMBASE.HMENU_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HMENU User Size64`.
+
+- **Direct Callees:** `combase!HMENU_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMENU_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMENU_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1090` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HMENU_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HMENU_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HMENU User Unmarshal`.
+
+- **Direct Callees:** `combase!HMENU_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMENU_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1091` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMENU_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HMENU_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HMENU User Unmarshal64`.
+
+- **Direct Callees:** `combase!HMENU_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMENU_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMENU_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILEPICT_UserFree`
+
+**Kind:** `Function` | **Ordinal:** `1092` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Free`; delegates to `combase!HMETAFILEPICT_UserFree`.
+
+- **Direct Callees:** `combase!HMETAFILEPICT_UserFree`
+- **Signature:** `void CBNT_WINAPI HMETAFILEPICT_UserFree(std::uint32_t* param1, void** param2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* param2Out = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserFree(&param1Val, &param2Out); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMETAFILEPICT_UserFree64`
+
+**Kind:** `Function` | **Ordinal:** `1093` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Free64`.
+
+- **Signature:** `void CBNT_WINAPI HMETAFILEPICT_UserFree64(std::uint32_t* param1, void** param2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param2. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* param2Out = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserFree64(&param1Val, &param2Out); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMETAFILEPICT_UserMarshal`
+
+**Kind:** `Function` | **Ordinal:** `1094` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Marshal`; delegates to `combase!HMETAFILEPICT_UserMarshal`.
+
+- **Direct Callees:** `combase!HMETAFILEPICT_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserMarshal(std::uint32_t* param1, std::uint8_t* param2, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserMarshal(&param1Val, nullptr, &param3Out);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILEPICT_UserMarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1095` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Marshal64`; delegates to `combase!HMETAFILEPICT_UserMarshal64`.
+
+- **Direct Callees:** `combase!HMETAFILEPICT_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserMarshal64(std::uint32_t* param1, std::uint8_t* param2, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserMarshal64(&param1Val, nullptr, &param3Out);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILEPICT_UserSize`
+
+**Kind:** `Function` | **Ordinal:** `1096` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Size`; delegates to `combase!HMETAFILEPICT_UserSize`.
+
+- **Direct Callees:** `combase!HMETAFILEPICT_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILEPICT_UserSize(std::uint32_t* param1, std::uint32_t param2, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param3. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserSize(&param1Val, 0U, &param3Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILEPICT_UserSize64`
+
+**Kind:** `Function` | **Ordinal:** `1097` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Size64`; delegates to `combase!HMETAFILEPICT_UserSize64`.
+
+- **Direct Callees:** `combase!HMETAFILEPICT_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILEPICT_UserSize64(std::uint32_t* param1, std::uint32_t param2, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param3. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserSize64(&param1Val, 0U, &param3Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILEPICT_UserUnmarshal`
+
+**Kind:** `Function` | **Ordinal:** `1098` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Unmarshal`; delegates to `combase!HMETAFILEPICT_UserUnmarshal`.
+
+- **Direct Callees:** `combase!HMETAFILEPICT_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserUnmarshal(std::uint32_t* param1, std::uint8_t* param2, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserUnmarshal(&param1Val, nullptr, &param3Out);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILEPICT_UserUnmarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1099` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILEPICT User Unmarshal64`; delegates to `combase!HMETAFILEPICT_UserUnmarshal64`.
+
+- **Direct Callees:** `combase!HMETAFILEPICT_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILEPICT_UserUnmarshal64(std::uint32_t* param1, std::uint8_t* param2, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param3. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILEPICT_UserUnmarshal64(&param1Val, nullptr, &param3Out);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILE_UserFree`
+
+**Kind:** `Function` | **Ordinal:** `1100` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Free`; delegates to `combase!HMETAFILE_UserFree`.
+
+- **Direct Callees:** `combase!HMETAFILE_UserFree`
+- **Signature:** `void CBNT_WINAPI HMETAFILE_UserFree(std::uint32_t* param1, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* hMETAFILEOut = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserFree(&param1Val, &hMETAFILEOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMETAFILE_UserFree64`
+
+**Kind:** `Function` | **Ordinal:** `1101` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Free64`.
+
+- **Signature:** `void CBNT_WINAPI HMETAFILE_UserFree64(std::uint32_t* param1, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* hMETAFILEOut = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserFree64(&param1Val, &hMETAFILEOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMETAFILE_UserMarshal`
+
+**Kind:** `Function` | **Ordinal:** `1102` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Marshal`; delegates to `combase!HMETAFILE_UserMarshal`.
+
+- **Direct Callees:** `combase!HMETAFILE_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserMarshal(std::uint32_t* param1, std::uint8_t* param2, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserMarshal(&param1Val, nullptr, &hMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILE_UserMarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1103` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Marshal64`; delegates to `combase!HMETAFILE_UserMarshal64`.
+
+- **Direct Callees:** `combase!HMETAFILE_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserMarshal64(std::uint32_t* param1, std::uint8_t* param2, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserMarshal64(&param1Val, nullptr, &hMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILE_UserSize`
+
+**Kind:** `Function` | **Ordinal:** `1104` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Size`; delegates to `combase!HMETAFILE_UserSize`.
+
+- **Direct Callees:** `combase!HMETAFILE_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILE_UserSize(std::uint32_t* param1, std::uint32_t param2, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserSize(&param1Val, 0U, &hMETAFILEOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILE_UserSize64`
+
+**Kind:** `Function` | **Ordinal:** `1105` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Size64`; delegates to `combase!HMETAFILE_UserSize64`.
+
+- **Direct Callees:** `combase!HMETAFILE_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMETAFILE_UserSize64(std::uint32_t* param1, std::uint32_t param2, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserSize64(&param1Val, 0U, &hMETAFILEOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILE_UserUnmarshal`
+
+**Kind:** `Function` | **Ordinal:** `1106` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Unmarshal`; delegates to `combase!HMETAFILE_UserUnmarshal`.
+
+- **Direct Callees:** `combase!HMETAFILE_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserUnmarshal(std::uint32_t* param1, std::uint8_t* param2, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserUnmarshal(&param1Val, nullptr, &hMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMETAFILE_UserUnmarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1107` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HMETAFILE User Unmarshal64`; delegates to `combase!HMETAFILE_UserUnmarshal64`.
+
+- **Direct Callees:** `combase!HMETAFILE_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMETAFILE_UserUnmarshal64(std::uint32_t* param1, std::uint8_t* param2, void** hMETAFILE)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hMETAFILE` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned metafile. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hMETAFILEOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHMETAFILE_UserUnmarshal64(&param1Val, nullptr, &hMETAFILEOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMONITOR_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1108` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HMONITOR_UserFree`
+
+PE export forwarder to `COMBASE.HMONITOR_UserFree`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Free`.
+
+- **Direct Callees:** `combase!HMONITOR_UserFree`
+- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMONITOR_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1109` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMONITOR_UserFree64`
+
+PE export forwarder to `COMBASE.HMONITOR_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Free64`.
+
+- **Direct Callees:** `combase!HMONITOR_UserFree64`
+- **Signature:** `void CBNT_WINAPI HMONITOR_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HMONITOR_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1110` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HMONITOR_UserMarshal`
+
+PE export forwarder to `COMBASE.HMONITOR_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Marshal`.
+
+- **Direct Callees:** `combase!HMONITOR_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMONITOR_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1111` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMONITOR_UserMarshal64`
+
+PE export forwarder to `COMBASE.HMONITOR_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Marshal64`.
+
+- **Direct Callees:** `combase!HMONITOR_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMONITOR_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1112` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HMONITOR_UserSize`
+
+PE export forwarder to `COMBASE.HMONITOR_UserSize`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Size`.
+
+- **Direct Callees:** `combase!HMONITOR_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMONITOR_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1113` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMONITOR_UserSize64`
+
+PE export forwarder to `COMBASE.HMONITOR_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Size64`.
+
+- **Direct Callees:** `combase!HMONITOR_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HMONITOR_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HMONITOR_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1114` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HMONITOR_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HMONITOR_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Unmarshal`.
+
+- **Direct Callees:** `combase!HMONITOR_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HMONITOR_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1115` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HMONITOR_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HMONITOR_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HMONITOR User Unmarshal64`.
+
+- **Direct Callees:** `combase!HMONITOR_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HMONITOR_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHMONITOR_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1116` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HPALETTE_UserFree`
+
+PE export forwarder to `COMBASE.HPALETTE_UserFree`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Free`.
+
+- **Direct Callees:** `combase!HPALETTE_UserFree`
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HPALETTE_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1117` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HPALETTE_UserFree64`
+
+PE export forwarder to `COMBASE.HPALETTE_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Free64`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `gdi32!DeleteObject`; invoked by `ole32!HPALETTE_UserFreeExt`, `windowscodecs!HPALETTE_UserFree_0`.
+
+- **Direct Callees:** `combase!HPALETTE_UserFree64`
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HPALETTE_UserFreeExt`
+
+**Kind:** `Function` | **Ordinal:** `810` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `HPALETTE User Free Ext`.
+
+- **Signature:** `void CBNT_WINAPI HPALETTE_UserFreeExt(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserFreeExt(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HPALETTE_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1118` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HPALETTE_UserMarshal`
+
+PE export forwarder to `COMBASE.HPALETTE_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Marshal`; delegates to `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetPaletteEntries`; reaches syscall(s) `NtGdiDoPalette`; invoked by `combase!STGMEDIUM_UserMarshal`, `ole32!HPALETTE_UserMarshalExt`, `windowscodecs!HPALETTE_UserMarshal_0`.
+
+- **Direct Callees:** `combase!HPALETTE_UserMarshal`
+- **Syscall Reach:** `NtGdiDoPalette`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1119` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HPALETTE_UserMarshal64`
+
+PE export forwarder to `COMBASE.HPALETTE_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Marshal64`; delegates to `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!AlignAndZeroGap`, `gdi32full!GetPaletteEntries`; reaches syscall(s) `NtGdiDoPalette`; invoked by `combase!STGMEDIUM_UserMarshal64`.
+
+- **Direct Callees:** `combase!HPALETTE_UserMarshal64`
+- **Syscall Reach:** `NtGdiDoPalette`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserMarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `811` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HPALETTE User Marshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserMarshalExt(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserMarshalExt(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1120` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HPALETTE_UserSize`
+
+PE export forwarder to `COMBASE.HPALETTE_UserSize`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Size`; delegates to `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!$?HH@?$SafeInt@KV?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!$AdditionThrow@V?$SafeIntExceptionHandler@VSafeIntTransmitException`; reaches syscall(s) `NtGdiDoPalette`; invoked by `combase!STGMEDIUM_UserSize`, `ole32!HPALETTE_UserSizeExt`, `windowscodecs!HPALETTE_UserSize_0`.
+
+- **Direct Callees:** `combase!HPALETTE_UserSize`
+- **Syscall Reach:** `NtGdiDoPalette`
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1121` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HPALETTE_UserSize64`
+
+PE export forwarder to `COMBASE.HPALETTE_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Size64`; delegates to `combase!IsGetObjectWPresent`, `rpcrt4!RpcRaiseException`, `combase!$?HH@?$SafeInt@KV?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!$AdditionThrow@V?$SafeIntExceptionHandler@VSafeIntTransmitException`; reaches syscall(s) `NtGdiDoPalette`; invoked by `combase!STGMEDIUM_UserSize64`.
+
+- **Direct Callees:** `combase!HPALETTE_UserSize64`
+- **Syscall Reach:** `NtGdiDoPalette`
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserSizeExt`
+
+**Kind:** `Function` | **Ordinal:** `812` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HPALETTE User Size Ext`.
+
+- **Signature:** `std::uint32_t CBNT_WINAPI HPALETTE_UserSizeExt(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserSizeExt(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1122` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HPALETTE_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HPALETTE_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Unmarshal`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!0CUserMarshalInfo`, `combase!GetBufferSize@CUserMarshalInfo`; invoked by `ole32!HPALETTE_UserUnmarshalExt`, `windowscodecs!HPALETTE_UserUnmarshal_0`.
+
+- **Direct Callees:** `combase!HPALETTE_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1123` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HPALETTE_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HPALETTE_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HPALETTE User Unmarshal64`; delegates to `combase!IsInSendMessageExPresent`, `rpcrt4!RpcRaiseException`, `combase!0CUserMarshalInfo`, `combase!GetBufferSize@CUserMarshalInfo`.
+
+- **Direct Callees:** `combase!HPALETTE_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_NOTIMPL`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HPALETTE_UserUnmarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `813` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HPALETTE User Unmarshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI HPALETTE_UserUnmarshalExt(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHPALETTE_UserUnmarshalExt(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HRGN_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1124` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HRGN_UserFree`
+
+PE export forwarder to `COMBASE.HRGN_UserFree`: Internal/undocumented `combase.dll` routine implementing `HRGN User Free`.
+
+- **Direct Callees:** `combase!HRGN_UserFree`
+- **Signature:** `void CBNT_WINAPI HRGN_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHRGN_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HRGN_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1125` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HRGN_UserMarshal`
+
+PE export forwarder to `COMBASE.HRGN_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HRGN User Marshal`.
+
+- **Direct Callees:** `combase!HRGN_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHRGN_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HRGN_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1126` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HRGN_UserSize`
+
+PE export forwarder to `COMBASE.HRGN_UserSize`: Internal/undocumented `combase.dll` routine implementing `HRGN User Size`.
+
+- **Direct Callees:** `combase!HRGN_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HRGN_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHRGN_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HRGN_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1127` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HRGN_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HRGN_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HRGN User Unmarshal`.
+
+- **Direct Callees:** `combase!HRGN_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HRGN_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHRGN_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1128` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `COMBASE.HWND_UserFree`
+
+PE export forwarder to `COMBASE.HWND_UserFree`: Internal/undocumented `combase.dll` routine implementing `HWND User Free`.
+
+- **Direct Callees:** `combase!HWND_UserFree`
+- **Signature:** `void CBNT_WINAPI HWND_UserFree(std::uint32_t* arg1, HWND* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HWND_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1129` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HWND_UserFree64`
+
+PE export forwarder to `COMBASE.HWND_UserFree64`: Internal/undocumented `combase.dll` routine implementing `HWND User Free64`.
+
+- **Direct Callees:** `combase!HWND_UserFree64`
+- **Signature:** `void CBNT_WINAPI HWND_UserFree64(std::uint32_t* arg1, HWND* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HWND_UserFree64Ext`
+
+**Kind:** `Function` | **Ordinal:** `814` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Free64 Ext`.
+
+- **Signature:** `void CBNT_WINAPI HWND_UserFree64Ext(std::uint32_t* param1, void** hWND)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t param1Val{};
+    void* hWNDOut = nullptr;
+if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFree64Ext(&param1Val, &hWNDOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HWND_UserFreeExt`
+
+**Kind:** `Function` | **Ordinal:** `815` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Free Ext`.
+
+- **Signature:** `void CBNT_WINAPI HWND_UserFreeExt(std::uint32_t* arg1, HWND* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeHWND_UserFreeExt(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!HWND_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1130` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HWND_UserMarshal`
+
+PE export forwarder to `COMBASE.HWND_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `HWND User Marshal`; delegates to `combase!WdtpRemotableHandle_UserMarshal`; invoked by `acppage!HWND_UserMarshal64_0`, `acppage!HWND_UserMarshal_0`, `actioncenter!HWND_UserMarshal64_0`.
+
+- **Direct Callees:** `combase!HWND_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1131` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HWND_UserMarshal64`
+
+PE export forwarder to `COMBASE.HWND_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `HWND User Marshal64`.
+
+- **Direct Callees:** `combase!HWND_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserMarshal64Ext`
+
+**Kind:** `Function` | **Ordinal:** `816` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Marshal64 Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshal64Ext(std::uint32_t* param1, std::uint8_t* param2, void** hWND)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hWNDOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserMarshal64Ext(&param1Val, nullptr, &hWNDOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserMarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `817` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Marshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserMarshalExt(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserMarshalExt(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1132` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HWND_UserSize`
+
+PE export forwarder to `COMBASE.HWND_UserSize`: Internal/undocumented `combase.dll` routine implementing `HWND User Size`.
+
+- **Direct Callees:** `combase!HWND_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize(std::uint32_t* arg1, std::uint32_t arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1133` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HWND_UserSize64`
+
+PE export forwarder to `COMBASE.HWND_UserSize64`: Internal/undocumented `combase.dll` routine implementing `HWND User Size64`.
+
+- **Direct Callees:** `combase!HWND_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserSize64Ext`
+
+**Kind:** `Function` | **Ordinal:** `818` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Size64 Ext`.
+
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSize64Ext(std::uint32_t* param1, std::uint32_t param2, void** hWND)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hWNDOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserSize64Ext(&param1Val, 0U, &hWNDOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserSizeExt`
+
+**Kind:** `Function` | **Ordinal:** `819` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Size Ext`.
+
+- **Signature:** `std::uint32_t CBNT_WINAPI HWND_UserSizeExt(std::uint32_t* arg1, std::uint32_t arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserSizeExt(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1134` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `COMBASE.HWND_UserUnmarshal`
+
+PE export forwarder to `COMBASE.HWND_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `HWND User Unmarshal`.
+
+- **Direct Callees:** `combase!HWND_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1135` | **CC:** `stdcall` | **Forwards to:** `COMBASE.HWND_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.HWND_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `HWND User Unmarshal64`; delegates to `combase!WdtpRemotableHandle_UserUnmarshal`; invoked by `acppage!HWND_UserUnmarshal64_0`, `acppage!HWND_UserUnmarshal_0`, `actioncenter!HWND_UserUnmarshal64_0`.
+
+- **Direct Callees:** `combase!HWND_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserUnmarshal64Ext`
+
+**Kind:** `Function` | **Ordinal:** `824` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Unmarshal64 Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshal64Ext(std::uint32_t* param1, std::uint8_t* param2, void** hWND)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing param1 storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `hWND` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned wnd. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t param1Val{};
+void* hWNDOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserUnmarshal64Ext(&param1Val, nullptr, &hWNDOut);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HWND_UserUnmarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `825` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `HWND User Unmarshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI HWND_UserUnmarshalExt(std::uint32_t* arg1, std::uint8_t* arg2, HWND* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeHWND_UserUnmarshalExt(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!HkOleRegisterObject`
+
+**Kind:** `Forwarded` | **Ordinal:** `1136` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.HkOleRegisterObject`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.HkOleRegisterObject`: Internal/undocumented `combase.dll` routine implementing `Hk Ole Register Object`.
+
+- **Direct Callees:** `combase!HkOleRegisterObject`
+- **Signature:** `std::int32_t CBNT_WINAPI HkOleRegisterObject(const void* arg1, const void* arg2, void* arg3, std::int32_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg1 input data. |
+| 1 | `arg2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg2 input data. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_NOINTERFACE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeHkOleRegisterObject(nullptr, nullptr, nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!IIDFromString`
+
+**Kind:** `Forwarded` | **Ordinal:** `1137` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.IIDFromString` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-iidfromstring)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.IIDFromString`. Converts a string generated by the StringFromIID function back into the original interface identifier (IID).
+
+- **Direct Callees:** `combase!IIDFromString`
+- **Signature:** `std::int32_t CBNT_WINAPI IIDFromString(const wchar_t* lpsz, void* lpiid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `lpsz` | `const wchar_t*` | `in` | `8/4B` | A pointer to the string representation of the IID or NULL . |
+| 1 | `lpiid` | `void*` | `out` | `8/4B` | A pointer to the requested IID on return. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and S_OK.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `CO_E_IIDSTRING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeIIDFromString(L"", nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!IsAccelerator`
+
+**Kind:** `Function` | **Ordinal:** `1138` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-isaccelerator)
+
+Determines whether the specified keystroke maps to an accelerator in the specified accelerator table.
+
+- **Direct Callees:** `ole32!wSysKeyToKey`, `ole32!ULongLongMult`, `ntdll!RtlAllocateHeap`, `user32!NtUserCopyAcceleratorTable_0`, `user32!GetKeyState`, `ntdll!RtlFreeHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (8 across corpus):** `mfc140!PreTranslateMessage@COleIPFrameWnd`, `mfc140d!PreTranslateMessage@COleIPFrameWnd`, `mfc140u!PreTranslateMessage@COleIPFrameWnd`, `mfc140ud!PreTranslateMessage@COleIPFrameWnd`, `mfc42!PreTranslateMessage@COleIPFrameWnd`, `mfc42u!PreTranslateMessage@COleIPFrameWnd`
+- **Signature:** `std::int32_t CBNT_WINAPI IsAccelerator(HACCEL hAccel, std::int32_t cAccelEntries, void* msg, std::uint16_t* lpwCmd)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hAccel` | `HACCEL` | `in` | `8/4B` | A handle to the accelerator table. |
+| 1 | `cAccelEntries` | `std::int32_t` | `in` | `4/4B` | The number of entries in the accelerator table. |
+| 2 | `msg` | `void*` | `in` | `8/4B` | A pointer to the keystroke message to be translated. |
+| 3 | `lpwCmd` | `std::uint16_t*` | `out` | `8/4B` | A pointer to a variable to receive the corresponding command identifier if there is an accelerator for the keystroke. This parameter may be NULL . |
+
+- **Returns:** If the message is for the object application, the return value is TRUE . If the message is not for the object and should be forwarded to the container, the return value is FALSE .
+- **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeIsAccelerator(nullptr, 0, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!IsEqualGUID`
+
+**Kind:** `Function` | **Ordinal:** `1139` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-isequalguid)
+
+Determines whether two GUIDs are equal.
+
+- **Signature:** `std::int32_t CBNT_WINAPI IsEqualGUID(std::uint64_t* arg1, std::uint64_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint64_t*` | `in` | `8/4B` | The first GUID. |
+| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | The second GUID. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint64_t arg1Val{};
+std::uint64_t arg2Val{};
+const auto res = CbNt::Layers::Ole32::InvokeIsEqualGUID(&arg1Val, &arg2Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!IsRoInitializeASTAAllowedInDesktop`
+
+**Kind:** `Function` | **Ordinal:** `1140` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Tests whether ro initialize asta allowed in desktop; delegates to `user32!GetShellWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`; reaches syscall(s) `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+
+- **Direct Callees:** `user32!GetShellWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`
+- **Syscall Reach:** `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
+- **Callers (1 across corpus):** `combase!RoInitializeASTA`
+- **Signature:** `std::int32_t CBNT_WINAPI IsRoInitializeASTAAllowedInDesktop(std::uint32_t* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeIsRoInitializeASTAAllowedInDesktop(&arg1Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!IsValidIid`
+
+**Kind:** `Function` | **Ordinal:** `1141` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Tests whether valid iid.
+
+- **Signature:** `std::uintptr_t CBNT_WINAPI IsValidIid(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeIsValidIid(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!IsValidInterface`
+
+**Kind:** `Function` | **Ordinal:** `1142` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Tests whether valid interface.
+
+- **Callers (152 across corpus):** `ole32!Advise@CDAHolder`, `ole32!Advise@CDefObject`, `ole32!Advise@COAHolder`, `ole32!BindToObject@CCompositeMoniker`, `ole32!BindToObject@CFileMoniker`, `ole32!BindToObject@CItemMoniker`
+- **Signature:** `std::int32_t CBNT_WINAPI IsValidInterface(std::uintptr_t arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeIsValidInterface(0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!IsValidPtrIn`
+
+**Kind:** `Function` | **Ordinal:** `1143` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Tests whether valid ptr in.
+
+- **Signature:** `std::int32_t CBNT_WINAPI IsValidPtrIn(const void* ptr, std::size_t cb)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ptr` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying ptr input data. |
+| 1 | `cb` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of cb. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeIsValidPtrIn(nullptr, 0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!IsValidPtrOut`
+
+**Kind:** `Function` | **Ordinal:** `1144` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Tests whether valid ptr out.
+
+- **Signature:** `std::int32_t CBNT_WINAPI IsValidPtrOut(void* ptr, std::size_t cb)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ptr` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ptr storage. |
+| 1 | `cb` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of cb. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeIsValidPtrOut(nullptr, 0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!MkParseDisplayName`
+
+**Kind:** `Function` | **Ordinal:** `1145` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-mkparsedisplayname)
+
+Converts a string into a moniker that identifies the object named by the string. This function is the inverse of the IMoniker::GetDisplayName operation, which retrieves the display name associated with a moniker.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `ucrtbase!_o__wcsnicmp`, `ucrtbase!_o_wcstoul`, `ole32!FindClassMoniker`, `ole32!safe_lstrlenW`, `ntdll!RtlAllocateHeap`, `ole32!0CSessionMoniker`, `ole32!FindProgIdMoniker`, `ole32!FindFileMoniker`, `ole32!0CLUAMoniker`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (33 across corpus):** `activeds!AllocatePathnameObject@CPathname`, `activeds!GetObjectW`, `activeds!Set@CPathname`, `activeds!ADsGetObject`, `appxdeploymentextensions.onecore!CoCreateInstanceInSession@Deployment@Common`, `appxdeploymentserver!sub_180245A44`
+- **Signature:** `std::int32_t CBNT_WINAPI MkParseDisplayName(void* pbc, const wchar_t* szUserName, std::uint32_t* pchEaten, void* ppmk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pbc` | `void*` | `in` | `8/4B` | A pointer to the IBindCtx interface on the bind context object to be used in this binding operation. |
+| 1 | `szUserName` | `const wchar_t*` | `in` | `8/4B` | A pointer to the display name to be parsed. |
+| 2 | `pchEaten` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the number of characters of szUserName that were consumed. If the function is successful, * pchEaten is the length of szUserName ; otherwise, it is the number of characters successfully parsed. |
+| 3 | `ppmk` | `void*` | `out` | `8/4B` | The address of the IMoniker * pointer variable that receives the interface pointer to the moniker that was built from szUserName . |
+
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values. This function can also return any of the error values returned by IMoniker::BindToObject , IOleItemContainer::GetObject , or IParseDisplayName::ParseDisplayName .
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `MK_E_SYNTAX`, `E_INVALIDARG`, `MK_E_UNAVAILABLE`, `EINVAL`, `ERANGE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+std::uint32_t pchEatenVal{};
+const auto res = CbNt::Layers::Ole32::InvokeMkParseDisplayName(nullptr, L"", &pchEatenVal, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!MonikerCommonPrefixWith`
+
+**Kind:** `Function` | **Ordinal:** `1146` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-monikercommonprefixwith)
+
+Creates a new moniker based on the common prefix that this moniker (the one comprising the data of this moniker object) shares with another moniker. This function is intended to be called only in implementations of IMoniker::CommonPrefixWith .
+
+- **Direct Callees:** `ole32!IsCompositeMoniker`
+- **Callers (9 across corpus):** `comsvcs!CommonPrefixWith@CPartitionMoniker`, `ole32!CommonPrefixWith@CAntiMoniker`, `ole32!CommonPrefixWith@CBaseMoniker`, `ole32!CommonPrefixWith@CClassMoniker`, `ole32!CommonPrefixWith@CItemMoniker`, `ole32!CommonPrefixWith@CLUAMoniker`
+- **Signature:** `std::int32_t CBNT_WINAPI MonikerCommonPrefixWith(void* pmkThis, void* pmkOther, void* ppmkCommon)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pmkThis` | `void*` | `in` | `8/4B` | A pointer to the IMoniker interface on one of the monikers for which a common prefix is sought; usually the moniker in which this call is used to implement IMoniker::CommonPrefixWith . |
+| 1 | `pmkOther` | `void*` | `in` | `8/4B` | A pointer to the IMoniker interface on the moniker to be compared with the first moniker. |
+| 2 | `ppmkCommon` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the moniker based on the common prefix of pmkThis and pmkOther . |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `MK_E_NOPREFIX`, `MK_E_NOTBINDABLE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeMonikerCommonPrefixWith(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!MonikerLoadTypeLib`
+
+**Kind:** `Function` | **Ordinal:** `826` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `Moniker Load Type Lib`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI MonikerLoadTypeLib(const wchar_t* filename, void** typelib)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `filename` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying filename. |
+| 1 | `typelib` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned typelib. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* typelibOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeMonikerLoadTypeLib(L"", &typelibOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!MonikerRelativePathTo`
+
+**Kind:** `Function` | **Ordinal:** `1147` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-monikerrelativepathto)
+
+Provides a moniker that, when composed onto the end of the first specified moniker (or one with a similar structure), yields the second specified moniker. This function is intended for use only by IMoniker::RelativePathTo implementations.
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!IsCompositeMoniker`, `ole32!First@CCompositeMoniker`, `ole32!AllButFirst@CCompositeMoniker`, `ole32!CreateGenericComposite`
+- **Callers (5 across corpus):** `comsvcs!RelativePathTo@CSoapMoniker`, `ole32!RelativePathTo@CBaseMoniker`, `ole32!RelativePathTo@CClassMoniker`, `ole32!RelativePathTo@CFileMoniker`, `urlmon!RelativePathTo@CUrlMon`
+- **Signature:** `std::int32_t CBNT_WINAPI MonikerRelativePathTo(void* pmkSrc, void* pmkDest, void* ppmkRelPath, std::int32_t dwReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pmkSrc` | `void*` | `in` | `8/4B` | A pointer to the IMoniker interface on the moniker that, when composed with the relative moniker to be created, produces pmkDest . This moniker identifies the "source" of the relative moniker to be created. |
+| 1 | `pmkDest` | `void*` | `in` | `8/4B` | A pointer to the IMoniker interface on the moniker to be expressed relative to pmkSrc . This moniker identifies the destination of the relative moniker to be created. |
+| 2 | `ppmkRelPath` | `void*` | `out` | `8/4B` | The address of an IMoniker * pointer variable that receives the interface pointer to the new relative moniker. |
+| 3 | `dwReserved` | `std::int32_t` | `in` | `4/4B` | This parameter is reserved and must be nonzero. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `MK_E_NOTBINDABLE`, `MK_E_SYNTAX`, `MK_E_NEEDGENERIC`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeMonikerRelativePathTo(nullptr, nullptr, nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!NdrOleInitializeExtension`
+
+**Kind:** `Forwarded` | **Ordinal:** `1148` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.NdrOleInitializeExtension`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.NdrOleInitializeExtension`: Internal/undocumented `combase.dll` routine implementing `Ndr Ole Initialize Extension`; delegates to `combase!NdrLoadOleRoutines`, `combase!NdrOleInitializeImports`.
+
+- **Direct Callees:** `combase!NdrOleInitializeExtension`
+- **Signature:** `std::uint32_t CBNT_WINAPI NdrOleInitializeExtension(void** arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* arg1Out = nullptr;
+void* arg2Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeNdrOleInitializeExtension(&arg1Out, &arg2Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!NdrProxyForwardingFunction10`
+
+**Kind:** `Forwarded` | **Ordinal:** `1149` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction10`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction10`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function10`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction10_0`, `comsvcs!NdrProxyForwardingFunction10_0`, `edgecontent!NdrProxyForwardingFunction10_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction10`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction10()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction10(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction11`
+
+**Kind:** `Forwarded` | **Ordinal:** `1150` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction11`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction11`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function11`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction11_0`, `comsvcs!NdrProxyForwardingFunction11_0`, `edgecontent!NdrProxyForwardingFunction11_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction11`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction11()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction11(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction12`
+
+**Kind:** `Forwarded` | **Ordinal:** `1151` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction12`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction12`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function12`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction12_0`, `comsvcs!NdrProxyForwardingFunction12_0`, `es!NdrProxyForwardingFunction12_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction12`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction12()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction12(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction13`
+
+**Kind:** `Forwarded` | **Ordinal:** `1152` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction13`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction13`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function13`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction13_0`, `ieproxy!NdrProxyForwardingFunction13`, `locationframeworkinternalps!NdrProxyForwardingFunction13`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction13`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction13()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction13(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction14`
+
+**Kind:** `Forwarded` | **Ordinal:** `1153` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction14`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction14`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function14`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction14_0`, `fhengine!NdrProxyForwardingFunction14_0`, `ieproxy!NdrProxyForwardingFunction14`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction14`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction14()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction14(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction15`
+
+**Kind:** `Forwarded` | **Ordinal:** `1154` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction15`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction15`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function15`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction15_0`, `execmodelproxy!NdrProxyForwardingFunction15`, `gpedit!NdrProxyForwardingFunction15`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction15`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction15()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction15(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction16`
+
+**Kind:** `Forwarded` | **Ordinal:** `1155` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction16`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction16`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function16`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction16_0`, `locationframeworkinternalps!NdrProxyForwardingFunction16`, `msctfp!NdrProxyForwardingFunction16`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction16`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction16()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction16(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction17`
+
+**Kind:** `Forwarded` | **Ordinal:** `1156` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction17`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction17`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function17`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction17_0`, `locationframeworkinternalps!NdrProxyForwardingFunction17`, `msctfp!NdrProxyForwardingFunction17`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction17`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction17()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction17(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction18`
+
+**Kind:** `Forwarded` | **Ordinal:** `1157` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction18`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction18`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function18`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction18_0`, `locationframeworkinternalps!NdrProxyForwardingFunction18`, `msctfp!NdrProxyForwardingFunction18`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction18`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction18()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction18(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction19`
+
+**Kind:** `Forwarded` | **Ordinal:** `1158` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction19`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction19`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function19`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction19_0`, `locationframeworkinternalps!NdrProxyForwardingFunction19`, `msctfp!NdrProxyForwardingFunction19`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction19`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction19()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction19(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction20`
+
+**Kind:** `Forwarded` | **Ordinal:** `1159` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction20`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction20`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function20`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction20_0`, `cscobj!NdrProxyForwardingFunction20_0`, `gpedit!NdrProxyForwardingFunction20`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction20`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction20()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction20(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction21`
+
+**Kind:** `Forwarded` | **Ordinal:** `1160` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction21`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction21`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function21`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction21_0`, `locationframeworkinternalps!NdrProxyForwardingFunction21`, `msctfp!NdrProxyForwardingFunction21`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction21`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction21()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction21(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction22`
+
+**Kind:** `Forwarded` | **Ordinal:** `1161` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction22`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction22`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function22`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction22_0`, `locationframeworkinternalps!NdrProxyForwardingFunction22`, `msctfp!NdrProxyForwardingFunction22`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction22`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction22()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction22(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction23`
+
+**Kind:** `Forwarded` | **Ordinal:** `1162` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction23`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction23`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function23`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction23_0`, `locationframeworkinternalps!NdrProxyForwardingFunction23`, `msctfp!NdrProxyForwardingFunction23`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction23`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction23()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction23(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction24`
+
+**Kind:** `Forwarded` | **Ordinal:** `1163` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction24`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction24`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function24`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction24_0`, `locationframeworkinternalps!NdrProxyForwardingFunction24`, `mfps!NdrProxyForwardingFunction24`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction24`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction24()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction24(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction25`
+
+**Kind:** `Forwarded` | **Ordinal:** `1164` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction25`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction25`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function25`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction25_0`, `mfps!NdrProxyForwardingFunction25`, `mfsvr!NdrProxyForwardingFunction25_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction25`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction25()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction25(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction26`
+
+**Kind:** `Forwarded` | **Ordinal:** `1165` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction26`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction26`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function26`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction26_0`, `mfsvr!NdrProxyForwardingFunction26_0`, `msvidctl!NdrProxyForwardingFunction26_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction26`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction26()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction26(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction27`
+
+**Kind:** `Forwarded` | **Ordinal:** `1166` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction27`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction27`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function27`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction27_0`, `msvidctl!NdrProxyForwardingFunction27_0`, `semgrps!NdrProxyForwardingFunction27`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction27`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction27()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction27(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction28`
+
+**Kind:** `Forwarded` | **Ordinal:** `1167` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction28`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction28`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function28`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction28_0`, `msvidctl!NdrProxyForwardingFunction28_0`, `semgrps!NdrProxyForwardingFunction28`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction28`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction28()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction28(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction29`
+
+**Kind:** `Forwarded` | **Ordinal:** `1168` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction29`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction29`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function29`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction29_0`, `msvidctl!NdrProxyForwardingFunction29_0`, `semgrps!NdrProxyForwardingFunction29`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction29`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction29()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction29(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction3`
+
+**Kind:** `Forwarded` | **Ordinal:** `1169` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction3`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction3`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function3`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction3_0`, `comsvcs!NdrProxyForwardingFunction3_0`, `cscobj!NdrProxyForwardingFunction3_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction3`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction3()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction3(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction30`
+
+**Kind:** `Forwarded` | **Ordinal:** `1170` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction30`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction30`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function30`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction30_0`, `msvidctl!NdrProxyForwardingFunction30_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction30`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction30()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction30(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction31`
+
+**Kind:** `Forwarded` | **Ordinal:** `1171` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction31`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction31`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function31`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction31_0`, `msvidctl!NdrProxyForwardingFunction31_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction31`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction31()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction31(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction32`
+
+**Kind:** `Forwarded` | **Ordinal:** `1172` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction32`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction32`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function32`; delegates to `combase!_guard_check_icall_nop`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction32`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction32()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction32(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction4`
+
+**Kind:** `Forwarded` | **Ordinal:** `1173` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction4`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction4`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function4`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction4_0`, `comsvcs!NdrProxyForwardingFunction4_0`, `cscobj!NdrProxyForwardingFunction4_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction4`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction4()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction4(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction5`
+
+**Kind:** `Forwarded` | **Ordinal:** `1174` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction5`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction5`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function5`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction5_0`, `comsvcs!NdrProxyForwardingFunction5_0`, `cscobj!NdrProxyForwardingFunction5_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction5`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction5()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction5(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction6`
+
+**Kind:** `Forwarded` | **Ordinal:** `1175` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction6`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction6`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function6`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction6_0`, `comsvcs!NdrProxyForwardingFunction6_0`, `cscobj!NdrProxyForwardingFunction6_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction6`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction6()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction6(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction7`
+
+**Kind:** `Forwarded` | **Ordinal:** `1176` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction7`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction7`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function7`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction7_0`, `comsvcs!NdrProxyForwardingFunction7_0`, `cscobj!NdrProxyForwardingFunction7_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction7`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction7()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction7(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction8`
+
+**Kind:** `Forwarded` | **Ordinal:** `1177` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction8`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction8`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function8`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction8_0`, `comsvcs!NdrProxyForwardingFunction8_0`, `edgecontent!NdrProxyForwardingFunction8_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction8`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction8()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction8(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!NdrProxyForwardingFunction9`
+
+**Kind:** `Forwarded` | **Ordinal:** `1178` | **CC:** `stdcall` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction9`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.NdrProxyForwardingFunction9`: Internal/undocumented `combase.dll` routine implementing `Ndr Proxy Forwarding Function9`; delegates to `combase!_guard_check_icall_nop`; invoked by `actxprxy!NdrProxyForwardingFunction9_0`, `comsvcs!NdrProxyForwardingFunction9_0`, `edgecontent!NdrProxyForwardingFunction9_0`.
+
+- **Direct Callees:** `combase!NdrProxyForwardingFunction9`
+- **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction9()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeNdrProxyForwardingFunction9(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient10`
+
+**Kind:** `Forwarded` | **Ordinal:** `1179` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient10`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient10`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client10`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient10_0`, `blb_ps!ObjectStublessClient10_0`, `comsvcs!ObjectStublessClient10_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient10`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient10()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient10(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient11`
+
+**Kind:** `Forwarded` | **Ordinal:** `1180` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient11`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient11`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client11`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient11_0`, `blb_ps!ObjectStublessClient11_0`, `comsvcs!ObjectStublessClient11_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient11`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient11()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient11(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient12`
+
+**Kind:** `Forwarded` | **Ordinal:** `1181` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient12`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient12`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client12`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient12_0`, `blb_ps!ObjectStublessClient12_0`, `comsvcs!ObjectStublessClient12_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient12`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient12()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient12(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient13`
+
+**Kind:** `Forwarded` | **Ordinal:** `1182` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient13`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient13`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client13`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient13_0`, `blb_ps!ObjectStublessClient13_0`, `comsvcs!ObjectStublessClient13_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient13`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient13()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient13(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient14`
+
+**Kind:** `Forwarded` | **Ordinal:** `1183` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient14`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient14`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client14`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient14_0`, `blb_ps!ObjectStublessClient14_0`, `comsvcs!ObjectStublessClient14_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient14`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient14()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient14(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient15`
+
+**Kind:** `Forwarded` | **Ordinal:** `1184` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient15`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient15`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client15`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient15_0`, `blb_ps!ObjectStublessClient15_0`, `comsvcs!ObjectStublessClient15_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient15`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient15()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient15(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient16`
+
+**Kind:** `Forwarded` | **Ordinal:** `1185` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient16`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient16`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client16`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient16_0`, `blb_ps!ObjectStublessClient16_0`, `comsvcs!ObjectStublessClient16_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient16`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient16()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient16(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient17`
+
+**Kind:** `Forwarded` | **Ordinal:** `1186` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient17`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient17`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client17`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient17_0`, `blb_ps!ObjectStublessClient17_0`, `comsvcs!ObjectStublessClient17_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient17`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient17()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient17(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient18`
+
+**Kind:** `Forwarded` | **Ordinal:** `1187` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient18`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient18`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client18`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient18_0`, `blb_ps!ObjectStublessClient18_0`, `comsvcs!ObjectStublessClient18_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient18`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient18()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient18(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient19`
+
+**Kind:** `Forwarded` | **Ordinal:** `1188` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient19`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient19`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client19`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient19_0`, `blb_ps!ObjectStublessClient19_0`, `comsvcs!ObjectStublessClient19_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient19`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient19()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient19(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient20`
+
+**Kind:** `Forwarded` | **Ordinal:** `1189` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient20`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient20`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client20`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient20_0`, `blb_ps!ObjectStublessClient20_0`, `comsvcs!ObjectStublessClient20_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient20`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient20()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient20(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient21`
+
+**Kind:** `Forwarded` | **Ordinal:** `1190` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient21`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient21`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client21`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient21_0`, `blb_ps!ObjectStublessClient21_0`, `comsvcs!ObjectStublessClient21_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient21`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient21()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient21(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient22`
+
+**Kind:** `Forwarded` | **Ordinal:** `1191` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient22`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient22`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client22`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient22_0`, `blb_ps!ObjectStublessClient22_0`, `comsvcs!ObjectStublessClient22_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient22`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient22()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient22(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient23`
+
+**Kind:** `Forwarded` | **Ordinal:** `1192` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient23`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient23`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client23`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient23_0`, `blb_ps!ObjectStublessClient23_0`, `comsvcs!ObjectStublessClient23_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient23`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient23()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient23(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient24`
+
+**Kind:** `Forwarded` | **Ordinal:** `1193` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient24`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient24`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client24`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient24_0`, `comsvcs!ObjectStublessClient24_0`, `edgecontent!ObjectStublessClient24_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient24`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient24()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient24(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient25`
+
+**Kind:** `Forwarded` | **Ordinal:** `1194` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient25`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient25`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client25`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient25_0`, `comsvcs!ObjectStublessClient25_0`, `edgecontent!ObjectStublessClient25_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient25`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient25()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient25(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient26`
+
+**Kind:** `Forwarded` | **Ordinal:** `1195` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient26`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient26`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client26`; delegates to `combase!ObjectStubless`; invoked by `comsvcs!ObjectStublessClient26_0`, `edgecontent!ObjectStublessClient26_0`, `es!ObjectStublessClient26_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient26`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient26()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient26(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient27`
+
+**Kind:** `Forwarded` | **Ordinal:** `1196` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient27`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient27`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client27`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient27_0`, `comsvcs!ObjectStublessClient27_0`, `edgecontent!ObjectStublessClient27_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient27`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient27()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient27(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient28`
+
+**Kind:** `Forwarded` | **Ordinal:** `1197` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient28`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient28`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client28`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient28_0`, `comsvcs!ObjectStublessClient28_0`, `edgecontent!ObjectStublessClient28_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient28`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient28()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient28(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient29`
+
+**Kind:** `Forwarded` | **Ordinal:** `1198` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient29`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient29`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client29`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient29_0`, `edgecontent!ObjectStublessClient29_0`, `ieproxy!ObjectStublessClient29`.
+
+- **Direct Callees:** `combase!ObjectStublessClient29`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient29()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient29(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient3`
+
+**Kind:** `Forwarded` | **Ordinal:** `1199` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient3`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient3`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client3`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient3_0`, `blb_ps!ObjectStublessClient3_0`, `cdp!ObjectStublessClient3_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient3`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient3()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient3(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient30`
+
+**Kind:** `Forwarded` | **Ordinal:** `1200` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient30`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient30`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client30`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient30_0`, `edgecontent!ObjectStublessClient30_0`, `ieproxy!ObjectStublessClient30`.
+
+- **Direct Callees:** `combase!ObjectStublessClient30`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient30()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient30(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient31`
+
+**Kind:** `Forwarded` | **Ordinal:** `1201` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient31`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient31`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client31`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient31_0`, `edgecontent!ObjectStublessClient31_0`, `ieproxy!ObjectStublessClient31`.
+
+- **Direct Callees:** `combase!ObjectStublessClient31`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient31()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient31(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient32`
+
+**Kind:** `Forwarded` | **Ordinal:** `1202` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient32`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient32`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client32`; delegates to `combase!ObjectStubless`.
+
+- **Direct Callees:** `combase!ObjectStublessClient32`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient32()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient32(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient4`
+
+**Kind:** `Forwarded` | **Ordinal:** `1203` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient4`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient4`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client4`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient4_0`, `blb_ps!ObjectStublessClient4_0`, `comsvcs!ObjectStublessClient4_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient4`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient4()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient4(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient5`
+
+**Kind:** `Forwarded` | **Ordinal:** `1204` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient5`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient5`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client5`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient5_0`, `blb_ps!ObjectStublessClient5_0`, `cdp!ObjectStublessClient5_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient5`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient5()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient5(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient6`
+
+**Kind:** `Forwarded` | **Ordinal:** `1205` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient6`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient6`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client6`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient6_0`, `blb_ps!ObjectStublessClient6_0`, `cdp!ObjectStublessClient6_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient6`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient6()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient6(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient7`
+
+**Kind:** `Forwarded` | **Ordinal:** `1206` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient7`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient7`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client7`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient7_0`, `blb_ps!ObjectStublessClient7_0`, `comsvcs!ObjectStublessClient7_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient7`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient7()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient7(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient8`
+
+**Kind:** `Forwarded` | **Ordinal:** `1207` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient8`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient8`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client8`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient8_0`, `blb_ps!ObjectStublessClient8_0`, `comsvcs!ObjectStublessClient8_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient8`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient8()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient8(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!ObjectStublessClient9`
+
+**Kind:** `Forwarded` | **Ordinal:** `1208` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient9`
+
+PE export forwarder to `api-ms-win-core-com-midlproxystub-l1-1-0.ObjectStublessClient9`: Internal/undocumented `combase.dll` routine implementing `Object Stubless Client9`; delegates to `combase!ObjectStubless`; invoked by `actxprxy!ObjectStublessClient9_0`, `blb_ps!ObjectStublessClient9_0`, `comsvcs!ObjectStublessClient9_0`.
+
+- **Direct Callees:** `combase!ObjectStublessClient9`
+- **Signature:** `void CBNT_WINAPI ObjectStublessClient9()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeObjectStublessClient9(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!Ole32DllGetClassObject`
+
+**Kind:** `Function` | **Ordinal:** `1209` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Wrapper in `ole32.dll` around `ole32!DllGetClassObject` (retrieves the class object from a DLL object handler or object application).
+
+- **Direct Callees:** `ole32!DllGetClassObject`
+- **Callers (1 across corpus):** `combase!DllGetClassObject`
+- **Signature:** `std::int32_t CBNT_WINAPI Ole32DllGetClassObject(const void* rclsid, const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rclsid input data. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
+| 2 | `ppv` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppv storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOle32DllGetClassObject(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleBuildVersion`
+
+**Kind:** `Function` | **Ordinal:** `1210` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olebuildversion)
+
+This function is obsolete.
+
+- **Signature:** `std::uint32_t CBNT_WINAPI OleBuildVersion()`
+
+- **Returns:** Obsolete.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleBuildVersion();
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!OleConvertIStorageToOLESTREAM`
+
+**Kind:** `Function` | **Ordinal:** `1211` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleconvertistoragetoolestream)
+
+The OleConvertIStorageToOLESTREAM function converts the specified storage object from OLE 2 structured storage to the OLE 1 storage object model but does not include the presentation data. This is one of several compatibility functions.
+
+- **Direct Callees:** `ole32!0CGenericObject`, `ole32!wConvertIStorageToOLESTREAM`, `ole32!GenericObjectToOLESTREAM`, `ole32!1CGenericObject`
+- **Signature:** `std::int32_t CBNT_WINAPI OleConvertIStorageToOLESTREAM(void* pstg, void* lpolestream)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object to be converted to an OLE 1 storage. |
+| 1 | `lpolestream` | `void*` | `out` | `8/4B` | Pointer to an OLE 1 stream structure where the persistent representation of the object is saved using the OLE 1 storage model. |
+
+- **Returns:** This function supports the standard return value E_INVALIDARG, in addition to the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleConvertIStorageToOLESTREAM(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleConvertIStorageToOLESTREAMEx`
+
+**Kind:** `Function` | **Ordinal:** `1212` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleconvertistoragetoolestreamex)
+
+The OleConvertIStorageToOLESTREAMEx function converts the specified storage object from OLE 2 structured storage to the OLE 1 storage object model, including the presentation data. This is one of several functions included in Structured Storage to ensure compatibility between OLE1 and OLE2.
+
+- **Direct Callees:** `ole32!0CGenericObject`, `ole32!IsValidInterface`, `ole32!UtGetHGLOBALFromStm`, `ole32!wConvertIStorageToOLESTREAM`, `ole32!_GCPres`, `ntdll!RtlAllocateHeap`, `kernelbase!GlobalLock`, `kernelbase!GlobalFree`, `ole32!1CGenericObject`, `ole32!GenericObjectToOLESTREAM`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI OleConvertIStorageToOLESTREAMEx(void* pstg, std::uint16_t cfFormat, std::int32_t lWidth, std::int32_t lHeight, std::uint32_t dwSize, void* pmedium, void* polestm)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object to be converted to an OLE 1 storage. |
+| 1 | `cfFormat` | `std::uint16_t` | `in` | `2/2B` | Format of the presentation data. May be NULL , in which case the lWidth , lHeight , dwSize , and pmedium parameters are ignored. |
+| 2 | `lWidth` | `std::int32_t` | `in` | `4/4B` | Width of the object presentation data in HIMETRIC units. |
+| 3 | `lHeight` | `std::int32_t` | `in` | `4/4B` | Height of the object presentation data in HIMETRIC units. |
+| 4 | `dwSize` | `std::uint32_t` | `in` | `4/4B` | Size of the data, in bytes, to be converted. |
+| 5 | `pmedium` | `void*` | `in` | `8/4B` | Pointer to the STGMEDIUM structure for the serialized data to be converted. |
+| 6 | `polestm` | `void*` | `out` | `8/4B` | Pointer to a stream where the persistent representation of the object is saved using the OLE 1 storage model. |
+
+- **Returns:** This function supports the standard return value E_INVALIDARG, in addition to the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_NOCACHE`, `OLE_E_CANT_GETMONIKER`, `S_OK`, `E_OUTOFMEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleConvertIStorageToOLESTREAMEx(nullptr, 0U, 0, 0, 0U, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleConvertOLESTREAMToIStorage`
+
+**Kind:** `Function` | **Ordinal:** `1213` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleconvertolestreamtoistorage)
+
+The OleConvertOLESTREAMToIStorage function converts the specified object from the OLE 1 storage model to an OLE 2 structured storage object without specifying presentation data. Note This is one of several compatibility functions.
+
+- **Direct Callees:** `ole32!OleConvertOLESTREAMToIStorage2`
+- **Signature:** `std::int32_t CBNT_WINAPI OleConvertOLESTREAMToIStorage(void* lpolestream, void* pstg, const void* ptd)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `lpolestream` | `void*` | `in` | `8/4B` | A pointer to a stream that contains the persistent representation of the object in the OLE 1 storage format. |
+| 1 | `pstg` | `void*` | `out` | `8/4B` | A pointer to the IStorage interface on the OLE 2 structured storage object. |
+| 2 | `ptd` | `const void*` | `in` | `8/4B` | A pointer to the DVTARGETDEVICE structure that specifies the target device for which the OLE 1 object is rendered. |
+
+- **Returns:** This function supports the standard return value E_INVALIDARG , in addition to the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_NOTRUNNING`, `OLE_E_PROMPTSAVECANCELLED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleConvertOLESTREAMToIStorage(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleConvertOLESTREAMToIStorage2`
+
+**Kind:** `Function` | **Ordinal:** `1214` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Converts olestream to i storage2; delegates to `ole32!0CGenericObject`, `ole32!IsValidReadPtrIn`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`.
+
+- **Direct Callees:** `ole32!0CGenericObject`, `ole32!IsValidReadPtrIn`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`, `ole32!1CGenericObject`
+- **Callers (1 across corpus):** `ole32!OleConvertOLESTREAMToIStorage`
+- **Signature:** `std::int32_t CBNT_WINAPI OleConvertOLESTREAMToIStorage2(void* lpolestream, void* pstg, const void* ptd, std::uint32_t opt, void* pvCallbackContext, void* pQueryConvertOLELinkCallback)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `lpolestream` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing lpolestream storage. |
+| 1 | `pstg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstg storage. |
+| 2 | `ptd` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying ptd input data. |
+| 3 | `opt` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying opt. |
+| 4 | `pvCallbackContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pv callback context storage. |
+| 5 | `pQueryConvertOLELinkCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing query convert ole link callback storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `OLE_E_NOTRUNNING`, `OLE_E_PROMPTSAVECANCELLED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleConvertOLESTREAMToIStorage2(nullptr, nullptr, nullptr, 0U, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleConvertOLESTREAMToIStorageEx`
+
+**Kind:** `Function` | **Ordinal:** `1215` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleconvertolestreamtoistorageex)
+
+The OleConvertOLESTREAMToIStorageEx function converts the specified object from the OLE 1 storage model to an OLE 2 structured storage object including presentation data. This is one of several compatibility functions.
+
+- **Direct Callees:** `ole32!OleConvertOLESTREAMToIStorageEx2`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI OleConvertOLESTREAMToIStorageEx(void* polestm, void* pstg, std::uint16_t* pcfFormat, std::int32_t* plwWidth, std::int32_t* plHeight, std::uint32_t* pdwSize, void* pmedium)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `polestm` | `void*` | `in` | `8/4B` | Pointer to the stream that contains the persistent representation of the object in the OLE 1 storage format. |
+| 1 | `pstg` | `void*` | `out` | `8/4B` | Pointer to the OLE 2 structured storage object. |
+| 2 | `pcfFormat` | `std::uint16_t*` | `out` | `8/4B` | Pointer to where the format of the presentation data is returned. May be NULL , indicating the absence of presentation data. |
+| 3 | `plwWidth` | `std::int32_t*` | `out` | `8/4B` | Pointer to where the width value (in HIMETRIC) of the presentation data is returned. |
+| 4 | `plHeight` | `std::int32_t*` | `out` | `8/4B` | Pointer to where the height value (in HIMETRIC) of the presentation data is returned. |
+| 5 | `pdwSize` | `std::uint32_t*` | `out` | `8/4B` | Pointer to where the size in bytes of the converted data is returned. |
+| 6 | `pmedium` | `void*` | `out` | `8/4B` | Pointer to where the STGMEDIUM structure for the converted serialized data is returned. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_CANT_GETMONIKER`, `S_OK`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::int32_t plwWidthVal{};
+std::int32_t plHeightVal{};
+std::uint32_t pdwSizeVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleConvertOLESTREAMToIStorageEx(nullptr, nullptr, nullptr, &plwWidthVal, &plHeightVal, &pdwSizeVal, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleConvertOLESTREAMToIStorageEx2`
+
+**Kind:** `Function` | **Ordinal:** `1216` | **CC:** `stdcall` | **x86 stack:** `40B`
+
+Converts olestream to i storage ex2; delegates to `ole32!0CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wConvertOLESTREAMToIStorage`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ole32!0CGenericObject`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wConvertOLESTREAMToIStorage`, `ole32!GenericObjectToIStorage`, `user32!RegisterWindowMessageA`, `kernelbase!GlobalUnlock`, `ole32!_GCPres`, `ole32!1CGenericObject`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `ole32!OleConvertOLESTREAMToIStorageEx`
+- **Signature:** `std::int32_t CBNT_WINAPI OleConvertOLESTREAMToIStorageEx2(void* polestm, void* pstg, std::uint16_t* pcfFormat, std::int32_t* plwWidth, std::int32_t* plHeight, std::uint32_t* pdwSize, void* pmedium, std::uint32_t opt, void* pvCallbackContext, void* pQueryConvertOLELinkCallback)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `polestm` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing polestm storage. |
+| 1 | `pstg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstg storage. |
+| 2 | `pcfFormat` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for pcf format. |
+| 3 | `plwWidth` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving plw width on output. |
+| 4 | `plHeight` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing pl height storage. |
+| 5 | `pdwSize` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving size on output. |
+| 6 | `pmedium` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pmedium storage. |
+| 7 | `opt` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying opt. |
+| 8 | `pvCallbackContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pv callback context storage. |
+| 9 | `pQueryConvertOLELinkCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing query convert ole link callback storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `OLE_E_CANT_GETMONIKER`, `S_OK`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::int32_t plwWidthVal{};
+std::int32_t plHeightVal{};
+std::uint32_t pdwSizeVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleConvertOLESTREAMToIStorageEx2(nullptr, nullptr, nullptr, &plwWidthVal, &plHeightVal, &pdwSizeVal, nullptr, 0U, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreate`
+
+**Kind:** `Function` | **Ordinal:** `1217` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole/nf-ole-olecreate)
+
+Creates an embedded object identified by a CLSID. You use it typically to implement the menu item that allows the end user to insert a new object.
+
+- **Direct Callees:** `ole32!OleCreateEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (7 across corpus):** `mfc140!CreateNewItem@COleClientItem`, `mfc140d!CreateNewItem@COleClientItem`, `mfc140u!CreateNewItem@COleClientItem`, `mfc140ud!CreateNewItem@COleClientItem`, `mfc42!CreateNewItem@COleClientItem`, `mfc42u!CreateNewItem@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreate(const void* gUID, const void* gUID2, std::uint32_t param3, void* param4, void* iOleClientSite, void* iStorage, void** param7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
+| 1 | `gUID2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid2 input data. |
+| 2 | `param3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param3. |
+| 3 | `param4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param4 storage. |
+| 4 | `iOleClientSite` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ole client site storage. |
+| 5 | `iStorage` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing storage storage. |
+| 6 | `param7` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param7. |
+
+- **Returns:** This function returns S_OK on success and supports the standard return value E_OUTOFMEMORY.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+void* param7Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleCreate(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, &param7Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateDefaultHandler`
+
+**Kind:** `Function` | **Ordinal:** `1218` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatedefaulthandler)
+
+Creates a new instance of the default embedding handler. This instance is initialized so it creates a local server when the embedded object enters the running state.
+
+- **Direct Callees:** `ole32!OleCreateEmbeddingHelper`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateDefaultHandler(const void* clsid, void* pUnkOuter, const void* riid, void* lplpObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | CLSID identifying the OLE server to be loaded when the embedded object enters the running state. |
+| 1 | `pUnkOuter` | `void*` | `in` | `8/4B` | Pointer to the controlling IUnknown interface if the handler is to be aggregated; NULL if it is not to be aggregated. |
+| 2 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface, usually IID_IOleObject, through which the caller will communicate with the handler. |
+| 3 | `lplpObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created handler. |
+
+- **Returns:** This function returns NOERROR on success and supports the standard return value E_OUTOFMEMORY.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_NOINTERFACE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateDefaultHandler(nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateEmbeddingHelper`
+
+**Kind:** `Function` | **Ordinal:** `1219` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreateembeddinghelper)
+
+Creates an OLE embedding helper object using application-supplied code aggregated with pieces of the OLE default object handler. This helper object can be created and used in a specific context and role, as determined by the caller.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `flags & 0x10000`.
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!Create@CDefObject`
+- **Callers (2 across corpus):** `ole32!wCreateObject`, `ole32!OleCreateDefaultHandler`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateEmbeddingHelper(const void* clsid, void* pUnkOuter, std::uint32_t flags, const void* pCF, const void* riid, void* lplpObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | CLSID of the class to be helped. |
+| 1 | `pUnkOuter` | `void*` | `in` | `8/4B` | If the embedding helper is to be aggregated, pointer to the outer object's controlling IUnknown interface. If it is not to be aggregated, although this is rare, the value should be NULL . |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | DWORD containing flags that specify the role and creation context for the embedding helper. For legal values, see the following Remarks section. |
+| 3 | `pCF` | `const void*` | `in` | `8/4B` | Pointer to the IClassFactory interface on the class object the function uses to create the secondary object. In some situations, this value may be NULL . For more information, see the following Remarks section. |
+| 4 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface desired by the caller. |
+| 5 | `lplpObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created embedding helper. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`, `E_NOINTERFACE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateEmbeddingHelper(nullptr, nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateEx`
+
+**Kind:** `Function` | **Ordinal:** `1220` | **CC:** `stdcall` | **x86 stack:** `48B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreateex)
+
+Extends OleCreate functionality by supporting more efficient instantiation of objects in containers requiring caching of multiple presentation formats or data, instead of the single format supported by OleCreate .
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!wValidateCreateParams`, `ole32!wValidateFormatEtcEx`, `ole32!wCreateObject`, `ole32!OleRun`, `ole32!wInitializeCacheEx`, `combase!CoTaskMemFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `ole32!OleCreate`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateEx(const void* rclsid, const void* riid, std::uint32_t dwFlags, std::uint32_t renderopt, std::uint32_t cFormats, std::uint32_t* rgAdvf, void* rgFormatEtc, void* adviseSink, std::uint32_t* rgdwConnection, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | Identifies the class of the object to create. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface of the object to return. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This value can be 0 or OLECREATE_LEAVERUNNING (0x00000001). |
+| 3 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value taken from the OLERENDER enumeration. |
+| 4 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | When renderopt is OLERENDER_FORMAT, indicates the number of FORMATETC structures in the rgFormatEtc array, which must be at least one. In all other cases, this parameter must be zero. |
+| 5 | `rgAdvf` | `std::uint32_t*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of cFormats DWORD elements, each of which is a combination of values from the ADVF enumeration. |
+| 6 | `rgFormatEtc` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of cFormats FORMATETC structures. |
+| 7 | `adviseSink` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, may be either a valid IAdviseSink pointer, indicating custom caching or processing of data advises, or NULL , indicating default caching of data formats. In all other cases, this parameter must be NULL . |
+| 8 | `rgdwConnection` | `std::uint32_t*` | `out` | `8/4B` | Location to return the array of dwConnection values returned when the pAdviseSink interface is registered for each advisory connection using IDataObject::DAdvise , or NULL if the returned advisory connections are not needed. |
+| 9 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to the primary interface through which the object will request services from its container. This parameter may be NULL , in which case it is the caller's responsibility to establish the client site as soon as possible using IOleObject::SetClientSite . |
+| 10 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the storage to use for the object and any default data or presentation caching established for it. This parameter may not be NULL . |
+| 11 | `ppvObj` | `void*` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint32_t rgAdvfVal{};
+std::uint32_t rgdwConnectionVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateEx(nullptr, nullptr, 0U, 0U, 0U, &rgAdvfVal, nullptr, nullptr, &rgdwConnectionVal, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateFontIndirectExt`
+
+**Kind:** `Function` | **Ordinal:** `1221` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Creates font indirect ext; delegates to `ntdll!RtlAllocateHeap`, `ole32!0CFont`, `ole32!ChkName@CFont`, `ucrtbase!_o_wcsncpy_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!0CFont`, `ole32!ChkName@CFont`, `ucrtbase!_o_wcsncpy_s`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (1 across corpus):** `oleaut32!OleCreateFontIndirect`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateFontIndirectExt(void* arg1, std::uintptr_t arg2, std::uint64_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `S_OK`, `EINVAL`, `ERANGE`, `STRUNCATE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+std::uint64_t arg3Val{};
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateFontIndirectExt(nullptr, 0ULL, &arg3Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateFromData`
+
+**Kind:** `Function` | **Ordinal:** `1222` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatefromdata)
+
+Creates an embedded object from a data transfer object retrieved either from the clipboard or as part of an OLE drag-and-drop operation. It is intended to be used to implement a paste from an OLE drag-and-drop operation.
+
+- **Direct Callees:** `ole32!OleCreateFromDataEx`
+- **Callers (9 across corpus):** `edgehtml!CreateControlFromDataObject@BinaryControlHolder`, `ieframe!_AppHackForExcel95@CDocObjectHost`, `mfc140!CreateFromData@COleClientItem`, `mfc140d!CreateFromData@COleClientItem`, `mfc140u!CreateFromData@COleClientItem`, `mfc140ud!CreateFromData@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateFromData(void* pSrcDataObj, const void* riid, std::uint32_t renderopt, void* pFormatEtc, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSrcDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data transfer object that holds the data from which the object is created. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface the caller later uses to communicate with the new object (usually IID_IOleObject, defined in the OLE headers as the interface identifier for IOleObject ). |
+| 2 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. Additional considerations are described in the following Remarks section. |
+| 3 | `pFormatEtc` | `void*` | `in` | `8/4B` | Pointer to a value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. The OLERENDER value chosen affects the possible values for the pFormatEtc parameter. |
+| 4 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to an instance of IOleClientSite , the primary interface through which the object will request services from its container. This parameter can be NULL . |
+| 5 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object. This parameter may not be NULL . |
+| 6 | `ppvObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `OLE_E_STATIC`, `DV_E_FORMATETC`, `E_NOINTERFACE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateFromData(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateFromDataEx`
+
+**Kind:** `Function` | **Ordinal:** `1223` | **CC:** `stdcall` | **x86 stack:** `48B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatefromdataex)
+
+Extends OleCreateFromData functionality by supporting more efficient instantiation of objects in containers requiring caching of multiple formats of presentation or data, instead of the single format supported by OleCreateFromData .
+
+- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Direct Callees:** `combase!InternalTlsAllocData`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wValidateCreateParams`, `ole32!wQueryEmbedFormats`, `ole32!wCreateFromDataEx`, `ole32!wCreatePackageEx`, `ole32!IsNULL@COleTls`
+- **Callers (1 across corpus):** `ole32!OleCreateFromData`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateFromDataEx(void* pSrcDataObj, const void* riid, std::uint32_t dwFlags, std::uint32_t renderopt, std::uint32_t cFormats, std::uint32_t* rgAdvf, void* rgFormatEtc, void* adviseSink, std::uint32_t* rgdwConnection, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSrcDataObj` | `void*` | `in` | `8/4B` | Pointer to the data transfer object holding the new data used to create the new object. (see OleCreateFromData ). |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface of the object to return. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be 0 or OLECREATE_LEAVERUNNING (0x00000001). |
+| 3 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value taken from the OLERENDER enumeration. |
+| 4 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | When renderopt is OLERENDER_FORMAT, indicates the number of FORMATETC structures in the rgFormatEtc array, which must be at least one. In all other cases, this parameter must be zero. |
+| 5 | `rgAdvf` | `std::uint32_t*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of DWORD elements, each of which is a combination of values from the ADVF enumeration. |
+| 6 | `rgFormatEtc` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of FORMATETC structures. When pAdviseSink is NULL , each element of this array is passed as the pFormatEtc parameter to a call to the object's IOleCache::Cache . |
+| 7 | `adviseSink` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, may be either a valid IAdviseSink pointer, indicating custom caching or processing of data advises, or NULL , indicating default caching of data formats. |
+| 8 | `rgdwConnection` | `std::uint32_t*` | `out` | `8/4B` | Location to return the array of dwConnection values returned when the IAdviseSink interface is registered for each advisory connection using IDataObject::DAdvise , or NULL if the returned advisory connections are not needed. |
+| 9 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to the primary interface through which the object will request services from its container. This parameter may be NULL , in which case it is the caller's responsibility to establish the client site as soon as possible using IOleObject::SetClientSite . |
+| 10 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the storage to use for the object and any default data or presentation caching established for it. |
+| 11 | `ppvObj` | `void*` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+std::uint32_t rgAdvfVal{};
+std::uint32_t rgdwConnectionVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateFromDataEx(nullptr, nullptr, 0U, 0U, 0U, &rgAdvfVal, nullptr, nullptr, &rgdwConnectionVal, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateFromFile`
+
+**Kind:** `Function` | **Ordinal:** `1224` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole/nf-ole-olecreatefromfile)
+
+Creates an embedded object from the contents of a named file.
+
+- **Direct Callees:** `ole32!OleCreateFromFileEx`
+- **Callers (7 across corpus):** `mfc140!CreateFromFile@COleClientItem`, `mfc140d!CreateFromFile@COleClientItem`, `mfc140u!CreateFromFile@COleClientItem`, `mfc140ud!CreateFromFile@COleClientItem`, `mfc42!CreateFromFile@COleClientItem`, `mfc42u!CreateFromFile@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateFromFile(const void* gUID, const wchar_t* str, const void* gUID2, std::uint32_t param4, void* param5, void* iOleClientSite, void* iStorage, void** param8)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
+| 1 | `str` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str. |
+| 2 | `gUID2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid2 input data. |
+| 3 | `param4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param4. |
+| 4 | `param5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param5 storage. |
+| 5 | `iOleClientSite` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ole client site storage. |
+| 6 | `iStorage` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing storage storage. |
+| 7 | `param8` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param8. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `STG_E_FILENOTFOUND`, `OLE_E_CANT_BINDTOSOURCE`, `STG_E_MEDIUMFULL`, `DV_E_TYMED`, `DV_E_LINDEX`, `DV_E_FORMATETC`, `E_NOINTERFACE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `E_OUTOFMEMORY`
+```cpp
+void* param8Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateFromFile(nullptr, L"", nullptr, 0U, nullptr, nullptr, nullptr, &param8Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateFromFileEx`
+
+**Kind:** `Function` | **Ordinal:** `1225` | **CC:** `stdcall` | **x86 stack:** `52B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatefromfileex)
+
+Extends OleCreateFromFile functionality by supporting more efficient instantiation of objects in containers requiring caching of multiple presentation formats or data, instead of the single format supported by OleCreateFromFile .
+
+- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Direct Callees:** `combase!InternalTlsAllocData`, `ole32!IsValidPtrOut`, `ole32!wValidateCreateParams`, `ole32!wGetMonikerAndClassFromFile`, `ole32!wCreateFromFileEx`, `ole32!wStuffIconOfFileEx`, `ole32!IsNULL@COleTls`
+- **Callers (2 across corpus):** `ole32!wCreatePackageEx`, `ole32!OleCreateFromFile`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateFromFileEx(const void* rclsid, const wchar_t* fileName, const void* riid, std::uint32_t dwFlags, std::uint32_t renderopt, std::uint32_t cFormats, std::uint32_t* rgAdvf, void* rgFormatEtc, void* adviseSink, std::uint32_t* rgdwConnection, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | This parameter is reserved and must be CLSID_NULL. |
+| 1 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to the name of the file from which the new object should be initialized. |
+| 2 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface of the object to return. |
+| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be 0 or OLECREATE_LEAVERUNNING (0x00000001). |
+| 4 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value taken from the OLERENDER enumeration. |
+| 5 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | When renderopt is OLERENDER_FORMAT, indicates the number of FORMATETC structures in the rgFormatEtc array, which must be at least one. In all other cases, this parameter must be zero. |
+| 6 | `rgAdvf` | `std::uint32_t*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of DWORD elements, each of which is a combination of values from the ADVF enumeration. |
+| 7 | `rgFormatEtc` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of FORMATETC structures. When pAdviseSink is NULL , each element of this array is passed as the pFormatEtc parameter to a call to the object's IOleCache::Cache . |
+| 8 | `adviseSink` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, may be either a valid IAdviseSink pointer, indicating custom caching or processing of data advises, or NULL , indicating default caching of data formats. |
+| 9 | `rgdwConnection` | `std::uint32_t*` | `out` | `8/4B` | Location to return the array of dwConnection values returned when the pAdviseSink interface is registered for each advisory connection using IDataObject::DAdvise , or NULL if the returned advisory connections are not needed. |
+| 10 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to the primary interface through which the object will request services from its container. This parameter may be NULL , in which case it is the caller's responsibility to establish the client site as soon as possible using IOleObject::SetClientSite . |
+| 11 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the storage to use for the object and any default data or presentation caching established for it. |
+| 12 | `ppvObj` | `void*` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `E_OUTOFMEMORY`
+```cpp
+std::uint32_t rgAdvfVal{};
+std::uint32_t rgdwConnectionVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateFromFileEx(nullptr, L"", nullptr, 0U, 0U, 0U, &rgAdvfVal, nullptr, nullptr, &rgdwConnectionVal, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateLink`
+
+**Kind:** `Function` | **Ordinal:** `1226` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatelink)
+
+Creates an OLE compound-document linked object.
+
+- **Direct Callees:** `ole32!OleCreateLinkEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateLink(void* pmkLinkSrc, const void* riid, std::uint32_t renderopt, void* formatEtc, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pmkLinkSrc` | `void*` | `in` | `8/4B` | Pointer to the IMoniker interface on the moniker that can be used to locate the source of the linked object. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface the caller later uses to communicate with the new object (usually IID_IOleObject, defined in the OLE headers as the interface identifier for IOleObject ). |
+| 2 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Specifies a value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. Additional considerations are described in the Remarks section below. |
+| 3 | `formatEtc` | `void*` | `in` | `8/4B` | Pointer to a value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. The OLERENDER value chosen affects the possible values for the lpFormatEtc parameter. |
+| 4 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to an instance of IOleClientSite , the primary interface through which the object will request services from its container. This parameter can be NULL . |
+| 5 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object. This parameter cannot be NULL . |
+| 6 | `ppvObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid . Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateLink(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateLinkEx`
+
+**Kind:** `Function` | **Ordinal:** `1227` | **CC:** `stdcall` | **x86 stack:** `48B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatelinkex)
+
+Extends OleCreateLink functionality by supporting more efficient instantiation of objects in containers requiring caching of multiple formats of presentations or data, instead of the single format supported by OleCreateLink .
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wValidateCreateParams`, `ole32!wValidateFormatEtcEx`, `ole32!wCreateLinkEx`, `combase!CoTaskMemFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `ole32!OleCreateLink`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateLinkEx(void* pmkLinkSrc, const void* riid, std::uint32_t dwFlags, std::uint32_t renderopt, std::uint32_t cFormats, std::uint32_t* rgAdvf, void* rgFormatEtc, void* adviseSink, std::uint32_t* rgdwConnection, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pmkLinkSrc` | `void*` | `in` | `8/4B` | Pointer to a moniker to the object to create a link to. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface of the object to return. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be 0 or OLECREATE_LEAVERUNNING (0x00000001). |
+| 3 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value taken from the OLERENDER enumeration. |
+| 4 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | When renderopt is OLERENDER_FORMAT, indicates the number of FORMATETC structures in the rgFormatEtc array, which must be at least one. In all other cases, this parameter must be zero. |
+| 5 | `rgAdvf` | `std::uint32_t*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of DWORD elements, each of which is a combination of values from the ADVF enumeration. |
+| 6 | `rgFormatEtc` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of FORMATETC structures. When pAdviseSink is NULL , each element of this array is passed as the pFormatEtc parameter to a call to the object's IOleCache::Cache . |
+| 7 | `adviseSink` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, may be either a valid IAdviseSink pointer, indicating custom caching or processing of data advises, or NULL , indicating default caching of data formats. |
+| 8 | `rgdwConnection` | `std::uint32_t*` | `out` | `8/4B` | Location to return the array of dwConnection values returned when the IAdviseSink interface is registered for each advisory connection using IDataObject::DAdvise , or NULL if the returned advisory connections are not needed. |
+| 9 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to the primary interface through which the object will request services from its container. This parameter can be NULL , in which case it is the caller's responsibility to establish the client site as soon as possible using IOleObject::SetClientSite . |
+| 10 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the storage to use for the object and any default data or presentation caching established for it. |
+| 11 | `ppvObj` | `void*` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint32_t rgAdvfVal{};
+std::uint32_t rgdwConnectionVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateLinkEx(nullptr, nullptr, 0U, 0U, 0U, &rgAdvfVal, nullptr, nullptr, &rgdwConnectionVal, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateLinkFromData`
+
+**Kind:** `Function` | **Ordinal:** `1228` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatelinkfromdata)
+
+Creates a linked object from a data transfer object retrieved either from the clipboard or as part of an OLE drag-and-drop operation.
+
+- **Direct Callees:** `ole32!OleCreateLinkFromDataEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (6 across corpus):** `mfc140!CreateLinkFromData@COleClientItem`, `mfc140d!CreateLinkFromData@COleClientItem`, `mfc140u!CreateLinkFromData@COleClientItem`, `mfc140ud!CreateLinkFromData@COleClientItem`, `mfc42!CreateLinkFromData@COleClientItem`, `mfc42u!CreateLinkFromData@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateLinkFromData(void* pSrcDataObj, const void* riid, std::uint32_t renderopt, void* pFormatEtc, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSrcDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data transfer object from which the linked object is to be created. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of interface the caller later uses to communicate with the new object (usually IID_IOleObject, defined in the OLE headers as the interface identifier for IOleObject ). |
+| 2 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. Additional considerations are described in the following Remarks section. |
+| 3 | `pFormatEtc` | `void*` | `in` | `8/4B` | Pointer to a value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. The OLERENDER value chosen affects the possible values for the pFormatEtc parameter. |
+| 4 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to an instance of IOleClientSite , the primary interface through which the object will request services from its container. This parameter can be NULL . |
+| 5 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object. This parameter cannot be NULL . |
+| 6 | `ppvObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `OLE_E_CANT_GETMONIKER`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `MK_E_NOOBJECT`, `E_OUTOFMEMORY`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateLinkFromData(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateLinkFromDataEx`
+
+**Kind:** `Function` | **Ordinal:** `1229` | **CC:** `stdcall` | **x86 stack:** `48B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatelinkfromdataex)
+
+Extends OleCreateLinkFromData functionality by supporting more efficient instantiation of objects in containers requiring caching of multiple formats of presentations or data, instead of the single format supported by OleCreateLinkFromData .
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wValidateCreateParams`, `ole32!wQueryLinkFormats`, `ole32!wValidateFormatEtcEx`, `ole32!wGetMonikerAndClassFromObject`, `ole32!wQueryUseCustomLink`, `ole32!BindMoniker`, `ole32!wCreateLinkEx`, `ole32!OleRun`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (1 across corpus):** `ole32!OleCreateLinkFromData`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateLinkFromDataEx(void* pSrcDataObj, const void* riid, std::uint32_t dwFlags, std::uint32_t renderopt, std::uint32_t cFormats, std::uint32_t* rgAdvf, void* rgFormatEtc, void* adviseSink, std::uint32_t* rgdwConnection, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSrcDataObj` | `void*` | `in` | `8/4B` | Pointer to the data object to create a link object from. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface of the object to return. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be 0 or OLECREATE_LEAVERUNNING (0x00000001). |
+| 3 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value taken from the OLERENDER enumeration. |
+| 4 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | When renderopt is OLERENDER_FORMAT, indicates the number of FORMATETC structures in the rgFormatEtc array, which must be at least one. In all other cases, this parameter must be zero. |
+| 5 | `rgAdvf` | `std::uint32_t*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of DWORD elements, each of which is a combination of values from the ADVF enumeration. |
+| 6 | `rgFormatEtc` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of FORMATETC structures. When pAdviseSink is NULL , each element of this array is passed as the pFormatEtc parameter to a call to the object's IOleCache::Cache . |
+| 7 | `adviseSink` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, may be either a valid IAdviseSink pointer, indicating custom caching or processing of data advises, or NULL , indicating default caching of data formats. |
+| 8 | `rgdwConnection` | `std::uint32_t*` | `inout` | `8/4B` | Location to return the array of dwConnection values returned when the pAdviseSink interface is registered for each advisory connection using IDataObject::DAdvise , or NULL if the returned advisory connections are not needed. |
+| 9 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to the primary interface through which the object will request services from its container. This parameter can be NULL , in which case it is the caller's responsibility to establish the client site as soon as possible using IOleObject::SetClientSite . |
+| 10 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the storage to use for the object and any default data or presentation caching established for it. |
+| 11 | `ppvObj` | `void*` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `OLE_E_NOCONNECTION`, `MK_E_NOOBJECT`, `E_OUTOFMEMORY`, `OLE_E_CLASSDIFF`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint32_t rgAdvfVal{};
+std::uint32_t rgdwConnectionVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateLinkFromDataEx(nullptr, nullptr, 0U, 0U, 0U, &rgAdvfVal, nullptr, nullptr, &rgdwConnectionVal, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateLinkToFile`
+
+**Kind:** `Function` | **Ordinal:** `1230` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatelinktofile)
+
+Creates an object that is linked to a file.
+
+- **Direct Callees:** `ole32!OleCreateLinkToFileEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (7 across corpus):** `mfc140!CreateLinkFromFile@COleClientItem`, `mfc140d!CreateLinkFromFile@COleClientItem`, `mfc140u!CreateLinkFromFile@COleClientItem`, `mfc140ud!CreateLinkFromFile@COleClientItem`, `mfc42!CreateLinkFromFile@COleClientItem`, `mfc42u!CreateLinkFromFile@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateLinkToFile(const wchar_t* fileName, const void* riid, std::uint32_t renderopt, void* formatEtc, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a string naming the source file to be linked to. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface the caller later uses to communicate with the new object (usually IID_IOleObject, defined in the OLE headers as the interface identifier for IOleObject ). |
+| 2 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. Additional considerations are described in the following Remarks section. |
+| 3 | `formatEtc` | `void*` | `in` | `8/4B` | Pointer to a value from the enumeration OLERENDER that indicates the locally cached drawing or data-retrieval capabilities the newly created object is to have. The OLERENDER value chosen affects the possible values for the pFormatEtc parameter. |
+| 4 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to an instance of IOleClientSite , the primary interface through which the object will request services from its container. This parameter can be NULL . |
+| 5 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object. This parameter cannot be NULL . |
+| 6 | `ppvObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `STG_E_FILENOTFOUND`, `OLE_E_CANT_BINDTOSOURCE`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateLinkToFile(L"", nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateLinkToFileEx`
+
+**Kind:** `Function` | **Ordinal:** `1231` | **CC:** `stdcall` | **x86 stack:** `48B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatelinktofileex)
+
+Extends OleCreateLinkToFile functionality by supporting more efficient instantiation of objects in containers requiring caching of multiple formats of presentations or data, instead of the single format supported by OleCreateLinkToFile .
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!wValidateCreateParams`, `ole32!wGetMonikerAndClassFromFile`, `ole32!wCreateFromFileEx`, `ole32!wValidateFormatEtcEx`, `ole32!wCreateLinkEx`, `combase!CoTaskMemFree`, `ole32!wStuffIconOfFileEx`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (2 across corpus):** `ole32!wCreatePackageEx`, `ole32!OleCreateLinkToFile`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateLinkToFileEx(const wchar_t* fileName, const void* riid, std::uint32_t dwFlags, std::uint32_t renderopt, std::uint32_t cFormats, std::uint32_t* rgAdvf, void* rgFormatEtc, void* adviseSink, std::uint32_t* rgdwConnection, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to the name of the file to create a link to. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface of the object to return. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | This parameter can be 0 or OLECREATE_LEAVERUNNING (0x00000001). |
+| 3 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value taken from the OLERENDER enumeration. |
+| 4 | `cFormats` | `std::uint32_t` | `in` | `4/4B` | When renderopt is OLERENDER_FORMAT, indicates the number of FORMATETC structures in the rgFormatEtc array, which must be at least one. In all other cases, this parameter must be zero. |
+| 5 | `rgAdvf` | `std::uint32_t*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of DWORD elements, each of which is a combination of values from the ADVF enumeration. |
+| 6 | `rgFormatEtc` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, points to an array of FORMATETC structures. When pAdviseSink is NULL , each element of this array is passed as the pFormatEtc parameter to a call to the object's IOleCache::Cache . |
+| 7 | `adviseSink` | `void*` | `in` | `8/4B` | When renderopt is OLERENDER_FORMAT, may be either a valid IAdviseSink pointer, indicating custom caching or processing of data advises, or NULL , indicating default caching of data formats. |
+| 8 | `rgdwConnection` | `std::uint32_t*` | `out` | `8/4B` | Location to return the array of dwConnection values returned when the IAdviseSink interface is registered for each advisory connection using IDataObject::DAdvise , or NULL if the returned advisory connections are not needed. |
+| 9 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to the primary interface through which the object will request services from its container. This parameter may be NULL , in which case it is the caller's responsibility to establish the client site as soon as possible using IOleObject::SetClientSite . |
+| 10 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the storage to use for the object and any default data or presentation caching established for it. |
+| 11 | `ppvObj` | `void*` | `out` | `8/4B` | Address of output pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+std::uint32_t rgAdvfVal{};
+std::uint32_t rgdwConnectionVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateLinkToFileEx(L"", nullptr, 0U, 0U, 0U, &rgAdvfVal, nullptr, nullptr, &rgdwConnectionVal, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateMenuDescriptor`
+
+**Kind:** `Function` | **Ordinal:** `1232` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatemenudescriptor)
+
+Creates and returns an OLE menu descriptor (that is, an OLE-provided data structure that describes the menus) for OLE to use when dispatching menu messages and commands.
+
+- **Direct Callees:** `kernelbase!GlobalAlloc`, `kernelbase!GlobalLock`, `kernelbase!GlobalFree`, `user32!GetSubMenu`, `user32!GetMenuItemID`, `kernelbase!GlobalUnlock`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (18 across corpus):** `mfc140!BuildSharedMenu@COleControl`, `mfc140!BuildSharedMenu@COleDocIPFrameWnd`, `mfc140!BuildSharedMenu@COleIPFrameWnd`, `mfc140d!0_AFXCTL_UIACTIVE_INFO`, `mfc140d!BuildSharedMenu@COleDocIPFrameWnd`, `mfc140d!BuildSharedMenu@COleIPFrameWnd`
+- **Signature:** `void* CBNT_WINAPI OleCreateMenuDescriptor(HMENU hmenuCombined, void* menuWidths)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hmenuCombined` | `HMENU` | `in` | `8/4B` | Handle to the combined menu created by the object. |
+| 1 | `menuWidths` | `void*` | `in` | `8/4B` | Pointer to an array of six LONG values giving the number of menus in each group. |
+
+- **Returns:** Returns the handle to the descriptor, or NULL if insufficient memory is available.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateMenuDescriptor(nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!OleCreatePictureIndirectExt`
+
+**Kind:** `Function` | **Ordinal:** `1233` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Creates picture indirect ext; delegates to `ntdll!RtlAllocateHeap`, `ole32!0CPicture`, `ole32!Create@CGdiCustodian`, `ole32!AddObj@CGdiCustodian`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!0CPicture`, `ole32!Create@CGdiCustodian`, `ole32!AddObj@CGdiCustodian`, `ole32!PictSetSize@CPicture`, `ole32!_FHbmpsOfHicon`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (2 across corpus):** `ole32!OleLoadPictureFileExt`, `oleaut32!OleCreatePictureIndirect`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreatePictureIndirectExt(std::uintptr_t arg1, void* arg2, std::int32_t arg3, void** arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+void* arg4Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleCreatePictureIndirectExt(0ULL, nullptr, 0, &arg4Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreatePropertyFrameIndirectExt`
+
+**Kind:** `Function` | **Ordinal:** `1234` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Creates property frame indirect ext; delegates to `ole32!0COlePropertySheet`, `ole32!DoModal@COlePropertySheet`, `ole32!1COlePropertySheet`.
+
+- **Direct Callees:** `ole32!0COlePropertySheet`, `ole32!DoModal@COlePropertySheet`, `ole32!1COlePropertySheet`
+- **Callers (1 across corpus):** `oleaut32!OleCreatePropertyFrameIndirect`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreatePropertyFrameIndirectExt(void* pParams)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pParams` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing params storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_POINTER`, `E_INVALIDARG`, `E_FAIL`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreatePropertyFrameIndirectExt(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleCreateStaticFromData`
+
+**Kind:** `Function` | **Ordinal:** `1235` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olecreatestaticfromdata)
+
+Creates a static object, that contains only a representation, with no native data, from a data transfer object. Note The OLESTREAM to IStorage conversion functions also convert static objects.
+
+- **Internal Behavior / Modes:** Dispatches `switch (LOWORD(foretc[1]))` across 4 case(s) (incl. `2`, `8`, `3`, `0xE`).
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!wValidateFormatEtc`, `ole32!UtQueryPictFormat`, `ole32!wCreateObject`, `ole32!WriteFmtUserTypeStg`, `combase!CoTaskMemFree`, `ole32!ReleaseStgMedium`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (7 across corpus):** `mfc140!CreateStaticFromData@COleClientItem`, `mfc140d!CreateStaticFromData@COleClientItem`, `mfc140u!CreateStaticFromData@COleClientItem`, `mfc140ud!CreateStaticFromData@COleClientItem`, `mfc42!CreateStaticFromData@COleClientItem`, `mfc42u!CreateStaticFromData@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleCreateStaticFromData(void* pSrcDataObj, const void* iid, std::uint32_t renderopt, void* pFormatEtc, void* pClientSite, void* pStg, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSrcDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data transfer object that holds the data from which the object will be created. |
+| 1 | `iid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface with which the caller is to communicate with the new object (usually IID_IOleObject, defined in the OLE headers as the interface identifier for IOleObject ). |
+| 2 | `renderopt` | `std::uint32_t` | `in` | `4/4B` | Value from the enumeration OLERENDER indicating the locally cached drawing or data-retrieval capabilities that the container wants in the newly created component. It is an error to pass the render options OLERENDER_NONE or OLERENDER_ASIS to this function. |
+| 3 | `pFormatEtc` | `void*` | `in` | `8/4B` | Depending on which of the OLERENDER flags is used as the value of renderopt , may be a pointer to one of the FORMATETC enumeration values. Refer to the OLERENDER enumeration for restrictions. |
+| 4 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to an instance of IOleClientSite , the primary interface through which the object will request services from its container. This parameter can be NULL . |
+| 5 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface for storage for the object. This parameter cannot be NULL . |
+| 6 | `ppvObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly created object. |
+
+- **Returns:** This function returns S_OK on success.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `OLE_E_CANT_BINDTOSOURCE`, `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_FILE_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleCreateStaticFromData(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleDestroyMenuDescriptor`
+
+**Kind:** `Function` | **Ordinal:** `1236` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oledestroymenudescriptor)
+
+Called by the container to free the shared menu descriptor allocated by the OleCreateMenuDescriptor function.
+
+- **Direct Callees:** `ole32!wGetOleMenuPtr`, `kernelbase!GlobalUnlock`, `kernelbase!GlobalFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (16 across corpus):** `mfc140!1_AFXCTL_UIACTIVE_INFO`, `mfc140!DestroySharedMenu@COleDocIPFrameWnd`, `mfc140d!1_AFXCTL_UIACTIVE_INFO`, `mfc140d!DestroySharedMenu@COleDocIPFrameWnd`, `mfc140d!DestroySharedMenu@COleIPFrameWnd`, `mfc140u!1_AFXCTL_UIACTIVE_INFO`
+- **Signature:** `std::int32_t CBNT_WINAPI OleDestroyMenuDescriptor(void* holemenu)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `holemenu` | `void*` | `in` | `8/4B` | Handle to the shared menu descriptor that was returned by the OleCreateMenuDescriptor function. |
+
+- **Returns:** This function does not return a value.
+- **Possible Error / Status Codes:** `S_OK`, `E_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleDestroyMenuDescriptor(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleDoAutoConvert`
+
+**Kind:** `Function` | **Ordinal:** `1237` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oledoautoconvert)
+
+Automatically converts an object to a new class if automatic conversion for that object class is set in the registry.
+
+- **Direct Callees:** `coml2!ReadClassStg`, `ole32!OleGetAutoConvertInternal`, `ole32!ReadFmtUserTypeStg`, `ole32!OleRegGetUserType`, `coml2!WriteClassStg`, `ole32!WriteFmtUserTypeStg`, `ole32!SetBitOleStg`, `combase!CoTaskMemFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
+- **Callers (1 across corpus):** `ole32!OleLoadWithoutBinding`
+- **Signature:** `std::int32_t CBNT_WINAPI OleDoAutoConvert(void* pStg, const void* pClsidNew)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStg` | `void*` | `in` | `8/4B` | A pointer to the IStorage interface on the storage object to be converted. |
+| 1 | `pClsidNew` | `const void*` | `out` | `8/4B` | A pointer to the new CLSID for the object being converted. If there was no automatic conversion, this may be the same as the original class. |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `REGDB_E_KEYMISSING`, `E_FAIL`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `REGDB_E_INVALIDVALUE`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleDoAutoConvert(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleDraw`
+
+**Kind:** `Function` | **Ordinal:** `1238` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole/nf-ole-oledraw)
+
+Enables drawing objects more easily. You can use it instead of calling IViewObject::Draw directly.
+
+- **Direct Callees:** `ole32!IsValidInterface`
+- **Callers (8 across corpus):** `ieframe!_Draw@COleControlHost`, `ieframe!_OnPaint@CDocObjectHost`, `mfc140!OnDrawIconicThumbnailOrLivePreview@CHtmlView`, `mfc140d!OnDrawIconicThumbnailOrLivePreview@CHtmlView`, `mfc140u!OnDrawIconicThumbnailOrLivePreview@CHtmlView`, `mfc140ud!OnDrawIconicThumbnailOrLivePreview@CHtmlView`
+- **Signature:** `std::int32_t CBNT_WINAPI OleDraw(void* unknown, std::uint32_t aspect, void* hdcDraw, const void* bounds)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `unknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
+| 1 | `aspect` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying aspect. |
+| 2 | `hdcDraw` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing hdc draw storage. |
+| 3 | `bounds` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying bounds input data. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `OLE_E_BLANK`, `E_ABORT`, `OLE_E_INVALIDRECT`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `DV_E_NOIVIEWOBJECT`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleDraw(nullptr, 0U, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleDuplicateData`
+
+**Kind:** `Function` | **Ordinal:** `1239` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleduplicatedata)
+
+Duplicates the data found in the specified handle and returns a handle to the duplicated data. The source data is in a clipboard format. Use this function to help implement some of the data transfer interfaces such as IDataObject .
+
+- **Direct Callees:** `ole32!UtDupGlobal`, `gdi32!CopyEnhMetaFileW`, `ole32!UtDupPalette`, `ole32!VerifyStructFromHGlobal`, `kernelbase!GlobalLock`, `kernelbase!GlobalUnlock`, `kernelbase!GlobalFree`, `gdi32!CopyMetaFileW`, `ole32!BmDuplicate`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (13 across corpus):** `chartv!sub_180010D4C`, `mfc140!_AfxCopyStgMedium`, `mfc140d!_AfxCopyStgMedium`, `mfc140u!_AfxCopyStgMedium`, `mfc140ud!_AfxCopyStgMedium`, `mfc42!_AfxCopyStgMedium`
+- **Signature:** `HANDLE CBNT_WINAPI OleDuplicateData(HANDLE hSrc, std::uint16_t cfFormat, std::uint32_t uiFlags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSrc` | `HANDLE` | `in` | `8/4B` | Handle of the source data. |
+| 1 | `cfFormat` | `std::uint16_t` | `in` | `2/2B` | Clipboard format of the source data. |
+| 2 | `uiFlags` | `std::uint32_t` | `in` | `4/4B` | Flags to be used to allocate global memory for the copied data. These flags are passed to GlobalAlloc. If the value of uiFlags is NULL , GMEM_MOVEABLE is used as a default flag. |
+
+- **Returns:** On success the HANDLE to the source data is returned; on failure a NULL value is returned.
+- **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleDuplicateData(nullptr, 0U, 0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!OleFlushClipboard`
+
+**Kind:** `Function` | **Ordinal:** `1240` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleflushclipboard)
+
+Carries out the clipboard shutdown sequence. It also releases the IDataObject pointer that was placed on the clipboard by the OleSetClipboard function.
+
+- **Synchronization / Locks:** `InitOnce`
+- **Direct Callees:** `ole32!IsOleInitialized`, `kernelbase!InitOnceExecuteOnce`, `ole32!OleFlushClipboardInternal`, `ole32!McGenEventWrite_EventWriteTransfer`, `combase!CoVrfShouldCallOleInit`, `ole32!ClipboardInitializeBroker`, `ole32!ExecuteClipboardBrokerFunctionAndTryToRecoverIfFailureLikelyToIndicateBrokerAbnormalTermination<<lambda_9502ffa08436d10c47ab2b6016684077> >`, `ole32!OleInternalOriginateError`, `ole32!OleFlushClipboardEtw@OleClipboardTracing`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (21 across corpus):** `avifil32!AVIClearClipboard`, `dskquoui!OnDestroy@DetailsView`, `dskquoui!`DetailsView::ThreadProc'::`1'::catch$0`, `edgehtml!FormClearClipboard`, `edgehtml!FormSetClipboard`, `edgehtml!Invoke@ControlToEdgeIFlashShimHandlerOleSetClipb`
+- **Signature:** `std::int32_t CBNT_WINAPI OleFlushClipboard()`
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleFlushClipboard();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleGetAutoConvert`
+
+**Kind:** `Function` | **Ordinal:** `1241` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olegetautoconvert)
+
+Determines whether the registry is set for objects of a specified CLSID to be automatically converted to another CLSID, and if so, retrieves the new CLSID.
+
+- **Direct Callees:** `ole32!OleGetAutoConvertInternal`
+- **Callers (5 across corpus):** `combase!GetInstanceHelper`, `scrobj!CompileObject@Compiler`, `scrobj!FGetReferenceInfoFromProgID@Compiler`, `urlmon!CreateObject@CBinding`, `urlmon!InstantiateObject@CBinding`
+- **Signature:** `std::int32_t CBNT_WINAPI OleGetAutoConvert(const void* clsidOld, const void* pClsidNew)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsidOld` | `const void*` | `in` | `8/4B` | The CLSID for the object. |
+| 1 | `pClsidNew` | `const void*` | `out` | `8/4B` | A pointer to a variable to receive the new CLSID, if any. If auto-conversion for clsidOld is not set in the registry, clsidOld is returned. The pClsidNew parameter is never NULL . |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_KEYMISSING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleGetAutoConvert(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleGetClipboard`
+
+**Kind:** `Function` | **Ordinal:** `1242` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olegetclipboard)
+
+Retrieves a data object that you can use to access the contents of the clipboard.
+
+- **Synchronization / Locks:** `InitOnce`
+- **Direct Callees:** `ole32!IsOleInitialized`, `ole32!OleGetClipboardAggregate@OleClipboardAggregateTelemetry`, `ole32!OleGetClipboardEtw@OleClipboardTracing`, `combase!CoVrfShouldCallOleInit`, `kernelbase!InitOnceExecuteOnce`, `ole32!GetClipDataObjectFromTLS`, `ole32!CallerCanAccessClipboardData`, `ole32!SetClipDataObjectInTLS`, `ole32!ClipboardInitializeBroker`, `ole32!ExecuteClipboardBrokerFunctionAndTryToRecoverIfFailureLikelyToIndicateBrokerAbnormalTermination<<lambda_c423ec492903d37bedc0b5c6ae7700cf> >`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (37 across corpus):** `avifil32!AVIGetFromClipboard`, `edgehtml!Invoke@ControlToEdgeIFlashShimHandlerOleGetClipb`, `edgehtml!PasteFromClipboard@CPasteCommand`, `edgehtml!QueryStatusHelper@CDoc`, `edgehtml!Var_get_clipboardData@CDOMClipboardEvent`, `explorerframe!_SafeFlushClipboard@CShellBrowser`
+- **Signature:** `std::int32_t CBNT_WINAPI OleGetClipboard(void* ppDataObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ppDataObj` | `void*` | `out` | `8/4B` | Address of IDataObject pointer variable that receives the interface pointer to the clipboard data object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboard(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleGetClipboardWithEnterpriseInfo`
+
+**Kind:** `Function` | **Ordinal:** `1243` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olegetclipboardwithenterpriseinfo)
+
+Enables Windows Information Protection enlightened applications to retrieve an IDataObject from the OLE Clipboard accompanied by Windows Information Protection information about the data and the source application.This information allows the enlightened application to take over responsibility for applying Windows Information Protection...
+
+- **Direct Callees:** `edputil!EdpGetIsManaged`, `ole32!OleGetClipboard`, `ole32!Return_Hr@in1diag3@details@wil`, `edputil!EdpGetContextForWindow`, `ole32!EdpInlSetCurrentThreadPolicyEvaluation`, `ole32!InternalRelease@?$ComPtr@UIUnknown`, `ole32!GetDataObjectEnterpriseId`, `ole32!0last_error_context@wil`, `ole32!FreeProcessHeap@details@wil`, `ole32!1last_error_context@wil`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Signature:** `std::int32_t CBNT_WINAPI OleGetClipboardWithEnterpriseInfo(void** dataObject, void* dataEnterpriseId, void* sourceDescription, void* targetDescription, void* dataDescription)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dataObject` | `void**` | `out` | `8/4B` | Address of IDataObject pointer variable that receives the interface pointer to the clipboard data object. |
+| 1 | `dataEnterpriseId` | `void*` | `out` | `8/4B` | The enterprise id of the application that set the clipboard data. If the data is personal, this will be an empty string. |
+| 2 | `sourceDescription` | `void*` | `out` | `8/4B` | The description of the application that set the clipboard. |
+| 3 | `targetDescription` | `void*` | `out` | `8/4B` | The description of the caller's application to be used in auditing. |
+| 4 | `dataDescription` | `void*` | `out` | `8/4B` | The description of the data object to be used in auditing. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+void* dataObjectOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboardWithEnterpriseInfo(&dataObjectOut, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleGetIconOfClass`
+
+**Kind:** `Function` | **Ordinal:** `1244` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olegeticonofclass)
+
+Returns a handle to a metafile containing an icon and a string label for the specified CLSID.
+
+- **Direct Callees:** `ole32!OleStdGetAuxUserType`, `ole32!OleStdGetUserTypeOfClass`, `ole32!QueryClassesRootValueW`, `ole32!StringCchCopyW`, `ole32!HIconAndSourceFromClass`, `kernelbase!GetModuleFileNameW`, `user32!LoadIconW`, `ole32!OleMetafilePictFromIconAndLabel`, `user32!DestroyCursor`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtRaiseException`, `NtQueryVirtualMemory`, `NtContinue`, `NtContinueEx`
+- **Callers (17 across corpus):** `edgehtml!Draw@CServer`, `edgehtml!GetExtent@CServer`, `mfc140!GetIconicMetafile@COleClientItem`, `mfc140d!GetIconicMetafile@COleClientItem`, `mfc140u!GetIconicMetafile@COleClientItem`, `mfc140ud!GetIconicMetafile@COleClientItem`
+- **Signature:** `HGLOBAL CBNT_WINAPI OleGetIconOfClass(const void* rclsid, wchar_t* label, std::int32_t fUseTypeAsLabel)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID for which the icon and string are to be requested. |
+| 1 | `label` | `wchar_t*` | `in, opt` | `8/4B` | A pointer to the label for the icon. |
+| 2 | `fUseTypeAsLabel` | `std::int32_t` | `in` | `4/4B` | Indicates whether to use the user type string in the CLSID as the icon label. |
+
+- **Returns:** If the function succeeds, the return value is a handle to a metafile that contains and icon and label for the specified CLSID. Otherwise, the function returns NULL .
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+```cpp
+wchar_t labelBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeOleGetIconOfClass(nullptr, labelBuf, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!OleGetIconOfFile`
+
+**Kind:** `Function` | **Ordinal:** `1245` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olegeticonoffile)
+
+Returns a handle to a metafile containing an icon and string label for the specified file name.
+
+- **Direct Callees:** `ucrtbase!memset`, `shell32!SHGetFileInfoWStub`, `user32!DestroyCursor`, `ole32!GetClassFileEx`, `ole32!HIconAndSourceFromClass`, `ole32!StringCchCopyW`, `ole32!FIconFileFromClass`, `ole32!safe_lstrlenW`, `shell32!ExtractAssociatedIconW`, `kernelbase!GetModuleFileNameW`
+- **Syscall Reach:** `NtUserDestroyCursor`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtRaiseException`, `NtQueryVirtualMemory`, `NtContinue`
+- **Callers (2 across corpus):** `ole32!wStuffIconOfFileEx`, `oledlg!UpdateClassIcon_0`
+- **Signature:** `HGLOBAL CBNT_WINAPI OleGetIconOfFile(wchar_t* path, std::int32_t fUseFileAsLabel)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `path` | `wchar_t*` | `in` | `8/4B` | A pointer to a file for which the icon and string are to be requested. |
+| 1 | `fUseFileAsLabel` | `std::int32_t` | `in` | `4/4B` | Indicates whether to use the file name as the icon label. |
+
+- **Returns:** If the function succeeds, the return value is a handle to a metafile that contains and icon and label for the specified file. If there is no CLSID in the registration database for the file, then the function returns the string "Document". If lpszPath is NULL , the function returns NULL .
+- **Possible Error / Status Codes:** `E_FAIL`, `S_OK`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_SUCCESS`, `ERROR_MOD_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `STATUS_DLL_NOT_FOUND`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_WAIT_1`, `STATUS_OBJECT_NAME_EXISTS`
+```cpp
+wchar_t pathBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeOleGetIconOfFile(pathBuf, 0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!OleGetPackageClipboardOwner`
+
+**Kind:** `Function` | **Ordinal:** `802` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Retrieves package clipboard owner; delegates to `user32!GetClipboardOwnerStub`, `ole32!GetPackagedPLMClipboardOwnerInternal`.
+
+- **Direct Callees:** `user32!GetClipboardOwnerStub`, `ole32!GetPackagedPLMClipboardOwnerInternal`
+- **Signature:** `std::int32_t CBNT_WINAPI OleGetPackageClipboardOwner(wchar_t** ppszPackageFullName)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ppszPackageFullName` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned ppsz package full name. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t* ppszPackageFullNameOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleGetPackageClipboardOwner(&ppszPackageFullNameOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleIconToCursorExt`
+
+**Kind:** `Function` | **Ordinal:** `1246` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `Ole Icon To Cursor Ext`; delegates to `kernelbase!GetVersion`, `user32!GetSystemMetrics`, `user32!CopyImage`, `kernelbase!LockResource`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`; invoked by `oleaut32!OleIconToCursor`.
+
+- **Direct Callees:** `kernelbase!GetVersion`, `user32!GetSystemMetrics`, `user32!CopyImage`, `kernelbase!LockResource`, `user32!GetDC`, `gdi32!CreateCompatibleBitmapStub`, `ole32!$?DJ@?$SafeInt@JV?$SafeIntExceptionHandler@VSafeIntException`, `ole32!$?HJ@?$SafeInt@JV?$SafeIntExceptionHandler@VSafeIntException`, `gdi32!SetBitmapBitsStub`, `kernelbase!GlobalAlloc`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceControl`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`
+- **Callers (1 across corpus):** `oleaut32!OleIconToCursor`
+- **Signature:** `HICON CBNT_WINAPI OleIconToCursorExt(HINSTANCE hInst, HICON hIcon)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInst` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target inst. |
+| 1 | `hIcon` | `HICON` | `in` | `8/4B` | Handle (`HICON`) identifying the target icon. |
+
+- **Returns:** Returns `HICON`.
+- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleIconToCursorExt(nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!OleInitialize`
+
+**Kind:** `Function` | **Ordinal:** `1247` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleinitialize)
+
+Initializes the COM library on the current apartment, identifies the concurrency model as single-thread apartment (STA), and enables additional functionality described in the Remarks section below.
+
+- **Direct Callees:** `ole32!OleInitializeEx`
+- **Callers (100 across corpus):** `advpack!RegisterOCX`, `advpack!RegisterOCXs`, `atl!ATL::AtlAxWindowProc`, `avifil32!sub_180005CDC`, `comdlg32!OnInitDialog@CPrintDialog`, `comdlg32!Show@CFileOpenSave`
+- **Signature:** `std::int32_t CBNT_WINAPI OleInitialize(void* pvReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pvReserved` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `OLE_E_WRONGCOMPOBJ`, `RPC_E_CHANGED_MODE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleInitialize(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleInitializeWOW`
+
+**Kind:** `Function` | **Ordinal:** `1248` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Initializes wow; delegates to `ole32!$UploadSQMData@W4Ole32SQMFlags`, `ole32!OleInitializeEx`.
+
+- **Direct Callees:** `ole32!$UploadSQMData@W4Ole32SQMFlags`, `ole32!OleInitializeEx`
+- **Signature:** `std::int32_t CBNT_WINAPI OleInitializeWOW(void* mallocInterface, void* wowThunk)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `mallocInterface` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing malloc interface storage. |
+| 1 | `wowThunk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing wow thunk storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleInitializeWOW(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleIsCurrentClipboard`
+
+**Kind:** `Function` | **Ordinal:** `1249` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleiscurrentclipboard)
+
+Determines whether the data object pointer previously placed on the clipboard by the OleSetClipboard function is still on the clipboard.
+
+- **Direct Callees:** `ole32!OleIsCurrentClipboardInternal`
+- **Callers (19 across corpus):** `dskquoui!OnDestroy@DetailsView`, `dskquoui!`DetailsView::ThreadProc'::`1'::catch$0`, `edgehtml!FormClearClipboard`, `mfc140!GetClipboardOwner@COleDataSource`, `mfc140d!GetClipboardOwner@COleDataSource`, `mfc140d!SetClipboard@COleDataSource`
+- **Signature:** `std::int32_t CBNT_WINAPI OleIsCurrentClipboard(void* pDataObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data object containing clipboard data of interest, which the caller previously placed on the clipboard. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleIsCurrentClipboard(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleIsRunning`
+
+**Kind:** `Function` | **Ordinal:** `1250` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleisrunning)
+
+Determines whether a compound document object is currently in the running state.
+
+- **Direct Callees:** `ole32!IsValidInterface`
+- **Callers (20 across corpus):** `mfc140!GetObjectA@XOleItemContainer@COleLinkingDoc`, `mfc140!IsRunning@XOleItemContainer@COleLinkingDoc`, `mfc140!Run@COleClientItem`, `mfc140d!GetObjectA@XOleItemContainer@COleLinkingDoc`, `mfc140d!IsRunning@COleClientItem`, `mfc140d!IsRunning@XOleItemContainer@COleLinkingDoc`
+- **Signature:** `std::int32_t CBNT_WINAPI OleIsRunning(void* pObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pObject` | `void*` | `in` | `8/4B` | Pointer to the IOleObject interface on the object of interest. |
+
+- **Returns:** The return value is TRUE if the object is running; otherwise, it is FALSE .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleIsRunning(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleLoad`
+
+**Kind:** `Function` | **Ordinal:** `1251` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleload)
+
+Loads into memory an object nested within a specified storage object.
+
+- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Direct Callees:** `combase!InternalTlsAllocData`, `ole32!IsNULL@COleTls`, `ole32!OleLoadWithoutBinding`, `ole32!wBindIfRunning`
+- **Callers (14 across corpus):** `mfc140!AfxInternalOleLoadFromStorage`, `mfc140d!AfxInternalOleLoadFromStorage`, `mfc140u!AfxInternalOleLoadFromStorage`, `mfc140ud!AfxInternalOleLoadFromStorage`, `mfc42!ConvertTo@COleClientItem`, `mfc42!CreateCloneFrom@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleLoad(void* pStg, const void* riid, void* pClientSite, void* ppvObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object from which to load the specified object. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Reference to the identifier of the interface that the caller wants to use to communicate with the object after it is loaded. |
+| 2 | `pClientSite` | `void*` | `in` | `8/4B` | Pointer to the IOleClientSite interface on the client site object being loaded. |
+| 3 | `ppvObj` | `void*` | `out` | `8/4B` | Address of pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppvObj contains the requested interface pointer on the newly loaded object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following. Additionally, this function can return any of the error values returned by the IPersistStorage::Load method.
+- **Possible Error / Status Codes:** `S_OK`, `E_NOINTERFACE`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleLoad(nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleLoadFromStream`
+
+**Kind:** `Function` | **Ordinal:** `1252` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole/nf-ole-oleloadfromstream)
+
+Loads an object from the stream.
+
+- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Direct Callees:** `combase!InternalTlsAllocData`, `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `coml2!ReadClassStm`, `combase!CoCreateInstance`
+- **Callers (41 across corpus):** `atl!ReadFromStream@CComVariant@ATL`, `cic!ReadFromStream@CComVariant@ATL`, `clbcatq!VariantReadFromStream`, `comsnap!sub_180011834`, `comsvcs!LoadAndCompose@CMarshalInterceptor`, `comsvcs!ProcessContainerHeader@CPlayer`
+- **Signature:** `std::int32_t CBNT_WINAPI OleLoadFromStream(void* iStream, const void* gUID, void** param3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iStream` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stream storage. |
+| 1 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
+| 2 | `param3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned param3. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following. This function can also return any of the error values returned by the ReadClassStm and CoCreateInstance functions, and the IPersistStream::Load method.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_INVALIDARG`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_POINTER`, `E_ACCESSDENIED`
+```cpp
+void* param3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleLoadFromStream(nullptr, nullptr, &param3Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleLoadPictureExt`
+
+**Kind:** `Function` | **Ordinal:** `1253` | **CC:** `stdcall` | **x86 stack:** `32B`
+
+Loads picture ext; delegates to `ntdll!RtlAllocateHeap`, `ole32!0CPicture`, `ole32!_PictLoadPicture`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ntdll!RtlAllocateHeap`, `ole32!0CPicture`, `ole32!_PictLoadPicture`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (2 across corpus):** `ole32!OleLoadPictureFileExt`, `oleaut32!OleLoadPictureEx`
+- **Signature:** `std::int32_t CBNT_WINAPI OleLoadPictureExt(void* pstm, std::uint32_t lSize, std::int32_t fRunmode, void* arg4, std::uint32_t xSizeDesired, std::uint32_t ySizeDesired, char dwFlags, void** arg8)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstm` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pstm storage. |
+| 1 | `lSize` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of size. |
+| 2 | `fRunmode` | `std::int32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::int32_t`) controlling runmode behavior. |
+| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 4 | `xSizeDesired` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of x size desired. |
+| 5 | `ySizeDesired` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of y size desired. |
+| 6 | `dwFlags` | `char` | `in` | `1/1B` | Bitmask or mode selector (`char`) controlling flags behavior. |
+| 7 | `arg8` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg8. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+void* arg8Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleLoadPictureExt(nullptr, 0U, 0, nullptr, 0U, 0U, char{}, &arg8Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleLoadPictureFileExt`
+
+**Kind:** `Function` | **Ordinal:** `1254` | **CC:** `stdcall` | **x86 stack:** `32B`
+
+Loads picture file ext; delegates to `oleaut32!VariantInit`, `oleaut32!VariantChangeType`, `ole32!CreateFileStream`, `ole32!OleLoadPictureExt`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `oleaut32!VariantInit`, `oleaut32!VariantChangeType`, `ole32!CreateFileStream`, `ole32!OleLoadPictureExt`, `ole32!OleCreatePictureIndirectExt`, `oleaut32!VariantClear`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (1 across corpus):** `oleaut32!OleLoadPictureFileEx`
+- **Signature:** `std::int32_t CBNT_WINAPI OleLoadPictureFileExt(VariantValue fileName, std::uint32_t desiredWidth, std::uint32_t desiredHeight, std::uint32_t flags, void** outPicture)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `fileName` | `VariantValue` | `in` | `24/16B` | By-value COM `VARIANT` container (`VariantValue`: 24 bytes on x64, 16 bytes on Win32) holding file name. |
+| 1 | `desiredWidth` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying desired width. |
+| 2 | `desiredHeight` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying desired height. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `outPicture` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out picture. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `DISP_E_PARAMNOTFOUND`, `S_OK`, `E_POINTER`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+void* outPictureOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleLoadPictureFileExt(VariantValue{}, 0U, 0U, 0U, &outPictureOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleLoadPicturePathExt`
+
+**Kind:** `Function` | **Ordinal:** `1255` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Loads picture path ext; delegates to `ole32!_PictLoadURL`.
+
+- **Direct Callees:** `ole32!_PictLoadURL`
+- **Callers (1 across corpus):** `oleaut32!OleLoadPicturePath`
+- **Signature:** `std::int32_t CBNT_WINAPI OleLoadPicturePathExt(wchar_t* p_szURLorPath, void* pa_qunkCaller, std::uint32_t p_riid, std::uint32_t arg4, void* pr_qqvRet, void** p_dwFlags_0)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `p_szURLorPath` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for p sz ur lor path. |
+| 1 | `pa_qunkCaller` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pa qunk caller storage. |
+| 2 | `p_riid` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying p riid. |
+| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
+| 4 | `pr_qqvRet` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pr qqv ret storage. |
+| 5 | `p_dwFlags_0` | `void**` | `in` | `8/4B` | Bitmask or mode selector (`void**`) controlling p dw flags 0 behavior. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+wchar_t p_szURLorPathBuf[64]{};
+void* p_dwFlags_0Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOleLoadPicturePathExt(p_szURLorPathBuf, nullptr, 0U, 0U, nullptr, &p_dwFlags_0Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleLockRunning`
+
+**Kind:** `Function` | **Ordinal:** `1256` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olelockrunning)
+
+Locks an already running object into its running state or unlocks it from its running state.
+
+- **Direct Callees:** `ole32!IsValidInterface`
+- **Callers (22 across corpus):** `atl!OnInPlaceActivate@CAxHostWindow@ATL`, `atl!OnInPlaceActivateEx@CAxHostWindow@ATL`, `mfc140!Close@COleClientItem`, `mfc140!OnActivate@COleClientItem`, `mfc140d!Close@COleClientItem`, `mfc140d!OnActivate@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleLockRunning(void* pUnknown, std::int32_t fLock, std::int32_t fLastUnlockCloses)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnknown` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface on the object, which the function uses to query for a pointer to IRunnableObject . |
+| 1 | `fLock` | `std::int32_t` | `in` | `4/4B` | TRUE locks the object into its running state. FALSE unlocks the object from its running state. |
+| 2 | `fLastUnlockCloses` | `std::int32_t` | `in` | `4/4B` | TRUE specifies that if the connection being released is the last external lock on the object, the object should close. FALSE specifies that the object should remain open until closed by the user or another process. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleLockRunning(nullptr, 0, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleMetafilePictFromIconAndLabel`
+
+**Kind:** `Function` | **Ordinal:** `1257` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olemetafilepictfromiconandlabel)
+
+Creates a metafile in which the specified icon and label are drawn.
+
+- **Direct Callees:** `user32!GetDC`, `ole32!safe_lstrlenW`, `ntdll!RtlAllocateHeap`, `kernelbase!AreFileApisANSI`, `kernelbase!WideCharToMultiByte`, `gdi32!CreateMetaFileAStub`, `kernelbase!GlobalAlloc`, `gdi32!CloseMetaFileStub`, `gdi32!DeleteMetaFileStub`, `ole32!StringCchCopyW`
+- **Syscall Reach:** `NtUserGetDC`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (3 across corpus):** `ole32!OleGetIconOfClass`, `ole32!OleGetIconOfFile`, `oledlg!UpdateResultIcon`
+- **Signature:** `HGLOBAL CBNT_WINAPI OleMetafilePictFromIconAndLabel(HICON hIcon, wchar_t* label, wchar_t* sourceFile, std::uint32_t iIconIndex)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hIcon` | `HICON` | `in` | `8/4B` | Handle to the icon that is to be drawn into the metafile. This parameter can be NULL . If hIcon is NULL , this function returns NULL without creating a metafile. |
+| 1 | `label` | `wchar_t*` | `in` | `8/4B` | The icon label. This parameter can be NULL . If lpszLabel is NULL , the resulting metafile will not include a label. |
+| 2 | `sourceFile` | `wchar_t*` | `in` | `8/4B` | The path and file name of the icon file. This string can be obtained through the user interface or from the registration database. This parameter can be NULL . |
+| 3 | `iIconIndex` | `std::uint32_t` | `in` | `4/4B` | The location of the icon within the file named by lpszSourceFile , expressed as an offset in bytes from the beginning of file. |
+
+- **Returns:** A global handle to a METAFILEPICT structure containing the icon and label. The metafile uses the MM_ANISOTROPIC mapping mode. If an error occurs, the returned handle is NULL . In this case, the caller can call GetLastError to obtain further information.
+- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+wchar_t labelBuf[64]{};
+wchar_t sourceFileBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeOleMetafilePictFromIconAndLabel(nullptr, labelBuf, sourceFileBuf, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!OleNoteObjectVisible`
+
+**Kind:** `Function` | **Ordinal:** `1258` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olenoteobjectvisible)
+
+Increments or decrements an external reference that keeps an object in the running state.
+
+- **Direct Callees:** `combase!CoLockObjectExternal`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
+- **Signature:** `std::int32_t CBNT_WINAPI OleNoteObjectVisible(void* pUnknown, std::int32_t fVisible)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnknown` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface on the object that is to be locked or unlocked. |
+| 1 | `fVisible` | `std::int32_t` | `in` | `4/4B` | Whether the object is visible. If TRUE , OLE increments the reference count to hold the object visible and alive regardless of external or internal IUnknown::AddRef and IUnknown::Release operations, registrations, or revocation. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`, `CO_E_OBJNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_BAD_STACK`, `STATUS_UNWIND`, `STATUS_INVALID_DISPOSITION`, `STATUS_UNWIND_CONSOLIDATE`, `STATUS_LONGJUMP`, `STATUS_BAD_FUNCTION_TABLE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleNoteObjectVisible(nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleQueryCreateFromData`
+
+**Kind:** `Function` | **Ordinal:** `1259` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olequerycreatefromdata)
+
+Checks whether a data object has one of the formats that would allow it to become an embedded object through a call to either the OleCreateFromData or OleCreateStaticFromData function.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `ole32!wQueryEmbedFormats`
+- **Callers (8 across corpus):** `mfc140!CanCreateFromData@COleClientItem`, `mfc140d!CanCreateFromData@COleClientItem`, `mfc140u!CanCreateFromData@COleClientItem`, `mfc140ud!CanCreateFromData@COleClientItem`, `mfc42!CanCreateFromData@COleClientItem`, `mfc42u!CanCreateFromData@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleQueryCreateFromData(void* pSrcDataObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSrcDataObject` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data transfer object to be queried. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleQueryCreateFromData(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleQueryLinkFromData`
+
+**Kind:** `Function` | **Ordinal:** `1260` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olequerylinkfromdata)
+
+Determines whether an OLE linked object (rather than an OLE embedded object) can be created from a clipboard data object.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `ole32!wQueryLinkFormats`
+- **Callers (10 across corpus):** `edgehtml!ParseDragData@ElementNode@Tree`, `mfc140!CanCreateLinkFromData@COleClientItem`, `mfc140d!CanCreateLinkFromData@COleClientItem`, `mfc140u!CanCreateLinkFromData@COleClientItem`, `mfc140ud!CanCreateLinkFromData@COleClientItem`, `mfc42!CanCreateLinkFromData@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleQueryLinkFromData(void* pSrcDataObject)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pSrcDataObject` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the clipboard data object from which the object is to be created. |
+
+- **Returns:** Returns S_OK if the OleCreateLinkFromData function can be used to create the linked object; otherwise S_FALSE.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleQueryLinkFromData(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleRegEnumFormatEtc`
+
+**Kind:** `Function` | **Ordinal:** `1261` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleregenumformatetc)
+
+Creates an enumeration object that can be used to enumerate data formats that an OLE object server has registered in the system registry.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwDirection & 0xFFFFFFFC`.
+- **Direct Callees:** `ole32!IsValidPtrOut`, `combase!CoIsOle1Class`, `ole32!CreateEnumFormatEtc10`, `ole32!CreateEnumFormatEtc`
+- **Callers (1 across corpus):** `packager!EnumFormatEtc@CPackage`
+- **Signature:** `std::int32_t CBNT_WINAPI OleRegEnumFormatEtc(const void* clsid, std::uint32_t dwDirection, void* ppenum)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | CLSID of the class whose formats are being requested. |
+| 1 | `dwDirection` | `std::uint32_t` | `in` | `4/4B` | Indicates whether to enumerate formats that can be passed to IDataObject::GetData or formats that can be passed to IDataObject::SetData . Possible values are taken from the enumeration DATADIR . |
+| 2 | `ppenum` | `void*` | `out` | `8/4B` | Address of IEnumFORMATETC pointer variable that receives the interface pointer to the enumeration object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleRegEnumFormatEtc(nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleRegEnumVerbs`
+
+**Kind:** `Function` | **Ordinal:** `1262` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleregenumverbs)
+
+Supplies an enumeration of the registered verbs for the specified class. Developers of custom DLL object applications use this function to emulate the behavior of the default object handler.
+
+- **Direct Callees:** `ole32!OleRegEnumVerbsInternal`
+- **Callers (54 across corpus):** `cic!EnumVerbs@?$IOleObjectImpl@VCListPad`, `cic!EnumVerbs@?$IOleObjectImpl@VCMMCCtrl`, `cic!EnumVerbs@?$IOleObjectImpl@VCSysColorCtrl`, `comsnap!sub_18000E6A0`, `ieframe!EnumVerbs@?$IOleObjectImpl@VCNscTree`, `inked!sub_180006050`
+- **Signature:** `std::int32_t CBNT_WINAPI OleRegEnumVerbs(const void* clsid, void* ppenum)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | Class identifier whose verbs are being requested. |
+| 1 | `ppenum` | `void*` | `out` | `8/4B` | Address of IEnumOLEVERB * pointer variable that receives the interface pointer to the new enumeration object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleRegEnumVerbs(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleRegGetMiscStatus`
+
+**Kind:** `Function` | **Ordinal:** `1263` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olereggetmiscstatus)
+
+Returns miscellaneous information about the presentation and behaviors supported by the specified CLSID from the registry. This function is used by developers of custom DLL object applications to emulate the behavior of the OLE default handler.
+
+- **Direct Callees:** `ole32!OleRegGetMiscStatusInternal`
+- **Callers (54 across corpus):** `cic!GetMiscStatus@?$IOleObjectImpl@VCListPad`, `cic!GetMiscStatus@?$IOleObjectImpl@VCMMCCtrl`, `cic!GetMiscStatus@?$IOleObjectImpl@VCSysColorCtrl`, `comsnap!sub_18000EA50`, `ieframe!GetMiscStatus@?$IOleObjectImpl@VCNscTree`, `inked!sub_180006640`
+- **Signature:** `std::int32_t CBNT_WINAPI OleRegGetMiscStatus(const void* clsid, std::uint32_t dwAspect, std::uint32_t* pdwStatus)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | The CLSID of the class for which status information is to be requested. |
+| 1 | `dwAspect` | `std::uint32_t` | `in` | `4/4B` | The presentation aspect of the class for which information is requested. Possible values are taken from the DVASPECT enumeration. |
+| 2 | `pdwStatus` | `std::uint32_t*` | `out` | `8/4B` | A pointer to the variable that receives the status information. |
+
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`
+```cpp
+std::uint32_t pdwStatusVal{};
+const auto res = CbNt::Layers::Ole32::InvokeOleRegGetMiscStatus(nullptr, 0U, &pdwStatusVal);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleRegGetUserType`
+
+**Kind:** `Function` | **Ordinal:** `1264` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olereggetusertype)
+
+Gets the user type of the specified class from the registry. Developers of custom DLL object applications use this function to emulate the behavior of the OLE default handler.
+
+- **Direct Callees:** `ucrtbase!memset`, `ole32!GetClassInfoWithInprocOrLocalServer`, `ole32!Return_Hr@in1diag3@details@wil`, `combase!WindowsGetStringRawBuffer`, `ole32!ResolveStringOrResourceReference`, `ole32!1?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree`, `ole32!1?$unique_storage@U?$resource_policy@PEAUHSTRING__`, `ole32!UtDupString`, `combase!InternalRegOpenClassKey`, `ole32!1?$com_ptr_t@UICallFrameEvents`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
+- **Callers (89 across corpus):** `cic!GetUserType@?$IOleObjectImpl@VCListPad`, `cic!GetUserType@?$IOleObjectImpl@VCMMCCtrl`, `cic!GetUserType@?$IOleObjectImpl@VCSysColorCtrl`, `comsnap!sub_18000F0A0`, `explorerframe!get_Type@CIEFrameAuto`, `ieframe!GetUserType@?$IOleObjectImpl@VCNscTree`
+- **Signature:** `std::int32_t CBNT_WINAPI OleRegGetUserType(const void* clsid, std::uint32_t dwFormOfType, void* pszUserType)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | The CLSID of the class for which the user type is to be requested. |
+| 1 | `dwFormOfType` | `std::uint32_t` | `in` | `4/4B` | The form of the user-presentable string. Possible values are taken from the enumeration USERCLASSTYPE . |
+| 2 | `pszUserType` | `void*` | `out` | `8/4B` | A pointer to a string that receives the user type. |
+
+- **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `REGDB_E_INVALIDVALUE`, `E_UNEXPECTED`, `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleRegGetUserType(nullptr, 0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleReleaseEnumVerbCache`
+
+**Kind:** `Function` | **Ordinal:** `1265` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Releases enum verb cache.
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Callers (1 across corpus):** `combase!ProcessUninitialize`
+- **Signature:** `std::int32_t CBNT_WINAPI OleReleaseEnumVerbCache()`
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleReleaseEnumVerbCache();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleRun`
+
+**Kind:** `Function` | **Ordinal:** `1266` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olerun)
+
+Puts an OLE compound document object into the running state.
+
+- **Direct Callees:** `ole32!IsValidInterface`
+- **Callers (52 across corpus):** `admtmpl!Initialize@CPolicySnapIn`, `edgehtml!CallOleRun@BinaryControlHolder`, `fhtask!PerformRehydration`, `iasdatastore!sub_180003D98`, `iasmigplugin!sub_180047930`, `iasrecst!sub_180009060`
+- **Signature:** `std::int32_t CBNT_WINAPI OleRun(void* pUnknown)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnknown` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface on the object, with which it will query for a pointer to the IRunnableObject interface, and then call its Run method. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `OLE_E_CLASSDIFF`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleRun(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleSave`
+
+**Kind:** `Function` | **Ordinal:** `1267` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olesave)
+
+Saves an object opened in transacted mode into the specified storage object.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `coml2!WriteClassStg`
+- **Callers (39 across corpus):** `ieframe!SaveObject@COleControlHost`, `mfc140!CreateCloneFrom@COleClientItem`, `mfc140!GetEmbeddedItemData@COleClientItem`, `mfc140!ReadItemCompound@COleClientItem`, `mfc140!SaveObject@XOleClientSite@COleClientItem`, `mfc140!WriteItemCompound@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleSave(void* pPS, void* pStg, std::int32_t fSameAsLoad)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pPS` | `void*` | `in` | `8/4B` | Pointer to the IPersistStorage interface on the object to be saved. |
+| 1 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the destination storage object to which the object indicated in pPS is to be saved. |
+| 2 | `fSameAsLoad` | `std::int32_t` | `in` | `4/4B` | TRUE indicates that pStg is the same storage object from which the object was loaded or created; FALSE indicates that pStg was loaded or created from a different storage object. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleSave(nullptr, nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleSavePictureFileExt`
+
+**Kind:** `Function` | **Ordinal:** `1268` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Saves picture file ext; delegates to `ole32!CreateFileStream`.
+
+- **Direct Callees:** `ole32!CreateFileStream`
+- **Callers (1 across corpus):** `oleaut32!OleSavePictureFile`
+- **Signature:** `std::int32_t CBNT_WINAPI OleSavePictureFileExt(void* arg1, wchar_t* bstrFile)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `bstrFile` | `wchar_t*` | `in, opt` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for bstr file. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`, `DISP_E_NOTACOLLECTION`
+```cpp
+wchar_t bstrFileBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeOleSavePictureFileExt(nullptr, bstrFileBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleSaveToStream`
+
+**Kind:** `Function` | **Ordinal:** `1269` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole/nf-ole-olesavetostream)
+
+Saves an object with the IPersistStream interface on it to the specified stream.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `coml2!WriteClassStm`
+- **Callers (70 across corpus):** `atl!WriteToStream@CComVariant@ATL`, `cic!WriteToStream@CComVariant@ATL`, `clbcatq!VariantWriteToStream`, `comsnap!sub_180012C28`, `comsvcs!Protected_SaveToStream`, `comsvcs!SerializeCompositeMoniker@CQCComClassInfo`
+- **Signature:** `std::int32_t CBNT_WINAPI OleSaveToStream(void* iPersistStream, void* iStream)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iPersistStream` | `void*` | `in` | `8/4B` | Pointer to the IPersistStream interface on the object to be saved to the stream. The pPStm parameter cannot be NULL . |
+| 1 | `iStream` | `void*` | `in` | `8/4B` | Pointer to the IStream interface on the stream in which the object is to be saved. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following. This function can also return any of the error values returned by the WriteClassStm function or the IPersistStream::Save method.
+- **Possible Error / Status Codes:** `S_OK`, `OLE_E_BLANK`, `E_INVALIDARG`, `OLE_E_OLEVERB`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleSaveToStream(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleSetAutoConvert`
+
+**Kind:** `Function` | **Ordinal:** `1270` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olesetautoconvert)
+
+Specifies a CLSID for automatic conversion to a different class when an object of that class is loaded.
+
+- **Direct Callees:** `combase!InternalRegOpenClassKey`, `kernelbase!RegDeleteKeyExW`, `combase!StringFromGUID2`, `ole32!wRegSetValue`, `kernelbase!RegCloseKey`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI OleSetAutoConvert(const void* clsidOld, const void* clsidNew)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsidOld` | `const void*` | `in` | `8/4B` | The CLSID of the object class to be converted. |
+| 1 | `clsidNew` | `const void*` | `in` | `8/4B` | The CLSID of the object class that should replace clsidOld . This new CLSID replaces any existing auto-conversion information in the registry for clsidOld . |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `REGDB_E_WRITEREGDB`, `REGDB_E_KEYMISSING`, `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleSetAutoConvert(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleSetClipboard`
+
+**Kind:** `Function` | **Ordinal:** `1271` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olesetclipboard)
+
+Places a pointer to a specific data object onto the clipboard. This makes the data object accessible to the OleGetClipboard function.
+
+- **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Synchronization / Locks:** `InitOnce`
+- **Direct Callees:** `ole32!McGenEventWrite_EventWriteTransfer`, `ole32!IsOleInitialized`, `combase!CoVrfShouldCallOleInit`, `kernelbase!InitOnceExecuteOnce`, `ole32!ClipboardInitializeBroker`, `ole32!ExecuteClipboardBrokerFunctionAndTryToRecoverIfFailureLikelyToIndicateBrokerAbnormalTermination<<lambda_9370c4e5c64663684a8eb35dd7926c23> >`, `ole32!OleInternalOriginateError`, `ucrtbase!memset`, `kernel32!GetCurrentProcess`, `kernelbase!GetPackageFullName`
+- **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
+- **Callers (36 across corpus):** `avifil32!AVIPutFileOnClipboard`, `cabview!InvokeCommand@CCabItemMenu`, `cabview!OnCopy@CCabFolder`, `dskquoui!OnCommand@DetailsView`, `edgecontent!ExecCopyFromStream@EdgeCommonCommands@Bhx`, `edgehtml!FormSetClipboard`
+- **Signature:** `std::int32_t CBNT_WINAPI OleSetClipboard(void* pDataObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pDataObj` | `void*` | `in` | `8/4B` | Pointer to the IDataObject interface on the data object from which the data to be placed on the clipboard can be obtained. This parameter can be NULL ; in which case the clipboard is emptied. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_EMPTY`, `CLIPBRD_E_CANT_CLOSE`, `CLIPBRD_E_CANT_SET`, `CO_E_NOTINITIALIZED`, `E_FAIL`, `ERROR_SUCCESS`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleSetClipboard(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleSetContainedObject`
+
+**Kind:** `Function` | **Ordinal:** `1272` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olesetcontainedobject)
+
+Notifies an object that it is embedded in an OLE container, which ensures that reference counting is done correctly for containers that support links to embedded objects.
+
+- **Direct Callees:** `ole32!IsValidInterface`
+- **Callers (10 across corpus):** `ieframe!InPlaceActivate@CEUPPFirstRunUIHost`, `mfc140!FinishCreate@COleClientItem`, `mfc140d!FinishCreate@COleClientItem`, `mfc140u!FinishCreate@COleClientItem`, `mfc140ud!FinishCreate@COleClientItem`, `mfc42!FinishCreate@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleSetContainedObject(void* pUnknown, std::int32_t fContained)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnknown` | `void*` | `in` | `8/4B` | Pointer to the IUnknown interface of the object. |
+| 1 | `fContained` | `std::int32_t` | `in` | `4/4B` | TRUE if the object is an embedded object; FALSE otherwise. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_UNEXPECTED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleSetContainedObject(nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleSetMenuDescriptor`
+
+**Kind:** `Function` | **Ordinal:** `1273` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-olesetmenudescriptor)
+
+Installs or removes OLE dispatching code from the container's frame window.
+
+- **Direct Callees:** `user32!IsWindow`, `ole32!IsValidInterface`, `ole32!wGetOleMenuPtr`, `kernelbase!GlobalSize`, `ntdll!RtlAllocateHeap`, `kernelbase!GlobalUnlock`, `ucrtbase!memmove`, `user32!GetPropW`, `ole32!RemoveWndProc@CFrameFilter`, `ole32!SafeRelease@CSafeRefCount`
+- **Syscall Reach:** `NtUserValidateHandleSecure`, `NtUserMapDesktopObject`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`
+- **Callers (12 across corpus):** `mfc140!OnDeactivateUI@COleClientItem`, `mfc140!OnSetMenu@COleClientItem`, `mfc140d!OnDeactivateUI@COleClientItem`, `mfc140d!OnSetMenu@COleClientItem`, `mfc140u!OnDeactivateUI@COleClientItem`, `mfc140u!OnSetMenu@COleClientItem`
+- **Signature:** `std::int32_t CBNT_WINAPI OleSetMenuDescriptor(void* holemenu, HWND hwndFrame, HWND hwndActiveObject, void* frame, void* activeObj)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `holemenu` | `void*` | `in` | `8/4B` | Handle to the composite menu descriptor returned by the OleCreateMenuDescriptor function. If NULL , the dispatching code is unhooked. |
+| 1 | `hwndFrame` | `HWND` | `in` | `8/4B` | Handle to the container's frame window where the in-place composite menu is to be installed. |
+| 2 | `hwndActiveObject` | `HWND` | `in` | `8/4B` | Handle to the object's in-place activation window. OLE dispatches menu messages and commands to this window. |
+| 3 | `frame` | `void*` | `in` | `8/4B` | Pointer to the IOleInPlaceFrame interface on the container's frame window. |
+| 4 | `activeObj` | `void*` | `in` | `8/4B` | Pointer to the IOleInPlaceActiveObject interface on the active in-place object. |
+
+- **Returns:** This function returns S_OK on success.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_HANDLE`, `E_OUTOFMEMORY`, `OLE_E_INVALIDHWND`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleSetMenuDescriptor(nullptr, nullptr, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleTranslateAccelerator`
+
+**Kind:** `Function` | **Ordinal:** `1274` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oletranslateaccelerator)
+
+Called by the object application, allows an object's container to translate accelerators according to the container's accelerator table.
+
+- **Direct Callees:** `ole32!IsValidInterface`, `ole32!IsAccelerator`, `ole32!IsMDIAccelerator`, `ole32!wSysKeyToKey`, `user32!SendMessageW`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (7 across corpus):** `mfc140!PreTranslateMessage@COleIPFrameWnd`, `mfc140d!PreTranslateMessage@COleIPFrameWnd`, `mfc140u!PreTranslateMessage@COleIPFrameWnd`, `mfc140ud!PreTranslateMessage@COleIPFrameWnd`, `mfc42!PreTranslateMessage@COleIPFrameWnd`, `mfc42u!PreTranslateMessage@COleIPFrameWnd`
+- **Signature:** `std::int32_t CBNT_WINAPI OleTranslateAccelerator(void* frame, void* frameInfo, void* lpmsg)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `frame` | `void*` | `in` | `8/4B` | Pointer to the IOleInPlaceFrame interface to which the keystroke might be sent. |
+| 1 | `frameInfo` | `void*` | `in` | `8/4B` | Pointer to an OLEINPLACEFRAMEINFO structure containing the accelerator table obtained from the container. |
+| 2 | `lpmsg` | `void*` | `in` | `8/4B` | Pointer to an MSG structure containing the keystroke. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `S_FALSE`, `E_INVALIDARG`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeOleTranslateAccelerator(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleTranslateColorExt`
+
+**Kind:** `Function` | **Ordinal:** `1275` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Translates color ext; delegates to `user32!GetSysColor`, `kernelbase!GetVersion`, `gdi32!GetPaletteEntriesStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `iStart & 0xFF000000`, `iStart & 0xFFFF0000`.
+- **Direct Callees:** `user32!GetSysColor`, `kernelbase!GetVersion`, `gdi32!GetPaletteEntriesStub`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (1 across corpus):** `oleaut32!OleTranslateColor`
+- **Signature:** `std::int32_t CBNT_WINAPI OleTranslateColorExt(std::uint32_t iStart, HPALETTE hpal, std::uint32_t* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iStart` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying start. |
+| 1 | `hpal` | `HPALETTE` | `in, opt` | `8/4B` | Value parameter (`HPALETTE`) specifying hpal. |
+| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+std::uint32_t arg3Val{};
+const auto res = CbNt::Layers::Ole32::InvokeOleTranslateColorExt(0U, HPALETTE{}, &arg3Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!OleUninitialize`
+
+**Kind:** `Function` | **Ordinal:** `1276` | **CC:** `stdcall` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-oleuninitialize)
+
+Closes the COM library on the apartment, releases any class factories, other COM objects, or servers held by the apartment, disables RPC on the apartment, and frees any resources the apartment maintains.
+
+- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
+- **Direct Callees:** `ole32!IsNULL@COleTls`, `ole32!ClipboardUninitialize`, `ole32!CheckUninitDde`, `ole32!Request@COleStaticMutexSem`, `ole32!Release@COleStaticMutexSem`, `combase!CoVrfNotifyOleUninit`, `combase!CoUninitialize`, `combase!CoVrfNotifyExtraOleUninit`, `ntdll!RtlFreeHeap`
+- **Syscall Reach:** `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
+- **Callers (114 across corpus):** `advpack!RegisterOCX`, `advpack!RegisterOCXs`, `atl!ATL::AtlAxWindowProc`, `avifil32!AVIClearClipboard`, `avifil32!AVIFileExit`, `avifil32!AVIGetFromClipboard`
+- **Signature:** `void CBNT_WINAPI OleUninitialize()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeOleUninitialize(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!OpenOrCreateStream`
+
+**Kind:** `Function` | **Ordinal:** `1277` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Opens a handle or reference to or create stream.
+
+- **Callers (9 across corpus):** `ole32!Save@CCacheNode`, `ole32!StSave10NativeData`, `ole32!Ut10NativeStmToContentsStm`, `ole32!UtContentsStmTo10NativeStm`, `ole32!UtOlePresStmToContentsStm`, `ole32!GenObjToOLE2Stm`
+- **Signature:** `std::int32_t CBNT_WINAPI OpenOrCreateStream(void* pstgSave, const wchar_t* szNewName, void** arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstgSave` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstg save storage. |
+| 1 | `szNewName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying new name. |
+| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `STG_E_FILEALREADYEXISTS`
+```cpp
+void* arg3Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeOpenOrCreateStream(nullptr, L"", &arg3Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ProgIDFromCLSID`
+
+**Kind:** `Forwarded` | **Ordinal:** `1278` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.ProgIDFromCLSID` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-progidfromclsid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.ProgIDFromCLSID`. Retrieves the ProgID for a given CLSID.
+
+- **Direct Callees:** `combase!ProgIDFromCLSID`
+- **Signature:** `std::int32_t CBNT_WINAPI ProgIDFromCLSID(const void* clsid, void* lplpszProgID)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `clsid` | `const void*` | `in` | `8/4B` | The CLSID for which the ProgID is to be requested. |
+| 1 | `lplpszProgID` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives the ProgID string. The string that represents clsid includes enclosing braces. |
+
+- **Returns:** This function can return the following values.
+- **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `E_INVALIDARG`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeProgIDFromCLSID(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!PropStgNameToFmtId`
+
+**Kind:** `Function` | **Ordinal:** `1279` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-propstgnametofmtid)
+
+The PropStgNameToFmtId function converts a property set storage or stream name to its format identifier.
+
+- **Signature:** `std::int32_t CBNT_WINAPI PropStgNameToFmtId(wchar_t* oszName, void* pfmtid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `oszName` | `wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that contains the stream name of a simple property set or the storage name of a nonsimple property set. |
+| 1 | `pfmtid` | `void*` | `out` | `8/4B` | A pointer to a FMTID variable that receives the format identifier of the property set specified by oszName . |
+
+- **Returns:** This function supports the standard return value E_INVALIDARG as well as the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+wchar_t oszNameBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokePropStgNameToFmtId(oszNameBuf, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!PropSysAllocString`
+
+**Kind:** `Function` | **Ordinal:** `1280` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `Prop Sys Alloc String`.
+
+- **Signature:** `wchar_t* CBNT_WINAPI PropSysAllocString(const wchar_t* str)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str. |
+
+- **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokePropSysAllocString(L"");
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!PropSysFreeString`
+
+**Kind:** `Function` | **Ordinal:** `1281` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `Prop Sys Free String`.
+
+- **Signature:** `void CBNT_WINAPI PropSysFreeString(wchar_t* bstr)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `bstr` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for bstr. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    wchar_t bstrBuf[64]{};
+if (auto res = CbNt::Layers::Ole32::InvokePropSysFreeString(bstrBuf); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!PropVariantChangeType`
+
+**Kind:** `Function` | **Ordinal:** `1282` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/propvarutil/nf-propvarutil-propvariantchangetype)
+
+Coerces a value stored as a PROPVARIANT structure to an equivalent value of a different variant type.
+
+- **Signature:** `std::int32_t CBNT_WINAPI PropVariantChangeType(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::uintptr_t arg4, std::uint16_t vt)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
+| 4 | `vt` | `std::uint16_t` | `in` | `2/2B` | Type: VARTYPE Specifies the new type for the value. See the tables below for recognized type names. |
+
+- **Returns:** Type: HRESULT Returns S_OK if successful, or a standard COM error value otherwise. If the requested coercion is not possible, an error is returned.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokePropVariantChangeType(0ULL, 0ULL, 0ULL, 0ULL, 0U);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!PropVariantClear`
+
+**Kind:** `Forwarded` | **Ordinal:** `1283` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.PropVariantClear` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-propvariantclear)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.PropVariantClear`. The PropVariantClear function frees all elements that can be freed in a given PROPVARIANT structure. For complex elements with known element pointers, the underlying elements are freed prior to freeing the containing element.
+
+- **Direct Callees:** `combase!PropVariantClear`
+- **Signature:** `std::int32_t CBNT_WINAPI PropVariantClear(void* pvar)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pvar` | `void*` | `in` | `8/4B` | A pointer to an initialized PROPVARIANT structure for which any deallocatable elements are to be freed. On return, all zeroes are written to the PROPVARIANT structure. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokePropVariantClear(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!PropVariantCopy`
+
+**Kind:** `Forwarded` | **Ordinal:** `1284` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.PropVariantCopy` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-propvariantcopy)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.PropVariantCopy`. The PropVariantCopy function copies the contents of one PROPVARIANT structure to another.
+
+- **Direct Callees:** `combase!PropVariantCopy`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Signature:** `std::int32_t CBNT_WINAPI PropVariantCopy(void* pvarDest, const void* pvarSrc)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pvarDest` | `void*` | `inout` | `8/4B` | Pointer to an uninitialized PROPVARIANT structure that receives the copy. |
+| 1 | `pvarSrc` | `const void*` | `in` | `8/4B` | Pointer to the PROPVARIANT structure to be copied. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STG_E_INVALIDPARAMETER`, `STG_E_INSUFFICIENTMEMORY`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokePropVariantCopy(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ReadClassStg`
+
+**Kind:** `Function` | **Ordinal:** `1285` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-readclassstg)
+
+The ReadClassStg function reads the CLSID previously written to a storage object with the WriteClassStg function.
+
+- **Signature:** `std::int32_t CBNT_WINAPI ReadClassStg(void* pStg, void* pclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object containing the CLSID to be retrieved. |
+| 1 | `pclsid` | `void*` | `out` | `8/4B` | Pointer to where the CLSID is written. May return CLSID_NULL. |
+
+- **Returns:** This function supports the standard return value E_OUTOFMEMORY, in addition to the following: This function also returns any of the error values returned by the IStorage::Stat method.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeReadClassStg(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ReadClassStm`
+
+**Kind:** `Function` | **Ordinal:** `1286` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-readclassstm)
+
+The ReadClassStm function reads the CLSID previously written to a stream object with the WriteClassStm function.
+
+- **Signature:** `std::int32_t CBNT_WINAPI ReadClassStm(void* pStm, void* pclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStm` | `void*` | `in` | `8/4B` | A pointer to the IStream interface on the stream object that contains the CLSID to be read. This CLSID must have been previously written to the stream object using WriteClassStm . |
+| 1 | `pclsid` | `void*` | `out` | `8/4B` | A pointer to where the CLSID is to be written. |
+
+- **Returns:** This function also returns any of the error values returned by the ISequentialStream::Read method.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeReadClassStm(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ReadFmtUserTypeStg`
+
+**Kind:** `Function` | **Ordinal:** `1287` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-readfmtusertypestg)
+
+The ReadFmtUserTypeStg function returns the clipboard format and user type previously saved with the WriteFmtUserTypeStg function.
+
+- **Direct Callees:** `ucrtbase!memset`, `ole32!ReadCompObjStm`, `ole32!IsValidPtrOut`, `ole32!1CompObjStmData`, `ole32!UtGetUNICODEData`
+- **Callers (32 across corpus):** `mfc140!0COleConvertDialog`, `mfc140!ConvertTo@COleClientItem`, `mfc140!GetConvertInfo@XOleUIObjInfo@COlePropertiesDialo`, `mfc140!Load@XPersistStorage@COleControl`, `mfc140d!0COleConvertDialog`, `mfc140d!GetConvertInfo@XOleUIObjInfo@COlePropertiesDialo`
+- **Signature:** `std::int32_t CBNT_WINAPI ReadFmtUserTypeStg(void* pstg, std::uint16_t* pcf, void* lplpszUserType)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstg` | `void*` | `in` | `8/4B` | Pointer to the IStorage interface on the storage object from which the information is to be read. |
+| 1 | `pcf` | `std::uint16_t*` | `out` | `8/4B` | Pointer to where the clipboard format is to be written on return. It can be NULL , indicating the format is of no interest to the caller. |
+| 2 | `lplpszUserType` | `void*` | `out` | `8/4B` | Address of LPWSTR pointer variable that receives a pointer to the null-terminated Unicode user-type string. |
+
+- **Returns:** This function supports the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, in addition to the following: This function also returns any of the error values returned by the ISequentialStream::Read method.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeReadFmtUserTypeStg(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ReadOleStg`
+
+**Kind:** `Function` | **Ordinal:** `1288` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Reads ole stg; delegates to `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!StRead`, `ole32!ReadMonikerStm`.
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!StRead`, `ole32!ReadMonikerStm`, `ole32!SkipMonikerStm`
+- **Callers (4 across corpus):** `ole32!Load@CDefLink`, `ole32!Load@CDefObject`, `ole32!Save@COleCache`, `ole32!ReadRealClassStg`
+- **Signature:** `std::int32_t CBNT_WINAPI ReadOleStg(void* pv, std::uint32_t* arg2, std::uint32_t* arg3, std::uint32_t* arg4, void** pva, void** arg6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pv` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pv storage. |
+| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
+| 3 | `arg4` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg4 storage. |
+| 4 | `pva` | `void**` | `out, opt` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned pva. |
+| 5 | `arg6` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg6. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `STG_E_FILENOTFOUND`, `S_OK`, `OLE_E_CANT_BINDTOSOURCE`
+```cpp
+std::uint32_t arg2Val{};
+std::uint32_t arg3Val{};
+std::uint32_t arg4Val{};
+void* pvaOut = nullptr;
+void* arg6Out = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeReadOleStg(nullptr, &arg2Val, &arg3Val, &arg4Val, &pvaOut, &arg6Out);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ReadStorageProperties`
+
+**Kind:** `Function` | **Ordinal:** `827` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Reads storage properties.
+
+- **Signature:** `std::int32_t CBNT_WINAPI ReadStorageProperties(void* pStg, void* pclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing stg storage. |
+| 1 | `pclsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pclsid storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeReadStorageProperties(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ReadStringStream`
+
+**Kind:** `Function` | **Ordinal:** `1289` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Reads string stream; delegates to `ole32!Read@CStmBufRead`, `ole32!GetSafeAllocSize`, `combase!CoTaskMemAlloc`, `ole32!StringCbLengthW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `ole32!Read@CStmBufRead`, `ole32!GetSafeAllocSize`, `combase!CoTaskMemAlloc`, `ole32!StringCbLengthW`, `combase!CoTaskMemFree`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (2 across corpus):** `ole32!Load@CDefLink`, `ole32!ReadCompObjStm`
+- **Signature:** `std::int32_t CBNT_WINAPI ReadStringStream(void* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeReadStringStream(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!RegisterActiveObjectExt`
+
+**Kind:** `Function` | **Ordinal:** `1290` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Registers active object ext; delegates to `ole32!CreateActiveObjectMoniker`, `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!Create@CRunningObjectTable`.
+
+- **Direct Callees:** `ole32!CreateActiveObjectMoniker`, `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!Create@CRunningObjectTable`
+- **Callers (1 across corpus):** `oleaut32!RegisterActiveObject`
+- **Signature:** `std::int32_t CBNT_WINAPI RegisterActiveObjectExt(std::uintptr_t arg1, const void* rclsid, std::uint32_t arg3, std::uintptr_t arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `rclsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rclsid input data. |
+| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeRegisterActiveObjectExt(0ULL, nullptr, 0U, 0ULL);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!RegisterDragDrop`
+
+**Kind:** `Function` | **Ordinal:** `1291` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-registerdragdrop)
+
+Registers the specified window as one that can be the target of an OLE drag-and-drop operation and specifies the IDropTarget instance to use for drop operations.
+
+- **Direct Callees:** `ole32!IsOleInitialized`, `ole32!RegisterDragDropImpl`, `ole32!IsContainerDragOperation`, `ole32!RegisterDragDropForHostDragOperation`, `combase!CoVrfShouldCallOleInit`, `ole32!McGenEventWrite_EventWriteTransfer`, `ole32!McTemplateU0d_EventWriteTransfer`
+- **Callers (34 across corpus):** `cryptui!CertMgrDialogProc`, `dskquoui!RegisterAsDropTarget@DetailsView`, `explorerframe!GetWindowsDDT@CBreadcrumbBar`, `explorerframe!MakeTitleBarScaffoldingWindow@FileExplorerCustom`, `explorerframe!_DtRegister@CNscTree`, `explorerframe!_LoadFrameState@CExplorerFrame`
+- **Signature:** `std::int32_t CBNT_WINAPI RegisterDragDrop(HWND hwnd, void* pDropTarget)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle to a window that can be a target for an OLE drag-and-drop operation. |
+| 1 | `pDropTarget` | `void*` | `in` | `8/4B` | Pointer to the IDropTarget interface on the object that is to be the target of a drag-and-drop operation in a specified window. This interface is used to communicate OLE drag-and-drop information for that window. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following. Note If you use CoInitialize or CoInitializeEx instead of OleInitialize to initialize COM, RegisterDragDrop will always return an E_OUTOFMEMORY error.
+- **Possible Error / Status Codes:** `S_OK`, `DRAGDROP_E_INVALIDHWND`, `DRAGDROP_E_ALREADYREGISTERED`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeRegisterDragDrop(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!ReleaseStgMedium`
+
+**Kind:** `Function` | **Ordinal:** `1292` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-releasestgmedium)
+
+Frees the specified storage medium.
+
+- **Direct Callees:** `kernelbase!GlobalFree`, `ole32!IsValidInterface`, `combase!CoTaskMemFree`, `gdi32!DeleteObject`, `gdi32!DeleteEnhMetaFileStub`, `kernelbase!GlobalLock`, `gdi32!DeleteMetaFileStub`, `kernelbase!GlobalUnlock`, `kernelbase!DeleteFileW`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (460 across corpus):** `aclui!GetUserGroup@CSecurityDialogData`, `aclui!LookupSidsFromObject@CSidCache`, `appresolver!sub_18002DFE0`, `appresolver!sub_18005AB10`, `appresolver!sub_18005AB98`, `appresolver!sub_18005C9D8`
+- **Signature:** `void CBNT_WINAPI ReleaseStgMedium(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer to the storage medium that is to be freed. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeReleaseStgMedium(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!RevokeActiveObjectExt`
+
+**Kind:** `Function` | **Ordinal:** `1293` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `Revoke Active Object Ext`; delegates to `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!Create@CRunningObjectTable`; invoked by `oleaut32!RevokeActiveObject`.
+
+- **Direct Callees:** `combase!InternalIsApartmentInitialized`, `combase!InternalIsProcessInitialized`, `ole32!Create@CRunningObjectTable`
+- **Callers (1 across corpus):** `oleaut32!RevokeActiveObject`
+- **Signature:** `std::int32_t CBNT_WINAPI RevokeActiveObjectExt(std::uint32_t registerCookie, void* reserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `registerCookie` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying register cookie. |
+| 1 | `reserved` | `void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`void*`); ignored by the retired stub. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `CO_E_NOTINITIALIZED`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeRevokeActiveObjectExt(0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!RevokeDragDrop`
+
+**Kind:** `Function` | **Ordinal:** `1294` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-revokedragdrop)
+
+Revokes the registration of the specified application window as a potential target for OLE drag-and-drop operations.
+
+- **Direct Callees:** `ole32!IsOleInitialized`, `ole32!RevokeDragDropImpl`, `ole32!IsContainerDragOperation`, `ole32!McGenEventWrite_EventWriteTransfer`, `combase!CoVrfShouldCallOleInit`, `ole32!RevokeDragDropForHostDragOperation`, `ole32!McTemplateU0d_EventWriteTransfer`
+- **Callers (35 across corpus):** `cryptui!CertMgrDialogProc`, `dskquoui!RegisterAsDropTarget@DetailsView`, `explorerframe!1FileExplorerCustomTitlebar`, `explorerframe!OnBrowserClosed@CExplorerFrame`, `explorerframe!_OnWindowCleanup@CNscTree`, `explorerframe!_UnregisterAsDropTarget@CShellBrowser`
+- **Signature:** `std::int32_t CBNT_WINAPI RevokeDragDrop(HWND hwnd)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle to a window previously registered as a target for an OLE drag-and-drop operation. |
+
+- **Returns:** This function returns S_OK on success. Other possible values include the following.
+- **Possible Error / Status Codes:** `S_OK`, `DRAGDROP_E_NOTREGISTERED`, `DRAGDROP_E_INVALIDHWND`, `E_OUTOFMEMORY`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeRevokeDragDrop(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!RoGetAgileReference`
+
+**Kind:** `Forwarded` | **Ordinal:** `1295` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `api-ms-win-core-com-l1-1-1.RoGetAgileReference` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-rogetagilereference)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-1.RoGetAgileReference`. Creates an agile reference for an object specified by the given interface.
+
+- **Direct Callees:** `combase!RoGetAgileReference`
+- **Syscall Reach:** `NtSetEvent`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI RoGetAgileReference(std::int32_t param1, const void* gUID, void* iUnknown, void** iAgileReference)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::int32_t` | `in` | `4/4B` | The registration options. |
+| 1 | `gUID` | `const void*` | `in` | `8/4B` | The interface ID of the object for which an agile reference is being obtained. |
+| 2 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer to the interface to be encapsulated in an agile reference. It must be the same type as riid . It may be a pointer to an in-process object or a pointer to a proxy of an object. |
+| 3 | `iAgileReference` | `void**` | `out` | `8/4B` | The agile reference for the object. Call the Resolve method to localize the object into the apartment in which Resolve is called. |
+
+- **Returns:** This function can return one of these values.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_NOINTERFACE`, `CO_E_NOT_SUPPORTED`, `E_UNEXPECTED`, `ERROR_INVALID_HANDLE`, `ERROR_ACCESS_DENIED`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_ACCESS_DENIED`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_INVALID_CID`, `STATUS_INFO_LENGTH_MISMATCH`
+```cpp
+void* iAgileReferenceOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeRoGetAgileReference(0, nullptr, nullptr, &iAgileReferenceOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!SNB_UserFree`
+
+**Kind:** `Function` | **Ordinal:** `1296` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Free`.
+
+- **Signature:** `void CBNT_WINAPI SNB_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeSNB_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!SNB_UserFree64`
+
+**Kind:** `Function` | **Ordinal:** `1297` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Free64`; delegates to `combase!SNB_UserFree64`.
+
+- **Direct Callees:** `combase!SNB_UserFree64`
+- **Signature:** `void CBNT_WINAPI SNB_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeSNB_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!SNB_UserMarshal`
+
+**Kind:** `Function` | **Ordinal:** `1298` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Marshal`; delegates to `combase!SNB_UserMarshal`.
+
+- **Direct Callees:** `combase!SNB_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSNB_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!SNB_UserMarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1299` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Marshal64`; delegates to `combase!SNB_UserMarshal64`.
+
+- **Direct Callees:** `combase!SNB_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSNB_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!SNB_UserSize`
+
+**Kind:** `Function` | **Ordinal:** `1300` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Size`; delegates to `combase!SNB_UserSize`.
+
+- **Direct Callees:** `combase!SNB_UserSize`
+- **Signature:** `std::uint32_t CBNT_WINAPI SNB_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSNB_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!SNB_UserSize64`
+
+**Kind:** `Function` | **Ordinal:** `1301` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Size64`; delegates to `combase!SNB_UserSize64`.
+
+- **Direct Callees:** `combase!SNB_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI SNB_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSNB_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!SNB_UserUnmarshal`
+
+**Kind:** `Function` | **Ordinal:** `1302` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Unmarshal`; delegates to `combase!SNB_UserUnmarshal`.
+
+- **Direct Callees:** `combase!SNB_UserUnmarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSNB_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!SNB_UserUnmarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1303` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `SNB User Unmarshal64`; delegates to `combase!SNB_UserUnmarshal64`.
+
+- **Direct Callees:** `combase!SNB_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI SNB_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSNB_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserFree`
+
+**Kind:** `Function` | **Ordinal:** `1304` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Free`; delegates to `combase!STGMEDIUM_UserFree`; invoked by `sti!STGMEDIUM_UserFree_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserFree`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserFree_0`
+- **Signature:** `void CBNT_WINAPI STGMEDIUM_UserFree(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserFree(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!STGMEDIUM_UserFree64`
+
+**Kind:** `Function` | **Ordinal:** `1305` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Free64`; delegates to `combase!STGMEDIUM_UserFree64`; invoked by `sti!STGMEDIUM_UserFree64_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserFree64`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserFree64_0`
+- **Signature:** `void CBNT_WINAPI STGMEDIUM_UserFree64(std::uint32_t* arg1, void* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t arg1Val{};
+if (auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserFree64(&arg1Val, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!STGMEDIUM_UserFreeExt`
+
+**Kind:** `Function` | **Ordinal:** `828` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Free Ext`.
+
+- **Signature:** `void CBNT_WINAPI STGMEDIUM_UserFreeExt(std::uint32_t* flags, void* object)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling flags behavior. |
+| 1 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+    std::uint32_t flagsVal{};
+if (auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserFreeExt(&flagsVal, nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!STGMEDIUM_UserMarshal`
+
+**Kind:** `Function` | **Ordinal:** `1306` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Marshal`; delegates to `combase!STGMEDIUM_UserMarshal`; invoked by `sti!STGMEDIUM_UserMarshal_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserMarshal`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserMarshal_0`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserMarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserMarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserMarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1307` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Marshal64`; delegates to `combase!STGMEDIUM_UserMarshal64`; invoked by `sti!STGMEDIUM_UserMarshal64_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserMarshal64`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserMarshal64_0`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserMarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserMarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserMarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `829` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Marshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserMarshalExt(std::uint32_t* flags, std::uint8_t* buffer, void* object)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling flags behavior. |
+| 1 | `buffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing buffer storage. |
+| 2 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t flagsVal{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserMarshalExt(&flagsVal, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserSize`
+
+**Kind:** `Function` | **Ordinal:** `1308` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Size`; delegates to `combase!STGMEDIUM_UserSize`; invoked by `sti!STGMEDIUM_UserSize_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserSize`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserSize_0`
+- **Signature:** `std::uint32_t CBNT_WINAPI STGMEDIUM_UserSize(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserSize(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserSize64`
+
+**Kind:** `Function` | **Ordinal:** `1309` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Size64`; delegates to `combase!STGMEDIUM_UserSize64`; invoked by `sti!STGMEDIUM_UserSize64_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserSize64`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserSize64_0`
+- **Signature:** `std::uint32_t CBNT_WINAPI STGMEDIUM_UserSize64(std::uint32_t* arg1, std::uint32_t arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserSize64(&arg1Val, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserSizeExt`
+
+**Kind:** `Function` | **Ordinal:** `830` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Size Ext`.
+
+- **Signature:** `std::uint32_t CBNT_WINAPI STGMEDIUM_UserSizeExt(std::uint32_t* flags, std::uint32_t offset, void* object)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling flags behavior. |
+| 1 | `offset` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying offset. |
+| 2 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t flagsVal{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserSizeExt(&flagsVal, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserUnmarshal`
+
+**Kind:** `Function` | **Ordinal:** `1310` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Unmarshal`; delegates to `combase!STGMEDIUM_UserUnmarshal`; invoked by `sti!STGMEDIUM_UserUnmarshal_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserUnmarshal`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserUnmarshal_0`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserUnmarshal(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserUnmarshal(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserUnmarshal64`
+
+**Kind:** `Function` | **Ordinal:** `1311` | **CC:** `stdcall`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Unmarshal64`; delegates to `combase!STGMEDIUM_UserUnmarshal64`; invoked by `sti!STGMEDIUM_UserUnmarshal64_0`.
+
+- **Direct Callees:** `combase!STGMEDIUM_UserUnmarshal64`
+- **Callers (1 across corpus):** `sti!STGMEDIUM_UserUnmarshal64_0`
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserUnmarshal64(std::uint32_t* arg1, std::uint8_t* arg2, void* arg3)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg1Val{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserUnmarshal64(&arg1Val, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!STGMEDIUM_UserUnmarshalExt`
+
+**Kind:** `Function` | **Ordinal:** `831` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `STGMEDIUM User Unmarshal Ext`.
+
+- **Signature:** `std::uint8_t* CBNT_WINAPI STGMEDIUM_UserUnmarshalExt(std::uint32_t* flags, std::uint8_t* buffer, void* object)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling flags behavior. |
+| 1 | `buffer` | `std::uint8_t*` | `inout` | `8/4B` | Pointer (`std::uint8_t*`) referencing buffer storage. |
+| 2 | `object` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing object storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t flagsVal{};
+const auto res = CbNt::Layers::Ole32::InvokeSTGMEDIUM_UserUnmarshalExt(&flagsVal, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!SetConvertStg`
+
+**Kind:** `Function` | **Ordinal:** `1312` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-setconvertstg)
+
+The SetConvertStg function sets the convert bit in a storage object to indicate that the object is to be converted to a new class when it is opened. The setting can be retrieved with a call to the GetConvertStg function.
+
+- **Direct Callees:** `ole32!SetBitOleStg`
+- **Callers (6 across corpus):** `mfc140!ConvertTo@COleClientItem`, `mfc140d!_AfxOleDoConvert`, `mfc140u!ConvertTo@COleClientItem`, `mfc140ud!_AfxOleDoConvert`, `mfc42!_AfxOleDoConvert`, `mfc42u!_AfxOleDoConvert`
+- **Signature:** `std::int32_t CBNT_WINAPI SetConvertStg(void* pStg, std::int32_t fConvert)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStg` | `void*` | `in` | `8/4B` | IStorage pointer to the storage object in which to set the conversion bit. |
+| 1 | `fConvert` | `std::int32_t` | `in` | `4/4B` | If TRUE , sets the conversion bit for the object to indicate the object is to be converted when opened. If FALSE , clears the conversion bit. |
+
+- **Returns:** See the IStorage::CreateStream , IStorage::OpenStream , ISequentialStream::Read , and ISequentialStream::Write methods for possible storage and stream access errors.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeSetConvertStg(nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!SetDocumentBitStg`
+
+**Kind:** `Function` | **Ordinal:** `1313` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `Set Document Bit Stg`; delegates to `ole32!SetBitOleStg`.
+
+- **Direct Callees:** `ole32!SetBitOleStg`
+- **Signature:** `std::int32_t CBNT_WINAPI SetDocumentBitStg(void* pstg, std::int32_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstg storage. |
+| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeSetDocumentBitStg(nullptr, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!SetErrorInfo`
+
+**Kind:** `Forwarded` | **Ordinal:** `1314` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.CoSetErrorInfo` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/oleauto/nf-oleauto-seterrorinfo)
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.CoSetErrorInfo`. Sets the error information object for the current logical thread of execution.
+
+- **Direct Callees:** `combase!CoSetErrorInfo`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Signature:** `std::int32_t CBNT_WINAPI SetErrorInfo(std::uint32_t dwReserved, void* perrinfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use. Must be zero. |
+| 1 | `perrinfo` | `void*` | `in, opt` | `8/4B` | An error object. |
+
+- **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
+- **Possible Error / Status Codes:** `S_OK`, `DISP_E_EXCEPTION`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeSetErrorInfo(0U, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!SetOleautModule`
+
+**Kind:** `Function` | **Ordinal:** `832` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `ole32.dll` routine implementing `Set Oleaut Module`.
+
+- **Signature:** `void CBNT_WINAPI SetOleautModule(HINSTANCE instance)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeSetOleautModule(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!SetWOWThunkGlobalPtr`
+
+**Kind:** `Function` | **Ordinal:** `1315` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `ole32.dll` routine implementing `Set WOWThunk Global Ptr`.
+
+- **Signature:** `void CBNT_WINAPI SetWOWThunkGlobalPtr(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeSetWOWThunkGlobalPtr(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!StdTypesGetClassObject`
+
+**Kind:** `Function` | **Ordinal:** `833` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `Std Types Get Class Object`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StdTypesGetClassObject(const void* rclsid, const void* riid, void** ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying rclsid input data. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
+| 2 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStdTypesGetClassObject(nullptr, nullptr, &ppvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StdTypesRegisterServer`
+
+**Kind:** `Function` | **Ordinal:** `834` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Internal/undocumented `ole32.dll` routine implementing `Std Types Register Server`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StdTypesRegisterServer()`
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStdTypesRegisterServer();
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgConvertPropertyToVariant`
+
+**Kind:** `Function` | **Ordinal:** `1316` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/propidl/nf-propidl-stgconvertpropertytovariant)
+
+The StgConvertPropertyToVariant function converts a SERIALIZEDPROPERTYVALUE data type to a PROPVARIANT data type.
+
+- **Signature:** `std::uint8_t CBNT_WINAPI StgConvertPropertyToVariant(const void* pprop, std::uint16_t codePage, void* pvar, void* pma)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pprop` | `const void*` | `in` | `8/4B` | A pointer to SERIALIZEDPROPERTYVALUE . |
+| 1 | `codePage` | `std::uint16_t` | `in` | `2/2B` | A property set codepage. |
+| 2 | `pvar` | `void*` | `out` | `8/4B` | A pointer to PROPVARIANT . |
+| 3 | `pma` | `void*` | `in` | `8/4B` | A pointer to a class that implements the IMemoryAllocator abstract class. |
+
+- **Returns:** Returns TRUE is the property converted was an indirect type ( VT_STREAM or VT_STREAMED_OBJECT ); otherwise FALSE .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStgConvertPropertyToVariant(nullptr, 0U, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!StgConvertVariantToProperty`
+
+**Kind:** `Function` | **Ordinal:** `1317` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/propidl/nf-propidl-stgconvertvarianttoproperty)
+
+The StgConvertVariantToProperty function converts a PROPVARIANT data type to a SERIALIZEDPROPERTYVALUE data type.
+
+- **Signature:** `void* CBNT_WINAPI StgConvertVariantToProperty(const void* pvar, std::uint16_t codePage, void* pprop, std::uint32_t* pcb, std::uint32_t pid, std::uint8_t fReserved, std::uint32_t* pcIndirect)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pvar` | `const void*` | `in` | `8/4B` | A pointer to PROPVARIANT . |
+| 1 | `codePage` | `std::uint16_t` | `in` | `2/2B` | A property set codepage. |
+| 2 | `pprop` | `void*` | `out, opt` | `8/4B` | Optional. A pointer to SERIALIZEDPROPERTYVALUE . |
+| 3 | `pcb` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to the remaining stream length, updated to the actual property size on return. |
+| 4 | `pid` | `std::uint32_t` | `in` | `4/4B` | The propid (used if indirect). |
+| 5 | `fReserved` | `std::uint8_t` | `in` | `1/1B` | Reserver. The value must be FALSE . |
+| 6 | `pcIndirect` | `std::uint32_t*` | `inout, opt` | `8/4B` | Optional. A pointer to the indirect property count. |
+
+- **Returns:** Returns a pointer to SERIALIZEDPROPERTYVALUE .
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`
+```cpp
+std::uint32_t pcbVal{};
+std::uint32_t pcIndirectVal{};
+const auto res = CbNt::Layers::Ole32::InvokeStgConvertVariantToProperty(nullptr, 0U, nullptr, &pcbVal, 0U, 0U, &pcIndirectVal);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!StgCreateDocfile`
+
+**Kind:** `Function` | **Ordinal:** `1318` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgcreatedocfile)
+
+The StgCreateDocfile function creates a new compound file storage object using the COM-provided compound file implementation for the IStorage interface.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgCreateDocfile(const wchar_t* pwcsName, std::uint32_t grfMode, std::uint32_t reserved, void** ppstgOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwcsName` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string name for the compound file being created. It is passed uninterpreted to the file system. This can be a relative name or NULL . If NULL , a temporary compound file is allocated with a unique name. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Specifies the access mode to use when opening the new storage object. For more information, see STGM Constants . |
+| 2 | `reserved` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use; must be zero. |
+| 3 | `ppstgOpen` | `void**` | `out` | `8/4B` | A pointer to the location of the IStorage pointer to the new storage object. |
+
+- **Returns:** StgCreateDocfile can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppstgOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgCreateDocfile(L"", 0U, 0U, &ppstgOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgCreateDocfileOnILockBytes`
+
+**Kind:** `Function` | **Ordinal:** `1319` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgcreatedocfileonilockbytes)
+
+The StgCreateDocfileOnILockBytes function creates and opens a new compound file storage object on top of a byte-array object provided by the caller. The storage object supports the COM-provided, compound-file implementation for the IStorage interface.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgCreateDocfileOnILockBytes(void* plkbyt, std::uint32_t grfMode, std::uint32_t reserved, void** ppstgOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `plkbyt` | `void*` | `in` | `8/4B` | A pointer to the ILockBytes interface on the underlying byte-array object on which to create a compound file. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Specifies the access mode to use when opening the new compound file. For more information, see STGM Constants and the Remarks section below. |
+| 2 | `reserved` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use; must be zero. |
+| 3 | `ppstgOpen` | `void**` | `out` | `8/4B` | A pointer to the location of the IStorage pointer on the new storage object. |
+
+- **Returns:** The StgCreateDocfileOnILockBytes function can also return any file system errors, or system errors wrapped in an HRESULT , or ILockBytes interface error return values. For more information, see Error Handling Strategies and Handling Unknown Errors .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppstgOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgCreateDocfileOnILockBytes(nullptr, 0U, 0U, &ppstgOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgCreatePropSetStg`
+
+**Kind:** `Function` | **Ordinal:** `1320` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgcreatepropsetstg)
+
+The StgCreatePropSetStg function creates a property set storage object from a specified storage object. The property set storage object supplies the system-provided, stand-alone implementation of the IPropertySetStorage interface.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgCreatePropSetStg(void* pStorage, std::uint32_t dwReserved, void** ppPropSetStg)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStorage` | `void*` | `in` | `8/4B` | A pointer to the storage object that contains or will contain one or more property sets. |
+| 1 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use; must be zero. |
+| 2 | `ppPropSetStg` | `void**` | `out` | `8/4B` | A pointer to IPropertySetStorage * pointer variable that receives the interface pointer to the property-set storage object. |
+
+- **Returns:** This function supports the standard return value E_INVALIDARG as well as the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+```cpp
+void* ppPropSetStgOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgCreatePropSetStg(nullptr, 0U, &ppPropSetStgOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgCreatePropStg`
+
+**Kind:** `Function` | **Ordinal:** `1321` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgcreatepropstg)
+
+The StgCreatePropStg function creates and opens a property set in a specified storage or stream object. The property set supplies the system-provided, stand-alone implementation of the IPropertyStorage interface.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgCreatePropStg(void* pUnk, const void* fmtid, const void* pclsid, std::uint32_t grfFlags, std::uint32_t dwReserved, void** ppPropStg)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnk` | `void*` | `in` | `8/4B` | A pointer to the IUnknown interface on the storage or stream object that stores the new property set. |
+| 1 | `fmtid` | `const void*` | `in` | `8/4B` | The FMTID of the property set to be created. |
+| 2 | `pclsid` | `const void*` | `in` | `8/4B` | A Pointer to the initial CLSID for this property set. May be NULL , in which case pclsid is set to all zeroes. |
+| 3 | `grfFlags` | `std::uint32_t` | `in` | `4/4B` | The values from PROPSETFLAG Constants that determine how the property set is created and opened. |
+| 4 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | Reserved; must be zero. |
+| 5 | `ppPropStg` | `void**` | `out` | `8/4B` | The address of an IPropertyStorage * pointer variable that receives the interface pointer to the new property set. |
+
+- **Returns:** This function supports the standard return values E_INVALIDARG and E_UNEXPECTED, in addition to the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`
+```cpp
+void* ppPropStgOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgCreatePropStg(nullptr, nullptr, nullptr, 0U, 0U, &ppPropStgOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgCreateStorageEx`
+
+**Kind:** `Function` | **Ordinal:** `1322` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgcreatestorageex)
+
+The StgCreateStorageEx function creates a new storage object using a provided implementation for the IStorage or IPropertySetStorage interfaces.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgCreateStorageEx(const wchar_t* pwcsName, std::uint32_t grfMode, std::uint32_t stgfmt, std::uint32_t grfAttrs, void* pStgOptions, void* pSecurityDescriptor, const void* riid, void** ppObjectOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwcsName` | `const wchar_t*` | `in` | `8/4B` | A pointer to the path of the file to create. It is passed uninterpreted to the file system. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | A value that specifies the access mode to use when opening the new storage object. |
+| 2 | `stgfmt` | `std::uint32_t` | `in` | `4/4B` | A value that specifies the storage file format. For more information, see the STGFMT enumeration. |
+| 3 | `grfAttrs` | `std::uint32_t` | `in` | `4/4B` | A value that depends on the value of the stgfmt parameter. |
+| 4 | `pStgOptions` | `void*` | `in` | `8/4B` | The pStgOptions parameter is valid only if the stgfmt parameter is set to STGFMT_DOCFILE. |
+| 5 | `pSecurityDescriptor` | `void*` | `in` | `8/4B` | Enables the ACLs to be set when the file is created. If not NULL , needs to be a pointer to the SECURITY_ATTRIBUTES structure. |
+| 6 | `riid` | `const void*` | `in` | `8/4B` | A value that specifies the interface identifier (IID) of the interface pointer to return. This IID may be for the IStorage interface or the IPropertySetStorage interface. |
+| 7 | `ppObjectOpen` | `void**` | `out` | `8/4B` | A pointer to an interface pointer variable that receives a pointer for an interface on the new storage object; contains NULL if operation failed. |
+
+- **Returns:** This function can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppObjectOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgCreateStorageEx(L"", 0U, 0U, 0U, nullptr, nullptr, nullptr, &ppObjectOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgGetIFillLockBytesOnFile`
+
+**Kind:** `Function` | **Ordinal:** `1323` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-stggetifilllockbytesonfile)
+
+[The StgGetIFillLockBytesOnFile function is obsolete. The following information is provided to support versions of Windows prior to Windows 2000.] The StgGetIFillLockBytesOnFile function opens a wrapper object on a temporary file.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgGetIFillLockBytesOnFile(const wchar_t* pwcsName, void** ppflb)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwcsName` | `const wchar_t*` | `in` | `8/4B` | A pointer to the null-terminated unicode string name of the file for which a wrapper object is created. |
+| 1 | `ppflb` | `void**` | `out` | `8/4B` | A pointer to IFillLockBytes * pointer variable that receives the interface pointer to the new byte array wrapper object. |
+
+- **Returns:** This function supports the standard return values E_OUTOFMEMORY, E_UNEXPECTED, E_INVALIDARG, and E_FAIL, in addition to the following: The StgGetIFillLockBytesOnFile function can also return any file system errors.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_INVALIDARG`, `E_FAIL`
+```cpp
+void* ppflbOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgGetIFillLockBytesOnFile(L"", &ppflbOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgGetIFillLockBytesOnILockBytes`
+
+**Kind:** `Function` | **Ordinal:** `1324` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-stggetifilllockbytesonilockbytes)
+
+[The StgGetIFillLockBytesOnILockBytes function is obsolete and the following information is provided for versions of Windows prior to Windows 2000.] Creates a new wrapper object on a byte array object provided by the caller.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgGetIFillLockBytesOnILockBytes(void* pilb, void** ppflb)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pilb` | `void*` | `in` | `8/4B` | Pointer to an existing byte array object. |
+| 1 | `ppflb` | `void**` | `out` | `8/4B` | Pointer to IFillLockBytes pointer variable that receives the interface pointer to the new byte array wrapper object. |
+
+- **Returns:** This function supports the standard return values E_UNEXPECTED and E_FAIL, as well as the following:
+- **Possible Error / Status Codes:** `E_UNEXPECTED`, `E_FAIL`
+```cpp
+void* ppflbOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgGetIFillLockBytesOnILockBytes(nullptr, &ppflbOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgIsStorageFile`
+
+**Kind:** `Function` | **Ordinal:** `1325` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgisstoragefile)
+
+The StgIsStorageFile function indicates whether a particular disk file contains a storage object.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgIsStorageFile(const wchar_t* pwcsName)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwcsName` | `const wchar_t*` | `in` | `8/4B` | Pointer to the null-terminated Unicode string name of the disk file to be examined. The pwcsName parameter is passed uninterpreted to the underlying file system. |
+
+- **Returns:** StgIsStorageFile function can also return any file system errors or system errors wrapped in an HRESULT . See Error Handling Strategies and Handling Unknown Errors
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStgIsStorageFile(L"");
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgIsStorageILockBytes`
+
+**Kind:** `Function` | **Ordinal:** `1326` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgisstorageilockbytes)
+
+The StgIsStorageILockBytes function indicates whether the specified byte array contains a storage object.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgIsStorageILockBytes(void* plkbyt)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `plkbyt` | `void*` | `in` | `8/4B` | ILockBytes pointer to the byte array to be examined. |
+
+- **Returns:** This function can also return any file system errors, or system errors wrapped in an HRESULT , or ILockBytes interface error return values. See Error Handling Strategies and Handling Unknown Errors
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStgIsStorageILockBytes(nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgOpenAsyncDocfileOnIFillLockBytes`
+
+**Kind:** `Function` | **Ordinal:** `1327` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/objbase/nf-objbase-stgopenasyncdocfileonifilllockbytes)
+
+[The StgOpenAsyncDocfileOnIFillLockBytes function is obsolete. The following information is provided to support versions of Windows prior to Windows 2000.] The StgOpenAsyncDocfileOnIFillLockBytes opens an existing root asynchronous storage object on a byte-array wrapper object provided by the caller.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgOpenAsyncDocfileOnIFillLockBytes(void* pflb, std::uint32_t grfMode, std::uint32_t asyncFlags, void** ppstgOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pflb` | `void*` | `in` | `8/4B` | A IFillLockBytes pointer to the byte-array wrapper object that contains the storage object to be opened. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | A value that specifies the access mode to use to open the storage object. The most common access mode, taken from STGM Constants , is STGM_READ. |
+| 2 | `asyncFlags` | `std::uint32_t` | `in` | `4/4B` | A value that indicates whether a connection point on a storage is inherited by its substorages and streams. ASYNC_MODE_COMPATIBILITY indicates that the connection point is inherited; ASYNC_MODE_DEFAULT indicates that the connection point is not inherited. |
+| 3 | `ppstgOpen` | `void**` | `out` | `8/4B` | A pointer to IStorage * pointer variable that receives the interface pointer to the root asynchronous storage object. |
+
+- **Returns:** This function supports the standard return values E_OUTOFMEMORY, E_UNEXPECTED, E_INVALIDARG, and E_FAIL, as well as the following:
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `E_UNEXPECTED`, `E_INVALIDARG`, `E_FAIL`
+```cpp
+void* ppstgOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgOpenAsyncDocfileOnIFillLockBytes(nullptr, 0U, 0U, &ppstgOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgOpenPropStg`
+
+**Kind:** `Function` | **Ordinal:** `1328` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgopenpropstg)
+
+The StgOpenPropStg function opens a specified property set in a specified storage or stream object. The property set supplies the system-provided, stand-alone implementation of the IPropertyStorage interface.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgOpenPropStg(void* pUnk, const void* fmtid, std::uint32_t grfFlags, std::uint32_t dwReserved, void** ppPropStg)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pUnk` | `void*` | `in` | `8/4B` | The interface pointer for IUnknown interface on the storage or stream object that contains the requested property set object. |
+| 1 | `fmtid` | `const void*` | `in` | `8/4B` | The FMTID of the property set to be opened. |
+| 2 | `grfFlags` | `std::uint32_t` | `in` | `4/4B` | The values from PROPSETFLAG Constants . |
+| 3 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | Reserved for future use; must be zero. |
+| 4 | `ppPropStg` | `void**` | `out` | `8/4B` | A pointer to an IPropertyStorage * pointer variable that receives the interface pointer to the requested property set. |
+
+- **Returns:** This function supports the standard return values E_INVALIDARG and E_UNEXPECTED, in addition to the following:
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_UNEXPECTED`
+```cpp
+void* ppPropStgOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgOpenPropStg(nullptr, nullptr, 0U, 0U, &ppPropStgOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgOpenStorage`
+
+**Kind:** `Function` | **Ordinal:** `1329` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgopenstorage)
+
+The StgOpenStorage function opens an existing root storage object in the file system.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgOpenStorage(const wchar_t* pwcsName, void* pstgPriority, std::uint32_t grfMode, const wchar_t* const* snbExclude, std::uint32_t reserved, void** ppstgOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwcsName` | `const wchar_t*` | `in` | `8/4B` | A pointer to the path of the null -terminated Unicode string file that contains the storage object to open. This parameter is ignored if the pstgPriority parameter is not NULL . |
+| 1 | `pstgPriority` | `void*` | `in` | `8/4B` | A pointer to the IStorage interface that should be NULL . If not NULL , this parameter is used as described below in the Remarks section. |
+| 2 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Specifies the access mode to use to open the storage object. |
+| 3 | `snbExclude` | `const wchar_t* const*` | `in` | `8/4B` | If not NULL , pointer to a block of elements in the storage to be excluded as the storage object is opened. The exclusion occurs regardless of whether a snapshot copy happens on the open. Can be NULL . |
+| 4 | `reserved` | `std::uint32_t` | `in` | `4/4B` | Indicates reserved for future use; must be zero. |
+| 5 | `ppstgOpen` | `void**` | `out` | `8/4B` | A pointer to a IStorage * pointer variable that receives the interface pointer to the opened storage. |
+
+- **Returns:** The StgOpenStorage function can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppstgOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorage(L"", nullptr, 0U, nullptr, 0U, &ppstgOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgOpenStorageEx`
+
+**Kind:** `Function` | **Ordinal:** `1330` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgopenstorageex)
+
+The StgOpenStorageEx function opens an existing root storage object in the file system.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgOpenStorageEx(const wchar_t* pwcsName, std::uint32_t grfMode, std::uint32_t stgfmt, std::uint32_t grfAttrs, void* pStgOptions, void* pSecurityDescriptor, const void* riid, void** ppObjectOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwcsName` | `const wchar_t*` | `in` | `8/4B` | A pointer to the path of the null-terminated Unicode string file that contains the storage object. |
+| 1 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | A value that specifies the access mode to open the new storage object. For more information, see STGM Constants . |
+| 2 | `stgfmt` | `std::uint32_t` | `in` | `4/4B` | A value that specifies the storage file format. For more information, see the STGFMT enumeration. |
+| 3 | `grfAttrs` | `std::uint32_t` | `in` | `4/4B` | A value that depends upon the value of the stgfmt parameter. STGFMT_DOCFILE must be zero (0) or FILE_FLAG_NO_BUFFERING . |
+| 4 | `pStgOptions` | `void*` | `inout` | `8/4B` | A pointer to an STGOPTIONS structure that contains data about the storage object opened. |
+| 5 | `pSecurityDescriptor` | `void*` | `in` | `8/4B` | Reserved; must be zero. |
+| 6 | `riid` | `const void*` | `in` | `8/4B` | A value that specifies the GUID of the interface pointer to return. Can also be the header-specified value for IID_IStorage to obtain the IStorage interface or for IID_IPropertySetStorage to obtain the IPropertySetStorage interface. |
+| 7 | `ppObjectOpen` | `void**` | `out` | `8/4B` | The address of an interface pointer variable that receives a pointer for an interface on the storage object opened; contains NULL if operation failed. |
+
+- **Returns:** This function can also return any file system errors or system errors wrapped in an HRESULT . For more information, see Error Handling Strategies and Handling Unknown Errors .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppObjectOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorageEx(L"", 0U, 0U, 0U, nullptr, nullptr, nullptr, &ppObjectOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgOpenStorageOnHandle`
+
+**Kind:** `Function` | **Ordinal:** `1331` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Opens a handle or reference to storage on handle.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgOpenStorageOnHandle(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::uintptr_t arg4, const void* riid, void** ppObjectOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
+| 4 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
+| 5 | `ppObjectOpen` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned object open. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppObjectOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorageOnHandle(0ULL, 0ULL, 0ULL, 0ULL, nullptr, &ppObjectOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgOpenStorageOnILockBytes`
+
+**Kind:** `Function` | **Ordinal:** `1332` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgopenstorageonilockbytes)
+
+The StgOpenStorageOnILockBytes function opens an existing storage object that does not reside in a disk file, but instead has an underlying byte array provided by the caller.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgOpenStorageOnILockBytes(void* plkbyt, void* pstgPriority, std::uint32_t grfMode, const wchar_t* const* snbExclude, std::uint32_t reserved, void** ppstgOpen)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `plkbyt` | `void*` | `in` | `8/4B` | ILockBytes pointer to the underlying byte array object that contains the storage object to be opened. |
+| 1 | `pstgPriority` | `void*` | `in` | `8/4B` | A pointer to the IStorage interface that should be NULL . If not NULL , this parameter is used as described below in the Remarks section. |
+| 2 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Specifies the access mode to use to open the storage object. For more information, see STGM Constants and the Remarks section below. |
+| 3 | `snbExclude` | `const wchar_t* const*` | `in` | `8/4B` | Can be NULL . If not NULL , this parameter points to a block of elements in this storage that are to be excluded as the storage object is opened. This exclusion occurs independently of whether a snapshot copy happens on the open. |
+| 4 | `reserved` | `std::uint32_t` | `in` | `4/4B` | Indicates reserved for future use; must be zero. |
+| 5 | `ppstgOpen` | `void**` | `out` | `8/4B` | Points to the location of an IStorage pointer to the opened storage on successful return. |
+
+- **Returns:** The StgOpenStorageOnILockBytes function can also return any file system errors, or system errors wrapped in an HRESULT , or ILockBytes interface error return values. See Error Handling Strategies and Handling Unknown Errors .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppstgOpenOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeStgOpenStorageOnILockBytes(nullptr, nullptr, 0U, nullptr, 0U, &ppstgOpenOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StgPropertyLengthAsVariant`
+
+**Kind:** `Function` | **Ordinal:** `1333` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/propapi/nf-propapi-stgpropertylengthasvariant)
+
+The StgPropertyLengthAsVariant function examines a SERIALIZEDPROPERTYVALUE and returns the amount of memory that this property would occupy as a PROPVARIANT .
+
+- **Signature:** `std::uint32_t CBNT_WINAPI StgPropertyLengthAsVariant(const void* pProp, std::uint32_t cbProp, std::uint16_t codePage, std::uint8_t bReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProp` | `const void*` | `in` | `8/4B` | A pointer to a SERIALIZEDPROPERTYVALUE . |
+| 1 | `cbProp` | `std::uint32_t` | `in` | `4/4B` | The size of the pProp buffer in bytes. |
+| 2 | `codePage` | `std::uint16_t` | `in` | `2/2B` | A property set code page. |
+| 3 | `bReserved` | `std::uint8_t` | `in` | `1/1B` | Reserved. Must be 0. |
+
+- **Returns:** Returns the amount of memory the property would occupy as a PROPVARIANT .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStgPropertyLengthAsVariant(nullptr, 0U, 0U, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!StgSetTimes`
+
+**Kind:** `Function` | **Ordinal:** `1334` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-stgsettimes)
+
+The StgSetTimes function sets the creation, access, and modification times of the indicated file, if supported by the underlying file system.
+
+- **Signature:** `std::int32_t CBNT_WINAPI StgSetTimes(const wchar_t* name, const void* pctime, const void* patime, const void* pmtime)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `name` | `const wchar_t*` | `in` | `8/4B` | Pointer to the name of the file to be changed. |
+| 1 | `pctime` | `const void*` | `in` | `8/4B` | Pointer to the new value for the creation time. |
+| 2 | `patime` | `const void*` | `in` | `8/4B` | Pointer to the new value for the access time. |
+| 3 | `pmtime` | `const void*` | `in` | `8/4B` | Pointer to the new value for the modification time. |
+
+- **Returns:** The StgSetTimes function can also return any file system errors or system errors wrapped in an HRESULT . See Error Handling Strategies and Handling Unknown Errors .
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStgSetTimes(L"", nullptr, nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StringFromCLSID`
+
+**Kind:** `Forwarded` | **Ordinal:** `1335` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.StringFromCLSID` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-stringfromclsid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.StringFromCLSID`. Converts a CLSID into a string of printable characters. Different CLSIDs always convert to different strings.
+
+- **Direct Callees:** `combase!StringFromCLSID`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Signature:** `std::int32_t CBNT_WINAPI StringFromCLSID(const void* rclsid, void* lplpsz)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID to be converted. |
+| 1 | `lplpsz` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`, `EINVAL`, `ERANGE`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStringFromCLSID(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StringFromGUID2`
+
+**Kind:** `Forwarded` | **Ordinal:** `1336` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.StringFromGUID2` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-stringfromguid2)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.StringFromGUID2`. Converts a globally unique identifier (GUID) into a string of printable characters.
+
+- **Direct Callees:** `combase!StringFromGUID2`
+- **Signature:** `std::int32_t CBNT_WINAPI StringFromGUID2(const void* rguid, wchar_t* lpsz, std::int32_t cchMax)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rguid` | `const void*` | `in` | `8/4B` | The GUID to be converted. |
+| 1 | `lpsz` | `wchar_t*` | `out` | `8/4B` | A pointer to a caller-allocated string variable to receive the resulting string. The string that represents rguid includes enclosing braces. |
+| 2 | `cchMax` | `std::int32_t` | `in` | `4/4B` | The number of characters available in the lpsz buffer. |
+
+- **Returns:** If the function succeeds, the return value is the number of characters in the returned string, including the null terminator. If the buffer is too small to contain the string, the return value is 0.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t lpszBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeStringFromGUID2(nullptr, lpszBuf, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!StringFromIID`
+
+**Kind:** `Forwarded` | **Ordinal:** `1337` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-l1-1-0.StringFromIID` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-stringfromiid)
+
+PE export forwarder to `api-ms-win-core-com-l1-1-0.StringFromIID`. Converts an interface identifier into a string of printable characters.
+
+- **Direct Callees:** `combase!StringFromIID`
+- **Signature:** `std::int32_t CBNT_WINAPI StringFromIID(const void* rclsid, void* lplpsz)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The interface identifier to be converted. |
+| 1 | `lplpsz` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives a pointer to the resulting string. The string that represents rclsid includes enclosing braces. |
+
+- **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
+- **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeStringFromIID(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!UpdateDCOMSettings`
+
+**Kind:** `Forwarded` | **Ordinal:** `1338` | **CC:** `stdcall` | **x86 stack:** `0B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.UpdateDCOMSettings`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.UpdateDCOMSettings`: Updates dcom settings; delegates to `combase!UpdateActivationSettings@CRpcResolver`.
+
+- **Direct Callees:** `combase!UpdateDCOMSettings`
+- **Signature:** `void CBNT_WINAPI UpdateDCOMSettings()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeUpdateDCOMSettings(); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!UpdateProcessTracing`
+
+**Kind:** `Forwarded` | **Ordinal:** `1339` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `api-ms-win-core-com-private-l1-1-1.UpdateProcessTracing`
+
+PE export forwarder to `api-ms-win-core-com-private-l1-1-1.UpdateProcessTracing`: Updates process tracing.
+
+- **Direct Callees:** `combase!UpdateProcessTracing`
+- **Signature:** `std::int32_t CBNT_WINAPI UpdateProcessTracing(std::uint32_t param1, std::int32_t param2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `param1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param1. |
+| 1 | `param2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying param2. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeUpdateProcessTracing(0U, 0);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!UtConvertDvtd16toDvtd32`
+
+**Kind:** `Function` | **Ordinal:** `1340` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `Ut Convert Dvtd16to Dvtd32`; delegates to `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!MultiByteToWideChar`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`.
+
+- **Direct Callees:** `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!MultiByteToWideChar`, `ucrtbase!memmove`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (2 across corpus):** `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`
+- **Signature:** `std::int32_t CBNT_WINAPI UtConvertDvtd16toDvtd32(std::uint16_t* arg1, std::int32_t* arg2, wchar_t* dst)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
+| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
+| 2 | `dst` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dst. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+```cpp
+std::int32_t arg2Val{};
+wchar_t dstBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeUtConvertDvtd16toDvtd32(nullptr, &arg2Val, dstBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!UtConvertDvtd32toDvtd16`
+
+**Kind:** `Function` | **Ordinal:** `1341` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `ole32.dll` routine implementing `Ut Convert Dvtd32to Dvtd16`; delegates to `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!WideCharToMultiByte`, `ucrtbase!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ole32!Convert20TargetDevice`, `ole32!UtWriteOlePresStmHeader`.
+
+- **Direct Callees:** `kernelbase!AreFileApisANSI`, `ucrtbase!memset`, `kernelbase!WideCharToMultiByte`, `ucrtbase!memmove`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (2 across corpus):** `ole32!Convert20TargetDevice`, `ole32!UtWriteOlePresStmHeader`
+- **Signature:** `std::int32_t CBNT_WINAPI UtConvertDvtd32toDvtd16(void* ptd, std::int32_t* arg2, char* dst)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ptd` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ptd storage. |
+| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
+| 2 | `dst` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for dst. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+std::int32_t arg2Val{};
+char dstBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeUtConvertDvtd32toDvtd16(nullptr, &arg2Val, dstBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!UtGetDvtd16Info`
+
+**Kind:** `Function` | **Ordinal:** `1342` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `Ut Get Dvtd16 Info`; invoked by `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`.
+
+- **Callers (2 across corpus):** `ole32!Convert10TargetDevice`, `ole32!UtReadOlePresStmHeader`
+- **Signature:** `std::int32_t CBNT_WINAPI UtGetDvtd16Info(std::uintptr_t arg1, std::uint32_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+```cpp
+std::uint32_t arg2Val{};
+const auto res = CbNt::Layers::Ole32::InvokeUtGetDvtd16Info(0ULL, &arg2Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!UtGetDvtd32Info`
+
+**Kind:** `Function` | **Ordinal:** `1343` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `ole32.dll` routine implementing `Ut Get Dvtd32 Info`; delegates to `ole32!safe_lstrlenW`; invoked by `ole32!Convert20TargetDevice`, `ole32!UtWriteOlePresStmHeader`.
+
+- **Direct Callees:** `ole32!safe_lstrlenW`
+- **Callers (2 across corpus):** `ole32!Convert20TargetDevice`, `ole32!UtWriteOlePresStmHeader`
+- **Signature:** `std::int32_t CBNT_WINAPI UtGetDvtd32Info(void* ptd, std::uint32_t* arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ptd` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ptd storage. |
+| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+```cpp
+std::uint32_t arg2Val{};
+const auto res = CbNt::Layers::Ole32::InvokeUtGetDvtd32Info(nullptr, &arg2Val);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserFree`
+
+**Kind:** `Forwarded` | **Ordinal:** `1344` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserFree`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserFree`: Internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Free`; invoked by `combase!WdtpInterfacePointer_UserFree64`.
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserFree`
+- **Signature:** `void CBNT_WINAPI WdtpInterfacePointer_UserFree(void* iUnknown)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserFree(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserFree64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1345` | **CC:** `stdcall` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserFree64`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserFree64`: Wrapper in `combase.dll` around `combase!WdtpInterfacePointer_UserFree` (internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Free`; invoked by `combase!WdtpInterfacePointer_UserFree64`).
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserFree64`
+- **Signature:** `void CBNT_WINAPI WdtpInterfacePointer_UserFree64(void* iUnknown)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserFree64(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserMarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1346` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserMarshal`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserMarshal`: Internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Marshal`; delegates to `combase!0CUserMarshalInfo`, `combase!AlignAndZeroGap`, `combase!0CBaseMarshalingStreamOnBuffer`, `combase!CoMarshalInterface`; invoked by `combase!STGMEDIUM_UserMarshal`, `oleaut32!BRECORD_UserMarshal`, `oleaut32!LPSAFEARRAY_Marshal`.
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserMarshal`
+- **Signature:** `std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserMarshal(std::uint32_t* pFlags, std::uint32_t dwDestContext, std::uint8_t* pContext, void* pUnk, void* riid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pFlags` | `std::uint32_t*` | `in` | `8/4B` | Bitmask or mode selector (`std::uint32_t*`) controlling flags behavior. |
+| 1 | `dwDestContext` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying dest context. |
+| 2 | `pContext` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing context storage. |
+| 3 | `pUnk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unk storage. |
+| 4 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+```cpp
+std::uint32_t pFlagsVal{};
+const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserMarshal(&pFlagsVal, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserMarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1347` | **CC:** `stdcall` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserMarshal64`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserMarshal64`: Internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Marshal64`; delegates to `combase!0CUserMarshalInfo`, `combase!AlignAndZeroGap`, `combase!__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_4129802552`, `combase!0CBaseMarshalingStreamOnBuffer`; invoked by `combase!STGMEDIUM_UserMarshal64`, `oleaut32!BRECORD_UserMarshal64`, `oleaut32!LPSAFEARRAY_UserMarshal64`.
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserMarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserMarshal64(void* uSER_MARSHAL_CB, std::uint32_t param2, std::uint8_t* param3, void* iUnknown, const void* gUID)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `uSER_MARSHAL_CB` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ser marshal cb storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `param3` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param3 storage. |
+| 3 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
+| 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** `E_FAIL`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `E_INVALIDARG`, `CO_E_NOT_SUPPORTED`, `STATUS_BUFFER_OVERFLOW`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserMarshal64(nullptr, 0U, nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserSize`
+
+**Kind:** `Forwarded` | **Ordinal:** `1348` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserSize`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserSize`: Internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Size`; delegates to `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!CoGetMarshalSizeMaxEx`, `rpcrt4!RpcRaiseException`; invoked by `combase!STGMEDIUM_UserSize`, `oleaut32!BRECORD_UserSize`, `oleaut32!LPSAFEARRAY_Size`.
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserSize`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WdtpInterfacePointer_UserSize(std::uintptr_t arg1, std::uint8_t dwDestCtx, std::uint32_t arg3, void* pUnk, void* riid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `dwDestCtx` | `std::uint8_t` | `in` | `1/1B` | Value parameter (`std::uint8_t`) specifying dest ctx. |
+| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+| 3 | `pUnk` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unk storage. |
+| 4 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserSize(0ULL, 0U, 0U, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserSize64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1349` | **CC:** `stdcall` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserSize64`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserSize64`: Internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Size64`; delegates to `combase!SafeIntOnOverflow@?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!$AdditionThrow@V?$SafeIntExceptionHandler@VSafeIntTransmitException`, `combase!CoGetMarshalSizeMaxEx`, `rpcrt4!RpcRaiseException`; invoked by `combase!STGMEDIUM_UserSize64`, `oleaut32!BRECORD_UserSize64`, `oleaut32!LPSAFEARRAY_UserSize64`.
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserSize64`
+- **Signature:** `std::uint32_t CBNT_WINAPI WdtpInterfacePointer_UserSize64(void* uSER_MARSHAL_CB, std::uint32_t param2, std::uint32_t param3, void* iUnknown, const void* gUID)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `uSER_MARSHAL_CB` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ser marshal cb storage. |
+| 1 | `param2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param2. |
+| 2 | `param3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying param3. |
+| 3 | `iUnknown` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing unknown storage. |
+| 4 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserSize64(nullptr, 0U, 0U, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserUnmarshal`
+
+**Kind:** `Forwarded` | **Ordinal:** `1350` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserUnmarshal`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserUnmarshal`: Internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Unmarshal`; delegates to `combase!0CUserMarshalInfo`, `combase!WdtpInterfacePointer_UserUnmarshalWorker`; invoked by `oleaut32!BRECORD_GetCbRec`, `oleaut32!BRECORD_ValidateBuffer`, `oleaut32!SafeArray_RetrieveRecordSize`.
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserUnmarshal`
+- **Signature:** `const std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserUnmarshal(void* pContext, const std::uint8_t* pBuffer, void** ppIf, void* IId)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `pBuffer` | `const std::uint8_t*` | `in` | `8/4B` | Read-only pointer (`const std::uint8_t*`) supplying buffer input data. |
+| 2 | `ppIf` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned if. |
+| 3 | `IId` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing i id storage. |
+
+- **Returns:** `const std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* ppIfOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserUnmarshal(nullptr, nullptr, &ppIfOut, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!WdtpInterfacePointer_UserUnmarshal64`
+
+**Kind:** `Forwarded` | **Ordinal:** `1351` | **CC:** `stdcall` | **Forwards to:** `COMBASE.WdtpInterfacePointer_UserUnmarshal64`
+
+PE export forwarder to `COMBASE.WdtpInterfacePointer_UserUnmarshal64`: Internal/undocumented `combase.dll` routine implementing `Wdtp Interface Pointer User Unmarshal64`; delegates to `combase!0CUserMarshalInfo`, `combase!WdtpInterfacePointer_UserUnmarshalWorker`; invoked by `oleaut32!BRECORD_GetCbRec64`, `oleaut32!BRECORD_ValidateBuffer`, `oleaut32!SafeArray_RetrieveRecordSize`.
+
+- **Direct Callees:** `combase!WdtpInterfacePointer_UserUnmarshal64`
+- **Signature:** `std::uint8_t* CBNT_WINAPI WdtpInterfacePointer_UserUnmarshal64(void* uSER_MARSHAL_CB, std::uint8_t* param2, void** iUnknown, const void* gUID)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `uSER_MARSHAL_CB` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ser marshal cb storage. |
+| 1 | `param2` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing param2 storage. |
+| 2 | `iUnknown` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned unknown. |
+| 3 | `gUID` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying g uid input data. |
+
+- **Returns:** `std::uint8_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+void* iUnknownOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeWdtpInterfacePointer_UserUnmarshal64(nullptr, nullptr, &iUnknownOut, nullptr);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `ole32!WriteClassStg`
+
+**Kind:** `Function` | **Ordinal:** `1352` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-writeclassstg)
+
+The WriteClassStg function stores the specified class identifier (CLSID) in a storage object.
+
+- **Signature:** `std::int32_t CBNT_WINAPI WriteClassStg(void* pStg, const void* rclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStg` | `void*` | `in` | `8/4B` | IStorage pointer to the storage object that gets a new CLSID. |
+| 1 | `rclsid` | `const void*` | `in` | `8/4B` | Pointer to the CLSID to be stored with the object. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeWriteClassStg(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!WriteClassStm`
+
+**Kind:** `Function` | **Ordinal:** `1353` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/coml2api/nf-coml2api-writeclassstm)
+
+The WriteClassStm function stores the specified CLSID in the stream.
+
+- **Signature:** `std::int32_t CBNT_WINAPI WriteClassStm(void* pStm, const void* rclsid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pStm` | `void*` | `in` | `8/4B` | IStream pointer to the stream into which the CLSID is to be written. |
+| 1 | `rclsid` | `const void*` | `in` | `8/4B` | Specifies the CLSID to write to the stream. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeWriteClassStm(nullptr, nullptr);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!WriteFmtUserTypeStg`
+
+**Kind:** `Function` | **Ordinal:** `1354` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ole2/nf-ole2-writefmtusertypestg)
+
+The WriteFmtUserTypeStg function writes a clipboard format and user type to the storage object.
+
+- **Direct Callees:** `ucrtbase!memset`, `ole32!IsValidInterface`, `ole32!ReadCompObjStm`, `coml2!ReadClassStg`, `combase!ProgIDFromCLSID`, `ole32!CreateStream@CStmBufWrite`, `ole32!1CompObjStmData`, `combase!CoTaskMemFree`, `ole32!ANSIStrToStm`, `ole32!WriteStringStream`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (18 across corpus):** `edgehtml!Save@CServer`, `mfc140!ConvertTo@COleClientItem`, `mfc140d!_AfxOleDoConvert`, `mfc140u!ConvertTo@COleClientItem`, `mfc140ud!_AfxOleDoConvert`, `mfc42!_AfxOleDoConvert`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteFmtUserTypeStg(void* pstg, std::uint16_t cf, wchar_t* userType)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstg` | `void*` | `in` | `8/4B` | IStorage pointer to the storage object where the information is to be written. |
+| 1 | `cf` | `std::uint16_t` | `in` | `2/2B` | Specifies the clipboard format that describes the structure of the native area of the storage object. |
+| 2 | `userType` | `wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated Unicode string that specifies the object's current user type. |
+
+- **Returns:** This function returns HRESULT.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+wchar_t userTypeBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeWriteFmtUserTypeStg(nullptr, 0U, userTypeBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!WriteOleStg`
+
+**Kind:** `Function` | **Ordinal:** `1355` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Writes ole stg; delegates to `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!WriteOleStgEx`.
+
+- **Direct Callees:** `ole32!IsValidPtrOut`, `ole32!IsValidInterface`, `ole32!WriteOleStgEx`
+- **Callers (3 across corpus):** `ole32!InitNew@CDefObject`, `ole32!Load@CDefObject`, `ole32!wCreateStgAroundNative`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteOleStg(void* pstg, void* pOleObj, std::uintptr_t arg3, void** pv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pstg` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pstg storage. |
+| 1 | `pOleObj` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ole obj storage. |
+| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 3 | `pv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned pv. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+void* pvOut = nullptr;
+const auto res = CbNt::Layers::Ole32::InvokeWriteOleStg(nullptr, nullptr, 0ULL, &pvOut);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!WriteStorageProperties`
+
+**Kind:** `Function` | **Ordinal:** `835` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Writes storage properties.
+
+- **Signature:** `std::int32_t CBNT_WINAPI WriteStorageProperties(void* storage, const void* classId, std::uint16_t format, wchar_t* userType)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `storage` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing storage storage. |
+| 1 | `classId` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying class id input data. |
+| 2 | `format` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying format. |
+| 3 | `userType` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for user type. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t userTypeBuf[64]{};
+const auto res = CbNt::Layers::Ole32::InvokeWriteStorageProperties(nullptr, nullptr, 0U, userTypeBuf);
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```
+
+### `ole32!WriteStringStream`
+
+**Kind:** `Function` | **Ordinal:** `1356` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Writes string stream; delegates to `ole32!Write@CStmBufWrite`, `ole32!safe_lstrlenW`, `ucrtbase!memmove`.
+
+- **Direct Callees:** `ole32!Write@CStmBufWrite`, `ole32!safe_lstrlenW`, `ucrtbase!memmove`
+- **Callers (1 across corpus):** `ole32!WriteFmtUserTypeStg`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteStringStream(void* arg1, const wchar_t* src)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `src` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying src. |
+
+- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::Ole32::InvokeWriteStringStream(nullptr, L"");
+if (res.has_value() && (*res >= 0)) { /* consume *res */ }
+```

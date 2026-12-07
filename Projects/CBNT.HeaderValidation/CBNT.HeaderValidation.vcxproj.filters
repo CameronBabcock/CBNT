@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6BBB9BB3-5BF2-537C-9ADD-80AC8C485B66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\GeneratedChecks">
+      <UniqueIdentifier>{4B4B8985-E5AC-5F7D-8502-C29444BE1965}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="GeneratedChecks\Validate_advapi32_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_bcrypt_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_crypt32_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_kernel32_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_kernelbase_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtAlpc_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtAlpcRtl_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtBootFirmware_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtCommon_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtCrt_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtCsr_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDbg_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDebugTrace_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtEnclave_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtEnums_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtEtw_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtExportsMisc_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtIo_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtJobSilo_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtKernelStructs_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtLdr_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtMemory_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtMisc_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtObject_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtPebTeb_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtProcess_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRegistry_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlMemory_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlMisc_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlProcess_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlSecurity_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlStrings_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlSync_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSecurity_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtStatusCodes_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtStructs_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSync_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSyscallNumbers_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSystemInfo_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtThread_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtThreadPool_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtTimePower_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtTransaction_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtWnf_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtZwAliases_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uComposition_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uDxgk_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uGdi_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uTypes_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uUser_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_WindowsNative_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_ntdll_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_ole32_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_sechost_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_ucrtbase_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_user32_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_win32u_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_CBNT_Common_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_CBNT_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_ws2_32_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

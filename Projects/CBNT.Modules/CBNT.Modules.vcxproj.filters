@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Module Interfaces"><UniqueIdentifier>{2F19D834-7B8A-45D1-9C4E-102B8A67F112}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Include\Modules\cbnt.core.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.native.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.layers.core.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.kernelbase.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.kernel32.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.user32.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.advapi32.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.sechost.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.bcrypt.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.crypt32.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.ole32.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.ucrtbase.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.ws2_32.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.layers.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+    <ClCompile Include="..\..\Include\Modules\cbnt.ixx"><Filter>Module Interfaces</Filter></ClCompile>
+  </ItemGroup>
+</Project>

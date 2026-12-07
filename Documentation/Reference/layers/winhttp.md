@@ -1,0 +1,2214 @@
+# CBNT Tier 3 `winhttp.dll` Reference (`WinHttpExports.h` — `92` exports)
+
+Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow reference for every exported symbol in `winhttp.dll` (`CbNt::Layers::WinHttp`).
+
+**Total Documented Entries:** `92` | **Build:** `10.0.26340.10032` (x64 + WoW64 x86 ABI) | **Third-Party Headers:** `0`
+
+---
+
+### `winhttp!DllCanUnloadNow`
+
+**Kind:** `Function` | **Ordinal:** `1` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-dllcanunloadnow)
+
+Determines whether the DLL that implements this function is in use. If not, the caller can unload the DLL from memory. OLE does not provide this function. DLLs that support the OLE Component Object Model (COM) should implement and export DllCanUnloadNow .
+
+- **Signature:** `std::int32_t CBNT_WINAPI DllCanUnloadNow()`
+
+- **Returns:** If the function succeeds, the return value is S_OK. Otherwise, it is S_FALSE.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeDllCanUnloadNow();
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!DllGetClassObject`
+
+**Kind:** `Function` | **Ordinal:** `2` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-dllgetclassobject)
+
+Retrieves the class object from a DLL object handler or object application. OLE does not provide this function. DLLs that support the OLE Component Object Model (COM) must implement DllGetClassObject in OLE object handlers or DLL applications.
+
+- **Signature:** `std::int32_t CBNT_WINAPI DllGetClassObject(const void* rclsid, const void* riid, void* ppv)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID that will associate the correct data and code. |
+| 1 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
+| 2 | `ppv` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
+
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeDllGetClassObject(nullptr, nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!Private1`
+
+**Kind:** `Function` | **Ordinal:** `3` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Private1`.
+
+- **Signature:** `std::int32_t CBNT_WINAPI Private1(void* session, void* context, std::uint32_t option, void* buffer, std::uint32_t bufferBytes)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `session` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `option` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying option. |
+| 3 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
+| 4 | `bufferBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer bytes. |
+
+- **Returns:** Returns `std::int32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokePrivate1(nullptr, nullptr, 0U, nullptr, 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!SvchostPushServiceGlobals`
+
+**Kind:** `Function` | **Ordinal:** `4` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Svchost Push Service Globals`.
+
+- **Signature:** `void CBNT_WINAPI SvchostPushServiceGlobals(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeSvchostPushServiceGlobals(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpAddRequestHeaders`
+
+**Kind:** `Function` | **Ordinal:** `5` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpaddrequestheaders)
+
+The WinHttpAddRequestHeaders function adds one or more HTTP request headers to the HTTP request handle.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwModifiers & 0xEFF0000`.
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WxStringCchLengthDWordW`, `ucrtbase!_o__resetstkoflw`, `kernelbase!WideCharToMultiByte`, `winhttp!HttpAddRequestHeadersA`, `ntdll!RtlFreeHeap`, `winhttp!WxEtwEndActivity`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlAllocateHeap`, `winhttp!WPP_SF_q_COUNTEDSTRINGW_dD`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (147 across corpus):** `aadauthhelper!AddRequestHeaders@WinHttpTransport`, `aadcloudap!AddRequestHeaders@WinHttpTransport`, `apmon!_AddAdditionalHeaders@HttpRestChannel@PrintCore`, `apmon!_HttpConnect@HttpRestChannel@PrintCore`, `apmon!_SetChunkedTransferEncoding@HttpRestChannel@Prin`, `appraiser!SendRequest@Utilities@Appraiser@Compat@Windows`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpAddRequestHeaders(void* hRequest, const wchar_t* pwszHeaders, std::uint32_t dwHeadersLength, std::uint32_t dwModifiers)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | A HINTERNET handle returned by a call to the WinHttpOpenRequest function. |
+| 1 | `pwszHeaders` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string variable that contains the headers to append to the request. Each header except the last must be terminated by a carriage return/line feed (CR/LF). |
+| 2 | `dwHeadersLength` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the length, in characters, of pwszHeaders . If this parameter is -1L, the function assumes that pwszHeaders is zero-terminated (ASCIIZ), and the length is computed. |
+| 3 | `dwModifiers` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the flags used to modify the semantics of this function. Can be one or more of the following flags. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpAddRequestHeaders(nullptr, L"", 0U, 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpAddRequestHeadersEx`
+
+**Kind:** `Function` | **Ordinal:** `6` | **CC:** `stdcall` | **x86 stack:** `32B`
+
+Adds request headers ex; delegates to `ucrtbase!memset`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!$WxAlloc@DVWxHeapAllocator`, `winhttp!GetUnicodeHeaderByteCounts`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+
+- **Direct Callees:** `ucrtbase!memset`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_qDII`, `winhttp!$WxAlloc@DVWxHeapAllocator`, `winhttp!GetUnicodeHeaderByteCounts`, `kernelbase!GetLastError`, `winhttp!WxStringCchLengthDWordA`, `kernelbase!WideCharToMultiByte`, `ucrtbase!memmove`, `winhttp!HttpAddRequestHeadersA`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpAddRequestHeadersEx(void* hRequest, std::uint32_t dwModifiers, std::uint64_t ullFlags, std::uint64_t ullExtra, std::uint32_t cHeaders, void* pHeaders)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing request storage. |
+| 1 | `dwModifiers` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying modifiers. |
+| 2 | `ullFlags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 3 | `ullExtra` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying extra. |
+| 4 | `cHeaders` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying c headers. |
+| 5 | `pHeaders` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing headers storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpAddRequestHeadersEx(nullptr, 0U, 0ULL, 0ULL, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpAutoProxySvcMain`
+
+**Kind:** `Function` | **Ordinal:** `7` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Auto Proxy Svc Main`; delegates to `kernelbase!WerSetFlags`, `sechost!RegisterServiceCtrlHandlerExW`, `kernelbase!GetLastError`, `sechost!GetServiceDirectory`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+
+- **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`; Checks flag/bitmask branch(es): `kSimd_WinHttpAutoProxySvcMain_CCD0 & 0x10`.
+- **Synchronization / Locks:** `Event / Wait`
+- **Direct Callees:** `winhttp!WPP_SF_`, `kernelbase!WerSetFlags`, `sechost!RegisterServiceCtrlHandlerExW`, `kernelbase!GetLastError`, `sechost!GetServiceDirectory`, `winhttp!WPP_SF_d`, `winhttp!WxCreateDirectory`, `winhttp!WPP_SF_Sd`, `kernelbase!CreateEventA`, `winhttp!WinHttpInitializeEtw`
+- **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
+- **Signature:** `void CBNT_WINAPI WinHttpAutoProxySvcMain(std::uint32_t argCount, wchar_t** argValues)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `argCount` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of arg count. |
+| 1 | `argValues` | `wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`wchar_t**`) that receives the returned arg values. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `S_OK`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_SERVICE_NOT_IN_EXE`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_BAD_IMPERSONATION_LEVEL`, `STATUS_OBJECT_NAME_INVALID`
+```cpp
+    wchar_t* argValuesOut = nullptr;
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpAutoProxySvcMain(0U, &argValuesOut); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpCheckPlatform`
+
+**Kind:** `Function` | **Ordinal:** `8` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpcheckplatform)
+
+The WinHttpCheckPlatform function determines whether the current platform is supported by this version of Microsoft Windows HTTP Services (WinHTTP).
+
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpCheckPlatform()`
+
+- **Returns:** The return value is TRUE if the platform is supported by Microsoft Windows HTTP Services (WinHTTP), or FALSE otherwise.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCheckPlatform();
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCloseHandle`
+
+**Kind:** `Function` | **Ordinal:** `9` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpclosehandle)
+
+The WinHttpCloseHandle function closes a single HINTERNET handle (see HINTERNET Handles in WinHTTP).
+
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `winhttp!IsValid@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`, `winhttp!_InternetCloseHandle`, `ntdll!RtlSetLastWin32Error`, `winhttp!WxEtwGetActivityId`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_q`, `winhttp!WPP_SF_qq`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (509 across corpus):** `aadauthhelper!1WinHttpTransport`, `aadauthhelper!Close@WinHttpHandle`, `aadcloudap!1WinHttpTransport`, `aadcloudap!Close@HttpWebSession`, `aadcloudap!Close@WinHttpHandle`, `apmon!Destroy@HInternetRAII@HttpHelper`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpCloseHandle(void* hInternet)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInternet` | `void*` | `in` | `8/4B` | A valid HINTERNET handle (see HINTERNET Handles in WinHTTP) to be closed. |
+
+- **Returns:** TRUE if the handle is successfully closed, otherwise FALSE. To get extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_SHUTDOWN`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCloseHandle(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnect`
+
+**Kind:** `Function` | **Ordinal:** `10` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpconnect)
+
+The WinHttpConnect function specifies the initial target server of an HTTP request and returns an HINTERNET connection handle to an HTTP session for that initial target.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!IsHostLiteralOrLocalHostW`, `kernelbase!IdnToAscii`, `kernelbase!GetLastError`, `winhttp!WPP_SF_d`, `winhttp!WinHttpConnectInternal`, `ntdll!EtwEventActivityIdControl`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_q`
+- **Syscall Reach:** `NtGetNlsSectionPtr`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
+- **Callers (160 across corpus):** `aadauthhelper!Connect@WinHttpTransport`, `aadauthhelper!Initialize@WinHttpConnection`, `aadcloudap!Connect@WinHttpTransport`, `aadcloudap!Initialize@WinHttpConnection`, `apmon!GetResourceFromURL@HttpHelper`, `apmon!_HttpConnect@HttpRestChannel@PrintCore`
+- **Signature:** `void* CBNT_WINAPI WinHttpConnect(void* hSession, const wchar_t* pswzServerName, std::uint16_t nServerPort, std::uint32_t dwReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Valid HINTERNET WinHTTP session handle returned by a previous call to WinHttpOpen . |
+| 1 | `pswzServerName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null -terminated string that contains the host name of an HTTP server. |
+| 2 | `nServerPort` | `std::uint16_t` | `in` | `2/2B` | Unsigned integer that specifies the TCP/IP port on the server to which a connection is made. This parameter can be any valid TCP/IP port number, or one of the following values. |
+| 3 | `dwReserved` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved and must be 0. |
+
+- **Returns:** Returns a valid connection handle to the HTTP session if the connection is successful, or NULL otherwise. To retrieve extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_NAME`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IDN_NORMALIZATION`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_UNICODE_TRANSLATION`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnect(nullptr, L"", 0U, 0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionDeletePolicyEntries`
+
+**Kind:** `Function` | **Ordinal:** `11` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Delete Policy Entries`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!ConnectionDeletePolicyEntriesInternal`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`; invoked by `wcmsvc!sub_1800D15A4`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qD`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!ConnectionDeletePolicyEntriesInternal`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!GetAutoproxyBinding`, `winhttp!CheckAutoProxyServiceIsRunning`, `winhttp!ClientConnectionDeletePolicyEntries`, `winhttp!HandleRpcException`, `winhttp!Dereference@HANDLE_OBJECT`
+- **Callers (1 across corpus):** `wcmsvc!sub_1800D15A4`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionDeletePolicyEntries(void* hSession, std::uint32_t policyEntryTag)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `policyEntryTag` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying policy entry tag. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionDeletePolicyEntries(nullptr, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionDeletePolicyEntriesByAppSid`
+
+**Kind:** `Function` | **Ordinal:** `12` | **CC:** `stdcall` | **Min Build:** `26340`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Delete Policy Entries By App Sid`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WxIsSidBufferParamsValid`, `winhttp!ConnectionDeletePolicyEntriesInternal`, `winhttp!WxEtwEndActivity`; invoked by `processmodel!RemoveProxyPolicies@SandboxConnectionManager`.
+
+- **Direct Callees:** `winhttp!WPP_SF_q_sid_`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WxIsSidBufferParamsValid`, `winhttp!ConnectionDeletePolicyEntriesInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`
+- **Callers (1 across corpus):** `processmodel!RemoveProxyPolicies@SandboxConnectionManager`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionDeletePolicyEntriesByAppSid(void* hSession, std::uint32_t cbAppSid, std::uint8_t* pbAppSid)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `cbAppSid` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of app sid. |
+| 2 | `pbAppSid` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pb app sid storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionDeletePolicyEntriesByAppSid(nullptr, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionDeleteProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `13` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Delete Proxy Info`; delegates to `winhttp!WinHttpConnectionDeleteProxyInfoInternal`, `winhttp!WxReportSwallowedFatalException`; invoked by `cspproxy!sub_1800040E8`, `networkmobilesettings!_ClearProxyConfig@CEthernetProxyConfig@DataModel`, `processmodel!RemoveProxyPolicies@SandboxConnectionManager`.
+
+- **Direct Callees:** `winhttp!WinHttpConnectionDeleteProxyInfoInternal`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (7 across corpus):** `cspproxy!sub_1800040E8`, `networkmobilesettings!_ClearProxyConfig@CEthernetProxyConfig@DataModel`, `processmodel!RemoveProxyPolicies@SandboxConnectionManager`, `wcmsvc!sub_1800CAF60`, `wificonfigsp!DeleteValue@CWiFiCspNode`, `wificonfigsp!SetValue@CWiFiCspNode`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionDeleteProxyInfo(const wchar_t* pwszConnectionName, std::uint32_t type)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionDeleteProxyInfo(L"", 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionFreeNameList`
+
+**Kind:** `Function` | **Ordinal:** `14` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Free Name List`; delegates to `dnsapi!DnsConnectionFreeNameList`, `winhttp!WxReportSwallowedFatalException`; invoked by `cspproxy!sub_1800043E0`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionFreeNameList`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `cspproxy!sub_1800043E0`
+- **Signature:** `void CBNT_WINAPI WinHttpConnectionFreeNameList(void* pNameList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pNameList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing name list storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionFreeNameList(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpConnectionFreeProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `15` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Free Proxy Info`; delegates to `dnsapi!DnsConnectionFreeProxyInfo`, `winhttp!WxReportSwallowedFatalException`; invoked by `mbaeapi!GetProxy@CWwanTranslator`, `mbaeapi!wil::details::ScopeExitFn<`CWwanTranslator::GetP`, `ncsi!DetectConnectionProxy@NCSI_INTERFACE_ATTRIBUTES`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionFreeProxyInfo`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (12 across corpus):** `mbaeapi!GetProxy@CWwanTranslator`, `mbaeapi!wil::details::ScopeExitFn<`CWwanTranslator::GetP`, `ncsi!DetectConnectionProxy@NCSI_INTERFACE_ATTRIBUTES`, `networkmobilesettings!_LoadAutomaticConfig@CEthernetProxyConfig@DataMo`, `networkmobilesettings!_LoadAutomaticConfig@CWiFiProfileProxyConfig@Dat`, `networkmobilesettings!_LoadManualConfig@CEthernetProxyConfig@DataModel`
+- **Signature:** `void CBNT_WINAPI WinHttpConnectionFreeProxyInfo(void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionFreeProxyInfo(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpConnectionFreeProxyList`
+
+**Kind:** `Function` | **Ordinal:** `16` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Free Proxy List`; delegates to `dnsapi!DnsConnectionFreeProxyList`, `winhttp!WxReportSwallowedFatalException`; invoked by `cspproxy!sub_1800043E0`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionFreeProxyList`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `cspproxy!sub_1800043E0`
+- **Signature:** `void CBNT_WINAPI WinHttpConnectionFreeProxyList(void* pProxyList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionFreeProxyList(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpConnectionGetNameList`
+
+**Kind:** `Function` | **Ordinal:** `17` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Get Name List`; delegates to `dnsapi!DnsConnectionGetNameList`, `winhttp!WxReportSwallowedFatalException`; invoked by `cspproxy!sub_1800043E0`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionGetNameList`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `cspproxy!sub_1800043E0`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionGetNameList(void* pNameList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pNameList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing name list storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionGetNameList(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionGetProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `18` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Get Proxy Info`; delegates to `dnsapi!DnsConnectionGetProxyInfo`, `winhttp!WxReportSwallowedFatalException`; invoked by `mbaeapi!GetProxy@CWwanTranslator`, `ncsi!DetectConnectionProxy@NCSI_INTERFACE_ATTRIBUTES`, `networkmobilesettings!_LoadAutomaticConfig@CEthernetProxyConfig@DataMo`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionGetProxyInfo`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (11 across corpus):** `mbaeapi!GetProxy@CWwanTranslator`, `ncsi!DetectConnectionProxy@NCSI_INTERFACE_ATTRIBUTES`, `networkmobilesettings!_LoadAutomaticConfig@CEthernetProxyConfig@DataMo`, `networkmobilesettings!_LoadAutomaticConfig@CWiFiProfileProxyConfig@Dat`, `networkmobilesettings!_LoadManualConfig@CEthernetProxyConfig@DataModel`, `networkmobilesettings!_LoadManualConfig@CWiFiProfileProxyConfig@DataMo`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionGetProxyInfo(const wchar_t* pwszConnectionName, std::uint32_t type, void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+| 2 | `pProxyInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing proxy info storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionGetProxyInfo(L"", 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionGetProxyList`
+
+**Kind:** `Function` | **Ordinal:** `19` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Get Proxy List`; delegates to `dnsapi!DnsConnectionGetProxyList`, `winhttp!WxReportSwallowedFatalException`; invoked by `cspproxy!sub_1800043E0`.
+
+- **Direct Callees:** `dnsapi!DnsConnectionGetProxyList`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `cspproxy!sub_1800043E0`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionGetProxyList(const wchar_t* pwszConnectionName, void* pProxyList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `pProxyList` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy list storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionGetProxyList(L"", nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionOnlyConvert`
+
+**Kind:** `Function` | **Ordinal:** `20` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Only Convert`; delegates to `winhttp!WinHttpConnectionOnlyConvertInternal`, `winhttp!WxReportSwallowedFatalException`; invoked by `dnsapi!DotHandleCompleteUpgradeCallback`.
+
+- **Direct Callees:** `winhttp!WinHttpConnectionOnlyConvertInternal`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `dnsapi!DotHandleCompleteUpgradeCallback`
+- **Signature:** `void* CBNT_WINAPI WinHttpConnectionOnlyConvert(void* arg1, std::uintptr_t arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+
+- **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionOnlyConvert(nullptr, 0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionOnlyReceive`
+
+**Kind:** `Function` | **Ordinal:** `21` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Only Receive`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpConnectionOnlyReceiveInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`; invoked by `dnsapi!DotConnectionPostReceiveImpl`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpConnectionOnlyReceiveInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WPP_SF_qdi`, `winhttp!WPP_SF_d`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `dnsapi!DotConnectionPostReceiveImpl`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionOnlyReceive(void* connection, void* buffer, std::uint32_t bufferBytes, std::uint32_t* bytesRead, std::uint64_t flags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `connection` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing connection storage. |
+| 1 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
+| 2 | `bufferBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer bytes. |
+| 3 | `bytesRead` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving bytes read on output. |
+| 4 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t bytesReadVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionOnlyReceive(nullptr, nullptr, 0U, &bytesReadVal, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionOnlySend`
+
+**Kind:** `Function` | **Ordinal:** `22` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Only Send`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpConnectionOnlySendInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`; invoked by `dnsapi!DotConnectionSendQueryImpl`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_qdi`, `winhttp!WinHttpConnectionOnlySendInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `dnsapi!DotConnectionSendQueryImpl`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionOnlySend(void* connection, const void* buffer, std::uint32_t bufferBytes, std::uint64_t flags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `connection` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing connection storage. |
+| 1 | `buffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buffer input data. |
+| 2 | `bufferBytes` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer bytes. |
+| 3 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionOnlySend(nullptr, nullptr, 0U, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionSetPolicyEntries`
+
+**Kind:** `Function` | **Ordinal:** `23` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Set Policy Entries`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WxIsSidBufferParamsValid`, `winhttp!ConnectionSetPolicyEntriesInternal`, `winhttp!MapHandleToAddress`; invoked by `processmodel!ApplyProxyConfiguration`, `wcmsvc!sub_1800D15A4`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qDq`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_`, `winhttp!WxIsSidBufferParamsValid`, `winhttp!ConnectionSetPolicyEntriesInternal`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!GetAutoproxyBinding`, `winhttp!CheckAutoProxyServiceIsRunning`, `winhttp!ClientConnectionSetPolicyEntries`
+- **Callers (2 across corpus):** `processmodel!ApplyProxyConfiguration`, `wcmsvc!sub_1800D15A4`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionSetPolicyEntries(void* hSession, std::uint32_t policyEntryTag, void* pPolicyEntryList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `policyEntryTag` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying policy entry tag. |
+| 2 | `pPolicyEntryList` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing policy entry list storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionSetPolicyEntries(nullptr, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionSetProxyInfo`
+
+**Kind:** `Function` | **Ordinal:** `24` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Set Proxy Info`; delegates to `winhttp!WinHttpConnectionSetProxyInfoInternal`, `winhttp!WxReportSwallowedFatalException`; invoked by `cspproxy!sub_1800040E8`, `networkmobilesettings!_ApplyProxyInfo@CEthernetProxyConfig@DataModel@S`, `processmodel!ApplyProxyConfiguration`.
+
+- **Direct Callees:** `winhttp!WinHttpConnectionSetProxyInfoInternal`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (5 across corpus):** `cspproxy!sub_1800040E8`, `networkmobilesettings!_ApplyProxyInfo@CEthernetProxyConfig@DataModel@S`, `processmodel!ApplyProxyConfiguration`, `wcmsvc!sub_1800CAF90`, `wificonfigsp!SetValue@CWiFiCspNode`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionSetProxyInfo(const wchar_t* pwszConnectionName, std::uint32_t type, const void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz connection name. |
+| 1 | `type` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying type. |
+| 2 | `pProxyInfo` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying proxy info input data. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionSetProxyInfo(L"", 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpConnectionUpdateIfIndexTable`
+
+**Kind:** `Function` | **Ordinal:** `25` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Connection Update If Index Table`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!MapHandleToAddress`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!CheckAutoProxyServiceIsRunning`; invoked by `wcmsvc!sub_18001DD84`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!MapHandleToAddress`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!CheckAutoProxyServiceIsRunning`, `rpcrt4!NdrClientCall3`, `winhttp!HandleRpcException`, `winhttp!WxEtwEndActivity`, `winhttp!WPP_SF_qq`, `winhttp!Dereference@HANDLE_OBJECT`, `winhttp!WPP_SF_d`
+- **Callers (1 across corpus):** `wcmsvc!sub_18001DD84`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpConnectionUpdateIfIndexTable(void* hSession, void* pConnectionIfIndexEntries)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `pConnectionIfIndexEntries` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing connection if index entries storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpConnectionUpdateIfIndexTable(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCrackUrl`
+
+**Kind:** `Function` | **Ordinal:** `26` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpcrackurl)
+
+The WinHttpCrackUrl function separates a URL into its component parts such as host name and path.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x6FFFBFFF`, `dwFlags & 0x90000000`.
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!ScanSchemes`, `winhttp!GetUrlAddressW`, `winhttp!winHttpCrackUrlCopyResultToBuffer`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_d`, `winhttp!EtwEx_tidActivityInfo`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (200 across corpus):** `aadauthhelper!Parse@Url`, `aadauthhelper!ParseUrl`, `aadcloudap!Parse@Url`, `aadcloudap!ParseUrl`, `aadwamextension!Parse@Url`, `activesyncprovider!sub_18009AB78`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpCrackUrl(const wchar_t* pwszUrl, std::uint32_t dwUrlLength, std::uint32_t dwFlags, void* urlComponents)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszUrl` | `const wchar_t*` | `in` | `8/4B` | Pointer to a string that contains the canonical URL to separate. WinHttpCrackUrl does not check this URL for validity or correct format before attempting to crack it. |
+| 1 | `dwUrlLength` | `std::uint32_t` | `in` | `4/4B` | The length of the pwszUrl string, in characters. If dwUrlLength is set to zero, WinHttpCrackUrl assumes that the pwszUrl string is null terminated and determines the length of the pwszUrl string based on that assumption. |
+| 2 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The flags that control the operation. This parameter can be a combination of one or more of the following flags (values can be bitwise OR'd together). Or, the parameter can be 0, which performs no special operations. |
+| 3 | `urlComponents` | `void*` | `inout` | `8/4B` | Pointer to a URL_COMPONENTS structure that receives the URL components. |
+
+- **Returns:** Returns TRUE if the function succeeds, or FALSE otherwise. To get extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `E_INVALIDARG`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCrackUrl(L"", 0U, 0U, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCreateProxyList`
+
+**Kind:** `Function` | **Ordinal:** `27` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Creates proxy list; delegates to `winhttp!CreateInstance@WxProxyList`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WPP_SF_d`, `winhttp!CreateInstance@WxProxyList`, `winhttp!WPP_SF_IIq`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `wininet!GlobalDataInitialize`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpCreateProxyList(std::uint64_t flags, std::uint64_t context, void** proxyList)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 1 | `context` | `std::uint64_t` | `in, opt` | `8/8B` | Value parameter (`std::uint64_t`) specifying context. |
+| 2 | `proxyList` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned proxy list. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+void* proxyListOut = nullptr;
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateProxyList(0ULL, 0ULL, &proxyListOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCreateProxyManager`
+
+**Kind:** `Function` | **Ordinal:** `28` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Creates proxy manager; delegates to `winhttp!CreateProxyManagerResolverInstance`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!CreateProxyManagerResolverInstance`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_DqD`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (2 across corpus):** `wininet!SetProxyInfo@INTERNET_HANDLE_OBJECT`, `wininet!GlobalDataInitialize`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpCreateProxyManager(std::uintptr_t arg1, std::uintptr_t arg2, void* arg3, void** arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+void* arg4Out = nullptr;
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateProxyManager(0ULL, 0ULL, nullptr, &arg4Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCreateProxyResolver`
+
+**Kind:** `Function` | **Ordinal:** `29` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpcreateproxyresolver)
+
+The WinHttpCreateProxyResolver function creates a handle for use by WinHttpGetProxyForUrlEx .
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `IsValid & 0x1FFF0000`, `IsValid & 0x10000000`, `IsValid & 0xEFFFFFFF`.
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!Reference@HANDLE_OBJECT`, `winhttp!RMakeProxyObjectHandle`, `winhttp!Dereference@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `winhttp!WPP_SF_qq`, `winhttp!WPP_SF_qqD`, `winhttp!WPP_SF_d`, `winhttp!WX_WIN32_FROM_HR`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (8 across corpus):** `aadauthhelper!Initialize@WinHttpProxyResolver`, `aadcloudap!Initialize@WinHttpProxyResolver`, `doclient!GetProxiesForUrl`, `domiprov!GetProxiesForUrl`, `dsreg!Initialize@WinHttpProxyResolver`, `mpssvc!FwMoneisDiagOperationGetEnterpriseId`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpCreateProxyResolver(void* hSession, void* phResolver)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Valid HINTERNET WinHTTP session handle returned by a previous call to WinHttpOpen . The session handle must be opened using WINHTTP_FLAG_ASYNC . |
+| 1 | `phResolver` | `void*` | `out` | `8/4B` | A pointer to a new handle for use by WinHttpGetProxyForUrlEx . When finished or cancelling an outstanding operation, close this handle with WinHttpCloseHandle . |
+
+- **Returns:** A status code indicating the result of the operation.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `E_HANDLE`, `E_INVALIDARG`, `ERROR_MR_MID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateProxyResolver(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCreateProxyResult`
+
+**Kind:** `Function` | **Ordinal:** `30` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Creates proxy result; delegates to `winhttp!CreateStaticProxyResultInstance`, `winhttp!CreateStaticDirectResultInstance`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WPP_SF_d`, `winhttp!CreateStaticProxyResultInstance`, `winhttp!WPP_SF_DDSdl`, `winhttp!CreateStaticDirectResultInstance`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `wininet!HttpSendRequest_Start@HTTP_REQUEST_HANDLE_OBJECT`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpCreateProxyResult(std::uint32_t useProxy, std::uint32_t scheme, std::uint32_t proxyPort, const wchar_t* proxyHost, std::int32_t isDirect, void** outProxyResult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `useProxy` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying use proxy. |
+| 1 | `scheme` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying scheme. |
+| 2 | `proxyPort` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying proxy port. |
+| 3 | `proxyHost` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying proxy host. |
+| 4 | `isDirect` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying is direct. |
+| 5 | `outProxyResult` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out proxy result. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
+```cpp
+void* outProxyResultOut = nullptr;
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateProxyResult(0U, 0U, 0U, L"", 0, &outProxyResultOut);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCreateUiCompatibleProxyString`
+
+**Kind:** `Function` | **Ordinal:** `31` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Creates ui compatible proxy string; delegates to `winhttp!CreateUiCompatibleStaticProxy`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`.
+
+- **Direct Callees:** `winhttp!WPP_SF_S`, `winhttp!CreateUiCompatibleStaticProxy`, `winhttp!WPP_SF_d`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`
+- **Callers (1 across corpus):** `wininet!SetPerConnOptions`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpCreateUiCompatibleProxyString(const wchar_t* arg1, void** arg2)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+void* arg2Out = nullptr;
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateUiCompatibleProxyString(L"", &arg2Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpCreateUrl`
+
+**Kind:** `Function` | **Ordinal:** `32` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpcreateurl)
+
+The WinHttpCreateUrl function creates a URL from component parts such as the host name and path.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `hr & 0x1FFF0000`, `dwFlags & 0x2000`, `hr2 & 0x1FFF0000`.
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`, `ucrtbase!_o__wcsnicmp`, `ucrtbase!memmove`, `ntdll!RtlSetLastWin32Error`, `winhttp!3@YAXPEAX_K@Z`, `winhttp!WPP_SF_d`, `winhttp!StringCchPrintfExW`, `winhttp!WX_WIN32_FROM_HR`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (32 across corpus):** `aadauthhelper!CreateUrl@WinHttpConnection`, `aadcloudap!CreateUrl@WinHttpConnection`, `authbroker!RemovePiiFromUrl`, `dafwsd!UpdateDirectedDiscoveryURL`, `davsyncprovider!sub_18000D370`, `davsyncprovider!sub_18003D070`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpCreateUrl(void* urlComponents, std::uint32_t dwFlags, wchar_t* pwszUrl, std::uint32_t* pdwUrlLength)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `urlComponents` | `void*` | `in` | `8/4B` | Pointer to a URL_COMPONENTS structure that contains the components from which to create the URL. |
+| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that control the operation of this function. This parameter can be one of the following values. |
+| 2 | `pwszUrl` | `wchar_t*` | `out` | `8/4B` | Pointer to a character buffer that receives the URL as a wide character (Unicode) string. |
+| 3 | `pdwUrlLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer to a variable of type unsigned long integer that receives the length of the pwszUrl buffer in wide (Unicode) characters. |
+
+- **Returns:** Returns TRUE if the function succeeds, or FALSE otherwise. To get extended error data, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+wchar_t pwszUrlBuf[64]{};
+std::uint32_t pdwUrlLengthVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpCreateUrl(nullptr, 0U, pwszUrlBuf, &pdwUrlLengthVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpDetectAutoProxyConfigUrl`
+
+**Kind:** `Function` | **Ordinal:** `33` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpdetectautoproxyconfigurl)
+
+The WinHttpDetectAutoProxyConfigUrl function finds the URL for the Proxy Auto-Configuration (PAC) file. This function reports the URL of the PAC file, but it does not download the file.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwAutoDetectFlags & 0xFFFFFFFC`.
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!CreateInstance@DhcpCompletionContext`, `winhttp!InternalDetectAutoProxyUrl`, `winhttp!GlobalDataInitialize`, `ntdll!RtlSetLastWin32Error`, `winhttp!Free@WxCoTaskAllocator`, `winhttp!WxEtwEndActivity`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!Free@WxGlobalAllocator`, `winhttp!WPP_SF_dq`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (6 across corpus):** `dsreg!GetUrlsWinhttpProxyConfigMessage@DsrCmdStatusHel`, `ipnathlp!DhcpBuildReplyMessage`, `ipnathlp!V2DhcpBuildReplyMessage`, `settingshandlers_nt!GetAutoProxyConfigUrl@CWinHttpProxyInfo@?$CWinHt`, `winethc!sub_180009CF0`, `wininet!DetectAutoProxyUrl`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpDetectAutoProxyConfigUrl(std::uint32_t dwAutoDetectFlags, void* ppwstrAutoConfigUrl)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `dwAutoDetectFlags` | `std::uint32_t` | `in` | `4/4B` | A data type that specifies what protocols to use to locate the PAC file. If both the DHCP and DNS auto detect flags are set, DHCP is used first; if no PAC URL is discovered using DHCP, then DNS is used. |
+| 1 | `ppwstrAutoConfigUrl` | `void*` | `out` | `8/4B` | A data type that returns a pointer to a null-terminated Unicode string that contains the configuration URL that receives the proxy data. You must free the string pointed to by ppwszAutoConfigUrl using the GlobalFree function. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_AUTODETECTION_FAILED`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpDetectAutoProxyConfigUrl(0U, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpFreeProxyResult`
+
+**Kind:** `Function` | **Ordinal:** `34` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpfreeproxyresult)
+
+Frees the data retrieved from a previous call to WinHttpGetProxyResult .
+
+- **Direct Callees:** `winhttp!$FreeProxyResult@VWxCoTaskAllocator`, `winhttp!WPP_SF_q`, `winhttp!WPP_SF_`
+- **Callers (15 across corpus):** `aadauthhelper!1WinHttpRequest`, `aadauthhelper!BeginAutoProxySendRequest@WinHttpRequest`, `aadcloudap!1WinHttpRequest`, `aadcloudap!BeginAutoProxySendRequest@WinHttpRequest`, `doclient!IsProxyConfiguredForAutoOrStaticSettings`, `doclient!wil::details::lambda_call<`IsProxyConfiguredForA`
+- **Signature:** `void CBNT_WINAPI WinHttpFreeProxyResult(void* pProxyResult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyResult` | `void*` | `inout` | `8/4B` | A pointer to a WINHTTP_PROXY_RESULT structure retrieved from a previous call to WinHttpGetProxyResult . |
+
+- **Returns:** This function does not return a value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxyResult(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpFreeProxyResultEx`
+
+**Kind:** `Function` | **Ordinal:** `35` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases proxy result ex; delegates to `winhttp!$FreeProxyResultEx@VWxCoTaskAllocator`.
+
+- **Direct Callees:** `winhttp!$FreeProxyResultEx@VWxCoTaskAllocator`, `winhttp!WPP_SF_q`, `winhttp!WPP_SF_`
+- **Callers (1 across corpus):** `wininet!InternetGetProxyForUrlInternal`
+- **Signature:** `void CBNT_WINAPI WinHttpFreeProxyResultEx(void* pProxyResultEx)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyResultEx` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving proxy result ex on output. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxyResultEx(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpFreeProxySettings`
+
+**Kind:** `Function` | **Ordinal:** `36` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases proxy settings; delegates to `combase!CoTaskMemFree`, `winhttp!WxReportSwallowedFatalException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `winhttp!WPP_SF_q`, `winhttp!WPP_SF_`, `combase!CoTaskMemFree`, `winhttp!WxReportSwallowedFatalException`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (12 across corpus):** `networkmobilesettings!1?$unique_struct@U_WINHTTP_PROXY_SETTINGS`, `networkmobilesettings!GetGlobalProxyData@DataModel@SystemSettings`, `networkmobilesettings!`SystemSettings::DataModel::GetGlobalProxyData':`, `networkproxycsp!sub_1800033D0`, `rasapi32!RasRestoreDefaultLegacyProxySettings`, `whhelper!SetAdvProxySettings`
+- **Signature:** `void CBNT_WINAPI WinHttpFreeProxySettings(void* pWinHttpProxySettings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pWinHttpProxySettings` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing win http proxy settings storage. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxySettings(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpFreeProxySettingsEx`
+
+**Kind:** `Function` | **Ordinal:** `37` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Releases proxy settings ex; delegates to `winhttp!$FreeProxySettingsEx@U_WINHTTP_PROXY_SETTINGS_EX`, `winhttp!WX_WIN32_FROM_HR`.
+
+- **Direct Callees:** `winhttp!WPP_SF_dq`, `winhttp!$FreeProxySettingsEx@U_WINHTTP_PROXY_SETTINGS_EX`, `winhttp!WPP_SF_d`, `winhttp!WX_WIN32_FROM_HR`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpFreeProxySettingsEx(std::uint32_t proxySettingsType, void* pProxySettingsEx)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `proxySettingsType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying proxy settings type. |
+| 1 | `pProxySettingsEx` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy settings ex storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeProxySettingsEx(0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpFreeQueryConnectionGroupResult`
+
+**Kind:** `Function` | **Ordinal:** `38` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Releases query connection group result; delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `kernelbase!GetProcessHeap`, `ntdll!RtlFreeHeap`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (12 across corpus):** `winhttp!$swap_wil@Uheap_buffer@details_abi@wil`, `winhttp!1EnabledStateManager@details@wil`, `winhttp!1FeatureStateManager@details@wil`, `winhttp!1SubscriptionList@details_abi@wil`, `winhttp!1UsageIndexes@details_abi@wil`, `winhttp!4?$unique_ptr@XUprocess_heap_deleter@wil`
+- **Signature:** `void CBNT_WINAPI WinHttpFreeQueryConnectionGroupResult(void* pResult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pResult` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpFreeQueryConnectionGroupResult(nullptr); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpGetDefaultProxyConfiguration`
+
+**Kind:** `Function` | **Ordinal:** `39` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpgetdefaultproxyconfiguration)
+
+The WinHttpGetDefaultProxyConfiguration function retrieves the default WinHTTP proxy configuration from the registry.
+
+- **Direct Callees:** `winhttp!WinHttpGetDefaultProxyConfigurationInternalA`, `ntdll!RtlSetLastWin32Error`, `winhttp!GlobalDataInitialize`, `winhttp!WPP_SF_`, `winhttp!AsciiToWideChar_UsingGlobalAlloc`, `winhttp!WPP_SF_DSS`, `kernelbase!GlobalFree`, `winhttp!WPP_SF_d`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (39 across corpus):** `appraiser!SetUserProxyInfoAndGetCredentials@OneSettingsQue`, `appraiser!SetUserProxyInfoAndGetCredentials@Utilities@Appr`, `axinstsv!GetProxy@WinHttpDownload`, `dmcmnutils!sub_18004DD60`, `doclient!IsProxyConfiguredForUrl@CHttpAgent`, `domiprov!IsProxyConfiguredForUrl@CHttpAgent`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpGetDefaultProxyConfiguration(void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyInfo` | `void*` | `inout` | `8/4B` | A pointer to a variable of type WINHTTP_PROXY_INFO that receives the default proxy configuration. |
+
+- **Returns:** Returns TRUE if successful or FALSE otherwise. To retrieve a specific error message, call GetLastError . Error codes returned include the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetDefaultProxyConfiguration(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetIEProxyConfigForCurrentUser`
+
+**Kind:** `Function` | **Ordinal:** `40` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpgetieproxyconfigforcurrentuser)
+
+The WinHttpGetIEProxyConfigForCurrentUser function retrieves the Internet Explorer proxy configuration for the current user.
+
+- **Direct Callees:** `ucrtbase!memset`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!GetActiveConnectionName`, `winhttp!ReadWinInetProxySettings`, `winhttp!CleanWinInetProxyStruct`, `winhttp!WxEtwSetActivityId`, `ntdll!RtlSetLastWin32Error`, `winhttp!GlobalDataInitialize`, `winhttp!AsciiToWideChar_UsingGlobalAlloc`, `winhttp!GetIEProxyConfigForCurrentUserFromService`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (79 across corpus):** `apmon!GetResourceFromURL@HttpHelper`, `appraiser!SetUserProxyInfoAndGetCredentials@OneSettingsQue`, `appraiser!SetUserProxyInfoAndGetCredentials@Utilities@Appr`, `appvpublishing!sub_180037E4C`, `appvreporting!sub_180033D90`, `axinstsv!GetProxy@WinHttpDownload`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpGetIEProxyConfigForCurrentUser(void* pProxyConfig)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyConfig` | `void*` | `inout` | `8/4B` | A pointer, on input, to a WINHTTP_CURRENT_USER_IE_PROXY_CONFIG structure. On output, the structure contains the Internet Explorer proxy settings for the current active network connection (for example, LAN, dial-up, or VPN connection). |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_FILE_NOT_FOUND`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetIEProxyConfigForCurrentUser(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxyForUrl`
+
+**Kind:** `Function` | **Ordinal:** `41` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyforurl)
+
+The WinHttpGetProxyForUrl function retrieves the proxy data for the specified URL.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!ValidateAutoproxyOptions`, `winhttp!MapHandleToAddress`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!SetStringWStrlen@?$CStringTemplate@G`, `winhttp!OutProcGetProxyForUrl`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!DereferenceObject`, `winhttp!WxEtwSetActivityId`, `ntdll!RtlSetLastWin32Error`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (67 across corpus):** `apmon!GetResourceFromURL@HttpHelper`, `appraiser!SetUserProxyInfoAndGetCredentials@OneSettingsQue`, `appraiser!SetUserProxyInfoAndGetCredentials@Utilities@Appr`, `appvpublishing!sub_180037E4C`, `appvreporting!sub_180033D90`, `axinstsv!GetProxy@WinHttpDownload`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpGetProxyForUrl(void* hSession, const wchar_t* lpcwszUrl, void* pAutoProxyOptions, void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | The WinHTTP session handle returned by the WinHttpOpen function. |
+| 1 | `lpcwszUrl` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that contains the URL of the HTTP request that the application is preparing to send. |
+| 2 | `pAutoProxyOptions` | `void*` | `in` | `8/4B` | A pointer to a WINHTTP_AUTOPROXY_OPTIONS structure that specifies the auto-proxy options to use. |
+| 3 | `pProxyInfo` | `void*` | `out` | `8/4B` | A pointer to a WINHTTP_PROXY_INFO structure that receives the proxy setting. This structure is then applied to the request handle using the WINHTTP_OPTION_PROXY option. |
+
+- **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error data, call GetLastError . Possible error codes include the folllowing.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR`, `ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_LOGIN_FAILURE`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyForUrl(nullptr, L"", nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxyForUrlEx`
+
+**Kind:** `Function` | **Ordinal:** `42` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyforurlex)
+
+The WinHttpGetProxyForUrlEx function retrieves the proxy data for the specified URL.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!GetProxyForUrlInternalEx`, `winhttp!WxEtwEndActivity`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WPP_SF_qSq`, `winhttp!WPP_SF_d`
+- **Callers (7 across corpus):** `aadauthhelper!BeginAutoProxySendRequest@WinHttpRequest`, `aadcloudap!BeginAutoProxySendRequest@WinHttpRequest`, `doclient!GetProxiesForUrl`, `domiprov!GetProxiesForUrl`, `dsreg!BeginAutoProxySendRequest@WinHttpRequest`, `mpssvc!FwMoneisDiagOperationGetEnterpriseId`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxyForUrlEx(void* hResolver, const wchar_t* pcwszUrl, void* pAutoProxyOptions, std::uintptr_t pContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hResolver` | `void*` | `in` | `8/4B` | The WinHTTP resolver handle returned by the WinHttpCreateProxyResolver function. |
+| 1 | `pcwszUrl` | `const wchar_t*` | `in` | `8/4B` | A pointer to a null-terminated Unicode string that contains a URL for which proxy information will be determined. |
+| 2 | `pAutoProxyOptions` | `void*` | `in` | `8/4B` | A pointer to a WINHTTP_AUTOPROXY_OPTIONS structure that specifies the auto-proxy options to use. |
+| 3 | `pContext` | `std::uintptr_t` | `in` | `8/4B` | Context data that will be passed to the completion callback function. |
+
+- **Returns:** A status code indicating the result of the operation.
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR`, `ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `E_UNEXPECTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyForUrlEx(nullptr, L"", nullptr, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxyForUrlEx2`
+
+**Kind:** `Function` | **Ordinal:** `43` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Retrieves proxy for url ex2; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!GetProxyForUrlInternalEx`, `ntdll!EtwEventActivityIdControl`, `winhttp!WX_WIN32_FROM_HR`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!GetProxyForUrlInternalEx`, `ntdll!EtwEventActivityIdControl`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WPP_SF_qSqDq`, `winhttp!WPP_SF_d`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxyForUrlEx2(void* hResolver, const wchar_t* pcwszUrl, void* pAutoProxyOptions, std::uint32_t cbInterfaceSelectionContext, std::uint8_t* pInterfaceSelectionContext, std::uintptr_t pContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hResolver` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing resolver storage. |
+| 1 | `pcwszUrl` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pcwsz url. |
+| 2 | `pAutoProxyOptions` | `void*` | `in` | `8/4B` | Bitmask or mode selector (`void*`) controlling auto proxy options behavior. |
+| 3 | `cbInterfaceSelectionContext` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of interface selection context. |
+| 4 | `pInterfaceSelectionContext` | `std::uint8_t*` | `in, opt` | `8/4B` | Pointer (`std::uint8_t*`) referencing interface selection context storage. |
+| 5 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `S_OK`, `E_UNEXPECTED`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyForUrlEx2(nullptr, L"", nullptr, 0U, nullptr, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxyForUrlHvsi`
+
+**Kind:** `Function` | **Ordinal:** `44` | **CC:** `stdcall` | **x86 stack:** `36B`
+
+Retrieves proxy for url hvsi; delegates to `winhttp!WinHttpGetProxyForUrlHvsiInternal`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WinHttpGetProxyForUrlHvsiInternal`, `winhttp!WxReportSwallowedFatalException`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxyForUrlHvsi(void* arg1, std::uint16_t* arg2, void* arg3, void* arg4, std::uint32_t arg5, std::uint8_t* arg6, std::int32_t* arg7, void* arg8, void** arg9)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 4 | `arg5` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg5. |
+| 5 | `arg6` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg6 storage. |
+| 6 | `arg7` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg7 storage. |
+| 7 | `arg8` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg8 storage. |
+| 8 | `arg9` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg9. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::int32_t arg7Val{};
+void* arg9Out = nullptr;
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyForUrlHvsi(nullptr, nullptr, nullptr, nullptr, 0U, nullptr, &arg7Val, nullptr, &arg9Out);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxyResult`
+
+**Kind:** `Function` | **Ordinal:** `45` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyresult)
+
+The WinHttpGetProxyResult function retrieves the results of a call to WinHttpGetProxyForUrlEx .
+
+- **Direct Callees:** `winhttp!InternalWinHttpGetProxyResult`
+- **Callers (7 across corpus):** `aadauthhelper!CompleteAutoProxySendRequest@WinHttpRequest`, `aadcloudap!CompleteAutoProxySendRequest@WinHttpRequest`, `doclient!`GetProxiesForUrl'::`2'::<lambda_1>::<lambda_inv`, `domiprov!`GetProxiesForUrl'::`2'::<lambda_1>::<lambda_inv`, `dsreg!CompleteAutoProxySendRequest@WinHttpRequest`, `mpssvc!GetProxyForUrlCallback`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxyResult(void* hResolver, void* pProxyResult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hResolver` | `void*` | `in` | `8/4B` | The resolver handle used to issue a previously completed call to WinHttpGetProxyForUrlEx . |
+| 1 | `pProxyResult` | `void*` | `out` | `8/4B` | A pointer to a WINHTTP_PROXY_RESULT structure that contains the results of a previous call to WinHttpGetProxyForUrlEx . The results must be freed by calling WinHttpFreeProxyResult . |
+
+- **Returns:** A status code indicating the result of the operation.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyResult(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxyResultEx`
+
+**Kind:** `Function` | **Ordinal:** `46` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retrieves proxy result ex; delegates to `winhttp!InternalWinHttpGetProxyResult`.
+
+- **Direct Callees:** `winhttp!InternalWinHttpGetProxyResult`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxyResultEx(void* hResolver, void* pProxyResultEx)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hResolver` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing resolver storage. |
+| 1 | `pProxyResultEx` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving proxy result ex on output. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxyResultEx(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxySettingsEx`
+
+**Kind:** `Function` | **Ordinal:** `47` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves proxy settings ex; delegates to `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!UpdateContext@PROXY_RESOLVE_HANDLE_OBJECT`, `winhttp!SetResolverSettingsEx@PROXY_RESOLVE_HANDLE_OBJECT`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qdqiSSq`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!UpdateContext@PROXY_RESOLVE_HANDLE_OBJECT`, `winhttp!SetResolverSettingsEx@PROXY_RESOLVE_HANDLE_OBJECT`, `winhttp!WxIsPlatformXBox`, `winhttp!StartAsyncCall@PROXY_RESOLVE_HANDLE_OBJECT`, `winhttp!GetInprocStaticProxySettings@PROXY_RESOLVE_HANDLE_OBJECT`, `winhttp!Dereference@HANDLE_OBJECT`, `winhttp!WX_WIN32_FROM_HR`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxySettingsEx(void* hResolver, std::uint32_t proxySettingsType, void* pProxySettingsParam, std::uintptr_t pContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hResolver` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing resolver storage. |
+| 1 | `proxySettingsType` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying proxy settings type. |
+| 2 | `pProxySettingsParam` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing proxy settings param storage. |
+| 3 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `E_UNEXPECTED`, `E_HANDLE`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxySettingsEx(nullptr, 0U, nullptr, 0ULL);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxySettingsResultEx`
+
+**Kind:** `Function` | **Ordinal:** `48` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retrieves proxy settings result ex; delegates to `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!GetProxySettingsResult@PROXY_RESOLVE_HANDLE_OBJECT`, `winhttp!Dereference@HANDLE_OBJECT`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qq`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!GetProxySettingsResult@PROXY_RESOLVE_HANDLE_OBJECT`, `winhttp!Dereference@HANDLE_OBJECT`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WPP_SF_d`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxySettingsResultEx(void* hResolver, void* pProxySettingsEx)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hResolver` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing resolver storage. |
+| 1 | `pProxySettingsEx` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing proxy settings ex storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_HANDLE`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxySettingsResultEx(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetProxySettingsVersion`
+
+**Kind:** `Function` | **Ordinal:** `49` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Retrieves proxy settings version; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!MapHandleToAddress`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!GetProxyCounterValue`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!MapHandleToAddress`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!GetProxyCounterValue`, `winhttp!Dereference@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_q`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxReportSwallowedFatalException`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (1 across corpus):** `wininet!InternetProxySettingsChanged`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpGetProxySettingsVersion(void* hSession, std::uint32_t* pdwProxySettingsVersion)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `pdwProxySettingsVersion` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving proxy settings version on output. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+std::uint32_t pdwProxySettingsVersionVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetProxySettingsVersion(nullptr, &pdwProxySettingsVersionVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpGetTunnelSocket`
+
+**Kind:** `Function` | **Ordinal:** `50` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Retrieves tunnel socket; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpGetTunnelSocketInternal`, `winhttp!WxEtwEndActivity`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_q`, `winhttp!WinHttpGetTunnelSocketInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
+- **Callers (1 across corpus):** `wpnprv!sub_18006A654`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WinHttpGetTunnelSocket(void* arg1, std::uint64_t* arg2, void** arg3, std::uint32_t* arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg2 storage. |
+| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 3 | `arg4` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg4 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint64_t arg2Val{};
+void* arg3Out = nullptr;
+std::uint32_t arg4Val{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpGetTunnelSocket(nullptr, &arg2Val, &arg3Out, &arg4Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpOpen`
+
+**Kind:** `Function` | **Ordinal:** `51` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpopen)
+
+The WinHttpOpen function initializes, for an application, the use of WinHTTP functions and returns a WinHTTP-session handle.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xCFFFFFFF`, `dwFlags & 0x30000000`.
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpLogOpenRequestFlags`, `ntdll!RtlAllocateHeap`, `ucrtbase!memset`, `winhttp!0INTERNET_SESSION_HANDLE_OBJECT`, `winhttp!WinHttpSetOptionInternal`, `winhttp!WinHttpCloseHandle`, `winhttp!GlobalDataInitialize`, `ntdll!RtlSetLastWin32Error`, `ntdll!EtwEventActivityIdControl`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (205 across corpus):** `aadauthhelper!CreateSession@HttpWebSession`, `aadauthhelper!Initialize@WinHttpSession`, `aadcloudap!CreateSession@HttpWebSession`, `aadcloudap!Initialize@WinHttpSession`, `apmon!EnsureSession@HttpRestChannel@PrintCore`, `apmon!GetResourceFromURL@HttpHelper`
+- **Signature:** `void* CBNT_WINAPI WinHttpOpen(const wchar_t* pszAgentW, std::uint32_t dwAccessType, const wchar_t* pszProxyW, const wchar_t* pszProxyBypassW, std::uint32_t dwFlags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pszAgentW` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a string variable that contains the name of the application or entity calling the WinHTTP functions. This name is used as the user agent in the HTTP protocol. |
+| 1 | `dwAccessType` | `std::uint32_t` | `in` | `4/4B` | Type of access required. This can be one of the following values. |
+| 2 | `pszProxyW` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string variable that contains the name of the proxy server to use when proxy access is specified by setting dwAccessType to WINHTTP_ACCESS_TYPE_NAMED_PROXY . |
+| 3 | `pszProxyBypassW` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a string variable that contains an optional semicolon delimited list of host names or IP addresses, or both, that should not be routed through the proxy when dwAccessType is set to WINHTTP_ACCESS_TYPE_NAMED_PROXY . |
+| 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the flags that indicate various options affecting the behavior of this function. This parameter can have the following value. |
+
+- **Returns:** Returns a valid session handle if successful, or NULL otherwise. To retrieve extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpOpen(L"", 0U, L"", L"", 0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpOpenRequest`
+
+**Kind:** `Function` | **Ordinal:** `52` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpopenrequest)
+
+The WinHttpOpenRequest function creates an HTTP request handle.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFF7FFC33`.
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpOpenRequestInternal`, `ntdll!EtwEventActivityIdControl`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_qSSSSqD`, `kernelbase!GetLastError`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_q`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (164 across corpus):** `aadauthhelper!Initialize@WinHttpRequest`, `aadauthhelper!Open@WinHttpTransport`, `aadcloudap!Initialize@WinHttpRequest`, `aadcloudap!Open@WinHttpTransport`, `apmon!GetResourceFromURL@HttpHelper`, `apmon!_HttpConnect@HttpRestChannel@PrintCore`
+- **Signature:** `void* CBNT_WINAPI WinHttpOpenRequest(void* hConnect, const wchar_t* pwszVerb, const wchar_t* pwszObjectName, const wchar_t* pwszVersion, const wchar_t* pwszReferrer, void* ppwszAcceptTypes, std::uint32_t dwFlags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hConnect` | `void*` | `in` | `8/4B` | HINTERNET connection handle to an HTTP session returned by WinHttpConnect . |
+| 1 | `pwszVerb` | `const wchar_t*` | `in` | `8/4B` | Pointer to a string that contains the HTTP verb to use in the request. If this parameter is NULL , the function uses GET as the HTTP verb . |
+| 2 | `pwszObjectName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null -terminated string that contains the name of the target resource of the specified HTTP verb. This is generally a file name, an executable module, or a search specifier. |
+| 3 | `pwszVersion` | `const wchar_t*` | `in` | `8/4B` | Pointer to a string that contains the HTTP version. If this parameter is NULL , the function uses HTTP/1.1. |
+| 4 | `pwszReferrer` | `const wchar_t*` | `in` | `8/4B` | Pointer to a string that specifies the URL of the document from which the URL in the request pwszObjectName was obtained. If this parameter is set to WINHTTP_NO_REFERER , no referring document is specified. |
+| 5 | `ppwszAcceptTypes` | `void*` | `in` | `8/4B` | Pointer to a null -terminated array of string pointers that specifies media types accepted by the client. |
+| 6 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the Internet flag values. This can be one or more of the following values: |
+
+- **Returns:** Returns a valid HTTP request handle if successful, or NULL if not. For extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpOpenRequest(nullptr, L"", L"", L"", L"", nullptr, 0U);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpPacJsWorkerMain`
+
+**Kind:** `Function` | **Ordinal:** `53` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Pac Js Worker Main`; delegates to `winhttp!WxIsPlatformXBox`, `winhttp!PacJsWorkerMainLib`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`.
+
+- **Direct Callees:** `winhttp!WPP_SF_SS`, `winhttp!WxIsPlatformXBox`, `winhttp!WPP_SF_d`, `winhttp!PacJsWorkerMainLib`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpPacJsWorkerMain(std::uint16_t* stringUuid, std::uint16_t* destination)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `stringUuid` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for string uuid. |
+| 1 | `destination` | `std::uint16_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for destination. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpPacJsWorkerMain(nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpProbeConnectivity`
+
+**Kind:** `Function` | **Ordinal:** `54` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Probe Connectivity`; delegates to `winhttp!WinHttpProbeConnectivityInternal`, `winhttp!WxReportSwallowedFatalException`; invoked by `ethernetmediamanager!sub_18003344C`, `networkmobilesettings!_ProbeConnectivity@CProxyProbe@DataModel@SystemS`, `winhttp!ConnectionSetProxyCredentials`.
+
+- **Direct Callees:** `winhttp!WinHttpProbeConnectivityInternal`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (4 across corpus):** `ethernetmediamanager!sub_18003344C`, `networkmobilesettings!_ProbeConnectivity@CProxyProbe@DataModel@SystemS`, `winhttp!ConnectionSetProxyCredentials`, `wlanmediamanager!sub_18007DCC8`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpProbeConnectivity(void* hSession, wchar_t* pwszUserName, wchar_t* pwszPassword, wchar_t* pszDest, std::uint32_t* arg5, std::int32_t* arg6)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `pwszUserName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for pwsz user name. |
+| 2 | `pwszPassword` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for pwsz password. |
+| 3 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
+| 4 | `arg5` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg5 storage. |
+| 5 | `arg6` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg6 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t pwszUserNameBuf[64]{};
+wchar_t pwszPasswordBuf[64]{};
+wchar_t pszDestBuf[64]{};
+std::uint32_t arg5Val{};
+std::int32_t arg6Val{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpProbeConnectivity(nullptr, pwszUserNameBuf, pwszPasswordBuf, pszDestBuf, &arg5Val, &arg6Val);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpProtocolCompleteUpgrade`
+
+**Kind:** `Function` | **Ordinal:** `55` | **CC:** `stdcall` | **x86 stack:** `8B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Protocol Complete Upgrade`; delegates to `winhttp!WinHttpProtocolCompleteUpgradeInternal`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WinHttpProtocolCompleteUpgradeInternal`, `winhttp!WxReportSwallowedFatalException`
+- **Signature:** `void* CBNT_WINAPI WinHttpProtocolCompleteUpgrade(void* hRequest, std::uintptr_t dwContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing request storage. |
+| 1 | `dwContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context. |
+
+- **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpProtocolCompleteUpgrade(nullptr, 0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpProtocolReceive`
+
+**Kind:** `Function` | **Ordinal:** `56` | **CC:** `stdcall` | **x86 stack:** `24B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Protocol Receive`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpProtocolReceiveInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_qdi`, `winhttp!WinHttpProtocolReceiveInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpProtocolReceive(void* protocolHandle, std::uint64_t flags, void* pvBuffer, std::uint32_t dwBufferLength, std::uint32_t* pdwBytesRead)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `protocolHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing protocol handle storage. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `pvBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing pv buffer storage. |
+| 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer length. |
+| 4 | `pdwBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving bytes read on output. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t pdwBytesReadVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpProtocolReceive(nullptr, 0ULL, nullptr, 0U, &pdwBytesReadVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpProtocolSend`
+
+**Kind:** `Function` | **Ordinal:** `57` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Protocol Send`; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpProtocolSendInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_qD`, `winhttp!WinHttpProtocolSendInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpProtocolSend(void* protocolHandle, std::uint64_t flags, void* pvBuffer, std::uint32_t dwBufferLength)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `protocolHandle` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing protocol handle storage. |
+| 1 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 2 | `pvBuffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing pv buffer storage. |
+| 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer length. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpProtocolSend(nullptr, 0ULL, nullptr, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpQueryAuthSchemes`
+
+**Kind:** `Function` | **Ordinal:** `58` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpqueryauthschemes)
+
+The WinHttpQueryAuthSchemes function returns the authorization schemes that are supported by the server.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!MapHandleToAddress`, `winhttp!WxEtwEndActivity`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_d`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!SafeGetUsrReq@HTTP_REQUEST_HANDLE_OBJECT`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `winhttp!DereferenceObject`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (38 across corpus):** `apmon!_SelectAuthenticationScheme@HttpRestChannel@Prin`, `appraiser!RetrieveOneSettingsFromWeb@OneSettingsQuery@Tele`, `appraiser!SendRequest@Utilities@Appraiser@Compat@Windows`, `axinstsv!RetrySecureRequest@WinHttpDownload`, `bingonlineservices!sub_18003714C`, `dafipp!_SelectAuthenticationScheme@HttpRestChannel@Prin`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpQueryAuthSchemes(void* hRequest, std::uint32_t* lpdwSupportedSchemes, std::uint32_t* lpdwFirstScheme, std::uint32_t* pdwAuthTarget)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | Valid HINTERNET handle returned by WinHttpOpenRequest |
+| 1 | `lpdwSupportedSchemes` | `std::uint32_t*` | `out` | `8/4B` | An unsigned integer that specifies a flag that contains the supported authentication schemes. This parameter can return one or more flags that are identified in the following table. |
+| 2 | `lpdwFirstScheme` | `std::uint32_t*` | `out` | `8/4B` | An unsigned integer that specifies a flag that contains the first authentication scheme listed by the server. This parameter can return one or more flags that are identified in the following table. |
+| 3 | `pdwAuthTarget` | `std::uint32_t*` | `out` | `8/4B` | An unsigned integer that specifies a flag that contains the authentication target. This parameter can return one or more flags that are identified in the following table. |
+
+- **Returns:** Returns TRUE if successful, or FALSE if unsuccessful. To get extended error information, call GetLastError . The following table identifies the error codes that are returned.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `S_FALSE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+std::uint32_t lpdwSupportedSchemesVal{};
+std::uint32_t lpdwFirstSchemeVal{};
+std::uint32_t pdwAuthTargetVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryAuthSchemes(nullptr, &lpdwSupportedSchemesVal, &lpdwFirstSchemeVal, &pdwAuthTargetVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpQueryConnectionGroup`
+
+**Kind:** `Function` | **Ordinal:** `59` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Queries connection group; delegates to `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!QueryConnectionGroup@INTERNET_CONNECT_HANDLE_OBJECT`, `winhttp!SafeGetUsrReq@HTTP_REQUEST_HANDLE_OBJECT`.
+
+- **Direct Callees:** `winhttp!WPP_SF__guid_Iq`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!QueryConnectionGroup@INTERNET_CONNECT_HANDLE_OBJECT`, `winhttp!SafeGetUsrReq@HTTP_REQUEST_HANDLE_OBJECT`, `winhttp!_SafeGetSysReq@HTTP_USER_REQUEST`, `webio!WebQueryConnectionGroupForRequest`, `winhttp!DereferenceObject`, `winhttp!WPP_SF_d`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpQueryConnectionGroup(void* hInternet, const void* pGuidConnection, std::uint64_t ullFlags, void* ppResult)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInternet` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing internet storage. |
+| 1 | `pGuidConnection` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying guid connection input data. |
+| 2 | `ullFlags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 3 | `ppResult` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving result on output. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `S_OK`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryConnectionGroup(nullptr, nullptr, 0ULL, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpQueryDataAvailable`
+
+**Kind:** `Function` | **Ordinal:** `60` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpquerydataavailable)
+
+The WinHttpQueryDataAvailable function returns the amount of data, in bytes, available to be read with WinHttpReadData .
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
+- **Direct Callees:** `winhttp!IsValid@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `winhttp!QueryDataAvailable@HTTP_USER_REQUEST`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_q`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (118 across corpus):** `aadauthhelper!QueryDataAvailable@WinHttpTransport`, `aadauthhelper!QueryDataTrigger@WinHttpRequest`, `aadcloudap!QueryDataAvailable@WinHttpTransport`, `aadcloudap!QueryDataTrigger@WinHttpRequest`, `appraiser!DownloadCabFile@Utilities@Appraiser@Compat@Windo`, `appraiser!RetrieveOneSettingsFromWeb@OneSettingsQuery@Tele`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpQueryDataAvailable(void* hRequest, std::uint32_t* lpdwNumberOfBytesAvailable)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | A valid HINTERNET handle returned by WinHttpOpenRequest . WinHttpReceiveResponse must have been called for this handle and have completed before WinHttpQueryDataAvailable is called. |
+| 1 | `lpdwNumberOfBytesAvailable` | `std::uint32_t*` | `out` | `8/4B` | A pointer to an unsigned long integer variable that receives the number of available bytes. When WinHTTP is used in asynchronous mode, always set this parameter to NULL and retrieve data in the callback function; not doing so can cause a memory fault. |
+
+- **Returns:** Returns TRUE if the function succeeds, or FALSE otherwise. To get extended error data, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+std::uint32_t lpdwNumberOfBytesAvailableVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryDataAvailable(nullptr, &lpdwNumberOfBytesAvailableVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpQueryHeaders`
+
+**Kind:** `Function` | **Ordinal:** `61` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpqueryheaders)
+
+The WinHttpQueryHeaders function retrieves header information associated with an HTTP request. Also see WinHttpQueryHeadersEx, which offers a way to retrieve parsed header name and value strings.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwInfoLevel & 0x1000000`.
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_qLDSqqdqd`, `winhttp!WxStringCchLengthDWordW`, `ucrtbase!_o__resetstkoflw`, `ntdll!RtlAllocateHeap`, `kernelbase!WideCharToMultiByte`, `winhttp!HttpQueryInfoA`, `kernelbase!GetLastError`, `kernelbase!MultiByteToWideChar`, `ucrtbase!memmove`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (282 across corpus):** `aadauthhelper!QueryHeader@WinHttpRequest`, `aadauthhelper!QueryHeaders@WinHttpTransport`, `aadauthhelper!QueryStatusCode@WinHttpRequest`, `aadcloudap!QueryHeader@WinHttpRequest`, `aadcloudap!QueryHeaders@WinHttpTransport`, `aadcloudap!QueryStatusCode@WinHttpRequest`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpQueryHeaders(void* hRequest, std::uint32_t dwInfoLevel, const wchar_t* pwszName, void* buffer, std::uint32_t* lpdwBufferLength, std::uint32_t* lpdwIndex)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | HINTERNET request handle returned by WinHttpOpenRequest . WinHttpReceiveResponse must have been called for this handle and have completed before WinHttpQueryHeaders is called. |
+| 1 | `dwInfoLevel` | `std::uint32_t` | `in` | `4/4B` | Value of type DWORD that specifies a combination of attribute and modifier flags listed on the Query Info Flags page. These attribute and modifier flags indicate that the information is being requested and how it is to be formatted. |
+| 2 | `pwszName` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a string that contains the header name. If the flag in dwInfoLevel is not WINHTTP_QUERY_CUSTOM , set this parameter to WINHTTP_HEADER_NAME_BY_INDEX. |
+| 3 | `buffer` | `void*` | `out` | `8/4B` | Pointer to the buffer that receives the information. Setting this parameter to WINHTTP_NO_OUTPUT_BUFFER causes this function to return FALSE . |
+| 4 | `lpdwBufferLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer to a value of type DWORD that specifies the length of the data buffer, in bytes. |
+| 5 | `lpdwIndex` | `std::uint32_t*` | `inout` | `8/4B` | Pointer to a zero-based header index used to enumerate multiple headers with the same name. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. To get extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_HEADER_NOT_FOUND`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+std::uint32_t lpdwBufferLengthVal{};
+std::uint32_t lpdwIndexVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryHeaders(nullptr, 0U, L"", nullptr, &lpdwBufferLengthVal, &lpdwIndexVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpQueryHeadersEx`
+
+**Kind:** `Function` | **Ordinal:** `62` | **CC:** `stdcall` | **x86 stack:** `44B`
+
+Queries headers ex; delegates to `winhttp!HttpQueryStructuredHeaders`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!HttpQueryStructuredHeaders`, `winhttp!WxReportSwallowedFatalException`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpQueryHeadersEx(void* request, std::uint32_t infoLevel, std::uint64_t flags, std::uint32_t codePage, std::uint32_t* index, void* headerName, void* buffer, std::uint32_t* bufferLength, void** headers, std::uint32_t* headersCount)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `request` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing request storage. |
+| 1 | `infoLevel` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying info level. |
+| 2 | `flags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 3 | `codePage` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying code page. |
+| 4 | `index` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing index storage. |
+| 5 | `headerName` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing header name storage. |
+| 6 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
+| 7 | `bufferLength` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) referencing buffer length storage. |
+| 8 | `headers` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned headers. |
+| 9 | `headersCount` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing headers count storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t indexVal{};
+std::uint32_t bufferLengthVal{};
+void* headersOut = nullptr;
+std::uint32_t headersCountVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryHeadersEx(nullptr, 0U, 0ULL, 0U, &indexVal, nullptr, nullptr, &bufferLengthVal, &headersOut, &headersCountVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpQueryOption`
+
+**Kind:** `Function` | **Ordinal:** `63` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpqueryoption)
+
+The WinHttpQueryOption function queries an Internet option on the specified handle.
+
+- **Direct Callees:** `winhttp!GlobalDataInitialize`, `ntdll!RtlSetLastWin32Error`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_qLqqd`, `winhttp!WinHttpQueryOptionInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (103 across corpus):** `apmon!_CreateHttpSession@HttpRestChannel@PrintCore`, `appvpublishing!sub_1800414A0`, `appvreporting!sub_18003D4B0`, `bingonlineservices!fnInternetCallback`, `dafipp!_CreateHttpSession@HttpRestChannel@PrintCore`, `dafmcp!_CreateHttpSession@HttpRestChannel@PrintCore`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpQueryOption(void* hInternet, std::uint32_t dwOption, void* buffer, std::uint32_t* lpdwBufferLength)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInternet` | `void*` | `in` | `8/4B` | An HINTERNET handle on which to query information. Note that this can be either a Session handle or a Request handle, depending on what option is being queried; see the Option Flags topic to determine which handle is appropriate to use in querying a... |
+| 1 | `dwOption` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the Internet option to query. This can be one of the Option Flags values. |
+| 2 | `buffer` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the option setting. Strings returned by the WinHttpQueryOption function are globally allocated, so the calling application must globally free the string when it finishes using it. |
+| 3 | `lpdwBufferLength` | `std::uint32_t*` | `inout` | `8/4B` | A pointer to an unsigned long integer variable that contains the length of lpBuffer , in bytes. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. To get a specific error message, call GetLastError . Among the error codes returned are the following:
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_OPTION`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+std::uint32_t lpdwBufferLengthVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpQueryOption(nullptr, 0U, nullptr, &lpdwBufferLengthVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpReadData`
+
+**Kind:** `Function` | **Ordinal:** `64` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpreaddata)
+
+The WinHttpReadData function reads data from a handle opened by the WinHttpOpenRequest function. Also see WinHttpReadDataEx.
+
+- **Direct Callees:** `winhttp!WinHttpReadDataEx`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_qqdq`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (184 across corpus):** `aadauthhelper!ReadDataTrigger@WinHttpRequest`, `aadauthhelper!ReadResponseData@WinHttpTransport`, `aadcloudap!ReadDataTrigger@WinHttpRequest`, `aadcloudap!ReadResponseData@WinHttpTransport`, `apmon!GetResourceFromURL@HttpHelper`, `apmon!_ReadHttpResponse@HttpRestChannel@PrintCore`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpReadData(void* hRequest, void* buffer, std::uint32_t dwNumberOfBytesToRead, std::uint32_t* lpdwNumberOfBytesRead)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | Valid HINTERNET handle returned from a previous call to WinHttpOpenRequest . WinHttpReceiveResponse or WinHttpQueryDataAvailable must have been called for this handle and must have completed before WinHttpReadData is called. |
+| 1 | `buffer` | `void*` | `out` | `8/4B` | Pointer to a buffer that receives the data read. Make sure that this buffer remains valid until WinHttpReadData has completed. |
+| 2 | `dwNumberOfBytesToRead` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the number of bytes to read. |
+| 3 | `lpdwNumberOfBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Pointer to an unsigned long integer variable that receives the number of bytes read. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . The following table identifies the error codes that are returned.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `S_FALSE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+std::uint32_t lpdwNumberOfBytesReadVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpReadData(nullptr, nullptr, 0U, &lpdwNumberOfBytesReadVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpReadDataEx`
+
+**Kind:** `Function` | **Ordinal:** `65` | **CC:** `stdcall` | **x86 stack:** `32B`
+
+Reads data ex; delegates to `winhttp!IsValid@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
+- **Direct Callees:** `winhttp!IsValid@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `winhttp!ReadData@HTTP_USER_REQUEST`, `ntdll!RtlAllocateHeap`, `winhttp!InternetGetThreadInfo`, `winhttp!_SafeAppCallback@HTTP_REQUEST_HANDLE_OBJECT`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (1 across corpus):** `winhttp!WinHttpReadData`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpReadDataEx(void* hRequest, void* buffer, std::uint32_t dwNumberOfBytesToRead, std::uint32_t* lpdwNumberOfBytesRead, std::uint64_t ullFlags, std::uint32_t cbProperty, void* pvProperty)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing request storage. |
+| 1 | `buffer` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing buffer storage. |
+| 2 | `dwNumberOfBytesToRead` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of number of bytes to read. |
+| 3 | `lpdwNumberOfBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving number of bytes read on output. |
+| 4 | `ullFlags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 5 | `cbProperty` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of property. |
+| 6 | `pvProperty` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pv property storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+std::uint32_t lpdwNumberOfBytesReadVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpReadDataEx(nullptr, nullptr, 0U, &lpdwNumberOfBytesReadVal, 0ULL, 0U, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpReadProxySettings`
+
+**Kind:** `Function` | **Ordinal:** `66` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Reads proxy settings; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `ucrtbase!memset`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!Reference@HANDLE_OBJECT`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `IsValid & 0x1FFF0000`, `IsValid & 0x10000000`, `IsValid & 0xEFFFFFFF`.
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `ucrtbase!memset`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!Reference@HANDLE_OBJECT`, `winhttp!ReadProxySettingsInternal`, `winhttp!$CopyProxySettings@VWxCoTaskAllocator`, `winhttp!$FreeProxySettingsWithAllocator@VWxHeapAllocator`, `winhttp!Dereference@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `winhttp!WPP_SF_qq`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (7 across corpus):** `networkmobilesettings!GetGlobalProxyData@DataModel@SystemSettings`, `networkproxycsp!sub_1800033D0`, `rasapi32!RasRestoreDefaultLegacyProxySettings`, `whhelper!SetAdvProxySettings`, `whhelper!ShowAdvProxySettings`, `winhttp!ReadProxySettingsHvsiInternal`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpReadProxySettings(void* hSession, const wchar_t* pcwszConnectionName, std::int32_t fFallBackToDefaultSettings, std::int32_t fSetAutoDiscoverForDefaultSettings, std::uint32_t* pdwSettingsVersion, std::int32_t* pfDefaultSettingsAreReturned, void* pWinHttpProxySettings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `pcwszConnectionName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pcwsz connection name. |
+| 2 | `fFallBackToDefaultSettings` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying fall back to default settings. |
+| 3 | `fSetAutoDiscoverForDefaultSettings` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying set auto discover for default settings. |
+| 4 | `pdwSettingsVersion` | `std::uint32_t*` | `out, opt` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving settings version on output. |
+| 5 | `pfDefaultSettingsAreReturned` | `std::int32_t*` | `out, opt` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving pf default settings are returned on output. |
+| 6 | `pWinHttpProxySettings` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing win http proxy settings storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `ERROR_MR_MID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_USER_BUFFER`, `ERROR_INVALID_FUNCTION`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+```cpp
+std::uint32_t pdwSettingsVersionVal{};
+std::int32_t pfDefaultSettingsAreReturnedVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpReadProxySettings(nullptr, L"", 0, 0, &pdwSettingsVersionVal, &pfDefaultSettingsAreReturnedVal, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpReadProxySettingsHvsi`
+
+**Kind:** `Function` | **Ordinal:** `67` | **CC:** `stdcall` | **x86 stack:** `32B`
+
+Reads proxy settings hvsi; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!ReadProxySettingsHvsiInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!ReadProxySettingsHvsiInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WxReportSwallowedFatalException`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WinHttpReadProxySettingsHvsi(void* arg1, const std::uint16_t* arg2, std::int32_t arg3, std::int32_t arg4, std::int32_t arg5, std::uint32_t* arg6, std::int32_t* arg7, void* arg8)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 5 | `arg6` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg6 storage. |
+| 6 | `arg7` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg7 storage. |
+| 7 | `arg8` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg8 storage. |
+
+- **Returns:** Returns `std::uintptr_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+std::uint32_t arg6Val{};
+std::int32_t arg7Val{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpReadProxySettingsHvsi(nullptr, nullptr, 0, 0, 0, &arg6Val, &arg7Val, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpReceiveResponse`
+
+**Kind:** `Function` | **Ordinal:** `68` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpreceiveresponse)
+
+The WinHttpReceiveResponse function waits to receive the response to an HTTP request initiated by WinHttpSendRequest .
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!Reference@HANDLE_OBJECT`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `winhttp!DereferenceObject`, `winhttp!RecvResponse@HTTP_USER_REQUEST`, `ntdll!RtlAllocateHeap`, `winhttp!IndicateCompletionStatusCommon@HTTP_REQUEST_HANDLE_OBJECT`, `kernelbase!SetThreadToken`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (172 across corpus):** `aadauthhelper!ReceiveResponseTrigger@WinHttpRequest`, `aadauthhelper!SendRequestComplete@WinHttpTransport`, `aadcloudap!ReceiveResponseTrigger@WinHttpRequest`, `aadcloudap!SendRequestComplete@WinHttpTransport`, `apmon!GetResourceFromURL@HttpHelper`, `apmon!_ReadHttpResponse@HttpRestChannel@PrintCore`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpReceiveResponse(void* hRequest, void* reserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | HINTERNET handle returned by WinHttpOpenRequest and sent by WinHttpSendRequest . Wait until WinHttpSendRequest has completed for this handle before calling WinHttpReceiveResponse . |
+| 1 | `reserved` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CANNOT_CONNECT`, `ERROR_WINHTTP_CHUNKED_ENCODING_HEADER_SIZE_OVERFLOW`, `ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED`, `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_HEADER_COUNT_EXCEEDED`, `ERROR_WINHTTP_HEADER_SIZE_OVERFLOW`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_SERVER_RESPONSE`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_LOGIN_FAILURE`, `ERROR_WINHTTP_NAME_NOT_RESOLVED`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_REDIRECT_FAILED`, `ERROR_WINHTTP_RESEND_REQUEST`, `ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW`, `ERROR_WINHTTP_SECURE_FAILURE`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`, `ERROR_PRIVILEGE_NOT_HELD`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpReceiveResponse(nullptr, nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpRefreshProxySettings`
+
+**Kind:** `Function` | **Ordinal:** `69` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Refresh Proxy Settings`; delegates to `winhttp!WxRefreshProxySettings`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`; invoked by `wininet!InternetInitializeAutoProxyAsync`, `wininet!InternetInitializeAutoProxySync`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qD`, `winhttp!WxRefreshProxySettings`, `winhttp!WPP_SF_d`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`
+- **Callers (2 across corpus):** `wininet!InternetInitializeAutoProxyAsync`, `wininet!InternetInitializeAutoProxySync`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpRefreshProxySettings(void* arg1, std::uint32_t arg2, void* arg3, void* arg4)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpRefreshProxySettings(nullptr, 0U, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpRegisterProxyChangeNotification`
+
+**Kind:** `Function` | **Ordinal:** `70` | **CC:** `stdcall` | **x86 stack:** `20B`
+
+Registers proxy change notification; delegates to `winhttp!WxProxyChangeNotificationRegister`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qqq`, `winhttp!WxProxyChangeNotificationRegister`, `winhttp!WPP_SF_d`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpRegisterProxyChangeNotification(std::uint64_t ullFlags, void* pfnCallback, void* pvContext, void* hRegistration)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `ullFlags` | `std::uint64_t` | `in` | `8/8B` | Bitmask or mode selector (`std::uint64_t`) controlling flags behavior. |
+| 1 | `pfnCallback` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback storage. |
+| 2 | `pvContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing pv context storage. |
+| 3 | `hRegistration` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing registration storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpRegisterProxyChangeNotification(0ULL, nullptr, nullptr, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpResetAutoProxy`
+
+**Kind:** `Function` | **Ordinal:** `71` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpresetautoproxy)
+
+The WinHttpResetAutoProxy function resets the auto-proxy.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x20000`.
+- **Direct Callees:** `winhttp!MapHandleToAddress`, `winhttp!IsValid@HANDLE_OBJECT`, `rpcrt4!NdrClientCall3`, `winhttp!Dereference@HANDLE_OBJECT`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WPP_SF_qD`, `winhttp!WPP_SF_d`
+- **Callers (5 across corpus):** `httpprxm!sub_180004710`, `ncsi!InitializeWinHttp@Detector@Proxy@Ncsi`, `whhelper!HandleWinHttpResetAutoProxy`, `winhttp!OnSendRequestComplete@WinHttpClientResolver`, `wininet!CacheExtensionFreeContentSpace`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpResetAutoProxy(void* hSession, std::uint32_t dwFlags)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | A valid HINTERNET WinHTTP session handle returned by a previous call to the WinHttpOpen function. |
+| 1 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | A set of flags that affects the reset operation. The following flags are supported as defined in the Winhttp.h header file. |
+
+- **Returns:** A code indicating the success or failure of the operation.
+- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_WINHTTP_INCORRECT_HANDLE`, `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `S_OK`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpResetAutoProxy(nullptr, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpResolverGetProxyForUrl`
+
+**Kind:** `Function` | **Ordinal:** `72` | **CC:** `stdcall` | **x86 stack:** `28B`
+
+Internal/undocumented `winhttp.dll` routine implementing `Win Http Resolver Get Proxy For Url`; delegates to `winhttp!WxGetProxyForUrl`, `winhttp!WxReportSwallowedFatalException`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `wininet!HttpSendRequest_WindowsGetProxyForUrl@HTTP_REQUE`, `wininet!InternalInternetSyncGetProxyForUrlW`, `wininet!InternetGetProxyForUrlInternal`.
+
+- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `kSimd_WinHttpResolverGetProxyForUr_CCD0 & 0x10`, `hr & 0x1FFF0000`, `hr & 0x10000000`, `hr & 0xEFFFFFFF`.
+- **Direct Callees:** `winhttp!WxGetProxyForUrl`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_dq`, `winhttp!WPP_SF_Dqqqqq`, `winhttp!WxReportSwallowedFatalException`, `ntdll!RtlNtStatusToDosError`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
+- **Callers (5 across corpus):** `wininet!HttpSendRequest_WindowsGetProxyForUrl@HTTP_REQUE`, `wininet!InternalInternetSyncGetProxyForUrlW`, `wininet!InternetGetProxyForUrlInternal`, `wininet!ProcessNext@CPreConnectData`, `wininet!SessionGetProxyForUrl@INTERNET_HANDLE_OBJECT`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpResolverGetProxyForUrl(std::uintptr_t arg1, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6, void** arg7)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
+| 5 | `arg6` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg6 storage. |
+| 6 | `arg7` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg7. |
+
+- **Returns:** Returns `std::int32_t`.
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `E_UNEXPECTED`, `E_INVALIDARG`, `S_OK`, `ERROR_MORE_DATA`
+```cpp
+void* arg7Out = nullptr;
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpResolverGetProxyForUrl(0ULL, nullptr, nullptr, nullptr, nullptr, nullptr, &arg7Out);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSaveProxyCredentials`
+
+**Kind:** `Function` | **Ordinal:** `73` | **CC:** `stdcall` | **x86 stack:** `16B`
+
+Saves proxy credentials; delegates to `winhttp!WinHttpSaveProxyCredentialsInternal`, `winhttp!WxReportSwallowedFatalException`.
+
+- **Direct Callees:** `winhttp!WinHttpSaveProxyCredentialsInternal`, `winhttp!WxReportSwallowedFatalException`
+- **Callers (1 across corpus):** `winhttp!ConnectionSetProxyCredentials`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpSaveProxyCredentials(std::uint32_t authScheme, wchar_t* pszDest, wchar_t* pwszUserName, std::uint8_t* pwszPassword)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `authScheme` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying auth scheme. |
+| 1 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
+| 2 | `pwszUserName` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for pwsz user name. |
+| 3 | `pwszPassword` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing pwsz password storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+wchar_t pszDestBuf[64]{};
+wchar_t pwszUserNameBuf[64]{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSaveProxyCredentials(0U, pszDestBuf, pwszUserNameBuf, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSendRequest`
+
+**Kind:** `Function` | **Ordinal:** `74` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpsendrequest)
+
+The WinHttpSendRequest function sends the specified request to the HTTP server.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!WxEtwEndActivity`, `ntdll!RtlSetLastWin32Error`, `winhttp!MapHandleToAddress`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!InitBeginSendRequest@HTTP_REQUEST_HANDLE_OBJECT`, `winhttp!SafeGetUsrReq@HTTP_REQUEST_HANDLE_OBJECT`, `winhttp!DereferenceObject`, `winhttp!GetRootHandle`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (178 across corpus):** `aadauthhelper!BeginSendRequest@WinHttpRequest`, `aadauthhelper!SendRequestMessage@WinHttpTransport`, `aadcloudap!BeginSendRequest@WinHttpRequest`, `aadcloudap!SendRequestMessage@WinHttpTransport`, `apmon!GetResourceFromURL@HttpHelper`, `apmon!_SendHttpRequest@HttpRestChannel@PrintCore`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpSendRequest(void* hRequest, const wchar_t* headers, std::uint32_t dwHeadersLength, void* optional, std::uint32_t dwOptionalLength, std::uint32_t dwTotalLength, std::uintptr_t dwContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | An HINTERNET handle returned by WinHttpOpenRequest . |
+| 1 | `headers` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a string that contains the additional headers to append to the request. This parameter can be WINHTTP_NO_ADDITIONAL_HEADERS if there are no additional headers to append. |
+| 2 | `dwHeadersLength` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the length, in characters, of the additional headers. If this parameter is -1L and pwszHeaders is not NULL , this function assumes that pwszHeaders is null -terminated, and the length is calculated. |
+| 3 | `optional` | `void*` | `in, opt` | `8/4B` | A pointer to a buffer that contains any optional data to send immediately after the request headers. |
+| 4 | `dwOptionalLength` | `std::uint32_t` | `in, opt` | `4/4B` | An unsigned long integer value that contains the length, in bytes, of the optional data. |
+| 5 | `dwTotalLength` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the length, in bytes, of the total data sent. |
+| 6 | `dwContext` | `std::uintptr_t` | `in` | `8/4B` | A pointer to a pointer-sized variable that contains an application-defined value that is passed, with the request handle, to any callback functions. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Error codes are listed in the following table.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CANNOT_CONNECT`, `ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED`, `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_URL`, `ERROR_WINHTTP_LOGIN_FAILURE`, `ERROR_WINHTTP_NAME_NOT_RESOLVED`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW`, `ERROR_WINHTTP_SECURE_FAILURE`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_WINHTTP_UNRECOGNIZED_SCHEME`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_RESEND_REQUEST`, `E_INVALIDARG`, `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSendRequest(nullptr, L"", 0U, nullptr, 0U, 0U, 0ULL);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSetCredentials`
+
+**Kind:** `Function` | **Ordinal:** `75` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpsetcredentials)
+
+The WinHttpSetCredentials function passes the required authorization credentials to the server.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpSetCredentialsInternal`, `ntdll!EtwEventActivityIdControl`, `ntdll!RtlSetLastWin32Error`, `winhttp!McTemplateU0pqqzz_EtwEventWriteTransfer`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_qDDqSSS`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (46 across corpus):** `apmon!_SetCredentialsForAuthentication@HttpRestChannel`, `appraiser!DownloadSettingsDirectly@OneSettingsQuery@Teleme`, `appraiser!SendRequest@Utilities@Appraiser@Compat@Windows`, `axinstsv!RetrySecureRequest@WinHttpDownload`, `bingonlineservices!sub_18003714C`, `dafipp!_SetCredentialsForAuthentication@HttpRestChannel`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpSetCredentials(void* hRequest, std::uint32_t authTargets, std::uint32_t authScheme, const wchar_t* pwszUserName, const wchar_t* pwszPassword, void* pAuthParams)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | Valid HINTERNET handle returned by WinHttpOpenRequest . |
+| 1 | `authTargets` | `std::uint32_t` | `in` | `4/4B` | An unsigned integer that specifies a flag that contains the authentication target. Can be one of the values in the following table. |
+| 2 | `authScheme` | `std::uint32_t` | `in` | `4/4B` | An unsigned integer that specifies a flag that contains the authentication scheme. Must be one of the supported authentication schemes returned from WinHttpQueryAuthSchemes . The following table identifies the possible values. |
+| 3 | `pwszUserName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a string that contains a valid user name. |
+| 4 | `pwszPassword` | `const wchar_t*` | `in` | `8/4B` | Pointer to a string that contains a valid password. The password can be blank. |
+| 5 | `pAuthParams` | `void*` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . The following table identifies the error codes returned.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetCredentials(nullptr, 0U, 0U, L"", L"", nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSetDefaultProxyConfiguration`
+
+**Kind:** `Function` | **Ordinal:** `76` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpsetdefaultproxyconfiguration)
+
+Use of WinHttpSetDefaultProxyConfiguration is deprecated on Windows 8.1 and newer.
+
+- **Direct Callees:** `winhttp!GlobalDataInitialize`, `ntdll!RtlSetLastWin32Error`, `winhttp!1?$CStringTemplate@D`, `winhttp!Free@WxCoTaskAllocator`, `winhttp!CreateUiCompatibleStaticProxy`, `winhttp!WX_WIN32_FROM_HR`, `winhttp!SetStringWWithStrlen@CAnsiString`, `winhttp!WriteProxySettings`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (2 across corpus):** `whhelper!SetProxySettings`, `xblauthmanager!ConfigProxySettingFromFile`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpSetDefaultProxyConfiguration(void* pProxyInfo)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pProxyInfo` | `void*` | `in` | `8/4B` | A pointer to a variable of type WINHTTP_PROXY_INFO that specifies the default proxy configuration. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetDefaultProxyConfiguration(nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSetOption`
+
+**Kind:** `Function` | **Ordinal:** `77` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpsetoption)
+
+The WinHttpSetOption function sets an Internet option.
+
+- **Direct Callees:** `winhttp!SetHeapExtensionInterfaces`, `winhttp!GlobalDataInitialize`, `ntdll!RtlSetLastWin32Error`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!GetTraceValue`, `winhttp!WPP_SF_qLqDd`, `winhttp!WinHttpSetOptionInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (357 across corpus):** `aadauthhelper!ApplyConstrainedConnectOptions@WinHttpTransport`, `aadauthhelper!CompleteAutoProxySendRequest@WinHttpRequest`, `aadauthhelper!SetRequestOptions@WinHttpTransport`, `aadcloudap!ApplyConstrainedConnectOptions@WinHttpTransport`, `aadcloudap!CompleteAutoProxySendRequest@WinHttpRequest`, `aadcloudap!SetOption@WinHttpHandle`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpSetOption(void* hInternet, std::uint32_t dwOption, void* buffer, std::uint32_t dwBufferLength)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInternet` | `void*` | `in` | `8/4B` | The HINTERNET handle on which to set data. Be aware that this can be either a Session handle or a Request handle, depending on what option is being set. |
+| 1 | `dwOption` | `std::uint32_t` | `in` | `4/4B` | An unsigned long integer value that contains the Internet option to set. This can be one of the Option Flags values. |
+| 2 | `buffer` | `void*` | `in` | `8/4B` | A pointer to a buffer that contains the option setting. |
+| 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the length of the lpBuffer buffer. The length of the buffer is specified in characters for the following options; for all other options, the length is specified in bytes. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following:
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_INVALID_OPTION`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_OPTION_NOT_SETTABLE`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetOption(nullptr, 0U, nullptr, 0U);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSetProxySettingsPerUser`
+
+**Kind:** `Function` | **Ordinal:** `78` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Updates or configures proxy settings per user; delegates to `winhttp!WinHttpOpen`, `kernelbase!GetLastError`, `winhttp!GetAutoproxyBinding`, `winhttp!CheckAutoProxyServiceIsRunning`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qD`, `winhttp!WinHttpOpen`, `kernelbase!GetLastError`, `winhttp!GetAutoproxyBinding`, `winhttp!CheckAutoProxyServiceIsRunning`, `rpcrt4!NdrClientCall3`, `winhttp!HandleRpcException`, `winhttp!WinHttpCloseHandle`, `winhttp!WPP_SF_d`, `winhttp!WxReportSwallowedFatalException`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (2 across corpus):** `networkproxycsp!sub_1800033D0`, `whhelper!SetAdvProxySettings`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpSetProxySettingsPerUser(std::int32_t fProxySettingsPerUser)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `fProxySettingsPerUser` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying proxy settings per user. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `HRESULT_FROM_WIN32(ERROR_SUCCESS)`, `E_UNEXPECTED`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `E_INVALIDARG`, `S_OK`, `ERROR_WINHTTP_SHUTDOWN`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetProxySettingsPerUser(0);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSetSecureLegacyServersAppCompat`
+
+**Kind:** `Function` | **Ordinal:** `79` | **CC:** `stdcall` | **x86 stack:** `0B`
+
+Updates or configures secure legacy servers app compat.
+
+- **Signature:** `void CBNT_WINAPI WinHttpSetSecureLegacyServersAppCompat()`
+
+- **Returns:** None (`void`); does not return a status value.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+if (auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetSecureLegacyServersAppCompat(); !res.has_value()) { /* handle load error */ }
+```
+
+### `winhttp!WinHttpSetStatusCallback`
+
+**Kind:** `Function` | **Ordinal:** `80` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpsetstatuscallback)
+
+The WinHttpSetStatusCallback function sets up a callback function that WinHTTP can call as progress is made during an operation.
+
+- **Internal Behavior / Modes:** Dispatches `switch (v20)` across 5 case(s) (incl. `1398957399`, `1415731024`, `1852731203`, `1902465608`, `2037936720`).
+- **Synchronization / Locks:** `Interlocked Atomic`
+- **Direct Callees:** `winhttp!GlobalDataInitialize`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!Reference@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`, `winhttp!DereferenceObject`, `ntdll!RtlSetLastWin32Error`, `winhttp!WxEtwSetActivityId`, `winhttp!WxEtwGetActivityId`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (132 across corpus):** `aadauthhelper!1WinHttpTransport`, `aadauthhelper!CloseHandleTrigger@WinHttpRequest`, `aadauthhelper!Initialize@WinHttpRequest`, `aadcloudap!1WinHttpTransport`, `aadcloudap!CloseHandleTrigger@WinHttpRequest`, `aadcloudap!Initialize@WinHttpRequest`
+- **Signature:** `void* CBNT_WINAPI WinHttpSetStatusCallback(void* hInternet, void* lpfnInternetCallback, std::uint32_t dwNotificationFlags, std::uintptr_t dwReserved)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInternet` | `void*` | `in` | `8/4B` | HINTERNET handle for which the callback is to be set. |
+| 1 | `lpfnInternetCallback` | `void*` | `in` | `8/4B` | Pointer to the callback function to call when progress is made. Set this to NULL to remove the existing callback function. For more information about the callback function, see WINHTTP_STATUS_CALLBACK . |
+| 2 | `dwNotificationFlags` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that specifies flags to indicate which events activate the callback function. The possible values are as follows. |
+| 3 | `dwReserved` | `std::uintptr_t` | `in` | `8/4B` | This parameter is reserved and must be NULL . |
+
+- **Returns:** If successful, returns a pointer to the previously defined status callback function or NULL if there was no previously defined status callback function.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetStatusCallback(nullptr, nullptr, 0U, 0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpSetTimeouts`
+
+**Kind:** `Function` | **Ordinal:** `81` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpsettimeouts)
+
+The WinHttpSetTimeouts function sets time-outs involved with HTTP transactions.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!Reference@HANDLE_OBJECT`, `winhttp!DereferenceObject`, `ntdll!EtwEventActivityIdControl`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_qq`, `winhttp!WPP_SF_qqD`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_qdddd`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (84 across corpus):** `aadauthhelper!Initialize@WinHttpRequest`, `aadauthhelper!SetTimeouts@WinHttpTransport`, `aadcloudap!Initialize@WinHttpRequest`, `aadcloudap!SetTimeouts@WinHttpTransport`, `apmon!_HttpConnect@HttpRestChannel@PrintCore`, `bingonlineservices!sub_1800376D0`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpSetTimeouts(void* hInternet, std::int32_t nResolveTimeout, std::int32_t nConnectTimeout, std::int32_t nSendTimeout, std::int32_t nReceiveTimeout)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hInternet` | `void*` | `in` | `8/4B` | The HINTERNET handle returned by WinHttpOpen or WinHttpOpenRequest . |
+| 1 | `nResolveTimeout` | `std::int32_t` | `in` | `4/4B` | A value of type integer that specifies the time-out value, in milliseconds, to use for name resolution. |
+| 2 | `nConnectTimeout` | `std::int32_t` | `in` | `4/4B` | A value of type integer that specifies the time-out value, in milliseconds, to use for server connection requests. |
+| 3 | `nSendTimeout` | `std::int32_t` | `in` | `4/4B` | A value of type integer that specifies the time-out value, in milliseconds, to use for sending requests. If sending a request takes longer than this time-out value, the send is canceled. The initial value is 30,000 (30 seconds). |
+| 4 | `nReceiveTimeout` | `std::int32_t` | `in` | `4/4B` | A value of type integer that specifies the time-out value, in milliseconds, to receive a response to a request. If a response takes longer than this time-out value, the request is canceled. The initial value is 30,000 (30 seconds). |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `S_OK`, `S_FALSE`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpSetTimeouts(nullptr, 0, 0, 0, 0);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpTimeFromSystemTime`
+
+**Kind:** `Function` | **Ordinal:** `82` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttptimefromsystemtime)
+
+The WinHttpTimeFromSystemTime function formats a date and time according to the HTTP version 1.0 specification.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `ucrtbase!_o__resetstkoflw`, `winhttp!InternetTimeFromSystemTimeA`, `kernelbase!MultiByteToWideChar`, `winhttp!WxEtwEndActivity`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeHeap`, `winhttp!WPP_SF_qq`, `winhttp!WPP_SF_d`, `kernelbase!GetLastError`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
+- **Callers (17 across corpus):** `cryptnet!InetCreateRequestHeaders`, `mcrecvsrc!sub_180036990`, `qmgr!AddIf_Unmodified_SinceHeader`, `webclnt!DavAddIfModifiedSinceHeader`, `webclnt!DavAsyncCreateQueryParentDirectory`, `webclnt!DavConvertTimeToXml`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpTimeFromSystemTime(const void* pst, wchar_t* pwszTime)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pst` | `const void*` | `in` | `8/4B` | A pointer to a SYSTEMTIME structure that contains the date and time to format. |
+| 1 | `pwszTime` | `wchar_t*` | `out` | `8/4B` | A pointer to a string buffer that receives the formatted date and time. The buffer should equal to the size, in bytes, of WINHTTP_TIME_FORMAT_BUFSIZE. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. To get extended error information, call GetLastError . Error codes include the following.
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `S_OK`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+```cpp
+wchar_t pwszTimeBuf[64]{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpTimeFromSystemTime(nullptr, pwszTimeBuf);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpTimeToSystemTime`
+
+**Kind:** `Function` | **Ordinal:** `83` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttptimetosystemtime)
+
+The WinHttpTimeToSystemTime function takes an HTTP time/date string and converts it to a SYSTEMTIME structure.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_Sq`, `winhttp!WxStringCchLengthDWordW`, `ucrtbase!_o__resetstkoflw`, `ntdll!RtlAllocateHeap`, `kernelbase!WideCharToMultiByte`, `winhttp!InternetTimeToSystemTimeA`, `kernelbase!GetLastError`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
+- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
+- **Callers (14 across corpus):** `doclient!`CHttpAgent::QueryRetryAfter'::`1'::catch$3`, `domiprov!`CHttpAgent::QueryRetryAfter'::`1'::catch$3`, `mcrecvsrc!sub_1800CF734`, `mcrecvsrc!sub_1800CFAE8`, `mfnetsrc!sub_180127AEC`, `mfnetsrc!sub_180127EA0`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpTimeToSystemTime(const wchar_t* pwszTime, void* pst)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `pwszTime` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated date/time string to convert. This value must use the format defined in section 3.3 of the RFC2616 . |
+| 1 | `pst` | `void*` | `out` | `8/4B` | Pointer to the SYSTEMTIME structure that receives the converted time. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned is:
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_INTERNAL_ERROR`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpTimeToSystemTime(L"", nullptr);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpUnregisterProxyChangeNotification`
+
+**Kind:** `Function` | **Ordinal:** `84` | **CC:** `stdcall` | **x86 stack:** `4B`
+
+Unregisters proxy change notification; delegates to `winhttp!WxProxyChangeNotificationUnregister`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`.
+
+- **Direct Callees:** `winhttp!WPP_SF_q`, `winhttp!WxProxyChangeNotificationUnregister`, `winhttp!WPP_SF_d`, `winhttp!WxReportSwallowedFatalException`, `winhttp!WX_WIN32_FROM_HR`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpUnregisterProxyChangeNotification(void* arg1)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpUnregisterProxyChangeNotification(nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWebSocketClose`
+
+**Kind:** `Function` | **Ordinal:** `85` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketclose)
+
+The WinHttpWebSocketClose function closes a WebSocket connection.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_`, `winhttp!WinHttpWebSocketCloseInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
+- **Callers (9 across corpus):** `mstscax!CloseAsync@CHttpIoRequestWinHttp`, `mstscax!Shutdown@CHttpIoRequestWinHttp`, `mstscax!StatusCallback@CHttpIoRequestWinHttp`, `rdpbase!CloseAsync@CHttpIoRequestWinHttp`, `rdpbase!Shutdown@CHttpIoRequestWinHttp`, `rdpbase!StatusCallback@CHttpIoRequestWinHttp`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpWebSocketClose(void* hWebSocket, std::uint16_t usStatus, void* pvReason, std::uint32_t dwReasonLength)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket. Note WinHttpWebSocketClose does not close this handle. To close the handle, call WinHttpCloseHandle on hWebSocket once it is no longer needed. |
+| 1 | `usStatus` | `std::uint16_t` | `in` | `2/2B` | Type: USHORT A close status code. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
+| 2 | `pvReason` | `void*` | `in, opt` | `8/4B` | Type: PVOID A detailed reason for the close. |
+| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length of pvReason , in bytes. If pvReason is NULL, this must be 0. This value must be within the range of 0 to 123. |
+
+- **Returns:** Type: DWORD With the following exception, all error codes indicate that the underlying TCP connection has been aborted.
+- **Possible Error / Status Codes:** `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SERVER_RESPONSE`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketClose(nullptr, 0U, nullptr, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWebSocketCompleteUpgrade`
+
+**Kind:** `Function` | **Ordinal:** `86` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketcompleteupgrade)
+
+The WinHttpWebSocketCompleteUpgrade function completes a WebSocket handshake started by WinHttpSendRequest .
+
+- **Direct Callees:** `winhttp!WinHttpWebSocketCompleteUpgradeInternal`
+- **Callers (3 across corpus):** `mstscax!WebSocketCompleteUpgrade@CHttpIoRequestWinHttp`, `rdpbase!WebSocketCompleteUpgrade@CHttpIoRequestWinHttp`, `rdprelaytransport!WebSocketCompleteUpgrade@CHttpIoRequestWinHttp`
+- **Signature:** `void* CBNT_WINAPI WinHttpWebSocketCompleteUpgrade(void* hRequest, std::uintptr_t pContext)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | Type: HINTERNET HTTP request handle used to send a WebSocket handshake. |
+| 1 | `pContext` | `std::uintptr_t` | `in, opt` | `8/4B` | Type: DWORD_PTR Context to be associated with the new handle. |
+
+- **Returns:** Type: HINTERNET A new WebSocket handle. If NULL, call GetLastError to determine the cause of failure.
+- **Possible Error / Status Codes:** None observed (`void` / infallible or caller-defined return value).
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketCompleteUpgrade(nullptr, 0ULL);
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWebSocketQueryCloseStatus`
+
+**Kind:** `Function` | **Ordinal:** `87` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketqueryclosestatus)
+
+The WinHttpWebSocketQueryCloseStatus function retrieves the close status sent by a server.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_`, `winhttp!WinHttpWebSocketQueryCloseStatusInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
+- **Callers (3 across corpus):** `mstscax!StatusCallback@CHttpIoRequestWinHttp`, `rdpbase!StatusCallback@CHttpIoRequestWinHttp`, `rdprelaytransport!StatusCallback@CHttpIoRequestWinHttp`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpWebSocketQueryCloseStatus(void* hWebSocket, std::uint16_t* pusStatus, void* pvReason, std::uint32_t dwReasonLength, std::uint32_t* pdwReasonLengthConsumed)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket |
+| 1 | `pusStatus` | `std::uint16_t*` | `out` | `8/4B` | Type: USHORT* A pointer to a close status code that will be filled upon return. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
+| 2 | `pvReason` | `void*` | `out` | `8/4B` | Type: PVOID A pointer to a buffer that will receive a close reason on return. |
+| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length of the pvReason buffer, in bytes. |
+| 4 | `pdwReasonLengthConsumed` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* The number of bytes consumed. If pvReason is NULL and dwReasonLength is 0, pdwReasonLengthConsumed will contain the size of the buffer that needs to be allocated by the calling application. |
+
+- **Returns:** Type: DWORD NO_ERROR on success. Otherwise an error code.
+- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`
+```cpp
+std::uint32_t pdwReasonLengthConsumedVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketQueryCloseStatus(nullptr, nullptr, nullptr, 0U, &pdwReasonLengthConsumedVal);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWebSocketReceive`
+
+**Kind:** `Function` | **Ordinal:** `88` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketreceive)
+
+The WinHttpWebSocketReceive function receives data from a WebSocket connection.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!IsValid@HANDLE_OBJECT`, `winhttp!Reference@HANDLE_OBJECT`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `winhttp!Dereference@HANDLE_OBJECT`, `winhttp!WxEtwSetActivityId`, `winhttp!ShouldStartBackgroundReceive@WEB_SOCKET_HANDLE_OBJECT`, `winhttp!EndReceive@WEB_SOCKET_HANDLE_OBJECT`, `winhttp!CompleteSynchronousReceive@WEB_SOCKET_HANDLE_OBJECT`
+- **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
+- **Callers (3 across corpus):** `mstscax!IoReadDataAsync@CHttpIoRequestWinHttp`, `rdpbase!IoReadDataAsync@CHttpIoRequestWinHttp`, `rdprelaytransport!IoReadDataAsync@CHttpIoRequestWinHttp`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpWebSocketReceive(void* hWebSocket, void* pvBuffer, std::uint32_t dwBufferLength, std::uint32_t* pdwBytesRead, void* peBufferType)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket. |
+| 1 | `pvBuffer` | `void*` | `out` | `8/4B` | Type: PVOID Pointer to a buffer to receive the data. |
+| 2 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Length of pvBuffer , in bytes. |
+| 3 | `pdwBytesRead` | `std::uint32_t*` | `out` | `8/4B` | Type: DWORD* Pointer to a DWORD that receives the number of bytes read from the connection at the end of the operation. This is set only if WinHttpWebSocketReceive returns NO_ERROR and the handle was opened in synchronous mode. |
+| 4 | `peBufferType` | `void*` | `out` | `8/4B` | Type: WINHTTP_WEB_SOCKET_BUFFER_TYPE * The type of a returned buffer. This is only set if WinHttpWebSocketReceive returns NO_ERROR and the handle was opened in synchronous mode. |
+
+- **Returns:** Type: DWORD NO_ERROR on success. Otherwise an error code.
+- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`, `ERROR_WINHTTP_INVALID_SERVER_RESPONSE`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
+```cpp
+std::uint32_t pdwBytesReadVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketReceive(nullptr, nullptr, 0U, &pdwBytesReadVal, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWebSocketSend`
+
+**Kind:** `Function` | **Ordinal:** `89` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketsend)
+
+The WinHttpWebSocketSend function sends data over a WebSocket connection.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WinHttpWebSocketSendInternal`, `winhttp!WxEtwEndActivity`, `winhttp!WPP_SF_Dqd`, `winhttp!WPP_SF_d`
+- **Callers (3 across corpus):** `mstscax!IoWriteDataAsync@CHttpIoRequestWinHttp`, `rdpbase!IoWriteDataAsync@CHttpIoRequestWinHttp`, `rdprelaytransport!IoWriteDataAsync@CHttpIoRequestWinHttp`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpWebSocketSend(void* hWebSocket, std::uint32_t eBufferType, void* pvBuffer, std::uint32_t dwBufferLength)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a websocket. |
+| 1 | `eBufferType` | `std::uint32_t` | `in` | `4/4B` | Type: WINHTTP_WEB_SOCKET_BUFFER_TYPE Type of buffer. Note Do not specify WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE . Use WinHttpWebSocketClose or WinHttpWebSocketShutdown to close the connection. |
+| 2 | `pvBuffer` | `void*` | `in` | `8/4B` | Type: PVOID Pointer to a buffer containing the data to send. Can be NULL only if dwBufferLength is 0. |
+| 3 | `dwBufferLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Length of pvBuffer . |
+
+- **Returns:** Type: DWORD NO_ERROR on success. Otherwise an error code.
+- **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_INVALID_OPERATION`, `ERROR_INVALID_PARAMETER`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketSend(nullptr, 0U, nullptr, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWebSocketShutdown`
+
+**Kind:** `Function` | **Ordinal:** `90` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketshutdown)
+
+The WinHttpWebSocketShutdown function sends a close frame to a WebSocket server to close the send channel, but leaves the receive channel open.
+
+- **Direct Callees:** `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!WPP_SF_`, `winhttp!WinHttpWebSocketShutdownInternal`, `winhttp!WPP_SF_d`, `winhttp!WxEtwEndActivity`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpWebSocketShutdown(void* hWebSocket, std::uint16_t usStatus, void* pvReason, std::uint32_t dwReasonLength)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hWebSocket` | `void*` | `in` | `8/4B` | Type: HINTERNET Handle to a WebSocket. Note WinHttpWebSocketShutdown does not close this handle. To close the handle, call WinHttpCloseHandle on hWebSocket once it is no longer needed. |
+| 1 | `usStatus` | `std::uint16_t` | `in` | `2/2B` | Type: USHORT A close status code. See WINHTTP_WEB_SOCKET_CLOSE_STATUS for possible values. |
+| 2 | `pvReason` | `void*` | `in, opt` | `8/4B` | Type: PVOID A detailed reason for the close. |
+| 3 | `dwReasonLength` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The length of pvReason , in bytes. If pvReason is NULL, this must be 0. This value must be within the range of 0 to 123. |
+
+- **Returns:** Type: DWORD With the following exception, all error codes indicate that the underlying TCP connection has been aborted.
+- **Possible Error / Status Codes:** `ERROR_IO_PENDING`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWebSocketShutdown(nullptr, 0U, nullptr, 0U);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWriteData`
+
+**Kind:** `Function` | **Ordinal:** `91` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpwritedata)
+
+The WinHttpWriteData function writes request data to an HTTP server.
+
+- **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
+- **Direct Callees:** `winhttp!IsValid@HANDLE_OBJECT`, `ntdll!EtwEventActivityIdControl`, `kernelbase!GetTickCount`, `kernel32!GetCurrentProcessId`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `winhttp!WriteData@HTTP_USER_REQUEST`, `ntdll!RtlSetLastWin32Error`, `winhttp!WPP_SF_d`, `winhttp!WPP_SF_q`
+- **Syscall Reach:** `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceControl`, `NtTraceEvent`
+- **Callers (53 across corpus):** `apmon!_WriteHttpData@HttpRestChannel@PrintCore`, `bingonlineservices!sub_180032FAC`, `bingonlineservices!sub_180033208`, `bingonlineservices!sub_180035088`, `dafipp!_WriteHttpData@HttpRestChannel@PrintCore`, `dafmcp!_WriteHttpData@HttpRestChannel@PrintCore`
+- **Signature:** `std::int32_t CBNT_WINAPI WinHttpWriteData(void* hRequest, const void* buffer, std::uint32_t dwNumberOfBytesToWrite, std::uint32_t* lpdwNumberOfBytesWritten)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hRequest` | `void*` | `in` | `8/4B` | Valid HINTERNET handle returned by WinHttpOpenRequest . Wait until WinHttpSendRequest has completed before calling this function. |
+| 1 | `buffer` | `const void*` | `in` | `8/4B` | Pointer to a buffer that contains the data to be sent to the server. Be sure that this buffer remains valid until after WinHttpWriteData completes. |
+| 2 | `dwNumberOfBytesToWrite` | `std::uint32_t` | `in` | `4/4B` | Unsigned long integer value that contains the number of bytes to be written to the file. |
+| 3 | `lpdwNumberOfBytesWritten` | `std::uint32_t*` | `out` | `8/4B` | Pointer to an unsigned long integer variable that receives the number of bytes written to the buffer. |
+
+- **Returns:** Returns TRUE if successful, or FALSE otherwise. For extended error information, call GetLastError . Among the error codes returned are:
+- **Possible Error / Status Codes:** `ERROR_WINHTTP_CONNECTION_ERROR`, `ERROR_WINHTTP_INCORRECT_HANDLE_STATE`, `ERROR_WINHTTP_INCORRECT_HANDLE_TYPE`, `ERROR_WINHTTP_INTERNAL_ERROR`, `ERROR_WINHTTP_OPERATION_CANCELLED`, `ERROR_WINHTTP_TIMEOUT`, `ERROR_NOT_ENOUGH_MEMORY`, `S_OK`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_BUFFER_SIZE`, `STATUS_INVALID_DEVICE_REQUEST`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_PENDING`
+```cpp
+std::uint32_t lpdwNumberOfBytesWrittenVal{};
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWriteData(nullptr, nullptr, 0U, &lpdwNumberOfBytesWrittenVal);
+if (res.has_value() && (*res != 0)) { /* consume *res */ }
+```
+
+### `winhttp!WinHttpWriteProxySettings`
+
+**Kind:** `Function` | **Ordinal:** `92` | **CC:** `stdcall` | **x86 stack:** `12B`
+
+Writes proxy settings; delegates to `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!GetAutoproxyBinding`.
+
+- **Direct Callees:** `winhttp!WPP_SF_qlq`, `winhttp!WinHttpEtwSetActivityIdFromHandle`, `winhttp!MapHandleToAddress`, `winhttp!RGetHandleType`, `winhttp!GetAutoproxyBinding`, `winhttp!CheckAutoProxyServiceIsRunning`, `rpcrt4!NdrClientCall3`, `winhttp!HandleRpcException`, `winhttp!Dereference@HANDLE_OBJECT`, `winhttp!WPP_SF_d`
+- **Callers (6 across corpus):** `networkproxycsp!sub_1800033D0`, `rasapi32!RasSetInternetOptions`, `rasapi32!RasRestoreDefaultLegacyProxySettings`, `whhelper!SetAdvProxySettings`, `wininet!ReadProxySettings`, `wininet!WriteProxySettings`
+- **Signature:** `std::uint32_t CBNT_WINAPI WinHttpWriteProxySettings(void* hSession, std::int32_t fForceUpdate, void* pWinHttpProxySettings)`
+
+| # | Parameter | Type | Dir | Size (x64/x86) | Description |
+| ---: | :--- | :--- | :---: | :---: | :--- |
+| 0 | `hSession` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing session storage. |
+| 1 | `fForceUpdate` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying force update. |
+| 2 | `pWinHttpProxySettings` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing win http proxy settings storage. |
+
+- **Returns:** Returns `std::uint32_t`.
+- **Possible Error / Status Codes:** `E_INVALIDARG`
+```cpp
+const auto res = CbNt::Layers::WinHttp::InvokeWinHttpWriteProxySettings(nullptr, 0, nullptr);
+if (res.has_value() && (true)) { /* consume *res */ }
+```
