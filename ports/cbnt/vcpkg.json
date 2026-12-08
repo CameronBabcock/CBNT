@@ -1,0 +1,7 @@
+{
+  "name": "cbnt",
+  "version-semver": "0.6.0",
+  "description": "Clean-room ISO C++23 Windows NT, Win32, Ring -1 Hyper-V, VTL1 Secure Call & IUM header and named-module library.",
+  "homepage": "https://github.com/CameronBabcock/CBNT",
+  "supports": "windows & (x64 | x86 | arm64)"
+}

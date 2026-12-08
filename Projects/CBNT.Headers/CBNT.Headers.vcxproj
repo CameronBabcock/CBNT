@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{62288589-D740-5AD4-8C10-D5600BDD673F}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>CBNT.Headers</RootNamespace>
+    <ProjectName>CBNT.Headers</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemGroup>
+    <ClInclude Include="..\..\Include\\advapi32.h" />
+    <ClInclude Include="..\..\Include\\bcrypt.h" />
+    <ClInclude Include="..\..\Include\\crypt32.h" />
+    <ClInclude Include="..\..\Include\\kernel32.h" />
+    <ClInclude Include="..\..\Include\\kernelbase.h" />
+    <ClInclude Include="..\..\Include\\Native\NtAlpc.h" />
+    <ClInclude Include="..\..\Include\\Native\NtAlpcRtl.h" />
+    <ClInclude Include="..\..\Include\\Native\NtBootFirmware.h" />
+    <ClInclude Include="..\..\Include\\Native\NtCommon.h" />
+    <ClInclude Include="..\..\Include\\Native\NtCrt.h" />
+    <ClInclude Include="..\..\Include\\Native\NtCsr.h" />
+    <ClInclude Include="..\..\Include\\Native\NtDbg.h" />
+    <ClInclude Include="..\..\Include\\Native\NtDebugTrace.h" />
+    <ClInclude Include="..\..\Include\\Native\NtEnclave.h" />
+    <ClInclude Include="..\..\Include\\Native\NtEnums.h" />
+    <ClInclude Include="..\..\Include\\Native\NtEtw.h" />
+    <ClInclude Include="..\..\Include\\Native\NtExportsMisc.h" />
+    <ClInclude Include="..\..\Include\\Native\NtIo.h" />
+    <ClInclude Include="..\..\Include\\Native\NtJobSilo.h" />
+    <ClInclude Include="..\..\Include\\Native\NtKernelStructs.h" />
+    <ClInclude Include="..\..\Include\Native\NtInfoStructs.h" />
+    <ClInclude Include="..\..\Include\Native\NtRuntimeStructs.h" />
+    <ClInclude Include="..\..\Include\Native\NtConstants.h" />
+    <ClInclude Include="..\..\Include\Native\NtDllInternals.h" />
+    <ClInclude Include="..\..\Include\Native\NtSecureCalls.h" />
+    <ClInclude Include="..\..\Include\Native\WindowsKernelNative.h" />
+    <ClInclude Include="..\..\Include\Native\NtBuildDrift.h" />
+    <ClInclude Include="..\..\Include\Native\NtKernelExports.h" />
+    <ClInclude Include="..\..\Include\Native\NtIum.h" />
+    <ClInclude Include="..\..\Include\Native\NtHypercalls.h" />
+    <ClInclude Include="..\..\Include\Native\NtDllGlobals.h" />
+    <ClInclude Include="..\..\Include\\Native\NtLdr.h" />
+    <ClInclude Include="..\..\Include\\Native\NtMemory.h" />
+    <ClInclude Include="..\..\Include\\Native\NtMisc.h" />
+    <ClInclude Include="..\..\Include\\Native\NtObject.h" />
+    <ClInclude Include="..\..\Include\\Native\NtPebTeb.h" />
+    <ClInclude Include="..\..\Include\\Native\NtProcess.h" />
+    <ClInclude Include="..\..\Include\\Native\NtRegistry.h" />
+    <ClInclude Include="..\..\Include\\Native\NtRtlMemory.h" />
+    <ClInclude Include="..\..\Include\\Native\NtRtlMisc.h" />
+    <ClInclude Include="..\..\Include\\Native\NtRtlProcess.h" />
+    <ClInclude Include="..\..\Include\\Native\NtRtlSecurity.h" />
+    <ClInclude Include="..\..\Include\\Native\NtRtlStrings.h" />
+    <ClInclude Include="..\..\Include\\Native\NtRtlSync.h" />
+    <ClInclude Include="..\..\Include\\Native\NtSecurity.h" />
+    <ClInclude Include="..\..\Include\\Native\NtStatusCodes.h" />
+    <ClInclude Include="..\..\Include\\Native\NtStructs.h" />
+    <ClInclude Include="..\..\Include\\Native\NtSync.h" />
+    <ClInclude Include="..\..\Include\\Native\NtSyscallNumbers.h" />
+    <ClInclude Include="..\..\Include\\Native\NtSystemInfo.h" />
+    <ClInclude Include="..\..\Include\\Native\NtThread.h" />
+    <ClInclude Include="..\..\Include\\Native\NtThreadPool.h" />
+    <ClInclude Include="..\..\Include\\Native\NtTimePower.h" />
+    <ClInclude Include="..\..\Include\\Native\NtTransaction.h" />
+    <ClInclude Include="..\..\Include\\Native\NtWnf.h" />
+    <ClInclude Include="..\..\Include\\Native\NtZwAliases.h" />
+    <ClInclude Include="..\..\Include\\Native\Win32uComposition.h" />
+    <ClInclude Include="..\..\Include\\Native\Win32uDxgk.h" />
+    <ClInclude Include="..\..\Include\\Native\Win32uExports.h" />
+    <ClInclude Include="..\..\Include\\Native\Win32uGdi.h" />
+    <ClInclude Include="..\..\Include\\Native\Win32uTypes.h" />
+    <ClInclude Include="..\..\Include\\Native\Win32uUser.h" />
+    <ClInclude Include="..\..\Include\\Native\WindowsNative.h" />
+    <ClInclude Include="..\..\Include\\ntdll.h" />
+    <ClInclude Include="..\..\Include\\ole32.h" />
+    <ClInclude Include="..\..\Include\\sechost.h" />
+    <ClInclude Include="..\..\Include\\ucrtbase.h" />
+    <ClInclude Include="..\..\Include\\user32.h" />
+    <ClInclude Include="..\..\Include\\win32u.h" />
+    <ClInclude Include="..\..\Include\\CBNT.h" />
+    <ClInclude Include="..\..\Include\\CBNT\Common.h" />
+    <ClInclude Include="..\..\Include\\ws2_32.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

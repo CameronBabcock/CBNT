@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{6D2E9B4A-5C18-4A0E-B732-91F0C3E4A821}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>layers.Tests</RootNamespace>
+    <ProjectName>layers.Tests</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(CbNtBuildDir)TestSettings.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="LayerTestHarness.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LayerCoexistenceAndAbiTests.cpp" />
+    <ClCompile Include="LayerInstrumentedRoundTripTests.cpp" />
+    <ClCompile Include="Functional\FuncBatch1_UcrtBase_MathAndChar.cpp" />
+    <ClCompile Include="Functional\FuncBatch1_UcrtBase_StrAndStdlib.cpp" />
+    <ClCompile Include="LayerContractTests.cpp" />
+    <ClCompile Include="SdkAbiProofTests.cpp">
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="LayerDeepEnumAndBoundsTests.cpp" />
+    <ClCompile Include="LayerPerFunctionTests.cpp" />
+    <ClCompile Include="LayerMultiModeTests.cpp" />
+    <ClCompile Include="LayersTestMain.cpp" />
+    <ClCompile Include="LayerTestHarness.cpp" />
+    <ClCompile Include="Functional\FuncBatch1_UcrtBase_IoTimeAndChild.cpp" />
+    <ClCompile Include="Functional\FuncBatch2_KernelBase32_FileMemAndIpc.cpp" />
+    <ClCompile Include="Functional\FuncBatch2_KernelBase32_ProcSyncNlsAndChild.cpp" />
+    <ClCompile Include="Functional\FuncBatch4_AdvApiSecHost.cpp" />
+    <ClCompile Include="Functional\FuncBatch5_Crypto.cpp" />
+    <ClCompile Include="Functional\FuncBatch6_NetworkRpc.cpp" />
+    <ClCompile Include="Functional\FuncBatch7_ComOle.cpp" />
+    <ClCompile Include="Functional\FuncBatch8_User32Gdi32.cpp" />
+    <ClCompile Include="Functional\FuncBatch9_ShellDbgCfg.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ThirdParty\googletest\GoogleTest.vcxproj">
+      <Project>{D46A1EDE-7A0B-5DEC-8562-585E88EB603B}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Common\CBNT.TestCommon.vcxproj">
+      <Project>{F8CDF6A5-AD4F-5513-8121-2D99867BA2C4}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

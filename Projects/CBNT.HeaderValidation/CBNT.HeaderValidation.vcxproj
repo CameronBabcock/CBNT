@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{BF96E79A-C13D-51B2-95F3-77F9B10F1A09}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>CBNT.HeaderValidation</RootNamespace>
+    <ProjectName>CBNT.HeaderValidation</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <Import Project="$(CbNtBuildDir)CompilerSettings.props" />
+  <PropertyGroup Label="UserMacros" />
+  <ItemGroup>
+    <ClCompile Include="GeneratedChecks\Validate_advapi32_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_bcrypt_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_crypt32_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_kernel32_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_kernelbase_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtAlpc_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtAlpcRtl_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtBootFirmware_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtCommon_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtCrt_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtCsr_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDbg_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDebugTrace_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtEnclave_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtEnums_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtEtw_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtExportsMisc_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtIo_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtJobSilo_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtKernelStructs_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtInfoStructs_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRuntimeStructs_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtConstants_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDllInternals_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSecureCalls_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Shell32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_ShlwApiExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_WinHttpExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_DnsApiExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_CfgMgr32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Gdi32FullExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_DbgHelpExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_NCryptExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_ComBaseExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_RpcRt4Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_KernelMode.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_WindowsKernelNative_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtBuildDrift_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtKernelExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtIum_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtHypercalls_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDllGlobals_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtLdr_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtMemory_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtMisc_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtObject_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtPebTeb_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtProcess_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRegistry_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlMemory_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlMisc_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlProcess_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlSecurity_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlStrings_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlSync_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSecurity_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtStatusCodes_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtStructs_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSync_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSyscallNumbers_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSystemInfo_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtThread_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtThreadPool_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtTimePower_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtTransaction_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtWnf_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtZwAliases_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uComposition_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uDxgk_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uGdi_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uTypes_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_Win32uUser_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Native_WindowsNative_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_ntdll_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_ole32_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_sechost_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_ucrtbase_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_user32_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_win32u_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_CBNT_Common_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_CBNT_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_ws2_32_h.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>
