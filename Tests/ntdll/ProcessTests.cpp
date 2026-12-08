@@ -71,7 +71,7 @@ TEST(NtDllProcess, NtQueryInformationProcessAndRtlGetCurrentPeb)
 
     // Error check: invalid handle
     const CbNt::NtStatus badHandle = (*fnQueryProc)(
-        reinterpret_cast<HANDLE>(static_cast<std::intptr_t>(0x12345670)),
+        std::bit_cast<HANDLE>(static_cast<std::intptr_t>(0x12345670)),
         CbNt::NtDll::ProcessInformationClass::ProcessBasicInformation,
         &pbi,
         sizeof(pbi),
@@ -86,7 +86,7 @@ TEST(NtDllProcess, NtOpenProcessSelfAndClose)
 
     CbNt::NtDll::ObjectAttributes oa{};
     CbNt::NtDll::ClientId cid{};
-    cid.uniqueProcess = reinterpret_cast<HANDLE>(static_cast<std::uintptr_t>(::GetCurrentProcessId()));
+    cid.uniqueProcess = std::bit_cast<HANDLE>(static_cast<std::uintptr_t>(::GetCurrentProcessId()));
 
     CbNt::Testing::UniqueNtHandle procHandle;
     const CbNt::NtStatus status = (*fnOpen)(procHandle.Put(), PROCESS_QUERY_LIMITED_INFORMATION, &oa, &cid);

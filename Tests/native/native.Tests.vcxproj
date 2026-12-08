@@ -99,6 +99,9 @@
     <ClCompile Include="Functional\FuncBatch3_NtDll_SyscallsAndZwTwins.cpp" />
     <ClCompile Include="Functional\FuncBatch3_NtDll_RtlCrtTpLdrAndChild.cpp" />
     <ClCompile Include="Functional\FuncBatch8_Win32u.cpp" />
+    <ClCompile Include="Functional\FuncCap_Win32u_Comprehensive.cpp" />
+    <ClCompile Include="Functional\FuncCap_NtDll_SyscallsAll.cpp" />
+    <ClCompile Include="Functional\FuncCap_NtDll_RtlLdrTpAlpc.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ThirdParty\googletest\GoogleTest.vcxproj">

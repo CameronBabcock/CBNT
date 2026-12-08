@@ -84,8 +84,8 @@ TEST(Win32uSyscalls, ThreadStateSystemDpiCompatibleDcAndBuild26340Abi)
     if (CbNt::Testing::GetVerifiedWindowsBuildNumber() >= 26340U && fnDpiArr.has_value())
     {
         constexpr std::uintptr_t kDummyBase = 0x0000000000100000ULL;
-        const void* res = (*fnDpiArr)(reinterpret_cast<const void*>(kDummyBase));
-        const auto delta = reinterpret_cast<std::uintptr_t>(res) - kDummyBase;
+        const void* res = (*fnDpiArr)(std::bit_cast<const void*>(kDummyBase));
+        const auto delta = std::bit_cast<std::uintptr_t>(res) - kDummyBase;
         EXPECT_GT(delta, 0U);
         EXPECT_EQ(delta, 7656U);
     }

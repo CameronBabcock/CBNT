@@ -697,7 +697,7 @@ TEST(Light_NtDllExportTests, RtlLdrAndThreadPoolRoundTrips)
     // ThreadPool (TpAllocWork / TpPostWork / TpWaitForWorkCallbacks — deterministic wait, zero sleep()!)
     std::atomic<std::uint32_t> counter{ 0U };
     void* tpWork = nullptr;
-    ASSERT_EQ(InvokeTpAllocWork(&tpWork, reinterpret_cast<void*>(&SampleTpWorkCallback), &counter, nullptr).value(), NtStatusCode::Success);
+    ASSERT_EQ(InvokeTpAllocWork(&tpWork, std::bit_cast<void*>(&SampleTpWorkCallback), &counter, nullptr).value(), NtStatusCode::Success);
     ASSERT_NE(tpWork, nullptr);
     ASSERT_TRUE(InvokeTpPostWork(tpWork).has_value());
     ASSERT_TRUE(InvokeTpWaitForWork(tpWork, 0U).has_value());

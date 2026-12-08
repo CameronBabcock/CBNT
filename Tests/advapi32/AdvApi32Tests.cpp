@@ -36,7 +36,7 @@ TEST(AdvApi32Registry, ReadCurrentVersionKeyAndErrorOnMissingSubkey)
         L"CurrentBuildNumber",
         nullptr,
         &type,
-        reinterpret_cast<std::uint8_t*>(buildBuf.data()),
+        std::bit_cast<std::uint8_t*>(buildBuf.data()),
         &cbData);
     ASSERT_EQ(qRes, ERROR_SUCCESS);
     EXPECT_EQ(type, static_cast<DWORD>(REG_SZ));

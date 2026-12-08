@@ -26,10 +26,10 @@ TEST(NtDllThread, NtQueryInformationThreadSelfMatchesIds)
     EXPECT_EQ(retLen, sizeof(tbi));
     EXPECT_NE(tbi.tebBaseAddress, nullptr);
     EXPECT_EQ(
-        reinterpret_cast<std::uintptr_t>(tbi.clientId.uniqueProcess),
+        std::bit_cast<std::uintptr_t>(tbi.clientId.uniqueProcess),
         static_cast<std::uintptr_t>(::GetCurrentProcessId()));
     EXPECT_EQ(
-        reinterpret_cast<std::uintptr_t>(tbi.clientId.uniqueThread),
+        std::bit_cast<std::uintptr_t>(tbi.clientId.uniqueThread),
         static_cast<std::uintptr_t>(::GetCurrentThreadId()));
 }
 

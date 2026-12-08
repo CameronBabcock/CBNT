@@ -2675,7 +2675,7 @@ TEST(Light_ExportTests, All490NtAndZwSyscallStubsAdaptAndMatchBuild26340)
         ASSERT_NE(zwProc, nullptr) << "Missing " << zwName;
         EXPECT_EQ(ntProc, zwProc) << "Nt/Zw entry mismatch for " << ntName;
 
-        const auto stub = InspectSyscallStub(reinterpret_cast<const void*>(ntProc));
+        const auto stub = InspectSyscallStub(std::bit_cast<const void*>(ntProc));
         ASSERT_TRUE(stub.has_value()) << ntName;
 
         if (entry.isDirectStub)
@@ -2731,7 +2731,7 @@ TEST(Light_ExportTests, All1555Win32uExportsAndStubsVerifyOnBuild26340)
         ASSERT_NE(proc, nullptr) << "Missing win32u syscall: " << name;
         ++resolvedCount;
 
-        const auto stub = InspectSyscallStub(reinterpret_cast<const void*>(proc));
+        const auto stub = InspectSyscallStub(std::bit_cast<const void*>(proc));
         ASSERT_TRUE(stub.has_value()) << name;
         EXPECT_EQ(stub->kind, SyscallStubKind::DirectSyscall) << name;
         if (stub->kind == SyscallStubKind::DirectSyscall)
@@ -2755,7 +2755,7 @@ TEST(Light_ExportTests, All1555Win32uExportsAndStubsVerifyOnBuild26340)
         {
             const FARPROC proc = ::GetProcAddress(*mod, name);
             ASSERT_NE(proc, nullptr) << "Missing retired win32u tombstone: " << name;
-            const auto stub = InspectSyscallStub(reinterpret_cast<const void*>(proc));
+            const auto stub = InspectSyscallStub(std::bit_cast<const void*>(proc));
             ASSERT_TRUE(stub.has_value()) << name;
             EXPECT_EQ(stub->kind, SyscallStubKind::FailFastTombstone) << "Expected tombstone for " << name;
         }

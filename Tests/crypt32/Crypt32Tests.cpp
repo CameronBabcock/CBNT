@@ -38,11 +38,11 @@ TEST(Crypt32EncodingAndStores, Base64RoundTripDpapiAndMemoryCertStore)
     std::vector<std::uint8_t> decoded(binLen);
     ASSERT_NE((*fnStrToBin)(b64.c_str(), outChars, CbNt::Crypt32::CryptStringBase64, decoded.data(), &binLen, nullptr, nullptr), 0);
     ASSERT_EQ(binLen, raw.size());
-    EXPECT_EQ(std::string(reinterpret_cast<const char*>(decoded.data()), binLen), "foobar");
+    EXPECT_EQ(std::string(std::bit_cast<const char*>(decoded.data()), binLen), "foobar");
 
     // In-memory certificate store lifecycle
     CbNt::Crypt32::CertStoreHandle store = (*fnOpenStore)(
-        reinterpret_cast<const char*>(CbNt::Crypt32::CertStoreProvMemory), 0U, 0U, 0U, nullptr);
+        std::bit_cast<const char*>(static_cast<std::uintptr_t>(CbNt::Crypt32::CertStoreProvMemory)), 0U, 0U, 0U, nullptr);
     ASSERT_NE(store, nullptr);
     EXPECT_NE((*fnCloseStore)(store, 0U), 0);
 

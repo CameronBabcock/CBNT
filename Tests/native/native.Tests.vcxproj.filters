@@ -53,5 +53,14 @@
     <ClCompile Include="Functional\FuncBatch8_Win32u.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Functional\FuncCap_Win32u_Comprehensive.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap_NtDll_SyscallsAll.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap_NtDll_RtlLdrTpAlpc.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

@@ -69,7 +69,7 @@ TEST(BCryptCrypto, Sha256KnownAnswerVectorEnumAndGenRandom)
         (*fnProp)(
             alg,
             CbNt::BCrypt::PropObjectLength,
-            reinterpret_cast<std::uint8_t*>(&objLen),
+            std::bit_cast<std::uint8_t*>(&objLen),
             sizeof(objLen),
             &resLen,
             0U),
@@ -78,7 +78,7 @@ TEST(BCryptCrypto, Sha256KnownAnswerVectorEnumAndGenRandom)
         (*fnProp)(
             alg,
             CbNt::BCrypt::PropHashDigestLength,
-            reinterpret_cast<std::uint8_t*>(&digestLen),
+            std::bit_cast<std::uint8_t*>(&digestLen),
             sizeof(digestLen),
             &resLen,
             0U),

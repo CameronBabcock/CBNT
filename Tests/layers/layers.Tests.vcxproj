@@ -85,6 +85,17 @@
     <ClCompile Include="Functional\FuncBatch7_ComOle.cpp" />
     <ClCompile Include="Functional\FuncBatch8_User32Gdi32.cpp" />
     <ClCompile Include="Functional\FuncBatch9_ShellDbgCfg.cpp" />
+    <ClCompile Include="Functional\FuncCap_Crypto_BCryptNCryptCrypt32.cpp" />
+    <ClCompile Include="Functional\FuncCap_UcrtBase_Remaining.cpp" />
+    <ClCompile Include="Functional\FuncCap_DbgHelp_CfgMgr32.cpp" />
+    <ClCompile Include="Functional\FuncCap_SecHost_AdvApi32.cpp" />
+    <ClCompile Include="Functional\FuncCap_RpcRt4.cpp" />
+    <ClCompile Include="Functional\FuncCap_Gdi32Full_User32.cpp" />
+    <ClCompile Include="Functional\FuncCap_KernelBase_Comprehensive.cpp" />
+    <ClCompile Include="Functional\FuncCap_Kernel32_Comprehensive.cpp" />
+    <ClCompile Include="Functional\FuncCap_Ole32_ComBase.cpp" />
+    <ClCompile Include="Functional\FuncCap_ShlwApi_Shell32.cpp" />
+    <ClCompile Include="Functional\FuncCap_Net_WinHttpWs2Dns.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ThirdParty\googletest\GoogleTest.vcxproj">
