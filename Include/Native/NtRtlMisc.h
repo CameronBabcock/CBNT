@@ -1143,14 +1143,14 @@ using TFnRtlCreateBootStatusDataFile = NtStatus(CBNT_NTAPI*)(const wchar_t* file
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Win32 callers: `kernel32!CreateBoundaryDescriptorA`, `kernelbase!CreateBoundaryDescriptorW`
-using TFnRtlCreateBoundaryDescriptor = NtStatus(CBNT_NTAPI*)(UnicodeString* name, std::uint32_t flags);
+using TFnRtlCreateBoundaryDescriptor = void*(CBNT_NTAPI*)(UnicodeString* name, std::uint32_t flags);
 /// @brief Dynamically resolves `RtlCreateBoundaryDescriptor` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlCreateBoundaryDescriptor, NativeError> ResolveRtlCreateBoundaryDescriptor() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlCreateBoundaryDescriptor>(s_cache, ModuleNames::NtDll, "RtlCreateBoundaryDescriptor");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlCreateBoundaryDescriptor(UnicodeString* name, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlCreateBoundaryDescriptor(UnicodeString* name, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveRtlCreateBoundaryDescriptor();
     if (!fn)
@@ -1167,14 +1167,14 @@ using TFnRtlCreateBoundaryDescriptor = NtStatus(CBNT_NTAPI*)(UnicodeString* name
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSection`, `NtFreeVirtualMemory`, `NtMapViewOfSection`, `NtUnmapViewOfSection`
 /// @note Win32 callers: `kernel32!Heap32First`, `kernel32!Heap32Next`
-using TFnRtlCreateQueryDebugBuffer = NtStatus(CBNT_NTAPI*)(void* he, ULongPtr unusedArg2);
+using TFnRtlCreateQueryDebugBuffer = void*(CBNT_NTAPI*)(void* he, ULongPtr unusedArg2);
 /// @brief Dynamically resolves `RtlCreateQueryDebugBuffer` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlCreateQueryDebugBuffer, NativeError> ResolveRtlCreateQueryDebugBuffer() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlCreateQueryDebugBuffer>(s_cache, ModuleNames::NtDll, "RtlCreateQueryDebugBuffer");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlCreateQueryDebugBuffer(void* he, ULongPtr unusedArg2) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlCreateQueryDebugBuffer(void* he, ULongPtr unusedArg2) noexcept
 {
     const auto fn = ResolveRtlCreateQueryDebugBuffer();
     if (!fn)
@@ -5373,14 +5373,14 @@ using TFnRtlRbRemoveNode = NtStatus(CBNT_NTAPI*)(RtlRbTree* tree, RtlBalancedNod
 /// @param rcuAllocateContext [in] Source type `ULONG_PTR`.
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnRtlRcuAllocate = NtStatus(CBNT_NTAPI*)(ULongPtr rcuAllocateContext);
+using TFnRtlRcuAllocate = void*(CBNT_NTAPI*)(ULongPtr rcuAllocateContext);
 /// @brief Dynamically resolves `RtlRcuAllocate` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlRcuAllocate, NativeError> ResolveRtlRcuAllocate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlRcuAllocate>(s_cache, ModuleNames::NtDll, "RtlRcuAllocate");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlRcuAllocate(ULongPtr rcuAllocateContext) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlRcuAllocate(ULongPtr rcuAllocateContext) noexcept
 {
     const auto fn = ResolveRtlRcuAllocate();
     if (!fn)
@@ -6650,7 +6650,7 @@ using TFnRtlTraceDatabaseAdd = NtStatus(CBNT_NTAPI*)(
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
 /// @note Kernel path: `NtAllocateVirtualMemory`
-using TFnRtlTraceDatabaseCreate = NtStatus(CBNT_NTAPI*)(
+using TFnRtlTraceDatabaseCreate = void*(CBNT_NTAPI*)(
     SizeT size,
     ULongPtr maximumSize,
     ULongPtr flags,
@@ -6662,7 +6662,7 @@ using TFnRtlTraceDatabaseCreate = NtStatus(CBNT_NTAPI*)(
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlTraceDatabaseCreate>(s_cache, ModuleNames::NtDll, "RtlTraceDatabaseCreate");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlTraceDatabaseCreate(
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeRtlTraceDatabaseCreate(
     SizeT size,
     ULongPtr maximumSize,
     ULongPtr flags,

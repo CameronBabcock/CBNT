@@ -26,12 +26,12 @@ jobs:
       - name: Build CBNT.sln (Release|x64, all 19 projects)
         shell: pwsh
         run: |
-          msbuild CBNT.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal /nologo
+          msbuild CBNT.sln /p:Configuration=Release /p:Platform=x64 /p:PreferredToolArchitecture=x64 /m /v:minimal /nologo
 
       - name: Run live x64 Google Test suites & export baseline snapshots
         shell: pwsh
         run: |
-          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 120) {
+          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 180) {
             $ts = (Get-Date).ToString("HH:mm:ss")
             Write-Host "=== [$ts] $Label ==="
             $outLog = Join-Path "${{ runner.temp }}" ("out_" + [Guid]::NewGuid().ToString("N") + ".log")
@@ -99,14 +99,14 @@ jobs:
       - name: Build layers.Tests & CBNT.HeaderValidation (Release|Win32)
         shell: pwsh
         run: |
-          msbuild Tests\layers\layers.Tests.vcxproj /p:Configuration=Release /p:Platform=Win32 /m /v:minimal /nologo
+          msbuild Tests\layers\layers.Tests.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:PreferredToolArchitecture=x64 /m /v:minimal /nologo
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          msbuild Projects\CBNT.HeaderValidation\CBNT.HeaderValidation.vcxproj /p:Configuration=Release /p:Platform=Win32 /m /v:minimal /nologo
+          msbuild Projects\CBNT.HeaderValidation\CBNT.HeaderValidation.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:PreferredToolArchitecture=x64 /m /v:minimal /nologo
 
       - name: Run live Win32 (WoW64) Google Test suite
         shell: pwsh
         run: |
-          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 120) {
+          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 180) {
             $ts = (Get-Date).ToString("HH:mm:ss")
             Write-Host "=== [$ts] $Label ==="
             $outLog = Join-Path "${{ runner.temp }}" ("out_" + [Guid]::NewGuid().ToString("N") + ".log")

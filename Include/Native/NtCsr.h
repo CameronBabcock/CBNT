@@ -18,14 +18,14 @@ namespace CbNt::Native
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`
 /// @note Win32 callers: `kernel32!BaseDllReadWriteIniFile`, `kernelbase!CompareStringA`, `kernelbase!CompareStringW`, `kernelbase!GetLocaleInfoHelper`, `kernelbase!GetStringTypeExW`, `kernelbase!GetUserOverrideString`
-using TFnCsrAllocateCaptureBuffer = NtStatus(CBNT_NTAPI*)(SizeT size, SizeT size2);
+using TFnCsrAllocateCaptureBuffer = void*(CBNT_NTAPI*)(SizeT size, SizeT size2);
 /// @brief Dynamically resolves `CsrAllocateCaptureBuffer` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnCsrAllocateCaptureBuffer, NativeError> ResolveCsrAllocateCaptureBuffer() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnCsrAllocateCaptureBuffer>(s_cache, ModuleNames::NtDll, "CsrAllocateCaptureBuffer");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeCsrAllocateCaptureBuffer(SizeT size, SizeT size2) noexcept
+[[nodiscard]] inline std::expected<void*, NativeError> InvokeCsrAllocateCaptureBuffer(SizeT size, SizeT size2) noexcept
 {
     const auto fn = ResolveCsrAllocateCaptureBuffer();
     if (!fn)

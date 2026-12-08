@@ -3737,10 +3737,9 @@ using TFnstrtoul = std::uint32_t(__cdecl*)(const char* string, char** endPtr, st
 /// @param unusedArg4 [in] Source type `VOID`.
 /// @return `std::int32_t`.
 using TFnswprintf = std::int32_t(__cdecl*)(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    void* unusedArg4);
+    wchar_t* buffer,
+    const wchar_t* format,
+    void* optionalArg);
 /// @brief Dynamically resolves `swprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnswprintf, NativeError> Resolveswprintf() noexcept
 {
@@ -3748,17 +3747,16 @@ using TFnswprintf = std::int32_t(__cdecl*)(
     return ResolveExportCached<TFnswprintf>(s_cache, ModuleNames::NtDll, "swprintf");
 }
 [[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswprintf(
-    wchar_t* wcharTconst,
-    std::uint64_t unsignedlonglong,
-    wchar_t* wcharTconst2,
-    void* unusedArg4) noexcept
+    wchar_t* buffer,
+    const wchar_t* format,
+    void* optionalArg) noexcept
 {
     const auto fn = Resolveswprintf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wcharTconst, unsignedlonglong, wcharTconst2, unusedArg4);
+    return (*fn)(buffer, format, optionalArg);
 }
 
 /// @brief Exported ntdll routine `swprintf_s` (PDB-IPI-verified, ordinal 2497, RVA 0x133DD0).

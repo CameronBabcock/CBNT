@@ -1066,14 +1066,14 @@ using TFnEtwWriteUMSecurityEvent = NtStatus(CBNT_NTAPI*)(
 /// @return `NtStatus`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtClose`, `NtCreateThreadEx`, `NtResumeThread`, `NtTerminateThread`
-using TFnEtwpCreateEtwThread = NtStatus(CBNT_NTAPI*)(void* startAddress, void* parameter);
+using TFnEtwpCreateEtwThread = NtHandle(CBNT_NTAPI*)(void* startAddress, void* parameter);
 /// @brief Dynamically resolves `EtwpCreateEtwThread` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnEtwpCreateEtwThread, NativeError> ResolveEtwpCreateEtwThread() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnEtwpCreateEtwThread>(s_cache, ModuleNames::NtDll, "EtwpCreateEtwThread");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeEtwpCreateEtwThread(void* startAddress, void* parameter) noexcept
+[[nodiscard]] inline std::expected<NtHandle, NativeError> InvokeEtwpCreateEtwThread(void* startAddress, void* parameter) noexcept
 {
     const auto fn = ResolveEtwpCreateEtwThread();
     if (!fn)

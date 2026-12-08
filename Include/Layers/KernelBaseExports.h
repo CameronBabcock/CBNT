@@ -6510,20 +6510,20 @@ using TFnDefineDosDeviceW = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, co
     return (*fn)(dwFlags, deviceName, targetPath);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (msxml6.pdb). (ord=280 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=8B)
-using TFnDelayLoadFailureHook = void*(CBNT_WINAPI*)(std::uint32_t flags, void* delayLoadInfo);
+using TFnDelayLoadFailureHook = void*(CBNT_WINAPI*)(const char* pszDllName, const char* pszProcName);
 [[nodiscard]] inline std::expected<TFnDelayLoadFailureHook, LoadError> ResolveDelayLoadFailureHook() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDelayLoadFailureHook>(s_cache, ModuleName, "DelayLoadFailureHook");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeDelayLoadFailureHook(std::uint32_t flags, void* delayLoadInfo) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeDelayLoadFailureHook(const char* pszDllName, const char* pszProcName) noexcept
 {
     const auto fn = ResolveDelayLoadFailureHook();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, delayLoadInfo);
+    return (*fn)(pszDllName, pszProcName);
 }
 /// @brief Delay-load failure hook lookup helper (12B stdcall). (ord=281 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=12B)
 using TFnDelayLoadFailureHookLookup = void*(CBNT_WINAPI*)(const char* dllName, const char* procName, const void* dllMap);

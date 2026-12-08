@@ -96,6 +96,20 @@
     <ClCompile Include="Functional\FuncCap_Ole32_ComBase.cpp" />
     <ClCompile Include="Functional\FuncCap_ShlwApi_Shell32.cpp" />
     <ClCompile Include="Functional\FuncCap_Net_WinHttpWs2Dns.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave1_UcrtBase.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave2_DnsDbgHelp.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave2_SecHost.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave2_AdvApi32.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave3_RpcRt4.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave3_Ole32.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave3_ComBase.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave3_ShlwApi.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave4_User32.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave5_Kernel32.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave5_KernelBase.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave4_Gdi32Full.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave3_Shell32.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave1_CryptoNetCfg.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ThirdParty\googletest\GoogleTest.vcxproj">

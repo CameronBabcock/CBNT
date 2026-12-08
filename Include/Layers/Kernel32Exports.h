@@ -6636,20 +6636,20 @@ using TFnDefineDosDeviceW = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, co
     return (*fn)(dwFlags, deviceName, targetPath);
 }
 /// @brief Official Microsoft Build 26340 PDB LF_FUNC_ID (msxml6.pdb). (ord=306 | minBuild=26100 | abi=pdb_ipi_verified | syswow64Ret=8B)
-using TFnDelayLoadFailureHook = void*(CBNT_WINAPI*)(std::uint32_t flags, void* delayLoadInfo);
+using TFnDelayLoadFailureHook = void*(CBNT_WINAPI*)(const char* pszDllName, const char* pszProcName);
 [[nodiscard]] inline std::expected<TFnDelayLoadFailureHook, LoadError> ResolveDelayLoadFailureHook() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDelayLoadFailureHook>(s_cache, ModuleName, "DelayLoadFailureHook");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeDelayLoadFailureHook(std::uint32_t flags, void* delayLoadInfo) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeDelayLoadFailureHook(const char* pszDllName, const char* pszProcName) noexcept
 {
     const auto fn = ResolveDelayLoadFailureHook();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(flags, delayLoadInfo);
+    return (*fn)(pszDllName, pszProcName);
 }
 /// @brief Dynamic wrapper for `DeleteAtom` (ord=307 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnDeleteAtom = std::uint16_t(CBNT_WINAPI*)(std::uint16_t nAtom);
@@ -22514,13 +22514,13 @@ using TFnResumeThread = std::uint32_t(CBNT_WINAPI*)(HANDLE hThread);
     return (*fn)(hThread);
 }
 /// @brief Dynamic wrapper for `RtlAddFunctionTable` (ord=1295 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlAddFunctionTable = std::uint8_t(__cdecl*)(std::uint32_t functionTable, std::uint32_t entryCount, std::uint64_t baseAddress);
+using TFnRtlAddFunctionTable = std::uint8_t(__cdecl*)(void* functionTable, std::uint32_t entryCount, std::uint64_t baseAddress);
 [[nodiscard]] inline std::expected<TFnRtlAddFunctionTable, LoadError> ResolveRtlAddFunctionTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlAddFunctionTable>(s_cache, ModuleName, "RtlAddFunctionTable");
 }
-[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeRtlAddFunctionTable(std::uint32_t functionTable, std::uint32_t entryCount, std::uint64_t baseAddress) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeRtlAddFunctionTable(void* functionTable, std::uint32_t entryCount, std::uint64_t baseAddress) noexcept
 {
     const auto fn = ResolveRtlAddFunctionTable();
     if (!fn)
@@ -22596,13 +22596,13 @@ using TFnRtlCopyMemory = void(CBNT_WINAPI*)(void* destination, const void* sourc
     return {};
 }
 /// @brief Dynamic wrapper for `RtlDeleteFunctionTable` (ord=1300 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlDeleteFunctionTable = std::uint8_t(__cdecl*)(std::uint32_t functionTable);
+using TFnRtlDeleteFunctionTable = std::uint8_t(__cdecl*)(void* functionTable);
 [[nodiscard]] inline std::expected<TFnRtlDeleteFunctionTable, LoadError> ResolveRtlDeleteFunctionTable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlDeleteFunctionTable>(s_cache, ModuleName, "RtlDeleteFunctionTable");
 }
-[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeRtlDeleteFunctionTable(std::uint32_t functionTable) noexcept
+[[nodiscard]] inline std::expected<std::uint8_t, LoadError> InvokeRtlDeleteFunctionTable(void* functionTable) noexcept
 {
     const auto fn = ResolveRtlDeleteFunctionTable();
     if (!fn)
@@ -22778,13 +22778,13 @@ using TFnRtlUnwindEx = void(CBNT_WINAPI*)(void* targetFrame, void* targetIp, voi
     return {};
 }
 /// @brief Dynamic wrapper for `RtlVirtualUnwind` (ord=1311 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlVirtualUnwind = void*(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, std::uint32_t functionEntry, const void* contextRecord, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers);
+using TFnRtlVirtualUnwind = void*(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers);
 [[nodiscard]] inline std::expected<TFnRtlVirtualUnwind, LoadError> ResolveRtlVirtualUnwind() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlVirtualUnwind>(s_cache, ModuleName, "RtlVirtualUnwind");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeRtlVirtualUnwind(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, std::uint32_t functionEntry, const void* contextRecord, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeRtlVirtualUnwind(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers) noexcept
 {
     const auto fn = ResolveRtlVirtualUnwind();
     if (!fn)
@@ -22794,13 +22794,13 @@ using TFnRtlVirtualUnwind = void*(CBNT_WINAPI*)(std::uint32_t handlerType, std::
     return (*fn)(handlerType, imageBase, controlPc, functionEntry, contextRecord, handlerData, establisherFrame, contextPointers);
 }
 /// @brief Dynamic wrapper for `RtlVirtualUnwind2` (ord=1312 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlVirtualUnwind2 = std::int32_t(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, std::uint32_t functionEntry, const void* contextRecord, std::uint8_t* machineFrameUnwound, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags);
+using TFnRtlVirtualUnwind2 = std::int32_t(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, std::uint8_t* machineFrameUnwound, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags);
 [[nodiscard]] inline std::expected<TFnRtlVirtualUnwind2, LoadError> ResolveRtlVirtualUnwind2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlVirtualUnwind2>(s_cache, ModuleName, "RtlVirtualUnwind2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRtlVirtualUnwind2(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, std::uint32_t functionEntry, const void* contextRecord, std::uint8_t* machineFrameUnwound, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRtlVirtualUnwind2(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, std::uint8_t* machineFrameUnwound, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags) noexcept
 {
     const auto fn = ResolveRtlVirtualUnwind2();
     if (!fn)

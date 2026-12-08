@@ -2147,12 +2147,12 @@ using TFnOrdinal_182 = void(CBNT_WINAPI*)();
 [[nodiscard]] inline std::expected<const void*, LoadError> ResolveOrdinal_183Data() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
-    return ResolveLayerExportCached<const void*>(s_cache, ModuleName, "");
+    return ResolveLayerOrdinalCached<const void*>(s_cache, ModuleName, 183U);
 }
 [[nodiscard]] inline std::expected<void*, LoadError> ResolveOrdinal_183Address() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
-    return ResolveLayerExportCached<void*>(s_cache, ModuleName, "");
+    return ResolveLayerOrdinalCached<void*>(s_cache, ModuleName, 183U);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=184 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
 using TFnOrdinal_184 = std::int32_t(CBNT_WINAPI*)(void* context, void* context2);

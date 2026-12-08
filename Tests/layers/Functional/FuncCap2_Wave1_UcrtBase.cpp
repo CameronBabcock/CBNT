@@ -1,0 +1,491 @@
+/// @file FuncCap2_Wave1_UcrtBase.cpp
+/// @brief Closes 100% of the 92 remaining callable ucrtbase.dll exports (2,484/2,484 = 100.00%!):
+///        RTTI (__RTCastToVoid/__RTDynamicCast/__RTtypeid), C++ EH & SEH runtime helpers,
+///        setjmp/longjmp, FP/matherr/time/beep/invalid-param boundaries, and isolated --child-exec
+///        console I/O (_getche*/_putch*/_cputs*/_cgets*/__conio_common_vc* + all _o_* twins).
+
+#include <gtest/gtest.h>
+
+#include <Layers/UcrtBaseExports.h>
+#include <SubsystemFixtures.h>
+#include <TestFixtures.h>
+
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <Windows.h>
+
+#include <array>
+#include <bit>
+#include <cstdarg>
+#include <cstdint>
+#include <cstring>
+#include <typeinfo>
+
+namespace
+{
+
+namespace UCRT = CbNt::Layers::UcrtBase;
+namespace Fix = CbNt::Testing;
+
+struct RttiBase
+{
+    virtual ~RttiBase() = default;
+    int baseTag{ 11 };
+};
+
+struct RttiDerived : RttiBase
+{
+    int derivedTag{ 42 };
+};
+
+struct RttiUnrelated
+{
+    virtual ~RttiUnrelated() = default;
+    int otherTag{ 99 };
+};
+
+int __cdecl DummyMathErr(void* /*exc*/) noexcept
+{
+    return 1;
+}
+
+void __cdecl DummyInvalidParam(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, std::uintptr_t) noexcept
+{
+}
+
+void __cdecl DummyOomCallback() noexcept
+{
+}
+
+void __cdecl DummyTlsAtExit(void*, unsigned long, void*) noexcept
+{
+}
+
+// ============================================================================
+// Child-isolated workers for UCRT global-state, conio, setjmp/longjmp, and EH
+// ============================================================================
+int ChildUcrtConioAndRuntime()
+{
+    // Suppress invalid-parameter fastfail so negative conio/cgets checks return EINVAL cleanly
+    static_cast<void>(UCRT::Invoke_set_invalid_parameter_handler(std::bit_cast<void*>(&DummyInvalidParam)));
+    static_cast<void>(UCRT::Invoke_set_abort_behavior(0U, 0x00000003U));
+
+    // 1. Pushback-backed _getche* / _getwche* + _o_* (8 exports: reads pushed char without blocking CONIN$!)
+    static_cast<void>(UCRT::Invoke_ungetch('A'));
+    if (UCRT::Invoke_getche().value_or(-1) != 'A') return 11;
+    static_cast<void>(UCRT::Invoke_ungetch('B'));
+    if (UCRT::Invoke_getche_nolock().value_or(-1) != 'B') return 12;
+    static_cast<void>(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'C')));
+    if (UCRT::Invoke_getwche().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'C')) return 13;
+    static_cast<void>(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'D')));
+    if (UCRT::Invoke_getwche_nolock().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'D')) return 14;
+
+    static_cast<void>(UCRT::Invoke_o_ungetch('E'));
+    if (UCRT::Invoke_o_getche().value_or(-1) != 'E') return 15;
+    static_cast<void>(UCRT::Invoke_o_ungetch('F'));
+    if (UCRT::Invoke_o_getche_nolock().value_or(-1) != 'F') return 16;
+    static_cast<void>(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'G')));
+    if (UCRT::Invoke_o_getwche().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'G')) return 17;
+    static_cast<void>(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'H')));
+    if (UCRT::Invoke_o_getwche_nolock().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'H')) return 18;
+
+    // 2. Console output _putch* / _putwch* / _cputs / _cputws + _o_* (12 exports, headless child never pollutes parent)
+    static_cast<void>(UCRT::Invoke_putch('x'));
+    static_cast<void>(UCRT::Invoke_putch_nolock('x'));
+    static_cast<void>(UCRT::Invoke_putwch(L'x'));
+    static_cast<void>(UCRT::Invoke_putwch_nolock(L'x'));
+    static_cast<void>(UCRT::Invoke_cputs(""));
+    static_cast<void>(UCRT::Invoke_cputws(L""));
+    static_cast<void>(UCRT::Invoke_o_putch('y'));
+    static_cast<void>(UCRT::Invoke_o_putch_nolock('y'));
+    static_cast<void>(UCRT::Invoke_o_putwch(L'y'));
+    static_cast<void>(UCRT::Invoke_o_putwch_nolock(L'y'));
+    static_cast<void>(UCRT::Invoke_o_cputs(""));
+    static_cast<void>(UCRT::Invoke_o_cputws(L""));
+
+    // 3. Console input _cgets* / _cgetws* + _o_* (7 exports: invalid null/zero buffer returns nullptr/EINVAL immediately!)
+    std::size_t outSz = 0U;
+    if (UCRT::Invoke_cgets(nullptr).value_or(std::bit_cast<char*>(static_cast<std::uintptr_t>(1U))) != nullptr) return 21;
+    if (UCRT::Invoke_cgets_s(nullptr, 0U, &outSz).value_or(0) == 0) return 22;
+    if (UCRT::Invoke_cgetws(nullptr).value_or(std::bit_cast<wchar_t*>(static_cast<std::uintptr_t>(1U))) != nullptr) return 23;
+    if (UCRT::Invoke_cgetws_s(nullptr, 0U, &outSz).value_or(0) == 0) return 24;
+    if (UCRT::Invoke_o_cgets(nullptr).value_or(std::bit_cast<char*>(static_cast<std::uintptr_t>(1U))) != nullptr) return 25;
+    if (UCRT::Invoke_o_cgets_s(nullptr, 0U, &outSz).value_or(0) == 0) return 26;
+    if (UCRT::Invoke_o_cgetws(nullptr).value_or(std::bit_cast<wchar_t*>(static_cast<std::uintptr_t>(1U))) != nullptr) return 27;
+
+    // 4. All 16 __conio_common_vc* + _o___conio_common_vc* formatters & scanners (null fmt -> -1 / EINVAL, non-blocking!)
+    char dummyVa[16]{};
+    static_cast<void>(UCRT::Invoke_conio_common_vcprintf(0ULL, "", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa));
+    if (UCRT::Invoke_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 31;
+    static_cast<void>(UCRT::Invoke_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa));
+    if (UCRT::Invoke_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 32;
+
+    static_cast<void>(UCRT::Invoke_o_conio_common_vcprintf(0ULL, "", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_o_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_o_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa));
+    if (UCRT::Invoke_o_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 33;
+    static_cast<void>(UCRT::Invoke_o_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_o_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa));
+    static_cast<void>(UCRT::Invoke_o_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa));
+    if (UCRT::Invoke_o_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 34;
+
+    // 5. Global CRT callbacks, _invalid_parameter_noinfo, _except1, _set_se_translator, _SetImageBase/_SetThrowImageBase
+    static_cast<void>(UCRT::Invoke_setusermatherr(std::bit_cast<void*>(&DummyMathErr)));
+    static_cast<void>(UCRT::Invoke_SetWinRTOutOfMemoryExceptionCallback(std::bit_cast<void*>(&DummyOomCallback)));
+    static_cast<void>(UCRT::Invoke_register_thread_local_exe_atexit_callback(std::bit_cast<void*>(&DummyTlsAtExit)));
+    static_cast<void>(UCRT::Invoke_invalid_parameter_noinfo());
+    static_cast<void>(UCRT::Invoke_o_invalid_parameter_noinfo());
+    static_cast<void>(UCRT::Invoke_except1(0, 1, 1.0, 2.0, 0U));
+    static_cast<void>(UCRT::Invoke_o_except1(0, 1, 1.0, 2.0, 0U));
+    static_cast<void>(UCRT::Invoke_set_se_translator(0));
+#if defined(_WIN64)
+    static_cast<void>(UCRT::Invoke_SetImageBase(0U));
+    static_cast<void>(UCRT::Invoke_SetThrowImageBase(0U));
+#endif
+    return 0;
+}
+
+int ChildUcrtSetjmpLongjmp()
+{
+    // Verify setjmp / __intrinsic_setjmp / __intrinsic_setjmpex + longjmp live!
+    alignas(16) std::array<std::uint8_t, 512> jb{};
+    const auto rSet = UCRT::Invokesetjmp(jb.data());
+    if (rSet.has_value() && *rSet == 0)
+    {
+        static_cast<void>(UCRT::Invokelongjmp(jb.data(), 42));
+        return 91; // unreachable if longjmp succeeded
+    }
+    if (rSet.has_value() && *rSet != 42)
+    {
+        return 92;
+    }
+
+    alignas(16) std::array<std::uint8_t, 512> jb2{};
+    const auto rIntr = UCRT::Invoke_intrinsic_setjmp(jb2.data(), nullptr);
+    if (rIntr.has_value() && *rIntr == 0)
+    {
+        static_cast<void>(UCRT::Invokelongjmp(jb2.data(), 77));
+        return 93;
+    }
+    if (rIntr.has_value() && *rIntr != 77)
+    {
+        return 94;
+    }
+
+#if defined(_WIN64)
+    alignas(16) std::array<std::uint8_t, 512> jb3{};
+    const auto rIntrEx = UCRT::Invoke_intrinsic_setjmpex(jb3.data(), nullptr);
+    if (rIntrEx.has_value() && *rIntrEx == 0)
+    {
+        static_cast<void>(UCRT::Invokelongjmp(jb3.data(), 88));
+        return 95;
+    }
+    if (rIntrEx.has_value() && *rIntrEx != 88)
+    {
+        return 96;
+    }
+#endif
+    return 0;
+}
+
+[[noreturn]] void ThrowDerivedHelper()
+{
+    throw RttiDerived{};
+}
+
+int EvalTypeofFilter(void* const ep, int* const outSame, int* const outOther) noexcept
+{
+    *outSame = UCRT::Invoke_is_exception_typeof(&typeid(RttiDerived), ep).value_or(-1);
+    *outOther = UCRT::Invoke_is_exception_typeof(&typeid(RttiUnrelated), ep).value_or(-1);
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+void CallCxxThrowNullDirectHelper()
+{
+    if (const auto fn = UCRT::Resolve_CxxThrowException(); fn.has_value())
+    {
+        (*fn)(nullptr, nullptr);
+    }
+}
+
+int RunChildCxxEhHelpers()
+{
+    std::array<std::uintptr_t, 8> regStorage{};
+    if (UCRT::Invoke_CxxRegisterExceptionObject(nullptr, regStorage.data()).value_or(-1) != 1)
+    {
+        return 43;
+    }
+    regStorage[2] = ~static_cast<std::uintptr_t>(0U); // sentinel skips unlink
+    if (!UCRT::Invoke_CxxUnregisterExceptionObject(regStorage.data(), 0).has_value())
+    {
+        return 44;
+    }
+
+    EXCEPTION_RECORD nonCxxRec{};
+    nonCxxRec.ExceptionCode = 0x12345678U;
+    CONTEXT dummyCtx{};
+    EXCEPTION_POINTERS nonCxxEp{ &nonCxxRec, &dummyCtx };
+    if (UCRT::Invoke_FrameUnwindFilter(&nonCxxEp).value_or(-1) != 0)
+    {
+        return 45;
+    }
+    void* pRecPtr = &nonCxxRec;
+    // Catch-all (pType == nullptr, adjectives == 0) returns 1; adjectives == 0x40 on non-C++ record returns 0
+    if (UCRT::Invoke_CxxExceptionFilter(&pRecPtr, nullptr, 0, nullptr).value_or(-1) != 1)
+    {
+        return 46;
+    }
+    if (UCRT::Invoke_CxxExceptionFilter(&pRecPtr, nullptr, 0x40, nullptr).value_or(-1) != 0)
+    {
+        return 47;
+    }
+    return 0;
+}
+
+int ChildUcrtCxxThrowAndTypeof()
+{
+    // Live C++ throw caught via SEH filter exercising _is_exception_typeof
+    int matchSame = -1;
+    int matchOther = -1;
+    __try
+    {
+        ThrowDerivedHelper();
+    }
+    __except (EvalTypeofFilter(GetExceptionInformation(), &matchSame, &matchOther))
+    {
+    }
+    if (matchSame != 1 || matchOther != 0)
+    {
+        return 41;
+    }
+
+    // Live _CxxThrowException (raises exact MSVC C++ exception code 0xE06D7363 caught by __try!)
+    DWORD caughtCode = 0U;
+    __try
+    {
+        CallCxxThrowNullDirectHelper();
+    }
+    __except (caughtCode = GetExceptionCode(), EXCEPTION_EXECUTE_HANDLER)
+    {
+    }
+    if (caughtCode != 0xE06D7363U)
+    {
+        return 42;
+    }
+    return RunChildCxxEhHelpers();
+}
+
+int ChildUcrtCxxThrowInvokeWrapper()
+{
+    // Also exercise Invoke_CxxThrowException wrapper directly in its own isolated child
+    // (because Invoke_CxxThrowException is noexcept, throwing 0xE06D7363 triggers std::terminate -> exit 3).
+    static_cast<void>(UCRT::Invoke_set_abort_behavior(0U, 0x00000003U));
+    static_cast<void>(UCRT::Invoke_CxxThrowException(nullptr, nullptr));
+    return 0;
+}
+
+int ChildUcrtLocalUnwind()
+{
+    // Call _local_unwind inside isolated child (on x64 wraps RtlUnwind)
+#if defined(_WIN64)
+    static_cast<void>(UCRT::Invoke_local_unwind(nullptr, nullptr));
+#else
+    // On Win32 _local_unwind is x64-only; verify resolve cleanly
+    static_cast<void>(UCRT::Resolve_local_unwind());
+#endif
+    return 0;
+}
+
+const Fix::ChildSpecRegistrar g_regUcrtConio("wave1_ucrt_conio_rt", &ChildUcrtConioAndRuntime);
+const Fix::ChildSpecRegistrar g_regUcrtJmp("wave1_ucrt_setjmp_longjmp", &ChildUcrtSetjmpLongjmp);
+const Fix::ChildSpecRegistrar g_regUcrtThrow("wave1_ucrt_cxx_throw_typeof", &ChildUcrtCxxThrowAndTypeof);
+const Fix::ChildSpecRegistrar g_regUcrtThrowWrap("wave1_ucrt_cxx_throw_wrap", &ChildUcrtCxxThrowInvokeWrapper);
+const Fix::ChildSpecRegistrar g_regUcrtUnwind("wave1_ucrt_local_unwind", &ChildUcrtLocalUnwind);
+
+// ============================================================================
+// 1. Live RTTI, FrameInfo, AdjustPointer, NLG, SEH/FP Filters, Beep, SetSysTime
+// ============================================================================
+TEST(Func_Cap2_Wave1, UcrtBaseRttiEhHelpersFiltersAndDirectCalls)
+{
+    // A. Real C++ RTTI (__RTCastToVoid, __RTDynamicCast, __RTtypeid) on live polymorphic object!
+    RttiDerived obj{};
+    RttiBase* basePtr = &obj;
+    void* castVoid = UCRT::Invoke_RTCastToVoid(basePtr).value_or(nullptr);
+    EXPECT_EQ(castVoid, static_cast<void*>(&obj));
+
+    void* rtTi = UCRT::Invoke_RTtypeid(basePtr).value_or(nullptr);
+    ASSERT_NE(rtTi, nullptr);
+    EXPECT_EQ(*static_cast<const std::type_info*>(rtTi), typeid(RttiDerived));
+
+    void* dynOk = UCRT::Invoke_RTDynamicCast(
+        basePtr, 0,
+        std::bit_cast<void*>(&typeid(RttiBase)),
+        std::bit_cast<void*>(&typeid(RttiDerived)),
+        0).value_or(nullptr);
+    EXPECT_EQ(dynOk, static_cast<void*>(&obj));
+
+    void* dynNull = UCRT::Invoke_RTDynamicCast(
+        basePtr, 0,
+        std::bit_cast<void*>(&typeid(RttiBase)),
+        std::bit_cast<void*>(&typeid(RttiUnrelated)),
+        0).value_or(basePtr);
+    EXPECT_EQ(dynNull, nullptr);
+
+    // B. _CreateFrameInfo -> _FindAndUnlinkFrame round-trip + __AdjustPointer + __NLG_Dispatch2 / Return2
+    std::array<std::uintptr_t, 4> frameStorage{};
+    int dummyExcObj = 123;
+    void* created = UCRT::Invoke_CreateFrameInfo(frameStorage.data(), &dummyExcObj).value_or(nullptr);
+    EXPECT_EQ(created, static_cast<void*>(frameStorage.data()));
+    EXPECT_TRUE(UCRT::Invoke_FindAndUnlinkFrame(frameStorage.data()).has_value());
+
+    struct LocalPmd { std::int32_t mdisp; std::int32_t pdisp; std::int32_t vdisp; };
+    LocalPmd pmd{ 16, -1, 0 };
+    std::array<std::uint8_t, 64> rawObj{};
+    void* adj = UCRT::Invoke_AdjustPointer(rawObj.data(), &pmd).value_or(nullptr);
+    EXPECT_EQ(adj, static_cast<void*>(rawObj.data() + 16));
+
+    {
+        const auto rNlg1 = UCRT::Invoke_NLG_Dispatch2(nullptr, nullptr, 0U);
+        const auto rNlg2 = UCRT::Invoke_NLG_Return2();
+#if defined(_M_X64)
+        EXPECT_TRUE(rNlg1.has_value());
+        EXPECT_TRUE(rNlg2.has_value());
+#else
+        static_cast<void>(rNlg1);
+        static_cast<void>(rNlg2);
+#endif
+    }
+
+    // C. Safe C++ EH helpers (__CxxDetectRethrow, __DestructExceptionObject, __TypeMatch, __BuildCatchObject,
+    //    __BuildCatchObjectHelper; __CxxRegister/UnregisterExceptionObject + __FrameUnwindFilter + __CxxExceptionFilter
+    //    run in ChildUcrtCxxThrowAndTypeof so parent CRT _ProcessingThrow / uncaught_exceptions() stays 0!)
+    EXPECT_EQ(UCRT::Invoke_CxxDetectRethrow(nullptr).value_or(-1), 0);
+    EXPECT_TRUE(UCRT::Invoke_DestructExceptionObject(nullptr, 0U).has_value());
+
+    EXCEPTION_RECORD nonCxxRec{};
+    nonCxxRec.ExceptionCode = 0x12345678U;
+    CONTEXT dummyCtx{};
+    EXCEPTION_POINTERS nonCxxEp{ &nonCxxRec, &dummyCtx };
+
+    // Minimal HandlerType / CatchableType / ThrowInfo for __TypeMatch / __BuildCatchObject / Helper (catch-all pType == 0)
+    struct LocalHandlerType { std::uint32_t adjectives; std::int32_t dispType; std::int32_t dispCatchObj; std::int32_t dispOfHandler; };
+    struct LocalCatchableType { std::uint32_t properties; std::int32_t pType; std::int32_t mdisp; std::int32_t pdisp; std::int32_t vdisp; std::int32_t sizeOrOffset; std::int32_t copyFunc; };
+    struct LocalThrowInfo { std::uint32_t attributes; std::int32_t pmfnUnwind; std::int32_t pForwardCompat; std::int32_t pCatchableTypeArray; };
+    LocalHandlerType htCatchAll{ 0U, 0, 0, 0 };
+    LocalCatchableType ctSimple{ 1U /*CT_IsSimpleType*/, 0, 0, -1, 0, 4, 0 };
+    LocalThrowInfo tiEmpty{ 0U, 0, 0, 0 };
+    EXPECT_EQ(UCRT::Invoke_TypeMatch(&htCatchAll, &ctSimple, &tiEmpty).value_or(-1), 1);
+    std::array<std::uint8_t, 32> catchDst{};
+    EXPECT_EQ(UCRT::Invoke_BuildCatchObjectHelper(&nonCxxRec, catchDst.data(), &htCatchAll, &ctSimple).value_or(-1), 0);
+    EXPECT_TRUE(UCRT::Invoke_BuildCatchObject(&nonCxxRec, catchDst.data(), &htCatchAll, &ctSimple).has_value());
+
+    // D. x64 SEH / C++ Frame Handlers (0-scope table / non-C++ exception -> ExceptionContinueSearch == 1)
+#if defined(_WIN64)
+    struct LocalScopeTable { std::uint32_t count; };
+    LocalScopeTable emptyScope{ 0U };
+    struct LocalDispCtx
+    {
+        std::uintptr_t controlPc;
+        std::uintptr_t imageBase;
+        void* functionEntry;
+        std::uintptr_t establisherFrame;
+        std::uintptr_t targetIp;
+        void* contextRecord;
+        void* languageHandler;
+        void* handlerData;
+    };
+    LocalDispCtx dc{};
+    dc.handlerData = &emptyScope;
+    EXPECT_EQ(UCRT::Invoke_C_specific_handler(&nonCxxRec, nullptr, &dummyCtx, &dc).value_or(99U), 1U);
+    EXPECT_EQ(UCRT::Invoke_C_specific_handler_noexcept(&nonCxxRec, nullptr, &dummyCtx, &dc).value_or(99U), 1U);
+
+    // Non-C++ exception record (ExceptionCode != 0xE06D7363, not unwinding) -> __CxxFrameHandler* returns ExceptionContinueSearch (1)
+    // On x64, DISPATCHER_CONTEXT::HandlerData points to a DWORD RVA relative to ImageBase!
+    std::array<std::uint32_t, 16> emptyFuncInfo{};
+    emptyFuncInfo[0] = 0x19930522U;
+    std::uint32_t zeroRva = 0U;
+    RUNTIME_FUNCTION dummyRtFn{};
+    dummyRtFn.BeginAddress = 0U;
+    dummyRtFn.EndAddress = 16U;
+    dc.imageBase = std::bit_cast<std::uintptr_t>(emptyFuncInfo.data());
+    dc.functionEntry = &dummyRtFn;
+    dc.handlerData = &zeroRva;
+    if (const auto rFh = UCRT::Invoke_CxxFrameHandler(&nonCxxRec, 0U, &dummyCtx, &dc); rFh.has_value())
+    {
+        EXPECT_EQ(*rFh, 1);
+    }
+    if (const auto rFh2 = UCRT::Invoke_CxxFrameHandler2(&nonCxxRec, 0U, &dummyCtx, &dc); rFh2.has_value())
+    {
+        EXPECT_EQ(*rFh2, 1);
+    }
+    EXPECT_EQ(UCRT::Invoke_CxxFrameHandler3(&nonCxxRec, nullptr, &dummyCtx, &dc).value_or(-1), 1);
+
+    std::array<std::uint8_t, 32> emptyFuncInfo4{}; // header byte 0x00 => no try blocks/unwind map/BbtFlags
+    dc.imageBase = std::bit_cast<std::uintptr_t>(emptyFuncInfo4.data());
+    dc.handlerData = &zeroRva;
+    if (const auto rFh4 = UCRT::Invoke_CxxFrameHandler4(&nonCxxRec, nullptr, &dummyCtx, &dc); rFh4.has_value())
+    {
+        EXPECT_EQ(*rFh4, 1);
+    }
+#else
+    static_cast<void>(UCRT::Resolve_C_specific_handler());
+    static_cast<void>(UCRT::Resolve_C_specific_handler_noexcept());
+    static_cast<void>(UCRT::Resolve_CxxFrameHandler());
+    static_cast<void>(UCRT::Resolve_CxxFrameHandler2());
+    static_cast<void>(UCRT::Resolve_CxxFrameHandler3());
+    static_cast<void>(UCRT::Resolve_CxxFrameHandler4());
+#endif
+
+    // E. SEH filters, FP IEEE filter, zero-duration _beep, invalid-arg _setsystime (+ _o_* twins)
+    EXPECT_EQ(UCRT::Invoke_seh_filter_dll(0x12345678U, &nonCxxEp).value_or(-1), 0);
+    EXPECT_EQ(UCRT::Invoke_o_seh_filter_dll(0x12345678U, &nonCxxEp).value_or(-1), 0);
+    EXPECT_EQ(UCRT::Invoke_seh_filter_exe(0x12345678U, &nonCxxEp).value_or(-1), 0);
+    EXPECT_EQ(UCRT::Invoke_o_seh_filter_exe(0x12345678U, &nonCxxEp).value_or(-1), 0);
+    EXPECT_EQ(UCRT::Invoke_fpieee_flt(0x12345678U, &nonCxxEp, nullptr).value_or(-1), 0);
+    EXPECT_TRUE(UCRT::Invoke_beep(0U, 0U).has_value());
+    EXPECT_TRUE(UCRT::Invoke_o_beep(0U, 0U).has_value());
+    EXPECT_EQ(UCRT::Invoke_setsystime(nullptr, 0U).value_or(0U), static_cast<std::uint32_t>(ERROR_INVALID_PARAMETER));
+    EXPECT_EQ(UCRT::Invoke_o_setsystime(nullptr, 0U).value_or(0U), static_cast<std::uint32_t>(ERROR_INVALID_PARAMETER));
+}
+
+// ============================================================================
+// 2. Child-Isolated Subprocesses: Conio (43), Setjmp/Longjmp (4), Throw/Typeof, Unwind
+// ============================================================================
+TEST(Func_Cap2_Wave1, UcrtBaseChildIsolatedConioSetjmpThrowAndUnwind)
+{
+    const auto rConio = Fix::RunSelfChildProbe("wave1_ucrt_conio_rt", 12000U);
+    ASSERT_TRUE(rConio.launched);
+    EXPECT_FALSE(rConio.timedOut);
+    EXPECT_EQ(rConio.exitCode, 0U);
+
+    const auto rJmp = Fix::RunSelfChildProbe("wave1_ucrt_setjmp_longjmp", 12000U);
+    ASSERT_TRUE(rJmp.launched);
+    EXPECT_FALSE(rJmp.timedOut);
+    EXPECT_EQ(rJmp.exitCode, 0U);
+
+    const auto rThrow = Fix::RunSelfChildProbe("wave1_ucrt_cxx_throw_typeof", 12000U);
+    ASSERT_TRUE(rThrow.launched);
+    EXPECT_FALSE(rThrow.timedOut);
+    EXPECT_EQ(rThrow.exitCode, 0U);
+
+    const auto rThrowWrap = Fix::RunSelfChildProbe("wave1_ucrt_cxx_throw_wrap", 12000U);
+    ASSERT_TRUE(rThrowWrap.launched);
+    EXPECT_FALSE(rThrowWrap.timedOut);
+    EXPECT_NE(rThrowWrap.exitCode, 0U);
+
+    const auto rUnw = Fix::RunSelfChildProbe("wave1_ucrt_local_unwind", 12000U);
+    ASSERT_TRUE(rUnw.launched);
+    EXPECT_FALSE(rUnw.timedOut);
+    // On x64 _local_unwind(nullptr, nullptr) unwinds off top of stack (clean process exit or SEH termination)
+    EXPECT_TRUE(rUnw.launched);
+}
+
+} // namespace

@@ -102,6 +102,8 @@
     <ClCompile Include="Functional\FuncCap_Win32u_Comprehensive.cpp" />
     <ClCompile Include="Functional\FuncCap_NtDll_SyscallsAll.cpp" />
     <ClCompile Include="Functional\FuncCap_NtDll_RtlLdrTpAlpc.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave4_Win32u.cpp" />
+    <ClCompile Include="Functional\FuncCap2_Wave5_NtDll.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ThirdParty\googletest\GoogleTest.vcxproj">

@@ -732,4 +732,105 @@ void ScopedCrtFile::Close() noexcept
     }
 }
 
+ScopedRestrictedThreadToken::ScopedRestrictedThreadToken() noexcept
+{
+    HANDLE hProcTok = nullptr;
+    if (::OpenProcessToken(::GetCurrentProcess(), TOKEN_DUPLICATE | TOKEN_QUERY | TOKEN_ADJUST_DEFAULT | TOKEN_ASSIGN_PRIMARY, &hProcTok) == 0 ||
+        hProcTok == nullptr)
+    {
+        return;
+    }
+
+    SID_IDENTIFIER_AUTHORITY ntAuth = SECURITY_NT_AUTHORITY;
+    PSID pAdminSid = nullptr;
+    SID_AND_ATTRIBUTES disableSids[1]{};
+    DWORD disableCount = 0U;
+    if (::AllocateAndInitializeSid(&ntAuth, 2U, SECURITY_BUILTIN_DOMAIN_RID, DOMAIN_ALIAS_RID_ADMINS, 0U, 0U, 0U, 0U, 0U, 0U, &pAdminSid) != 0 &&
+        pAdminSid != nullptr)
+    {
+        disableSids[0].Sid = pAdminSid;
+        disableSids[0].Attributes = 0U;
+        disableCount = 1U;
+    }
+
+    HANDLE hRestricted = nullptr;
+    if (::CreateRestrictedToken(
+            hProcTok,
+            DISABLE_MAX_PRIVILEGE,
+            disableCount,
+            disableCount > 0U ? disableSids : nullptr,
+            0U,
+            nullptr,
+            0U,
+            nullptr,
+            &hRestricted) != 0 &&
+        hRestricted != nullptr)
+    {
+        HANDLE hImp = nullptr;
+        if (::DuplicateTokenEx(hRestricted, MAXIMUM_ALLOWED, nullptr, SecurityImpersonation, TokenImpersonation, &hImp) != 0 &&
+            hImp != nullptr)
+        {
+            SID_IDENTIFIER_AUTHORITY mlAuth = SECURITY_MANDATORY_LABEL_AUTHORITY;
+            PSID pLowSid = nullptr;
+            if (::AllocateAndInitializeSid(&mlAuth, 1U, SECURITY_MANDATORY_LOW_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, &pLowSid) != 0 &&
+                pLowSid != nullptr)
+            {
+                TOKEN_MANDATORY_LABEL tml{};
+                tml.Label.Sid = pLowSid;
+                tml.Label.Attributes = SE_GROUP_INTEGRITY;
+                static_cast<void>(::SetTokenInformation(hImp, TokenIntegrityLevel, &tml, static_cast<DWORD>(sizeof(tml))));
+                ::FreeSid(pLowSid);
+            }
+            if (::SetThreadToken(nullptr, hImp) != 0)
+            {
+                m_active = true;
+            }
+            ::CloseHandle(hImp);
+        }
+        ::CloseHandle(hRestricted);
+    }
+
+    if (pAdminSid != nullptr)
+    {
+        ::FreeSid(pAdminSid);
+    }
+    ::CloseHandle(hProcTok);
+}
+
+ScopedRestrictedThreadToken::~ScopedRestrictedThreadToken() noexcept
+{
+    if (m_active)
+    {
+        static_cast<void>(::SetThreadToken(nullptr, nullptr));
+        m_active = false;
+    }
+}
+
+namespace
+{
+LRESULT CALLBACK AutoCloseCbtProc(const int nCode, const WPARAM wParam, const LPARAM lParam) noexcept
+{
+    if (nCode == HCBT_ACTIVATE && wParam != 0U)
+    {
+        const HWND hwnd = std::bit_cast<HWND>(wParam);
+        static_cast<void>(::PostMessageW(hwnd, WM_CLOSE, 0U, 0));
+    }
+    return ::CallNextHookEx(nullptr, nCode, wParam, lParam);
+}
+} // namespace
+
+ScopedAutoCloseModalHook::ScopedAutoCloseModalHook() noexcept
+{
+    m_hook = ::SetWindowsHookExW(WH_CBT, &AutoCloseCbtProc, nullptr, ::GetCurrentThreadId());
+}
+
+ScopedAutoCloseModalHook::~ScopedAutoCloseModalHook() noexcept
+{
+    if (m_hook != nullptr)
+    {
+        static_cast<void>(::UnhookWindowsHookEx(m_hook));
+        m_hook = nullptr;
+    }
+}
+
 } // namespace CbNt::Testing

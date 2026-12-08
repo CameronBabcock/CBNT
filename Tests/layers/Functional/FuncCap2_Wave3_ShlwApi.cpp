@@ -1,0 +1,857 @@
+/// @file FuncCap2_Wave3_ShlwApi.cpp
+/// @brief Closes 100% of the 273 remaining callable Build-26100 exports of shlwapi.dll.
+///        Exercises live ScopedTempDir file/INI/folder/system-folder operations, real ScopedMessageWindow
+///        window/message/worker-window dispatch, real GDI font/DC/metafile/DIB helpers, real IStream
+///        data-block/PIDL round-trips, real mock IPropertyBag driving all 25 SHPropertyBag_* APIs,
+///        real FDSA insert/delete/destroy, real TimerQueue set/cancel, real SHCreateThread/WithHandle,
+///        and --child-exec + ScopedAutoCloseModalHook + ScopedRestrictedThreadToken for modal dialogs,
+///        broadcasts, CWD changes, and registry/assoc mutators.
+
+#include <gtest/gtest.h>
+
+#include <Layers/ComBaseExports.h>
+#include <Layers/Ole32Exports.h>
+#include <Layers/ShlwApiExports.h>
+#include <SubsystemFixtures.h>
+#include <TestFixtures.h>
+
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <Windows.h>
+#include <oaidl.h>
+
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstdint>
+#include <cstring>
+#include <string>
+#include <vector>
+
+namespace
+{
+
+namespace SLW = CbNt::Layers::ShlwApi;
+namespace OLE = CbNt::Layers::Ole32;
+namespace CB = CbNt::Layers::ComBase;
+namespace Fix = CbNt::Testing;
+
+struct ScopedSlwComInit
+{
+    HRESULT hr = E_FAIL;
+    ScopedSlwComInit() noexcept { hr = CB::InvokeCoInitializeEx(nullptr, 0x2U /*STA*/).value_or(E_FAIL); }
+    ~ScopedSlwComInit()
+    {
+        if (hr == S_OK || hr == S_FALSE) static_cast<void>(CB::InvokeCoUninitialize());
+    }
+    [[nodiscard]] bool Ok() const noexcept { return hr == S_OK || hr == S_FALSE; }
+};
+
+struct SlwUnkVtbl
+{
+    std::int32_t(__stdcall* QueryInterface)(void*, const GUID*, void**);
+    std::uint32_t(__stdcall* AddRef)(void*);
+    std::uint32_t(__stdcall* Release)(void*);
+};
+
+void SlwRelease(void* p) noexcept
+{
+    if (p == nullptr) return;
+    auto* v = *static_cast<const SlwUnkVtbl* const*>(p);
+    if (v != nullptr && v->Release != nullptr) static_cast<void>(v->Release(p));
+}
+
+// Real mock IPropertyBag so ALL 25 SHPropertyBag_* functions execute end-to-end!
+struct MockPropBagVtbl
+{
+    std::int32_t(__stdcall* QueryInterface)(void*, const GUID*, void**);
+    std::uint32_t(__stdcall* AddRef)(void*);
+    std::uint32_t(__stdcall* Release)(void*);
+    std::int32_t(__stdcall* Read)(void*, const wchar_t*, VARIANT*, void*);
+    std::int32_t(__stdcall* Write)(void*, const wchar_t*, VARIANT*);
+};
+
+struct MockPropBag
+{
+    const MockPropBagVtbl* lpVtbl;
+    std::atomic<std::uint32_t> readCalls{ 0U };
+    std::atomic<std::uint32_t> writeCalls{ 0U };
+};
+
+std::int32_t __stdcall PbQI(void*, const GUID*, void** ppv) noexcept
+{
+    if (ppv != nullptr) *ppv = nullptr;
+    return E_NOINTERFACE;
+}
+std::uint32_t __stdcall PbAddRef(void*) noexcept { return 1U; }
+std::uint32_t __stdcall PbRelease(void*) noexcept { return 1U; }
+std::int32_t __stdcall PbRead(void* self, const wchar_t*, VARIANT*, void*) noexcept
+{
+    static_cast<MockPropBag*>(self)->readCalls.fetch_add(1U, std::memory_order_relaxed);
+    return E_FAIL; // Property not found -> clean negative return across all typed readers!
+}
+std::int32_t __stdcall PbWrite(void* self, const wchar_t*, VARIANT*) noexcept
+{
+    static_cast<MockPropBag*>(self)->writeCalls.fetch_add(1U, std::memory_order_relaxed);
+    return S_OK;
+}
+
+const MockPropBagVtbl g_mockPbVtbl{ &PbQI, &PbAddRef, &PbRelease, &PbRead, &PbWrite };
+
+// ============================================================================
+// Child-isolated ShlwApi modal-dialog / broadcast / CWD / restricted-registry worker
+// ============================================================================
+int ChildWave3ShlwApiIsolated()
+{
+    ScopedSlwComInit com;
+    if (!com.Ok()) return 10;
+
+    Fix::ScopedMessageWindow msgWin;
+    if (!msgWin.Valid()) return 11;
+
+    // 1. Live modal MessageBox* / SHMessageBoxCheck* / ShellMessageBox* with ScopedAutoCloseModalHook!
+    {
+        Fix::ScopedAutoCloseModalHook autoClose;
+        if (!autoClose.Active()) return 12;
+
+        static_cast<void>(SLW::InvokeOrdinal_340(msgWin.Get(), L"CbntProbe", L"Cbnt", MB_OK)); // MessageBoxW
+        MSGBOXPARAMSW mbp{};
+        mbp.cbSize = sizeof(mbp);
+        mbp.hwndOwner = msgWin.Get();
+        mbp.lpszText = L"CbntProbe";
+        mbp.lpszCaption = L"Cbnt";
+        mbp.dwStyle = MB_OK;
+        static_cast<void>(SLW::InvokeOrdinal_108(&mbp)); // MessageBoxIndirectW
+
+        static_cast<void>(SLW::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA", "Cbnt", MB_OK));
+        static_cast<void>(SLW::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW", L"Cbnt", MB_OK));
+        static_cast<void>(SLW::InvokeShellMessageBoxInternal(0, nullptr, msgWin.Get(), L"CbntI", L"Cbnt", MB_OK));
+
+        // SHMessageBoxCheck* & ExA/W + SHRestrictedMessageBox (auto-closed cleanly!)
+        static_cast<void>(SLW::InvokeSHMessageBoxCheckA(msgWin.Get(), "CbntChkA", "Cbnt", MB_OK, IDOK, "CbntNonexistentChkValA"));
+        static_cast<void>(SLW::InvokeSHMessageBoxCheckW(msgWin.Get(), L"CbntChkW", L"Cbnt", MB_OK, IDOK, L"CbntNonexistentChkValW"));
+        static_cast<void>(SLW::InvokeOrdinal_291(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDOK, "CbntNonexistentChkExA"));
+        static_cast<void>(SLW::InvokeOrdinal_292(msgWin.Get(), nullptr, nullptr, 0U, 0U, IDOK, L"CbntNonexistentChkExW"));
+        static_cast<void>(SLW::InvokeOrdinal_384(msgWin.Get())); // SHRestrictedMessageBox
+        // Pin inetcpl.cpl for the duration of the child process so ZoneConfigureW's FreeLibrary does not unload
+        // inetcpl.cpl while an async dialog timer/worker is still draining on auto-close!
+        static_cast<void>(::LoadLibraryW(L"inetcpl.cpl"));
+        wchar_t zoneUrl[] = L"http://example.invalid";
+        static_cast<void>(SLW::InvokeOrdinal_383(msgWin.Get(), std::bit_cast<char*>(&zoneUrl[0]))); // ZoneConfigureW
+    }
+
+    // 2. Real in-memory DLGTEMPLATE round-trip (DialogBoxIndirectParamW / CreateDialogIndirectParamW) + error-path checks
+    struct alignas(4) MinimalDlgTmpl
+    {
+        DLGTEMPLATE hdr;
+        std::uint16_t menu;
+        std::uint16_t cls;
+        std::uint16_t title;
+    };
+    MinimalDlgTmpl dlgTmpl{};
+    dlgTmpl.hdr.style = WS_POPUP;
+    dlgTmpl.hdr.cx = 10;
+    dlgTmpl.hdr.cy = 10;
+    struct LocalDlgProc
+    {
+        static INT_PTR CALLBACK Proc(HWND hDlg, UINT msg, WPARAM, LPARAM) noexcept
+        {
+            if (msg == WM_INITDIALOG)
+            {
+                ::EndDialog(hDlg, 42);
+                return TRUE;
+            }
+            return FALSE;
+        }
+    };
+    HMODULE hSelfMod = ::GetModuleHandleW(nullptr);
+    static_cast<void>(SLW::InvokeOrdinal_49(nullptr, nullptr, msgWin.Get(), nullptr, 0));   // CreateDialogParamW
+    if (SLW::InvokeOrdinal_58(hSelfMod, &dlgTmpl, nullptr, std::bit_cast<void*>(&LocalDlgProc::Proc), 0).value_or(-1) != 42) return 13; // DialogBoxIndirectParamW
+    static_cast<void>(SLW::InvokeOrdinal_59(nullptr, nullptr, msgWin.Get(), nullptr, 0));   // DialogBoxParamW
+    const auto hModDlg = SLW::InvokeOrdinal_393(hSelfMod, &dlgTmpl, nullptr, std::bit_cast<void*>(&LocalDlgProc::Proc), 0).value_or(nullptr); // CreateDialogIndirectParamW
+    if (hModDlg != nullptr) ::DestroyWindow(hModDlg);
+    std::array<std::uint8_t, 128> zeroDlg{};
+    static_cast<void>(SLW::InvokeOrdinal_389(zeroDlg.data())); // GetSaveFileNameW (lStructSize=0 -> FALSE instantly)
+    static_cast<void>(SLW::InvokeOrdinal_401(zeroDlg.data())); // PageSetupDlgW (lStructSize=0 -> FALSE instantly)
+    static_cast<void>(SLW::InvokeOrdinal_402(zeroDlg.data())); // PrintDlgW (lStructSize=0 -> FALSE instantly)
+    static_cast<void>(SLW::InvokeOrdinal_403(zeroDlg.data())); // GetOpenFileNameW (lStructSize=0 -> FALSE instantly)
+    {
+        Fix::ScopedAutoCloseModalHook autoCloseBrowse;
+        struct LocalBrowseInfoW
+        {
+            HWND hwndOwner;
+            const void* pidlRoot;
+            wchar_t* pszDisplayName;
+            const wchar_t* lpszTitle;
+            std::uint32_t ulFlags;
+            int(__stdcall* lpfn)(HWND, UINT, LPARAM, LPARAM);
+            LPARAM lParam;
+            int iImage;
+        };
+        struct LocalBrowseCb
+        {
+            static int __stdcall Proc(HWND hwnd, UINT uMsg, LPARAM, LPARAM) noexcept
+            {
+                if (uMsg == 1U /*BFFM_INITIALIZED*/)
+                {
+                    ::PostMessageW(hwnd, WM_CLOSE, 0U, 0);
+                }
+                return 0;
+            }
+        };
+        std::array<wchar_t, MAX_PATH> browseDisp{};
+        LocalBrowseInfoW bi{};
+        bi.hwndOwner = msgWin.Get();
+        bi.pszDisplayName = browseDisp.data();
+        bi.lpszTitle = L"CbntBrowse";
+        bi.lpfn = &LocalBrowseCb::Proc;
+        const auto browsePidl = SLW::InvokeOrdinal_333(&bi).value_or(nullptr); // SHBrowseForFolderW
+        if (browsePidl != nullptr) static_cast<void>(CbNt::Layers::ComBase::InvokeCoTaskMemFree(browsePidl));
+    }
+    static_cast<void>(SLW::InvokeOrdinal_427(nullptr, 0U, 0, 0, 0, msgWin.Get(), nullptr)); // TrackPopupMenu
+    static_cast<void>(SLW::InvokeOrdinal_428(nullptr, 0U, 0, 0, msgWin.Get(), nullptr));    // TrackPopupMenuEx
+    static_cast<void>(SLW::InvokeOrdinal_149(msgWin.Get(), nullptr, HELP_QUIT, 0U));        // WinHelpW
+    static_cast<void>(SLW::InvokeOrdinal_395(msgWin.Get(), nullptr, HELP_QUIT, 0U));        // WinHelpA
+    static_cast<void>(SLW::InvokeOrdinal_397(msgWin.Get(), nullptr, HELP_QUIT, 0U));        // WinHelpW
+    static_cast<void>(SLW::InvokeOrdinal_335(zeroDlg.data())); // ShellExecuteExW (cbSize=0 -> FALSE)
+    static_cast<void>(SLW::InvokeOrdinal_336(zeroDlg.data())); // SHFileOperationW (wFunc=0 -> invalid)
+    static_cast<void>(SLW::InvokeOrdinal_369(nullptr, nullptr, nullptr, nullptr, 0, 0U, nullptr, nullptr, nullptr, nullptr)); // CreateProcessW
+    static_cast<void>(SLW::InvokeOrdinal_289(nullptr, nullptr, 0U)); // PlaySoundW (stop no-op)
+    BOOL beepFlag = FALSE;
+    static_cast<void>(SLW::InvokeOrdinal_145(SPI_GETBEEP, 0U, &beepFlag, 0U)); // SystemParametersInfoW read-only!
+    static_cast<void>(SLW::InvokeOrdinal_394(0, 0U, nullptr, nullptr)); // SHChangeNotify no-op
+    static_cast<void>(SLW::InvokeOrdinal_419());                        // SHFlushSFCache
+    static_cast<void>(SLW::InvokeSHSendMessageBroadcastA(WM_NULL, 0U, 0));
+    static_cast<void>(SLW::InvokeSHSendMessageBroadcastW(WM_NULL, 0U, 0));
+    static_cast<void>(SLW::InvokeSHReleaseThreadRef());
+
+    // CWD round-trip (restore original CWD inside isolated child!)
+    std::array<wchar_t, MAX_PATH> origCwd{};
+    const auto cwdLen = SLW::InvokeOrdinal_73(MAX_PATH, origCwd.data()).value_or(0U);
+    if (cwdLen > 0U && cwdLen < MAX_PATH)
+    {
+        static_cast<void>(SLW::InvokeOrdinal_137(origCwd.data())); // SetCurrentDirectoryW
+    }
+
+    // 3. Restricted-token registry / assoc / template mutators (zero HKLM/HKCU mutation!)
+    {
+        Fix::ScopedRestrictedThreadToken restr;
+        if (!restr.Active()) return 13;
+        static_cast<void>(SLW::InvokeOrdinal_409(0, nullptr, nullptr)); // AssocMakeApplicationByKeyW
+        static_cast<void>(SLW::InvokeOrdinal_410(0, nullptr, nullptr)); // AssocMakeApplicationByKeyA
+#if defined(_M_X64)
+        // SysWOW64 shlwapi.dll shifts all unnamed ordinal numbers >= 500 by 311 entries; invoke x64-numbered >= 500 on x64 only!
+        static_cast<void>(SLW::InvokeOrdinal_517(1, L"CbntNone", L"Val", REG_DWORD, nullptr, 0U)); // SKSetValueW
+        static_cast<void>(SLW::InvokeOrdinal_518(1, L"CbntNone", L"Val")); // SKDeleteValueW
+        static_cast<void>(SLW::InvokeOrdinal_631(HKEY_LOCAL_MACHINE, L"Software\\CbntNone999", L"V", 0U, REG_DWORD, nullptr, 0U)); // SHRegSetValue
+#endif
+        static_cast<void>(SLW::InvokeSHRegDeleteEmptyUSKeyA(nullptr, "CbntNone", 0U));
+        static_cast<void>(SLW::InvokeSHRegisterValidateTemplate(L"Z:\\cbnt_none.htm", 0U));
+        static_cast<void>(SLW::InvokeSHRunIndirectRegClientCommand(msgWin.Get(), 0U));
+        static_cast<void>(SLW::InvokeOrdinal_468(msgWin.Get(), nullptr, 0U, nullptr)); // RunIndirectRegCommand
+        wchar_t regCmdKey[] = L"CbntNone";
+        static_cast<void>(SLW::InvokeOrdinal_469(msgWin.Get(), nullptr, std::bit_cast<char*>(&regCmdKey[0]))); // RunRegCommand
+    }
+
+    return 0;
+}
+
+const Fix::ChildSpecRegistrar g_regWave3ShlwApi("wave3_shlwapi_isolated", &ChildWave3ShlwApiIsolated);
+
+// ============================================================================
+// 1. Live ShlwApi File/Path/INI/Window/GDI/Sync/Atom/Thread/Timer/FDSA/DataBlock/PropBag
+// ============================================================================
+TEST(Func_Cap2_Wave3, ShlwApiFileWindowGdiStreamPropBagAndChild)
+{
+    ScopedSlwComInit com;
+    ASSERT_TRUE(com.Ok());
+
+    // A. Live ScopedTempDir File, Dir, INI, Short/LongPath, SystemFolder round-trips!
+    Fix::ScopedTempDir tempDir(L"cbnt_shlwapi_w3");
+    ASSERT_TRUE(tempDir.Valid());
+    const std::wstring subDirW = tempDir.ChildPath(L"sub1");
+    ASSERT_NE(SLW::InvokeOrdinal_50(subDirW.c_str(), nullptr).value_or(0), 0); // CreateDirectoryW
+    const std::wstring f1W = subDirW + L"\\a.txt";
+    const std::wstring f2W = subDirW + L"\\b.txt";
+    const std::wstring f3W = subDirW + L"\\c.txt";
+    HANDLE hf = SLW::InvokeOrdinal_52(f1W.c_str(), GENERIC_WRITE, 0U, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr).value_or(INVALID_HANDLE_VALUE);
+    ASSERT_NE(hf, INVALID_HANDLE_VALUE);
+    ::CloseHandle(hf);
+
+    EXPECT_NE(SLW::InvokeOrdinal_75(f1W.c_str()).value_or(INVALID_FILE_ATTRIBUTES), INVALID_FILE_ATTRIBUTES); // GetFileAttributesW
+    EXPECT_NE(SLW::InvokeOrdinal_338(f1W.c_str(), FILE_ATTRIBUTE_NORMAL).value_or(0), 0); // SetFileAttributesW
+    EXPECT_NE(SLW::InvokeOrdinal_112(f1W.c_str(), f2W.c_str(), 0).value_or(0), 0);        // CopyFileW
+    EXPECT_NE(SLW::InvokeOrdinal_113(f2W.c_str(), f3W.c_str()).value_or(0), 0);           // MoveFileW
+
+    WIN32_FIND_DATAW fdW{};
+    const std::wstring globW = subDirW + L"\\*.txt";
+    HANDLE hFind = SLW::InvokeOrdinal_65(globW.c_str(), &fdW).value_or(INVALID_HANDLE_VALUE); // FindFirstFileW
+    if (hFind != INVALID_HANDLE_VALUE)
+    {
+        EXPECT_TRUE(SLW::InvokeOrdinal_341(hFind, &fdW).has_value()); // FindNextFileW
+        ::FindClose(hFind);
+    }
+
+    std::array<wchar_t, MAX_PATH> tmpFileW{};
+    ASSERT_NE(SLW::InvokeOrdinal_89(subDirW.c_str(), L"cbn", 0U, tmpFileW.data()).value_or(0U), 0U); // GetTempFileNameW
+    EXPECT_NE(SLW::InvokeOrdinal_57(tmpFileW.data()).value_or(0), 0); // DeleteFileW
+
+    std::array<wchar_t, MAX_PATH> shortW{}, longW{};
+    EXPECT_GT(SLW::InvokeOrdinal_361(f1W.c_str(), shortW.data(), MAX_PATH).value_or(0U), 0U); // GetShortPathNameW
+    EXPECT_GT(SLW::InvokeOrdinal_457(shortW.data(), longW.data(), MAX_PATH).value_or(0U), 0U); // GetLongPathNameW
+    std::string f1A;
+    for (wchar_t ch : f1W) f1A.push_back(static_cast<char>(ch & 0x7FU));
+    std::array<char, MAX_PATH> longA{};
+    EXPECT_GT(SLW::InvokeOrdinal_458(f1A.c_str(), longA.data(), MAX_PATH).value_or(0U), 0U); // GetLongPathNameA
+
+    // INI read/write/struct + SHSetIniStringW
+    const std::wstring iniW = subDirW + L"\\cbnt.ini";
+    EXPECT_NE(SLW::InvokeOrdinal_298(L"Sec", L"Num", L"42", iniW.c_str()).value_or(0), 0); // WritePrivateProfileStringW
+    EXPECT_EQ(SLW::InvokeOrdinal_85(L"Sec", L"Num", 0, iniW.c_str()).value_or(0U), 42U);   // GetPrivateProfileIntW
+    std::array<wchar_t, 64> iniOutW{};
+    EXPECT_GT(SLW::InvokeOrdinal_312(L"Sec", L"Num", L"", iniOutW.data(), 64U, iniW.c_str()).value_or(0U), 0U); // GetPrivateProfileStringW
+    std::uint32_t iniBlob = 0x11223344U;
+    EXPECT_NE(SLW::InvokeOrdinal_367(L"Sec", L"Bin", &iniBlob, sizeof(iniBlob), iniW.c_str()).value_or(0), 0); // WritePrivateProfileStructW
+    wchar_t iniSecMut[] = L"Sec";
+    std::uint16_t iniKeyU16[] = { L'K', 0 };
+    std::uint16_t iniPathU16[MAX_PATH]{};
+    for (std::size_t i = 0; i < iniW.size() && i + 1 < MAX_PATH; ++i) iniPathU16[i] = static_cast<std::uint16_t>(iniW[i]);
+    EXPECT_TRUE(SLW::InvokeOrdinal_295(iniSecMut, iniKeyU16, L"Val", iniPathU16).has_value()); // SHSetIniStringW
+
+    // PathMakeSystemFolder / PathUnmakeSystemFolder (A & W) on temp subdir
+    std::string subDirA;
+    for (wchar_t ch : subDirW) subDirA.push_back(static_cast<char>(ch & 0x7FU));
+    EXPECT_NE(SLW::InvokePathMakeSystemFolderW(subDirW.c_str()).value_or(0), 0);
+    EXPECT_NE(SLW::InvokePathUnmakeSystemFolderW(subDirW.c_str()).value_or(0), 0);
+    EXPECT_NE(SLW::InvokePathMakeSystemFolderA(subDirA.c_str()).value_or(0), 0);
+    EXPECT_NE(SLW::InvokePathUnmakeSystemFolderA(subDirA.c_str()).value_or(0), 0);
+
+    // Cleanup files & RemoveDirectoryW
+    static_cast<void>(SLW::InvokeOrdinal_57(f1W.c_str()));
+    static_cast<void>(SLW::InvokeOrdinal_57(f3W.c_str()));
+    static_cast<void>(SLW::InvokeOrdinal_57(iniW.c_str()));
+    EXPECT_NE(SLW::InvokeOrdinal_360(subDirW.c_str()).value_or(0), 0); // RemoveDirectoryW
+
+    // B. Strings, Path, Formatting, Env, SearchPath, LoadLibrary, Atoms, Sync handles, TimerQueue, Threads!
+    std::array<char, MAX_PATH> pfA{};
+    std::memcpy(pfA.data(), "kernel32.dll", 13U);
+    EXPECT_TRUE(SLW::InvokeOrdinal_5(pfA.data(), nullptr, 0U).has_value()); // PathFindOnPathExA
+    std::array<wchar_t, MAX_PATH> pfW{};
+    std::memcpy(pfW.data(), L"kernel32.dll", 26U);
+    EXPECT_TRUE(SLW::InvokeOrdinal_6(pfW.data(), nullptr, 0U).has_value()); // PathFindOnPathExW
+
+    wchar_t caseW[] = L"AbCd";
+    EXPECT_NE(SLW::InvokeOrdinal_38(caseW).value_or(nullptr), nullptr); // CharLowerW
+    EXPECT_STREQ(caseW, L"abcd");
+    EXPECT_NE(SLW::InvokeOrdinal_43(caseW).value_or(nullptr), nullptr); // CharUpperW
+    EXPECT_STREQ(caseW, L"ABCD");
+    EXPECT_EQ(SLW::InvokeOrdinal_40(caseW).value_or(nullptr), caseW + 1); // CharNextW
+    EXPECT_EQ(SLW::InvokeOrdinal_41(caseW, caseW + 1).value_or(nullptr), caseW); // CharPrevW
+    EXPECT_TRUE(SLW::InvokeOrdinal_452(caseW).has_value()); // CharUpperNoDBCSW
+    EXPECT_TRUE(SLW::InvokeOrdinal_454(caseW).has_value()); // CharLowerNoDBCSW
+
+    std::array<wchar_t, 128> fmtW{};
+    EXPECT_GT(SLW::InvokeOrdinal_68(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, nullptr, ERROR_ACCESS_DENIED, 0U, fmtW.data(), 128U, nullptr).value_or(0U), 0U); // FormatMessageW
+    std::array<wchar_t, MAX_PATH> spW{};
+    EXPECT_GT(SLW::InvokeOrdinal_82(nullptr, L"kernel32.dll", nullptr, MAX_PATH, spW.data(), nullptr).value_or(0U), 0U); // SearchPathW
+    EXPECT_TRUE(SLW::InvokeOrdinal_115(L"CBNT Wave3 ShlwApi live check\n").has_value()); // OutputDebugStringW
+    std::array<std::uintptr_t, 2> vaWords{ 7U, 0U };
+    EXPECT_GT(SLW::InvokeOrdinal_150(fmtW.data(), L"v=%u", std::bit_cast<char*>(vaWords.data())).value_or(0), 0); // wvsprintfW
+    EXPECT_STREQ(fmtW.data(), L"v=7");
+
+    std::array<char, 256> aboutA{};
+    EXPECT_TRUE(SLW::InvokeOrdinal_160(aboutA.data(), 256U).has_value()); // SHAboutInfoA
+    std::array<std::uint8_t, 16> slashBuf{ '/', '/', 'a', 'b', 0 };
+    EXPECT_EQ(SLW::InvokeOrdinal_170(slashBuf.data()).value_or(nullptr), slashBuf.data() + 2); // PathSkipLeadingSlashesA
+    char fixBufA[] = "C:/foo/bar";
+    EXPECT_NE(SLW::InvokeOrdinal_447(fixBufA).value_or(nullptr), nullptr); // FixSlashesAndColonA
+    std::array<char, 64> nextPathOut{};
+    std::size_t nextPathSz = 64U;
+    EXPECT_TRUE(SLW::InvokeOrdinal_449("C:\\a;C:\\b", nextPathOut.data(), &nextPathSz).has_value()); // NextPathA
+    std::array<std::uint8_t, 16> cpyA{};
+    const char* abcSrcA = "abc";
+    EXPECT_TRUE(SLW::InvokeOrdinal_399(cpyA.data(), std::bit_cast<std::uintptr_t>(abcSrcA), 16).has_value()); // StrCpyNXAStub
+    std::array<wchar_t, 16> cpyW{};
+    EXPECT_NE(SLW::InvokeOrdinal_400(cpyW.data(), L"abc", 16).value_or(nullptr), nullptr); // StrCpyNXWStub
+#if defined(_M_X64)
+    EXPECT_NE(SLW::InvokeOrdinal_500(cpyW.data(), L"def", 16).value_or(nullptr), nullptr);
+    EXPECT_NE(SLW::InvokeOrdinal_504(cpyW.data(), L"ghi").value_or(nullptr), nullptr); // ualstrcpyW
+    EXPECT_STREQ(cpyW.data(), L"ghi");
+#endif
+    std::array<char, 128> expA{};
+    EXPECT_GT(SLW::InvokeOrdinal_463(nullptr, "%SystemRoot%", expA.data(), 128U).value_or(0U), 0U); // SHExpandEnvironmentStringsForUserA
+
+    HMODULE hK32A = SLW::InvokeOrdinal_105(L"kernel32.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32).value_or(nullptr);
+    if (hK32A != nullptr) ::FreeLibrary(hK32A);
+    HMODULE hK32B = SLW::InvokeOrdinal_309(L"kernel32.dll").value_or(nullptr);
+    if (hK32B != nullptr) ::FreeLibrary(hK32B);
+    struct LocalSlwCbs
+    {
+        static BOOL __stdcall EnumRes(HMODULE, const wchar_t*, wchar_t*, std::intptr_t) noexcept { return FALSE; }
+        static void __stdcall Timer(void*, BOOLEAN) noexcept {}
+        static DWORD __stdcall ThreadProc(void* p) noexcept
+        {
+            static_cast<std::atomic<std::uint32_t>*>(p)->fetch_add(1U, std::memory_order_relaxed);
+            return 0U;
+        }
+        static LRESULT __stdcall Hook(int code, WPARAM wp, LPARAM lp) noexcept { return ::CallNextHookEx(nullptr, code, wp, lp); }
+        static void* __stdcall Dde(UINT, UINT, void*, void*, void*, void*, ULONG_PTR, ULONG_PTR) noexcept { return nullptr; }
+        static int __stdcall Font(const void*, const void*, DWORD, LPARAM) noexcept { return 0; }
+        static DWORD __stdcall TpWork(void*) noexcept { return 0U; }
+    };
+    EXPECT_TRUE(SLW::InvokeOrdinal_64(::GetModuleHandleW(L"shlwapi.dll"), RT_VERSION, std::bit_cast<void*>(&LocalSlwCbs::EnumRes), 0).has_value()); // EnumResourceNamesW
+    EXPECT_NE(SLW::InvokeOrdinal_376().value_or(static_cast<std::uint16_t>(0U)), 0U); // GetThreadUILanguage
+#if defined(_M_X64)
+    EXPECT_GT(SLW::InvokeOrdinal_542().value_or(0U), 0U); // GetUIVersion
+    EXPECT_TRUE(SLW::InvokeOrdinal_562().has_value());    // IsInternetESCEnabledStub
+#endif
+    EXPECT_TRUE(SLW::InvokeOrdinal_193().has_value());    // SHGetCurColorRes
+
+    // Sync handles + Atoms + TimerQueue + SHCreateThread / WithHandle
+    HANDLE hEv = SLW::InvokeOrdinal_51(nullptr, 1, 0, nullptr).value_or(nullptr);
+    ASSERT_NE(hEv, nullptr); ::CloseHandle(hEv);
+    HANDLE hMx = SLW::InvokeOrdinal_305(nullptr, 0, nullptr).value_or(nullptr);
+    ASSERT_NE(hMx, nullptr); ::CloseHandle(hMx);
+    HANDLE hSm = SLW::InvokeOrdinal_307(nullptr, 0, 1, nullptr).value_or(nullptr);
+    ASSERT_NE(hSm, nullptr); ::CloseHandle(hSm);
+
+    const std::uint16_t atom = SLW::InvokeOrdinal_489(L"CbntWave3TestAtom").value_or(static_cast<std::uint16_t>(0U));
+    ASSERT_NE(atom, 0U);
+    EXPECT_EQ(SLW::InvokeOrdinal_490(L"CbntWave3TestAtom").value_or(static_cast<std::uint16_t>(0U)), atom);
+    ::GlobalDeleteAtom(atom);
+
+    HANDLE hTq = ::CreateTimerQueue();
+    ASSERT_NE(hTq, nullptr);
+    const auto hTimer = SLW::InvokeOrdinal_263(hTq, std::bit_cast<void*>(&LocalSlwCbs::Timer), nullptr, 60000U, 0U, 0, 0).value_or(0U);
+    if (hTimer != 0U)
+    {
+        EXPECT_TRUE(SLW::InvokeOrdinal_265(hTq, std::bit_cast<HANDLE>(hTimer)).has_value());
+    }
+    ::DeleteTimerQueueEx(hTq, INVALID_HANDLE_VALUE);
+
+    std::atomic<std::uint32_t> threadRan{ 0U };
+    HANDLE hShTh = nullptr;
+    EXPECT_NE(SLW::InvokeSHCreateThreadWithHandle(std::bit_cast<void*>(&LocalSlwCbs::ThreadProc), &threadRan, 0U, nullptr, &hShTh).value_or(0), 0);
+    if (hShTh != nullptr)
+    {
+        ::WaitForSingleObject(hShTh, 5000U);
+        ::CloseHandle(hShTh);
+    }
+    EXPECT_NE(SLW::InvokeSHCreateThread(std::bit_cast<void*>(&LocalSlwCbs::ThreadProc), &threadRan, 0x00000001U /*CTF_INSIST*/, nullptr).value_or(0), 0);
+
+    // C. Real ScopedMessageWindow & GDI / Accel / Clipboard / Hook / Class / DDE ordinals!
+    Fix::ScopedMessageWindow msgWin;
+    ASSERT_TRUE(msgWin.Valid());
+    EXPECT_TRUE(SLW::InvokeOrdinal_37(std::bit_cast<void*>(&::DefWindowProcW), msgWin.Get(), WM_NULL, 0U, 0).has_value()); // CallWindowProcW
+    EXPECT_TRUE(SLW::InvokeOrdinal_56().has_value()); // DefWindowProcW thunk (0-arg in wrapper)
+    EXPECT_TRUE(SLW::InvokeOrdinal_240(msgWin.Get(), WM_NULL, 0U, 0).has_value()); // SHDefWindowProc
+    EXPECT_NE(SLW::InvokeOrdinal_117(msgWin.Get(), WM_USER + 11U, 0U, 0).value_or(0), 0); // PostMessageW
+    MSG msg{};
+    EXPECT_NE(SLW::InvokeOrdinal_79(&msg, msgWin.Get(), WM_USER + 11U, WM_USER + 11U).value_or(-1), -1); // GetMessageW (instant!)
+    EXPECT_TRUE(SLW::InvokeOrdinal_60(&msg).has_value()); // DispatchMessageW
+    EXPECT_TRUE(SLW::InvokeOrdinal_116(&msg, msgWin.Get(), 0U, 0U, PM_NOREMOVE).has_value()); // PeekMessageW
+    EXPECT_TRUE(SLW::InvokeOrdinal_118(::GetCurrentThreadId(), WM_NULL, 0U, 0).has_value()); // PostThreadMessageW
+    EXPECT_TRUE(SLW::InvokeOrdinal_135(msgWin.Get(), 0, WM_NULL, 0U, 0).has_value()); // SendDlgItemMessageW
+    EXPECT_TRUE(SLW::InvokeOrdinal_136(msgWin.Get(), WM_NULL, 0U, 0).has_value());   // SendMessageW
+    std::uintptr_t smtRes = 0U;
+    EXPECT_NE(SLW::InvokeOrdinal_434(msgWin.Get(), WM_NULL, 0U, 0, SMTO_ABORTIFHUNG, 100U, &smtRes).value_or(0), 0); // SendMessageTimeoutW
+    EXPECT_TRUE(SLW::InvokeOrdinal_332(&msg, 0).has_value()); // CallMsgFilterW
+    EXPECT_NE(SLW::InvokeOrdinal_132(L"CbntWave3ClipFmt").value_or(0U), 0U); // RegisterClipboardFormatW
+    EXPECT_NE(SLW::InvokeOrdinal_133(L"CbntWave3WndMsg").value_or(0U), 0U);  // RegisterWindowMessageW
+    EXPECT_TRUE(SLW::InvokeOrdinal_220(msgWin.Get(), 0).has_value()); // SHSetDefaultDialogFont
+    EXPECT_TRUE(SLW::InvokeOrdinal_382(msgWin.Get()).has_value());    // ZoneComputePaneSize
+
+    ACCEL acc{ FVIRTKEY, 'A', 1U };
+    HACCEL hAcc = SLW::InvokeOrdinal_47(&acc, 1).value_or(nullptr); // CreateAcceleratorTableW
+    if (hAcc != nullptr) ::DestroyAcceleratorTable(hAcc);
+
+    HWND hWork = SLW::InvokeOrdinal_257(0, HWND_MESSAGE, 0, 0U, nullptr, 0).value_or(nullptr); // SHCreateWorkerWindowA
+    if (hWork != nullptr) ::DestroyWindow(hWork);
+    HWND hStatic = SLW::InvokeOrdinal_55(0U, L"STATIC", L"Cbnt", 0U, 0, 0, 1, 1, HWND_MESSAGE, nullptr, nullptr, nullptr).value_or(nullptr); // CreateWindowExW
+    if (hStatic != nullptr) ::DestroyWindow(hStatic);
+
+    WNDCLASSW wcW{}; wcW.lpfnWndProc = &::DefWindowProcW; wcW.hInstance = ::GetModuleHandleW(nullptr); wcW.lpszClassName = L"CbntSlwClsW1";
+    if (SLW::InvokeOrdinal_131(&wcW).value_or(static_cast<std::uint16_t>(0U)) != 0U) ::UnregisterClassW(wcW.lpszClassName, wcW.hInstance);
+    WNDCLASSEXW wcxW{}; wcxW.cbSize = sizeof(wcxW); wcxW.lpfnWndProc = &::DefWindowProcW; wcxW.hInstance = wcW.hInstance; wcxW.lpszClassName = L"CbntSlwClsW2";
+    if (SLW::InvokeOrdinal_314(&wcxW).value_or(static_cast<std::uint16_t>(0U)) != 0U) ::UnregisterClassW(wcxW.lpszClassName, wcxW.hInstance);
+    WNDCLASSA wcA{}; wcA.lpfnWndProc = &::DefWindowProcA; wcA.hInstance = wcW.hInstance; wcA.lpszClassName = "CbntSlwClsA1";
+    if (SLW::InvokeOrdinal_183(&wcA).value_or(static_cast<std::uint16_t>(0U)) != 0U) ::UnregisterClassA(wcA.lpszClassName, wcA.hInstance);
+    EXPECT_TRUE(SLW::InvokeOrdinal_237(&wcW).has_value()); // SHRegisterClassWStub
+
+    HHOOK hHk = SLW::InvokeOrdinal_142(WH_GETMESSAGE, std::bit_cast<void*>(&LocalSlwCbs::Hook), nullptr, ::GetCurrentThreadId()).value_or(nullptr);
+    if (hHk != nullptr) ::UnhookWindowsHookEx(hHk);
+    std::uint32_t ddeInst = 0U;
+    if (SLW::InvokeOrdinal_371(&ddeInst, std::bit_cast<void*>(&LocalSlwCbs::Dde), 0x00000010U /*APPCMD_CLIENTONLY*/, 0U).value_or(1U) == 0U && ddeInst != 0U)
+    {
+        ::DdeUninitialize(ddeInst);
+    }
+
+    // GDI ordinals
+    Fix::ScopedMemoryDc memDc;
+    ASSERT_TRUE(memDc.Valid());
+    HDC hDc = SLW::InvokeOrdinal_48(L"DISPLAY", nullptr, nullptr, nullptr).value_or(nullptr); // CreateDCW
+    if (hDc != nullptr) ::DeleteDC(hDc);
+    HDC hIc = SLW::InvokeOrdinal_54(L"DISPLAY", nullptr, nullptr, nullptr).value_or(nullptr); // CreateICW
+    if (hIc != nullptr) ::DeleteDC(hIc);
+    LOGFONTW lf{}; lf.lfHeight = 12; std::memcpy(lf.lfFaceName, L"Arial", 12U);
+    HFONT hF1 = SLW::InvokeOrdinal_53(&lf).value_or(nullptr); // CreateFontIndirectW
+    if (hF1 != nullptr) ::DeleteObject(hF1);
+    HFONT hF2 = SLW::InvokeOrdinal_300(12, 0, 0, 0, 400, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, L"Arial").value_or(nullptr); // CreateFontW
+    if (hF2 != nullptr) ::DeleteObject(hF2);
+    EXPECT_TRUE(SLW::InvokeOrdinal_62(memDc.Dc(), nullptr, std::bit_cast<void*>(&LocalSlwCbs::Font), 0).has_value());     // EnumFontFamiliesW
+    EXPECT_TRUE(SLW::InvokeOrdinal_63(memDc.Dc(), &lf, std::bit_cast<void*>(&LocalSlwCbs::Font), 0, 0U).has_value());     // EnumFontFamiliesExW
+    DOCINFOW di{}; di.cbSize = sizeof(di);
+    EXPECT_LE(SLW::InvokeOrdinal_144(memDc.Dc(), &di).value_or(1), 0); // StartDocW on memory DC -> error cleanly
+    HDC hMfDc = SLW::InvokeOrdinal_304(nullptr).value_or(nullptr);      // CreateMetaFileW(nullptr) in-memory!
+    if (hMfDc != nullptr)
+    {
+        HMETAFILE hMf = ::CloseMetaFile(hMfDc);
+        if (hMf != nullptr) ::DeleteMetaFile(hMf);
+    }
+#if defined(_M_X64)
+    LOGCOLORSPACEW lcs{}; lcs.lcsSignature = 0x50534F43U; lcs.lcsVersion = 0x400U; lcs.lcsSize = sizeof(lcs); lcs.lcsCSType = LCS_sRGB;
+    HCOLORSPACE hCs = SLW::InvokeOrdinal_543(&lcs).value_or(nullptr);
+    if (hCs != nullptr) ::DeleteColorSpace(hCs);
+    BITMAPINFO bmi{}; bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER); bmi.bmiHeader.biWidth = 4; bmi.bmiHeader.biHeight = 4; bmi.bmiHeader.biPlanes = 1; bmi.bmiHeader.biBitCount = 32;
+    std::array<std::uint8_t, 64> dibPixels{};
+    std::array<std::int32_t, 2> thumbSz{ 4, 4 };
+    HBITMAP hOutDib0 = nullptr;
+    EXPECT_TRUE(SLW::InvokeOrdinal_580(&bmi, dibPixels.data(), &hOutDib0, thumbSz.data(), 32U, nullptr, 0U, 0).has_value());
+    if (hOutDib0 != nullptr) ::DeleteObject(hOutDib0);
+    std::int32_t outW = 4, outH = 4;
+    HBITMAP hOutDib1 = nullptr;
+    EXPECT_TRUE(SLW::InvokeOrdinal_582(&bmi, dibPixels.data(), &outW, &outH, 32U, nullptr, 0, 0U, std::bit_cast<HBITMAP>(&hOutDib1), 4, 4, 0U).has_value());
+    if (hOutDib1 != nullptr) ::DeleteObject(hOutDib1);
+    std::array<std::int32_t, 2> szDims{ 4, 4 };
+    HBITMAP hOutDib2 = nullptr;
+    EXPECT_TRUE(SLW::InvokeOrdinal_583(szDims.data(), 32U, nullptr, &bmi, std::bit_cast<void*>(&hOutDib2), nullptr, nullptr).has_value());
+    if (hOutDib2 != nullptr) ::DeleteObject(hOutDib2);
+#endif
+
+    // D. Real IStream (DataBlockList + ReadPidl/WritePidl) + Mock IPropertyBag (ALL 25 SHPropertyBag_*!) + FDSA!
+    void* pStm = nullptr;
+    ASSERT_EQ(OLE::InvokeCreateStreamOnHGlobal(nullptr, 1, &pStm).value_or(E_FAIL), S_OK);
+    ASSERT_NE(pStm, nullptr);
+    void* dbList = nullptr;
+    struct LocalDataBlock { std::uint32_t cbSize; std::uint32_t dwSig; };
+    LocalDataBlock blk{ sizeof(LocalDataBlock), 0xA0000001U };
+    EXPECT_TRUE(SLW::InvokeOrdinal_20(&dbList, std::bit_cast<const wchar_t*>(&blk)).has_value()); // SHAddDataBlock
+    EXPECT_TRUE(SLW::InvokeOrdinal_17(pStm, static_cast<std::uint32_t*>(dbList)).has_value());    // SHWriteDataBlockList
+    if (dbList != nullptr) EXPECT_TRUE(SLW::InvokeOrdinal_19(dbList).has_value());                // SHFreeDataBlockList
+    void* readDb = nullptr;
+    EXPECT_TRUE(SLW::InvokeOrdinal_18(static_cast<std::int64_t*>(pStm), &readDb).has_value());    // SHReadDataBlockList
+    if (readDb != nullptr) static_cast<void>(SLW::InvokeOrdinal_19(readDb));
+    EXPECT_TRUE(SLW::InvokeOrdinal_166(pStm).has_value()); // SHIsEmptyStream
+
+    std::array<std::uint16_t, 2> emptyPidl{ 0U, 0U };
+    EXPECT_TRUE(SLW::InvokeIStream_WritePidl(pStm, emptyPidl.data()).has_value());
+    void* readPidl = nullptr;
+    EXPECT_TRUE(SLW::InvokeIStream_ReadPidl(pStm, &readPidl).has_value());
+    if (readPidl != nullptr) static_cast<void>(CB::InvokeCoTaskMemFree(readPidl));
+    SlwRelease(pStm);
+
+    // ALL 25 SHPropertyBag_* APIs driven live through MockPropBag!
+    MockPropBag bag{ &g_mockPbVtbl };
+    VARIANT varOut{};
+    std::array<wchar_t, 32> pbStr{};
+    std::int32_t pbInt = 0;
+    std::uint32_t pbDword = 0U;
+    std::int16_t pbShort = 0;
+    std::uint64_t pbU64 = 0ULL;
+    GUID pbGuid{};
+    POINTL pbPtL{};
+    RECTL pbRcL{};
+    POINTS pbPts{};
+    void* pbPtr = nullptr;
+    wchar_t* pbAllocStr = nullptr;
+    struct LocalPKey { GUID fmtid; std::uint32_t pid; };
+    LocalPKey pbPKey{};
+    EXPECT_TRUE(SLW::InvokeOrdinal_493(&bag, L"p", &varOut, 0U).has_value());       // ReadType
+    EXPECT_TRUE(SLW::InvokeOrdinal_494(&bag, L"p", pbStr.data(), 32).has_value());  // ReadStr
+    EXPECT_EQ(SLW::InvokeOrdinal_495(&bag, L"p", L"v").value_or(E_FAIL), S_OK);     // WriteStr
+    EXPECT_TRUE(SLW::InvokeOrdinal_496(&bag, L"p", &pbInt).has_value());            // ReadInt
+    EXPECT_EQ(SLW::InvokeOrdinal_497(&bag, L"p", 7).value_or(E_FAIL), S_OK);        // WriteInt
+    EXPECT_EQ(SLW::InvokeOrdinal_499(&bag, L"p", 1).value_or(E_FAIL), S_OK);        // WriteBOOL
+#if defined(_M_X64)
+    EXPECT_TRUE(SLW::InvokeOrdinal_505(&bag, L"p", &pbGuid).has_value());           // ReadGUID
+    EXPECT_EQ(SLW::InvokeOrdinal_506(&bag, L"p", &pbGuid).value_or(E_FAIL), S_OK);  // WriteGUID
+    EXPECT_TRUE(SLW::InvokeOrdinal_507(&bag, L"p", &pbDword).has_value());          // ReadDWORD
+    EXPECT_EQ(SLW::InvokeOrdinal_508(&bag, L"p", 9U).value_or(E_FAIL), S_OK);       // WriteDWORD
+    EXPECT_TRUE(SLW::InvokeOrdinal_520(&bag, L"p", &pbPtr).has_value());            // ReadBSTR
+    EXPECT_TRUE(SLW::InvokeOrdinal_521(&bag, L"p", &pbPtL).has_value());            // ReadPOINTL
+    EXPECT_EQ(SLW::InvokeOrdinal_522(&bag, L"p", &pbPtL).value_or(E_FAIL), S_OK);   // WritePOINTL
+    EXPECT_TRUE(SLW::InvokeOrdinal_523(&bag, L"p", &pbRcL).has_value());            // ReadRECTL
+    EXPECT_EQ(SLW::InvokeOrdinal_524(&bag, L"p", &pbRcL).value_or(E_FAIL), S_OK);   // WriteRECTL
+    EXPECT_TRUE(SLW::InvokeOrdinal_525(&bag, L"p", &pbPts).has_value());            // ReadPOINTS
+    EXPECT_EQ(SLW::InvokeOrdinal_526(&bag, L"p", &pbPts).value_or(E_FAIL), S_OK);   // WritePOINTS
+    EXPECT_TRUE(SLW::InvokeOrdinal_527(&bag, L"p", &pbShort).has_value());          // ReadSHORT
+    EXPECT_EQ(SLW::InvokeOrdinal_528(&bag, L"p", 3).value_or(E_FAIL), S_OK);        // WriteSHORT
+    EXPECT_TRUE(SLW::InvokeOrdinal_529(&bag, L"p", &pbInt).has_value());            // ReadLONG
+    EXPECT_EQ(SLW::InvokeOrdinal_530(&bag, L"p", 5).value_or(E_FAIL), S_OK);        // WriteLONG
+    EXPECT_TRUE(SLW::InvokeOrdinal_531(&bag, L"p", &pbPtr).has_value());            // ReadStream
+    EXPECT_TRUE(SLW::InvokeOrdinal_532(&bag, L"p", nullptr).has_value());           // WriteStream
+    EXPECT_TRUE(SLW::InvokeOrdinal_534(&bag, L"p", &pbInt).has_value());            // ReadBOOL
+    EXPECT_EQ(SLW::InvokeOrdinal_535(&bag, L"p").value_or(E_FAIL), S_OK);           // Delete
+    EXPECT_TRUE(SLW::InvokeOrdinal_577(&bag, L"p", &pbU64).has_value());            // ReadULONGLONG
+    EXPECT_EQ(SLW::InvokeOrdinal_578(&bag, L"p", 11ULL).value_or(E_FAIL), S_OK);    // WriteULONGLONG
+    EXPECT_EQ(SLW::InvokeOrdinal_613(&bag, L"p", &pbPKey).value_or(E_FAIL), S_OK);  // WritePropertyKey
+    EXPECT_TRUE(SLW::InvokeOrdinal_614(&bag, L"p", &pbPKey).has_value());           // ReadPropertyKey
+    EXPECT_TRUE(SLW::InvokeOrdinal_636(&bag, L"p", &pbGuid, &pbPtr).has_value());   // ReadUnknown
+    EXPECT_EQ(SLW::InvokeOrdinal_637(&bag, L"p", &bag).value_or(E_FAIL), S_OK);     // WriteUnknown
+    EXPECT_TRUE(SLW::InvokeSHPropertyBag_ReadStrAlloc(&bag, L"p", &pbAllocStr).has_value());
+    EXPECT_GE(bag.readCalls.load(std::memory_order_relaxed), 10U);
+    EXPECT_GE(bag.writeCalls.load(std::memory_order_relaxed), 10U);
+#else
+    static_cast<void>(pbDword); static_cast<void>(pbShort); static_cast<void>(pbU64);
+    static_cast<void>(pbPtL); static_cast<void>(pbRcL); static_cast<void>(pbPts); static_cast<void>(pbPKey);
+    EXPECT_TRUE(SLW::InvokeSHPropertyBag_ReadStrAlloc(&bag, L"p", &pbAllocStr).has_value());
+    EXPECT_GE(bag.readCalls.load(std::memory_order_relaxed), 3U);
+    EXPECT_GE(bag.writeCalls.load(std::memory_order_relaxed), 3U);
+#endif
+
+    // Real FDSA stack struct: Insert -> Delete -> Destroy (matches shlwapi FDSA layout: cItem, aItem, cItemAlloc, cItemGrow, cbItem, flags)
+    struct LocalFdsa { std::int32_t cItem; void* aItem; std::int32_t cItemAlloc; std::uint8_t cItemGrow; std::uint8_t cbItem; std::uint16_t flags; };
+    std::array<std::uint32_t, 8> fdsaBacking{};
+    LocalFdsa fdsa{ 0, fdsaBacking.data(), 8, 4U, static_cast<std::uint8_t>(sizeof(std::uint32_t)), 0U };
+    std::uint32_t fdsaVal = 0x55AAU;
+    EXPECT_TRUE(SLW::InvokeOrdinal_210(std::bit_cast<std::uintptr_t>(&fdsa), 0, std::bit_cast<wchar_t*>(&fdsaVal)).has_value());
+    EXPECT_NE(SLW::InvokeOrdinal_211(&fdsa.cItem, 0).value_or(0), 0);
+    EXPECT_TRUE(SLW::InvokeOrdinal_209(std::bit_cast<std::uintptr_t>(&fdsa)).has_value());
+
+    // E. Remaining COM/Shell/Assoc/Zone/SHCORE/Stub ordinals & named exports!
+    GUID clsidQAssoc{ 0xA07034FDU, 0x6CAAU, 0x4954U, { 0xACU, 0x3FU, 0x97U, 0xA2U, 0x72U, 0x16U, 0xF9U, 0x8AU } };
+    void* qaOut = nullptr;
+    if (SLW::InvokeAssocCreate(clsidQAssoc, &clsidQAssoc, &qaOut).value_or(E_FAIL) == S_OK && qaOut != nullptr) SlwRelease(qaOut);
+    HKEY hAssocKey = nullptr;
+    if (SLW::InvokeAssocQueryKeyA(0U, 1U, ".txt", nullptr, &hAssocKey).value_or(E_FAIL) == S_OK && hAssocKey != nullptr) ::RegCloseKey(hAssocKey);
+#if defined(_M_X64)
+    EXPECT_TRUE(SLW::InvokeOrdinal_561(L"http://example.invalid").has_value()); // AssocGetUrlAction
+#endif
+
+    EXPECT_TRUE(SLW::InvokeOrdinal_11(nullptr, 0U, 0U, 0U, 0U).has_value()); // SHMapHandleStub
+    // Real SHAllocShared -> Ordinal_510 (SHLockSharedEx) -> Ordinal_641 (SHGetSizeShared) -> SHUnlockShared -> SHFreeShared!
+    const std::array<std::uint8_t, 24> sharedPayload{ 1U, 2U, 3U, 4U };
+    const std::uint32_t selfPid = ::GetCurrentProcessId();
+    HANDLE hShared = SLW::InvokeSHAllocShared(sharedPayload.data(), static_cast<std::uint32_t>(sharedPayload.size()), selfPid).value_or(nullptr);
+    if (hShared != nullptr)
+    {
+#if defined(_M_X64)
+        void* lockedSh = SLW::InvokeOrdinal_510(hShared, selfPid, 0).value_or(nullptr);
+        if (lockedSh != nullptr)
+        {
+            EXPECT_GE(SLW::InvokeOrdinal_641(std::bit_cast<HANDLE>(lockedSh)).value_or(0U), 24U);
+            static_cast<void>(SLW::InvokeSHUnlockShared(lockedSh));
+        }
+#endif
+        static_cast<void>(SLW::InvokeSHFreeShared(hShared, selfPid));
+    }
+    else
+    {
+#if defined(_M_X64)
+        EXPECT_TRUE(SLW::InvokeOrdinal_510(nullptr, 0U, 0).has_value());
+        EXPECT_TRUE(SLW::InvokeOrdinal_641(nullptr).has_value());
+#endif
+    }
+    EXPECT_TRUE(SLW::InvokeOrdinal_173(nullptr, 0U).has_value());            // IUnknown_SetOwner
+    EXPECT_TRUE(SLW::InvokeOrdinal_175(&bag, &pbGuid).has_value());
+    struct LocalDropTargetVtbl
+    {
+        std::int32_t(__stdcall* QI)(void*, const GUID*, void**);
+        std::uint32_t(__stdcall* AddRef)(void*);
+        std::uint32_t(__stdcall* Release)(void*);
+        std::int32_t(__stdcall* DragEnter)(void*, void*, std::uint32_t, POINTL, std::uint32_t*);
+        std::int32_t(__stdcall* DragOver)(void*, std::uint32_t, POINTL, std::uint32_t*);
+        std::int32_t(__stdcall* DragLeave)(void*);
+        std::int32_t(__stdcall* Drop)(void*, void*, std::uint32_t, POINTL, std::uint32_t*);
+    };
+    struct LocalDropTarget { const LocalDropTargetVtbl* lpVtbl; std::atomic<std::uint32_t> enterCalls{ 0U }; std::atomic<std::uint32_t> leaveCalls{ 0U }; };
+    struct LocalDtFns
+    {
+        static std::int32_t __stdcall QI(void*, const GUID*, void** ppv) noexcept { if (ppv) *ppv = nullptr; return E_NOINTERFACE; }
+        static std::uint32_t __stdcall Ref(void*) noexcept { return 1U; }
+        static std::int32_t __stdcall Enter(void* self, void*, std::uint32_t, POINTL, std::uint32_t* eff) noexcept
+        {
+            static_cast<LocalDropTarget*>(self)->enterCalls.fetch_add(1U, std::memory_order_relaxed);
+            if (eff != nullptr) *eff = 0U;
+            return S_OK;
+        }
+        static std::int32_t __stdcall Over(void*, std::uint32_t, POINTL, std::uint32_t* eff) noexcept { if (eff) *eff = 0U; return S_OK; }
+        static std::int32_t __stdcall Leave(void* self) noexcept
+        {
+            static_cast<LocalDropTarget*>(self)->leaveCalls.fetch_add(1U, std::memory_order_relaxed);
+            return S_OK;
+        }
+        static std::int32_t __stdcall Drop(void*, void*, std::uint32_t, POINTL, std::uint32_t*) noexcept { return S_OK; }
+    };
+    const LocalDropTargetVtbl dtVtbl{ &LocalDtFns::QI, &LocalDtFns::Ref, &LocalDtFns::Ref, &LocalDtFns::Enter, &LocalDtFns::Over, &LocalDtFns::Leave, &LocalDtFns::Drop };
+    LocalDropTarget mockDropTarget{ &dtVtbl };
+    EXPECT_EQ(SLW::InvokeOrdinal_186(std::bit_cast<std::uintptr_t>(&mockDropTarget), 0U, 0U, nullptr, nullptr).value_or(0U), 1U); // SHSimulateDrop -> S_FALSE
+    EXPECT_EQ(mockDropTarget.enterCalls.load(std::memory_order_relaxed), 1U);
+    EXPECT_EQ(mockDropTarget.leaveCalls.load(std::memory_order_relaxed), 1U);
+    EXPECT_EQ(SLW::InvokeOrdinal_187(&bag, std::bit_cast<std::uintptr_t>(&bag)).value_or(0U), static_cast<std::uint32_t>(E_NOINTERFACE)); // SHLoadFromPropertyBag
+    std::uint32_t restrOut = 0U;
+    EXPECT_TRUE(SLW::InvokeOrdinal_190(nullptr, 0U, 0U, 0U, &restrOut).has_value()); // IUnknown_HandleIRestrict
+    EXPECT_TRUE(SLW::InvokeOrdinal_194(nullptr, 0U).has_value());
+    struct LocalMockShellFolder
+    {
+        virtual std::int32_t __stdcall QI(const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return E_NOINTERFACE; }
+        virtual std::uint32_t __stdcall AddRef() { return 1U; }
+        virtual std::uint32_t __stdcall Release() { return 1U; }
+        virtual std::int32_t __stdcall ParseDisplayName(HWND, void*, wchar_t*, std::uint32_t*, void**, std::uint32_t*) { return E_NOTIMPL; } // slot 3
+        virtual std::int32_t __stdcall EnumObjects(HWND, std::uint32_t, void**) { return E_NOTIMPL; } // slot 4
+        virtual std::int32_t __stdcall BindToObject(const void*, void*, const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return E_NOTIMPL; } // slot 5
+        virtual std::int32_t __stdcall BindToStorage(const void*, void*, const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return E_NOTIMPL; } // slot 6
+        virtual std::int32_t __stdcall CompareIDs(std::intptr_t, const void*, const void*) { return E_NOTIMPL; } // slot 7
+        virtual std::int32_t __stdcall CreateViewObject(HWND, const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return E_NOTIMPL; } // slot 8
+        virtual std::int32_t __stdcall GetAttributesOf(std::uint32_t, const void*, std::uint32_t*) { return E_NOTIMPL; } // slot 9
+        virtual std::int32_t __stdcall GetUIObjectOf(HWND, std::uint32_t, const void*, const GUID*, std::uint32_t*, void** ppv) { if (ppv) *ppv = nullptr; return E_NOINTERFACE; } // slot 10
+        virtual std::int32_t __stdcall GetDisplayNameOf(const void*, std::uint32_t, void*) { return E_NOTIMPL; } // slot 11
+        virtual std::int32_t __stdcall SetNameOf(HWND, const void*, const wchar_t*, std::uint32_t, void**) { return E_NOTIMPL; } // slot 12
+    };
+    struct LocalMockConnPoint
+    {
+        virtual std::int32_t __stdcall QI(const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return E_NOINTERFACE; }
+        virtual std::uint32_t __stdcall AddRef() { return 1U; }
+        virtual std::uint32_t __stdcall Release() { return 1U; }
+        virtual std::int32_t __stdcall GetConnectionInterface(GUID*) { return E_NOTIMPL; }
+        virtual std::int32_t __stdcall GetConnectionPointContainer(void** ppv) { if (ppv) *ppv = nullptr; return E_NOTIMPL; }
+        virtual std::int32_t __stdcall Advise(void*, std::uint32_t*) { return E_NOTIMPL; }
+        virtual std::int32_t __stdcall Unadvise(std::uint32_t) { return E_NOTIMPL; }
+        virtual std::int32_t __stdcall EnumConnections(void** ppv) { if (ppv) *ppv = nullptr; return E_NOTIMPL; }
+    };
+    LocalMockShellFolder mockSf;
+    LocalMockConnPoint mockCp;
+    EXPECT_NE(SLW::InvokeOrdinal_195(std::bit_cast<std::int64_t*>(&mockSf), 0U).value_or(0), 0); // SHIsExpandableFolder -> TRUE when no IQueryInfo
+    EXPECT_TRUE(SLW::InvokeOrdinal_201(nullptr, 0, nullptr, 0U, 0U, nullptr, nullptr).has_value()); // MayExecForward
+    EXPECT_TRUE(SLW::InvokeOrdinal_228("http://example.invalid", 0U, 0, 0U).has_value());
+    std::int32_t z1 = 0, z2 = 0;
+    std::uint64_t zCache = 0ULL;
+    const wchar_t* exUrlW = L"http://example.invalid";
+    EXPECT_TRUE(SLW::InvokeOrdinal_230("http://example.invalid", &z1, 4, &z2, 0, 0U, 0, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_231(std::bit_cast<std::uintptr_t>(exUrlW), &z1, 4, &z2, 0, 0U, 0, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_232("http://example.invalid", &z1, 4, &z2, 0, 0U, 0, 0U, &zCache).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_233(std::bit_cast<std::uintptr_t>(exUrlW), &z1, 4, &z2, 0, 0U, 0, 0U, &zCache).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_234(nullptr, 0U, 0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_235(nullptr, &z1, 0U, &z2, 0, 0U, 0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_260(std::bit_cast<wchar_t*>(&LocalSlwCbs::TpWork), nullptr, 0U, 0U, 0, nullptr, 0).has_value());
+    std::int64_t weakSlot = 0LL;
+    EXPECT_TRUE(SLW::InvokeOrdinal_268(0U, &weakSlot).has_value()); // SHWeakReleaseInterface
+    EXPECT_TRUE(SLW::InvokeOrdinal_279(msgWin.Get(), nullptr, 0U).has_value()); // SHInvokeDefaultCommand
+    DISPPARAMS dp{};
+    VARIANT varArgs[2]{};
+    EXPECT_TRUE(SLW::InvokeOrdinal_282(&dp, varArgs, 0U).has_value()); // SHPackDispParams
+    EXPECT_TRUE(SLW::InvokeSHPackDispParamsV(std::bit_cast<std::uintptr_t>(&dp), varArgs, 0U, nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_283(std::bit_cast<std::uintptr_t>(&mockCp), 0, std::bit_cast<std::uintptr_t>(&dp), 0U, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_284(std::bit_cast<std::uintptr_t>(&mockCp), 0, std::bit_cast<std::uintptr_t>(&dp)).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_285(&mockCp, 0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_286(&mockCp, &clsidQAssoc, 0, varArgs, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_287(&mockCp, 0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_288(&mockCp, 0U, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_313(L"C:\\Windows\\System32\\kernel32.dll", 0U, nullptr, 0U, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_316(std::bit_cast<std::uintptr_t>(&mockSf), 0U, 0U, 0U, 0).has_value());
+    std::uint32_t eaten = 0U, attrs = 0U;
+    void* parsedPidl = nullptr;
+    EXPECT_TRUE(SLW::InvokeOrdinal_317(&mockSf, nullptr, nullptr, nullptr, &eaten, &parsedPidl, &attrs).has_value());
+    std::array<wchar_t, MAX_PATH> pidlPathW{};
+    EXPECT_TRUE(SLW::InvokeOrdinal_334(nullptr, pidlPathW.data()).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_337(L"C:\\Windows\\System32\\shell32.dll", -1, nullptr, nullptr, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_355(nullptr, 0U).has_value());
+    std::int32_t mustCopy = 0;
+    EXPECT_TRUE(SLW::InvokeOrdinal_357(L"Z:\\cbnt_none", L"Z:\\", pidlPathW.data(), &mustCopy, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_358(L"C:\\Windows\\System32\\shell32.dll", 0, 0U, nullptr, nullptr, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_363(msgWin.Get(), nullptr, 0U, nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_379(L"C:\\Windows\\System32\\shell32.dll", 0, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_380("C:\\Windows\\System32\\shell32.dll", 0, 0U).has_value());
+    GUID clsidOut{};
+    EXPECT_TRUE(SLW::InvokeOrdinal_435(L"Cbnt.None.999", &clsidOut).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_436(L"{00000000-0000-0000-0000-000000000000}", &clsidOut).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_476(nullptr, nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_478(nullptr, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_479(nullptr, 0U, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_481(nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_484(nullptr, &clsidQAssoc, 0U, 0U, 0U, 0U, 0U).has_value());
+#if defined(_M_X64)
+    // SysWOW64 shlwapi.dll shifts all unnamed ordinal numbers >= 500 by 311 entries; invoke x64-numbered >= 500 on x64 only!
+    EXPECT_TRUE(SLW::InvokeOrdinal_509(nullptr, 0U, 0U).has_value());
+    std::uint32_t o514 = 0U;
+    EXPECT_TRUE(SLW::InvokeOrdinal_514(nullptr, 0U, 0U, &o514).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_536(nullptr, 0U, 0U, 0U).has_value());
+    std::uint64_t o538 = 0ULL;
+    EXPECT_TRUE(SLW::InvokeOrdinal_538(nullptr, &clsidOut, &o538).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_539(nullptr, &pbPKey, 0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_540(msgWin.Get(), &mockSf, &mockSf, 0, nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_541(msgWin.Get(), &mockSf, &mockSf, 0, nullptr, 0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_544(0U, 0U, 0U, std::bit_cast<std::uintptr_t>(&clsidQAssoc), std::bit_cast<std::uintptr_t>(&pbPtr)).has_value());
+    std::uint64_t o545 = 0ULL;
+    EXPECT_TRUE(SLW::InvokeOrdinal_545(nullptr, 0U, 0U, 0U, &o545, 0).has_value());
+    POINT pt0{ 0, 0 };
+    EXPECT_TRUE(SLW::InvokeOrdinal_546(nullptr, nullptr, 0U, pt0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_549(&clsidOut, nullptr, 1U, &clsidQAssoc, &pbPtr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_571(msgWin.Get(), nullptr, nullptr, 0U, 0, nullptr, nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_575(&mockSf, nullptr, 0U, 0U, 0U, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_611(nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_616(nullptr, nullptr, 0).has_value());
+    std::uint64_t o621 = 0ULL;
+    EXPECT_TRUE(SLW::InvokeOrdinal_621(0U, 0U, 0U, std::bit_cast<std::uintptr_t>(&clsidQAssoc), &o621).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_626(std::bit_cast<std::uintptr_t>(&mockSf), L"CbntSec", 0, std::bit_cast<std::uintptr_t>(&clsidQAssoc), &o621).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_633(0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_634(0).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_638(nullptr, 0U).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_639(msgWin.Get(), nullptr, &mockSf, 0, 0U, nullptr, nullptr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_640(msgWin.Get(), nullptr, &mockSf, 0, 0U, nullptr, 0, nullptr).has_value());
+    void* o644Stm = SLW::InvokeSHCreateMemStream(nullptr, 0U).value_or(nullptr);
+    if (o644Stm != nullptr)
+    {
+        const wchar_t* longStr = L"CBNT-LONG-STR";
+        EXPECT_EQ(SLW::InvokeOrdinal_645(std::bit_cast<std::uintptr_t>(o644Stm), std::bit_cast<std::uintptr_t>(longStr)).value_or(E_FAIL), S_OK);
+        EXPECT_EQ(SLW::InvokeIStream_Reset(o644Stm).value_or(E_FAIL), S_OK);
+        pbPtr = nullptr;
+        EXPECT_EQ(SLW::InvokeOrdinal_644(static_cast<std::uint64_t*>(o644Stm), &pbPtr).value_or(E_FAIL), S_OK);
+        if (pbPtr != nullptr)
+        {
+            EXPECT_STREQ(static_cast<const wchar_t*>(pbPtr), L"CBNT-LONG-STR");
+            static_cast<void>(CbNt::Layers::ComBase::InvokeCoTaskMemFree(pbPtr));
+            pbPtr = nullptr;
+        }
+        SlwRelease(o644Stm);
+    }
+    HANDLE hManFile = INVALID_HANDLE_VALUE;
+    wchar_t manPath[] = L"Z:\\cbnt_nonexistent_w3.tmp";
+    EXPECT_TRUE(SLW::InvokeOrdinal_646(manPath, GENERIC_READ, FILE_SHARE_READ, 0U, OPEN_EXISTING, 0U, &hManFile).has_value());
+    if (hManFile != nullptr && hManFile != INVALID_HANDLE_VALUE) ::CloseHandle(hManFile);
+    EXPECT_TRUE(SLW::InvokeOrdinal_647(nullptr, 0U, 0U, 0, 0, 0U, &pbPtr).has_value());
+    EXPECT_TRUE(SLW::InvokeOrdinal_648(nullptr, 0U, 0U).has_value());
+#endif
+
+    std::uint32_t cpCookie = 0U;
+    void* cpOut = nullptr;
+    EXPECT_TRUE(SLW::InvokeConnectToConnectionPoint(nullptr, &clsidQAssoc, 0, nullptr, &cpCookie, &cpOut).has_value());
+    EXPECT_TRUE(SLW::InvokeDelayLoadFailureHook(0U, nullptr).has_value());
+    EXPECT_LT(SLW::InvokeDllGetClassObject(&clsidQAssoc, &clsidQAssoc, &pbPtr).value_or(0), 0);
+    EXPECT_LT(SLW::InvokeIUnknown_GetSite(nullptr, &clsidQAssoc, &pbPtr).value_or(0), 0);
+    HWND unkHwnd = nullptr;
+    EXPECT_LT(SLW::InvokeIUnknown_GetWindow(nullptr, &unkHwnd).value_or(0), 0);
+    EXPECT_LT(SLW::InvokeIUnknown_QueryService(nullptr, &clsidQAssoc, &clsidQAssoc, &pbPtr).value_or(0), 0);
+    HMODULE hMlA = SLW::InvokeMLLoadLibraryA("cbnt_nonexistent_999.dll", nullptr, 0U).value_or(nullptr);
+    if (hMlA != nullptr) ::FreeLibrary(hMlA);
+    HMODULE hMlW = SLW::InvokeMLLoadLibraryW(L"cbnt_nonexistent_999.dll", nullptr, 0U).value_or(nullptr);
+    if (hMlW != nullptr) ::FreeLibrary(hMlW);
+    EXPECT_LT(SLW::InvokeSHAutoComplete(nullptr, 0U).value_or(0), 0);
+    void* hUsKey = nullptr;
+    if (SLW::InvokeSHRegOpenUSKeyA("Software\\Microsoft\\Windows\\CurrentVersion", KEY_READ, nullptr, &hUsKey, 0).value_or(1) == 0 && hUsKey != nullptr)
+    {
+        static_cast<void>(SLW::InvokeSHRegCloseUSKey(hUsKey));
+    }
+
+    // F. Isolated child worker for modal dialogs, broadcasts, CWD, restricted registry mutators
+    const auto rChild = Fix::RunSelfChildProbe("wave3_shlwapi_isolated", 15000U);
+    ASSERT_TRUE(rChild.launched);
+    EXPECT_FALSE(rChild.timedOut);
+    EXPECT_EQ(rChild.exitCode, 0U);
+}
+
+} // namespace

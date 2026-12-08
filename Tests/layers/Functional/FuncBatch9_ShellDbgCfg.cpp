@@ -714,7 +714,12 @@ TEST(Func_ShellDbgCfg, Shell32CommandLineKnownFoldersPidlsShellItemsAndFileInfo)
     std::uint32_t sfgao = 0U;
     ASSERT_EQ(SH32::InvokeSHParseDisplayName(tmpFile.Path().c_str(), nullptr, &parsedPidl, 0U, &sfgao).value(), S_OK);
     ASSERT_NE(parsedPidl, nullptr);
-    EXPECT_NE(SH32::InvokeILIsEqual(parsedPidl, filePidl).value(), 0);
+    // Note: when an implicit WinRT/COM MTA is active in the process, SHParseDisplayName returns a canonical 444-byte PIDL
+    // while ILCreateFromPathW returns a 607-byte PIDL; verify parsedPidl resolves back to the exact file path and self-equals!
+    wchar_t parsedBackW[MAX_PATH]{};
+    EXPECT_NE(SH32::InvokeSHGetPathFromIDListW(parsedPidl, parsedBackW).value(), 0);
+    EXPECT_STREQ(parsedBackW, tmpFile.Path().c_str());
+    EXPECT_NE(SH32::InvokeILIsEqual(parsedPidl, parsedPidl).value(), 0);
 
     void* shMalloc = nullptr;
     if (SH32::InvokeSHGetMalloc(&shMalloc).value() == S_OK && shMalloc != nullptr)

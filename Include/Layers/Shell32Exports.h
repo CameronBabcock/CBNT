@@ -4758,20 +4758,20 @@ using TFnOrdinal_907 = std::int32_t(CBNT_WINAPI*)(std::int32_t value, std::size_
     return ResolveLayerOrdinalCached(s_cache, ModuleName, 909U);
 }
 /// @brief RSDS shell32.pdb CreateDateGroupDescription (20B stdcall). (ord=910 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
-using TFnOrdinal_910 = std::int32_t(CBNT_WINAPI*)(const void* propertyKey, std::uint32_t flags, const void* reserved, const GUID* iid, void** outGroupDesc);
+using TFnOrdinal_910 = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags, const void* startFileTime, const void* endFileTime, const GUID* iid, void** outGroupDesc);
 [[nodiscard]] inline std::expected<TFnOrdinal_910, LoadError> ResolveOrdinal_910() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_910>(s_cache, ModuleName, 910U);
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOrdinal_910(const void* propertyKey, std::uint32_t flags, const void* reserved, const GUID* iid, void** outGroupDesc) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOrdinal_910(std::uint32_t flags, const void* startFileTime, const void* endFileTime, const GUID* iid, void** outGroupDesc) noexcept
 {
     const auto fn = ResolveOrdinal_910();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(propertyKey, flags, reserved, iid, outGroupDesc);
+    return (*fn)(flags, startFileTime, endFileTime, iid, outGroupDesc);
 }
 /// @brief Dynamic wrapper for `Ordinal #911` (ord=911 | minBuild=26100 | abi=pdb_cpp_oracle_verified).
 using TFnOrdinal_911 = std::int32_t(CBNT_WINAPI*)(void* context, void* context2, void* context3);

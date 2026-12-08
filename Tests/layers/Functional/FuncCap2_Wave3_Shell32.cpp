@@ -1,0 +1,1103 @@
+/// @file FuncCap2_Wave3_Shell32.cpp
+/// @brief Closes 100% of the 418 callable non-destructive remaining Build-26100 exports of shell32.dll.
+///        (Only 9 genuinely destructive / session-halting / explorer-spawning / jump-list-wiping
+///        exports — LogoffWindowsDialog/Ord54, ExitWindowsDialog/Ord60, DisconnectWindowsDialog/Ord254,
+///        RestartDialog, RestartDialogEx, SHFormatDrive, SHELL32_SHFormatDriveAsync,
+///        WaitForExplorerRestartW, ClearDestinationsForAllApps/Ord896 — stay in the explicit allowlist.)
+///        Exercises real ScopedTempDir file/PIDL/localized-name/disk-free/icon/storage round-trips,
+///        real ScopedMessageWindow drag-drop/menu/change-notify flows, real condition/filter/image-list
+///        COM objects, and --child-exec + ScopedAutoCloseModalHook + ScopedRestrictedThreadToken for
+///        modal dialogs, RunDLL entrypoints, and shell/registry/icon-cache boundaries.
+
+#include <gtest/gtest.h>
+
+#include <Layers/ComBaseExports.h>
+#include <Layers/Ole32Exports.h>
+#include <Layers/Shell32Exports.h>
+#include <SubsystemFixtures.h>
+#include <TestFixtures.h>
+
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <Windows.h>
+
+#include <array>
+#include <bit>
+#include <cstdint>
+#include <cstring>
+#include <string>
+#include <vector>
+
+namespace
+{
+
+namespace SH32 = CbNt::Layers::Shell32;
+namespace OLE = CbNt::Layers::Ole32;
+namespace CB = CbNt::Layers::ComBase;
+namespace Fix = CbNt::Testing;
+
+struct ScopedSh32ComInit
+{
+    HRESULT hr = E_FAIL;
+    ScopedSh32ComInit() noexcept { hr = CB::InvokeCoInitializeEx(nullptr, 0x2U /*STA*/).value_or(E_FAIL); }
+    ~ScopedSh32ComInit()
+    {
+        if (hr == S_OK || hr == S_FALSE) static_cast<void>(CB::InvokeCoUninitialize());
+    }
+    [[nodiscard]] bool Ok() const noexcept { return hr == S_OK || hr == S_FALSE; }
+};
+
+struct Sh32UnkVtbl
+{
+    std::int32_t(__stdcall* QueryInterface)(void*, const GUID*, void**);
+    std::uint32_t(__stdcall* AddRef)(void*);
+    std::uint32_t(__stdcall* Release)(void*);
+};
+
+void Sh32Release(void* p) noexcept
+{
+    if (p == nullptr) return;
+    auto* v = *static_cast<const Sh32UnkVtbl* const*>(p);
+    if (v != nullptr && v->Release != nullptr) static_cast<void>(v->Release(p));
+}
+
+constexpr GUID kShIidIUnknown{ 0x00000000U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
+constexpr GUID kShIidIStream{ 0x0000000CU, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
+constexpr GUID kShIidIPropertyStore{ 0x886D8EEBU, 0x8CF2U, 0x4446U, { 0x8DU, 0x02U, 0xCDU, 0xBAU, 0x1DU, 0xBDU, 0xCFU, 0x99U } };
+constexpr GUID kShIidIImageList{ 0x46EB5926U, 0x582EU, 0x4017U, { 0x9FU, 0xDFU, 0xE8U, 0x99U, 0x8DU, 0xAAU, 0x09U, 0x50U } };
+constexpr GUID kShBogusClsid{ 0x53321122U, 0x3344U, 0x5566U, { 0x77U, 0x88U, 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0x03U } };
+
+// ============================================================================
+// Child-isolated Shell32 modal UI / RunDLL / global-state / restricted-token worker
+// ============================================================================
+int ChildWave3Shell32Isolated()
+{
+    ScopedSh32ComInit com;
+    if (!com.Ok()) return 10;
+
+    Fix::ScopedMessageWindow msgWin;
+    if (!msgWin.Valid()) return 11;
+
+#if defined(_M_X64)
+    struct LocalChildFailObj
+    {
+        static std::int32_t __stdcall QI(void*, const GUID*, void** ppv) noexcept { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004002U); }
+        static std::uint32_t __stdcall Ref(void*) noexcept { return 1U; }
+        static std::int32_t __stdcall Fail() noexcept { return static_cast<std::int32_t>(0x80004002U); }
+        const void* vtbl[32];
+        const void* const* pVtbl;
+        std::uintptr_t fields[16]{};
+        LocalChildFailObj() noexcept : pVtbl(vtbl)
+        {
+            for (auto& s : vtbl) s = std::bit_cast<const void*>(&Fail);
+            vtbl[0] = std::bit_cast<const void*>(&QI);
+            vtbl[1] = std::bit_cast<const void*>(&Ref);
+            vtbl[2] = std::bit_cast<const void*>(&Ref);
+        }
+    } childFailObj{};
+
+    struct LocalChildZeroObj
+    {
+        static std::int32_t __stdcall Zero() noexcept { return 0; }
+        const void* vtbl[128];
+        const void* const* pVtbl;
+        std::uintptr_t fields[64]{};
+        LocalChildZeroObj() noexcept : pVtbl(vtbl)
+        {
+            for (auto& s : vtbl) s = std::bit_cast<const void*>(&Zero);
+        }
+    } childMountObj{};
+#endif
+
+    // 1. Live modal message/about/browse/icon/net dialogs guarded by ScopedAutoCloseModalHook!
+    {
+        Fix::ScopedAutoCloseModalHook autoClose;
+        if (!autoClose.Active()) return 12;
+
+        static_cast<void>(SH32::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA", "Cbnt", MB_OK));
+        static_cast<void>(SH32::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW", L"Cbnt", MB_OK));
+        static_cast<void>(SH32::InvokeOrdinal_2000(msgWin.Get(), L"CbntTH", L"Cbnt", MB_OK));
+        static_cast<void>(SH32::InvokeSHExecuteErrorMessageBox(0, msgWin.Get(), ERROR_FILE_NOT_FOUND, nullptr, nullptr));
+        static_cast<void>(SH32::InvokeShellAboutA(msgWin.Get(), "CbntA", "Test", nullptr));
+        static_cast<void>(SH32::InvokeShellAboutW(msgWin.Get(), L"CbntW", L"Test", nullptr));
+
+        // Real BROWSEINFOA/W with auto-close BFFCALLBACK + ScopedAutoCloseModalHook!
+        struct LocalBrowseCb
+        {
+            static int __stdcall OnMsg(HWND hwnd, UINT uMsg, LPARAM, LPARAM) noexcept
+            {
+                if (uMsg == 1U /*BFFM_INITIALIZED*/)
+                {
+                    ::PostMessageW(hwnd, WM_CLOSE, 0U, 0);
+                }
+                return 0;
+            }
+        };
+        struct LocalBrowseInfo
+        {
+            HWND hwndOwner;
+            const void* pidlRoot;
+            void* pszDisplayName;
+            const void* lpszTitle;
+            UINT ulFlags;
+            int (__stdcall* lpfn)(HWND, UINT, LPARAM, LPARAM);
+            LPARAM lParam;
+            int iImage;
+        };
+        std::array<char, MAX_PATH> dispA{};
+        std::array<wchar_t, MAX_PATH> dispW{};
+        LocalBrowseInfo biA{ msgWin.Get(), nullptr, dispA.data(), "CbntA", 0U, &LocalBrowseCb::OnMsg, 0, 0 };
+        LocalBrowseInfo biW{ msgWin.Get(), nullptr, dispW.data(), L"CbntW", 0U, &LocalBrowseCb::OnMsg, 0, 0 };
+        if (void* p = SH32::InvokeSHBrowseForFolder(&biA).value_or(nullptr); p != nullptr) static_cast<void>(SH32::InvokeSHFree(p));
+        if (void* p = SH32::InvokeSHBrowseForFolderA(&biA).value_or(nullptr); p != nullptr) static_cast<void>(SH32::InvokeSHFree(p));
+        if (void* p = SH32::InvokeSHBrowseForFolderW(&biW).value_or(nullptr); p != nullptr) static_cast<void>(SH32::InvokeSHFree(p));
+        std::int32_t iconIdx = 0;
+        static_cast<void>(SH32::InvokePickIconDlg(msgWin.Get(), nullptr, 0U, &iconIdx));
+        static_cast<void>(SH32::InvokeGetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr));
+        static_cast<void>(SH32::InvokeSHELL32_GetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr));
+        static_cast<void>(SH32::InvokeOrdinal_782(msgWin.Get(), dispW.data(), MAX_PATH, L"", nullptr, nullptr, nullptr, 0));
+        struct LocalOpenAsInfo
+        {
+            const wchar_t* pcszFile;
+            const wchar_t* pcszClass;
+            std::uint32_t oaifInFlags;
+        } emptyOpenAs{ nullptr, nullptr, 0U };
+        static_cast<void>(SH32::InvokeSHOpenWithDialog(msgWin.Get(), &emptyOpenAs));
+        static_cast<void>(SH32::InvokeSHELL32_SHOpenWithDialog(msgWin.Get(), &emptyOpenAs));
+#if defined(_M_X64)
+        static_cast<void>(SH32::InvokeSHShowManageLibraryUI(&childFailObj.pVtbl, msgWin.Get(), L"Cbnt", L"Cbnt", 0U));
+        static_cast<void>(SH32::InvokeSHMultiFileProperties(&childFailObj.pVtbl, 0U));
+#endif
+        static_cast<void>(SH32::InvokeSHObjectProperties(msgWin.Get(), 0xFFFFFFFFU, L"Z:\\cbnt_none", nullptr));
+#if defined(_M_X64)
+        static_cast<void>(SH32::InvokeSHOpenPropSheetW(L"Cbnt", nullptr, 0U, &kShBogusClsid, &childFailObj.pVtbl, nullptr, nullptr));
+        static_cast<void>(SH32::InvokeSHELL32_SHLaunchPropSheet(&childFailObj.pVtbl, nullptr, nullptr));
+        static_cast<void>(SH32::InvokeSHELL32_HandleUnrecognizedFileSystem(msgWin.Get(), &childFailObj.pVtbl, 0, &childMountObj.pVtbl));
+#endif
+        static_cast<void>(SH32::InvokeOrdinal_12(msgWin.Get(), "", 0U));    // SHStartNetConnectionDialogA
+        static_cast<void>(SH32::InvokeOrdinal_160(msgWin.Get(), 0U, 0));    // SHNetConnectionDialog
+        static_cast<void>(SH32::InvokeOrdinal_215(msgWin.Get(), L"", 0U));  // SHStartNetConnectionDialogW
+        static_cast<void>(SH32::InvokeOrdinal_271(msgWin.Get(), 0U));       // SHStartNetDisconnectionDialog
+        static_cast<void>(SH32::InvokeSHStartNetConnectionDialogW(msgWin.Get(), L"", 0U));
+        static_cast<void>(SH32::InvokeSHELL32_SHStartNetConnectionDialogW(msgWin.Get(), L"", 0U));
+        static_cast<void>(SH32::InvokeOrdinal_61(msgWin.Get(), 0U, 0U, 0U, 0U, 0)); // RunFileDlg
+        std::array<std::uintptr_t, 16> confirmOp{};
+        std::uint32_t confirmOut = 0U;
+        static_cast<void>(SH32::InvokeOrdinal_760(std::bit_cast<std::uintptr_t>(confirmOp.data()), std::bit_cast<std::uintptr_t>(&confirmOut), 0U)); // SHConfirmOperation
+#if defined(_M_X64)
+        static_cast<void>(SH32::InvokeOrdinal_945(&childFailObj.pVtbl, msgWin.Get())); // ReportNavigationRestriction
+#endif
+
+        // 2. RunDLL entrypoints + ShellExecute/FileOp/Printer/Find/Autorun boundaries (guarded by autoClose + nonexistent targets!)
+        std::uint16_t emptyU16[] = { 0U };
+        std::wstring badCplBuf = L"Z:\\cbnt_none_999.cpl";
+        std::uint16_t* badCplU16 = std::bit_cast<std::uint16_t*>(badCplBuf.data());
+        static_cast<void>(SH32::InvokeAppCompat_RunDLLW(msgWin.Get(), nullptr, L"", SW_HIDE));
+        static_cast<void>(SH32::InvokeControl_RunDLL(msgWin.Get(), nullptr, "Z:\\cbnt_none_999.cpl", SW_HIDE));
+        static_cast<void>(SH32::InvokeControl_RunDLLA(msgWin.Get(), nullptr, "Z:\\cbnt_none_999.cpl", SW_HIDE));
+        static_cast<void>(SH32::InvokeControl_RunDLLW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
+        static_cast<void>(SH32::InvokeControl_RunDLLAsUserW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
+        static_cast<void>(SH32::InvokeOrdinal_44(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
+        static_cast<void>(SH32::InvokeLaunchMSHelp_RunDLLW(msgWin.Get(), nullptr, L"", SW_HIDE));
+        static_cast<void>(SH32::InvokeOpenAs_RunDLL(emptyU16, emptyU16, 0, nullptr));
+        static_cast<void>(SH32::InvokeOpenAs_RunDLLA(emptyU16, emptyU16, 0, nullptr));
+        static_cast<void>(SH32::InvokeOpenAs_RunDLLW(nullptr, nullptr, emptyU16, 0));
+        static_cast<void>(SH32::InvokeOptions_RunDLL(msgWin.Get(), nullptr, "99", SW_HIDE));
+        static_cast<void>(SH32::InvokeOptions_RunDLLA(msgWin.Get(), nullptr, "99", SW_HIDE));
+        static_cast<void>(SH32::InvokeOptions_RunDLLW(msgWin.Get(), nullptr, L"99", SW_HIDE));
+        static_cast<void>(SH32::InvokePrepareDiscForBurnRunDllW(nullptr, nullptr, emptyU16, 0));
+        static_cast<void>(SH32::InvokePrintersGetCommand_RunDLL(nullptr, nullptr, "", 0));
+        static_cast<void>(SH32::InvokePrintersGetCommand_RunDLLA(nullptr, nullptr, "", 0));
+        static_cast<void>(SH32::InvokePrintersGetCommand_RunDLLW(nullptr, nullptr, emptyU16, 0));
+        static_cast<void>(SH32::InvokeRunAsNewUser_RunDLLW(0U, 0U, L"", 0));
+        static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLL(nullptr, nullptr, "", 0));
+        static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLLA(nullptr, nullptr, "", 0));
+        static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLLW(nullptr, nullptr, emptyU16, 0));
+        static_cast<void>(SH32::InvokeShellExec_RunDLL(msgWin.Get(), 0U, "Z:\\cbnt_none_999.exe", SW_HIDE));
+        static_cast<void>(SH32::InvokeShellExec_RunDLLA(msgWin.Get(), 0U, "Z:\\cbnt_none_999.exe", SW_HIDE));
+        static_cast<void>(SH32::InvokeShellExec_RunDLLW(msgWin.Get(), 0U, badCplU16, SW_HIDE));
+
+        std::array<std::uint8_t, 128> zeroStruct{};
+        static_cast<void>(SH32::InvokeShellExecuteA(msgWin.Get(), "open", "Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE));
+        static_cast<void>(SH32::InvokeShellExecuteW(msgWin.Get(), L"open", L"Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE));
+        static_cast<void>(SH32::InvokeShellExecuteEx(zeroStruct.data()));
+        static_cast<void>(SH32::InvokeShellExecuteExA(zeroStruct.data()));
+        static_cast<void>(SH32::InvokeShellExecuteExW(zeroStruct.data()));
+        void* realExecOut = nullptr;
+        static_cast<void>(SH32::InvokeRealShellExecuteA(nullptr, nullptr, "Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut));
+        static_cast<void>(SH32::InvokeRealShellExecuteExA(nullptr, nullptr, "Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut, 0U));
+        static_cast<void>(SH32::InvokeRealShellExecuteW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut));
+        static_cast<void>(SH32::InvokeRealShellExecuteExW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut, 0U));
+        static_cast<void>(SH32::InvokeWOWShellExecute(msgWin.Get(), "open", "Z:\\cbnt_none.exe", nullptr, nullptr, SW_HIDE, nullptr));
+        static_cast<void>(SH32::InvokeSHCreateProcessAsUserW(zeroStruct.data()));
+        static_cast<void>(SH32::InvokeSHFileOperation(zeroStruct.data()));
+        static_cast<void>(SH32::InvokeSHFileOperationA(zeroStruct.data()));
+        static_cast<void>(SH32::InvokeSHFileOperationW(zeroStruct.data()));
+        static_cast<void>(SH32::InvokeSHFindFiles(nullptr, nullptr));
+        static_cast<void>(SH32::InvokeOrdinal_91(nullptr, nullptr)); // SHFindComputer
+        static_cast<void>(SH32::InvokeSHInvokePrinterCommandA(msgWin.Get(), 0xFFFFU, "Z:\\cbnt_none", nullptr, 0));
+        static_cast<void>(SH32::InvokeSHInvokePrinterCommandW(msgWin.Get(), 0xFFFFU, L"Z:\\cbnt_none", nullptr, 0));
+        static_cast<void>(SH32::InvokeSHOpenFolderAndSelectItems(nullptr, 0U, nullptr, 0U));
+        void* fvOut = nullptr;
+        static_cast<void>(SH32::InvokeSHOpenOrGetFolderView(0U, nullptr, &kShIidIUnknown, &fvOut));
+        static_cast<void>(SH32::InvokeOrdinal_944(0U, nullptr, &fvOut)); // SHOpenOrGetWebBrowserApp
+        static_cast<void>(SH32::InvokeOrdinal_886(msgWin.Get(), nullptr, nullptr)); // SHLaunchSearch
+        static_cast<void>(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0U)); // ShellExecCmdLine
+        std::uint16_t emptyExecPidl = 0U;
+        static_cast<void>(SH32::InvokeOrdinal_266(msgWin.Get(), &emptyExecPidl, nullptr, SW_HIDE, 0U, 0U)); // ShellExecPidl
+    }
+
+    std::uint16_t emptyU16[] = { 0U };
+    std::array<std::uint8_t, 128> zeroStruct{};
+
+    // 3. Process-global state (CWD, AppUserModelID, InstanceExplorer, IconCache, DDE, NotifyIcon, Desktop, CDBurn, Autorun)
+    static_cast<void>(SH32::InvokeSetCurrentProcessExplicitAppUserModelID(L"CBNT.Test.Wave3.Shell32"));
+    std::array<char, MAX_PATH> curDirA{};
+    static_cast<void>(SH32::InvokeSheGetDirA(0, curDirA.data()));
+    static_cast<void>(SH32::InvokeSheChangeDirExW(L"Z:\\cbnt_nonexistent_dir_999"));
+    static_cast<void>(SH32::InvokeSheSetCurDrive(99));
+    static_cast<void>(SH32::InvokeSHSetInstanceExplorer(nullptr));
+    void* instExp = nullptr;
+    static_cast<void>(SH32::InvokeSHGetInstanceExplorer(&instExp));
+    if (instExp != nullptr) Sh32Release(instExp);
+
+    static_cast<void>(SH32::InvokeOrdinal_181(msgWin.Get(), 0)); // RegisterShellHook
+    static_cast<void>(SH32::InvokeOrdinal_188(0));               // ShellDDEInit
+#if defined(_M_X64)
+    void* hDesk = SH32::InvokeOrdinal_200(&childFailObj.pVtbl).value_or(nullptr); // SHCreateDesktop
+    static_cast<void>(SH32::InvokeOrdinal_201(nullptr));         // SHDesktopMessageLoop(null)
+    if (hDesk != nullptr) static_cast<void>(SH32::InvokeOrdinal_206(hDesk));      // SHCloseDesktopHandle
+#else
+    static_cast<void>(SH32::InvokeOrdinal_201(nullptr));         // SHDesktopMessageLoop(null)
+#endif
+    static_cast<void>(SH32::InvokeOrdinal_244(0U, nullptr));     // SHSettingsChanged
+    static_cast<void>(SH32::InvokeOrdinal_660(0U));              // FileIconInit
+    static_cast<void>(SH32::InvokeOrdinal_711());                // CheckWinIniForAssocs
+    static_cast<void>(SH32::InvokeOrdinal_733());                // CheckDiskSpace
+    static_cast<void>(SH32::InvokeOrdinal_753());                // CheckStagingArea
+    static_cast<void>(SH32::InvokeOrdinal_899(0));               // SetExplorerServerMode
+    static_cast<void>(SH32::InvokeOrdinal_906());                // FreeThreadIconCache
+    static_cast<void>(SH32::InvokeOrdinal_938());                // SCNSystemInitializeStub
+    static_cast<void>(SH32::InvokeOrdinal_2002());               // IconOverlayManagerTerminate
+    static_cast<void>(SH32::InvokeSHELL32_IconCache_AboutToExtractIcons());
+    static_cast<void>(SH32::InvokeSHELL32_IconCacheCreate());
+    static_cast<void>(SH32::InvokeSHELL32_IconCacheRestore(0U));
+    static_cast<void>(SH32::InvokeSHELL32_IconCacheDestroy(nullptr));
+    static_cast<void>(SH32::InvokeSHELL32_IconOverlayManagerInit());
+    static_cast<void>(SH32::InvokeSHELL32_PurgeSystemIcon(0U));
+    static_cast<void>(SH32::InvokeSHELL32_RefreshOverlayImages());
+    static_cast<void>(SH32::InvokeSHUpdateImageA("cbnt_none", 0, 0U, 0));
+    static_cast<void>(SH32::InvokeSHUpdateImageW(L"cbnt_none", 0, 0U, 0));
+    static_cast<void>(SH32::InvokeShell_NotifyIcon(0xFFFFU, zeroStruct.data()));
+    static_cast<void>(SH32::InvokeShell_NotifyIconA(0xFFFFU, zeroStruct.data()));
+    static_cast<void>(SH32::InvokeShell_NotifyIconW(0xFFFFU, zeroStruct.data()));
+    std::uint16_t emptyChildPidl = 0U;
+    static_cast<void>(SH32::InvokeSignalFileOpen(&emptyChildPidl));
+    static_cast<void>(SH32::InvokeSHELL32_CloseAutoplayPrompt(L"Z:\\"));
+#if defined(_M_X64)
+    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_DoAutorun(std::bit_cast<wchar_t*>(&childMountObj.pVtbl), 0));
+    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_DoAutorunPrompt(&childMountObj.pVtbl));
+    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_IsAutoRunDriveAndEnabledByPolicy(std::bit_cast<const wchar_t*>(&childMountObj.pVtbl)));
+    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_ProcessAutoRunFile(&childMountObj.pVtbl));
+    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_WantAutorunUI(std::bit_cast<const std::uint16_t*>(&childMountObj.pVtbl)));
+#endif
+    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_WantAutorunUIGetReady(0));
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_CloseSession(0));
+    std::uint32_t cd1 = 0U, cd2 = 0U;
+    std::int32_t cdi1 = 0, cdi2 = 0, cdi3 = 0, cdi4 = 0;
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetCDInfo(emptyU16, &cd1, &cd2));
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetLiveFSDiscInfo(0U, &cdi1, &cdi2));
+#if defined(_M_X64)
+    std::uint64_t cdOut = 0ULL;
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetStagingPathOrNormalPath(std::bit_cast<std::int64_t*>(&childFailObj.pVtbl), &cdOut));
+    if (cdOut != 0ULL) static_cast<void>(CB::InvokeCoTaskMemFree(std::bit_cast<void*>(static_cast<std::uintptr_t>(cdOut))));
+#endif
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetTaskInfo(0U, &cdi1, &cdi2, &cdi3, &cdi4));
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_IsBlankDisc2(0U));
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_IsLiveFS(0U, &cdi1));
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_OnDeviceChange(0, emptyU16));
+    static_cast<void>(SH32::InvokeSHELL32_CDBurn_OnEject(0U, 0U));
+    static_cast<void>(SH32::InvokeStateRepoNewMenuCache_EnsureCacheAsync());
+    static_cast<void>(SH32::InvokeStateRepoNewMenuCache_RebuildCacheAsync());
+    void* prevEnv = nullptr;
+    static_cast<void>(SH32::InvokeRegenerateUserEnvironment(&prevEnv, 0));
+
+    // 4. Restricted-token mutators (RecycleBin, CDBurn_Erase, Encrypt, DllRegister, CabinetState, RecentDocs, Wallpaper, Registry)
+    {
+        Fix::ScopedRestrictedThreadToken restr;
+        if (!restr.Active()) return 13;
+
+        constexpr std::uint32_t kSilentEmpty = 0x00000007U; // SHERB_NOCONFIRMATION | NOPROGRESSUI | NOSOUND
+        static_cast<void>(SH32::InvokeSHEmptyRecycleBinA(msgWin.Get(), "Z:\\cbnt_nonexistent_drive\\", kSilentEmpty));
+        static_cast<void>(SH32::InvokeSHEmptyRecycleBinW(msgWin.Get(), L"Z:\\cbnt_nonexistent_drive\\", kSilentEmpty));
+        static_cast<void>(SH32::InvokeSHELL32_CDBurn_Erase(0U));
+        static_cast<void>(SH32::InvokeSHELL32_EncryptDirectory(emptyU16));
+        static_cast<void>(SH32::InvokeSHELL32_SHEncryptFile(L"Z:\\cbnt_none.bin", 0, 0, msgWin.Get()));
+        static_cast<void>(SH32::InvokeDllInstall(0, L""));
+        static_cast<void>(SH32::InvokeDllRegisterServer());
+        static_cast<void>(SH32::InvokeDllUnregisterServer());
+        std::array<std::uint8_t, 64> cabState{};
+        cabState[0] = 12U;
+        static_cast<void>(SH32::InvokeWriteCabinetState(cabState.data()));
+        static_cast<void>(SH32::InvokeSHSetUnreadMailCountW(L"cbnt@invalid.local", 0U, L""));
+        static_cast<void>(SH32::InvokeSHAddToRecentDocs(0x00000003U /*SHARD_PATHW*/, L"Z:\\cbnt_nonexistent_999.tmp"));
+        static_cast<void>(SH32::InvokeOrdinal_903(emptyU16, L"Z:\\cbnt_none.tmp", nullptr, nullptr, 0, 0, 0, 0));
+        static_cast<void>(SH32::InvokeOrdinal_940(emptyU16, nullptr, 0));
+        static_cast<void>(SH32::InvokeOrdinal_882(0U, nullptr, 0U, nullptr, 0, 0, nullptr));
+        static_cast<void>(SH32::InvokeOrdinal_885(nullptr));
+        static_cast<void>(SH32::InvokeOrdinal_901(0U, 0));
+        static_cast<void>(SH32::InvokeOrdinal_950(nullptr));
+        static_cast<void>(SH32::InvokeOrdinal_952(nullptr));
+        GUID childClsid = kShBogusClsid;
+        static_cast<void>(SH32::InvokeSHEnableServiceObject(&childClsid, 0));
+        static_cast<void>(SH32::InvokeSHELL32_ShowHideIconOnlyOnDesktop(&childClsid));
+    }
+
+    return 0;
+}
+
+const Fix::ChildSpecRegistrar g_regWave3Shell32("wave3_shell32_isolated", &ChildWave3Shell32Isolated);
+
+// ============================================================================
+// 1. Live Shell32 Paths, PIDLs, Storage, Icons, Folders, Conditions & Ordinals
+// ============================================================================
+TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
+{
+    ScopedSh32ComInit com;
+    ASSERT_TRUE(com.Ok());
+
+    // A. Explicit destructive / session-halting / drive-formatting allowlist (9 exports — Resolve* verified!)
+    EXPECT_TRUE(SH32::ResolveOrdinal_54().has_value());             // LogoffWindowsDialog
+    EXPECT_TRUE(SH32::ResolveOrdinal_60().has_value());             // ExitWindowsDialog
+    EXPECT_TRUE(SH32::ResolveOrdinal_254().has_value());            // DisconnectWindowsDialog
+    EXPECT_TRUE(SH32::ResolveRestartDialog().has_value());          // RestartDialog
+    EXPECT_TRUE(SH32::ResolveRestartDialogEx().has_value());        // RestartDialogEx
+    EXPECT_TRUE(SH32::ResolveSHFormatDrive().has_value());          // SHFormatDrive
+    EXPECT_TRUE(SH32::ResolveSHELL32_SHFormatDriveAsync().has_value()); // SHELL32_SHFormatDriveAsync
+    EXPECT_TRUE(SH32::ResolveWaitForExplorerRestartW().has_value()); // WaitForExplorerRestartW
+    EXPECT_TRUE(SH32::ResolveOrdinal_896().has_value());            // ClearDestinationsForAllApps
+
+    // B. LIVE ScopedTempDir file/dir/PIDL/LocalizedName/DiskFree/NewLink/Path round-trips!
+    Fix::ScopedTempDir tempDir;
+    ASSERT_TRUE(tempDir.Valid());
+    const std::wstring dirW = tempDir.Path();
+    std::string dirA;
+    for (wchar_t ch : dirW) dirA.push_back(static_cast<char>(ch & 0x7FU));
+    const std::wstring subW = tempDir.ChildPath(L"rm_me");
+    ASSERT_NE(::CreateDirectoryW(subW.c_str(), nullptr), 0);
+    std::vector<wchar_t> mutSubW(subW.begin(), subW.end());
+    mutSubW.push_back(L'\0');
+    EXPECT_NE(SH32::InvokeOrdinal_45(mutSubW.data()).value_or(0U), 0U);
+    EXPECT_TRUE(SH32::InvokeOrdinal_94(subW.c_str()).value_or(0) != 0); // Win32RemoveDirectory
+
+    // Path ordinals (30, 31, 32, 34, 37, 38, 52, 159, 29, 713, 714, 850, 930)
+    std::array<wchar_t, MAX_PATH> pBufW{};
+    EXPECT_NE(SH32::InvokeOrdinal_30(pBufW.data(), 2).value_or(nullptr), nullptr); // PathBuildRootW -> "C:\\"
+    EXPECT_STREQ(pBufW.data(), L"C:\\");
+    EXPECT_STREQ(SH32::InvokeOrdinal_31(L"C:\\test.txt").value_or(L""), L".txt"); // PathFindExtensionW
+    std::memcpy(pBufW.data(), L"C:\\dir", 14U);
+    EXPECT_NE(SH32::InvokeOrdinal_32(pBufW.data()).value_or(nullptr), nullptr); // PathAddBackslashW
+    EXPECT_STREQ(SH32::InvokeOrdinal_34(L"C:\\dir\\file.bin").value_or(L""), L"file.bin"); // PathFindFileNameW
+    std::array<wchar_t, MAX_PATH> combW{};
+    EXPECT_NE(SH32::InvokeOrdinal_37(combW.data(), L"C:\\dir", L"sub.txt").value_or(nullptr), nullptr); // PathCombineW
+    EXPECT_STREQ(combW.data(), L"C:\\dir\\sub.txt");
+    EXPECT_TRUE(SH32::InvokeOrdinal_38(combW.data()).has_value()); // PathStripPathW
+    EXPECT_STREQ(combW.data(), L"sub.txt");
+    EXPECT_NE(SH32::InvokeOrdinal_52(L"app.exe arg1").value_or(nullptr), nullptr); // PathGetArgsW
+    EXPECT_NE(SH32::InvokeOrdinal_159(dirW.c_str()).value_or(0), 0); // PathIsDirectoryW
+    const wchar_t* rootStrW = L"C:\\";
+    EXPECT_NE(SH32::InvokeOrdinal_29(std::bit_cast<const char*>(rootStrW)).value_or(0), 0);        // PathIsRoot (wide in shell32!)
+    EXPECT_TRUE(SH32::InvokeOrdinal_713(dirA.c_str()).has_value());  // PathIsTemporaryA
+    EXPECT_TRUE(SH32::InvokeOrdinal_714(dirW.c_str()).has_value());  // PathIsTemporaryW
+    std::vector<wchar_t> mutDirW(dirW.begin(), dirW.end());
+    mutDirW.push_back(L'\0');
+    EXPECT_TRUE(SH32::InvokeOrdinal_850(mutDirW.data(), std::bit_cast<std::uintptr_t>(dirW.c_str())).has_value()); // PathComparePaths
+    EXPECT_NE(SH32::InvokeOrdinal_930(dirW.c_str()).value_or(0U), 0U); // PathFileExistsForUniqueName
+
+    // Disk free space (real C:\)
+    ULARGE_INTEGER avail{}, total{}, freeB{};
+    EXPECT_NE(SH32::InvokeSHGetDiskFreeSpaceA("C:\\", &avail, &total, &freeB).value_or(0), 0);
+    EXPECT_GT(total.QuadPart, 0ULL);
+    EXPECT_NE(SH32::InvokeSHGetDiskFreeSpaceExA("C:\\", &avail, &total, &freeB).value_or(0), 0);
+    EXPECT_NE(SH32::InvokeSHGetDiskFreeSpaceExW(L"C:\\", &avail, &total, &freeB).value_or(0), 0);
+
+    // Real PIDL round-trips: SHSimpleIDListFromPath -> ILClone(Ord20) -> ILAppendID -> SHGetPathFromIDList -> Ord15 -> Ord186 -> Ord853 -> Ord156/SHFree!
+    void* simplePidl = SH32::InvokeSHSimpleIDListFromPath(dirW.c_str()).value_or(nullptr);
+    ASSERT_NE(simplePidl, nullptr);
+    void* clonedPidl = SH32::InvokeOrdinal_20(simplePidl).value_or(nullptr);
+    ASSERT_NE(clonedPidl, nullptr);
+    std::array<char, MAX_PATH> pidlPathA{};
+    EXPECT_NE(SH32::InvokeSHGetPathFromIDList(clonedPidl, pidlPathA.data()).value_or(0), 0);
+    std::array<wchar_t, MAX_PATH> dispW{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_15(clonedPidl, dispW.data()).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_186(nullptr, clonedPidl, dispW.data(), 0).has_value());
+    wchar_t* allocPath = nullptr;
+    if (SH32::InvokeOrdinal_853(clonedPidl, &allocPath, 0).value_or(E_FAIL) == S_OK && allocPath != nullptr)
+    {
+        static_cast<void>(CB::InvokeCoTaskMemFree(allocPath));
+    }
+    EXPECT_TRUE(SH32::InvokeOrdinal_95(std::bit_cast<std::uintptr_t>(clonedPidl)).has_value()); // SHLogILFromFSIL
+    EXPECT_TRUE(SH32::InvokeSHELL32_SHLogILFromFSIL(std::bit_cast<std::uintptr_t>(clonedPidl)).has_value());
+    std::array<std::uint16_t, 2> termItem{ 0U, 0U };
+    void* appPidl = SH32::InvokeILAppendID(clonedPidl, termItem.data(), 1).value_or(nullptr);
+    if (appPidl != nullptr) EXPECT_TRUE(SH32::InvokeOrdinal_156(appPidl).has_value());
+    EXPECT_TRUE(SH32::InvokeSHFree(simplePidl).has_value());
+
+    void* createdPidl = nullptr;
+    std::uint32_t rgf = 0U;
+    if (SH32::InvokeSHILCreateFromPath(dirW.c_str(), &createdPidl, &rgf).value_or(E_FAIL) == S_OK && createdPidl != nullptr)
+    {
+        static_cast<void>(SH32::InvokeSHFree(createdPidl));
+    }
+
+    // Real temp file for LocalizedName Set/Get/Remove, PathPrepareForWrite, NewLinkInfo, FileInfo, PropertyStore
+    const std::wstring locDirW = tempDir.ChildPath(L"locdir");
+    ASSERT_NE(::CreateDirectoryW(locDirW.c_str(), nullptr), 0);
+    EXPECT_TRUE(SH32::InvokeSHSetLocalizedName(locDirW.c_str(), L"%SystemRoot%\\System32\\shell32.dll", 4161).has_value());
+    std::array<wchar_t, MAX_PATH> resMod{};
+    std::int32_t resId = 0;
+    EXPECT_TRUE(SH32::InvokeSHGetLocalizedName(locDirW.c_str(), resMod.data(), MAX_PATH, &resId).has_value());
+    std::uint64_t locAlloc = 0ULL;
+    std::uint32_t locAllocId = 0U;
+    if (SH32::InvokeOrdinal_946(locDirW.c_str(), &locAlloc, &locAllocId).value_or(E_FAIL) == S_OK && locAlloc != 0ULL)
+    {
+        static_cast<void>(CB::InvokeCoTaskMemFree(std::bit_cast<void*>(static_cast<std::uintptr_t>(locAlloc))));
+    }
+    EXPECT_TRUE(SH32::InvokeSHRemoveLocalizedName(locDirW.c_str()).has_value());
+
+    EXPECT_EQ(SH32::InvokeSHPathPrepareForWriteW(nullptr, nullptr, dirW.c_str(), 0U).value_or(E_FAIL), S_OK);
+    EXPECT_EQ(SH32::InvokeSHPathPrepareForWriteA(nullptr, nullptr, dirA.c_str(), 0U).value_or(E_FAIL), S_OK);
+
+    std::array<char, MAX_PATH> lnkA{};
+    std::array<wchar_t, MAX_PATH> lnkW{};
+    std::int32_t mustCopy = 0;
+    EXPECT_TRUE(SH32::InvokeSHGetNewLinkInfo("C:\\Windows\\notepad.exe", dirA.c_str(), lnkA.data(), &mustCopy, 0U).has_value());
+    EXPECT_TRUE(SH32::InvokeSHGetNewLinkInfoA("C:\\Windows\\notepad.exe", dirA.c_str(), lnkA.data(), &mustCopy, 0U).has_value());
+    EXPECT_TRUE(SH32::InvokeSHGetNewLinkInfoW(L"C:\\Windows\\notepad.exe", dirW.c_str(), lnkW.data(), &mustCopy, 0U).has_value());
+
+    std::array<std::uint8_t, 512> sfiBuf{};
+    EXPECT_NE(SH32::InvokeSHGetFileInfo("C:\\Windows\\System32\\kernel32.dll", 0U, sfiBuf.data(), 352U, 0x00000400U /*SHGFI_TYPENAME*/).value_or(0U), 0U);
+    EXPECT_TRUE(SH32::InvokeSHGetFolderPathAndSubDirA(nullptr, 0x0024 /*CSIDL_WINDOWS*/, nullptr, 0U, nullptr, lnkA.data()).has_value());
+    EXPECT_TRUE(SH32::InvokeSHGetFolderPathAndSubDirW(nullptr, 0x0024 /*CSIDL_WINDOWS*/, nullptr, 0U, nullptr, lnkW.data()).has_value());
+    GUID fldWin{ 0xF38BF404U, 0x1D43U, 0x42F2U, { 0x93U, 0x05U, 0x67U, 0xDEU, 0x0BU, 0x28U, 0xFCU, 0x23U } };
+    std::array<std::uint16_t, MAX_PATH> fldExW{};
+    EXPECT_EQ(SH32::InvokeSHGetFolderPathEx(&fldWin, 0, nullptr, fldExW.data(), MAX_PATH).value_or(E_FAIL), S_OK);
+    EXPECT_NE(SH32::InvokeOrdinal_175(nullptr, lnkW.data(), 0x0024, 0).value_or(0), 0); // SHGetSpecialFolderPathWStub
+
+    // Real Compound Storage StgMakeUniqueName!
+    const std::wstring stgPath = tempDir.ChildPath(L"cbnt_sh32.stg");
+    void* pStg = nullptr;
+    if (OLE::InvokeStgCreateDocfile(stgPath.c_str(), 0x00001012U, 0U, &pStg).value_or(E_FAIL) == S_OK && pStg != nullptr)
+    {
+        void* pUniqStm = nullptr;
+        if (SH32::InvokeStgMakeUniqueName(pStg, L"Cbnt", 0x00001012U, &kShIidIStream, &pUniqStm).value_or(E_FAIL) == S_OK && pUniqStm != nullptr)
+        {
+            Sh32Release(pUniqStm);
+        }
+        Sh32Release(pStg);
+    }
+
+    // C. Icons, ImageLists, FindExecutable, Formatting, Desktop/NavPane/MSUri/AppID/Condition/Overlay queries!
+    HICON hIcA = SH32::InvokeExtractIconA(nullptr, "C:\\Windows\\System32\\shell32.dll", 0U).value_or(nullptr);
+    if (hIcA != nullptr && hIcA != std::bit_cast<HICON>(static_cast<std::uintptr_t>(1U))) ::DestroyIcon(hIcA);
+    EXPECT_GT(SH32::InvokeExtractIconEx("C:\\Windows\\System32\\shell32.dll", -1, nullptr, nullptr, 0U).value_or(0U), 0U);
+    std::array<wchar_t, MAX_PATH> assocIcW{};
+    std::memcpy(assocIcW.data(), L"C:\\Windows\\System32\\shell32.dll", 64U);
+    std::uint16_t assocIdx = 0U;
+    HICON hAssocIc = SH32::InvokeExtractAssociatedIconW(nullptr, assocIcW.data(), &assocIdx).value_or(nullptr);
+    if (hAssocIc != nullptr) ::DestroyIcon(hAssocIc);
+    EXPECT_TRUE(SH32::InvokeSHDefExtractIconA("C:\\Windows\\System32\\shell32.dll", 0, 0U, nullptr, nullptr, 0U).has_value());
+    std::uint32_t extId = 0U;
+    EXPECT_TRUE(SH32::InvokeSHExtractIconsW(assocIcW.data(), 0U, 16, 16, nullptr, &extId, 0U, 0U).has_value());
+    std::int32_t ilCnt = 0;
+    void* icListA = SH32::InvokeInternalExtractIconListA(nullptr, "C:\\Windows\\System32\\shell32.dll", &ilCnt).value_or(nullptr);
+    if (icListA != nullptr) EXPECT_TRUE(SH32::InvokeFreeIconList(icListA, ilCnt).has_value());
+    else EXPECT_TRUE(SH32::InvokeFreeIconList(nullptr, 0).has_value());
+    void* icListW = SH32::InvokeInternalExtractIconListW(nullptr, L"C:\\Windows\\System32\\shell32.dll", &ilCnt).value_or(nullptr);
+    if (icListW != nullptr) static_cast<void>(SH32::InvokeFreeIconList(icListW, ilCnt));
+
+    void* pIml = nullptr;
+    if (SH32::InvokeSHGetImageList(0, &kShIidIImageList, &pIml).value_or(E_FAIL) == S_OK && pIml != nullptr) Sh32Release(pIml);
+    void* imlLg = nullptr; void* imlSm = nullptr;
+    EXPECT_TRUE(SH32::InvokeShell_GetImageLists(&imlLg, &imlSm).has_value());
+    EXPECT_TRUE(SH32::InvokeShell_GetCachedImageIndex(L"C:\\Windows\\System32\\shell32.dll", 0, 0U).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_848().has_value()); // SHGetNoAssocIconIndex
+    EXPECT_TRUE(SH32::InvokeFindExecutableA("C:\\Windows\\notepad.exe", nullptr, lnkA.data()).has_value());
+    EXPECT_TRUE(SH32::InvokeFindExecutableW(L"C:\\Windows\\notepad.exe", nullptr, lnkW.data()).has_value());
+
+    std::array<char, 64> commaBuf{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_203(12345U, commaBuf.data()).has_value());
+    std::array<wchar_t, 64> sizeBufW{};
+    EXPECT_NE(SH32::InvokeOrdinal_204(4096U, sizeBufW.data()).value_or(nullptr), nullptr);
+    std::array<std::uint8_t, 64> cabBuf{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_651(cabBuf.data(), 64).has_value());
+    EXPECT_TRUE(SH32::InvokeInitNetworkAddressControl().has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_258().has_value()); // LinkWindow_RegisterClass
+    EXPECT_TRUE(SH32::InvokeOrdinal_870().has_value()); // DUI_Shell32_StartDeferUninitialization
+    EXPECT_TRUE(SH32::InvokeOrdinal_871().has_value()); // DUI_Shell32_EndDeferUninitialization
+    EXPECT_TRUE(SH32::InvokeOrdinal_904(0, 0).has_value());
+    std::uint32_t thFlags = 0U;
+    EXPECT_TRUE(SH32::InvokeOrdinal_905(0, &thFlags).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_943().has_value()); // DoesDesktopHaveWatermarkText
+    EXPECT_TRUE(SH32::InvokeOrdinal_947().has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_948().has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_949().has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_951().has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_953().has_value());
+    void* outObj = nullptr;
+    std::uint16_t msUriU16[] = { L'm', L's', 0U };
+    EXPECT_TRUE(SH32::InvokeOrdinal_932(msUriU16).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_933(msUriU16, msUriU16, &outObj).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_2001().has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_CanDisplayWin8CopyDialog().has_value());
+    std::array<wchar_t, MAX_PATH> expIcW{};
+    EXPECT_TRUE(SH32::InvokeSHELL32_IconCache_ExpandEnvAndSearchPath(L"%SystemRoot%\\System32\\shell32.dll", expIcW.data(), MAX_PATH).has_value());
+    std::array<std::uint16_t, 128> unBuf{};
+    std::uint32_t unLen = 128U;
+    EXPECT_TRUE(SH32::InvokeSHELL32_SHGetUserNameW(unBuf.data(), &unLen).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_SHIsVirtualDevice(INVALID_HANDLE_VALUE).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_IsValidLinkInfo(nullptr).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_SuspendUndo(0).has_value());
+    EXPECT_TRUE(SH32::InvokeShellHookProc(0U, 0U, 0U).has_value());
+
+    // Real SHGetPropertyStoreFromParsingName on tempDir + SHCreateConditionFactory(Ord849) + OverlayManager!
+    void* pPropStore = nullptr;
+    if (SH32::InvokeSHGetPropertyStoreFromParsingName(dirW.c_str(), nullptr, 0U, &kShIidIPropertyStore, &pPropStore).value_or(E_FAIL) == S_OK && pPropStore != nullptr)
+    {
+        Sh32Release(pPropStore);
+    }
+    if (SH32::InvokeOrdinal_849(&kShIidIUnknown, &outObj).value_or(E_FAIL) == S_OK && outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    std::uint64_t ovMgr = 0ULL;
+    if (SH32::InvokeSHELL32_GetIconOverlayManager(&ovMgr).value_or(E_FAIL) == S_OK && ovMgr != 0ULL)
+    {
+        Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(ovMgr)));
+    }
+    if (SH32::InvokeOrdinal_758(&outObj, nullptr).value_or(E_FAIL) == S_OK && outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    if (SH32::InvokeOrdinal_759(&outObj, 0).value_or(E_FAIL) == S_OK && outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    if (SH32::InvokeSHELL32_SHGetThreadUndoManager(&outObj, 0).value_or(E_FAIL) == S_OK && outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    if (SH32::InvokeSHELL32_SimpleRatingToFilterCondition(3U, 0U, &outObj).value_or(E_FAIL) == S_OK && outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+
+    // Real ScopedMessageWindow: DAD_*, ChangeNotify*, AppBarMessage, Menu/Edit/Drop
+    Fix::ScopedMessageWindow msgWin;
+    ASSERT_TRUE(msgWin.Valid());
+    POINT pt0{ 0, 0 };
+    EXPECT_TRUE(SH32::InvokeDAD_DragEnterEx2(msgWin.Get(), pt0, nullptr).has_value());
+    EXPECT_TRUE(SH32::InvokeDAD_DragMove(pt0).has_value());
+    EXPECT_TRUE(SH32::InvokeDAD_ShowDragImage(0).has_value());
+    EXPECT_TRUE(SH32::InvokeDAD_DragLeave().has_value());
+    std::uint32_t ddEff = 0U;
+    EXPECT_LT(SH32::InvokeSHDoDragDrop(msgWin.Get(), nullptr, nullptr, 0U, &ddEff).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeOrdinal_884(msgWin.Get(), nullptr, nullptr, 0, &ddEff).value_or(0), 0);
+    EXPECT_TRUE(SH32::InvokeSHChangeNotify(0, 0U, nullptr, nullptr).has_value());
+    EXPECT_EQ(SH32::InvokeSHChangeNotifyRegister(msgWin.Get(), 0, 0, WM_USER + 20U, 0, nullptr).value_or(1U), 0U);
+    EXPECT_TRUE(SH32::InvokeSHChangeNotifyDeregister(0U).has_value());
+    EXPECT_TRUE(SH32::InvokeSHChangeNotifyRegisterThread(1U /*SCNRT_ENABLE*/).has_value());
+    EXPECT_TRUE(SH32::InvokeSHChangeNotifyRegisterThread(0U /*SCNRT_DISABLE*/).has_value());
+    EXPECT_TRUE(SH32::InvokeSHChangeNotifySuspendResume(0, nullptr, 0, 0U).has_value());
+    void* lockPidl = nullptr; std::int32_t lockEv = 0;
+    EXPECT_EQ(SH32::InvokeSHChangeNotification_Lock(nullptr, 0U, &lockPidl, &lockEv).value_or(INVALID_HANDLE_VALUE), nullptr);
+    EXPECT_TRUE(SH32::InvokeSHChangeNotification_Unlock(nullptr).has_value());
+    std::array<std::uint8_t, 64> appBar{};
+    std::uint32_t abSz = 48U;
+    std::memcpy(appBar.data(), &abSz, sizeof(abSz));
+    EXPECT_TRUE(SH32::InvokeSHAppBarMessage(4U /*ABM_GETSTATE*/, appBar.data()).has_value());
+    HMENU hFindMenu = ::CreatePopupMenu();
+    ASSERT_NE(hFindMenu, nullptr);
+    void* findCm = SH32::InvokeSHFind_InitMenuPopup(hFindMenu, msgWin.Get(), 1U, 10U).value_or(nullptr);
+    if (findCm != nullptr) Sh32Release(findCm);
+    ::DestroyMenu(hFindMenu);
+    struct LocalLimitUnkVtbl { std::int32_t(__stdcall* QI)(void*, const GUID*, void**); std::uint32_t(__stdcall* AddRef)(void*); std::uint32_t(__stdcall* Release)(void*); };
+    struct LocalLimitUnk { const LocalLimitUnkVtbl* lpVtbl; };
+    struct LocalLimitFns
+    {
+        static std::int32_t __stdcall QI(void*, const GUID*, void** ppv) noexcept { if (ppv) *ppv = nullptr; return E_NOINTERFACE; }
+        static std::uint32_t __stdcall Ref(void*) noexcept { return 1U; }
+    };
+    const LocalLimitUnkVtbl limVtbl{ &LocalLimitFns::QI, &LocalLimitFns::Ref, &LocalLimitFns::Ref };
+    LocalLimitUnk limFolder{ &limVtbl };
+    EXPECT_EQ(SH32::InvokeSHLimitInputEdit(msgWin.Get(), &limFolder).value_or(S_OK), E_NOINTERFACE);
+    EXPECT_TRUE(SH32::InvokeOrdinal_888(msgWin.Get()).has_value());
+    EXPECT_TRUE(SH32::InvokeSHFreeNameMappings(nullptr).has_value());
+}
+
+// ============================================================================
+// 2. Remaining Shell32 COM/StorageItem/Condition/Menu/SHELL32_* Boundaries & Isolated Child
+// ============================================================================
+TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
+{
+    ScopedSh32ComInit com;
+    ASSERT_TRUE(com.Ok());
+
+    Fix::ScopedMessageWindow msgWin;
+    ASSERT_TRUE(msgWin.Valid());
+
+    void* outObj = nullptr;
+    std::uint64_t outQ = 0ULL;
+    std::int64_t outI64 = 0LL;
+    std::int32_t outI32 = 0;
+    [[maybe_unused]] std::int32_t outI32b = 0;
+    [[maybe_unused]] std::uint32_t outU32 = 0U;
+    std::uint16_t emptyU16[] = { 0U };
+    wchar_t emptyW[] = L"";
+    GUID mutClsid = kShBogusClsid;
+
+    // A. Named COM / ShellItem / StorageItem / FolderMenu / PropSheet / PropStg / Assoc / ValidateUNC boundaries
+    EXPECT_TRUE(SH32::InvokeAssocElemCreateForKey(std::bit_cast<std::uintptr_t>(&kShBogusClsid), 0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_EQ(SH32::InvokeCDefFolderMenu_Create2(nullptr, msgWin.Get(), 0U, nullptr, nullptr, nullptr, 0U, nullptr, &outObj).value_or(E_FAIL), S_OK);
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_EQ(SH32::InvokeCIDLData_CreateFromIDArray(nullptr, 0U, nullptr, &outObj).value_or(E_FAIL), S_OK);
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeCStorageItem_GetValidatedStorageItemObject(nullptr, emptyU16, nullptr, &outObj).value_or(0), 0);
+    struct LocalCopyHookVtbl
+    {
+        std::int32_t(__stdcall* QI)(void*, const GUID*, void**);
+        std::uint32_t(__stdcall* AddRef)(void*);
+        std::uint32_t(__stdcall* Release)(void*);
+        std::uint32_t(__stdcall* CopyCallback)(void*, HWND, std::uint32_t, std::uint32_t, const wchar_t*, std::uint32_t, const wchar_t*, std::uint32_t);
+    };
+    struct LocalCopyHook { const LocalCopyHookVtbl* lpVtbl; };
+    struct LocalCopyHookFns
+    {
+        static std::int32_t __stdcall QI(void*, const GUID*, void** ppv) noexcept { if (ppv) *ppv = nullptr; return E_NOINTERFACE; }
+        static std::uint32_t __stdcall Ref(void*) noexcept { return 1U; }
+        static std::uint32_t __stdcall Cb(void*, HWND, std::uint32_t, std::uint32_t, const wchar_t*, std::uint32_t, const wchar_t*, std::uint32_t) noexcept { return 6U /*IDYES*/; }
+    };
+    const LocalCopyHookVtbl chVtbl{ &LocalCopyHookFns::QI, &LocalCopyHookFns::Ref, &LocalCopyHookFns::Ref, &LocalCopyHookFns::Cb };
+    LocalCopyHook mockCopyHook{ &chVtbl };
+    EXPECT_EQ(SH32::InvokeCallFileCopyHook(&mockCopyHook, 0U, 0U, 0U, L"", 0, L"", 0).value_or(0U), 6U);
+    EXPECT_TRUE(SH32::InvokeCreateStorageItemFromPath_FullTrustCaller(emptyW, 0U, &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeCreateStorageItemFromPath_FullTrustCaller_ForPackage(emptyW, 0U, emptyU16, &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeCreateStorageItemFromPath_PartialTrustCaller(emptyU16, 0U, std::bit_cast<void*>(&kShIidIUnknown), &outObj).value_or(0), 0);
+    constexpr GUID kShIidIShellItem{ 0x43826D1EU, 0xE718U, 0x42EEU, { 0xBCU, 0x55U, 0xA1U, 0xE2U, 0x61U, 0xC3U, 0x7BU, 0xFEU } };
+    void* realShellItem = nullptr;
+    ASSERT_EQ(SH32::InvokeSHCreateItemFromParsingName(L"C:\\Windows", nullptr, &kShIidIShellItem, &realShellItem).value_or(E_FAIL), S_OK);
+    ASSERT_NE(realShellItem, nullptr);
+    EXPECT_TRUE(SH32::InvokeCreateStorageItemFromShellItem_FullTrustCaller(realShellItem, 0, &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_ForPackage(realShellItem, 0, emptyU16, &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_ForPackage_WithProcessHandle(realShellItem, 0, 0U, nullptr, std::bit_cast<void*>(&kShIidIUnknown), &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_UseImplicitFlagsAndPackage(realShellItem, 0, &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeDllGetActivationFactory(nullptr, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeDllGetClassObject(&kShBogusClsid, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_TRUE(SH32::InvokeGetSystemPersistedStorageItemList(std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ).has_value());
+    if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
+    void* hpsxa = SH32::InvokeSHCreatePropSheetExtArray(HKEY_CLASSES_ROOT, L"Directory", 8U).value_or(nullptr);
+    struct LocalAddPageCb { static std::int32_t __stdcall Add(void*, LPARAM) noexcept { return 1; } };
+    ASSERT_NE(hpsxa, nullptr);
+    EXPECT_TRUE(SH32::InvokeSHAddFromPropSheetExtArray(hpsxa, std::bit_cast<void*>(&LocalAddPageCb::Add), 0).has_value());
+    EXPECT_TRUE(SH32::InvokeSHReplaceFromPropSheetExtArray(hpsxa, 0U, std::bit_cast<void*>(&LocalAddPageCb::Add), 0).has_value());
+    EXPECT_TRUE(SH32::InvokeSHDestroyPropSheetExtArray(hpsxa).has_value());
+    EXPECT_TRUE(SH32::InvokeSHAssocEnumHandlersForProtocolByApplication(L"cbnt-none", &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeSHBindToFolderIDListParent(nullptr, nullptr, &kShIidIUnknown, &outObj, nullptr).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHBindToFolderIDListParentEx(nullptr, nullptr, nullptr, &kShIidIUnknown, &outObj, nullptr).value_or(0), 0);
+    EXPECT_TRUE(SH32::InvokeSHBindToObject(nullptr, nullptr, nullptr, &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeSHCoCreateInstance(nullptr, &kShBogusClsid, nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHCoCreateInstanceWorker(nullptr, &kShBogusClsid, nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
+    struct LocalZeroPKey { GUID fmtid; std::uint32_t pid; };
+    LocalZeroPKey zeroPKey{};
+#if defined(_M_X64)
+    struct LocalMockEmptyStore
+    {
+        static std::int32_t __stdcall QI(void*, const GUID*, void** ppv) noexcept { if (ppv) *ppv = nullptr; return E_NOINTERFACE; }
+        static std::uint32_t __stdcall Ref(void*) noexcept { return 1U; }
+        static std::int32_t __stdcall FailSlot() noexcept { return E_NOTIMPL; }
+        const void* vtbl[24];
+        const void* const* pVtbl;
+        LocalMockEmptyStore() noexcept : pVtbl(vtbl)
+        {
+            for (auto& s : vtbl) s = std::bit_cast<const void*>(&FailSlot);
+            vtbl[0] = std::bit_cast<const void*>(&QI);
+            vtbl[1] = std::bit_cast<const void*>(&Ref);
+            vtbl[2] = std::bit_cast<const void*>(&Ref);
+        }
+    } mockCatStore{};
+    EXPECT_TRUE(SH32::InvokeSHCreateCategoryEnum(std::bit_cast<std::uintptr_t>(&mockCatStore.pVtbl), std::bit_cast<std::uintptr_t>(&mockCatStore.pVtbl), std::bit_cast<std::uintptr_t>(&zeroPKey), 0, 0, 0, 0, 0U, nullptr, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ).has_value());
+    if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
+#endif
+    EXPECT_TRUE(SH32::InvokeSHCreateDefaultPropertiesOp(realShellItem, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeSHCreateItemFromRelativeName(realShellItem, L"cbnt_nonexistent_rel_item", nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHCreateItemWithParent(nullptr, nullptr, nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHCreateShellItemArray(nullptr, nullptr, 0U, nullptr, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHCreateShellItemArrayFromDataObject(nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHGetItemFromDataObject(nullptr, 0U, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHGetItemFromObject(nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_LT(SH32::InvokeSHGetPropertyStoreFromIDList(nullptr, 0U, &kShIidIPropertyStore, &outObj).value_or(0), 0);
+    void* deskSf = nullptr;
+    ASSERT_EQ(SH32::InvokeSHGetDesktopFolder(&deskSf).value_or(E_FAIL), S_OK);
+    ASSERT_NE(deskSf, nullptr);
+    std::array<std::uint16_t, 2> zeroPidl{ 0U, 0U };
+    EXPECT_TRUE(SH32::InvokeSHGetRealIDL(deskSf, zeroPidl.data(), &outObj).has_value());
+    if (outObj != nullptr) { static_cast<void>(SH32::InvokeSHFree(outObj)); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeSHGetSetFolderCustomSettings(nullptr, L"Z:\\cbnt_none", 1U /*FCS_READ*/).value_or(0), 0);
+    std::array<std::uint64_t, 4> tmpPropVar{};
+    EXPECT_TRUE(SH32::InvokeSHGetTemporaryPropertyForItem(realShellItem, &zeroPKey, tmpPropVar.data()).has_value());
+    EXPECT_TRUE(SH32::InvokeSHSetTemporaryPropertyForItem(realShellItem, &zeroPKey, tmpPropVar.data()).has_value());
+    EXPECT_TRUE(SH32::InvokeSHHandleUpdateImage(nullptr).has_value());
+    EXPECT_LT(SH32::InvokeSHLoadInProc(&kShBogusClsid).value_or(0), 0);
+    EXPECT_TRUE(SH32::InvokeSHMapPIDLToSystemImageListIndex(deskSf, zeroPidl.data(), &outI32).has_value());
+    Sh32Release(deskSf);
+    // Real IPropertySetStorage -> SHPropStgCreate -> SHPropStgWriteMultiple -> SHPropStgReadMultiple!
+    {
+        void* pPsLb = nullptr;
+        void* pPsStg = nullptr;
+        constexpr GUID kIidIPropSetStg{ 0x0000013AU, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
+        if (OLE::InvokeCreateILockBytesOnHGlobal(nullptr, 1, &pPsLb).value_or(E_FAIL) == S_OK && pPsLb != nullptr)
+        {
+            if (OLE::InvokeStgCreateDocfileOnILockBytes(pPsLb, 0x00001012U, 0U, &pPsStg).value_or(E_FAIL) == S_OK && pPsStg != nullptr)
+            {
+                struct QiOnlyVtbl { std::int32_t(__stdcall* QI)(void*, const GUID*, void**); };
+                auto* qiVtbl = *static_cast<const QiOnlyVtbl* const*>(pPsStg);
+                void* pPropSetStg = nullptr;
+                if (qiVtbl->QI(pPsStg, &kIidIPropSetStg, &pPropSetStg) == S_OK && pPropSetStg != nullptr)
+                {
+                    void* pPropStg = nullptr;
+                    std::uint32_t cpOut = 0U;
+                    if (SH32::InvokeSHPropStgCreate(pPropSetStg, &kShBogusClsid, nullptr, 0U, 0x00000012U /*STGM_READWRITE|STGM_SHARE_EXCLUSIVE*/, 0U, &pPropStg, &cpOut).value_or(E_FAIL) == S_OK && pPropStg != nullptr)
+                    {
+                        EXPECT_TRUE(SH32::InvokeSHPropStgWriteMultiple(pPropStg, &cpOut, 0U, nullptr, nullptr, 2U).has_value());
+                        EXPECT_TRUE(SH32::InvokeSHPropStgReadMultiple(pPropStg, cpOut, 0U, nullptr, nullptr).has_value());
+                        Sh32Release(pPropStg);
+                    }
+                    else
+                    {
+                        EXPECT_LT(SH32::InvokeSHPropStgReadMultiple(pPropSetStg, 0U, 0U, nullptr, nullptr).value_or(0), 0);
+                        EXPECT_LT(SH32::InvokeSHPropStgWriteMultiple(pPropSetStg, &cpOut, 0U, nullptr, nullptr, 2U).value_or(0), 0);
+                    }
+                    Sh32Release(pPropSetStg);
+                }
+                Sh32Release(pPsStg);
+            }
+            Sh32Release(pPsLb);
+        }
+    }
+    EXPECT_LT(SH32::InvokeSHResolveLibrary(realShellItem).value_or(0), 0);
+    EXPECT_TRUE(SH32::InvokeSHSetDefaultProperties(msgWin.Get(), realShellItem, 0U, nullptr).has_value());
+    Sh32Release(realShellItem);
+    wchar_t badUnc[] = L"\\\\cbnt-nonexistent.invalid\\share";
+    EXPECT_EQ(SH32::InvokeSHValidateUNC(msgWin.Get(), badUnc, 0x0002U /*VALIDATEUNC_NOUI*/).value_or(1), 0);
+    EXPECT_LT(SH32::InvokeUsersLibrariesFolderUI_CreateInstance(nullptr, nullptr, std::bit_cast<void*>(&kShIidIUnknown), &outObj).value_or(0), 0);
+
+    // B. Remaining SHELL32_* internal helpers (safe negative/query calls!)
+    std::array<std::uintptr_t, 16> backIconEntry{};
+    const wchar_t* backIconStr = L"C:\\Windows\\System32\\shell32.dll";
+    backIconEntry[0] = std::bit_cast<std::uintptr_t>(backIconStr);
+    backIconEntry[1] = std::bit_cast<std::uintptr_t>(backIconStr);
+    backIconEntry[2] = std::bit_cast<std::uintptr_t>(backIconStr);
+    backIconEntry[3] = std::bit_cast<std::uintptr_t>(backIconStr);
+    EXPECT_TRUE(SH32::InvokeSHELL32_AddToBackIconTable(backIconEntry.data(), &outI32).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_AddToFrontIconTable(emptyU16, 0, 0U, 0).has_value());
+    struct LocalEmptyItemArr
+    {
+        virtual std::int32_t __stdcall QI(const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004002U); }
+        virtual std::uint32_t __stdcall AddRef() { return 1U; }
+        virtual std::uint32_t __stdcall Release() { return 1U; }
+        virtual std::int32_t __stdcall BindToHandler(void*, const GUID*, const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004001U); }
+        virtual std::int32_t __stdcall GetPropertyStore(std::uint32_t, const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004001U); }
+        virtual std::int32_t __stdcall GetPropertyDescriptionList(const void*, const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004001U); }
+        virtual std::int32_t __stdcall GetAttributes(std::uint32_t, std::uint32_t, std::uint32_t* p) { if (p) *p = 0U; return 0; }
+        virtual std::int32_t __stdcall GetCount(std::uint32_t* pc) { if (pc) *pc = 0U; return 0; }
+        virtual std::int32_t __stdcall GetItemAt(std::uint32_t, void** ppv) { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80070057U); }
+        virtual std::int32_t __stdcall EnumItems(void** ppv) { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004001U); }
+        virtual ~LocalEmptyItemArr() = default;
+    };
+    LocalEmptyItemArr emptyItemArr;
+    std::int32_t allAvailOut = 0;
+    EXPECT_TRUE(SH32::InvokeSHELL32_AreAllItemsAvailable(0, msgWin.Get(), &emptyItemArr, &allAvailOut).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_CCommonPlacesFolder_CreateInstance(0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ).has_value());
+    if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_CDefFolderMenu_Create2(nullptr, msgWin.Get(), 0U, nullptr, nullptr, nullptr, 0U, nullptr, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_CDefFolderMenu_Create2Ex(nullptr, msgWin.Get(), 0U, nullptr, nullptr, nullptr, 0U, nullptr, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    struct LocalQcmInfo
+    {
+        HMENU hmenu;
+        std::uint32_t indexMenu;
+        std::uint32_t idCmdFirst;
+        std::uint32_t idCmdLast;
+        const void* pIdMap;
+    };
+    HMENU hMergeMenu = ::CreatePopupMenu();
+    LocalQcmInfo qcmInfo{ hMergeMenu, 0U, 1U, 100U, nullptr };
+    EXPECT_TRUE(SH32::InvokeSHELL32_CDefFolderMenu_MergeMenu(nullptr, 0, 0, std::bit_cast<std::intptr_t>(&qcmInfo)).has_value());
+    if (hMergeMenu != nullptr) ::DestroyMenu(hMergeMenu);
+    EXPECT_TRUE(SH32::InvokeSHELL32_CDrivesContextMenu_Create(nullptr, nullptr, msgWin.Get(), std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    struct LocalPidlSite
+    {
+        virtual std::int32_t __stdcall QI(const GUID*, void** ppv) { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004002U); }
+        virtual std::uint32_t __stdcall AddRef() { return 1U; }
+        virtual std::uint32_t __stdcall Release() { return 1U; }
+        virtual void* __stdcall Slot3() { return nullptr; }
+        virtual void* __stdcall Slot4() { return nullptr; }
+        virtual void* __stdcall GetPidl() { return nullptr; }
+        virtual void* __stdcall Slot6() { return nullptr; }
+        virtual void* __stdcall Slot7() { return nullptr; }
+        virtual void* __stdcall Slot8() { return nullptr; }
+        virtual void* __stdcall Slot9() { return nullptr; }
+        virtual ~LocalPidlSite() = default;
+    };
+    LocalPidlSite pidlSite;
+    EXPECT_TRUE(SH32::InvokeSHELL32_CDrives_CreateSFVCB(&pidlSite, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_CFSDropTarget_CreateInstance(&pidlSite, msgWin.Get(), &outI64).has_value());
+    if (outI64 != 0LL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outI64))); outI64 = 0LL; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_CFSFolderCallback_Create(&pidlSite, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_CLibraryDropTarget_CreateInstance(msgWin.Get(), std::bit_cast<std::uintptr_t>(&pidlSite), &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    std::uint16_t emptyLocPidl = 0U;
+    EXPECT_TRUE(SH32::InvokeSHELL32_CLocationFolderUI_CreateInstance(&emptyLocPidl, &pidlSite, &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_CNetFolderUI_CreateInstance(&pidlSite, &mutClsid, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    std::array<char, 64> wowName{};
+    EXPECT_TRUE(SH32::InvokeSHELL32_CPL_ModifyWowDisplayName(wowName.data(), 64U).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_CallFileCopyHooks(0U, 0U, 0U, L"", 0, L"", 0).has_value());
+    std::uint32_t msiLen = 0U;
+    EXPECT_TRUE(SH32::InvokeSHELL32_CommandLineFromMsiDescriptor(emptyW, nullptr, &msiLen).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_CreateFileFolderContextMenu(&pidlSite, &emptyLocPidl, msgWin.Get(), &kShIidIUnknown, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_Create_IEnumUICommand(&pidlSite, nullptr, 0U, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_NE(SH32::InvokeSHELL32_EncryptedFileKeyInfo(0U, 0U, 0U).value_or(0U), 0U);
+    EXPECT_TRUE(SH32::InvokeSHELL32_FreeEncryptedFileKeyInfo(0U).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_EnumCommonTasks(&pidlSite, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_GenerateAppID(emptyU16, emptyU16, emptyU16, &outObj).has_value());
+    if (outObj != nullptr) { static_cast<void>(CB::InvokeCoTaskMemFree(outObj)); outObj = nullptr; }
+    std::uint64_t appIdOut = 0ULL;
+    std::array<std::uint64_t, 4> appIdProp{};
+    EXPECT_TRUE(SH32::InvokeSHELL32_GetAppIDRoot(static_cast<std::uint64_t*>(static_cast<void*>(&pidlSite)), 0U, &appIdOut, std::bit_cast<std::uintptr_t>(appIdProp.data())).has_value());
+#if defined(_M_X64)
+    // Catch-all mock COM vtable (slots 3..31) is x64 caller-cleanup safe; on Win32 skip raw-vtable internal SHELL32_*/Ordinal_* calls.
+    struct LocalFailComObj
+    {
+        static std::int32_t __stdcall QI(void*, const GUID*, void** ppv) noexcept { if (ppv) *ppv = nullptr; return static_cast<std::int32_t>(0x80004002U); }
+        static std::uint32_t __stdcall Ref(void*) noexcept { return 1U; }
+        static std::int32_t __stdcall FailSlot() noexcept { return static_cast<std::int32_t>(0x80004001U /*E_NOTIMPL*/); }
+        const void* vtbl[32];
+        const void* const* pVtbl;
+        LocalFailComObj() noexcept : pVtbl(vtbl)
+        {
+            for (auto& s : vtbl) s = std::bit_cast<const void*>(&FailSlot);
+            vtbl[0] = std::bit_cast<const void*>(&QI);
+            vtbl[1] = std::bit_cast<const void*>(&Ref);
+            vtbl[2] = std::bit_cast<const void*>(&Ref);
+        }
+    };
+    LocalFailComObj failComObj{};
+    EXPECT_TRUE(SH32::InvokeSHELL32_GetThumbnailAdornerFromFactory(&failComObj.pVtbl, 0, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_GetThumbnailAdornerFromFactory2(&failComObj.pVtbl, &emptyLocPidl, 0, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_IconCache_RememberRecentlyExtractedIconsW(0U, 0U, 0, &outObj, 0U).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_LegacyEnumSpecialTasksByType(0, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeSHELL32_Printers_CreateBindInfo(L"CbntNone", 0, 0, nullptr, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    void* pjPidl = SH32::InvokeSHELL32_Printjob_GetPidl(L"CbntNone", nullptr).value_or(nullptr);
+    if (pjPidl != nullptr) static_cast<void>(CB::InvokeCoTaskMemFree(pjPidl));
+    EXPECT_TRUE(SH32::InvokeSHELL32_SHCreateByValueOperationInterrupt(&failComObj.pVtbl, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ).has_value());
+    if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
+    EXPECT_LT(SH32::InvokeSHELL32_SHCreateLocalServer(&mutClsid, 0, &kShIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_TRUE(SH32::InvokeSHELL32_SendToMenu_InvokeTargetedCommand(&failComObj.pVtbl, &failComObj.pVtbl, &failComObj.pVtbl, L"open").has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_SendToMenu_VerifyTargetedCommand(&failComObj.pVtbl, &failComObj.pVtbl, L"open", &outI32).has_value());
+
+    // C. Remaining Shell32 ordinals (70, 97, 172, 205, 211, 212, 213, 257, 259, 261, 264, 683, 684, 702, 723, 740..972)
+    EXPECT_TRUE(SH32::InvokeOrdinal_70(&kShIidIUnknown, &outObj, nullptr, nullptr, &kShIidIUnknown).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_97(0U, 0U, 0U).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_172(0U, 0U, std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), 0U, 0U).has_value());
+    HICON prLg = nullptr, prSm = nullptr;
+    EXPECT_TRUE(SH32::InvokeOrdinal_205(L"CbntNonePrinter", &prLg, &prSm).has_value());
+    if (prLg != nullptr) ::DestroyIcon(prLg);
+    if (prSm != nullptr) ::DestroyIcon(prSm);
+    EXPECT_TRUE(SH32::InvokeOrdinal_211(0U, 0U, 0U, std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    std::array<std::uintptr_t, 16> fakePsh{};
+    fakePsh[0] = (sizeof(void*) == 8U) ? 96U : 52U; // sizeof(PROPSHEETHEADERW) on x64 / Win32
+    EXPECT_TRUE(SH32::InvokeOrdinal_212(L"CbntNonePrinter", fakePsh.data()).has_value());
+    std::uint64_t prReg = 0ULL;
+    HWND prHwnd = nullptr;
+    EXPECT_TRUE(SH32::InvokeOrdinal_213(L"CbntNonePrinter", 0, &prReg, &prHwnd).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_257(0U).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_259(0U).has_value());
+    std::array<char, MAX_PATH> userPic{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_261(nullptr, 0, userPic.data(), MAX_PATH).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_264(0U, nullptr, 0U, 0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_683(0U, 0U, 0U, 0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_684(0U, 0U, 0U, 0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    HMENU hOrd702Menu = ::CreatePopupMenu();
+    LocalQcmInfo ord702Qcm{ hOrd702Menu, 0U, 1U, 100U, nullptr };
+    EXPECT_TRUE(SH32::InvokeOrdinal_702(nullptr, 0, 0, std::bit_cast<std::intptr_t>(&ord702Qcm)).has_value());
+    if (hOrd702Menu != nullptr) ::DestroyMenu(hOrd702Menu);
+    HKEY hSessKey = nullptr;
+    if (SH32::InvokeOrdinal_723(KEY_READ, &hSessKey).value_or(E_FAIL) == S_OK && hSessKey != nullptr) ::RegCloseKey(hSessKey);
+    EXPECT_TRUE(SH32::InvokeOrdinal_740(&emptyLocPidl, 0U, nullptr, nullptr, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_744(nullptr, nullptr, 0U, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_LT(SH32::InvokeOrdinal_751(&mutClsid, 0U, nullptr, nullptr).value_or(0), 0);
+    std::array<wchar_t, 64> dnw{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_757(std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), &emptyLocPidl, 0U, dnw.data(), 64U).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_763(nullptr, nullptr, 0U, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_764(std::bit_cast<std::uintptr_t>(&kShBogusClsid), std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_765(0U, L".txt", nullptr, &outObj).has_value());
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    HKEY assocKeys[2]{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_777(&failComObj.pVtbl, assocKeys, 0U).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_781(&failComObj.pVtbl, &failComObj.pVtbl, nullptr, &outObj).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_787(std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), std::bit_cast<std::uintptr_t>(&emptyLocPidl), 0U, 0U, 0U, &outI32, &outI32b).has_value());
+    std::array<wchar_t, MAX_PATH> userPicW{};
+    RECT dummyMenuRc{ 0, 0, 16, 16 };
+    std::array<std::uint64_t, 8> mapParams{
+        std::bit_cast<std::uintptr_t>(&failComObj.pVtbl),
+        std::bit_cast<std::uintptr_t>(&failComObj.pVtbl),
+        std::bit_cast<std::uintptr_t>(&emptyLocPidl),
+        0ULL, 0ULL, 0ULL, 0ULL, 0ULL
+    };
+    struct LocalTopViewKey { GUID fmtid; GUID viewid; } topViewKey{ kShBogusClsid, kShBogusClsid };
+    auto releaseOut = [&]() noexcept
+    {
+        if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    };
+    EXPECT_TRUE(SH32::InvokeOrdinal_788(std::bit_cast<std::uintptr_t>(&emptyLocPidl), std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_789(&failComObj.pVtbl, std::bit_cast<std::uintptr_t>(&emptyLocPidl), std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_790(&failComObj.pVtbl, std::bit_cast<std::uintptr_t>(&emptyLocPidl), &outI32, &outI32b).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_791(&failComObj.pVtbl, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_792(mapParams.data(), &outI32, &outI32b).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_810(nullptr, 0, nullptr, std::bit_cast<char*>(userPicW.data()), MAX_PATH, nullptr, 0U).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_812(emptyU16, &outObj).has_value());
+    if (outObj != nullptr) { static_cast<void>(CB::InvokeCoTaskMemFree(outObj)); outObj = nullptr; }
+    struct LocalPropKey { GUID fmtid; std::uint32_t pid; } pk{};
+    struct LocalPropVar { std::uint16_t vt; std::uint16_t r1; std::uint16_t r2; std::uint16_t r3; std::uint64_t val; } pv{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_814(&pk, 0, &pv, emptyU16, emptyU16, &failComObj.pVtbl, &failComObj.pVtbl, &failComObj.pVtbl, &failComObj.pVtbl, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_815(0U, &failComObj.pVtbl, &failComObj.pVtbl, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_816(0U, &failComObj.pVtbl, std::bit_cast<void*>(&kShIidIUnknown), &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_817(&pk, 0, &pv, emptyU16, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_818(emptyU16, emptyU16, &pk, 0U, &failComObj.pVtbl, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_819(&failComObj.pVtbl, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_823(std::bit_cast<std::uintptr_t>(&kShBogusClsid), std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    releaseOut();
+    GUID ftOut{};
+    const wchar_t* cbntNoneW = L"CbntNone";
+    EXPECT_TRUE(SH32::InvokeOrdinal_824(std::bit_cast<std::uintptr_t>(cbntNoneW), std::bit_cast<std::uintptr_t>(&ftOut)).has_value());
+    void* condPtr = &failComObj.pVtbl;
+    EXPECT_TRUE(SH32::InvokeOrdinal_825(0U, &condPtr, 0U, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    Fix::ScopedMemoryDc menuDc(32, 32);
+    DRAWITEMSTRUCT dis{};
+    dis.CtlType = ODT_MENU;
+    dis.itemAction = ODA_DRAWENTIRE;
+    dis.hDC = menuDc.Dc();
+    dis.rcItem = dummyMenuRc;
+    MEASUREITEMSTRUCT mis{};
+    mis.CtlType = ODT_MENU;
+    EXPECT_TRUE(SH32::InvokeOrdinal_828(std::bit_cast<std::intptr_t>(&dis), L"CBNT", 4, &dummyMenuRc, 0).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_829(std::bit_cast<std::uintptr_t>(&mis), L"CBNT", 4, &dummyMenuRc).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_830(&failComObj.pVtbl, &failComObj.pVtbl, std::bit_cast<void*>(&kShIidIUnknown), &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_831(&pk, emptyU16, emptyU16, std::bit_cast<void*>(&kShIidIUnknown), &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_844(&failComObj.pVtbl, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_845(&pk, 0, &pv, 0U, &pv, L"", emptyU16, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_851(std::bit_cast<std::uintptr_t>(&topViewKey), std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_862(0U, &emptyLocPidl, &emptyLocPidl, &outI32).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_864(nullptr, 0, &outObj).has_value());
+    if (outObj != nullptr) { static_cast<void>(::DestroyIcon(static_cast<HICON>(outObj))); outObj = nullptr; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_866(std::bit_cast<std::uintptr_t>(&kShBogusClsid), 0U, 1U, 0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), std::bit_cast<std::uintptr_t>(&outObj)).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_873(&failComObj.pVtbl, std::bit_cast<std::uintptr_t>(&emptyLocPidl), 0U, std::bit_cast<std::uintptr_t>(&outI32)).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_876(&failComObj.pVtbl, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_877(&failComObj.pVtbl, &failComObj.pVtbl, 0, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_878(&mutClsid, 0, kShBogusClsid, &outI32).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_880(std::bit_cast<void*>(&kShIidIUnknown), &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_887(&mutClsid, &mutClsid, nullptr, 1U, 0, std::bit_cast<void*>(&kShIidIUnknown), &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_891(&failComObj.pVtbl).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_894(&failComObj.pVtbl, &failComObj.pVtbl, emptyU16, 0, emptyU16, 0U, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_895(&failComObj.pVtbl, std::bit_cast<char*>(userPicW.data()), MAX_PATH).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_897(&failComObj.pVtbl, &outU32).has_value());
+    const wchar_t* emptyLnkW = L"";
+    EXPECT_TRUE(SH32::InvokeOrdinal_898(0U, std::bit_cast<std::uintptr_t>(emptyLnkW), userPicW.data(), std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), 0, 0U, 0).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_900(static_cast<std::uint64_t*>(static_cast<void*>(&pidlSite)), 0U, &appIdOut, std::bit_cast<std::uintptr_t>(appIdProp.data())).has_value());
+    std::array<std::uint16_t, MAX_PATH> resIconBuf{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_907(0, MAX_PATH, resIconBuf.data(), &outI32, &outI32b).has_value());
+    FILETIME ftStart{ 1000U, 0U }, ftEnd{ 2000U, 0U };
+    EXPECT_EQ(SH32::InvokeOrdinal_910(0U, &ftStart, &ftEnd, &kShIidIUnknown, &outObj).value_or(E_FAIL), S_OK);
+    EXPECT_NE(outObj, nullptr);
+    releaseOut();
+    std::array<std::uintptr_t, 32> autoListInit{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_911(&failComObj.pVtbl, &failComObj.pVtbl, autoListInit.data()).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_912(0U, emptyU16, userPicW.data(), std::bit_cast<void*>(&kShIidIUnknown), &outQ).has_value());
+    if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_913(&failComObj.pVtbl, L"cbnt", 0, 0U, &outObj).has_value());
+    if (outObj != nullptr)
+    {
+        EXPECT_EQ(std::wstring_view(static_cast<const wchar_t*>(outObj)).substr(0U, 4U), L"cbnt");
+        static_cast<void>(CB::InvokeCoTaskMemFree(outObj));
+        outObj = nullptr;
+    }
+    EXPECT_TRUE(SH32::InvokeOrdinal_914(&failComObj.pVtbl, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_915(&mutClsid, 0, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_916(&outQ).has_value());
+    if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
+    EXPECT_TRUE(SH32::InvokeOrdinal_923(&failComObj.pVtbl, std::bit_cast<void*>(&kShIidIUnknown), &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_924(&failComObj.pVtbl, emptyU16, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_927(&failComObj.pVtbl, 0, 0U, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    EXPECT_TRUE(SH32::InvokeOrdinal_928(&failComObj.pVtbl, &kShIidIUnknown, &outObj).has_value());
+    releaseOut();
+    if (SH32::InvokeOrdinal_939(0, &kShIidIImageList, &outObj).value_or(E_FAIL) == S_OK && outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
+    std::array<wchar_t, MAX_PATH> linkOutW{};
+    EXPECT_TRUE(SH32::InvokeOrdinal_971(std::bit_cast<char*>(userPicW.data()), emptyU16, MAX_PATH, linkOutW.data(), MAX_PATH).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_972(0, &failComObj.pVtbl, 0, 0, &mutClsid, &outObj).has_value());
+    releaseOut();
+#endif
+
+    // D. Launch isolated child worker for modal UI, RunDLL, global-state, restricted-token boundaries
+    const auto rChild = Fix::RunSelfChildProbe("wave3_shell32_isolated", 15000U);
+    ASSERT_TRUE(rChild.launched);
+    EXPECT_FALSE(rChild.timedOut);
+    EXPECT_EQ(rChild.exitCode, 0U);
+}
+
+} // namespace

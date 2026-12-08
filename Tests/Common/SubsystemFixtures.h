@@ -321,4 +321,39 @@ private:
     std::FILE* m_fp{ nullptr };
 };
 
+/// Drops the current thread's impersonation token to a zero-privilege,
+/// non-Admin, Low-Integrity (S-1-16-4096) restricted token and reverts in ~dtor.
+/// Used to verify privileged/system-mutating OS security boundaries live without
+/// mutating host OS state (even when running elevated on CI runners).
+class ScopedRestrictedThreadToken final
+{
+public:
+    ScopedRestrictedThreadToken() noexcept;
+    ScopedRestrictedThreadToken(const ScopedRestrictedThreadToken&) = delete;
+    ScopedRestrictedThreadToken& operator=(const ScopedRestrictedThreadToken&) = delete;
+    ~ScopedRestrictedThreadToken() noexcept;
+
+    [[nodiscard]] bool Active() const noexcept { return m_active; }
+
+private:
+    bool m_active{ false };
+};
+
+/// Installs a thread-local WH_CBT hook that immediately posts WM_CLOSE to any
+/// newly activated top-level/modal dialog window on the calling thread so modal
+/// UI APIs execute live inside --child-exec subprocesses without blocking.
+class ScopedAutoCloseModalHook final
+{
+public:
+    ScopedAutoCloseModalHook() noexcept;
+    ScopedAutoCloseModalHook(const ScopedAutoCloseModalHook&) = delete;
+    ScopedAutoCloseModalHook& operator=(const ScopedAutoCloseModalHook&) = delete;
+    ~ScopedAutoCloseModalHook() noexcept;
+
+    [[nodiscard]] bool Active() const noexcept { return m_hook != nullptr; }
+
+private:
+    HHOOK m_hook{ nullptr };
+};
+
 } // namespace CbNt::Testing

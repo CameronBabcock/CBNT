@@ -62,5 +62,11 @@
     <ClCompile Include="Functional\FuncCap_NtDll_RtlLdrTpAlpc.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave4_Win32u.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave5_NtDll.cpp">
+      <Filter>Source Files\Functional</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

@@ -92,5 +92,47 @@
     <ClCompile Include="Functional\FuncCap_Net_WinHttpWs2Dns.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+        <ClCompile Include="Functional\FuncCap2_Wave2_DnsDbgHelp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave2_SecHost.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave2_AdvApi32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave3_RpcRt4.cpp">
+      <Filter>Source Files\Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave3_Ole32.cpp">
+      <Filter>Source Files\Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave3_ComBase.cpp">
+      <Filter>Source Files\Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave3_ShlwApi.cpp">
+      <Filter>Source Files\Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave3_Shell32.cpp">
+      <Filter>Source Files\Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave4_User32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave5_Kernel32.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave5_KernelBase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave4_Gdi32Full.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave1_UcrtBase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncCap2_Wave1_CryptoNetCfg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

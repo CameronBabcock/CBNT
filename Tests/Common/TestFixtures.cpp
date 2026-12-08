@@ -548,10 +548,19 @@ ScopedTempDir::ScopedTempDir(const std::wstring_view prefix)
     {
         base.pop_back();
     }
-    m_path = std::format(L"{}\\{}_{}_{}", base, prefix, ::GetCurrentProcessId(), NextFixtureSequence());
-    if (::CreateDirectoryW(m_path.c_str(), nullptr) != 0)
+    const DWORD pid = ::GetCurrentProcessId();
+    for (int attempt = 0; attempt < 32; ++attempt)
     {
-        m_created = true;
+        m_path = std::format(L"{}\\{}_{}_{}_{}", base, prefix, pid, ::GetTickCount64(), NextFixtureSequence());
+        if (::CreateDirectoryW(m_path.c_str(), nullptr) != 0)
+        {
+            m_created = true;
+            break;
+        }
+        if (::GetLastError() != ERROR_ALREADY_EXISTS)
+        {
+            break;
+        }
     }
 }
 
