@@ -57,10 +57,10 @@ jobs:
           }
           $bin = "Artifacts\Binaries\x64\Release"
           Invoke-TimedExe "layers.Tests --mode=light --strict-no-skip" "$bin\layers.Tests.exe" @("--mode=light", "--strict-no-skip", "--gtest_brief=1")
-          Invoke-TimedExe "layers.Tests --mode=functional --strict-no-skip" "$bin\layers.Tests.exe" @("--mode=functional", "--strict-no-skip", "--gtest_brief=1")
+          Invoke-TimedExe "layers.Tests --mode=functional --strict-no-skip" "$bin\layers.Tests.exe" @("--mode=functional", "--strict-no-skip")
           Invoke-TimedExe "layers.Tests --mode=deep" "$bin\layers.Tests.exe" @("--mode=deep", "--gtest_brief=1")
           Invoke-TimedExe "layers.Tests --mode=all" "$bin\layers.Tests.exe" @("--mode=all", "--gtest_brief=1", "--export-baseline=${{ runner.temp }}\layers_ci_baseline.json")
-          Invoke-TimedExe "native.Tests --mode=functional --strict-no-skip" "$bin\native.Tests.exe" @("--mode=functional", "--strict-no-skip", "--gtest_brief=1")
+          Invoke-TimedExe "native.Tests --mode=functional --strict-no-skip" "$bin\native.Tests.exe" @("--mode=functional", "--strict-no-skip")
           Invoke-TimedExe "native.Tests --mode=all" "$bin\native.Tests.exe" @("--mode=all", "--gtest_brief=1", "--export-baseline=${{ runner.temp }}\native_ci_baseline.json")
           Invoke-TimedExe "modules.Tests" "$bin\modules.Tests.exe" @("--gtest_brief=1")
           foreach ($dll in "advapi32","bcrypt","crypt32","kernel32","kernelbase","ntdll","ole32","sechost","ucrtbase","user32","win32u","ws2_32") {
@@ -106,7 +106,30 @@ jobs:
       - name: Run live Win32 (WoW64) Google Test suite
         shell: pwsh
         run: |
-          & "Artifacts\Binaries\Win32\Release\layers.Tests.exe" --mode=light --strict-no-skip --gtest_brief=1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & "Artifacts\Binaries\Win32\Release\layers.Tests.exe" --mode=functional --strict-no-skip --gtest_brief=1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 120) {
+            $ts = (Get-Date).ToString("HH:mm:ss")
+            Write-Host "=== [$ts] $Label ==="
+            $outLog = Join-Path "${{ runner.temp }}" ("out_" + [Guid]::NewGuid().ToString("N") + ".log")
+            $errLog = Join-Path "${{ runner.temp }}" ("err_" + [Guid]::NewGuid().ToString("N") + ".log")
+            $p = Start-Process -FilePath $Exe -ArgumentList $ArgList -NoNewWindow -PassThru -RedirectStandardOutput $outLog -RedirectStandardError $errLog
+            if (-not $p.WaitForExit($TimeoutSec * 1000)) {
+              Write-Host "::error::$Label timed out after ${TimeoutSec}s - killing PID $($p.Id)"
+              try { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue } catch {}
+              if (Test-Path $outLog) { Get-Content $outLog -Tail 60 | Out-Host }
+              if (Test-Path $errLog) { Get-Content $errLog -Tail 40 | Out-Host }
+              exit 124
+            }
+            if (Test-Path $outLog) { Get-Content $outLog | Out-Host; Remove-Item -Force $outLog -ErrorAction SilentlyContinue }
+            if (Test-Path $errLog) {
+              $errText = Get-Content $errLog -Raw
+              if ($errText) { Write-Host $errText }
+              Remove-Item -Force $errLog -ErrorAction SilentlyContinue
+            }
+            if ($p.ExitCode -ne 0) {
+              Write-Host "::error::$Label failed with exit code $($p.ExitCode)"
+              exit $p.ExitCode
+            }
+          }
+          $bin = "Artifacts\Binaries\Win32\Release"
+          Invoke-TimedExe "layers.Tests (Win32) --mode=light --strict-no-skip" "$bin\layers.Tests.exe" @("--mode=light", "--strict-no-skip", "--gtest_brief=1")
+          Invoke-TimedExe "layers.Tests (Win32) --mode=functional --strict-no-skip" "$bin\layers.Tests.exe" @("--mode=functional", "--strict-no-skip")

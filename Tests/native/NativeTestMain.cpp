@@ -563,6 +563,8 @@ int main(int argc, char** argv)
     {
         return childRc;
     }
+    std::setvbuf(stdout, nullptr, _IONBF, 0U);
+    std::setvbuf(stderr, nullptr, _IONBF, 0U);
     ParsedCliArgs parsed = ParseCliArguments(argc, argv);
     if (parsed.showHelpModes)
     {

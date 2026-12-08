@@ -23,6 +23,7 @@
 #define NOMINMAX
 #endif
 #include <Windows.h>
+#include <combaseapi.h>
 #include <winsock2.h>
 #include <ws2tcpip.h>
 
@@ -415,7 +416,7 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     void* pUiProxy = nullptr;
     if (WH::InvokeWinHttpCreateUiCompatibleProxyString(L"http=127.0.0.1:8080", &pUiProxy).value_or(1U) == 0U && pUiProxy != nullptr)
     {
-        ::GlobalFree(pUiProxy);
+        ::CoTaskMemFree(pUiProxy);
     }
 
     // Negative flows on upgrade/protocol/COM entrypoints
@@ -772,7 +773,7 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
     void* wkSrvs = nullptr;
     if (DNS::InvokeDnsGetWellKnownServers(0ULL, &wkCnt, &wkSrvs).value_or(1U) == 0U && wkSrvs != nullptr)
     {
-        static_cast<void>(DNS::InvokeDnsFreeWellKnownServers(wkCnt, &wkSrvs));
+        static_cast<void>(DNS::InvokeDnsFreeWellKnownServers(wkCnt, static_cast<void**>(wkSrvs)));
     }
     std::uint64_t nrptList = 0U;
     std::uint32_t nrptCnt = 0U;
