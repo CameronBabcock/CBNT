@@ -691,12 +691,20 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     EXPECT_LT(SH32::InvokeDllGetClassObject(&kShBogusClsid, &kShIidIUnknown, &outObj).value_or(0), 0);
     EXPECT_TRUE(SH32::InvokeGetSystemPersistedStorageItemList(std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ).has_value());
     if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
-    void* hpsxa = SH32::InvokeSHCreatePropSheetExtArray(HKEY_CLASSES_ROOT, L"Directory", 8U).value_or(nullptr);
+    // Use a clean volatile HKCU key (never HKCR\Directory!) so third-party machine shell extensions are never loaded.
+    const std::wstring propKeyBase = L"Software\\CBNT_W3_PropSheet_" + std::to_wstring(::GetCurrentProcessId());
+    const std::wstring propKeyHandlers = propKeyBase + L"\\shellex\\PropertySheetHandlers";
+    HKEY hPropKey = nullptr;
+    DWORD propDisp = 0U;
+    ASSERT_EQ(::RegCreateKeyExW(HKEY_CURRENT_USER, propKeyHandlers.c_str(), 0U, nullptr, REG_OPTION_VOLATILE, KEY_ALL_ACCESS, nullptr, &hPropKey, &propDisp), ERROR_SUCCESS);
+    if (hPropKey != nullptr) ::RegCloseKey(hPropKey);
+    void* hpsxa = SH32::InvokeSHCreatePropSheetExtArray(HKEY_CURRENT_USER, propKeyBase.c_str(), 8U).value_or(nullptr);
     struct LocalAddPageCb { static std::int32_t __stdcall Add(void*, LPARAM) noexcept { return 1; } };
     ASSERT_NE(hpsxa, nullptr);
     EXPECT_TRUE(SH32::InvokeSHAddFromPropSheetExtArray(hpsxa, std::bit_cast<void*>(&LocalAddPageCb::Add), 0).has_value());
     EXPECT_TRUE(SH32::InvokeSHReplaceFromPropSheetExtArray(hpsxa, 0U, std::bit_cast<void*>(&LocalAddPageCb::Add), 0).has_value());
     EXPECT_TRUE(SH32::InvokeSHDestroyPropSheetExtArray(hpsxa).has_value());
+    ::RegDeleteTreeW(HKEY_CURRENT_USER, propKeyBase.c_str());
     EXPECT_TRUE(SH32::InvokeSHAssocEnumHandlersForProtocolByApplication(L"cbnt-none", &kShIidIUnknown, &outObj).has_value());
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_LT(SH32::InvokeSHBindToFolderIDListParent(nullptr, nullptr, &kShIidIUnknown, &outObj, nullptr).value_or(0), 0);
@@ -785,19 +793,21 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     }
     EXPECT_LT(SH32::InvokeSHResolveLibrary(realShellItem).value_or(0), 0);
     EXPECT_TRUE(SH32::InvokeSHSetDefaultProperties(msgWin.Get(), realShellItem, 0U, nullptr).has_value());
-    Sh32Release(realShellItem);
     wchar_t badUnc[] = L"\\\\cbnt-nonexistent.invalid\\share";
     EXPECT_EQ(SH32::InvokeSHValidateUNC(msgWin.Get(), badUnc, 0x0002U /*VALIDATEUNC_NOUI*/).value_or(1), 0);
     EXPECT_LT(SH32::InvokeUsersLibrariesFolderUI_CreateInstance(nullptr, nullptr, std::bit_cast<void*>(&kShIidIUnknown), &outObj).value_or(0), 0);
 
-    // B. Remaining SHELL32_* internal helpers (safe negative/query calls!)
-    std::array<std::uintptr_t, 16> backIconEntry{};
-    const wchar_t* backIconStr = L"C:\\Windows\\System32\\shell32.dll";
-    backIconEntry[0] = std::bit_cast<std::uintptr_t>(backIconStr);
-    backIconEntry[1] = std::bit_cast<std::uintptr_t>(backIconStr);
-    backIconEntry[2] = std::bit_cast<std::uintptr_t>(backIconStr);
-    backIconEntry[3] = std::bit_cast<std::uintptr_t>(backIconStr);
-    EXPECT_TRUE(SH32::InvokeSHELL32_AddToBackIconTable(backIconEntry.data(), &outI32).has_value());
+    // B. Remaining SHELL32_* internal helpers (safe negative/query calls with proper COM/struct arguments!)
+    // ADDICONSINFO layout: uFlags=0x10 (GIL_DONTCACHE) with non-negative index takes the clean no-op S_OK branch
+    // inside CIconCache::AddToBackIconTable on both x64 (+0x20) and Win32 (+0x14) without dereferencing fake HICONs!
+    std::array<std::uint32_t, 32> backIconEntry{};
+    backIconEntry[4] = 0x10U;
+    backIconEntry[5] = 0x10U;
+    backIconEntry[6] = 0x10U;
+    backIconEntry[7] = 0x10U;
+    backIconEntry[8] = 0x10U;
+    std::int32_t backIconIdx = 0;
+    EXPECT_TRUE(SH32::InvokeSHELL32_AddToBackIconTable(backIconEntry.data(), &backIconIdx).has_value());
     EXPECT_TRUE(SH32::InvokeSHELL32_AddToFrontIconTable(emptyU16, 0, 0U, 0).has_value());
     struct LocalEmptyItemArr
     {
@@ -814,8 +824,8 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
         virtual ~LocalEmptyItemArr() = default;
     };
     LocalEmptyItemArr emptyItemArr;
-    std::int32_t allAvailOut = 0;
-    EXPECT_TRUE(SH32::InvokeSHELL32_AreAllItemsAvailable(0, msgWin.Get(), &emptyItemArr, &allAvailOut).has_value());
+    // Arg 4 of SHELL32_AreAllItemsAvailable is optional IAssociationElement* (NOT int* — passing int* derefs 0 as vtable!).
+    EXPECT_TRUE(SH32::InvokeSHELL32_AreAllItemsAvailable(0, msgWin.Get(), &emptyItemArr, nullptr).has_value());
     EXPECT_TRUE(SH32::InvokeSHELL32_CCommonPlacesFolder_CreateInstance(0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ).has_value());
     if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
     EXPECT_TRUE(SH32::InvokeSHELL32_CDefFolderMenu_Create2(nullptr, msgWin.Get(), 0U, nullptr, nullptr, nullptr, 0U, nullptr, &outObj).has_value());
@@ -860,7 +870,7 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     EXPECT_TRUE(SH32::InvokeSHELL32_CLibraryDropTarget_CreateInstance(msgWin.Get(), std::bit_cast<std::uintptr_t>(&pidlSite), &kShIidIUnknown, &outObj).has_value());
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     std::uint16_t emptyLocPidl = 0U;
-    EXPECT_TRUE(SH32::InvokeSHELL32_CLocationFolderUI_CreateInstance(&emptyLocPidl, &pidlSite, &kShIidIUnknown, &outObj).has_value());
+    EXPECT_TRUE(SH32::InvokeSHELL32_CLocationFolderUI_CreateInstance(&emptyLocPidl, realShellItem, &kShIidIUnknown, &outObj).has_value());
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_TRUE(SH32::InvokeSHELL32_CNetFolderUI_CreateInstance(&pidlSite, &mutClsid, &outObj).has_value());
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
@@ -881,7 +891,9 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     if (outObj != nullptr) { static_cast<void>(CB::InvokeCoTaskMemFree(outObj)); outObj = nullptr; }
     std::uint64_t appIdOut = 0ULL;
     std::array<std::uint64_t, 4> appIdProp{};
-    EXPECT_TRUE(SH32::InvokeSHELL32_GetAppIDRoot(static_cast<std::uint64_t*>(static_cast<void*>(&pidlSite)), 0U, &appIdOut, std::bit_cast<std::uintptr_t>(appIdProp.data())).has_value());
+    // SHELL32_GetAppIDRoot expects a real IShellItem* (invokes IShellItem::GetAttributes at vtable slot 6!).
+    EXPECT_TRUE(SH32::InvokeSHELL32_GetAppIDRoot(static_cast<std::uint64_t*>(realShellItem), 0U, &appIdOut, std::bit_cast<std::uintptr_t>(appIdProp.data())).has_value());
+    if (appIdOut != 0ULL) { static_cast<void>(CB::InvokeCoTaskMemFree(std::bit_cast<void*>(static_cast<std::uintptr_t>(appIdOut)))); appIdOut = 0ULL; }
 #if defined(_M_X64)
     // Catch-all mock COM vtable (slots 3..31) is x64 caller-cleanup safe; on Win32 skip raw-vtable internal SHELL32_*/Ordinal_* calls.
     struct LocalFailComObj
@@ -1054,7 +1066,8 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     EXPECT_TRUE(SH32::InvokeOrdinal_897(&failComObj.pVtbl, &outU32).has_value());
     const wchar_t* emptyLnkW = L"";
     EXPECT_TRUE(SH32::InvokeOrdinal_898(0U, std::bit_cast<std::uintptr_t>(emptyLnkW), userPicW.data(), std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), 0, 0U, 0).has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_900(static_cast<std::uint64_t*>(static_cast<void*>(&pidlSite)), 0U, &appIdOut, std::bit_cast<std::uintptr_t>(appIdProp.data())).has_value());
+    EXPECT_TRUE(SH32::InvokeOrdinal_900(static_cast<std::uint64_t*>(realShellItem), 0U, &appIdOut, std::bit_cast<std::uintptr_t>(appIdProp.data())).has_value());
+    if (appIdOut != 0ULL) { static_cast<void>(CB::InvokeCoTaskMemFree(std::bit_cast<void*>(static_cast<std::uintptr_t>(appIdOut)))); appIdOut = 0ULL; }
     std::array<std::uint16_t, MAX_PATH> resIconBuf{};
     EXPECT_TRUE(SH32::InvokeOrdinal_907(0, MAX_PATH, resIconBuf.data(), &outI32, &outI32b).has_value());
     FILETIME ftStart{ 1000U, 0U }, ftEnd{ 2000U, 0U };
@@ -1092,6 +1105,7 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     EXPECT_TRUE(SH32::InvokeOrdinal_972(0, &failComObj.pVtbl, 0, 0, &mutClsid, &outObj).has_value());
     releaseOut();
 #endif
+    Sh32Release(realShellItem);
 
     // D. Launch isolated child worker for modal UI, RunDLL, global-state, restricted-token boundaries
     const auto rChild = Fix::RunSelfChildProbe("wave3_shell32_isolated", 15000U);

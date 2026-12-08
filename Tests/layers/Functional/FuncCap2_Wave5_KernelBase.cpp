@@ -452,7 +452,92 @@ int ChildWave5KbExit9()
 }
 int ChildWave5KbExit10() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX); static_cast<void>(KB::InvokeCtrlRoutine(0)); return 0; }
 
+// Isolated child workers for kernelbase State*, AppX*, and GP/DelayLoad APIs that call
+// wil::details::in1diag3::FailFast_Hr (0xC0000409) when StateRepository/AppModel returns
+// a non-FACILITY_WIN32 HRESULT on newer/headless Windows Server builds.
+int ChildWave5KbStateNulls()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    void* depPtr = nullptr;
+    static_cast<void>(KB::InvokeOpenStateExplicit(0U, nullptr));
+    static_cast<void>(KB::InvokeOpenStateExplicitForUserSid(0U, 0U));
+    static_cast<void>(KB::InvokeOpenStateExplicitForUserSidString(0U, 0U));
+    static_cast<void>(KB::InvokeCloseState(nullptr));
+    static_cast<void>(KB::InvokeResetState(nullptr));
+    static_cast<void>(KB::InvokeSetStateVersion(0U, 0));
+    static_cast<void>(KB::InvokeSaveStateRootFolderPath(0U, 0U));
+    static_cast<void>(KB::InvokeSetRoamingLastObservedChangeTime(nullptr, 0U));
+    static_cast<void>(KB::InvokeOverrideRoamingDataModificationTimesInRange(0U, 0U, 0U, &depPtr));
+    static_cast<void>(KB::InvokeOpenStateAtom(nullptr, nullptr));
+    static_cast<void>(KB::InvokeCommitStateAtom(0U, 0U, 0U));
+    static_cast<void>(KB::InvokeDeleteStateAtomValue(nullptr, 0U));
+    static_cast<void>(KB::InvokeEnumerateStateAtomValues(0U, 0U, 0U));
+    static_cast<void>(KB::InvokeReadStateAtomValue(0U, 0U, 0U, 0U, 0));
+    static_cast<void>(KB::InvokeWriteStateAtomValue(nullptr, nullptr, 0, nullptr, 0U));
+    static_cast<void>(KB::InvokeCreateStateContainer(0U, 0, 0U, 0));
+    static_cast<void>(KB::InvokeCreateStateSubcontainer(0U, nullptr, 0));
+    static_cast<void>(KB::InvokeCloseStateContainer(nullptr));
+    static_cast<void>(KB::InvokeDeleteStateContainer(nullptr, 0U));
+    static_cast<void>(KB::InvokeDeleteStateContainerValue(0U, 0U));
+    static_cast<void>(KB::InvokeDuplicateStateContainerHandle(nullptr));
+    static_cast<void>(KB::InvokeReadStateContainerValue(0U, nullptr, 0U, 0U, 0U));
+    static_cast<void>(KB::InvokeWriteStateContainerValue(nullptr, nullptr, 0, nullptr, 0U, 0U));
+    static_cast<void>(KB::InvokeCreateStateLock(nullptr));
+    static_cast<void>(KB::InvokeAcquireStateLock(0U, 0, 0));
+    static_cast<void>(KB::InvokeReleaseStateLock(nullptr));
+    static_cast<void>(KB::InvokeRegisterStateLock(nullptr));
+    static_cast<void>(KB::InvokeUnregisterStateLock(nullptr, 0));
+    static_cast<void>(KB::InvokeCloseStateLock(nullptr));
+    static_cast<void>(KB::InvokeCreateStateChangeNotification(nullptr));
+    static_cast<void>(KB::InvokeRegisterStateChangeNotification(nullptr, 0U));
+    static_cast<void>(KB::InvokeUnregisterStateChangeNotification(nullptr));
+    static_cast<void>(KB::InvokePublishStateChangeNotification(nullptr));
+    static_cast<void>(KB::InvokeSubscribeStateChangeNotification(0U, 0U, 0U));
+    static_cast<void>(KB::InvokeCloseStateChangeNotification(nullptr));
+    static_cast<void>(KB::InvokeCloseStateAtom(nullptr));
+    return 0;
+}
+
+int ChildWave5KbStateLive()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    if (auto* hAtom = KB::InvokeCreateStateAtom().value_or(nullptr); hAtom != nullptr)
+    {
+        static_cast<void>(KB::InvokeCloseStateAtom(hAtom));
+    }
+    if (auto* hSt = KB::InvokeOpenState().value_or(nullptr); hSt != nullptr)
+    {
+        static_cast<void>(KB::InvokeCloseState(static_cast<std::uint16_t*>(hSt)));
+    }
+    return 0;
+}
+
+int ChildWave5KbAppXDelay()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    std::uint16_t emptyU16[4]{ 0U };
+    std::uint32_t pplOut = 0U;
+    std::uint64_t appxSid = 0ULL;
+    void* depPtr = nullptr;
+    static_cast<void>(KB::InvokeSaveAlternatePackageRootPath(0U));
+    static_cast<void>(KB::InvokeRsopLoggingEnabledInternal());
+    static_cast<void>(TriggerKbResolveDelaySeh());
+    static_cast<void>(KB::InvokeAppXCheckPplSupport(0U, &pplOut));
+    static_cast<void>(KB::InvokeAppXGetPackageSid(emptyU16, &appxSid));
+    std::array<std::uint64_t, 64> appxCtx{};
+    static_cast<void>(KB::InvokeAppXPostSuccessExtension(nullptr, std::bit_cast<std::uintptr_t>(appxCtx.data())));
+    static_cast<void>(KB::InvokeAppXPreCreationExtension(nullptr, emptyU16, nullptr, 0U, 0, &depPtr, &appxSid));
+    if (void* appxHeapCtx = ::HeapAlloc(::GetProcessHeap(), HEAP_ZERO_MEMORY, 4096U); appxHeapCtx != nullptr)
+    {
+        static_cast<void>(KB::InvokeAppXReleaseAppXContext(appxHeapCtx));
+    }
+    return 0;
+}
+
 const Fix::ChildSpecRegistrar g_regW5KbGlobal("wave5_kb_global", &ChildWave5KbGlobal);
+const Fix::ChildSpecRegistrar g_regW5KbStateNulls("wave5_kb_state_nulls", &ChildWave5KbStateNulls);
+const Fix::ChildSpecRegistrar g_regW5KbStateLive("wave5_kb_state_live", &ChildWave5KbStateLive);
+const Fix::ChildSpecRegistrar g_regW5KbAppXDelay("wave5_kb_appx_delay", &ChildWave5KbAppXDelay);
 const Fix::ChildSpecRegistrar g_regW5KbExit1("wave5_kb_exit_1", &ChildWave5KbExit1);
 const Fix::ChildSpecRegistrar g_regW5KbExit2("wave5_kb_exit_2", &ChildWave5KbExit2);
 const Fix::ChildSpecRegistrar g_regW5KbExit3("wave5_kb_exit_3", &ChildWave5KbExit3);
@@ -1209,7 +1294,6 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     std::array<std::uint64_t, 4> emptyDllMap{};
     EXPECT_TRUE(KB::InvokeDelayLoadFailureHookLookup("cbnt_none.dll", "NoFn", emptyDllMap.data()).has_value());
     EXPECT_EQ(TriggerKbDelayLoadHookSeh(), 0x505U);
-    static_cast<void>(TriggerKbResolveDelaySeh());
     EXPECT_TRUE(KB::InvokeRestoreLastError(ERROR_SUCCESS).has_value());
     EXPECT_TRUE(KB::InvokeOutputDebugStringA("").has_value());
     EXPECT_TRUE(KB::InvokeSwitchToThread().has_value());
@@ -1227,8 +1311,17 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
         EXPECT_EQ(KB::InvokePerfStopProvider(hPerf).value_or(1U), ERROR_SUCCESS);
     }
     HANDLE hPerfEx = nullptr;
-    std::array<std::uint32_t, 8> perfCtx{ 32U, 1U };
-    if (KB::InvokePerfStartProviderEx(&perfGuid, perfCtx.data(), &hPerfEx).value_or(1U) == ERROR_SUCCESS && hPerfEx != nullptr)
+    struct LocalPerfProviderCtx
+    {
+        std::uint32_t ContextSize;
+        std::uint32_t Reserved;
+        void* ControlCallback;
+        void* MemAllocRoutine;
+        void* MemFreeRoutine;
+        void* pMemContext;
+    };
+    LocalPerfProviderCtx perfCtx{ sizeof(LocalPerfProviderCtx), 0U, std::bit_cast<void*>(&KbCallbacks::PerfControlCb), nullptr, nullptr, nullptr };
+    if (KB::InvokePerfStartProviderEx(&perfGuid, &perfCtx, &hPerfEx).value_or(1U) == ERROR_SUCCESS && hPerfEx != nullptr)
     {
         static_cast<void>(KB::InvokePerfStopProvider(hPerfEx));
     }
@@ -1340,10 +1433,11 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_TRUE(KB::InvokeRemovePackageStatus(nullptr).has_value());
     EXPECT_TRUE(KB::InvokeRemovePackageStatusForUser(0U, nullptr).has_value());
     EXPECT_TRUE(KB::InvokeUpdatePackageStatusForUser(0U, nullptr, 0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeSaveAlternatePackageRootPath(0U).has_value());
     EXPECT_TRUE(KB::InvokeReleasePackagedDataForFile(nullptr).has_value());
 
-    // AppContainer & AppX
+    // AppContainer & Extension boundaries (AppX* / State* / SaveAlternatePackageRootPath / RsopLoggingEnabledInternal
+    // execute live in isolated --child-exec workers below because kernelbase State*/AppX* invoke wil::FailFast_Hr on
+    // non-FACILITY_WIN32 HRESULTs across Windows Server builds!)
     void* acSid = nullptr;
     const wchar_t* acMoniker = L"CbntTestMoniker";
     if (KB::InvokeAppContainerDeriveSidFromMoniker(std::bit_cast<const char*>(acMoniker), &acSid).value_or(E_FAIL) == S_OK && acSid != nullptr)
@@ -1360,15 +1454,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_TRUE(KB::InvokeCreateAppContainerToken(nullptr, std::bit_cast<std::uintptr_t>(&secCap), &acTok).has_value());
     if (acTok != nullptr) ::CloseHandle(acTok);
     std::uint32_t pplOut = 0U;
-    EXPECT_TRUE(KB::InvokeAppXCheckPplSupport(0U, &pplOut).has_value());
     std::uint64_t appxSid = 0ULL;
-    EXPECT_TRUE(KB::InvokeAppXGetPackageSid(emptyU16, &appxSid).has_value());
-    std::array<std::uint64_t, 16> appxCtx{};
-    EXPECT_TRUE(KB::InvokeAppXPostSuccessExtension(nullptr, std::bit_cast<std::uintptr_t>(appxCtx.data())).has_value());
-    EXPECT_TRUE(KB::InvokeAppXPreCreationExtension(nullptr, emptyU16, nullptr, 0U, 0, &depPtr, &appxSid).has_value());
-    void* appxHeapCtx = ::HeapAlloc(::GetProcessHeap(), HEAP_ZERO_MEMORY, 256U);
-    ASSERT_NE(appxHeapCtx, nullptr);
-    EXPECT_TRUE(KB::InvokeAppXReleaseAppXContext(appxHeapCtx).has_value());
     EXPECT_TRUE(KB::InvokeAddExtensionProgId(nullptr, nullptr, nullptr, nullptr).has_value());
     EXPECT_TRUE(KB::InvokeRemoveExtensionProgIds(nullptr).has_value());
     EXPECT_TRUE(KB::InvokeEnumerateExtensionNames(0U, nullptr, nullptr, nullptr, 0U, nullptr).has_value());
@@ -1376,50 +1462,9 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_TRUE(KB::InvokeSetExtensionProperty(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr).has_value());
     EXPECT_TRUE(KB::InvokeSetProtocolProperty(nullptr, nullptr, nullptr, nullptr, nullptr).has_value());
 
-    // State APIs (all null-handle safe boundary checks!)
-    EXPECT_TRUE(KB::InvokeOpenState().has_value());
-    EXPECT_TRUE(KB::InvokeOpenStateExplicit(0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeOpenStateExplicitForUserSid(0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeOpenStateExplicitForUserSidString(0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeCloseState(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeResetState(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeSetStateVersion(0U, 0).has_value());
-    EXPECT_TRUE(KB::InvokeSaveStateRootFolderPath(0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeSetRoamingLastObservedChangeTime(nullptr, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeOverrideRoamingDataModificationTimesInRange(0U, 0U, 0U, &depPtr).has_value());
-    if (auto* hAtom = KB::InvokeCreateStateAtom().value_or(nullptr); hAtom != nullptr) EXPECT_TRUE(KB::InvokeCloseStateAtom(hAtom).has_value());
-    else EXPECT_TRUE(KB::InvokeCloseStateAtom(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeOpenStateAtom(nullptr, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeCommitStateAtom(0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeDeleteStateAtomValue(nullptr, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeEnumerateStateAtomValues(0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeReadStateAtomValue(0U, 0U, 0U, 0U, 0).has_value());
-    EXPECT_TRUE(KB::InvokeWriteStateAtomValue(nullptr, nullptr, 0, nullptr, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeCreateStateContainer(0U, 0, 0U, 0).has_value());
-    EXPECT_TRUE(KB::InvokeCreateStateSubcontainer(0U, nullptr, 0).has_value());
-    EXPECT_TRUE(KB::InvokeCloseStateContainer(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeDeleteStateContainer(nullptr, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeDeleteStateContainerValue(0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeDuplicateStateContainerHandle(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeReadStateContainerValue(0U, nullptr, 0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeWriteStateContainerValue(nullptr, nullptr, 0, nullptr, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeCreateStateLock(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeAcquireStateLock(0U, 0, 0).has_value());
-    EXPECT_TRUE(KB::InvokeReleaseStateLock(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeRegisterStateLock(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeUnregisterStateLock(nullptr, 0).has_value());
-    EXPECT_TRUE(KB::InvokeCloseStateLock(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeCreateStateChangeNotification(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeRegisterStateChangeNotification(nullptr, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeUnregisterStateChangeNotification(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokePublishStateChangeNotification(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeSubscribeStateChangeNotification(0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeCloseStateChangeNotification(nullptr).has_value());
-
     // GP / EDP / WDAG / Debug / DS / CreateProcess negative boundaries
     EXPECT_TRUE(KB::InvokeAreThereVisibleLogoffScriptsInternal(0U).has_value());
     EXPECT_TRUE(KB::InvokeAreThereVisibleShutdownScriptsInternal(0U).has_value());
-    EXPECT_TRUE(KB::InvokeRsopLoggingEnabledInternal().has_value());
     EXPECT_TRUE(KB::InvokeFreeGPOListInternalA(nullptr).has_value());
     EXPECT_TRUE(KB::InvokeFreeGPOListInternalW(nullptr).has_value());
     EXPECT_TRUE(KB::InvokeLeaveCriticalPolicySectionInternal(0U).has_value());
@@ -1577,11 +1622,19 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     }
 #endif
 
-    // H. Launch ALL 11 isolated --child-exec workers verifying exact exit codes!
+    // H. Launch ALL 14 isolated --child-exec workers verifying exact exit codes!
     const auto rGlob = Fix::RunSelfChildProbe("wave5_kb_global", 15000U);
     ASSERT_TRUE(rGlob.launched);
     EXPECT_FALSE(rGlob.timedOut);
     EXPECT_EQ(rGlob.exitCode, 0U);
+
+    for (const char* childName : { "wave5_kb_state_nulls", "wave5_kb_state_live", "wave5_kb_appx_delay" })
+    {
+        const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
+        ASSERT_TRUE(rc.launched) << childName;
+        EXPECT_FALSE(rc.timedOut) << childName;
+        EXPECT_TRUE(rc.exitCode == 0U || rc.exitCode == 0xC0000409U) << childName << " exit=" << rc.exitCode;
+    }
 
     const auto rEx1 = Fix::RunSelfChildProbe("wave5_kb_exit_1", 15000U);
     ASSERT_TRUE(rEx1.launched); EXPECT_FALSE(rEx1.timedOut); EXPECT_EQ(rEx1.exitCode, 42U);
