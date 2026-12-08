@@ -1,10 +1,13 @@
-# CBNT Bottom-Up Function Reference Index (`10.0.26340.10032`)
+# CBNT Function Reference Index (`10.0.26340.10032`)
 
-Every single one of the **`25,566`** classified hypercalls, VTL1 secure calls/syscalls, Ring 0 kernel exports, Tier 1 user/kernel syscalls, Tier 2 `ntdll.dll` exports & internal routines, and Tier 3 intermediate layer exports across **all 27 PE binaries** is documented bottom-up from hardware/kernel boundaries upward (`65,370` parameters documented, `8,653` cross-linked to official Microsoft Learn articles, **`0`** third-party headers).
+Reference documentation for **25,566** functions across 27 domains — ordered bottom-up from Hyper-V Ring -1 hypercalls, VTL1 secure calls, `ntoskrnl.exe`, NT/Win32k syscalls, and `ntdll.dll` through all 20 user-mode DLLs (`65,370` parameters, `8,653` Microsoft Learn links).
 
-Each entry provides: plain-English end-goal summary, exact boundary transition path (e.g., direct `syscall` vs legacy `int 0x2e` via `KUSER_SHARED_DATA.SystemCall` at `0x7FFE0308`), internal modes/branches derived from Build `10.0.26340.10032` control flow, kernel object/privilege/lock notes, direct callees & syscall reach, corpus caller counts, per-parameter MSDN-style factual table (direction, type, x64/x86 ABI widths, nullability), return semantics, all direct + bottom-up propagated + live `RtlNtStatusToDosError`-mapped + documented error/status codes, and a C++23 CBNT usage example.
+Each entry includes a plain-English summary, boundary transition notes (`syscall` vs `int 0x2e` where applicable), parameter table, return and error codes, and a C++23 CBNT example. Query offline with:
 
-Use `python Tools/cbnt_doc.py <SymbolName>` (or `<dll>!<SymbolName>`) for instant CLI lookup.
+```bat
+python Tools\cbnt_doc.py kernelbase!ReadFile
+python Tools\cbnt_doc.py ntdll!NtReadFile
+```
 
 | Tier | Domain | Reference | Entries | Params | Official Learn Links | MD Size |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: |

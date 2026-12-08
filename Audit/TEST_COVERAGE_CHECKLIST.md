@@ -1,4 +1,4 @@
-# CBNT User-Mode Test Coverage Checklist (`18,842 / 18,842` = `100.00%` Strictly Audited)
+# CBNT User-Mode Test Coverage Checklist
 
 Every exported symbol across all **22 user-mode DLLs** (`18,842` total) ends in one of ONLY two audited states: **`[x]` End-to-End Functionally Verified** or **`[~]` Strict OS Hard-Barrier** (8-category allowlist, **`0` catch-all skips**).
 
@@ -55,10 +55,8 @@ Every exported symbol across all **22 user-mode DLLs** (`18,842` total) ends in 
 | `shlwapi.dll` | 931 | 125 | 0 | 344 | 32 | **501** | 430 |
 | `shell32.dll` | 843 | 33 | 8 | 146 | 64 | **251** | 592 |
 
-## Enum Upper-Bound Drift Detection & Probable Enum-Shift Rules
+## Enum Upper-Bound Drift Detection
 
-- **33 NT kernel info-class enums** (`NativeInstrumentedRoundTripTests.cpp`): `SystemInformationClass` (`>257`), `ProcessInfoClass` (`>117`), `ThreadInfoClass` (`>60`), `FileInformationClass` (`>84`), `FsInformationClass` (`>16`), `ObjectInformationClass` (`>7`), `TokenInformationClass` (`>59`), `KeyInformationClass` (`>10`), `KeyValueInformationClass` (`>6`), `MemoryInformationClass` (`>14`), `SectionInformationClass` (`>5`), `JobObjectInformationClass` (`>52`), `EventInformationClass` (`>0`), `MutantInformationClass` (`>1`), `SemaphoreInformationClass` (`>0`), `TimerInformationClass` (`>0`), `IoCompletionInformationClass` (`>0`), `AtomInformationClass` (`>1`), `AlpcPortInformationClass` (`>12`), `AlpcMessageInformationClass` (`>3`), `WorkerFactoryInfoClass` (`>16`), `PortInformationClass` (`>1`), `KeySetInformationClass` (`>7`), `PowerInformationLevel` (`>99`), `WnfStateNameInformation` (`>2`), `DebugObjectInformationClass` (`>2`), `DirectoryNotifyInformationClass` (`>4`), `TimerSetInformationClass` (`>1`), `AclInformationClass` (`>2`), `TransactionInformationClass` (`>5`), `TransactionManagerInformationClass` (`>5`), `ResourceManagerInformationClass` (`>1`), `EnlistmentInformationClass` (`>2`).
-- **12 Win32 layer enums** (`LayerInstrumentedRoundTripTests.cpp`): `FILE_INFO_BY_HANDLE_CLASS` (`>27`), `PROCESS_INFORMATION_CLASS` (`>16`), `THREAD_INFORMATION_CLASS` (`>8`), `TOKEN_INFORMATION_CLASS` (`>59`), `COMPUTER_NAME_FORMAT` (`>7`), `PROCESS_MITIGATION_POLICY` (`>16`), `GET_FILEEX_INFO_LEVELS` (`>0`), `SYSNLS_FUNCTION` (`>1`), `FINDEX_INFO_LEVELS` (`>1`), `WELL_KNOWN_SID_TYPE` (`>121`), `LOGICAL_PROCESSOR_RELATIONSHIP` (`>4`), `ACL_INFORMATION_CLASS` (`>2`).
-- Exported automatically under `"enum_bound_alerts"` in `--export-baseline=<file.json>`. Gate CI with `python Tools/diff_api_baselines.py base.json target.json --fail-on-enum-alerts`.
+`Tests/Common/EnumDriftDetector.h` probes **69 OS info-class enums** (`45` NT kernel enums in `NativeInstrumentedRoundTripTests.cpp` + `24` Win32 enums in `LayerInstrumentedRoundTripTests.cpp`) immediately above their cataloged bounds. Newly accepted enum values on future Windows builds are emitted under `"enum_bound_alerts"` in `--export-baseline=<file.json>` and can be gated via `python Tools/diff_api_baselines.py base.json target.json --fail-on-enum-alerts`.
 
-Full per-export machine-readable checklist (`18,842` rows with exact mode names and hard-barrier categories): [`Audit/test_coverage_checklist.json.gz`](test_coverage_checklist.json.gz).
+Full per-export machine-readable checklist (`18,842` rows): [`Audit/test_coverage_checklist.json.gz`](test_coverage_checklist.json.gz).
