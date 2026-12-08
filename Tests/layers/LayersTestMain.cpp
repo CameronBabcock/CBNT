@@ -190,8 +190,6 @@ int main(int argc, char** argv)
     {
         return childRc;
     }
-    std::setvbuf(stdout, nullptr, _IONBF, 0U);
-    std::setvbuf(stderr, nullptr, _IONBF, 0U);
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
     _set_invalid_parameter_handler(SuppressInvalidParameter);
 
@@ -315,6 +313,8 @@ int main(int argc, char** argv)
         }
         else if (mode == "functional")
         {
+            std::setvbuf(stdout, nullptr, _IONBF, 0U);
+            std::setvbuf(stderr, nullptr, _IONBF, 0U);
             ::testing::GTEST_FLAG(filter) = "Func_*";
         }
         else if (mode == "per-function")
