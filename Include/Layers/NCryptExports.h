@@ -2228,21 +2228,21 @@ using TFnSslEnumEccCurves = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvide
     }
     return (*fn)(sslProvider, outCurveCount, outCurves, flags);
 }
-/// @brief CNG SSL provider vtable[52] dispatch (16B stdcall, Build 26340 ncrypt.dll). (ord=128 | minBuild=26340 | abi=manual_oracle_verified)
-using TFnSslEnumGroups = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uint32_t* outGroupCount, void** outGroups, std::uint32_t flags);
+/// @brief CNG SSL provider vtable[52] dispatch (16B stdcall, ncryptsslp!SslpEnumGroups: outGroups before outGroupCount). (ord=128 | minBuild=26340 | abi=manual_oracle_verified)
+using TFnSslEnumGroups = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, void** outGroups, std::uint32_t* outGroupCount, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnSslEnumGroups, LoadError> ResolveSslEnumGroups() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslEnumGroups>(s_cache, ModuleName, "SslEnumGroups");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslEnumGroups(std::uintptr_t sslProvider, std::uint32_t* outGroupCount, void** outGroups, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslEnumGroups(std::uintptr_t sslProvider, void** outGroups, std::uint32_t* outGroupCount, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveSslEnumGroups();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(sslProvider, outGroupCount, outGroups, flags);
+    return (*fn)(sslProvider, outGroups, outGroupCount, flags);
 }
 /// @brief Dynamic wrapper for `SslEnumProtocolProviders` (ord=129 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnSslEnumProtocolProviders = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, void* context, std::int32_t value);

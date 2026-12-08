@@ -1112,7 +1112,7 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
     }
     std::uint32_t grpCnt = 0U;
     void* pGrps = nullptr;
-    if (NtOk(NC::InvokeSslEnumGroups(hSslProv, &grpCnt, &pGrps, 0U).value_or(-1)) && pGrps != nullptr)
+    if (NtOk(NC::InvokeSslEnumGroups(hSslProv, &pGrps, &grpCnt, 0U).value_or(-1)) && pGrps != nullptr)
     {
         EXPECT_GT(grpCnt, 0U);
         static_cast<void>(NC::InvokeSslFreeBuffer(pGrps));
