@@ -361,23 +361,10 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeSHInvokePrinterCommandA(msgWin.Get(), 0xFFFFU, "Z:\\cbnt_none", nullptr, 0));
         static_cast<void>(SH32::InvokeSHInvokePrinterCommandW(msgWin.Get(), 0xFFFFU, L"Z:\\cbnt_none", nullptr, 0));
         stage.store(82, std::memory_order_relaxed);
-        // SHOpenOrGetFolderView / SHOpenOrGetWebBrowserApp (Ord 944) / SHLaunchSearch (Ord 886) call
-        // CoCreateInstance(CLSID_ShellWindows/Search) directly without CoInitialize and block waiting on
-        // interactive explorer.exe windows. Running them on a fresh non-COM thread cleanly exercises their
-        // CO_E_NOTINITIALIZED early-return path without spawning/waiting on explorer.exe!
-        {
-            std::thread noComShell([&]() noexcept
-            {
-                static_cast<void>(SH32::InvokeSHOpenFolderAndSelectItems(nullptr, 0U, nullptr, 0U));
-                void* fvOut = nullptr;
-                static_cast<void>(SH32::InvokeSHOpenOrGetFolderView(0U, nullptr, &kShIidIUnknown, &fvOut));
-                if (fvOut != nullptr) { Sh32Release(fvOut); fvOut = nullptr; }
-                static_cast<void>(SH32::InvokeOrdinal_944(0U, nullptr, &fvOut)); // SHOpenOrGetWebBrowserApp
-                if (fvOut != nullptr) { Sh32Release(fvOut); fvOut = nullptr; }
-                static_cast<void>(SH32::InvokeOrdinal_886(msgWin.Get(), nullptr, nullptr)); // SHLaunchSearch
-            });
-            noComShell.join();
-        }
+        // SHOpenFolderAndSelectItems, SHOpenOrGetFolderView, Ordinal_944 (SHOpenOrGetWebBrowserApp),
+        // and Ordinal_886 (SHLaunchSearch) execute in dedicated --child-exec=wave3_shell32_nocom
+        // where no thread has ever initialized COM or an implicit MTA, guaranteeing immediate
+        // CO_E_NOTINITIALIZED / E_INVALIDARG return without activating out-of-proc explorer.exe.
         stage.store(83, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/)); // ShellExecCmdLine
         std::uint16_t emptyExecPidl = 0U;
@@ -512,6 +499,27 @@ int ChildWave3Shell32Isolated()
 }
 
 const Fix::ChildSpecRegistrar g_regWave3Shell32("wave3_shell32_isolated", &ChildWave3Shell32Isolated);
+
+int ChildWave3Shell32NoCom()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
+    // Dedicated subprocess where COM is never initialized by any thread (no STA and no implicit MTA),
+    // verifying E_INVALIDARG / CO_E_NOTINITIALIZED boundaries without activating explorer.exe.
+    const auto rSel = SH32::InvokeSHOpenFolderAndSelectItems(nullptr, 0U, nullptr, 0U);
+    if (!rSel.has_value() || *rSel >= 0) return 21;
+    void* fvOut = nullptr;
+    const auto rFv = SH32::InvokeSHOpenOrGetFolderView(0U, nullptr, &kShIidIUnknown, &fvOut);
+    if (fvOut != nullptr) { Sh32Release(fvOut); fvOut = nullptr; }
+    if (!rFv.has_value() || *rFv >= 0) return 22;
+    const auto rWb = SH32::InvokeOrdinal_944(0U, nullptr, &fvOut); // SHOpenOrGetWebBrowserApp
+    if (fvOut != nullptr) { Sh32Release(fvOut); fvOut = nullptr; }
+    if (!rWb.has_value() || *rWb >= 0) return 23;
+    const auto rSrch = SH32::InvokeOrdinal_886(nullptr, nullptr, nullptr); // SHLaunchSearch
+    if (!rSrch.has_value() || *rSrch >= 0) return 24;
+    return 0;
+}
+
+const Fix::ChildSpecRegistrar g_regWave3Shell32NoCom("wave3_shell32_nocom", &ChildWave3Shell32NoCom);
 
 // ============================================================================
 // 1. Live Shell32 Paths, PIDLs, Storage, Icons, Folders, Conditions & Ordinals
@@ -1333,7 +1341,12 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
 #endif
     Sh32Release(realShellItem);
 
-    // D. Launch isolated child worker for modal UI, RunDLL, global-state, restricted-token boundaries
+    // D. Launch isolated child workers for modal UI/RunDLL/global-state/restricted-token & no-COM Explorer boundaries
+    const auto rChildNoCom = Fix::RunSelfChildProbe("wave3_shell32_nocom", 10000U);
+    ASSERT_TRUE(rChildNoCom.launched);
+    EXPECT_FALSE(rChildNoCom.timedOut) << "wave3_shell32_nocom output:\n" << rChildNoCom.output;
+    EXPECT_EQ(rChildNoCom.exitCode, 0U) << "wave3_shell32_nocom output:\n" << rChildNoCom.output;
+
     const auto rChild = Fix::RunSelfChildProbe("wave3_shell32_isolated", 15000U);
     ASSERT_TRUE(rChild.launched);
     EXPECT_FALSE(rChild.timedOut) << "wave3_shell32_isolated output:\n" << rChild.output;
