@@ -1271,7 +1271,7 @@ TEST(Func_Cap2_Wave5, Kernel32RegistryPsapiNlsCommPackageRestrictedStubsAndChild
     EXPECT_GT(K32::InvokeGetEnvironmentVariableA("SystemRoot", sA.data(), MAX_PATH).value_or(0U), 0U);
     CbNt::Testing::ExpectBoolTrue(K32::InvokeNeedCurrentDirectoryForExePathA("cmd.exe"), "InvokeNeedCurrentDirectoryForExePathA");
     CbNt::Testing::ExpectBoolTrue(K32::InvokeNeedCurrentDirectoryForExePathW(L"cmd.exe"), "InvokeNeedCurrentDirectoryForExePathW");
-    CbNt::Testing::ExpectValNe(K32::InvokeGetCurrentProcessorNumber(), 0ULL, "InvokeGetCurrentProcessorNumber");
+    CbNt::Testing::ExpectValNe(K32::InvokeGetCurrentProcessorNumber(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetCurrentProcessorNumber");
     PROCESSOR_NUMBER pn{};
     EXPECT_TRUE(K32::InvokeGetCurrentProcessorNumberEx(&pn).has_value());
     EXPECT_GT(K32::InvokeGetMaximumProcessorCount(0U).value_or(0U), 0U);

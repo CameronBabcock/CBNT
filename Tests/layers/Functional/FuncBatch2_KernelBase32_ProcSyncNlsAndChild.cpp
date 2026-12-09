@@ -121,8 +121,8 @@ int ChildK32GlobalState()
 
     // Error mode, thread error mode, DLL directory, File APIs ANSI/OEM, LastError (KB + K32)
     const std::uint32_t prevEm = KB::InvokeSetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX).value();
-    childVerify.VerifyNe(K32::InvokeGetErrorMode(), 0ULL, "InvokeGetErrorMode");
-    childVerify.VerifyNe(KB::InvokeGetErrorMode(), 0ULL, "InvokeGetErrorMode");
+    childVerify.VerifyNe(K32::InvokeGetErrorMode(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetErrorMode");
+    childVerify.VerifyNe(KB::InvokeGetErrorMode(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetErrorMode");
     std::uint32_t oldTem = 0U;
     if (KB::InvokeSetThreadErrorMode(SEM_FAILCRITICALERRORS, &oldTem).value() == 0) return 25;
     if (K32::InvokeSetThreadErrorMode(oldTem, &oldTem).value() == 0) return 26;

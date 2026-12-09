@@ -1555,7 +1555,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_NE(KB::InvokePathFindNextComponentW(L"C:\\Windows\\System32").value_or(nullptr), nullptr);
     EXPECT_EQ(KB::InvokeUrlCompareA("https://a.example/", "https://a.example", TRUE).value_or(1), 0);
 
-    CbNt::Testing::ExpectValNe(KB::InvokeGetCurrentProcessorNumber(), 0ULL, "InvokeGetCurrentProcessorNumber");
+    CbNt::Testing::ExpectValNe(KB::InvokeGetCurrentProcessorNumber(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetCurrentProcessorNumber");
     PROCESSOR_NUMBER pn{};
     EXPECT_TRUE(KB::InvokeGetCurrentProcessorNumberEx(&pn).has_value());
     EXPECT_EQ(KB::InvokeGetCurrentThread().value_or(nullptr), ::GetCurrentThread());

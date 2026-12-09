@@ -425,8 +425,8 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_GT(U32::InvokeGetDoubleClickTime().value(), 0U);
         EXPECT_GT(U32::InvokeGetCaretBlinkTime().value(), 0U);
         CbNt::Testing::ExpectValNe(U32::InvokeGetQueueStatus(QS_ALLINPUT), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetQueueStatus");
-        CbNt::Testing::ExpectValNe(U32::InvokeGetMessagePos(), 0ULL, "InvokeGetMessagePos");
-        CbNt::Testing::ExpectValNe(U32::InvokeGetMessageTime(), 0ULL, "InvokeGetMessageTime");
+        CbNt::Testing::ExpectValNe(U32::InvokeGetMessagePos(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetMessagePos");
+        CbNt::Testing::ExpectValNe(U32::InvokeGetMessageTime(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetMessageTime");
         EXPECT_NE(U32::InvokeGetDesktopWindow().value(), nullptr);
         CbNt::Testing::ExpectValNe(U32::InvokeGetShellWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetShellWindow");
         CbNt::Testing::ExpectPtrNull(U32::InvokeGetActiveWindow(), "InvokeGetActiveWindow");

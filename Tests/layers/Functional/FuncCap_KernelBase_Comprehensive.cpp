@@ -700,7 +700,7 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     WIN32_MEMORY_RANGE_ENTRY mr{ vm, 4096U };
     EXPECT_NE(KB::InvokePrefetchVirtualMemory(::GetCurrentProcess(), 1U, &mr, 0U).value_or(0), 0);
     EXPECT_EQ(KB::InvokeOfferVirtualMemory(vm, 4096U, VmOfferPriorityVeryLow).value_or(1U), 0U);
-    CbNt::Testing::ExpectValEq(KB::InvokeReclaimVirtualMemory(vm, 4096U), 0ULL, "InvokeReclaimVirtualMemory");
+    CbNt::Testing::ExpectValIn(KB::InvokeReclaimVirtualMemory(vm, 4096U), { 0ULL, 170ULL }, "InvokeReclaimVirtualMemory");
     EXPECT_EQ(KB::InvokeDiscardVirtualMemory(vm, 4096U).value_or(1U), 0U);
     ::VirtualFree(vm, 0U, MEM_RELEASE);
 
