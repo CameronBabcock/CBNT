@@ -295,20 +295,29 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeControl_RunDLLAsUserW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
         static_cast<void>(SH32::InvokeOrdinal_44(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
         stage.store(72, std::memory_order_relaxed);
-        // OpenAs_RunDLLW & LaunchMSHelp_RunDLLW call SHCoInitialize/CoInitializeEx(STA) and spawn out-of-proc
-        // OpenWith.exe / HelpPane.exe (blocking in CThreadRefHost::WaitForRefs on interactive desktops).
-        // Running them on an MTA worker thread hits the official RPC_E_CHANGED_MODE early return cleanly!
+        // OpenAs_RunDLLW calls SHCoInitialize (which falls back to MTA) -> _OpenWithDialogImmersive ->
+        // SHExtCoCreateLocalServerFromRegKey (SHRegGetUSValueW -> SHExtCoCreateInstance(CLSCTX_LOCAL_SERVER))
+        // spawning out-of-proc OpenWith.exe and blocking in CThreadRefHost::WaitForRefs on interactive desktops.
+        // Overriding HKCR/HKLM/HKCU to an empty volatile key inside this isolated child guarantees immediate
+        // ERROR_FILE_NOT_FOUND / REGDB_E_CLASSNOTREG return without ever spawning OpenWith.exe or HelpPane.exe!
         {
-            std::thread mtaRunDll([&]() noexcept
+            const std::wstring ovKeyPath = L"Software\\CBNT_W3_RegOv_" + std::to_wstring(::GetCurrentProcessId());
+            HKEY hEmptyOv = nullptr;
+            if (::RegCreateKeyExW(HKEY_CURRENT_USER, ovKeyPath.c_str(), 0U, nullptr, REG_OPTION_VOLATILE, KEY_ALL_ACCESS, nullptr, &hEmptyOv, nullptr) == ERROR_SUCCESS && hEmptyOv != nullptr)
             {
-                const HRESULT mtaHr = CB::InvokeCoInitializeEx(nullptr, 0U /*COINIT_MULTITHREADED*/).value_or(E_FAIL);
+                const bool ovCr = (::RegOverridePredefKey(HKEY_CLASSES_ROOT, hEmptyOv) == ERROR_SUCCESS);
+                const bool ovLm = (::RegOverridePredefKey(HKEY_LOCAL_MACHINE, hEmptyOv) == ERROR_SUCCESS);
+                const bool ovCu = (::RegOverridePredefKey(HKEY_CURRENT_USER, hEmptyOv) == ERROR_SUCCESS);
                 static_cast<void>(SH32::InvokeLaunchMSHelp_RunDLLW(msgWin.Get(), nullptr, nullptr, SW_HIDE));
                 static_cast<void>(SH32::InvokeOpenAs_RunDLL(emptyU16, emptyU16, 0, nullptr));
                 static_cast<void>(SH32::InvokeOpenAs_RunDLLA(emptyU16, emptyU16, 0, nullptr));
                 static_cast<void>(SH32::InvokeOpenAs_RunDLLW(nullptr, nullptr, emptyU16, 0));
-                if (mtaHr == S_OK || mtaHr == S_FALSE) static_cast<void>(CB::InvokeCoUninitialize());
-            });
-            mtaRunDll.join();
+                if (ovCu) ::RegOverridePredefKey(HKEY_CURRENT_USER, nullptr);
+                if (ovLm) ::RegOverridePredefKey(HKEY_LOCAL_MACHINE, nullptr);
+                if (ovCr) ::RegOverridePredefKey(HKEY_CLASSES_ROOT, nullptr);
+                ::RegCloseKey(hEmptyOv);
+                ::RegDeleteTreeW(HKEY_CURRENT_USER, ovKeyPath.c_str());
+            }
         }
         stage.store(74, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOptions_RunDLL(msgWin.Get(), nullptr, "99", SW_HIDE));
@@ -346,18 +355,21 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeSHFileOperation(zeroStruct.data()));
         static_cast<void>(SH32::InvokeSHFileOperationA(zeroStruct.data()));
         static_cast<void>(SH32::InvokeSHFileOperationW(zeroStruct.data()));
+        stage.store(81, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeSHFindFiles(nullptr, nullptr));
         static_cast<void>(SH32::InvokeOrdinal_91(nullptr, nullptr)); // SHFindComputer
         static_cast<void>(SH32::InvokeSHInvokePrinterCommandA(msgWin.Get(), 0xFFFFU, "Z:\\cbnt_none", nullptr, 0));
         static_cast<void>(SH32::InvokeSHInvokePrinterCommandW(msgWin.Get(), 0xFFFFU, L"Z:\\cbnt_none", nullptr, 0));
+        stage.store(82, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeSHOpenFolderAndSelectItems(nullptr, 0U, nullptr, 0U));
         void* fvOut = nullptr;
         static_cast<void>(SH32::InvokeSHOpenOrGetFolderView(0U, nullptr, &kShIidIUnknown, &fvOut));
         static_cast<void>(SH32::InvokeOrdinal_944(0U, nullptr, &fvOut)); // SHOpenOrGetWebBrowserApp
         static_cast<void>(SH32::InvokeOrdinal_886(msgWin.Get(), nullptr, nullptr)); // SHLaunchSearch
-        static_cast<void>(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0U)); // ShellExecCmdLine
+        stage.store(83, std::memory_order_relaxed);
+        static_cast<void>(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/)); // ShellExecCmdLine
         std::uint16_t emptyExecPidl = 0U;
-        static_cast<void>(SH32::InvokeOrdinal_266(msgWin.Get(), &emptyExecPidl, nullptr, SW_HIDE, 0U, 0U)); // ShellExecPidl
+        static_cast<void>(SH32::InvokeOrdinal_266(msgWin.Get(), &emptyExecPidl, nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/)); // ShellExecPidl
     }
 
     std::uint16_t emptyU16[] = { 0U };
