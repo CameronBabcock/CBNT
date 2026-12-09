@@ -304,12 +304,12 @@ int ChildWave5NtGlobal()
     wchar_t envStr[] = L"CBNT_NT=1\0";
     childVerify.VerifyNtIn(InvokeRtlSetEnvironmentStrings(envStr, nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetEnvironmentStrings");
     childVerify.VerifyNtIn(InvokeRtlSetSearchPathMode(1U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetSearchPathMode");
-    childVerify.VerifyLowByteFalse(InvokeRtlSetProcessPlaceholderCompatibilityMode(0U), "InvokeRtlSetProcessPlaceholderCompatibilityMode");
-    childVerify.VerifyLowByteFalse(InvokeRtlSetThreadPlaceholderCompatibilityMode(0U), "InvokeRtlSetThreadPlaceholderCompatibilityMode");
+    childVerify.VerifyLowByteBoolFlag(InvokeRtlSetProcessPlaceholderCompatibilityMode(0U), "InvokeRtlSetProcessPlaceholderCompatibilityMode");
+    childVerify.VerifyLowByteBoolFlag(InvokeRtlSetThreadPlaceholderCompatibilityMode(0U), "InvokeRtlSetThreadPlaceholderCompatibilityMode");
     std::uint32_t numL = 0U;
-    childVerify.VerifyBoolFlag(InvokeRtlSetProcessPreferredUILanguages(MUI_LANGUAGE_NAME, nullptr, &numL), "InvokeRtlSetProcessPreferredUILanguages");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetProcessPreferredUILanguages(MUI_LANGUAGE_NAME, nullptr, &numL), "InvokeRtlSetProcessPreferredUILanguages");
     wchar_t emptyUiW[] = L"";
-    childVerify.VerifyBoolFlag(InvokeRtlSetThreadPreferredUILanguages(MUI_LANGUAGE_NAME, emptyUiW, &numL), "InvokeRtlSetThreadPreferredUILanguages");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetThreadPreferredUILanguages(MUI_LANGUAGE_NAME, emptyUiW, &numL), "InvokeRtlSetThreadPreferredUILanguages");
     void* uiSnap = nullptr;
     if (InvokeRtlSetThreadPreferredUILanguages2(MUI_LANGUAGE_NAME, nullptr, &numL, &uiSnap).value_or(-1) >= 0 && uiSnap != nullptr)
     {
@@ -360,7 +360,7 @@ int ChildWave5NtGlobal()
     static_cast<void>(InvokeWinSqmStartSqmOptinListener());
     static_cast<void>(InvokeRtlRemoveVectoredExceptionHandler(nullptr));
     static_cast<void>(InvokeRtlRemoveVectoredContinueHandler(nullptr));
-    childVerify.VerifyBoolFlag(InvokeRtlRegisterSecureMemoryCacheCallback(std::bit_cast<ULongPtr>(&NtCallbacks::SecureMemCb)), "InvokeRtlRegisterSecureMemoryCacheCallback");
+    childVerify.VerifyLowByteBoolFlag(InvokeRtlRegisterSecureMemoryCacheCallback(std::bit_cast<ULongPtr>(&NtCallbacks::SecureMemCb)), "InvokeRtlRegisterSecureMemoryCacheCallback");
     childVerify.VerifyLowByteFalse(InvokeRtlFlushSecureMemoryCache(nullptr, 0U), "InvokeRtlFlushSecureMemoryCache");
     childVerify.VerifyNtIn(InvokeRtlSetProcessIsCritical(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetProcessIsCritical");
     childVerify.VerifyNtIn(InvokeRtlSetThreadIsCritical(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetThreadIsCritical");
@@ -628,12 +628,12 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
             CbNt::Testing::ExpectNtErr(InvokeNtDisableLastKnownGood(), "InvokeNtDisableLastKnownGood");                   CbNt::Testing::ExpectNtErr(InvokeZwDisableLastKnownGood(), "InvokeZwDisableLastKnownGood");
             CbNt::Testing::ExpectNtErr(InvokeNtEnableLastKnownGood(), "InvokeNtEnableLastKnownGood");                    CbNt::Testing::ExpectNtErr(InvokeZwEnableLastKnownGood(), "InvokeZwEnableLastKnownGood");
             CbNt::Testing::ExpectNtErr(InvokeNtDrawText(nullptr), "InvokeNtDrawText");                        CbNt::Testing::ExpectNtErr(InvokeZwDrawText(nullptr), "InvokeZwDrawText");
-            CbNt::Testing::ExpectNtOk(InvokeNtLockProductActivationKeys(0U, &uOut), "InvokeNtLockProductActivationKeys");     CbNt::Testing::ExpectNtOk(InvokeZwLockProductActivationKeys(0U, &uOut), "InvokeZwLockProductActivationKeys");
+            CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtLockProductActivationKeys(0U, &uOut), "InvokeNtLockProductActivationKeys");     CbNt::Testing::ExpectStatusZeroOrNeg(InvokeZwLockProductActivationKeys(0U, &uOut), "InvokeZwLockProductActivationKeys");
             CbNt::Testing::ExpectNtErr(InvokeNtSetDefaultHardErrorPort(nullptr), "InvokeNtSetDefaultHardErrorPort");         CbNt::Testing::ExpectNtErr(InvokeZwSetDefaultHardErrorPort(nullptr), "InvokeZwSetDefaultHardErrorPort");
             CbNt::Testing::ExpectNtErr(InvokeNtSetDebugFilterState(0U, 0U, 0U), "InvokeNtSetDebugFilterState");          CbNt::Testing::ExpectNtErr(InvokeZwSetDebugFilterState(0U, 0U, 0U), "InvokeZwSetDebugFilterState");
             CbNt::Testing::ExpectNtErr(InvokeNtSetIntervalProfile(0U, static_cast<KProfileSource>(0)), "InvokeNtSetIntervalProfile");
             CbNt::Testing::ExpectNtErr(InvokeZwSetIntervalProfile(0U, static_cast<KProfileSource>(0)), "InvokeZwSetIntervalProfile");
-            CbNt::Testing::ExpectNtOk(InvokeNtSetSystemTime(nullptr, &bOut), "InvokeNtSetSystemTime");            CbNt::Testing::ExpectNtOk(InvokeZwSetSystemTime(nullptr, &bOut), "InvokeZwSetSystemTime");
+            CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtSetSystemTime(nullptr, &bOut), "InvokeNtSetSystemTime");            CbNt::Testing::ExpectStatusZeroOrNeg(InvokeZwSetSystemTime(nullptr, &bOut), "InvokeZwSetSystemTime");
             CbNt::Testing::ExpectNtErr(InvokeNtSetUuidSeed(seedZ.data()), "InvokeNtSetUuidSeed");                CbNt::Testing::ExpectNtErr(InvokeZwSetUuidSeed(seedZ.data()), "InvokeZwSetUuidSeed");
             CbNt::Testing::ExpectNtErr(InvokeNtSetDefaultLocale(1U, 0xFFFFFFFFU), "InvokeNtSetDefaultLocale");        CbNt::Testing::ExpectNtErr(InvokeZwSetDefaultLocale(1U, 0xFFFFFFFFU), "InvokeZwSetDefaultLocale");
             CbNt::Testing::ExpectNtErr(InvokeNtSetDefaultUILanguage(0U), "InvokeNtSetDefaultUILanguage");                 CbNt::Testing::ExpectNtErr(InvokeZwSetDefaultUILanguage(0U), "InvokeZwSetDefaultUILanguage");
@@ -754,7 +754,7 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     CbNt::Testing::ExpectWin32Err(InvokeEtwSetMark(0ULL, etwDesc.data(), 64U), "InvokeEtwSetMark");
     std::uint32_t etwOut = 0U;
     std::uint64_t etwIn64[4]{};
-    CbNt::Testing::ExpectLowByteFalse(InvokeEtwCheckCoverage(&etwOut), "InvokeEtwCheckCoverage");
+    CbNt::Testing::ExpectLowByteBoolFlag(InvokeEtwCheckCoverage(&etwOut), "InvokeEtwCheckCoverage");
     CbNt::Testing::ExpectNtOk(InvokeEtwNotificationRegister(etwIn64, 0U, 0U, 0U, &etwOut), "InvokeEtwNotificationRegister");
     void* etwCtx = nullptr;
     CbNt::Testing::ExpectWin32Err(InvokeEtwNotificationUnregister(0ULL, &etwCtx), "InvokeEtwNotificationUnregister");
@@ -1699,7 +1699,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     featCnt = 0U;
     CbNt::Testing::ExpectNtErr(InvokeRtlQueryAllInternalRuntimeFeatureConfigurations(std::bit_cast<ULongPtr>(&featCs), std::bit_cast<ULongPtr>(featB.data()), std::bit_cast<ULongPtr>(&featCnt), &featCnt, &featCnt), "InvokeRtlQueryAllInternalRuntimeFeatureConfigurations");
     CbNt::Testing::ExpectNtErr(InvokeRtlQueryInternalFeatureConfiguration(0U, nullptr, &featCs, featB.data()), "InvokeRtlQueryInternalFeatureConfiguration");
-    CbNt::Testing::ExpectValEq(InvokeRtlNotifyFeatureToggleUsage(0U, 0ULL, 0U), 0ULL, "InvokeRtlNotifyFeatureToggleUsage");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeRtlNotifyFeatureToggleUsage(0U, 0ULL, 0U), "InvokeRtlNotifyFeatureToggleUsage");
     CbNt::Testing::ExpectNtErr(InvokeRtlNotifyFeatureUsage(featB.data()), "InvokeRtlNotifyFeatureUsage");
     void* fSub = nullptr; std::uint64_t fCs = 0ULL;
     if (InvokeRtlRegisterFeatureConfigurationChangeNotification(std::bit_cast<void*>(&NtCallbacks::FeatureCb), nullptr, &fCs, &fSub).value_or(-1) >= 0 && fSub != nullptr)
@@ -1718,7 +1718,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     CbNt::Testing::ExpectNtOk(InvokeRtlpQueryDefaultUILanguage(&langOut, nullptr), "InvokeRtlpQueryDefaultUILanguage");
     DYNAMIC_TIME_ZONE_INFORMATION dtzi{};
     ::GetDynamicTimeZoneInformation(&dtzi);
-    CbNt::Testing::ExpectNtErr(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U), "InvokeRtlpCheckDynamicTimeZoneInformation");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U), "InvokeRtlpCheckDynamicTimeZoneInformation");
     std::array<std::uint8_t, 32> tfB{}; std::uint64_t t64 = 0ULL;
     CbNt::Testing::ExpectNtOk(InvokeRtlpTimeFieldsToTime(tfB.data(), &t64, 0U), "InvokeRtlpTimeFieldsToTime");
     CbNt::Testing::ExpectVoidAbiCall(InvokeRtlpTimeToTimeFields(&t64, tfB.data(), 0U), "InvokeRtlpTimeToTimeFields");

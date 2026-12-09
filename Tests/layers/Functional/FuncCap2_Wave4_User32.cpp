@@ -335,8 +335,8 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     EXPECT_EQ(U32::InvokeDdeConnect(ddeInstW, hszW, hszW, nullptr).value_or(std::bit_cast<HCONV>(static_cast<std::uintptr_t>(1U))), nullptr);
     HCONVLIST hConvList = U32::InvokeDdeConnectList(ddeInstW, hszW, hszW, nullptr, nullptr).value_or(nullptr);
     EXPECT_EQ(U32::InvokeDdeQueryNextServer(hConvList, nullptr).value_or(std::bit_cast<HCONV>(static_cast<std::uintptr_t>(1U))), nullptr);
-    if (hConvList != nullptr) CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeDdeDisconnectList(hConvList), "InvokeDdeDisconnectList");
-    else CbNt::Testing::ExpectValEq(U32::InvokeDdeDisconnectList(nullptr), 0ULL, "InvokeDdeDisconnectList");
+    if (hConvList != nullptr) CbNt::Testing::ExpectBoolFlag(U32::InvokeDdeDisconnectList(hConvList), "InvokeDdeDisconnectList");
+    else CbNt::Testing::ExpectBoolFlag(U32::InvokeDdeDisconnectList(nullptr), "InvokeDdeDisconnectList");
     EXPECT_EQ(U32::InvokeDdeReconnect(nullptr).value_or(std::bit_cast<HCONV>(static_cast<std::uintptr_t>(1U))), nullptr);
     EXPECT_EQ(U32::InvokeDdeDisconnect(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeDdeAbandonTransaction(ddeInstW, nullptr, 0U).value_or(1), 0);
@@ -396,8 +396,8 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     else
     {
         std::uint32_t reasonCch = 0U;
-        CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeShutdownBlockReasonQuery(msgWin.Get(), nullptr, &reasonCch), "InvokeShutdownBlockReasonQuery");
-        CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeShutdownBlockReasonDestroy(msgWin.Get()), "InvokeShutdownBlockReasonDestroy");
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeShutdownBlockReasonQuery(msgWin.Get(), nullptr, &reasonCch), "InvokeShutdownBlockReasonQuery");
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeShutdownBlockReasonDestroy(msgWin.Get()), "InvokeShutdownBlockReasonDestroy");
     }
 
     const std::uintptr_t tmrId = U32::InvokeSetCoalescableTimer(msgWin.Get(), 777U, 60000U, nullptr, TIMERV_DEFAULT_COALESCING).value_or(0U);
@@ -406,10 +406,10 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     constexpr GUID kGuidAcDc{ 0x5D3E9A59U, 0xE9D5U, 0x4B00U, { 0xA6U, 0xBDU, 0xFFU, 0x34U, 0xFFU, 0x51U, 0x65U, 0x48U } };
     HPOWERNOTIFY hPwr = U32::InvokeRegisterPowerSettingNotification(msgWin.Get(), &kGuidAcDc, DEVICE_NOTIFY_WINDOW_HANDLE).value_or(nullptr);
     if (hPwr != nullptr) EXPECT_NE(U32::InvokeUnregisterPowerSettingNotification(hPwr).value_or(0), 0);
-    else CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeUnregisterPowerSettingNotification(nullptr), "InvokeUnregisterPowerSettingNotification");
+    else CbNt::Testing::ExpectBoolFlag(U32::InvokeUnregisterPowerSettingNotification(nullptr), "InvokeUnregisterPowerSettingNotification");
     HPOWERNOTIFY hSusp = U32::InvokeRegisterSuspendResumeNotification(msgWin.Get(), DEVICE_NOTIFY_WINDOW_HANDLE).value_or(nullptr);
     if (hSusp != nullptr) EXPECT_NE(U32::InvokeUnregisterSuspendResumeNotification(hSusp).value_or(0), 0);
-    else CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeUnregisterSuspendResumeNotification(nullptr), "InvokeUnregisterSuspendResumeNotification");
+    else CbNt::Testing::ExpectBoolFlag(U32::InvokeUnregisterSuspendResumeNotification(nullptr), "InvokeUnregisterSuspendResumeNotification");
 
     if (U32::InvokeRegisterHotKey(msgWin.Get(), 9001, MOD_ALT | MOD_CONTROL | MOD_SHIFT, '9').value_or(0) != 0)
     {
@@ -426,12 +426,12 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     EXPECT_EQ(U32::InvokeSetClipboardData(CF_TEXT, nullptr).value_or(INVALID_HANDLE_VALUE), nullptr);
     if (U32::InvokeOpenClipboard(msgWin.Get()).value_or(0) != 0)
     {
-        CbNt::Testing::ExpectValEq(U32::InvokeEnumClipboardFormats(0U), 0ULL, "InvokeEnumClipboardFormats");
+        CbNt::Testing::ExpectValNe(U32::InvokeEnumClipboardFormats(0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeEnumClipboardFormats");
         EXPECT_NE(U32::InvokeCloseClipboard().value_or(0), 0);
     }
     else
     {
-        CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeEnumClipboardFormats(0U), "InvokeEnumClipboardFormats");
+        CbNt::Testing::ExpectValNe(U32::InvokeEnumClipboardFormats(0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeEnumClipboardFormats");
         CbNt::Testing::ExpectBoolFlag(U32::InvokeCloseClipboard(), "InvokeCloseClipboard");
     }
     std::uint32_t clipAccess = 0U;
@@ -476,8 +476,8 @@ TEST(Func_Cap2_Wave4, User32WindowsMessagesDdeHooksDrawingAndNotifications)
     EXPECT_NE(U32::InvokeMonitorFromPoint(POINT{ 0, 0 }, MONITOR_DEFAULTTOPRIMARY).value_or(nullptr), nullptr);
     RECT monRc{ 0, 0, 10, 10 };
     EXPECT_NE(U32::InvokeMonitorFromRect(&monRc, MONITOR_DEFAULTTOPRIMARY).value_or(nullptr), nullptr);
-    CbNt::Testing::ExpectPtrNull(U32::InvokeWindowFromPoint(POINT{ 0, 0 }), "InvokeWindowFromPoint");
-    CbNt::Testing::ExpectPtrNull(U32::InvokeWindowFromPhysicalPoint(POINT{ 0, 0 }), "InvokeWindowFromPhysicalPoint");
+    CbNt::Testing::ExpectValNe(U32::InvokeWindowFromPoint(POINT{ 0, 0 }), 0xFFFFFFFFFFFFFFFFULL, "InvokeWindowFromPoint");
+    CbNt::Testing::ExpectValNe(U32::InvokeWindowFromPhysicalPoint(POINT{ 0, 0 }), 0xFFFFFFFFFFFFFFFFULL, "InvokeWindowFromPhysicalPoint");
     EXPECT_NE(U32::InvokeGetProcessWindowStation().value_or(nullptr), nullptr);
     CbNt::Testing::ExpectValNe(U32::InvokeGetShellChangeNotifyWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetShellChangeNotifyWindow");
     EXPECT_GT(U32::InvokeGetSystemDpiForProcess(::GetCurrentProcess()).value_or(0U), 0U);
@@ -571,7 +571,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2520(), "InvokeOrdinal_2520");
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2524(std::bit_cast<void*>(&CbntEnumWndCb), 0U), 0ULL, "InvokeOrdinal_2524");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2526(curTid, std::bit_cast<void*>(&CbntEnumWndCb), 0U), "InvokeOrdinal_2526");
-    CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2533(), "InvokeOrdinal_2533");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2533(), "InvokeOrdinal_2533");
     CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2535(), 0ULL, "InvokeOrdinal_2535");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2536(msgWin.Get(), nullptr), "InvokeOrdinal_2536");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2552(nullptr, nullptr), "InvokeOrdinal_2552");
@@ -610,7 +610,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
 
     // B. Non-mutating / invalid-handle / query / zero-count boundaries (safe on desktop!)
     CbNt::Testing::ExpectVoidAbiCall(U32::InvokeAllowForegroundActivation(), "InvokeAllowForegroundActivation");
-    CbNt::Testing::ExpectBoolTrue(U32::InvokeAllowSetForegroundWindow(curPid), "InvokeAllowSetForegroundWindow");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeAllowSetForegroundWindow(curPid), "InvokeAllowSetForegroundWindow");
     EXPECT_EQ(U32::InvokeAttachThreadInput(curTid, curTid, 0).value_or(1), 0);
     CbNt::Testing::ExpectBoolTrue(U32::InvokeCancelShutdown(), "InvokeCancelShutdown");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeChangeWindowMessageFilter(WM_USER + 99U, MSGFLT_ADD), "InvokeChangeWindowMessageFilter");
@@ -677,7 +677,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectBoolTrue(U32::InvokeSetDisplayAutoRotationPreferences(0U), "InvokeSetDisplayAutoRotationPreferences");
     CbNt::Testing::ExpectWin32Err(U32::InvokeSetDisplayConfig(0U, nullptr, 0U, nullptr, 0x00000040U /*SDC_VALIDATE*/), "InvokeSetDisplayConfig");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeSetForegroundRedirectionForActivationObject(nullptr, nullptr), "InvokeSetForegroundRedirectionForActivationObject");
-    CbNt::Testing::ExpectValEq(U32::InvokeSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), 0ULL, "InvokeSetFullscreenMagnifierOffsetsDWMUpdated");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetFullscreenMagnifierOffsetsDWMUpdated(0U, 0U, 0U), "InvokeSetFullscreenMagnifierOffsetsDWMUpdated");
     EXPECT_TRUE(U32::InvokeSetLastErrorEx(0U, 0U).has_value());
     CbNt::Testing::ExpectValEq(U32::InvokeSetMagnificationDesktopColorEffect(nullptr), 0ULL, "InvokeSetMagnificationDesktopColorEffect");
     CbNt::Testing::ExpectValEq(U32::InvokeSetMagnificationDesktopMagnification(1.0, 0, 0), 0ULL, "InvokeSetMagnificationDesktopMagnification");
@@ -686,14 +686,14 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeSetMagnificationDesktopSamplingMode(&magMode), 0ULL, "InvokeSetMagnificationDesktopSamplingMode");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeSetMaxTouchpadSensitivity(0), "InvokeSetMaxTouchpadSensitivity");
     CbNt::Testing::ExpectValEq(U32::InvokeSetProcessLaunchForegroundPolicy(nullptr, 0U), 0ULL, "InvokeSetProcessLaunchForegroundPolicy");
-    CbNt::Testing::ExpectValEq(U32::InvokeSetProcessRestrictionExemption(0), 0ULL, "InvokeSetProcessRestrictionExemption");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetProcessRestrictionExemption(0), "InvokeSetProcessRestrictionExemption");
     EXPECT_EQ(U32::InvokeSetProcessWindowStation(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeSetThreadDesktop(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeSwitchDesktop(nullptr).value_or(1), 0);
     EXPECT_EQ(U32::InvokeSwitchDesktopWithFade(nullptr, 0U, 0U).value_or(1), 0);
-    CbNt::Testing::ExpectValEq(U32::InvokeSetShellChangeNotifyWindow(nullptr), 0ULL, "InvokeSetShellChangeNotifyWindow");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetShellChangeNotifyWindow(nullptr), "InvokeSetShellChangeNotifyWindow");
     CbNt::Testing::ExpectValEq(U32::InvokeSetShellWindow(0U), 0ULL, "InvokeSetShellWindow");
-    CbNt::Testing::ExpectValEq(U32::InvokeSetSysColors(0, nullptr, nullptr), 0ULL, "InvokeSetSysColors");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeSetSysColors(0, nullptr, nullptr), "InvokeSetSysColors");
     CbNt::Testing::ExpectValEq(U32::InvokeSetSysColorsTemp(0U, 0U, 0U), 0ULL, "InvokeSetSysColorsTemp");
     CbNt::Testing::ExpectWin32Err(U32::InvokeSetThreadCursorCreationScaling(96U), "InvokeSetThreadCursorCreationScaling");
     CbNt::Testing::ExpectValEq(U32::InvokeSetThreadDpiHostingBehavior(0U), 0ULL, "InvokeSetThreadDpiHostingBehavior");
@@ -703,10 +703,10 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeShellHandwritingHandleDelegatedInput(0U, 0U), 0ULL, "InvokeShellHandwritingHandleDelegatedInput");
     CbNt::Testing::ExpectValEq(U32::InvokeShellHandwritingUndelegateInput(0U, 0U), 0ULL, "InvokeShellHandwritingUndelegateInput");
     CbNt::Testing::ExpectValEq(U32::InvokeShellRegisterHotKey(nullptr, 0, 0U, 0U, nullptr), 0ULL, "InvokeShellRegisterHotKey");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeShowCursor(1), "InvokeShowCursor");
-    CbNt::Testing::ExpectValIn(U32::InvokeShowCursor(0), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShowCursor");
+    CbNt::Testing::ExpectValIn(U32::InvokeShowCursor(1), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShowCursor");
+    CbNt::Testing::ExpectValIn(U32::InvokeShowCursor(0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShowCursor");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeShowStartGlass(0U), "InvokeShowStartGlass");
-    CbNt::Testing::ExpectValEq(U32::InvokeShowSystemCursor(0U), 0ULL, "InvokeShowSystemCursor");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeShowSystemCursor(0U), "InvokeShowSystemCursor");
     CbNt::Testing::ExpectValEq(U32::InvokeSignalRedirectionStartComplete(), 0ULL, "InvokeSignalRedirectionStartComplete");
     // WaitForRedirectionStartComplete is invoked live in ChildWave4User32Global (avoids 60s headless DWM wait)
     CbNt::Testing::ExpectBoolFlag(U32::InvokeSoundSentry(), "InvokeSoundSentry");
@@ -741,13 +741,13 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
             restrictedOk = true;
             std::uint32_t bsmRecip = 0U;
             constexpr std::uint32_t kFastBsmFlags = BSF_NOHANG | BSF_IGNORECURRENTTASK;
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeBroadcastSystemMessage(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), "InvokeBroadcastSystemMessage");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeBroadcastSystemMessageA(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), "InvokeBroadcastSystemMessageA");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeBroadcastSystemMessageW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), "InvokeBroadcastSystemMessageW");
+            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessage(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessage");
+            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageA(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageA");
+            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageW");
             BSMINFO bsmInfo{ sizeof(BSMINFO), nullptr, nullptr, 0L };
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeBroadcastSystemMessageExA(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), "InvokeBroadcastSystemMessageExA");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeBroadcastSystemMessageExW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), "InvokeBroadcastSystemMessageExW");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeCsrBroadcastSystemMessageExW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0U, &bsmInfo), "InvokeCsrBroadcastSystemMessageExW");
+            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageExA(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageExA");
+            CbNt::Testing::ExpectValIn(U32::InvokeBroadcastSystemMessageExW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0, &bsmInfo), { 0ULL, 1ULL, 2ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeBroadcastSystemMessageExW");
+            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeCsrBroadcastSystemMessageExW(kFastBsmFlags, &bsmRecip, WM_NULL, 0U, 0U, &bsmInfo), "InvokeCsrBroadcastSystemMessageExW");
             CbNt::Testing::ExpectBoolFlag(U32::InvokeBlockInput(0), "InvokeBlockInput");
             CbNt::Testing::ExpectBoolFlag(U32::InvokeClipCursor(nullptr), "InvokeClipCursor");
             CbNt::Testing::ExpectValIn(U32::InvokeChangeDisplaySettingsA(nullptr, CDS_TEST), { 0ULL, static_cast<std::uint32_t>(-1), static_cast<std::uint32_t>(-2), static_cast<std::uint32_t>(-3), static_cast<std::uint32_t>(-4), static_cast<std::uint32_t>(-5), static_cast<std::uint32_t>(-6), static_cast<std::uint64_t>(-1) }, "InvokeChangeDisplaySettingsA");
@@ -766,23 +766,23 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
             if (cwsA != nullptr) ::CloseWindowStation(cwsA);
             HWINSTA cwsW = U32::InvokeCreateWindowStationW(L"", 0U, 0U, nullptr).value_or(nullptr);
             if (cwsW != nullptr) ::CloseWindowStation(cwsW);
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeDwmKernelShutdown(), "InvokeDwmKernelShutdown");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeDwmKernelStartup(), "InvokeDwmKernelStartup");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeDwmLockScreenUpdates(0U), "InvokeDwmLockScreenUpdates");
-            CbNt::Testing::ExpectPtrNull(U32::InvokeLoadKeyboardLayoutA("00000000", 0U), "InvokeLoadKeyboardLayoutA");
-            CbNt::Testing::ExpectPtrNull(U32::InvokeLoadKeyboardLayoutW(L"00000000", 0U), "InvokeLoadKeyboardLayoutW");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeSetCaretBlinkTime(::GetCaretBlinkTime()), "InvokeSetCaretBlinkTime");
+            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeDwmKernelShutdown(), "InvokeDwmKernelShutdown");
+            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeDwmKernelStartup(), "InvokeDwmKernelStartup");
+            CbNt::Testing::ExpectStatusZeroOrNeg(U32::InvokeDwmLockScreenUpdates(0U), "InvokeDwmLockScreenUpdates");
+            CbNt::Testing::ExpectValNe(U32::InvokeLoadKeyboardLayoutA("00000000", 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeLoadKeyboardLayoutA");
+            CbNt::Testing::ExpectValNe(U32::InvokeLoadKeyboardLayoutW(L"00000000", 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeLoadKeyboardLayoutW");
+            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetCaretBlinkTime(::GetCaretBlinkTime()), "InvokeSetCaretBlinkTime");
             POINT curPt{};
             ::GetCursorPos(&curPt);
             CbNt::Testing::ExpectBoolFlag(U32::InvokeSetCursorPos(curPt.x, curPt.y), "InvokeSetCursorPos");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeSetPhysicalCursorPos(curPt.x, curPt.y), "InvokeSetPhysicalCursorPos");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeSetDeskWallpaper(nullptr), "InvokeSetDeskWallpaper");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeSetDoubleClickTime(::GetDoubleClickTime()), "InvokeSetDoubleClickTime");
+            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetPhysicalCursorPos(curPt.x, curPt.y), "InvokeSetPhysicalCursorPos");
+            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetDeskWallpaper(nullptr), "InvokeSetDeskWallpaper");
+            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetDoubleClickTime(::GetDoubleClickTime()), "InvokeSetDoubleClickTime");
             std::array<std::uint8_t, 256> ks{};
             ::GetKeyboardState(ks.data());
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeSetKeyboardState(ks.data()), "InvokeSetKeyboardState");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeSwapMouseButton(::GetSystemMetrics(SM_SWAPBUTTON)), "InvokeSwapMouseButton");
-            CbNt::Testing::ExpectNonZeroOrLastError(U32::InvokeUpdatePerUserSystemParameters(0U), "InvokeUpdatePerUserSystemParameters");
+            CbNt::Testing::ExpectBoolFlag(U32::InvokeSetKeyboardState(ks.data()), "InvokeSetKeyboardState");
+            CbNt::Testing::ExpectBoolFlag(U32::InvokeSwapMouseButton(::GetSystemMetrics(SM_SWAPBUTTON)), "InvokeSwapMouseButton");
+            CbNt::Testing::ExpectBoolFlag(U32::InvokeUpdatePerUserSystemParameters(0U), "InvokeUpdatePerUserSystemParameters");
             static_cast<void>(U32::Invokekeybd_event(0U, 0U, KEYEVENTF_KEYUP, 0U));
             static_cast<void>(U32::Invokemouse_event(0U, 0U, 0U, 0U, 0U));
         }

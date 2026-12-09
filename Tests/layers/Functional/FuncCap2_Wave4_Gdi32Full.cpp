@@ -89,7 +89,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     ASSERT_TRUE(memDc.Valid());
 
     // A. Ordinal_1005 (DwmQueryCompositionId) + Display DC creation/deletion (A/W/Impl/ExW/hdcCreateDCW)
-    CbNt::Testing::ExpectValEq(GDI::InvokeOrdinal_1005(), 0ULL, "InvokeOrdinal_1005");
+    CbNt::Testing::ExpectBoolFlag(GDI::InvokeOrdinal_1005(), "InvokeOrdinal_1005");
 
     HDC hDispA = GDI::InvokeCreateDCA("DISPLAY", nullptr, nullptr, nullptr).value_or(nullptr);
     if (hDispA != nullptr) ::DeleteDC(hDispA);

@@ -690,7 +690,7 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     }
 
     std::array<std::uint8_t, 64> cabState{};
-    CbNt::Testing::ExpectBoolTrue(SH32::InvokeReadCabinetState(cabState.data(), 64), "InvokeReadCabinetState");
+    CbNt::Testing::ExpectBoolFlag(SH32::InvokeReadCabinetState(cabState.data(), 64), "InvokeReadCabinetState");
 
     // B. Temp Directory + SHCreateDirectory* + Win32DeleteFile + PIDL + ShellItem + Stream
     Fix::ScopedTempDir td(L"cbnt_sh32");

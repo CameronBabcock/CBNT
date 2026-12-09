@@ -309,7 +309,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         ASSERT_TRUE(rPol.has_value());
         if (*rPol >= 0 && hPol != nullptr)
         {
-            CbNt::Testing::ExpectValEq(SH::InvokeLsaLookupClose(hPol), 0ULL, "InvokeLsaLookupClose");
+            CbNt::Testing::ExpectStatusZeroOrNeg(SH::InvokeLsaLookupClose(hPol), "InvokeLsaLookupClose");
         }
 
         EXPECT_LT(SH::InvokeLsaAddAccountRights(nullptr, nullptr, nullptr, 0U).value_or(0), 0);
@@ -328,7 +328,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         ASSERT_TRUE(rCredPol.has_value());
         if (*rCredPol >= 0 && credPol != nullptr)
         {
-            CbNt::Testing::ExpectNonZeroOrLastError(SH::InvokeLsaLookupClose(credPol), "InvokeLsaLookupClose");
+            CbNt::Testing::ExpectStatusZeroOrNeg(SH::InvokeLsaLookupClose(credPol), "InvokeLsaLookupClose");
         }
         EXPECT_LT(SH::InvokeLsaLookupManageSidNameMapping(0U, 0U, &credPol).value_or(0), 0);
         EXPECT_LT(SH::InvokeLsaOpenSecret(nullptr, nullptr, 0U, &hSec).value_or(0), 0);

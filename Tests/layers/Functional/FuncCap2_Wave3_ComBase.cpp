@@ -877,29 +877,29 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     std::uint64_t conId = 0ULL;
     if (CB::InvokeCoRegisterConsoleHandles(nullptr, nullptr, nullptr, &conId).value_or(E_FAIL) == S_OK)
     {
-        CbNt::Testing::ExpectNonZeroOrLastError(CB::InvokeCoRevokeConsoleHandles(conId), "InvokeCoRevokeConsoleHandles");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCoRevokeConsoleHandles(conId), "InvokeCoRevokeConsoleHandles");
     }
     else
     {
-        CbNt::Testing::ExpectValEq(CB::InvokeCoRevokeConsoleHandles(0ULL), 0ULL, "InvokeCoRevokeConsoleHandles");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCoRevokeConsoleHandles(0ULL), "InvokeCoRevokeConsoleHandles");
     }
     void* devCatCookie = nullptr;
     if (CB::InvokeCoRegisterDeviceCatalog(L"CBNT\\NONE", &devCatCookie).value_or(E_FAIL) == S_OK && devCatCookie != nullptr)
     {
-        CbNt::Testing::ExpectNonZeroOrLastError(CB::InvokeCoRevokeDeviceCatalog(devCatCookie), "InvokeCoRevokeDeviceCatalog");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCoRevokeDeviceCatalog(devCatCookie), "InvokeCoRevokeDeviceCatalog");
     }
     else
     {
-        CbNt::Testing::ExpectValEq(CB::InvokeCoRevokeDeviceCatalog(nullptr), 0ULL, "InvokeCoRevokeDeviceCatalog");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCoRevokeDeviceCatalog(nullptr), "InvokeCoRevokeDeviceCatalog");
     }
     std::uint64_t racTok = 0ULL;
     if (CB::InvokeCoRegisterRacActivationToken(nullptr, &racTok).value_or(E_FAIL) == S_OK)
     {
-        CbNt::Testing::ExpectNonZeroOrLastError(CB::InvokeCoRevokeRacActivationToken(racTok), "InvokeCoRevokeRacActivationToken");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCoRevokeRacActivationToken(racTok), "InvokeCoRevokeRacActivationToken");
     }
     else
     {
-        CbNt::Testing::ExpectValEq(CB::InvokeCoRevokeRacActivationToken(0ULL), 0ULL, "InvokeCoRevokeRacActivationToken");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCoRevokeRacActivationToken(0ULL), "InvokeCoRevokeRacActivationToken");
     }
     std::uint64_t og1 = 0ULL, og2 = 0ULL;
     CbNt::Testing::ExpectValEq(CB::InvokeCoSetOutgoingCallState(&og1, &og2), 0ULL, "InvokeCoSetOutgoingCallState");

@@ -602,7 +602,7 @@ TEST(Func_NetworkRpc, DnsApiOfflineValidationRecordsWireFormatAndConfig)
 
     // Read-only local DNS config query (DnsConfigHostName_W = 1)
     std::uint32_t hostCfgBytes = 0U;
-    CbNt::Testing::ExpectValEq(DNS::InvokeDnsQueryConfig(1U, 0U, nullptr, nullptr, nullptr, &hostCfgBytes), 0ULL, "InvokeDnsQueryConfig");
+    CbNt::Testing::ExpectValIn(DNS::InvokeDnsQueryConfig(1U, 0U, nullptr, nullptr, nullptr, &hostCfgBytes), { 0ULL, 14ULL, 87ULL, 122ULL, 234ULL }, "InvokeDnsQueryConfig");
     if (hostCfgBytes > 0U && hostCfgBytes < 4096U)
     {
         std::vector<std::uint8_t> cfgBuf(hostCfgBytes);

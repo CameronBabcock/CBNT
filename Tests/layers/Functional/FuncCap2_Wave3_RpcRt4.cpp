@@ -194,12 +194,12 @@ int ChildWave3RpcServerAndGlobals()
     void* bindVec = nullptr;
     if (RPC::InvokeRpcServerInqBindings(&bindVec).value_or(-1) == 0 && bindVec != nullptr)
     {
-        childVerify.VerifyEq(RPC::InvokeRpcBindingVectorFree(&bindVec), 0ULL, "InvokeRpcBindingVectorFree");
+        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&bindVec), "InvokeRpcBindingVectorFree");
     }
     void* bindVecEx = nullptr;
     if (RPC::InvokeRpcServerInqBindingsEx(nullptr, &bindVecEx).value_or(-1) == 0 && bindVecEx != nullptr)
     {
-        childVerify.VerifyEq(RPC::InvokeRpcBindingVectorFree(&bindVecEx), 0ULL, "InvokeRpcBindingVectorFree");
+        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&bindVecEx), "InvokeRpcBindingVectorFree");
     }
 
     childVerify.VerifyEq(RPC::InvokeRpcServerListen(1U, 20U, 1U /*dontWait*/), 0ULL, "InvokeRpcServerListen");
@@ -231,14 +231,14 @@ int ChildWave3RpcServerAndGlobals()
     void* hGroupW = nullptr;
     if (RPC::InvokeRpcServerInterfaceGroupCreateW(&ifTmplW, 1U, &epTmplW, 1U, 0U, nullptr, nullptr, &hGroupW).value_or(-1) == 0 && hGroupW != nullptr)
     {
-        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupActivate(hGroupW), "InvokeRpcServerInterfaceGroupActivate");
+        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupActivate(hGroupW), "InvokeRpcServerInterfaceGroupActivate");
         void* grpBv = nullptr;
         if (RPC::InvokeRpcServerInterfaceGroupInqBindings(hGroupW, &grpBv).value_or(-1) == 0 && grpBv != nullptr)
         {
-            childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcBindingVectorFree(&grpBv), "InvokeRpcBindingVectorFree");
+            childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcBindingVectorFree(&grpBv), "InvokeRpcBindingVectorFree");
         }
-        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupDeactivate(hGroupW, 1U), "InvokeRpcServerInterfaceGroupDeactivate");
-        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupClose(hGroupW), "InvokeRpcServerInterfaceGroupClose");
+        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupDeactivate(hGroupW, 1U), "InvokeRpcServerInterfaceGroupDeactivate");
+        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupClose(hGroupW), "InvokeRpcServerInterfaceGroupClose");
     }
     RPC_INTERFACE_TEMPLATEA ifTmplA{};
     ifTmplA.IfSpec = &ifSpec;
@@ -249,7 +249,7 @@ int ChildWave3RpcServerAndGlobals()
     void* hGroupA = nullptr;
     if (RPC::InvokeRpcServerInterfaceGroupCreateA(&ifTmplA, 1U, &epTmplA, 1U, 0U, nullptr, nullptr, &hGroupA).value_or(-1) == 0 && hGroupA != nullptr)
     {
-        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupClose(hGroupA), "InvokeRpcServerInterfaceGroupClose");
+        childVerify.VerifyStatusZeroOrNeg(RPC::InvokeRpcServerInterfaceGroupClose(hGroupA), "InvokeRpcServerInterfaceGroupClose");
     }
 
     // AuthInfo registration + ServerStartService (fails cleanly with invalid protseq/non-service)

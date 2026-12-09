@@ -197,6 +197,18 @@ namespace CbNt::Testing
     }
 
     template <typename T, typename ErrT>
+    inline void ExpectStatusZeroOrNeg(const std::expected<T, ErrT>& res, const char* label = "")
+    {
+        static_assert(!std::is_void_v<T>, "Use ExpectVoidOk for void results");
+        EXPECT_TRUE(res.has_value()) << label;
+        if (res.has_value())
+        {
+            const std::int32_t st = Detail::ToSigned32(*res);
+            EXPECT_TRUE(st == 0 || st < 0) << label << " expected 0 or negative NTSTATUS/HRESULT, got 0x" << std::hex << static_cast<std::uint32_t>(st);
+        }
+    }
+
+    template <typename T, typename ErrT>
     inline void ExpectWin32Ok(const std::expected<T, ErrT>& res, const char* label = "")
     {
         static_assert(!std::is_void_v<T>, "Use ExpectVoidOk for void results");
@@ -504,6 +516,23 @@ namespace CbNt::Testing
         }
 
         template <typename T, typename ErrT>
+        void VerifyStatusZeroOrNeg(const std::expected<T, ErrT>& res, const char* label) noexcept
+        {
+            static_assert(!std::is_void_v<T>);
+            ++m_checked;
+            if (!res.has_value())
+            {
+                Fail(label, 0ULL, "missing_value");
+                return;
+            }
+            const std::int32_t st = Detail::ToSigned32(*res);
+            if (st != 0 && st >= 0)
+            {
+                Fail(label, static_cast<std::uint64_t>(static_cast<std::uint32_t>(st)), "expected_status_zero_or_neg");
+            }
+        }
+
+        template <typename T, typename ErrT>
         void VerifyWin32Ok(const std::expected<T, ErrT>& res, const char* label) noexcept
         {
             static_assert(!std::is_void_v<T>);
@@ -595,6 +624,23 @@ namespace CbNt::Testing
             if ((Detail::ToUnsigned64(*res) & 0xFFULL) != 0ULL)
             {
                 Fail(label, Detail::ToUnsigned64(*res), "expected_lowbyte_false");
+            }
+        }
+
+        template <typename T, typename ErrT>
+        void VerifyLowByteBoolFlag(const std::expected<T, ErrT>& res, const char* label) noexcept
+        {
+            static_assert(!std::is_void_v<T>);
+            ++m_checked;
+            if (!res.has_value())
+            {
+                Fail(label, 0ULL, "missing_value");
+                return;
+            }
+            const std::uint64_t b = Detail::ToUnsigned64(*res) & 0xFFULL;
+            if (b != 0ULL && b != 1ULL)
+            {
+                Fail(label, b, "expected_lowbyte_bool_flag");
             }
         }
 

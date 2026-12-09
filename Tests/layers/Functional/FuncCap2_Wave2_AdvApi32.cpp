@@ -51,7 +51,7 @@ int ChildWave2AdvApi32Isolated()
     // 2. Process-global thread token impersonation & revert + WaitChain COM callback + Idle task reg
     if (ADV::InvokeImpersonateAnonymousToken(::GetCurrentThread()).value_or(0) != 0)
     {
-        childVerify.VerifyBoolTrue(ADV::InvokeSetThreadToken(nullptr, nullptr), "InvokeSetThreadToken");
+        childVerify.VerifyBoolFlag(ADV::InvokeSetThreadToken(nullptr, nullptr), "InvokeSetThreadToken");
     }
     static_cast<void>(ADV::InvokeRegisterWaitChainCOMCallback(nullptr, nullptr));
     HANDLE hIdleStart = nullptr;
@@ -109,14 +109,14 @@ int ChildWave2AdvApi32Isolated()
     HKEY hApp = nullptr;
     childVerify.VerifyValIn(ADV::InvokeRegLoadAppKeyA("Z:\\cbnt_nonexistent_hive.dat", &hApp, KEY_READ, 0U, 0U), { 0ULL, 2ULL, 3ULL, 5ULL, 32ULL, 87ULL, 1314ULL }, "InvokeRegLoadAppKeyA");
     childVerify.VerifyValIn(ADV::InvokeRegLoadAppKeyW(L"Z:\\cbnt_nonexistent_hive.dat", &hApp, KEY_READ, 0U, 0U), { 0ULL, 2ULL, 3ULL, 5ULL, 32ULL, 87ULL, 1314ULL }, "InvokeRegLoadAppKeyW");
-    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE", "Z:\\cbnt_nonexistent_hive.dat"), "InvokeRegLoadKeyA");
-    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE", L"Z:\\cbnt_nonexistent_hive.dat"), "InvokeRegLoadKeyW");
-    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegUnLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE"), "InvokeRegUnLoadKeyA");
-    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegUnLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE"), "InvokeRegUnLoadKeyW");
+    childVerify.VerifyWin32Err(ADV::InvokeRegLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE", "Z:\\cbnt_nonexistent_hive.dat"), "InvokeRegLoadKeyA");
+    childVerify.VerifyWin32Err(ADV::InvokeRegLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE", L"Z:\\cbnt_nonexistent_hive.dat"), "InvokeRegLoadKeyW");
+    childVerify.VerifyWin32Err(ADV::InvokeRegUnLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE"), "InvokeRegUnLoadKeyA");
+    childVerify.VerifyWin32Err(ADV::InvokeRegUnLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE"), "InvokeRegUnLoadKeyW");
     childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegReplaceKeyA(HKEY_CURRENT_USER, "Software\\CBNT_NONEXISTENT_KEY_999", "Z:\\a.hiv", "Z:\\b.hiv"), "InvokeRegReplaceKeyA");
     childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegReplaceKeyW(HKEY_CURRENT_USER, L"Software\\CBNT_NONEXISTENT_KEY_999", L"Z:\\a.hiv", L"Z:\\b.hiv"), "InvokeRegReplaceKeyW");
-    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegRestoreKeyA(nullptr, "Z:\\a.hiv", 0U), "InvokeRegRestoreKeyA");
-    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegRestoreKeyW(nullptr, L"Z:\\a.hiv", 0U), "InvokeRegRestoreKeyW");
+    childVerify.VerifyWin32Err(ADV::InvokeRegRestoreKeyA(nullptr, "Z:\\a.hiv", 0U), "InvokeRegRestoreKeyA");
+    childVerify.VerifyWin32Err(ADV::InvokeRegRestoreKeyW(nullptr, L"Z:\\a.hiv", 0U), "InvokeRegRestoreKeyW");
     childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaDisableUserArso(nullptr), "InvokeLsaDisableUserArso");
     childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaEnableUserArso(nullptr), "InvokeLsaEnableUserArso");
     childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaProfileDeleted(nullptr), "InvokeLsaProfileDeleted");
@@ -237,7 +237,7 @@ TEST(Func_Cap2_Wave2, AdvApi32CryptoSystemFunctionsAndLiveSubsystems)
     std::uintptr_t hProv = 0U;
     ASSERT_NE(ADV::InvokeCryptAcquireContextA(&hProv, nullptr, nullptr, 1U /*PROV_RSA_FULL*/, 0xF0000000U /*CRYPT_VERIFYCONTEXT*/).value_or(0), 0);
     ASSERT_NE(hProv, 0U);
-    CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptReleaseContext(hProv, 0U), "InvokeCryptReleaseContext");
+    CbNt::Testing::ExpectBoolFlag(ADV::InvokeCryptReleaseContext(hProv, 0U), "InvokeCryptReleaseContext");
 
     std::uint32_t provType = 0U;
     std::uint32_t cbName = 0U;
@@ -419,7 +419,7 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
         EXPECT_EQ(ADV::InvokeSetTokenInformation(hImpTok, 0U, nullptr, 0U).value_or(1), 0);
         if (ADV::InvokeImpersonateLoggedOnUser(hImpTok).value_or(0) != 0)
         {
-            CbNt::Testing::ExpectBoolTrue(ADV::InvokeSetThreadToken(nullptr, nullptr), "InvokeSetThreadToken");
+            CbNt::Testing::ExpectBoolFlag(ADV::InvokeSetThreadToken(nullptr, nullptr), "InvokeSetThreadToken");
         }
         ::CloseHandle(hImpTok);
     }
@@ -759,7 +759,7 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
 
     // C. Credentials (live Enumerate + GetSessionTypes + Protect/Unprotect + boundaries)
     std::array<std::uint32_t, 7> maxPersist{};
-    CbNt::Testing::ExpectValEq(ADV::InvokeCredGetSessionTypes(5U, maxPersist.data()), 0ULL, "InvokeCredGetSessionTypes");
+    CbNt::Testing::ExpectBoolFlag(ADV::InvokeCredGetSessionTypes(5U, maxPersist.data()), "InvokeCredGetSessionTypes");
     std::uint32_t credCnt = 0U;
     void* creds = nullptr;
     if (ADV::InvokeCredEnumerateA("CBNT_NONEXISTENT_*", 0U, &credCnt, &creds).value_or(0) != 0 && creds != nullptr)

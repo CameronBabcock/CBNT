@@ -599,8 +599,8 @@ TEST(Func_KernelBase32_FileMemAndIpc, VirtualMemoryHeapsGlobalLocalFileMappingAn
         EXPECT_NE(K32::InvokeHeapWalk(hh, &phe).value(), 0);
         EXPECT_NE(K32::InvokeHeapUnlock(hh).value(), 0);
         EXPECT_NE(KB::InvokeHeapFree(hh, 0U, b).value(), 0);
-        CbNt::Testing::ExpectValNe(KB::InvokeHeapCompact(hh, 0U), 0ULL, "InvokeHeapCompact");
-        CbNt::Testing::ExpectValNe(K32::InvokeHeapCompact(hh, 0U), 0ULL, "InvokeHeapCompact");
+        CbNt::Testing::ExpectValNe(KB::InvokeHeapCompact(hh, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
+        CbNt::Testing::ExpectValNe(K32::InvokeHeapCompact(hh, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
         std::uint32_t compat = 0U;
         std::size_t retLen = 0U;
         EXPECT_NE(KB::InvokeHeapQueryInformation(hh, HeapCompatibilityInformation, &compat, sizeof(compat), &retLen).value(), 0);

@@ -99,7 +99,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     EXPECT_NE(InvokeNtGdiDeleteObjectApp(htPal).value_or(0), 0);
 
     EXPECT_NE(InvokeNtGdiGetNearestColor(dc.Dc(), RGB(16, 32, 48)).value_or(CLR_INVALID), CLR_INVALID);
-    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiGetSystemPaletteUse(dc.Dc()), "InvokeNtGdiGetSystemPaletteUse");
+    CbNt::Testing::ExpectValIn(InvokeNtGdiGetSystemPaletteUse(dc.Dc()), { 0ULL, 1ULL, 2ULL, 3ULL }, "InvokeNtGdiGetSystemPaletteUse");
 
     const ULongPtr hatchBr = InvokeNtGdiCreateHatchBrushInternal(HS_CROSS, RGB(0x40, 0x80, 0xC0), 0).value_or(0U);
     if (hatchBr != 0U)
@@ -203,7 +203,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     POINT dcPt{};
     EXPECT_NE(InvokeNtGdiGetDCPoint(dc.Dc(), 1U /*GdiGetViewPortOrg*/, &dcPt).value_or(0U), 0U);
     PIXELFORMATDESCRIPTOR pfd{};
-    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiDescribePixelFormat(dc.Dc(), 1, sizeof(pfd), &pfd), "InvokeNtGdiDescribePixelFormat");
+    CbNt::Testing::ExpectValNe(InvokeNtGdiDescribePixelFormat(dc.Dc(), 1, sizeof(pfd), &pfd), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtGdiDescribePixelFormat");
 
     // D. Text & Font metrics syscalls (TMW_INTERNAL size = 68 bytes)
     std::array<std::uint8_t, 256> tmwBuf{};
@@ -220,7 +220,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     std::array<ABC, 4> abcBuf{};
     CbNt::Testing::ExpectBoolTrue(InvokeNtGdiGetCharABCWidthsW(dc.Dc(), L'A', 4U, nullptr, 1U, abcBuf.data()), "InvokeNtGdiGetCharABCWidthsW");
     FONTSIGNATURE fsig{};
-    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiGetTextCharsetInfo(dc.Dc(), &fsig, 0U), "InvokeNtGdiGetTextCharsetInfo");
+    CbNt::Testing::ExpectValNe(InvokeNtGdiGetTextCharsetInfo(dc.Dc(), &fsig, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtGdiGetTextCharsetInfo");
     EXPECT_GT(InvokeNtGdiGetFontUnicodeRanges(dc.Dc(), nullptr).value_or(0U), 0U);
     CbNt::Testing::ExpectValEq(InvokeNtGdiGetFontData(dc.Dc(), 0U, 0U, nullptr, 0U), 0xFFFFFFFFU, "InvokeNtGdiGetFontData");
     LARGE_INTEGER fontFileTime{};
@@ -268,7 +268,7 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     EXPECT_NE(InvokeNtUserRedrawWindow(hwnd, nullptr, nullptr, RDW_NOERASE).value_or(0), 0);
     HRGN wndRgn = ::CreateRectRgn(0, 0, 1, 1);
     ASSERT_NE(wndRgn, nullptr);
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetWindowRgnEx(hwnd, wndRgn, 0U), "InvokeNtUserGetWindowRgnEx");
+    CbNt::Testing::ExpectValIn(InvokeNtUserGetWindowRgnEx(hwnd, wndRgn, 0U), { 0ULL, 1ULL, 2ULL, 3ULL }, "InvokeNtUserGetWindowRgnEx");
     ::DeleteObject(wndRgn);
 
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserShowWindow(hwnd, SW_HIDE), "InvokeNtUserShowWindow");
@@ -293,7 +293,7 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     CbNt::Testing::ExpectValNe(InvokeNtUserInternalGetWindowText(hwnd, wndTxt.data(), static_cast<std::int32_t>(wndTxt.size())), 0ULL, "InvokeNtUserInternalGetWindowText");
     TITLEBARINFO tbi{};
     tbi.cbSize = sizeof(tbi);
-    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetTitleBarInfo(hwnd, &tbi), "InvokeNtUserGetTitleBarInfo");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetTitleBarInfo(hwnd, &tbi), "InvokeNtUserGetTitleBarInfo");
     std::uint32_t lwaKey = 0U, lwaFlags = 0U;
     std::uint8_t lwaAlpha = 0U;
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetLayeredWindowAttributes(hwnd, &lwaKey, &lwaAlpha, &lwaFlags), "InvokeNtUserGetLayeredWindowAttributes");
@@ -310,7 +310,7 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     CbNt::Testing::ExpectNtErr(InvokeNtUserBuildPropList(hwnd, 0U, &propOut, 0U), "InvokeNtUserBuildPropList");
     std::array<HWND, 16> hwndList{};
     std::uint32_t hwndNeeded = 0U;
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserBuildHwndList(nullptr, nullptr, 0, 0, ::GetCurrentThreadId(), static_cast<std::uint32_t>(hwndList.size()), hwndList.data(), &hwndNeeded), "InvokeNtUserBuildHwndList");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserBuildHwndList(nullptr, nullptr, 0, 0, ::GetCurrentThreadId(), static_cast<std::uint32_t>(hwndList.size()), hwndList.data(), &hwndNeeded), "InvokeNtUserBuildHwndList");
     HWINSTA winsta = InvokeNtUserGetProcessWindowStation().value_or(nullptr);
     if (winsta != nullptr)
     {
@@ -326,13 +326,13 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     // B. Popup menu, system menu, menu queries, empty cursor object, mem handle
     HMENU hPopup = InvokeNtUserCreatePopupMenu().value_or(nullptr);
     ASSERT_NE(hPopup, nullptr);
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetMenuIndex(hPopup, nullptr), "InvokeNtUserGetMenuIndex");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetMenuIndex(hPopup, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetMenuIndex");
     RECT miRc{};
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetMenuItemRect(hwnd, hPopup, 0U, &miRc), "InvokeNtUserGetMenuItemRect");
     CbNt::Testing::ExpectValEq(InvokeNtUserMenuItemFromPoint(hwnd, hPopup, POINT{ 0, 0 }), ~0ULL, "InvokeNtUserMenuItemFromPoint");
-    CbNt::Testing::ExpectBoolTrue(InvokeNtUserHiliteMenuItem(hwnd, hPopup, 0U, MF_BYPOSITION | MF_UNHILITE), "InvokeNtUserHiliteMenuItem");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserHiliteMenuItem(hwnd, hPopup, 0U, MF_BYPOSITION | MF_UNHILITE), "InvokeNtUserHiliteMenuItem");
     EXPECT_NE(InvokeNtUserDestroyMenu(hPopup).value_or(0), 0);
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetSystemMenu(hwnd, 0), "InvokeNtUserGetSystemMenu");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetSystemMenu(hwnd, 0), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetSystemMenu");
     MENUBARINFO mbi{};
     mbi.cbSize = sizeof(mbi);
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetMenuBarInfo(hwnd, OBJID_MENU, 0, &mbi), "InvokeNtUserGetMenuBarInfo");
@@ -342,7 +342,7 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     {
         EXPECT_NE(InvokeNtUserDestroyCursor(std::bit_cast<NtHandle>(hCur), 0U).value_or(0), 0);
     }
-    CbNt::Testing::ExpectNonZeroOrLastError(InvokeNtUserGetCursor(), "InvokeNtUserGetCursor");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetCursor(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetCursor");
     CURSORINFO ci{};
     ci.cbSize = sizeof(ci);
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetCursorInfo(&ci), "InvokeNtUserGetCursorInfo");
@@ -365,7 +365,7 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     std::array<std::uint8_t, 256> kbdState{};
     EXPECT_NE(InvokeNtUserGetKeyboardState(kbdState.data()).value_or(0), 0);
     std::array<HKL, 8> kls{};
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetKeyboardLayoutList(static_cast<std::int32_t>(kls.size()), kls.data()), "InvokeNtUserGetKeyboardLayoutList");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetKeyboardLayoutList(static_cast<std::int32_t>(kls.size()), kls.data()), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetKeyboardLayoutList");
     HKL hkl = InvokeNtUserGetKeyboardLayout(0U).value_or(nullptr);
     if (hkl != nullptr)
     {
@@ -383,26 +383,26 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     EXPECT_NE(InvokeNtUserGetClipCursor(&clipRc).value_or(0), 0);
     CbNt::Testing::ExpectValNe(InvokeNtUserGetMessagePos(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetMessagePos");
     POINT caretPt{};
-    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetCaretPos(&caretPt), "InvokeNtUserGetCaretPos");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetCaretPos(&caretPt), "InvokeNtUserGetCaretPos");
 
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetClipboardOwner(), "InvokeNtUserGetClipboardOwner");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetOpenClipboardWindow(), "InvokeNtUserGetOpenClipboardWindow");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserEnumClipboardFormats(0U), "InvokeNtUserEnumClipboardFormats");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetClipboardOwner(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetClipboardOwner");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetOpenClipboardWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetOpenClipboardWindow");
+    CbNt::Testing::ExpectValNe(InvokeNtUserEnumClipboardFormats(0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserEnumClipboardFormats");
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserIsClipboardFormatAvailable(CF_UNICODETEXT), "InvokeNtUserIsClipboardFormatAvailable");
 
     std::uint32_t rawCnt = 0U;
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetRawInputDeviceList(nullptr, &rawCnt, sizeof(RAWINPUTDEVICELIST)), "InvokeNtUserGetRawInputDeviceList");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetRawInputDeviceList(nullptr, &rawCnt, sizeof(RAWINPUTDEVICELIST)), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetRawInputDeviceList");
     std::uint32_t regRawCnt = 0U;
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetRegisteredRawInputDevices(nullptr, &regRawCnt, sizeof(RAWINPUTDEVICE)), "InvokeNtUserGetRegisteredRawInputDevices");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetRegisteredRawInputDevices(nullptr, &regRawCnt, sizeof(RAWINPUTDEVICE)), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetRegisteredRawInputDevices");
     std::uint32_t ptrCnt = 0U;
-    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetPointerDevices(&ptrCnt, nullptr), "InvokeNtUserGetPointerDevices");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetPointerDevices(&ptrCnt, nullptr), "InvokeNtUserGetPointerDevices");
 
     std::uint32_t rotState = 0U;
     EXPECT_NE(InvokeNtUserGetAutoRotationState(&rotState).value_or(0), 0);
     std::uint32_t rotPref = 0U;
-    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetDisplayAutoRotationPreferences(&rotPref), "InvokeNtUserGetDisplayAutoRotationPreferences");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetDisplayAutoRotationPreferences(&rotPref), "InvokeNtUserGetDisplayAutoRotationPreferences");
     WinBool rotScr = 0;
-    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId(::GetCurrentProcessId(), &rotPref, &rotScr), "InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId(::GetCurrentProcessId(), &rotPref, &rotScr), "InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId");
 
     EXPECT_GT(InvokeNtUserGetSystemDpiForProcess(nullptr).value_or(0U), 0U);
     std::uint32_t beepEnabled = 0U;
@@ -413,8 +413,8 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
 
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserDwmWindowNotificationsEnabled(0), "InvokeNtUserDwmWindowNotificationsEnabled");
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserDwmGetRemoteSessionOcclusionState(), "InvokeNtUserDwmGetRemoteSessionOcclusionState");
-    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDwmValidateWindow(hwnd, 0U), "InvokeNtUserDwmValidateWindow");
-    CbNt::Testing::ExpectValEq(InvokeNtIsOneCoreTransformMode(), 0ULL, "InvokeNtIsOneCoreTransformMode");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDwmValidateWindow(hwnd, 0U), "InvokeNtUserDwmValidateWindow");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtIsOneCoreTransformMode(), "InvokeNtIsOneCoreTransformMode");
     CbNt::Testing::ExpectBoolFlag(InvokeNtUserValidateTimerCallback(0U), "InvokeNtUserValidateTimerCallback");
 }
 

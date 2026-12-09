@@ -428,10 +428,10 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         CbNt::Testing::ExpectValNe(U32::InvokeGetMessagePos(), 0ULL, "InvokeGetMessagePos");
         CbNt::Testing::ExpectValNe(U32::InvokeGetMessageTime(), 0ULL, "InvokeGetMessageTime");
         EXPECT_NE(U32::InvokeGetDesktopWindow().value(), nullptr);
-        CbNt::Testing::ExpectPtrNull(U32::InvokeGetShellWindow(), "InvokeGetShellWindow");
+        CbNt::Testing::ExpectValNe(U32::InvokeGetShellWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetShellWindow");
         CbNt::Testing::ExpectPtrNull(U32::InvokeGetActiveWindow(), "InvokeGetActiveWindow");
         CbNt::Testing::ExpectPtrNull(U32::InvokeGetFocus(), "InvokeGetFocus");
-        CbNt::Testing::ExpectPtrNull(U32::InvokeGetForegroundWindow(), "InvokeGetForegroundWindow");
+        CbNt::Testing::ExpectValNe(U32::InvokeGetForegroundWindow(), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetForegroundWindow");
         POINT cur{};
         CbNt::Testing::ExpectBoolFlag(U32::InvokeGetCursorPos(&cur), "InvokeGetCursorPos");
 

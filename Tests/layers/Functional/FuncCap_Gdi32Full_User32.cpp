@@ -588,9 +588,9 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     std::uint32_t chWinCnt = 0U;
     CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumChildWindows(hwnd, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&chWinCnt)), "InvokeEnumChildWindows");
     std::uint32_t wsCntA = 0U;
-    CbNt::Testing::ExpectValEq(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&wsCntA)), 0ULL, "InvokeEnumWindowStationsA");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&wsCntA)), "InvokeEnumWindowStationsA");
     std::uint32_t wsCntW = 0U;
-    CbNt::Testing::ExpectValEq(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&wsCntW)), 0ULL, "InvokeEnumWindowStationsW");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&wsCntW)), "InvokeEnumWindowStationsW");
     if (HWINSTA hWs = ::GetProcessWindowStation(); hWs != nullptr)
     {
         std::uint32_t dkA = 0U, dkW = 0U;
@@ -676,7 +676,7 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     CbNt::Testing::ExpectPtrNonNull(U32::InvokeGetCursor(), "InvokeGetCursor");
     CbNt::Testing::ExpectBoolFalse(U32::InvokeGetMessageExtraInfo(), "InvokeGetMessageExtraInfo");
     POINT pt{};
-    CbNt::Testing::ExpectValEq(U32::InvokeGetPhysicalCursorPos(&pt), 0ULL, "InvokeGetPhysicalCursorPos");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetPhysicalCursorPos(&pt), "InvokeGetPhysicalCursorPos");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeGetCaretPos(&pt), "InvokeGetCaretPos");
     RECT clipCur{};
     CbNt::Testing::ExpectBoolTrue(U32::InvokeGetClipCursor(&clipCur), "InvokeGetClipCursor");

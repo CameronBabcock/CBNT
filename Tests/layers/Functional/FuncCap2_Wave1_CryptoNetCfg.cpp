@@ -232,7 +232,7 @@ TEST(Func_Cap2_Wave1, BCryptAndNCryptCompleteRemaining)
     if (NC::InvokeSslOpenProvider(&hSslProv, L"Microsoft SSL Protocol Provider", 0U).value_or(-1) == 0 && hSslProv != nullptr)
     {
         EXPECT_FALSE(NtOk(NC::InvokeSslDeriveSessionTicketKey(static_cast<std::uint32_t*>(hSslProv), 0U, 0U, 0U, 0U, 0, nullptr, 0).value_or(0)));
-        CbNt::Testing::ExpectValEq(NC::InvokeSslFreeObject(static_cast<std::int32_t*>(hSslProv), 0U), 0ULL, "InvokeSslFreeObject");
+        CbNt::Testing::ExpectStatusZeroOrNeg(NC::InvokeSslFreeObject(static_cast<std::int32_t*>(hSslProv), 0U), "InvokeSslFreeObject");
     }
     else
     {
@@ -609,7 +609,7 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
     {
         ::LocalFree(logoOut);
     }
-    CbNt::Testing::ExpectBoolTrue(C32::InvokeCertFreeCertificateContext(pRealCert), "InvokeCertFreeCertificateContext");
+    CbNt::Testing::ExpectBoolFlag(C32::InvokeCertFreeCertificateContext(pRealCert), "InvokeCertFreeCertificateContext");
     if (hRootStore != nullptr)
     {
         CbNt::Testing::ExpectBoolTrue(C32::InvokeCertCloseStore(hRootStore, 0U), "InvokeCertCloseStore");

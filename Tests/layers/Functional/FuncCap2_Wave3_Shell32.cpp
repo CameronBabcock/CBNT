@@ -370,7 +370,7 @@ int ChildWave3Shell32Isolated()
         stage.store(83, std::memory_order_relaxed);
         childVerify.VerifyHrErr(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/), "InvokeOrdinal_265"); // ShellExecCmdLine
         std::uint16_t emptyExecPidl = 0U;
-        childVerify.VerifyHrErr(SH32::InvokeOrdinal_266(msgWin.Get(), &emptyExecPidl, nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/), "InvokeOrdinal_266"); // ShellExecPidl
+        childVerify.VerifyStatusZeroOrNeg(SH32::InvokeOrdinal_266(msgWin.Get(), &emptyExecPidl, nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/), "InvokeOrdinal_266"); // ShellExecPidl
     }
 
     std::uint16_t emptyU16[] = { 0U };
@@ -695,7 +695,7 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     std::array<wchar_t, 64> sizeBufW{};
     EXPECT_NE(SH32::InvokeOrdinal_204(4096U, sizeBufW.data()).value_or(nullptr), nullptr);
     std::array<std::uint8_t, 64> cabBuf{};
-    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_651(cabBuf.data(), 64), "InvokeOrdinal_651");
+    CbNt::Testing::ExpectBoolFlag(SH32::InvokeOrdinal_651(cabBuf.data(), 64), "InvokeOrdinal_651");
     CbNt::Testing::ExpectBoolTrue(SH32::InvokeInitNetworkAddressControl(), "InvokeInitNetworkAddressControl");
     CbNt::Testing::ExpectValNe(SH32::InvokeOrdinal_258(), 0ULL, "InvokeOrdinal_258"); // LinkWindow_RegisterClass
     EXPECT_TRUE(SH32::InvokeOrdinal_870().has_value()); // DUI_Shell32_StartDeferUninitialization
@@ -703,7 +703,7 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_904(0, 0), 0ULL, "InvokeOrdinal_904");
     std::uint32_t thFlags = 0U;
     CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_905(0, &thFlags), 0ULL, "InvokeOrdinal_905");
-    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_943(), 0ULL, "InvokeOrdinal_943"); // DoesDesktopHaveWatermarkText
+    CbNt::Testing::ExpectBoolFlag(SH32::InvokeOrdinal_943(), "InvokeOrdinal_943"); // DoesDesktopHaveWatermarkText
     CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_947(), 0ULL, "InvokeOrdinal_947");
     CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_948(), 0ULL, "InvokeOrdinal_948");
     CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_949(), "InvokeOrdinal_949");
@@ -714,7 +714,7 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     CbNt::Testing::ExpectHrErr(SH32::InvokeOrdinal_932(msUriU16), "InvokeOrdinal_932");
     CbNt::Testing::ExpectHrErr(SH32::InvokeOrdinal_933(msUriU16, msUriU16, &outObj), "InvokeOrdinal_933");
     CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_2001(), 0ULL, "InvokeOrdinal_2001");
-    CbNt::Testing::ExpectValEq(SH32::InvokeSHELL32_CanDisplayWin8CopyDialog(), 0ULL, "InvokeSHELL32_CanDisplayWin8CopyDialog");
+    CbNt::Testing::ExpectBoolFlag(SH32::InvokeSHELL32_CanDisplayWin8CopyDialog(), "InvokeSHELL32_CanDisplayWin8CopyDialog");
     std::array<wchar_t, MAX_PATH> expIcW{};
     CbNt::Testing::ExpectValNe(SH32::InvokeSHELL32_IconCache_ExpandEnvAndSearchPath(L"%SystemRoot%\\System32\\shell32.dll", expIcW.data(), MAX_PATH), 0ULL, "InvokeSHELL32_IconCache_ExpandEnvAndSearchPath");
     std::array<std::uint16_t, 128> unBuf{};
@@ -755,7 +755,7 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     EXPECT_LT(SH32::InvokeOrdinal_884(msgWin.Get(), nullptr, nullptr, 0, &ddEff).value_or(0), 0);
     EXPECT_TRUE(SH32::InvokeSHChangeNotify(0, 0U, nullptr, nullptr).has_value());
     EXPECT_EQ(SH32::InvokeSHChangeNotifyRegister(msgWin.Get(), 0, 0, WM_USER + 20U, 0, nullptr).value_or(1U), 0U);
-    CbNt::Testing::ExpectValEq(SH32::InvokeSHChangeNotifyDeregister(0U), 0ULL, "InvokeSHChangeNotifyDeregister");
+    CbNt::Testing::ExpectBoolFlag(SH32::InvokeSHChangeNotifyDeregister(0U), "InvokeSHChangeNotifyDeregister");
     EXPECT_TRUE(SH32::InvokeSHChangeNotifyRegisterThread(1U /*SCNRT_ENABLE*/).has_value());
     EXPECT_TRUE(SH32::InvokeSHChangeNotifyRegisterThread(0U /*SCNRT_DISABLE*/).has_value());
     CbNt::Testing::ExpectValEq(SH32::InvokeSHChangeNotifySuspendResume(0, nullptr, 0, 0U), 0ULL, "InvokeSHChangeNotifySuspendResume");

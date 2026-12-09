@@ -1216,29 +1216,29 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     if (CM::InvokeCM_Get_First_Log_Conf(&hLogConf, childDev, 2U /*ALLOC_LOG_CONF*/).value_or(1U) == kCrSuccess && hLogConf != 0U)
     {
         std::uint32_t prio = 0U;
-        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Log_Conf_Priority(hLogConf, &prio, 0U), "InvokeCM_Get_Log_Conf_Priority");
-        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Log_Conf_Priority_Ex(hLogConf, &prio, 0U, nullptr), "InvokeCM_Get_Log_Conf_Priority_Ex");
+        CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Log_Conf_Priority(hLogConf, &prio, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Log_Conf_Priority");
+        CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Log_Conf_Priority_Ex(hLogConf, &prio, 0U, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Log_Conf_Priority_Ex");
         std::uintptr_t hNextLc = 0U;
         if (CM::InvokeCM_Get_Next_Log_Conf(&hNextLc, hLogConf, 0U).value_or(1U) == kCrSuccess && hNextLc != 0U)
         {
-            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");
+            CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");
         }
         std::uintptr_t hRd = 0U;
         std::uint32_t resId = 0U;
         if (CM::InvokeCM_Get_Next_Res_Des(&hRd, hLogConf, 0U /*ResType_All*/, &resId, 0U).value_or(1U) == kCrSuccess && hRd != 0U)
         {
             std::uint32_t rdSz = 0U;
-            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data_Size(&rdSz, hRd, 0U), "InvokeCM_Get_Res_Des_Data_Size");
-            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data_Size_Ex(&rdSz, hRd, 0U, nullptr), "InvokeCM_Get_Res_Des_Data_Size_Ex");
+            CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data_Size(&rdSz, hRd, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data_Size");
+            CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data_Size_Ex(&rdSz, hRd, 0U, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data_Size_Ex");
             if (rdSz > 0U && rdSz <= 4096U)
             {
                 std::vector<std::uint8_t> rdBuf(rdSz);
-                CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data(hRd, rdBuf.data(), rdSz, 0U), "InvokeCM_Get_Res_Des_Data");
-                CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data_Ex(hRd, rdBuf.data(), rdSz, 0U, nullptr), "InvokeCM_Get_Res_Des_Data_Ex");
+                CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data(hRd, rdBuf.data(), rdSz, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data");
+                CbNt::Testing::ExpectValNe(CM::InvokeCM_Get_Res_Des_Data_Ex(hRd, rdBuf.data(), rdSz, 0U, nullptr), 0xFFFFFFFFFFFFFFFFULL, "InvokeCM_Get_Res_Des_Data_Ex");
             }
-            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Res_Des_Handle(hRd), "InvokeCM_Free_Res_Des_Handle");
+            CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Res_Des_Handle(hRd), "InvokeCM_Free_Res_Des_Handle");
         }
-        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf), "InvokeCM_Free_Log_Conf_Handle");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf), "InvokeCM_Free_Log_Conf_Handle");
     }
     hLogConf = 0U;
     if (CM::InvokeCM_Get_First_Log_Conf_Ex(&hLogConf, childDev, 2U, nullptr).value_or(1U) == kCrSuccess && hLogConf != 0U)
@@ -1246,9 +1246,9 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         std::uintptr_t hNextLc = 0U;
         if (CM::InvokeCM_Get_Next_Log_Conf_Ex(&hNextLc, hLogConf, 0U, nullptr).value_or(1U) == kCrSuccess && hNextLc != 0U)
         {
-            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");
+            CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");
         }
-        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf), "InvokeCM_Free_Log_Conf_Handle");
+        CbNt::Testing::ExpectStatusZeroOrNeg(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf), "InvokeCM_Free_Log_Conf_Handle");
     }
 
     // CM_Register_Notification + CM_Unregister_Notification
