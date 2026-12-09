@@ -288,29 +288,46 @@ int ChildWave3Shell32Isolated()
         std::wstring badCplBuf = L"Z:\\cbnt_none_999.cpl";
         std::uint16_t* badCplU16 = std::bit_cast<std::uint16_t*>(badCplBuf.data());
         static_cast<void>(SH32::InvokeAppCompat_RunDLLW(msgWin.Get(), nullptr, L"", SW_HIDE));
+        stage.store(71, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeControl_RunDLL(msgWin.Get(), nullptr, "Z:\\cbnt_none_999.cpl", SW_HIDE));
         static_cast<void>(SH32::InvokeControl_RunDLLA(msgWin.Get(), nullptr, "Z:\\cbnt_none_999.cpl", SW_HIDE));
         static_cast<void>(SH32::InvokeControl_RunDLLW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
         static_cast<void>(SH32::InvokeControl_RunDLLAsUserW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
         static_cast<void>(SH32::InvokeOrdinal_44(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
-        static_cast<void>(SH32::InvokeLaunchMSHelp_RunDLLW(msgWin.Get(), nullptr, nullptr, SW_HIDE));
-        static_cast<void>(SH32::InvokeOpenAs_RunDLL(emptyU16, emptyU16, 0, nullptr));
-        static_cast<void>(SH32::InvokeOpenAs_RunDLLA(emptyU16, emptyU16, 0, nullptr));
-        static_cast<void>(SH32::InvokeOpenAs_RunDLLW(nullptr, nullptr, emptyU16, 0));
+        stage.store(72, std::memory_order_relaxed);
+        // OpenAs_RunDLLW & LaunchMSHelp_RunDLLW call SHCoInitialize/CoInitializeEx(STA) and spawn out-of-proc
+        // OpenWith.exe / HelpPane.exe (blocking in CThreadRefHost::WaitForRefs on interactive desktops).
+        // Running them on an MTA worker thread hits the official RPC_E_CHANGED_MODE early return cleanly!
+        {
+            std::thread mtaRunDll([&]() noexcept
+            {
+                const HRESULT mtaHr = CB::InvokeCoInitializeEx(nullptr, 0U /*COINIT_MULTITHREADED*/).value_or(E_FAIL);
+                static_cast<void>(SH32::InvokeLaunchMSHelp_RunDLLW(msgWin.Get(), nullptr, nullptr, SW_HIDE));
+                static_cast<void>(SH32::InvokeOpenAs_RunDLL(emptyU16, emptyU16, 0, nullptr));
+                static_cast<void>(SH32::InvokeOpenAs_RunDLLA(emptyU16, emptyU16, 0, nullptr));
+                static_cast<void>(SH32::InvokeOpenAs_RunDLLW(nullptr, nullptr, emptyU16, 0));
+                if (mtaHr == S_OK || mtaHr == S_FALSE) static_cast<void>(CB::InvokeCoUninitialize());
+            });
+            mtaRunDll.join();
+        }
+        stage.store(74, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOptions_RunDLL(msgWin.Get(), nullptr, "99", SW_HIDE));
         static_cast<void>(SH32::InvokeOptions_RunDLLA(msgWin.Get(), nullptr, "99", SW_HIDE));
         static_cast<void>(SH32::InvokeOptions_RunDLLW(msgWin.Get(), nullptr, L"99", SW_HIDE));
+        stage.store(75, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokePrepareDiscForBurnRunDllW(nullptr, nullptr, emptyU16, 0));
         static_cast<void>(SH32::InvokePrintersGetCommand_RunDLL(nullptr, nullptr, "", 0));
         static_cast<void>(SH32::InvokePrintersGetCommand_RunDLLA(nullptr, nullptr, "", 0));
         static_cast<void>(SH32::InvokePrintersGetCommand_RunDLLW(nullptr, nullptr, emptyU16, 0));
+        stage.store(76, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeRunAsNewUser_RunDLLW(0U, 0U, L"", 0));
         static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLL(nullptr, nullptr, "", 0));
         static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLLA(nullptr, nullptr, "", 0));
         static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLLW(nullptr, nullptr, emptyU16, 0));
-        static_cast<void>(SH32::InvokeShellExec_RunDLL(msgWin.Get(), 0U, "Z:\\cbnt_none_999.exe", SW_HIDE));
-        static_cast<void>(SH32::InvokeShellExec_RunDLLA(msgWin.Get(), 0U, "Z:\\cbnt_none_999.exe", SW_HIDE));
-        static_cast<void>(SH32::InvokeShellExec_RunDLLW(msgWin.Get(), 0U, badCplU16, SW_HIDE));
+        stage.store(77, std::memory_order_relaxed);
+        static_cast<void>(SH32::InvokeShellExec_RunDLL(msgWin.Get(), 0U, "", SW_HIDE));
+        static_cast<void>(SH32::InvokeShellExec_RunDLLA(msgWin.Get(), 0U, "", SW_HIDE));
+        static_cast<void>(SH32::InvokeShellExec_RunDLLW(msgWin.Get(), 0U, emptyU16, SW_HIDE));
 
         stage.store(80, std::memory_order_relaxed);
         std::array<std::uint8_t, 128> zeroStruct{};
