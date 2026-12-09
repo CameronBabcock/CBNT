@@ -6,8 +6,8 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 
 | Status | Verification Tier | Exports | Notes |
 | :---: | :--- | ---: | :--- |
-| `[x]` | **RAII Functional Round-Trip Verified (`Func_*`)** | **11,271** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, and all 176 retired stubs/tombstones |
-| `[x]` | **Child-Process Isolated (`--child-exec`)** | **1,579** | Isolated subprocess workers verifying exact exit code / signal / global state / failfast without polluting parent state |
+| `[x]` | **RAII Functional Round-Trip Verified (`Func_*`)** | **11,109** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, and all 176 retired stubs/tombstones |
+| `[x]` | **Child-Process Isolated (`--child-exec`)** | **1,741** | Isolated subprocess workers verifying exact exit code / signal / global state / failfast without polluting parent state |
 | `[x]` | **Enum Upper-Bound Drift Swept** | **69** *(69 enums)* | Live probes above cataloged `NtEnums.h` & Win32 SDK bounds emitting `enum_bound_alerts` |
 | `[x]` | **Live Multi-Mode Calibrated (`2-4` vectors)** | **4,402** | Cross-process 2-pass verified (`11,684` extra layer mode GTests + `7,304` native mode GTests) |
 | `[x]` | **Live Single-Mode Calibrated** | **1,191** | Deterministic return & `GetLastError()` / `NTSTATUS` contract verified live |
@@ -29,7 +29,7 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `ntdll.dll` | 2,523 | 1,338 | 99 | 775 | 270 | **2,482** | 41 |
 | `win32u.dll` | 1,555 | 555 | 7 | 869 | 113 | **1,544** | 11 |
-| `kernelbase.dll` | 2,037 | 1,024 | 215 | 630 | 161 | **2,030** | 7 |
+| `kernelbase.dll` | 2,037 | 862 | 377 | 630 | 161 | **2,030** | 7 |
 | `kernel32.dll` | 1,698 | 940 | 220 | 399 | 126 | **1,685** | 13 |
 | `user32.dll` | 1,211 | 588 | 42 | 511 | 53 | **1,194** | 17 |
 | `advapi32.dll` | 854 | 551 | 48 | 189 | 53 | **841** | 13 |

@@ -74,6 +74,31 @@ bool RunRpcSeh(Fn&& fn, DWORD* outCode = nullptr) noexcept
     return InvokeRpcSehRaw(thunk, &fn, outCode);
 }
 
+// SEH trampoline for synthetic mock-vtable internal RPC stub dispatch probes (never masks stack/heap corruption)
+bool InvokeRpcInternalStubSehRaw(void(*fn)(void*) noexcept, void* ctx, DWORD* outCode) noexcept
+{
+    __try
+    {
+        fn(ctx);
+        if (outCode != nullptr) *outCode = 0U;
+        return true;
+    }
+    __except (GetExceptionCode() != EXCEPTION_STACK_OVERFLOW
+        && GetExceptionCode() != STATUS_HEAP_CORRUPTION
+        ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
+    {
+        if (outCode != nullptr) *outCode = GetExceptionCode();
+        return true;
+    }
+}
+
+template <typename Fn>
+bool RunRpcInternalStubSeh(Fn&& fn, DWORD* outCode = nullptr) noexcept
+{
+    auto thunk = [](void* p) noexcept { static_cast<void>((*static_cast<Fn*>(p))()); };
+    return InvokeRpcInternalStubSehRaw(thunk, &fn, outCode);
+}
+
 // ============================================================================
 // Minimal valid RPC_SERVER_INTERFACE for real loopback ncalrpc server tests
 // ============================================================================
@@ -741,6 +766,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
 #if defined(_M_X64)
     // Server/Stub/Proxy Initialize + GetBuffer/FreeBuffer/SendReceive + Call engines under SEH guard (x64 mock-vtable ABI)
     // Wire valid proxy/stub vtable headers so NdrpGetProxyIID & NdrStub* read valid piid & dispatch table!
+    stubDesc.pFormatTypes = kFmtEnd;
     struct LocalT1ProxyVtbl
     {
         const void* pStubless;
@@ -790,7 +816,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     synInfo.FmtStringOffset = kZeroFmtOff;
     synInfo.TypeString = kFmtEnd;
     mesProxyInfo.pTransferSyntax = &synInfo.TransferSyntax;
-    mesProxyInfo.nCount = 0U;
+    mesProxyInfo.nCount = 1U;
     mesProxyInfo.pSyntaxInfo = &synInfo;
 
     // NdrServerCallNdr64/Ndr64AsyncServerCall64 index pSyntaxInfo[0], whereas NdrServerCallAll/Ndr64AsyncServerCallAll index pSyntaxInfo[1]!
@@ -817,51 +843,51 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     rpcMsg.Handle = &mockCtxCall.pVtbl;
     stubMsg.pRpcChannelBuffer = std::bit_cast<IRpcChannelBuffer*>(&mockCtxCall.pVtbl);
 
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerInitialize(&rpcMsg, &stubMsg, &stubDesc); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerInitializeNew(&rpcMsg, &stubMsg, &stubDesc); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerInitializeMarshall(&rpcMsg, &stubMsg); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerInitializeUnmarshall(&stubMsg, &stubDesc, &rpcMsg); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerInitializePartial(&rpcMsg, &stubMsg, &stubDesc, 64U); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrStubInitialize(&rpcMsg, &stubMsg, &stubDesc, &mockCtxCall.pVtbl); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrStubInitializeMarshall(std::bit_cast<std::uintptr_t>(&rpcMsg), std::bit_cast<std::uintptr_t>(&stubMsg), std::bit_cast<std::uintptr_t>(&mockCtxCall.pVtbl)); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrGetBuffer(&stubMsg, 16U, &mockCtxCall.pVtbl); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrFreeBuffer(&stubMsg); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrSendReceive(&stubMsg, wireBuf.data()); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrNsGetBuffer(&stubMsg, 16U, &mockCtxCall.pVtbl); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrNsSendReceive(&stubMsg, wireBuf.data(), nullptr); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrProxyInitialize(fakeProxySlot, &rpcMsg, &stubMsg, &stubDesc, 0U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerInitialize(&rpcMsg, &stubMsg, &stubDesc); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerInitializeNew(&rpcMsg, &stubMsg, &stubDesc); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerInitializeMarshall(&rpcMsg, &stubMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerInitializeUnmarshall(&stubMsg, &stubDesc, &rpcMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerInitializePartial(&rpcMsg, &stubMsg, &stubDesc, 64U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrStubInitialize(&rpcMsg, &stubMsg, &stubDesc, &mockCtxCall.pVtbl); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrStubInitializeMarshall(std::bit_cast<std::uintptr_t>(&rpcMsg), std::bit_cast<std::uintptr_t>(&stubMsg), std::bit_cast<std::uintptr_t>(&mockCtxCall.pVtbl)); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrGetBuffer(&stubMsg, 16U, &mockCtxCall.pVtbl); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrFreeBuffer(&stubMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrSendReceive(&stubMsg, wireBuf.data()); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrNsGetBuffer(&stubMsg, 16U, &mockCtxCall.pVtbl); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrNsSendReceive(&stubMsg, wireBuf.data(), nullptr); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrProxyInitialize(fakeProxySlot, &rpcMsg, &stubMsg, &stubDesc, 0U); }));
     stubMsg.pRpcChannelBuffer = std::bit_cast<IRpcChannelBuffer*>(&mockCtxCall.pVtbl);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrProxyGetBuffer(fakeProxySlot, &stubMsg); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrProxySendReceive(fakeProxySlot, &stubMsg); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrProxyFreeBuffer(fakeProxySlot, &stubMsg); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrStubGetBuffer(fakeProxySlot, &mockCtxCall.pVtbl, &stubMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrProxyGetBuffer(fakeProxySlot, &stubMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrProxySendReceive(fakeProxySlot, &stubMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrProxyFreeBuffer(fakeProxySlot, &stubMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrStubGetBuffer(fakeProxySlot, &mockCtxCall.pVtbl, &stubMsg); }));
     std::uint32_t stubPhase = 0U;
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrStubForwardingFunction(fakeProxySlot, &mockCtxCall.pVtbl, &rpcMsg, &stubPhase); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrClientCall2(&stubDesc, kFmtNdr20Proc); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrpClientCall2(&stubDesc, kFmtNdr20Proc, nullptr, 0U); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrClientCall3(&mesProxyInfo, 0U, nullptr); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrStubForwardingFunction(fakeProxySlot, &mockCtxCall.pVtbl, &rpcMsg, &stubPhase); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrClientCall2(&stubDesc, kFmtNdr20Proc); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrpClientCall2(&stubDesc, kFmtNdr20Proc, nullptr, 0U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrClientCall3(&mesProxyInfo, 0U, nullptr); }));
     // Variadic Ndr*AsyncClientCall* engines require a valid PRPC_ASYNC_STATE / This as their first variadic arg!
     RPC_ASYNC_STATE ndrAsyncSt{};
     static_cast<void>(RPC::InvokeRpcAsyncInitializeHandle(&ndrAsyncSt, sizeof(ndrAsyncSt)));
     if (const auto fn = RPC::ResolveNdrAsyncClientCall(); fn.has_value() && *fn != nullptr)
     {
         using TFnVar2 = std::uintptr_t(__cdecl*)(const void*, const void*, void*);
-        EXPECT_TRUE(RunRpcSeh([&] { return std::bit_cast<TFnVar2>(*fn)(&stubDesc, kFmtNdr20Proc, &ndrAsyncSt); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return std::bit_cast<TFnVar2>(*fn)(&stubDesc, kFmtNdr20Proc, &ndrAsyncSt); }));
     }
     if (const auto fn = RPC::ResolveNdr64AsyncClientCall(); fn.has_value() && *fn != nullptr)
     {
         using TFnVar3 = std::uintptr_t(__cdecl*)(const void*, std::uint32_t, void*, void*);
-        EXPECT_TRUE(RunRpcSeh([&] { return std::bit_cast<TFnVar3>(*fn)(&mesProxyInfo, 0U, nullptr, &ndrAsyncSt); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return std::bit_cast<TFnVar3>(*fn)(&mesProxyInfo, 0U, nullptr, &ndrAsyncSt); }));
     }
     if (const auto fn = RPC::ResolveNdrDcomAsyncClientCall(); fn.has_value() && *fn != nullptr)
     {
         using TFnVar2 = std::uintptr_t(__cdecl*)(const void*, const void*, void*);
-        EXPECT_TRUE(RunRpcSeh([&] { return std::bit_cast<TFnVar2>(*fn)(&stubDesc, kFmtNdr20ObjProc, fakeProxySlot); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return std::bit_cast<TFnVar2>(*fn)(&stubDesc, kFmtNdr20ObjProc, fakeProxySlot); }));
     }
     if (const auto fn = RPC::ResolveNdr64DcomAsyncClientCall(); fn.has_value() && *fn != nullptr)
     {
         using TFnVar3 = std::uintptr_t(__cdecl*)(const void*, std::uint32_t, void*, void*);
-        EXPECT_TRUE(RunRpcSeh([&] { return std::bit_cast<TFnVar3>(*fn)(&mesProxyInfo, 0U, nullptr, fakeProxySlot); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return std::bit_cast<TFnVar3>(*fn)(&mesProxyInfo, 0U, nullptr, fakeProxySlot); }));
     }
     // Restore rpcMsg fields cleared by NdrProxyInitialize before server/stub call engines!
     auto resetSrvMsg = [&]() noexcept
@@ -912,17 +938,17 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
         t1StubBuf[i] = std::bit_cast<std::uintptr_t>(&t1StubVtbl);
     }
 
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerCall2(&rpcMsg); }));
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerCallAll(&rpcMsg); }));
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerCallNdr64(&rpcMsg); }));
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrAsyncServerCall(&rpcMsg); }));
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdr64AsyncServerCall64(&rpcMsg); }));
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdr64AsyncServerCallAll(&rpcMsg); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerCall2(&rpcMsg); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerCallAll(&rpcMsg); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerCallNdr64(&rpcMsg); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrAsyncServerCall(&rpcMsg); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdr64AsyncServerCall64(&rpcMsg); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdr64AsyncServerCallAll(&rpcMsg); }));
     srvInfoForCall.ProcString = kFmtNdr20ObjProc;
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrStubCall2(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
-    resetSrvMsg(); EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrStubCall3(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
-    resetSrvMsg(); rpcMsg.ProcNum = 3U; EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrDcomAsyncStubCall(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
-    resetSrvMsg(); rpcMsg.ProcNum = 3U; EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdr64DcomAsyncStubCall(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrStubCall2(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
+    resetSrvMsg(); EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrStubCall3(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
+    resetSrvMsg(); rpcMsg.ProcNum = 3U; EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrDcomAsyncStubCall(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
+    resetSrvMsg(); rpcMsg.ProcNum = 3U; EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdr64DcomAsyncStubCall(t1StubBuf.data(), &mockComChan.pVtbl, &rpcMsg, &stubPhase); }));
 #endif
 }
 

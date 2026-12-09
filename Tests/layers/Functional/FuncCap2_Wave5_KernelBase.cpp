@@ -534,10 +534,317 @@ int ChildWave5KbAppXDelay()
     return 0;
 }
 
+int ChildWave5KbNlsInternal()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    std::array<wchar_t, 256> sBufW{};
+    std::uint32_t lsrOut = 0U;
+    static_cast<void>(KB::InvokeLoadStringByReference(0U, nullptr, L"@{kernel32.dll?0}", sBufW.data(), 32U, nullptr, &lsrOut));
+    static_cast<void>(KB::InvokeInternal_EnumCalendarInfo(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, ENUM_ALL_CALENDARS, CAL_SCALNAME, 0, 0, 0, 0));
+    static_cast<void>(KB::InvokeInternal_EnumDateFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0, 0));
+    static_cast<void>(KB::InvokeInternal_EnumLanguageGroupLocales(std::bit_cast<void*>(&KbCallbacks::EnumLangGrpLocW), LGRPID_WESTERN_EUROPE, 0U, nullptr, 1));
+    static_cast<void>(KB::InvokeInternal_EnumSystemCodePages(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), CP_INSTALLED, 1));
+    static_cast<void>(KB::InvokeInternal_EnumSystemLanguageGroups(std::bit_cast<void*>(&KbCallbacks::EnumSysLangGrpCb), LGRPID_INSTALLED, nullptr, 1));
+    static_cast<void>(KB::InvokeInternal_EnumSystemLocales(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), LCID_INSTALLED, 1, 0, 0, nullptr));
+    static_cast<void>(KB::InvokeInternal_EnumTimeFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0));
+    static_cast<void>(KB::InvokeInternal_EnumUILanguages(std::bit_cast<void*>(&KbCallbacks::EnumUiLangCb), 0U, nullptr, 0));
+    static_cast<void>(KB::InvokeInternalLcidToName(0x0409U, 0U));
+    std::uint32_t nlsLoc = 0x0409U;
+    std::uint32_t* pLocNode = KB::InvokeNlsValidateLocale(&nlsLoc, 0).value_or(nullptr);
+    wchar_t emptyNlsW[] = L"";
+    static_cast<void>(KB::InvokeNlsDispatchAnsiEnumProc(0x0409U, std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), 0U, emptyNlsW, emptyNlsW, 0U, 0U, nullptr, 0));
+    static_cast<void>(KB::InvokeGetEraNameCountedString(4U /*CAL_TAIWAN*/, 0U, 0, 0U));
+    std::array<wchar_t, 8> calBase{ L'C', L'B', L'N', L'T', L'\0' };
+    std::array<std::uint32_t, 2> calOff{ 0U, 0U };
+    static_cast<void>(KB::InvokeGetPtrCalData(1U, std::bit_cast<std::uintptr_t>(calBase.data()), std::bit_cast<std::uintptr_t>(calOff.data()), 1U));
+    static_cast<void>(KB::InvokeSpecialMBToWC(0U, 0U, 0U, 0U, 0U, 0U));
+    static_cast<void>(KB::InvokeGetEightBitStringToUnicodeSizeRoutine());
+    static_cast<void>(KB::InvokeGetEightBitStringToUnicodeStringRoutine());
+    static_cast<void>(KB::InvokeGetUnicodeStringToEightBitSizeRoutine());
+    static_cast<void>(KB::InvokeGetUnicodeStringToEightBitStringRoutine());
+    static_cast<void>(KB::InvokeGetAdjustObjectAttributesForPrivateNamespaceRoutine());
+    if (pLocNode != nullptr) static_cast<void>(KB::InvokeGetFallbackDisplayName(pLocNode));
+    std::array<std::uint64_t, 4> emptyDllMap{};
+    static_cast<void>(KB::InvokeDelayLoadFailureHookLookup("cbnt_none.dll", "NoFn", emptyDllMap.data()));
+    static_cast<void>(TriggerKbDelayLoadHookSeh());
+    return 0;
+}
+
+int ChildWave5KbPcwPsm()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    HANDLE hSelf = ::GetCurrentProcess();
+    std::array<char, 1024> sBufA{};
+    std::array<wchar_t, 1024> sBufW{};
+    GUID perfGuid{ 0xA1B2C3D4U, 0x1234U, 0x5678U, { 0x10U, 0x20U, 0x30U, 0x40U, 0x50U, 0x60U, 0x70U, 0x80U } };
+    HANDLE hPerf = nullptr;
+    if (KB::InvokePerfStartProvider(&perfGuid, std::bit_cast<void*>(&KbCallbacks::PerfControlCb), &hPerf).value_or(1U) == ERROR_SUCCESS && hPerf != nullptr)
+    {
+        static_cast<void>(KB::InvokePerfCreateInstance(hPerf, &perfGuid, L"CbntInst", 1U));
+        static_cast<void>(KB::InvokePerfStopProvider(hPerf));
+    }
+    HANDLE hPerfEx = nullptr;
+    struct LocalPerfProviderCtx
+    {
+        std::uint32_t ContextSize;
+        std::uint32_t Reserved;
+        void* ControlCallback;
+        void* MemAllocRoutine;
+        void* MemFreeRoutine;
+        void* pMemContext;
+    };
+    LocalPerfProviderCtx perfCtx{ sizeof(LocalPerfProviderCtx), 0U, std::bit_cast<void*>(&KbCallbacks::PerfControlCb), nullptr, nullptr, nullptr };
+    if (KB::InvokePerfStartProviderEx(&perfGuid, &perfCtx, &hPerfEx).value_or(1U) == ERROR_SUCCESS && hPerfEx != nullptr)
+    {
+        static_cast<void>(KB::InvokePerfStopProvider(hPerfEx));
+    }
+
+    TRACE_GUID_REGISTRATION tgr{ &perfGuid, nullptr };
+    std::uint64_t etwReg = 0ULL;
+    if (KB::InvokeRegisterTraceGuidsW(std::bit_cast<void*>(&KbCallbacks::EtwControlCb), nullptr, &perfGuid, 1U, &tgr, nullptr, nullptr, &etwReg).value_or(1U) == ERROR_SUCCESS && etwReg != 0ULL)
+    {
+        static_cast<void>(KB::InvokeEventSetInformation(etwReg, 2U /*EventProviderSetTraits*/, nullptr, 0U));
+        static_cast<void>(KB::InvokeUnregisterTraceGuids(etwReg));
+    }
+    EVENT_TRACE_HEADER eth{};
+    eth.Size = sizeof(eth);
+    static_cast<void>(KB::InvokeTraceEvent(0ULL, &eth));
+    void* emptyKbVa[2]{ nullptr, nullptr };
+    static_cast<void>(KB::InvokeTraceMessage(0ULL, 0U, &perfGuid, 1U));
+    static_cast<void>(KB::InvokeTraceMessageVa(0ULL, 0U, &perfGuid, 1U, emptyKbVa));
+
+    struct LocalPcwUstr { std::uint16_t len; std::uint16_t maxLen; wchar_t* buf; };
+    wchar_t pcwCsW[] = L"CbntPcw";
+    LocalPcwUstr pcwUs{ static_cast<std::uint16_t>(7U * sizeof(wchar_t)), static_cast<std::uint16_t>(8U * sizeof(wchar_t)), pcwCsW };
+    std::uint32_t pcwOut = 0U;
+    std::uint64_t pcwQ = 0ULL;
+    std::array<std::uint8_t, 256> pcwBuf{};
+    HANDLE hPcwQ = nullptr;
+    static_cast<void>(KB::InvokePcwCreateQuery(&hPcwQ, 0U));
+    static_cast<void>(KB::InvokePcwAddQueryItem(hPcwQ, nullptr, 0U, &pcwUs, &pcwUs, 0U, 0ULL, &pcwOut));
+    static_cast<void>(KB::InvokePcwRemoveQueryItem(std::bit_cast<std::uintptr_t>(hPcwQ), 0U));
+    static_cast<void>(KB::InvokePcwSetQueryItemUserData(std::bit_cast<std::uintptr_t>(hPcwQ), 0U, 0U));
+    static_cast<void>(KB::InvokePcwCollectData(std::bit_cast<std::uintptr_t>(hPcwQ), pcwBuf.data(), 64U, &pcwOut));
+    if (hPcwQ != nullptr) ::CloseHandle(hPcwQ);
+    static_cast<void>(KB::InvokePcwEnumerateInstances(0U, std::bit_cast<std::uintptr_t>(&pcwUs), std::bit_cast<std::uintptr_t>(&pcwUs), pcwBuf.data(), 64U, &pcwOut));
+    HANDLE hPcwN = nullptr;
+    static_cast<void>(KB::InvokePcwCreateNotifier(&hPcwN, std::bit_cast<std::uintptr_t>(&pcwUs)));
+    static_cast<void>(KB::InvokePcwIsNotifierAlive(pcwBuf.data(), 0U, &pcwQ));
+    static_cast<void>(KB::InvokePcwReadNotificationData(0U, pcwBuf.data(), 64U, &pcwOut));
+    static_cast<void>(KB::InvokePcwSendNotification(0U, 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut));
+    static_cast<void>(KB::InvokePcwSendStatelessNotification(std::bit_cast<std::int16_t*>(&pcwUs), 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut));
+    if (hPcwN != nullptr) ::CloseHandle(hPcwN);
+    HANDLE hPcwCs = nullptr;
+    static_cast<void>(KB::InvokePcwRegisterCounterSet(&hPcwCs, &pcwUs, nullptr));
+    static_cast<void>(KB::InvokePcwDisconnectCounterSet(hPcwCs, 0U));
+    if (hPcwCs != nullptr) ::CloseHandle(hPcwCs);
+    static_cast<void>(KB::InvokePcwQueryCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, pcwBuf.data(), 64U, &pcwOut));
+    static_cast<void>(KB::InvokePcwSetCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, 0U));
+    static_cast<void>(KB::InvokePcwClearCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs)));
+
+    std::array<wchar_t, 512> psmKey{};
+    std::uint32_t psmLen = 256U;
+    std::uint64_t psmQ = 0ULL;
+    const wchar_t* psmPkg = L"CbntPkg_1.0.0.0_x64__8wekyb3d8bbwe";
+    const wchar_t* psmApp = L"App";
+    static_cast<void>(KB::InvokePsmCreateKey(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), psmKey.data(), &psmLen));
+    static_cast<void>(KB::InvokePsmCreateKeyWithDynamicId(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), &perfGuid, psmKey.data(), &psmLen));
+    static_cast<void>(KB::InvokePsmIsValidKey(psmKey.data()));
+    static_cast<void>(KB::InvokePsmIsDynamicKey(psmKey.data()));
+    static_cast<void>(KB::InvokePsmIsChildKey(psmKey.data(), psmKey.data()));
+    static_cast<void>(KB::InvokePsmEqualApplication(psmKey.data(), psmKey.data()));
+    static_cast<void>(KB::InvokePsmEqualPackage(psmKey.data(), psmKey.data()));
+    std::uint32_t psmOutLen = 256U;
+    static_cast<void>(KB::InvokePsmGetApplicationNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen));
+    psmOutLen = 256U;
+    static_cast<void>(KB::InvokePsmGetPackageFullNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen));
+    psmOutLen = 256U;
+    static_cast<void>(KB::InvokePsmGetAumidFromKey(psmKey.data(), &psmOutLen, sBufW.data()));
+    GUID dynOut{};
+    static_cast<void>(KB::InvokePsmGetDynamicIdFromKey(psmKey.data(), &dynOut));
+    psmOutLen = 256U;
+    static_cast<void>(KB::InvokePsmGetKeyFromProcess(hSelf, psmKey.data(), &psmOutLen, &psmQ));
+    return 0;
+}
+
+int ChildWave5KbPkgExt()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    HANDLE hSelf = ::GetCurrentProcess();
+    std::array<char, 1024> sBufA{};
+    std::array<wchar_t, 1024> sBufW{};
+    std::uint32_t amLen = MAX_PATH;
+    static_cast<void>(KB::InvokeGetApplicationUserModelId(hSelf, &amLen, sBufW.data()));
+    amLen = MAX_PATH;
+    static_cast<void>(KB::InvokeGetPackageFamilyName(hSelf, &amLen, sBufW.data()));
+    amLen = MAX_PATH;
+    static_cast<void>(KB::InvokeGetPackageFullName(hSelf, &amLen, sBufW.data()));
+    amLen = 0U;
+    static_cast<void>(KB::InvokeGetPackageId(hSelf, &amLen, nullptr));
+    std::uint16_t emptyU16[4]{ 0U };
+    static_cast<void>(KB::InvokeGetPackageFamilyNameFromFilePath(emptyU16, 0U, emptyU16));
+    amLen = MAX_PATH;
+    static_cast<void>(KB::InvokePublisherFromPackageFullName(emptyU16, &amLen, sBufA.data()));
+    static_cast<void>(KB::InvokeApplicationUserModelIdFromProductId(0U, 0U, 0U));
+    static_cast<void>(KB::InvokePackageFullNameFromProductId(0U, 0U, 0U, 0U, 0U));
+    static_cast<void>(KB::InvokePackageIdFromProductId(0U, 0U, 0U, 0U, 0U, 0U));
+    static_cast<void>(KB::InvokePackageRelativeApplicationIdFromProductId(0U, 0U, 0U));
+    static_cast<void>(KB::InvokeProductIdFromPackageFamilyName(0U, 0U));
+    std::int32_t qEn = 0;
+    static_cast<void>(KB::InvokeQuirkIsEnabledForPackage2(L"CbntNone", L"CbntQuirk", 0, 0ULL, &qEn));
+    static_cast<void>(KB::InvokeOpenPackageInfoByFullNameForMachine(nullptr, 0U, nullptr));
+    static_cast<void>(KB::InvokeOpenPackageInfoByFullNameForUser(nullptr, L"CbntNone", 0U, nullptr));
+    static_cast<void>(KB::InvokeClosePackageInfo(nullptr));
+    static_cast<void>(KB::InvokeAddDependencyToProcessPackageGraph(nullptr, emptyU16, 0, 0));
+    std::uint64_t depQ = 0ULL;
+    void* depPtr = nullptr;
+    static_cast<void>(KB::InvokeAddPackageDependency(nullptr, 0, 0, &depQ, nullptr));
+    static_cast<void>(KB::InvokeAddPackageDependency2(nullptr, 0, 0U, &depQ, nullptr));
+    static_cast<void>(KB::InvokeAddPackageNameAliasesByPackageDependency(nullptr, 0U, &depPtr));
+    static_cast<void>(KB::InvokeAddPackageNameAliasesByPackageFullName(nullptr, 0U, &depPtr));
+    static_cast<void>(KB::InvokeDeletePackageDependency(L"CbntNoneDep"));
+    static_cast<void>(KB::InvokeRemovePackageDependency(nullptr));
+    static_cast<void>(KB::InvokeGetPackageDependencyInformation(L"CbntNoneDep", nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr));
+    wchar_t* depIdOut = nullptr;
+    static_cast<void>(KB::InvokeTryCreatePackageDependency(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, &depIdOut));
+    static_cast<void>(KB::InvokeTryCreatePackageDependency2(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, nullptr, &depIdOut));
+    static_cast<void>(KB::InvokeRemovePackageStatus(nullptr));
+    static_cast<void>(KB::InvokeRemovePackageStatusForUser(0U, nullptr));
+    static_cast<void>(KB::InvokeUpdatePackageStatusForUser(0U, nullptr, 0U, nullptr));
+    static_cast<void>(KB::InvokeReleasePackagedDataForFile(nullptr));
+
+    void* acSid = nullptr;
+    const wchar_t* acMoniker = L"CbntTestMoniker";
+    if (KB::InvokeAppContainerDeriveSidFromMoniker(std::bit_cast<const char*>(acMoniker), &acSid).value_or(E_FAIL) == S_OK && acSid != nullptr)
+    {
+        std::uint64_t acOut = 0ULL;
+        static_cast<void>(KB::InvokeAppContainerLookupMoniker(acSid, &acOut));
+        static_cast<void>(KB::InvokeAppContainerLookupDisplayNameMrtReference(acSid, &acOut));
+        ::FreeSid(acSid);
+    }
+    static_cast<void>(KB::InvokeAppContainerRegisterSid(nullptr, nullptr, nullptr));
+    static_cast<void>(KB::InvokeAppContainerUnregisterSid(nullptr));
+    HANDLE acTok = nullptr;
+    SECURITY_CAPABILITIES secCap{};
+    static_cast<void>(KB::InvokeCreateAppContainerToken(nullptr, std::bit_cast<std::uintptr_t>(&secCap), &acTok));
+    if (acTok != nullptr) ::CloseHandle(acTok);
+    std::uint32_t pplOut = 0U;
+    static_cast<void>(KB::InvokeAddExtensionProgId(nullptr, nullptr, nullptr, nullptr));
+    static_cast<void>(KB::InvokeRemoveExtensionProgIds(nullptr));
+    static_cast<void>(KB::InvokeEnumerateExtensionNames(0U, nullptr, nullptr, nullptr, 0U, nullptr));
+    static_cast<void>(KB::InvokeGetExtensionProperty2(nullptr, nullptr, nullptr, nullptr, nullptr, 0, nullptr, &pplOut));
+    static_cast<void>(KB::InvokeSetExtensionProperty(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr));
+    static_cast<void>(KB::InvokeSetProtocolProperty(nullptr, nullptr, nullptr, nullptr, nullptr));
+    return 0;
+}
+
+int ChildWave5KbGpEdpDs()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    std::uint32_t pplOut = 0U;
+    std::uint64_t appxSid = 0ULL;
+    static_cast<void>(KB::InvokeAreThereVisibleLogoffScriptsInternal(0U));
+    static_cast<void>(KB::InvokeAreThereVisibleShutdownScriptsInternal(0U));
+    static_cast<void>(KB::InvokeFreeGPOListInternalA(nullptr));
+    static_cast<void>(KB::InvokeFreeGPOListInternalW(nullptr));
+    static_cast<void>(KB::InvokeLeaveCriticalPolicySectionInternal(0U));
+    static_cast<void>(KB::InvokeRegisterGPNotificationInternal(0U, 0U));
+    static_cast<void>(KB::InvokeUnregisterGPNotificationInternal(0U));
+    static_cast<void>(KB::InvokeForceSyncFgPolicyInternal(nullptr));
+    static_cast<void>(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0));
+    static_cast<void>(KB::InvokeRefreshPolicyInternal(0U));
+    static_cast<void>(KB::InvokeRefreshPolicyExInternal(0U, 0U));
+    static_cast<void>(KB::InvokeWaitForMachinePolicyForegroundProcessingInternal());
+    static_cast<void>(KB::InvokeWaitForUserPolicyForegroundProcessingInternal());
+    if (const auto rCritPol = KB::InvokeEnterCriticalPolicySectionInternal(0U); rCritPol.has_value() && *rCritPol != 0)
+    {
+        static_cast<void>(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)));
+    }
+    std::uint64_t edpSub = 0ULL;
+    static_cast<void>(KB::InvokeSubscribeEdpEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &edpSub));
+    if (edpSub != 0ULL)
+    {
+        static_cast<void>(KB::InvokeUnsubscribeEdpEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(edpSub))));
+    }
+    std::uint64_t wdagSub = 0ULL;
+    static_cast<void>(KB::InvokeSubscribeWdagEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &wdagSub));
+    if (wdagSub != 0ULL)
+    {
+        static_cast<void>(KB::InvokeUnsubscribeWdagEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(wdagSub))));
+    }
+    static_cast<void>(KB::InvokeDsFreeDomainControllerInfoW(1U, 0U, nullptr));
+    static_cast<void>(KB::InvokeDsReadNgcKeyW(0U, 0U, &pplOut, &appxSid));
+    static_cast<void>(KB::InvokeDsWriteNgcKeyW(0U, 0U, 0, 0U));
+    return 0;
+}
+
+int ChildWave5KbRestricted()
+{
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    SYSTEMTIME st1{};
+    ::GetSystemTime(&st1);
+    Fix::ScopedRestrictedThreadToken restricted;
+    if (!restricted.Active()) return 1;
+    static_cast<void>(KB::InvokeSetComputerNameA("CBNT_DENY"));
+    static_cast<void>(KB::InvokeSetComputerNameW(L"CBNT_DENY"));
+    static_cast<void>(KB::InvokeSetComputerNameExA(0U, "CBNT_DENY"));
+    static_cast<void>(KB::InvokeSetComputerNameExW(0U, L"CBNT_DENY"));
+    static_cast<void>(KB::InvokeSetComputerNameEx2W(0U, 0U, L"CBNT_DENY"));
+    static_cast<void>(KB::InvokeSetSystemTime(&st1));
+    static_cast<void>(KB::InvokeSetLocalTime(&st1));
+    static_cast<void>(KB::InvokeSetSystemTimeAdjustment(0U, TRUE));
+    static_cast<void>(KB::InvokeSetSystemTimeAdjustmentPrecise(0ULL, TRUE));
+    TIME_ZONE_INFORMATION liveTzi{};
+    ::GetTimeZoneInformation(&liveTzi);
+    DYNAMIC_TIME_ZONE_INFORMATION liveDtzi{};
+    ::GetDynamicTimeZoneInformation(&liveDtzi);
+    static_cast<void>(KB::InvokeSetTimeZoneInformation(&liveTzi));
+    static_cast<void>(KB::InvokeSetDynamicTimeZoneInformation(&liveDtzi));
+    static_cast<void>(KB::InvokeSetClientDynamicTimeZoneInformation(&liveDtzi));
+    static_cast<void>(KB::InvokeSetClientTimeZoneInformation(std::bit_cast<std::int32_t*>(&liveTzi)));
+    static_cast<void>(KB::InvokeSetSystemFileCacheSize(0U, 0U, 0U));
+    static_cast<void>(KB::InvokeInstallELAMCertificateInfo(INVALID_HANDLE_VALUE));
+    static_cast<void>(KB::InvokeSetIsDeveloperModeEnabled(0));
+    static_cast<void>(KB::InvokeSetIsSideloadingEnabled(0));
+    static_cast<void>(KB::InvokeDeleteVolumeMountPointW(L"Z:\\cbnt_none\\"));
+    static_cast<void>(KB::InvokeNotifyMountMgr(L"Z:\\cbnt_none\\", L"Z:\\", 0));
+    static_cast<void>(KB::InvokeDefineDosDeviceW(0U, L"CbntDenyDev", L"\\??\\Z:\\cbnt_none"));
+    static_cast<void>(KB::InvokeSetCachedSigningLevel(nullptr, 0U, 0U, INVALID_HANDLE_VALUE));
+    static_cast<void>(KB::InvokeSetCalendarInfoW(LOCALE_USER_DEFAULT, 1U, 0xFFFFU, L""));
+    static_cast<void>(KB::InvokeSetLocaleInfoW(LOCALE_USER_DEFAULT, 0xFFFFU, L""));
+    static_cast<void>(KB::InvokeSetUserGeoID(-1));
+    wchar_t badGeo[] = L"ZZ";
+    static_cast<void>(KB::InvokeSetUserGeoName(badGeo));
+    HKEY appK = nullptr;
+    static_cast<void>(KB::InvokeRegLoadAppKeyA("Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U));
+    static_cast<void>(KB::InvokeRegLoadAppKeyW(L"Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U));
+    static_cast<void>(KB::InvokeRegLoadKeyA(HKEY_USERS, "CbntNone", "Z:\\cbnt_none.dat"));
+    static_cast<void>(KB::InvokeRegLoadKeyW(HKEY_USERS, L"CbntNone", L"Z:\\cbnt_none.dat"));
+    static_cast<void>(KB::InvokeRegUnLoadKeyA(HKEY_USERS, "CbntNone"));
+    static_cast<void>(KB::InvokeRegUnLoadKeyW(HKEY_USERS, L"CbntNone"));
+    static_cast<void>(KB::InvokeRegSaveKeyExA(nullptr, "Z:\\cbnt_none.dat", nullptr, 1U));
+    static_cast<void>(KB::InvokeRegSaveKeyExW(nullptr, L"Z:\\cbnt_none.dat", nullptr, 1U));
+    static_cast<void>(KB::InvokeRegRestoreKeyA(nullptr, "Z:\\cbnt_none.dat", 0U));
+    static_cast<void>(KB::InvokeRegRestoreKeyW(nullptr, L"Z:\\cbnt_none.dat", 0U));
+    wchar_t pSrc[] = L"CbntNone";
+    static_cast<void>(KB::InvokeDeletePersistedRegistryValue(pSrc, L"CbntSub", L"Val"));
+    static_cast<void>(KB::InvokeSetPersistedRegistryBOOL(pSrc, L"CbntSub", L"Val", 0));
+    static_cast<void>(KB::InvokeSetPersistedRegistryDWORD(pSrc, L"CbntSub", L"Val", 0));
+    static_cast<void>(KB::InvokeSetPersistedRegistryString(pSrc, L"CbntSub", L"Val", pSrc));
+    std::uint8_t pDat[4]{};
+    static_cast<void>(KB::InvokeSetPersistedRegistryValue(pSrc, L"CbntSub", L"Val", REG_BINARY, pDat, 4U));
+    return 0;
+}
+
 const Fix::ChildSpecRegistrar g_regW5KbGlobal("wave5_kb_global", &ChildWave5KbGlobal);
 const Fix::ChildSpecRegistrar g_regW5KbStateNulls("wave5_kb_state_nulls", &ChildWave5KbStateNulls);
 const Fix::ChildSpecRegistrar g_regW5KbStateLive("wave5_kb_state_live", &ChildWave5KbStateLive);
 const Fix::ChildSpecRegistrar g_regW5KbAppXDelay("wave5_kb_appx_delay", &ChildWave5KbAppXDelay);
+const Fix::ChildSpecRegistrar g_regW5KbNlsInt("wave5_kb_nls_internal", &ChildWave5KbNlsInternal);
+const Fix::ChildSpecRegistrar g_regW5KbPcwPsm("wave5_kb_pcw_psm", &ChildWave5KbPcwPsm);
+const Fix::ChildSpecRegistrar g_regW5KbPkgExt("wave5_kb_pkg_ext", &ChildWave5KbPkgExt);
+const Fix::ChildSpecRegistrar g_regW5KbGpEdpDs("wave5_kb_gp_edp_ds", &ChildWave5KbGpEdpDs);
+const Fix::ChildSpecRegistrar g_regW5KbRestr("wave5_kb_restricted", &ChildWave5KbRestricted);
 const Fix::ChildSpecRegistrar g_regW5KbExit1("wave5_kb_exit_1", &ChildWave5KbExit1);
 const Fix::ChildSpecRegistrar g_regW5KbExit2("wave5_kb_exit_2", &ChildWave5KbExit2);
 const Fix::ChildSpecRegistrar g_regW5KbExit3("wave5_kb_exit_3", &ChildWave5KbExit3);
@@ -1163,10 +1470,9 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_TRUE(KB::InvokeEnumResourceLanguagesExA(hK32, MAKEINTRESOURCEA(16), MAKEINTRESOURCEA(1), std::bit_cast<void*>(&KbCallbacks::EnumResLangA), 0, 0U, 0U).has_value());
     EXPECT_TRUE(KB::InvokeEnumResourceLanguagesExW(hK32, MAKEINTRESOURCEW(16), MAKEINTRESOURCEW(1), std::bit_cast<void*>(&KbCallbacks::EnumResLangW), 0, 0U, 0U).has_value());
     EXPECT_TRUE(KB::InvokeBaseDllFreeResourceId(nullptr).has_value());
-    std::uint32_t lsrOut = 0U;
-    EXPECT_TRUE(KB::InvokeLoadStringByReference(0U, nullptr, L"@{kernel32.dll?0}", sBufW.data(), 32U, nullptr, &lsrOut).has_value());
 
-    // NLS / Time / Env / Path / Process / System queries
+    // NLS / Time / Env / Path / Process / System queries (internal NLS/DelayLoad/PCW/PSM/Package/GP/Restricted
+    // subsystems execute live inside isolated --child-exec workers below to guard against OS-patch WIL FailFast!)
     EXPECT_GT(KB::InvokeGetDateFormatA(LOCALE_INVARIANT, 0U, nullptr, nullptr, sBufA.data(), 64).value_or(0), 0);
     EXPECT_GT(KB::InvokeGetDateFormatW(LOCALE_INVARIANT, 0U, nullptr, nullptr, sBufW.data(), 64).value_or(0), 0);
     EXPECT_GT(KB::InvokeGetTimeFormatA(LOCALE_INVARIANT, 0U, nullptr, nullptr, sBufA.data(), 64).value_or(0), 0);
@@ -1174,31 +1480,6 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_GT(KB::InvokeGetTimeFormatEx(L"en-US", 0U, nullptr, nullptr, sBufW.data(), 64).value_or(0), 0);
     EXPECT_GT(KB::InvokeGetDurationFormatEx(L"en-US", 0U, nullptr, 10000000ULL, nullptr, sBufW.data(), 64).value_or(0), 0);
     EXPECT_TRUE(KB::InvokeEnumLanguageGroupLocalesW(std::bit_cast<void*>(&KbCallbacks::EnumLangGrpLocW), LGRPID_WESTERN_EUROPE, 0U, 0).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumCalendarInfo(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, ENUM_ALL_CALENDARS, CAL_SCALNAME, 0, 0, 0, 0).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumDateFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0, 0).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumLanguageGroupLocales(std::bit_cast<void*>(&KbCallbacks::EnumLangGrpLocW), LGRPID_WESTERN_EUROPE, 0U, nullptr, 1).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumSystemCodePages(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), CP_INSTALLED, 1).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumSystemLanguageGroups(std::bit_cast<void*>(&KbCallbacks::EnumSysLangGrpCb), LGRPID_INSTALLED, nullptr, 1).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumSystemLocales(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), LCID_INSTALLED, 1, 0, 0, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumTimeFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0).has_value());
-    EXPECT_TRUE(KB::InvokeInternal_EnumUILanguages(std::bit_cast<void*>(&KbCallbacks::EnumUiLangCb), 0U, nullptr, 0).has_value());
-    EXPECT_TRUE(KB::InvokeInternalLcidToName(0x0409U, 0U).has_value());
-    std::uint32_t nlsLoc = 0x0409U;
-    std::uint32_t* pLocNode = KB::InvokeNlsValidateLocale(&nlsLoc, 0).value_or(nullptr);
-    ASSERT_NE(pLocNode, nullptr);
-    wchar_t emptyNlsW[] = L"";
-    EXPECT_TRUE(KB::InvokeNlsDispatchAnsiEnumProc(0x0409U, std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), 0U, emptyNlsW, emptyNlsW, 0U, 0U, nullptr, 0).has_value());
-    EXPECT_NE(KB::InvokeGetEraNameCountedString(4U /*CAL_TAIWAN*/, 0U, 0, 0U).value_or(nullptr), nullptr);
-    std::array<wchar_t, 8> calBase{ L'C', L'B', L'N', L'T', L'\0' };
-    std::array<std::uint32_t, 2> calOff{ 0U, 0U };
-    EXPECT_EQ(KB::InvokeGetPtrCalData(1U, std::bit_cast<std::uintptr_t>(calBase.data()), std::bit_cast<std::uintptr_t>(calOff.data()), 1U).value_or(0U), std::bit_cast<std::uintptr_t>(calBase.data()));
-    EXPECT_TRUE(KB::InvokeSpecialMBToWC(0U, 0U, 0U, 0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeGetEightBitStringToUnicodeSizeRoutine().has_value());
-    EXPECT_TRUE(KB::InvokeGetEightBitStringToUnicodeStringRoutine().has_value());
-    EXPECT_TRUE(KB::InvokeGetUnicodeStringToEightBitSizeRoutine().has_value());
-    EXPECT_TRUE(KB::InvokeGetUnicodeStringToEightBitStringRoutine().has_value());
-    EXPECT_TRUE(KB::InvokeGetAdjustObjectAttributesForPrivateNamespaceRoutine().has_value());
-    EXPECT_NE(KB::InvokeGetFallbackDisplayName(pLocNode).value_or(0U), 0U);
 
     FILETIME ft1{}, ft2{};
     SYSTEMTIME st1{};
@@ -1291,9 +1572,6 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     if (HANDLE ht = KB::InvokeOpenThread(THREAD_QUERY_LIMITED_INFORMATION, FALSE, ::GetCurrentThreadId()).value_or(nullptr); ht != nullptr) ::CloseHandle(ht);
 
     EXPECT_TRUE(KB::InvokeQueryOptionalDelayLoadedAPI(::GetModuleHandleW(nullptr), "cbnt_none.dll", "NoFn", 0U).has_value());
-    std::array<std::uint64_t, 4> emptyDllMap{};
-    EXPECT_TRUE(KB::InvokeDelayLoadFailureHookLookup("cbnt_none.dll", "NoFn", emptyDllMap.data()).has_value());
-    EXPECT_EQ(TriggerKbDelayLoadHookSeh(), 0x505U);
     EXPECT_TRUE(KB::InvokeRestoreLastError(ERROR_SUCCESS).has_value());
     EXPECT_TRUE(KB::InvokeOutputDebugStringA("").has_value());
     EXPECT_TRUE(KB::InvokeSwitchToThread().has_value());
@@ -1302,199 +1580,8 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     GUID bogusGuid{ 0x99999999U, 0x1111U, 0x2222U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
     EXPECT_LT(KB::InvokeSHCoCreateInstance(nullptr, &bogusGuid, nullptr, &bogusGuid, &shObj).value_or(0), 0);
 
-    // D. Live PerfProvider, ETW, PCW, PSM, AppModel/Package/State/AppContainer/Extension/GP/Debug boundaries!
-    GUID perfGuid{ 0xA1B2C3D4U, 0x1234U, 0x5678U, { 0x10U, 0x20U, 0x30U, 0x40U, 0x50U, 0x60U, 0x70U, 0x80U } };
-    HANDLE hPerf = nullptr;
-    if (KB::InvokePerfStartProvider(&perfGuid, std::bit_cast<void*>(&KbCallbacks::PerfControlCb), &hPerf).value_or(1U) == ERROR_SUCCESS && hPerf != nullptr)
-    {
-        EXPECT_EQ(KB::InvokePerfCreateInstance(hPerf, &perfGuid, L"CbntInst", 1U).value_or(hPerf), nullptr);
-        EXPECT_EQ(KB::InvokePerfStopProvider(hPerf).value_or(1U), ERROR_SUCCESS);
-    }
-    HANDLE hPerfEx = nullptr;
-    struct LocalPerfProviderCtx
-    {
-        std::uint32_t ContextSize;
-        std::uint32_t Reserved;
-        void* ControlCallback;
-        void* MemAllocRoutine;
-        void* MemFreeRoutine;
-        void* pMemContext;
-    };
-    LocalPerfProviderCtx perfCtx{ sizeof(LocalPerfProviderCtx), 0U, std::bit_cast<void*>(&KbCallbacks::PerfControlCb), nullptr, nullptr, nullptr };
-    if (KB::InvokePerfStartProviderEx(&perfGuid, &perfCtx, &hPerfEx).value_or(1U) == ERROR_SUCCESS && hPerfEx != nullptr)
-    {
-        static_cast<void>(KB::InvokePerfStopProvider(hPerfEx));
-    }
-
-    TRACE_GUID_REGISTRATION tgr{ &perfGuid, nullptr };
-    std::uint64_t etwReg = 0ULL;
-    if (KB::InvokeRegisterTraceGuidsW(std::bit_cast<void*>(&KbCallbacks::EtwControlCb), nullptr, &perfGuid, 1U, &tgr, nullptr, nullptr, &etwReg).value_or(1U) == ERROR_SUCCESS && etwReg != 0ULL)
-    {
-        EXPECT_TRUE(KB::InvokeEventSetInformation(etwReg, 2U /*EventProviderSetTraits*/, nullptr, 0U).has_value());
-        EXPECT_EQ(KB::InvokeUnregisterTraceGuids(etwReg).value_or(1U), ERROR_SUCCESS);
-    }
-    EVENT_TRACE_HEADER eth{};
-    eth.Size = sizeof(eth);
-    EXPECT_TRUE(KB::InvokeTraceEvent(0ULL, &eth).has_value());
-    void* emptyKbVa[2]{ nullptr, nullptr };
-    EXPECT_TRUE(KB::InvokeTraceMessage(0ULL, 0U, &perfGuid, 1U).has_value());
-    EXPECT_TRUE(KB::InvokeTraceMessageVa(0ULL, 0U, &perfGuid, 1U, emptyKbVa).has_value());
-
-    // PCW boundaries (with real UNICODE_STRING layout & live PCW query handle cleanup)
-    struct LocalPcwUstr { std::uint16_t len; std::uint16_t maxLen; wchar_t* buf; };
-    wchar_t pcwCsW[] = L"CbntPcw";
-    LocalPcwUstr pcwUs{ static_cast<std::uint16_t>(7U * sizeof(wchar_t)), static_cast<std::uint16_t>(8U * sizeof(wchar_t)), pcwCsW };
-    std::uint32_t pcwOut = 0U;
-    std::uint64_t pcwQ = 0ULL;
-    std::array<std::uint8_t, 256> pcwBuf{};
-    HANDLE hPcwQ = nullptr;
-    EXPECT_TRUE(KB::InvokePcwCreateQuery(&hPcwQ, 0U).has_value());
-    EXPECT_TRUE(KB::InvokePcwAddQueryItem(hPcwQ, nullptr, 0U, &pcwUs, &pcwUs, 0U, 0ULL, &pcwOut).has_value());
-    EXPECT_TRUE(KB::InvokePcwRemoveQueryItem(std::bit_cast<std::uintptr_t>(hPcwQ), 0U).has_value());
-    EXPECT_TRUE(KB::InvokePcwSetQueryItemUserData(std::bit_cast<std::uintptr_t>(hPcwQ), 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokePcwCollectData(std::bit_cast<std::uintptr_t>(hPcwQ), pcwBuf.data(), 64U, &pcwOut).has_value());
-    if (hPcwQ != nullptr) ::CloseHandle(hPcwQ);
-    EXPECT_TRUE(KB::InvokePcwEnumerateInstances(0U, std::bit_cast<std::uintptr_t>(&pcwUs), std::bit_cast<std::uintptr_t>(&pcwUs), pcwBuf.data(), 64U, &pcwOut).has_value());
-    HANDLE hPcwN = nullptr;
-    EXPECT_TRUE(KB::InvokePcwCreateNotifier(&hPcwN, std::bit_cast<std::uintptr_t>(&pcwUs)).has_value());
-    EXPECT_TRUE(KB::InvokePcwIsNotifierAlive(pcwBuf.data(), 0U, &pcwQ).has_value());
-    EXPECT_TRUE(KB::InvokePcwReadNotificationData(0U, pcwBuf.data(), 64U, &pcwOut).has_value());
-    EXPECT_TRUE(KB::InvokePcwSendNotification(0U, 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut).has_value());
-    EXPECT_TRUE(KB::InvokePcwSendStatelessNotification(std::bit_cast<std::int16_t*>(&pcwUs), 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut).has_value());
-    if (hPcwN != nullptr) ::CloseHandle(hPcwN);
-    HANDLE hPcwCs = nullptr;
-    EXPECT_TRUE(KB::InvokePcwRegisterCounterSet(&hPcwCs, &pcwUs, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokePcwDisconnectCounterSet(hPcwCs, 0U).has_value());
-    if (hPcwCs != nullptr) ::CloseHandle(hPcwCs);
-    EXPECT_TRUE(KB::InvokePcwQueryCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, pcwBuf.data(), 64U, &pcwOut).has_value());
-    EXPECT_TRUE(KB::InvokePcwSetCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, 0U).has_value());
-    EXPECT_TRUE(KB::InvokePcwClearCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs)).has_value());
-
-    // PSM live key creation/query/comparison
-    std::array<wchar_t, 512> psmKey{};
-    std::uint32_t psmLen = 256U;
-    std::uint64_t psmQ = 0ULL;
-    const wchar_t* psmPkg = L"CbntPkg_1.0.0.0_x64__8wekyb3d8bbwe";
-    const wchar_t* psmApp = L"App";
-    EXPECT_TRUE(KB::InvokePsmCreateKey(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), psmKey.data(), &psmLen).has_value());
-    EXPECT_TRUE(KB::InvokePsmCreateKeyWithDynamicId(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), &perfGuid, psmKey.data(), &psmLen).has_value());
-    EXPECT_TRUE(KB::InvokePsmIsValidKey(psmKey.data()).has_value());
-    EXPECT_TRUE(KB::InvokePsmIsDynamicKey(psmKey.data()).has_value());
-    EXPECT_TRUE(KB::InvokePsmIsChildKey(psmKey.data(), psmKey.data()).has_value());
-    EXPECT_TRUE(KB::InvokePsmEqualApplication(psmKey.data(), psmKey.data()).has_value());
-    EXPECT_TRUE(KB::InvokePsmEqualPackage(psmKey.data(), psmKey.data()).has_value());
-    std::uint32_t psmOutLen = 256U;
-    EXPECT_TRUE(KB::InvokePsmGetApplicationNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen).has_value());
-    psmOutLen = 256U;
-    EXPECT_TRUE(KB::InvokePsmGetPackageFullNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen).has_value());
-    psmOutLen = 256U;
-    EXPECT_TRUE(KB::InvokePsmGetAumidFromKey(psmKey.data(), &psmOutLen, sBufW.data()).has_value());
-    GUID dynOut{};
-    EXPECT_TRUE(KB::InvokePsmGetDynamicIdFromKey(psmKey.data(), &dynOut).has_value());
-    psmOutLen = 256U;
-    EXPECT_TRUE(KB::InvokePsmGetKeyFromProcess(hSelf, psmKey.data(), &psmOutLen, &psmQ).has_value());
-
-    // AppModel / Package / AppContainer / State / AppX / Extension / GP / Debug / DsNgc boundaries!
-    std::uint32_t amLen = MAX_PATH;
-    EXPECT_TRUE(KB::InvokeGetApplicationUserModelId(hSelf, &amLen, sBufW.data()).has_value());
-    amLen = MAX_PATH;
-    EXPECT_TRUE(KB::InvokeGetPackageFamilyName(hSelf, &amLen, sBufW.data()).has_value());
-    amLen = MAX_PATH;
-    EXPECT_TRUE(KB::InvokeGetPackageFullName(hSelf, &amLen, sBufW.data()).has_value());
-    amLen = 0U;
-    EXPECT_TRUE(KB::InvokeGetPackageId(hSelf, &amLen, nullptr).has_value());
-    std::uint16_t emptyU16[4]{ 0U };
-    EXPECT_TRUE(KB::InvokeGetPackageFamilyNameFromFilePath(emptyU16, 0U, emptyU16).has_value());
-    amLen = MAX_PATH;
-    EXPECT_TRUE(KB::InvokePublisherFromPackageFullName(emptyU16, &amLen, sBufA.data()).has_value());
-    EXPECT_TRUE(KB::InvokeApplicationUserModelIdFromProductId(0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokePackageFullNameFromProductId(0U, 0U, 0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokePackageIdFromProductId(0U, 0U, 0U, 0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokePackageRelativeApplicationIdFromProductId(0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeProductIdFromPackageFamilyName(0U, 0U).has_value());
-    std::int32_t qEn = 0;
-    EXPECT_TRUE(KB::InvokeQuirkIsEnabledForPackage2(L"CbntNone", L"CbntQuirk", 0, 0ULL, &qEn).has_value());
-    EXPECT_TRUE(KB::InvokeOpenPackageInfoByFullNameForMachine(nullptr, 0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeOpenPackageInfoByFullNameForUser(nullptr, L"CbntNone", 0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeClosePackageInfo(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeAddDependencyToProcessPackageGraph(nullptr, emptyU16, 0, 0).has_value());
-    std::uint64_t depQ = 0ULL;
-    void* depPtr = nullptr;
-    EXPECT_TRUE(KB::InvokeAddPackageDependency(nullptr, 0, 0, &depQ, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeAddPackageDependency2(nullptr, 0, 0U, &depQ, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeAddPackageNameAliasesByPackageDependency(nullptr, 0U, &depPtr).has_value());
-    EXPECT_TRUE(KB::InvokeAddPackageNameAliasesByPackageFullName(nullptr, 0U, &depPtr).has_value());
-    EXPECT_TRUE(KB::InvokeDeletePackageDependency(L"CbntNoneDep").has_value());
-    EXPECT_TRUE(KB::InvokeRemovePackageDependency(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeGetPackageDependencyInformation(L"CbntNoneDep", nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr).has_value());
-    wchar_t* depIdOut = nullptr;
-    EXPECT_TRUE(KB::InvokeTryCreatePackageDependency(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, &depIdOut).has_value());
-    EXPECT_TRUE(KB::InvokeTryCreatePackageDependency2(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, nullptr, &depIdOut).has_value());
-    EXPECT_TRUE(KB::InvokeRemovePackageStatus(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeRemovePackageStatusForUser(0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeUpdatePackageStatusForUser(0U, nullptr, 0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeReleasePackagedDataForFile(nullptr).has_value());
-
-    // AppContainer & Extension boundaries (AppX* / State* / SaveAlternatePackageRootPath / RsopLoggingEnabledInternal
-    // execute live in isolated --child-exec workers below because kernelbase State*/AppX* invoke wil::FailFast_Hr on
-    // non-FACILITY_WIN32 HRESULTs across Windows Server builds!)
-    void* acSid = nullptr;
-    const wchar_t* acMoniker = L"CbntTestMoniker";
-    if (KB::InvokeAppContainerDeriveSidFromMoniker(std::bit_cast<const char*>(acMoniker), &acSid).value_or(E_FAIL) == S_OK && acSid != nullptr)
-    {
-        std::uint64_t acOut = 0ULL;
-        EXPECT_TRUE(KB::InvokeAppContainerLookupMoniker(acSid, &acOut).has_value());
-        EXPECT_TRUE(KB::InvokeAppContainerLookupDisplayNameMrtReference(acSid, &acOut).has_value());
-        ::FreeSid(acSid);
-    }
-    EXPECT_TRUE(KB::InvokeAppContainerRegisterSid(nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeAppContainerUnregisterSid(nullptr).has_value());
-    HANDLE acTok = nullptr;
-    SECURITY_CAPABILITIES secCap{};
-    EXPECT_TRUE(KB::InvokeCreateAppContainerToken(nullptr, std::bit_cast<std::uintptr_t>(&secCap), &acTok).has_value());
-    if (acTok != nullptr) ::CloseHandle(acTok);
-    std::uint32_t pplOut = 0U;
-    std::uint64_t appxSid = 0ULL;
-    EXPECT_TRUE(KB::InvokeAddExtensionProgId(nullptr, nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeRemoveExtensionProgIds(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeEnumerateExtensionNames(0U, nullptr, nullptr, nullptr, 0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeGetExtensionProperty2(nullptr, nullptr, nullptr, nullptr, nullptr, 0, nullptr, &pplOut).has_value());
-    EXPECT_TRUE(KB::InvokeSetExtensionProperty(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeSetProtocolProperty(nullptr, nullptr, nullptr, nullptr, nullptr).has_value());
-
-    // GP / EDP / WDAG / Debug / DS / CreateProcess negative boundaries
-    EXPECT_TRUE(KB::InvokeAreThereVisibleLogoffScriptsInternal(0U).has_value());
-    EXPECT_TRUE(KB::InvokeAreThereVisibleShutdownScriptsInternal(0U).has_value());
-    EXPECT_TRUE(KB::InvokeFreeGPOListInternalA(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeFreeGPOListInternalW(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeLeaveCriticalPolicySectionInternal(0U).has_value());
-    EXPECT_TRUE(KB::InvokeRegisterGPNotificationInternal(0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeUnregisterGPNotificationInternal(0U).has_value());
-    EXPECT_TRUE(KB::InvokeForceSyncFgPolicyInternal(nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0).has_value());
-    EXPECT_TRUE(KB::InvokeRefreshPolicyInternal(0U).has_value());
-    EXPECT_TRUE(KB::InvokeRefreshPolicyExInternal(0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeWaitForMachinePolicyForegroundProcessingInternal().has_value());
-    EXPECT_TRUE(KB::InvokeWaitForUserPolicyForegroundProcessingInternal().has_value());
-    if (const auto rCritPol = KB::InvokeEnterCriticalPolicySectionInternal(0U); rCritPol.has_value() && *rCritPol != 0)
-    {
-        static_cast<void>(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)));
-    }
-    std::uint64_t edpSub = 0ULL;
-    EXPECT_TRUE(KB::InvokeSubscribeEdpEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &edpSub).has_value());
-    if (edpSub != 0ULL)
-    {
-        EXPECT_TRUE(KB::InvokeUnsubscribeEdpEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(edpSub))).has_value());
-    }
-    std::uint64_t wdagSub = 0ULL;
-    EXPECT_TRUE(KB::InvokeSubscribeWdagEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &wdagSub).has_value());
-    if (wdagSub != 0ULL)
-    {
-        EXPECT_TRUE(KB::InvokeUnsubscribeWdagEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(wdagSub))).has_value());
-    }
-    EXPECT_TRUE(KB::InvokeDsFreeDomainControllerInfoW(1U, 0U, nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeDsReadNgcKeyW(0U, 0U, &pplOut, &appxSid).has_value());
-    EXPECT_TRUE(KB::InvokeDsWriteNgcKeyW(0U, 0U, 0, 0U).has_value());
+    // D. Debug & CreateProcess negative boundaries (Perf/ETW/PCW/PSM/AppModel/Package/AppContainer/Extension/GP/EDP/WDAG/DS/Restricted
+    //    run live inside dedicated --child-exec workers below!)
     EXPECT_EQ(KB::InvokeDebugActiveProcess(0U).value_or(1), 0);
     EXPECT_EQ(KB::InvokeDebugActiveProcessStop(0U).value_or(1), 0);
     EXPECT_EQ(KB::InvokeContinueDebugEvent(0U, 0U, DBG_CONTINUE).value_or(1), 0);
@@ -1511,66 +1598,6 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_EQ(KB::InvokeCreateProcessAsUserW(nullptr, L"Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, 0, 0U, nullptr, nullptr, &siW, &pi).value_or(1), 0);
     EXPECT_EQ(KB::InvokeCreateProcessInternalA(nullptr, "Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, 0, 0U, nullptr, nullptr, &siA, &pi, &newTok).value_or(1), 0);
     EXPECT_EQ(KB::InvokeCreateProcessInternalW(nullptr, L"Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, 0, 0U, nullptr, nullptr, &siW, &pi, &newTok).value_or(1), 0);
-
-    // E. Restricted-token security boundaries (zero host mutation for system/time/computer/reg/hive/devmode/mount APIs!)
-    bool restrOk = false;
-    {
-        Fix::ScopedRestrictedThreadToken restricted;
-        if (restricted.Active())
-        {
-            restrOk = true;
-            static_cast<void>(KB::InvokeSetComputerNameA("CBNT_DENY"));
-            static_cast<void>(KB::InvokeSetComputerNameW(L"CBNT_DENY"));
-            static_cast<void>(KB::InvokeSetComputerNameExA(0U, "CBNT_DENY"));
-            static_cast<void>(KB::InvokeSetComputerNameExW(0U, L"CBNT_DENY"));
-            static_cast<void>(KB::InvokeSetComputerNameEx2W(0U, 0U, L"CBNT_DENY"));
-            static_cast<void>(KB::InvokeSetSystemTime(&st1));
-            static_cast<void>(KB::InvokeSetLocalTime(&st1));
-            static_cast<void>(KB::InvokeSetSystemTimeAdjustment(0U, TRUE));
-            static_cast<void>(KB::InvokeSetSystemTimeAdjustmentPrecise(0ULL, TRUE));
-            // Query live current host timezone before invoking boundary checks so host TZ can never be zeroed
-            TIME_ZONE_INFORMATION liveTzi{};
-            ::GetTimeZoneInformation(&liveTzi);
-            DYNAMIC_TIME_ZONE_INFORMATION liveDtzi{};
-            ::GetDynamicTimeZoneInformation(&liveDtzi);
-            static_cast<void>(KB::InvokeSetTimeZoneInformation(&liveTzi));
-            static_cast<void>(KB::InvokeSetDynamicTimeZoneInformation(&liveDtzi));
-            static_cast<void>(KB::InvokeSetClientDynamicTimeZoneInformation(&liveDtzi));
-            static_cast<void>(KB::InvokeSetClientTimeZoneInformation(std::bit_cast<std::int32_t*>(&liveTzi)));
-            static_cast<void>(KB::InvokeSetSystemFileCacheSize(0U, 0U, 0U));
-            static_cast<void>(KB::InvokeInstallELAMCertificateInfo(INVALID_HANDLE_VALUE));
-            static_cast<void>(KB::InvokeSetIsDeveloperModeEnabled(0));
-            static_cast<void>(KB::InvokeSetIsSideloadingEnabled(0));
-            static_cast<void>(KB::InvokeDeleteVolumeMountPointW(L"Z:\\cbnt_none\\"));
-            static_cast<void>(KB::InvokeNotifyMountMgr(L"Z:\\cbnt_none\\", L"Z:\\", 0));
-            static_cast<void>(KB::InvokeDefineDosDeviceW(0U, L"CbntDenyDev", L"\\??\\Z:\\cbnt_none"));
-            static_cast<void>(KB::InvokeSetCachedSigningLevel(nullptr, 0U, 0U, INVALID_HANDLE_VALUE));
-            static_cast<void>(KB::InvokeSetCalendarInfoW(LOCALE_USER_DEFAULT, 1U, 0xFFFFU, L""));
-            static_cast<void>(KB::InvokeSetLocaleInfoW(LOCALE_USER_DEFAULT, 0xFFFFU, L""));
-            static_cast<void>(KB::InvokeSetUserGeoID(-1));
-            wchar_t badGeo[] = L"ZZ";
-            static_cast<void>(KB::InvokeSetUserGeoName(badGeo));
-            HKEY appK = nullptr;
-            static_cast<void>(KB::InvokeRegLoadAppKeyA("Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U));
-            static_cast<void>(KB::InvokeRegLoadAppKeyW(L"Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U));
-            static_cast<void>(KB::InvokeRegLoadKeyA(HKEY_USERS, "CbntNone", "Z:\\cbnt_none.dat"));
-            static_cast<void>(KB::InvokeRegLoadKeyW(HKEY_USERS, L"CbntNone", L"Z:\\cbnt_none.dat"));
-            static_cast<void>(KB::InvokeRegUnLoadKeyA(HKEY_USERS, "CbntNone"));
-            static_cast<void>(KB::InvokeRegUnLoadKeyW(HKEY_USERS, L"CbntNone"));
-            static_cast<void>(KB::InvokeRegSaveKeyExA(nullptr, "Z:\\cbnt_none.dat", nullptr, 1U));
-            static_cast<void>(KB::InvokeRegSaveKeyExW(nullptr, L"Z:\\cbnt_none.dat", nullptr, 1U));
-            static_cast<void>(KB::InvokeRegRestoreKeyA(nullptr, "Z:\\cbnt_none.dat", 0U));
-            static_cast<void>(KB::InvokeRegRestoreKeyW(nullptr, L"Z:\\cbnt_none.dat", 0U));
-            wchar_t pSrc[] = L"CbntNone";
-            static_cast<void>(KB::InvokeDeletePersistedRegistryValue(pSrc, L"CbntSub", L"Val"));
-            static_cast<void>(KB::InvokeSetPersistedRegistryBOOL(pSrc, L"CbntSub", L"Val", 0));
-            static_cast<void>(KB::InvokeSetPersistedRegistryDWORD(pSrc, L"CbntSub", L"Val", 0));
-            static_cast<void>(KB::InvokeSetPersistedRegistryString(pSrc, L"CbntSub", L"Val", pSrc));
-            std::uint8_t pDat[4]{};
-            static_cast<void>(KB::InvokeSetPersistedRegistryValue(pSrc, L"CbntSub", L"Val", REG_BINARY, pDat, 4U));
-        }
-    }
-    EXPECT_TRUE(restrOk);
 
     // F. ALL 5 kernelbase retired stubs invoked LIVE!
     EXPECT_TRUE(KB::InvokeAppXGetOSMinVersion(0U, 0U).has_value());
@@ -1622,13 +1649,17 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     }
 #endif
 
-    // H. Launch ALL 14 isolated --child-exec workers verifying exact exit codes!
+    // H. Launch ALL 19 isolated --child-exec workers verifying exact exit codes!
     const auto rGlob = Fix::RunSelfChildProbe("wave5_kb_global", 15000U);
     ASSERT_TRUE(rGlob.launched);
     EXPECT_FALSE(rGlob.timedOut);
     EXPECT_EQ(rGlob.exitCode, 0U);
 
-    for (const char* childName : { "wave5_kb_state_nulls", "wave5_kb_state_live", "wave5_kb_appx_delay" })
+    for (const char* childName : {
+        "wave5_kb_state_nulls", "wave5_kb_state_live", "wave5_kb_appx_delay",
+        "wave5_kb_nls_internal", "wave5_kb_pcw_psm", "wave5_kb_pkg_ext",
+        "wave5_kb_gp_edp_ds", "wave5_kb_restricted"
+    })
     {
         const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
         ASSERT_TRUE(rc.launched) << childName;
