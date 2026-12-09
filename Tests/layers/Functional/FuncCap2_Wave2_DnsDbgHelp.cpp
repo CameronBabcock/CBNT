@@ -6,6 +6,7 @@
 ///        and ScopedRestrictedThreadToken for privileged DNS configuration boundaries.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/DbgHelpExports.h>
 #include <Layers/DnsApiExports.h>
@@ -40,6 +41,7 @@ namespace Fix = CbNt::Testing;
 // ============================================================================
 int ChildWave2DnsGlobalAndRestricted()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     Fix::ScopedWinsock wsa;
     if (!wsa.Valid())
     {
@@ -50,25 +52,25 @@ int ChildWave2DnsGlobalAndRestricted()
     static_cast<void>(DNS::InvokeAdaptiveTimeout_ClearInterfaceSpecificConfiguration());
     static_cast<void>(DNS::InvokeAdaptiveTimeout_ResetAdaptiveTimeout());
     static_cast<void>(DNS::InvokeDelaySortDAServerlist());
-    static_cast<void>(DNS::InvokeDnsAsyncRegisterTerm());
-    static_cast<void>(DNS::InvokeDnsDhcpRegisterInit());
-    static_cast<void>(DNS::InvokeDnsDhcpRegisterTerm());
-    static_cast<void>(DNS::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U));
-    static_cast<void>(DNS::InvokeDnsDhcpSrvRegisterTerm());
-    static_cast<void>(DNS::InvokeDnsFlushResolverCacheEntry_A("cbnt-nonexistent.invalid"));
-    static_cast<void>(DNS::InvokeDnsFlushResolverCacheEntry_UTF8("cbnt-nonexistent.invalid"));
-    static_cast<void>(DNS::InvokeDnsFlushResolverCacheEntry_W(L"cbnt-nonexistent.invalid"));
-    static_cast<void>(DNS::InvokeDnsFlushResolverCache());
-    static_cast<void>(DNS::InvokeDnsNotifyProxyConfigChangePrivate());
-    static_cast<void>(DNS::InvokeDnsNotifyResolver(0, nullptr));
-    static_cast<void>(DNS::InvokeDnsNotifyResolverEx(0U, 0U, 0U, 0U));
+    childVerify.VerifyEq(DNS::InvokeDnsAsyncRegisterTerm(), 0ULL, "InvokeDnsAsyncRegisterTerm");
+    childVerify.VerifyEq(DNS::InvokeDnsDhcpRegisterInit(), 0ULL, "InvokeDnsDhcpRegisterInit");
+    childVerify.VerifyEq(DNS::InvokeDnsDhcpRegisterTerm(), 0ULL, "InvokeDnsDhcpRegisterTerm");
+    childVerify.VerifyEq(DNS::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U), 0ULL, "InvokeDnsDhcpSrvRegisterInitEx");
+    childVerify.VerifyEq(DNS::InvokeDnsDhcpSrvRegisterTerm(), 0ULL, "InvokeDnsDhcpSrvRegisterTerm");
+    childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_A("cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_A");
+    childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_UTF8("cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_UTF8");
+    childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_W(L"cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_W");
+    childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCache(), "InvokeDnsFlushResolverCache");
+    childVerify.VerifyEq(DNS::InvokeDnsNotifyProxyConfigChangePrivate(), 0ULL, "InvokeDnsNotifyProxyConfigChangePrivate");
+    childVerify.VerifyEq(DNS::InvokeDnsNotifyResolver(0, nullptr), 0ULL, "InvokeDnsNotifyResolver");
+    childVerify.VerifyEq(DNS::InvokeDnsNotifyResolverEx(0U, 0U, 0U, 0U), 0ULL, "InvokeDnsNotifyResolverEx");
     static_cast<void>(DNS::InvokeDnsUpdateCaptivePortalPresence(0U));
-    static_cast<void>(DNS::InvokeDnsUpdateMachinePresence());
-    static_cast<void>(DNS::InvokeDnsZtNotifyDnscache(0U, nullptr, 0U));
+    childVerify.VerifyEq(DNS::InvokeDnsUpdateMachinePresence(), 0ULL, "InvokeDnsUpdateMachinePresence");
+    childVerify.VerifyWin32Err(DNS::InvokeDnsZtNotifyDnscache(0U, nullptr, 0U), "InvokeDnsZtNotifyDnscache");
     static_cast<void>(DNS::InvokeFlushDnsPolicyUnreachableStatus());
     static_cast<void>(DNS::InvokeSecurity_ContextListTimeout(0));
-    static_cast<void>(DNS::InvokeTrace_Reset());
-    static_cast<void>(DNS::InvokeDns_CacheServiceInit());
+    childVerify.VerifyEq(DNS::InvokeTrace_Reset(), 0ULL, "InvokeTrace_Reset");
+    childVerify.VerifyEq(DNS::InvokeDns_CacheServiceInit(), 0ULL, "InvokeDns_CacheServiceInit");
 
     // Restricted-token configuration mutators (invalid/null args + Low-IL token -> zero host mutation)
     {
@@ -87,10 +89,10 @@ int ChildWave2DnsGlobalAndRestricted()
     }
 
     // Socket/Winsock cleanup APIs run safely inside isolated child
-    static_cast<void>(DNS::InvokeSocket_CacheCleanup());
-    static_cast<void>(DNS::InvokeSocket_CleanupWinsock());
-    static_cast<void>(DNS::InvokeDns_CleanupWinsock());
-    return 0;
+    childVerify.VerifyNe(DNS::InvokeSocket_CacheCleanup(), 0ULL, "InvokeSocket_CacheCleanup");
+    childVerify.VerifyNe(DNS::InvokeSocket_CleanupWinsock(), 0ULL, "InvokeSocket_CleanupWinsock");
+    childVerify.VerifyNe(DNS::InvokeDns_CleanupWinsock(), 0ULL, "InvokeDns_CleanupWinsock");
+    return childVerify.ExitCode();
 }
 
 // ============================================================================
@@ -283,7 +285,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     struct LocalDnsSettings { std::uint32_t version; std::uint64_t flags; wchar_t* hostname; wchar_t* domain; wchar_t* searchList; std::uint32_t sdnsFlags; std::uint32_t pad; };
     LocalDnsSettings dnsCfg{};
     dnsCfg.version = 1U;
-    EXPECT_TRUE(DNS::InvokeDnsGetSettings(std::bit_cast<std::uintptr_t>(&dnsCfg)).has_value());
+    CbNt::Testing::ExpectValEq(DNS::InvokeDnsGetSettings(std::bit_cast<std::uintptr_t>(&dnsCfg)), 0ULL, "InvokeDnsGetSettings");
 
     EXPECT_NE(DNS::InvokeDnsModifyRecordsInSet_A(nullptr, nullptr, 0U, nullptr, nullptr, nullptr).value_or(0), 0);
     EXPECT_NE(DNS::InvokeDnsModifyRecordsInSet_UTF8(nullptr, nullptr, 0U, nullptr, nullptr, nullptr).value_or(0), 0);
@@ -325,7 +327,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
         static_cast<void>(DNS::InvokeDnsApiFree(std::bit_cast<void*>(*builtPkt)));
     }
     std::array<std::int32_t, 512> localQBlob{};
-    EXPECT_TRUE(DNS::InvokeLocal_GetRecordsForLocalNameEx(localQBlob.data(), 0, L"localhost", 0U, 0).has_value());
+    CbNt::Testing::ExpectValNe(DNS::InvokeLocal_GetRecordsForLocalNameEx(localQBlob.data(), 0, L"localhost", 0U, 0), 0ULL, "InvokeLocal_GetRecordsForLocalNameEx");
 
     // B. Real NetInfo_BuildEx -> live NetInfo_* suite -> NetInfo_Clean -> NetInfo_Free!
     void* netInfo = nullptr;
@@ -333,31 +335,31 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     ASSERT_TRUE(rNi.has_value());
     if (netInfo != nullptr)
     {
-        EXPECT_TRUE(DNS::InvokeNetInfo_IsTcpipConfigChange(std::bit_cast<std::uintptr_t>(netInfo)).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_ResetServerPriorities(static_cast<void**>(netInfo), 0).has_value());
+        CbNt::Testing::ExpectNonZeroOrLastError(DNS::InvokeNetInfo_IsTcpipConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), "InvokeNetInfo_IsTcpipConfigChange");
+        CbNt::Testing::ExpectNonZeroOrLastError(DNS::InvokeNetInfo_ResetServerPriorities(static_cast<void**>(netInfo), 0), "InvokeNetInfo_ResetServerPriorities");
         std::array<std::uint8_t, 64> addrBuf{};
-        EXPECT_TRUE(DNS::InvokeNetInfo_GetAdapterByAddress(std::bit_cast<std::uintptr_t>(netInfo), addrBuf.data(), 0).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(std::bit_cast<std::uintptr_t>(netInfo)).has_value());
+        CbNt::Testing::ExpectNonZeroOrLastError(DNS::InvokeNetInfo_GetAdapterByAddress(std::bit_cast<std::uintptr_t>(netInfo), addrBuf.data(), 0), "InvokeNetInfo_GetAdapterByAddress");
+        CbNt::Testing::ExpectNonZeroOrLastError(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
-        EXPECT_TRUE(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, netInfo, 0U, &npOut64, &npOut32).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_UpdateServerReachability(std::bit_cast<std::uintptr_t>(netInfo), 0U, nullptr).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_Clean(static_cast<void**>(netInfo), 0).has_value());
+        CbNt::Testing::ExpectNonZeroOrLastError(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, netInfo, 0U, &npOut64, &npOut32), "InvokeNetInfo_UpdateNetworkProperties");
+        CbNt::Testing::ExpectNonZeroOrLastError(DNS::InvokeNetInfo_UpdateServerReachability(std::bit_cast<std::uintptr_t>(netInfo), 0U, nullptr), "InvokeNetInfo_UpdateServerReachability");
+        CbNt::Testing::ExpectNonZeroOrLastError(DNS::InvokeNetInfo_Clean(static_cast<void**>(netInfo), 0), "InvokeNetInfo_Clean");
         EXPECT_TRUE(DNS::InvokeNetInfo_Free(netInfo).has_value());
     }
     else
     {
-        EXPECT_TRUE(DNS::InvokeNetInfo_IsTcpipConfigChange(0U).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_ResetServerPriorities(nullptr, 0).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_GetAdapterByAddress(0U, nullptr, 0).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0U).has_value());
+        CbNt::Testing::ExpectValEq(DNS::InvokeNetInfo_IsTcpipConfigChange(0U), 0ULL, "InvokeNetInfo_IsTcpipConfigChange");
+        CbNt::Testing::ExpectValNe(DNS::InvokeNetInfo_ResetServerPriorities(nullptr, 0), 0ULL, "InvokeNetInfo_ResetServerPriorities");
+        CbNt::Testing::ExpectValEq(DNS::InvokeNetInfo_GetAdapterByAddress(0U, nullptr, 0), 0ULL, "InvokeNetInfo_GetAdapterByAddress");
+        CbNt::Testing::ExpectValEq(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(0U), 0ULL, "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
         std::array<std::uint8_t, 256> dummyNi{};
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
-        EXPECT_TRUE(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, dummyNi.data(), 0U, &npOut64, &npOut32).has_value());
-        EXPECT_TRUE(DNS::InvokeNetInfo_UpdateServerReachability(0U, 0U, nullptr).has_value());
+        CbNt::Testing::ExpectValEq(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, dummyNi.data(), 0U, &npOut64, &npOut32), 0ULL, "InvokeNetInfo_UpdateNetworkProperties");
+        CbNt::Testing::ExpectValEq(DNS::InvokeNetInfo_UpdateServerReachability(0U, 0U, nullptr), 0ULL, "InvokeNetInfo_UpdateServerReachability");
         std::array<void*, 64> dummyNiPtrs{};
-        EXPECT_TRUE(DNS::InvokeNetInfo_Clean(dummyNiPtrs.data(), 0).has_value());
+        CbNt::Testing::ExpectBoolFalse(DNS::InvokeNetInfo_Clean(dummyNiPtrs.data(), 0), "InvokeNetInfo_Clean");
         EXPECT_TRUE(DNS::InvokeNetInfo_Free(nullptr).has_value());
     }
 
@@ -378,7 +380,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
         q32[148] = 0x00020082;
         q32[149] = 0x00020082;
         q32[196] = 0x00020082;    // x64 already-cancelled bits (bit 1, bit 7, bit 17)
-        EXPECT_TRUE(DNS::InvokeQuery_Cancel(q32, 0, 0).has_value());
+        CbNt::Testing::ExpectValEq(DNS::InvokeQuery_Cancel(q32, 0, 0), 0ULL, "InvokeQuery_Cancel");
         if (qCs->DebugInfo == savedDbg)
         {
             ::DeleteCriticalSection(qCs);
@@ -391,25 +393,25 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     dummyQBlob[24] = 0x4200ULL;
     dummyQBlob[32] = 0x4200ULL;
     dummyQBlob[33] = 0x4200ULL;
-    EXPECT_TRUE(DNS::InvokeQuery_Main(std::bit_cast<std::uint32_t*>(dummyQBlob.data())).has_value());
+    CbNt::Testing::ExpectValEq(DNS::InvokeQuery_Main(std::bit_cast<std::uint32_t*>(dummyQBlob.data())), 0ULL, "InvokeQuery_Main");
     dummyQBlob[24] = 0ULL;
     dummyQBlob[32] = 0ULL;
     dummyQBlob[33] = 0ULL;
-    EXPECT_TRUE(DNS::InvokeReg_ReadGlobalsEx(0U, nullptr).has_value());
+    CbNt::Testing::ExpectValEq(DNS::InvokeReg_ReadGlobalsEx(0U, nullptr), 0ULL, "InvokeReg_ReadGlobalsEx");
     std::array<std::uint64_t, 8> updInfoBuf{};
-    EXPECT_TRUE(DNS::InvokeReg_ReadUpdateInfo(L"CbntNonexistentIf", updInfoBuf.data()).has_value());
+    CbNt::Testing::ExpectWin32Err(DNS::InvokeReg_ReadUpdateInfo(L"CbntNonexistentIf", updInfoBuf.data()), "InvokeReg_ReadUpdateInfo");
     std::array<std::uint8_t, 64> dummySa{};
-    EXPECT_TRUE(DNS::InvokeSend_MessagePrivateEx(dummyQBlob.data(), dummySa.data(), 0U, 0).has_value());
+    CbNt::Testing::ExpectValNe(DNS::InvokeSend_MessagePrivateEx(dummyQBlob.data(), dummySa.data(), 0U, 0), 0ULL, "InvokeSend_MessagePrivateEx");
 
     constexpr std::uintptr_t kInvalidSock = ~static_cast<std::uintptr_t>(0U);
     const std::uintptr_t udpSock = DNS::InvokeSocket_Create(2U /*AF_INET*/, 2U /*SOCK_DGRAM*/, nullptr, 0U, 0U).value_or(kInvalidSock);
     if (udpSock != 0U && udpSock != kInvalidSock)
     {
-        EXPECT_TRUE(DNS::InvokeSocket_SetTtl(udpSock, 2U, 4U, 0, 0).has_value());
-        EXPECT_TRUE(DNS::InvokeSocket_SetMulticastLoopBack(udpSock, 2U, 0U).has_value());
-        EXPECT_TRUE(DNS::InvokeSocket_SetMulticastInterface(udpSock, 2U, 0U, 0U).has_value());
-        EXPECT_TRUE(DNS::InvokeSocket_JoinMulticast(udpSock, 0U, 2U, 0, 0).has_value());
-        EXPECT_TRUE(DNS::InvokeSocket_TcpListen(kInvalidSock).has_value());
+        CbNt::Testing::ExpectValEq(DNS::InvokeSocket_SetTtl(udpSock, 2U, 4U, 0, 0), 0ULL, "InvokeSocket_SetTtl");
+        CbNt::Testing::ExpectValEq(DNS::InvokeSocket_SetMulticastLoopBack(udpSock, 2U, 0U), 0ULL, "InvokeSocket_SetMulticastLoopBack");
+        CbNt::Testing::ExpectValNe(DNS::InvokeSocket_SetMulticastInterface(udpSock, 2U, 0U, 0U), 0ULL, "InvokeSocket_SetMulticastInterface");
+        CbNt::Testing::ExpectValNe(DNS::InvokeSocket_JoinMulticast(udpSock, 0U, 2U, 0, 0), 0ULL, "InvokeSocket_JoinMulticast");
+        CbNt::Testing::ExpectValNe(DNS::InvokeSocket_TcpListen(kInvalidSock), 0ULL, "InvokeSocket_TcpListen");
         EXPECT_TRUE(DNS::InvokeSocket_CloseEx(udpSock, 0U).has_value());
     }
     else
@@ -516,22 +518,22 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
         static std::int32_t __stdcall Enum3(void*, std::uint32_t, void*) noexcept { return 0; }
         static std::int32_t __stdcall Enum4(const void*, std::uint32_t, std::uint32_t, void*) noexcept { return 0; }
     };
-    EXPECT_TRUE(DBG::InvokeOrdinal_1101(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1102(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeOrdinal_1101(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr), 0ULL, "InvokeOrdinal_1101");
+    CbNt::Testing::ExpectValEq(DBG::InvokeOrdinal_1102(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr), 0ULL, "InvokeOrdinal_1102");
     std::array<std::uint8_t, 64> ordLineBuf{};
     const std::uint32_t ordLineSz = 40U;
     std::memcpy(ordLineBuf.data(), &ordLineSz, sizeof(ordLineSz));
     std::int32_t ordInt = 0;
-    EXPECT_TRUE(DBG::InvokeOrdinal_1104(hProc, nullptr, nullptr, 0U, nullptr, &ordInt, ordLineBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1108(hProc, nullptr, nullptr, 0U, nullptr, &ordInt, ordLineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeOrdinal_1104(hProc, nullptr, nullptr, 0U, nullptr, &ordInt, ordLineBuf.data()), 0ULL, "InvokeOrdinal_1104");
+    CbNt::Testing::ExpectValEq(DBG::InvokeOrdinal_1108(hProc, nullptr, nullptr, 0U, nullptr, &ordInt, ordLineBuf.data()), 0ULL, "InvokeOrdinal_1108");
     std::uint32_t ordU32 = 0U;
-    EXPECT_TRUE(DBG::InvokeOrdinal_1115(hProc, selfBase, 0U, nullptr, 0ULL, &ordU32, ordLineBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1116(hProc, selfBase, 0U, nullptr, 0ULL, &ordU32, ordLineBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1117(hProc, selfBase, "*", nullptr, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1118(hProc, selfBase, L"*", nullptr, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeOrdinal_1115(hProc, selfBase, 0U, nullptr, 0ULL, &ordU32, ordLineBuf.data()), 0ULL, "InvokeOrdinal_1115");
+    CbNt::Testing::ExpectValEq(DBG::InvokeOrdinal_1116(hProc, selfBase, 0U, nullptr, 0ULL, &ordU32, ordLineBuf.data()), 0ULL, "InvokeOrdinal_1116");
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeOrdinal_1117(hProc, selfBase, "*", nullptr, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr), "InvokeOrdinal_1117");
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeOrdinal_1118(hProc, selfBase, L"*", nullptr, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr), "InvokeOrdinal_1118");
     std::int32_t hasMore = 0;
-    EXPECT_TRUE(DBG::InvokeOrdinal_1119(hProc, selfBase, 0U, &hasMore).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1120(hProc, selfBase, 0ULL, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr).has_value());
+    CbNt::Testing::ExpectValNe(DBG::InvokeOrdinal_1119(hProc, selfBase, 0U, &hasMore), 0ULL, "InvokeOrdinal_1119");
+    CbNt::Testing::ExpectValEq(DBG::InvokeOrdinal_1120(hProc, selfBase, 0ULL, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr), 0ULL, "InvokeOrdinal_1120");
 
     // C. UserDump (invalid null path -> FALSE cleanly), FindDebugInfoFileEx/W, FindFileInPath/SearchPath, RemoveInvalidModuleList, ReportSymbolLoadSummary
     EXPECT_EQ(DBG::InvokeDbgHelpCreateUserDump(nullptr, nullptr, nullptr).value_or(1), 0);
@@ -545,31 +547,31 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     EXPECT_EQ(DBG::InvokeFindFileInPath(hProc, symDirA.c_str(), "cbnt_missing_999.pdb", nullptr, 0U, 0U, 0U, pathBufA.data()).value_or(1), 0);
     EXPECT_EQ(DBG::InvokeFindFileInSearchPath(hProc, symDirA.c_str(), "cbnt_missing_999.pdb", 0U, 0U, 0U, pathBufA.data()).value_or(1), 0);
     EXPECT_TRUE(DBG::InvokeRemoveInvalidModuleList(hProc).has_value());
-    EXPECT_TRUE(DBG::InvokeReportSymbolLoadSummary(hProc, L"cbnt_none.dll", nullptr).has_value());
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeReportSymbolLoadSummary(hProc, L"cbnt_none.dll", nullptr), "InvokeReportSymbolLoadSummary");
 
     // D. Legacy 32-bit StackWalk & Sym*32 / Inline / Source / Token / Line / Scope / Type / Srv APIs
     std::array<std::uint8_t, 512> sfBuf{};
     CONTEXT ctx{};
     ctx.ContextFlags = CONTEXT_CONTROL;
     ::RtlCaptureContext(&ctx);
-    EXPECT_TRUE(DBG::InvokeStackWalk(0x014CU /*I386*/, hProc, hThread, sfBuf.data(), &ctx, nullptr, nullptr, nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeStackWalk(0x014CU /*I386*/, hProc, hThread, sfBuf.data(), &ctx, nullptr, nullptr, nullptr, nullptr), "InvokeStackWalk");
 
     std::array<std::uint8_t, 16> srcData{ 'c', 'b', 'n', 't' };
-    EXPECT_TRUE(DBG::InvokeSymAddSourceStream(hProc, selfBase, "cbnt_s1", srcData.data(), srcData.size()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymAddSourceStreamA(hProc, selfBase, "cbnt_s2", srcData.data(), srcData.size()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymAddSourceStreamW(hProc, selfBase, L"cbnt_s3", srcData.data(), srcData.size()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymAddSourceStream(hProc, selfBase, "cbnt_s1", srcData.data(), srcData.size()), 0ULL, "InvokeSymAddSourceStream");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymAddSourceStreamA(hProc, selfBase, "cbnt_s2", srcData.data(), srcData.size()), 0ULL, "InvokeSymAddSourceStreamA");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymAddSourceStreamW(hProc, selfBase, L"cbnt_s3", srcData.data(), srcData.size()), 0ULL, "InvokeSymAddSourceStreamW");
 
-    EXPECT_TRUE(DBG::InvokeSymAddrIncludeInlineTrace(hProc, selfBase).has_value());
-    EXPECT_TRUE(DBG::InvokeSymCompareInlineTrace(hProc, selfBase, 0U, 0ULL, selfBase, 0ULL).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymAddrIncludeInlineTrace(hProc, selfBase), 0ULL, "InvokeSymAddrIncludeInlineTrace");
+    CbNt::Testing::ExpectValNe(DBG::InvokeSymCompareInlineTrace(hProc, selfBase, 0U, 0ULL, selfBase, 0ULL), 0ULL, "InvokeSymCompareInlineTrace");
     std::uint32_t curCtx = 0U;
     std::uint32_t curFrame = 0U;
-    EXPECT_TRUE(DBG::InvokeSymQueryInlineTrace(hProc, selfBase, 0U, 0ULL, selfBase, &curCtx, &curFrame).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymQueryInlineTrace(hProc, selfBase, 0U, 0ULL, selfBase, &curCtx, &curFrame), 0ULL, "InvokeSymQueryInlineTrace");
 
-    EXPECT_TRUE(DBG::InvokeSymEnumSourceFileTokens(hProc, selfBase, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2)).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumSourceLines(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumSourceLinesW(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumerateSymbols(hProc, selfBase32, std::bit_cast<void*>(&LocalDbgEnumCb::Enum4), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumerateSymbolsW(hProc, selfBase32, std::bit_cast<void*>(&LocalDbgEnumCb::Enum4), nullptr).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumSourceFileTokens(hProc, selfBase, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2)), 0ULL, "InvokeSymEnumSourceFileTokens");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumSourceLines(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr), 0ULL, "InvokeSymEnumSourceLines");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumSourceLinesW(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr), 0ULL, "InvokeSymEnumSourceLinesW");
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymEnumerateSymbols(hProc, selfBase32, std::bit_cast<void*>(&LocalDbgEnumCb::Enum4), nullptr), "InvokeSymEnumerateSymbols");
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymEnumerateSymbolsW(hProc, selfBase32, std::bit_cast<void*>(&LocalDbgEnumCb::Enum4), nullptr), "InvokeSymEnumerateSymbolsW");
 
     HANDLE hFind1 = DBG::InvokeSymFindDebugInfoFile(hProc, "cbnt_missing_999.dbg", pathBufA.data(), nullptr, nullptr).value_or(nullptr);
     if (hFind1 != nullptr && hFind1 != INVALID_HANDLE_VALUE) ::CloseHandle(hFind1);
@@ -586,74 +588,74 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     std::uint32_t symStructSz = 88U; // sizeof(SYMBOL_INFO)
     std::memcpy(symBuf.data(), &symStructSz, sizeof(symStructSz));
     std::uint64_t disp64 = 0ULL;
-    EXPECT_TRUE(DBG::InvokeSymFromInlineContext(hProc, selfBase, 0U, &disp64, symBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymFromInlineContextW(hProc, selfBase, 0U, &disp64, symBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymFromToken(hProc, selfBase, 0x06000001U, symBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymFromTokenW(hProc, selfBase, 0x06000001U, symBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymFromInlineContext(hProc, selfBase, 0U, &disp64, symBuf.data()), 0ULL, "InvokeSymFromInlineContext");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymFromInlineContextW(hProc, selfBase, 0U, &disp64, symBuf.data()), 0ULL, "InvokeSymFromInlineContextW");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymFromToken(hProc, selfBase, 0x06000001U, symBuf.data()), 0ULL, "InvokeSymFromToken");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymFromTokenW(hProc, selfBase, 0x06000001U, symBuf.data()), 0ULL, "InvokeSymFromTokenW");
 
-    EXPECT_TRUE(DBG::InvokeSymFunctionTableAccess(hProc, selfBase32).has_value());
+    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymFunctionTableAccess(hProc, selfBase32), "InvokeSymFunctionTableAccess");
     std::array<std::uint64_t, 8> lineOffs{};
-    EXPECT_TRUE(DBG::InvokeSymGetFileLineOffsets64(hProc, "cbnt_none", "cbnt_none.cpp", lineOffs.data(), 8U).has_value());
+    CbNt::Testing::ExpectValIn(DBG::InvokeSymGetFileLineOffsets64(hProc, "cbnt_none", "cbnt_none.cpp", lineOffs.data(), 8U), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeSymGetFileLineOffsets64");
 
     std::array<std::uint8_t, 64> lineBuf{};
     std::uint32_t line32Sz = 24U;
     std::memcpy(lineBuf.data(), &line32Sz, sizeof(line32Sz));
     std::uint32_t disp32 = 0U;
     std::int32_t dispS32 = 0;
-    EXPECT_TRUE(DBG::InvokeSymGetLineFromAddr(hProc, selfBase32, &disp32, lineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromAddr(hProc, selfBase32, &disp32, lineBuf.data()), 0ULL, "InvokeSymGetLineFromAddr");
     {
         const auto rEx = DBG::InvokeSymGetLineFromAddrEx(hProc, selfBase, nullptr, &disp32, lineBuf.data());
 #if defined(_M_X64)
-        EXPECT_TRUE(rEx.has_value());
+        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLineFromAddrEx");
 #else
         static_cast<void>(rEx);
 #endif
     }
     std::uint32_t line64Sz = 40U;
     std::memcpy(lineBuf.data(), &line64Sz, sizeof(line64Sz));
-    EXPECT_TRUE(DBG::InvokeSymGetLineFromInlineContext(hProc, selfBase, 0U, selfBase, &disp32, lineBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymGetLineFromInlineContextW(hProc, selfBase, 0U, selfBase, &disp32, lineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromInlineContext(hProc, selfBase, 0U, selfBase, &disp32, lineBuf.data()), 0ULL, "InvokeSymGetLineFromInlineContext");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromInlineContextW(hProc, selfBase, 0U, selfBase, &disp32, lineBuf.data()), 0ULL, "InvokeSymGetLineFromInlineContextW");
     std::memcpy(lineBuf.data(), &line32Sz, sizeof(line32Sz));
-    EXPECT_TRUE(DBG::InvokeSymGetLineFromName(hProc, "cbnt_none", "cbnt_none.cpp", 1U, &dispS32, lineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromName(hProc, "cbnt_none", "cbnt_none.cpp", 1U, &dispS32, lineBuf.data()), 0ULL, "InvokeSymGetLineFromName");
     std::memcpy(lineBuf.data(), &line64Sz, sizeof(line64Sz));
-    EXPECT_TRUE(DBG::InvokeSymGetLineFromName64(hProc, "cbnt_none", "cbnt_none.cpp", 1U, &dispS32, lineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromName64(hProc, "cbnt_none", "cbnt_none.cpp", 1U, &dispS32, lineBuf.data()), 0ULL, "InvokeSymGetLineFromName64");
     {
         const auto rEx = DBG::InvokeSymGetLineFromNameEx(hProc, "cbnt_none", "cbnt_none.cpp", 1U, nullptr, &dispS32, lineBuf.data());
 #if defined(_M_X64)
-        EXPECT_TRUE(rEx.has_value());
+        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLineFromNameEx");
 #else
         static_cast<void>(rEx);
 #endif
     }
-    EXPECT_TRUE(DBG::InvokeSymGetLineFromNameW64(hProc, L"cbnt_none", L"cbnt_none.cpp", 1U, &dispS32, lineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromNameW64(hProc, L"cbnt_none", L"cbnt_none.cpp", 1U, &dispS32, lineBuf.data()), 0ULL, "InvokeSymGetLineFromNameW64");
     std::memcpy(lineBuf.data(), &line32Sz, sizeof(line32Sz));
-    EXPECT_TRUE(DBG::InvokeSymGetLineNext(hProc, lineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineNext(hProc, lineBuf.data()), 0ULL, "InvokeSymGetLineNext");
     {
         const auto rEx = DBG::InvokeSymGetLineNextEx(hProc, nullptr, lineBuf.data());
 #if defined(_M_X64)
-        EXPECT_TRUE(rEx.has_value());
+        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLineNextEx");
 #else
         static_cast<void>(rEx);
 #endif
     }
-    EXPECT_TRUE(DBG::InvokeSymGetLinePrev(hProc, lineBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLinePrev(hProc, lineBuf.data()), 0ULL, "InvokeSymGetLinePrev");
     {
         const auto rEx = DBG::InvokeSymGetLinePrevEx(hProc, nullptr, lineBuf.data());
 #if defined(_M_X64)
-        EXPECT_TRUE(rEx.has_value());
+        CbNt::Testing::ExpectBoolFlag(rEx, "InvokeSymGetLinePrevEx");
 #else
         static_cast<void>(rEx);
 #endif
     }
 
-    EXPECT_TRUE(DBG::InvokeSymGetModuleBase(hProc, selfBase32).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetModuleBase(hProc, selfBase32), 0ULL, "InvokeSymGetModuleBase");
     std::array<std::uint8_t, 1024> modInfoBuf{};
     std::uint32_t modInfoSz = 584U;
     std::memcpy(modInfoBuf.data(), &modInfoSz, sizeof(modInfoSz));
-    EXPECT_TRUE(DBG::InvokeSymGetModuleInfo(hProc, selfBase32, modInfoBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymGetModuleInfoW(hProc, selfBase32, modInfoBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymGetScope(hProc, selfBase, 0U, symBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymGetScopeW(hProc, selfBase, 0U, symBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetModuleInfo(hProc, selfBase32, modInfoBuf.data()), 0ULL, "InvokeSymGetModuleInfo");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetModuleInfoW(hProc, selfBase32, modInfoBuf.data()), 0ULL, "InvokeSymGetModuleInfoW");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetScope(hProc, selfBase, 0U, symBuf.data()), 0ULL, "InvokeSymGetScope");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetScopeW(hProc, selfBase, 0U, symBuf.data()), 0ULL, "InvokeSymGetScopeW");
 
     EXPECT_EQ(DBG::InvokeSymGetSourceFile(hProc, selfBase, nullptr, "cbnt_none.cpp", pathBufA.data(), MAX_PATH).value_or(1), 0);
     EXPECT_EQ(DBG::InvokeSymGetSourceFileW(hProc, selfBase, nullptr, L"cbnt_none.cpp", pathBufW.data(), MAX_PATH).value_or(1), 0);
@@ -679,10 +681,10 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     std::array<std::uint8_t, 512> oldSymBuf{};
     std::uint32_t oldSymSz = 32U;
     std::memcpy(oldSymBuf.data(), &oldSymSz, sizeof(oldSymSz));
-    EXPECT_TRUE(DBG::InvokeSymGetSymFromAddr(hProc, selfBase32, &disp32, oldSymBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymGetSymFromName(hProc, "cbnt_nonexistent_sym_999", oldSymBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymGetSymNext(hProc, oldSymBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeSymGetSymPrev(hProc, oldSymBuf.data()).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetSymFromAddr(hProc, selfBase32, &disp32, oldSymBuf.data()), 0ULL, "InvokeSymGetSymFromAddr");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetSymFromName(hProc, "cbnt_nonexistent_sym_999", oldSymBuf.data()), 0ULL, "InvokeSymGetSymFromName");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetSymNext(hProc, oldSymBuf.data()), 0ULL, "InvokeSymGetSymNext");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetSymPrev(hProc, oldSymBuf.data()), 0ULL, "InvokeSymGetSymPrev");
 
     std::array<char, MAX_PATH> dbgFileBufA{};
     std::array<wchar_t, MAX_PATH> dbgFileBufW{};
@@ -698,9 +700,9 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     EXPECT_EQ(DBG::InvokeSymLoadModule64(hProc, nullptr, "cbnt_missing_999.dll", nullptr, 0ULL, 0U).value_or(1ULL), 0ULL);
     EXPECT_EQ(DBG::InvokeSymUnloadModule(hProc, 0U).value_or(1), 0);
 
-    EXPECT_TRUE(DBG::InvokeSymRegisterCallback(hProc, nullptr, nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymRegisterFunctionEntryCallback(hProc, nullptr, nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymSetContext(hProc, sfBuf.data(), &ctx).has_value());
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymRegisterCallback(hProc, nullptr, nullptr), 0ULL, "InvokeSymRegisterCallback");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymRegisterFunctionEntryCallback(hProc, nullptr, nullptr), 0ULL, "InvokeSymRegisterFunctionEntryCallback");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSetContext(hProc, sfBuf.data(), &ctx), 0ULL, "InvokeSymSetContext");
     EXPECT_EQ(DBG::InvokeSymSetDiaSession(hProc, selfBase, nullptr).value_or(1), 0);
     EXPECT_EQ(DBG::InvokeSymSetScopeFromIndex(hProc, selfBase, 0U).value_or(1), 0);
     EXPECT_EQ(DBG::InvokeSymSetScopeFromInlineContext(hProc, selfBase, 0U).value_or(1), 0);
@@ -718,10 +720,10 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
 
     if (didInit)
     {
-        static_cast<void>(DBG::InvokeSymCleanup(hProc));
+        CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymCleanup(hProc), "InvokeSymCleanup");
         EXPECT_GE(mockSvcMgr.releaseCalls.load(std::memory_order_relaxed), 1U);
     }
-    static_cast<void>(DBG::InvokeSymSetOptions(prevOpts));
+    CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymSetOptions(prevOpts), "InvokeSymSetOptions");
     static_cast<void>(DBG::InvokeSetSymLoadError(0U));
 
     // E. Child-isolated WinDbg extension suite (22 exports: WinDbgExtensionDllInit, _EFN_DumpImage, block..vc7fpo, callbacks)

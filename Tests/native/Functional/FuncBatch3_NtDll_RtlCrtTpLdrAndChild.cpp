@@ -5,6 +5,7 @@
 ///        Tp* native threadpool, Ldr* queries, MD4/MD5/A_SHA1 exact test vectors, and ntdll CRT exports.
 
 #include <gtest/gtest.h>
+#include "../Common/OutcomeAssertions.h"
 
 #include "../Common/SubsystemFixtures.h"
 #include "../Common/TestFixtures.h"
@@ -153,10 +154,10 @@ TEST(Func_NtDll_RtlCrtTpLdr, RtlStringsHeapBitmapCompressionSyncSecurityTimeAndN
         blk = InvokeRtlReAllocateHeap(hh, 0x00000008UL, blk, 256U).value();
         ASSERT_NE(blk, nullptr);
         EXPECT_EQ(InvokeRtlSizeHeap(hh, 0U, blk).value(), 256U);
-        static_cast<void>(InvokeRtlLockHeap(hh));
-        static_cast<void>(InvokeRtlUnlockHeap(hh));
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlLockHeap(hh), "InvokeRtlLockHeap");
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlUnlockHeap(hh), "InvokeRtlUnlockHeap");
         EXPECT_NE(InvokeRtlFreeHeap(hh, 0U, blk).value(), 0U);
-        static_cast<void>(InvokeRtlCompactHeap(hh, 0U));
+        CbNt::Testing::ExpectValNe(InvokeRtlCompactHeap(hh, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeRtlCompactHeap");
         EXPECT_EQ(InvokeRtlDestroyHeap(hh).value(), nullptr);
 
         std::array<std::uint32_t, 4U> bmWords{};
@@ -213,7 +214,7 @@ TEST(Func_NtDll_RtlCrtTpLdr, RtlStringsHeapBitmapCompressionSyncSecurityTimeAndN
         RtlCriticalSection cs{};
         EXPECT_TRUE(IsNtSuccess(InvokeRtlInitializeCriticalSection(&cs).value()));
         EXPECT_NE(InvokeRtlTryEnterCriticalSection(&cs).value(), 0U);
-        static_cast<void>(InvokeRtlLeaveCriticalSection(&cs));
+        CbNt::Testing::ExpectNtOk(InvokeRtlLeaveCriticalSection(&cs), "InvokeRtlLeaveCriticalSection");
         EXPECT_TRUE(IsNtSuccess(InvokeRtlEnterCriticalSection(&cs).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeRtlLeaveCriticalSection(&cs).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeRtlDeleteCriticalSection(&cs).value()));
@@ -259,7 +260,7 @@ TEST(Func_NtDll_RtlCrtTpLdr, RtlStringsHeapBitmapCompressionSyncSecurityTimeAndN
         EXPECT_EQ(secBack, 1767225600U);
         struct RtlTimeFields { std::int16_t y, mo, d, h, mi, s, ms, wd; };
         RtlTimeFields tf{};
-        static_cast<void>(InvokeRtlTimeToTimeFields(&ntTime, &tf));
+        CbNt::Testing::ExpectVoidAbiCall(InvokeRtlTimeToTimeFields(&ntTime, &tf), "InvokeRtlTimeToTimeFields");
         EXPECT_EQ(tf.y, 2026); EXPECT_EQ(tf.mo, 1); EXPECT_EQ(tf.d, 1);
         LARGE_INTEGER backTime{};
         EXPECT_NE(InvokeRtlTimeFieldsToTime(&tf, &backTime).value(), 0U);
@@ -292,9 +293,9 @@ TEST(Func_NtDll_RtlCrtTpLdr, RtlStringsHeapBitmapCompressionSyncSecurityTimeAndN
         EXPECT_NE(InvokeRtlDosPathNameToNtPathName_U(L"C:\\Windows", &ntOut, nullptr, nullptr).value(), 0U);
         static_cast<void>(InvokeRtlFreeUnicodeString(&ntOut));
         wchar_t dosPath[] = L"C:\\Windows";
-        static_cast<void>(InvokeRtlDetermineDosPathNameType_U(dosPath));
+        CbNt::Testing::ExpectValEq(InvokeRtlDetermineDosPathNameType_U(dosPath), 2U, "InvokeRtlDetermineDosPathNameType_U");
         std::uint32_t seed = 12345U;
-        static_cast<void>(InvokeRtlRandomEx(&seed));
+        CbNt::Testing::ExpectValNe(InvokeRtlRandomEx(&seed), 0ULL, "InvokeRtlRandomEx");
     }
 }
 
@@ -367,9 +368,9 @@ TEST(Func_NtDll_RtlCrtTpLdr, NativeThreadPoolLdrCryptoHashesAndNtCrtExports)
     {
         struct MdCtx { std::uint32_t i[2]; std::uint32_t buf[4]; std::uint8_t in[64]; std::uint8_t digest[16]; };
         MdCtx md5{};
-        static_cast<void>(InvokeMD5Init(&md5));
-        static_cast<void>(InvokeMD5Update(&md5, "abc", 3U));
-        static_cast<void>(InvokeMD5Final(&md5));
+        CbNt::Testing::ExpectVoidAbiCall(InvokeMD5Init(&md5), "InvokeMD5Init");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeMD5Update(&md5, "abc", 3U), "InvokeMD5Update");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeMD5Final(&md5), "InvokeMD5Final");
         // RFC 1321 MD5("abc") = 90 01 50 98 3c d2 4f b0 d6 96 3f 7d 28 e1 7f 72
         EXPECT_EQ(md5.digest[0], 0x90U);
         EXPECT_EQ(md5.digest[1], 0x01U);
@@ -377,9 +378,9 @@ TEST(Func_NtDll_RtlCrtTpLdr, NativeThreadPoolLdrCryptoHashesAndNtCrtExports)
         EXPECT_EQ(md5.digest[15], 0x72U);
 
         MdCtx md4{};
-        static_cast<void>(InvokeMD4Init(&md4));
-        static_cast<void>(InvokeMD4Update(&md4, "abc", 3U));
-        static_cast<void>(InvokeMD4Final(&md4));
+        CbNt::Testing::ExpectVoidAbiCall(InvokeMD4Init(&md4), "InvokeMD4Init");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeMD4Update(&md4, "abc", 3U), "InvokeMD4Update");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeMD4Final(&md4), "InvokeMD4Final");
         // RFC 1320 MD4("abc") = a4 48 01 7a af 21 d8 52 5f c1 0a e8 7a a6 72 9d
         EXPECT_EQ(md4.digest[0], 0xA4U);
         EXPECT_EQ(md4.digest[1], 0x48U);
@@ -387,9 +388,9 @@ TEST(Func_NtDll_RtlCrtTpLdr, NativeThreadPoolLdrCryptoHashesAndNtCrtExports)
 
         std::array<std::uint8_t, 128U> shaCtx{};
         std::array<std::uint32_t, 5U> shaOut{};
-        static_cast<void>(InvokeA_SHAInit(shaCtx.data()));
-        static_cast<void>(InvokeA_SHAUpdate(shaCtx.data(), "abc", std::bit_cast<const void*>(static_cast<std::uintptr_t>(3U))));
-        static_cast<void>(InvokeA_SHAFinal(shaCtx.data(), shaOut.data()));
+        CbNt::Testing::ExpectVoidAbiCall(InvokeA_SHAInit(shaCtx.data()), "InvokeA_SHAInit");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeA_SHAUpdate(shaCtx.data(), "abc", std::bit_cast<const void*>(static_cast<std::uintptr_t>(3U))), "InvokeA_SHAUpdate");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeA_SHAFinal(shaCtx.data(), shaOut.data()), "InvokeA_SHAFinal");
         // FIPS 180-4 SHA-1("abc") = a9 99 3e 36 ...
         const auto* shaBytes = std::bit_cast<const std::uint8_t*>(shaOut.data());
         EXPECT_EQ(shaBytes[0], 0xA9U);

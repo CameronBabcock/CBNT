@@ -5,6 +5,7 @@
 ///        options/auth/copy/reset, Network protseq & Mgmt queries, and NDR data tables.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/RpcRt4Exports.h>
 
@@ -117,7 +118,7 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     EXPECT_EQ(RPC::InvokeUuidEqual(&u1, &uNil, &st).value_or(1), 0);
     EXPECT_EQ(RPC::InvokeUuidCompare(&u1, &u1, &st).value_or(1), 0);
     EXPECT_NE(RPC::InvokeUuidCompare(&u1, &uNil, &st).value_or(0), 0);
-    static_cast<void>(RPC::InvokeUuidHash(&u1, &st));
+    CbNt::Testing::ExpectValNe(RPC::InvokeUuidHash(&u1, &st), 0ULL, "InvokeUuidHash");
     EXPECT_EQ(st, kRpcSOk);
 
     std::uint8_t* strU1A = nullptr;
@@ -209,7 +210,7 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     eei.generatingComponent = 1U;
     eei.status = 5U;
     eei.detectionLocation = 10U;
-    static_cast<void>(RPC::InvokeRpcErrorAddRecord(&eei));
+    CbNt::Testing::ExpectWin32Err(RPC::InvokeRpcErrorAddRecord(&eei), "InvokeRpcErrorAddRecord");
 
     LocalRpcErrorEnumHandle eeEnum{};
     ASSERT_EQ(RPC::InvokeRpcErrorStartEnumeration(&eeEnum).value_or(-1), kRpcSOk);
@@ -241,7 +242,7 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     }
     EXPECT_EQ(RPC::InvokeRpcErrorEndEnumeration(&eeEnum).value_or(-1), kRpcSOk);
     EXPECT_TRUE(RPC::InvokeRpcErrorClearInformation().has_value());
-    static_cast<void>(RPC::InvokeI_RpcGetExtendedError());
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcGetExtendedError(), 0ULL, "InvokeI_RpcGetExtendedError");
 
     // F. StringBinding Compose/Parse & Binding Handle lifecycle (A/W, Copy, Object, Option, AuthInfo, Reset, Free)
     std::uint8_t protA[] = "ncalrpc";
@@ -292,14 +293,14 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     if (RPC::InvokeRpcBindingInqAuthInfoA(hBindA, &spnA, &authLvl, &authSvc, &authId, &authzSvc).value_or(-1) == kRpcSOk)
     {
         EXPECT_EQ(authLvl, 6U);
-        if (spnA != nullptr) static_cast<void>(RPC::InvokeRpcStringFreeA(&spnA));
+        if (spnA != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeA(&spnA), "InvokeRpcStringFreeA");
     }
     struct LocalRpcSecQos { std::uint32_t ver; std::uint32_t caps; std::uint32_t idTrack; std::uint32_t impLvl; };
     LocalRpcSecQos qos{};
     spnA = nullptr;
     if (RPC::InvokeRpcBindingInqAuthInfoExA(hBindA, &spnA, &authLvl, &authSvc, &authId, &authzSvc, 1U, &qos).value_or(-1) == kRpcSOk)
     {
-        if (spnA != nullptr) static_cast<void>(RPC::InvokeRpcStringFreeA(&spnA));
+        if (spnA != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeA(&spnA), "InvokeRpcStringFreeA");
     }
 
     void* hBindCopy = nullptr;
@@ -330,12 +331,12 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     std::uint16_t* spnW = nullptr;
     if (RPC::InvokeRpcBindingInqAuthInfoW(hBindW, &spnW, &authLvl, &authSvc, &authId, &authzSvc).value_or(-1) == kRpcSOk)
     {
-        if (spnW != nullptr) static_cast<void>(RPC::InvokeRpcStringFreeW(&spnW));
+        if (spnW != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&spnW), "InvokeRpcStringFreeW");
     }
     spnW = nullptr;
     if (RPC::InvokeRpcBindingInqAuthInfoExW(hBindW, &spnW, &authLvl, &authSvc, &authId, &authzSvc, 1U, &qos).value_or(-1) == kRpcSOk)
     {
-        if (spnW != nullptr) static_cast<void>(RPC::InvokeRpcStringFreeW(&spnW));
+        if (spnW != nullptr) CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&spnW), "InvokeRpcStringFreeW");
     }
     EXPECT_EQ(RPC::InvokeRpcBindingFree(&hBindW).value_or(-1), kRpcSOk);
 
@@ -360,9 +361,9 @@ TEST(Func_CapRpcRt4, UuidAllocatorsMesErrorInfoBindingsNetworkMgmtAndData)
     {
         EXPECT_EQ(RPC::InvokeRpcMgmtStatsVectorFree(&pStats).value_or(-1), kRpcSOk);
     }
-    static_cast<void>(RPC::InvokeRpcMgmtIsServerListening(nullptr));
-    static_cast<void>(RPC::InvokeRpcMgmtSetCancelTimeout(5));
-    static_cast<void>(RPC::InvokeRpcTestCancel());
+    CbNt::Testing::ExpectWin32Err(RPC::InvokeRpcMgmtIsServerListening(nullptr), "InvokeRpcMgmtIsServerListening");
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcMgmtSetCancelTimeout(5), 0ULL, "InvokeRpcMgmtSetCancelTimeout");
+    CbNt::Testing::ExpectWin32Err(RPC::InvokeRpcTestCancel(), "InvokeRpcTestCancel");
     EXPECT_TRUE(RPC::InvokeRpcServerYield().has_value());
     EXPECT_EQ(RPC::InvokeI_RpcExceptionFilter(STATUS_ACCESS_VIOLATION).value_or(1), 0 /*EXCEPTION_CONTINUE_SEARCH*/);
     EXPECT_NE(RPC::InvokeI_RpcExceptionFilter(1722U /*RPC_S_SERVER_UNAVAILABLE*/).value_or(0), 0);

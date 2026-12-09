@@ -6,6 +6,7 @@
 ///        heap allocators, service instances, cache/config queries, DnsGlobals data export).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/BCryptExports.h>
 #include <Layers/Crypt32Exports.h>
@@ -253,7 +254,7 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     void* hSess = WH::InvokeWinHttpOpen(L"CBNT-Cap/1.0", 1U /*WINHTTP_ACCESS_TYPE_NO_PROXY*/, nullptr, nullptr, 0U).value_or(nullptr);
     ASSERT_NE(hSess, nullptr);
     g_winHttpCallbacks.store(0U);
-    static_cast<void>(WH::InvokeWinHttpSetStatusCallback(hSess, std::bit_cast<void*>(&TestWinHttpCallback), 0xFFFFFFFFU, 0U));
+    CbNt::Testing::ExpectPtrNull(WH::InvokeWinHttpSetStatusCallback(hSess, std::bit_cast<void*>(&TestWinHttpCallback), 0xFFFFFFFFU, 0U), "InvokeWinHttpSetStatusCallback");
 
     void* hConn = WH::InvokeWinHttpConnect(hSess, L"127.0.0.1", httpSrv.Port(), 0U).value_or(nullptr);
     ASSERT_NE(hConn, nullptr);
@@ -276,7 +277,7 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     std::uint32_t cbHdrBuf = 0U;
     void* pHdrs = nullptr;
     std::uint32_t hdrCount = 0U;
-    static_cast<void>(WH::InvokeWinHttpQueryHeadersEx(hReq, 22U /*RAW_HEADERS_CRLF*/, 0ULL, 0U, &hdrIdx, nullptr, nullptr, &cbHdrBuf, &pHdrs, &hdrCount));
+    CbNt::Testing::ExpectWin32Err(WH::InvokeWinHttpQueryHeadersEx(hReq, 22U /*RAW_HEADERS_CRLF*/, 0ULL, 0U, &hdrIdx, nullptr, nullptr, &cbHdrBuf, &pHdrs, &hdrCount), "InvokeWinHttpQueryHeadersEx");
     if (cbHdrBuf > 0U)
     {
         std::vector<std::uint8_t> hBuf(cbHdrBuf);
@@ -296,7 +297,7 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     std::uint32_t supp = 0U;
     std::uint32_t first = 0U;
     std::uint32_t target = 0U;
-    static_cast<void>(WH::InvokeWinHttpQueryAuthSchemes(hReq, &supp, &first, &target));
+    CbNt::Testing::ExpectValEq(WH::InvokeWinHttpQueryAuthSchemes(hReq, &supp, &first, &target), 0ULL, "InvokeWinHttpQueryAuthSchemes");
     EXPECT_NE(WH::InvokeWinHttpSetCredentials(hReq, 0U /*SERVER*/, 1U /*BASIC*/, L"cbnt", L"test", nullptr).value_or(0), 0);
 
     // WinHttpQueryConnectionGroup + WinHttpFreeQueryConnectionGroupResult
@@ -308,9 +309,9 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
         static_cast<void>(WH::InvokeWinHttpFreeQueryConnectionGroupResult(pConnGrp));
     }
 
-    static_cast<void>(WH::InvokeWinHttpSetStatusCallback(hSess, nullptr, 0xFFFFFFFFU, 0U));
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hReq));
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hConn));
+    CbNt::Testing::ExpectValNe(WH::InvokeWinHttpSetStatusCallback(hSess, nullptr, 0xFFFFFFFFU, 0U), 0ULL, "InvokeWinHttpSetStatusCallback");
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hReq), "InvokeWinHttpCloseHandle");
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hConn), "InvokeWinHttpCloseHandle");
 
     // B. Live RFC 6455 WebSocket Echo Round-Trip (ALL 6 WinHttpWebSocket* APIs!)
     ScopedLoopbackWebSocketServer wsSrv;
@@ -323,7 +324,7 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     ASSERT_NE(WH::InvokeWinHttpSendRequest(hWsReq, nullptr, 0U, nullptr, 0U, 0U, 0U).value_or(0), 0);
     ASSERT_NE(WH::InvokeWinHttpReceiveResponse(hWsReq, nullptr).value_or(0), 0);
     void* hWs = WH::InvokeWinHttpWebSocketCompleteUpgrade(hWsReq, 0U).value_or(nullptr);
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hWsReq));
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hWsReq), "InvokeWinHttpCloseHandle");
     ASSERT_NE(hWs, nullptr);
 
     std::string wsMsg = "CBNT-WebSocket-Echo-Verified!";
@@ -342,8 +343,8 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     std::uint32_t closeLen = 0U;
     EXPECT_EQ(WH::InvokeWinHttpWebSocketQueryCloseStatus(hWs, &closeStatus, closeReason.data(), 32U, &closeLen).value_or(1U), 0U);
     EXPECT_EQ(closeStatus, 1000U);
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hWs));
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hWsConn));
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hWs), "InvokeWinHttpCloseHandle");
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hWsConn), "InvokeWinHttpCloseHandle");
 
     // C. Proxy resolver (requires WINHTTP_FLAG_ASYNC session), settings queries, notifications, UI string, COM entrypoints
     void* hAsyncSess = WH::InvokeWinHttpOpen(L"CBNT-AsyncProxy/1.0", 0U, nullptr, nullptr, 0x10000000U /*WINHTTP_FLAG_ASYNC*/).value_or(nullptr);
@@ -352,9 +353,9 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     EXPECT_EQ(WH::InvokeWinHttpCreateProxyResolver(hAsyncSess, &hRes).value_or(1U), 0U);
     if (hRes != nullptr)
     {
-        static_cast<void>(WH::InvokeWinHttpCloseHandle(hRes));
+        CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hRes), "InvokeWinHttpCloseHandle");
     }
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hAsyncSess));
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hAsyncSess), "InvokeWinHttpCloseHandle");
     std::uint32_t pVer = 0U;
     EXPECT_EQ(WH::InvokeWinHttpGetProxySettingsVersion(hSess, &pVer).value_or(1U), 0U);
     EXPECT_EQ(WH::InvokeWinHttpResetAutoProxy(hSess, 0x00000001U /*ALL*/).value_or(1U), 0U);
@@ -427,12 +428,12 @@ TEST(Func_CapNet_WinHttp, WebSocketEchoCallbacksHeadersExAndProxyQueries)
     EXPECT_EQ(WH::InvokeWinHttpProtocolCompleteUpgrade(nullptr, 0U).value_or(std::bit_cast<void*>(static_cast<std::uintptr_t>(1U))), nullptr);
     EXPECT_NE(WH::InvokeWinHttpProtocolSend(nullptr, 0ULL, body.data(), 4U).value_or(0U), 0U);
     EXPECT_NE(WH::InvokeWinHttpProtocolReceive(nullptr, 0ULL, body.data(), 4U, &dummyOut).value_or(0U), 0U);
-    static_cast<void>(WH::InvokeDllCanUnloadNow());
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeDllCanUnloadNow(), "InvokeDllCanUnloadNow");
     GUID zeroGuid{};
     void* pObj = nullptr;
     EXPECT_LT(WH::InvokeDllGetClassObject(&zeroGuid, &zeroGuid, &pObj).value_or(0), 0);
 
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hSess));
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hSess), "InvokeWinHttpCloseHandle");
 }
 
 // ============================================================================
@@ -520,12 +521,12 @@ TEST(Func_CapNet_Ws2_32, LoopbackWsaExAddrInfoLookupWscAndWahTable)
     {
         std::uint32_t recvdCount = 0U;
         std::array<OVERLAPPED_ENTRY, 4> entries{};
-        static_cast<void>(WS::InvokeProcessSocketNotifications(hIocp, 0U, nullptr, 0U, 4U, entries.data(), &recvdCount));
+        CbNt::Testing::ExpectValNe(WS::InvokeProcessSocketNotifications(hIocp, 0U, nullptr, 0U, 4U, entries.data(), &recvdCount), 0ULL, "InvokeProcessSocketNotifications");
         ::CloseHandle(hIocp);
     }
-    static_cast<void>(WS::Invokeclosesocket(asock));
-    static_cast<void>(WS::Invokeclosesocket(csock));
-    static_cast<void>(WS::Invokeclosesocket(lsock));
+    CbNt::Testing::ExpectValEq(WS::Invokeclosesocket(asock), 0ULL, "Invokeclosesocket");
+    CbNt::Testing::ExpectValEq(WS::Invokeclosesocket(csock), 0ULL, "Invokeclosesocket");
+    CbNt::Testing::ExpectValEq(WS::Invokeclosesocket(lsock), 0ULL, "Invokeclosesocket");
 
     // C. UDP loopback WSASendMsg
     Fix::ScopedLoopbackUdpPair udp;
@@ -550,14 +551,14 @@ TEST(Func_CapNet_Ws2_32, LoopbackWsaExAddrInfoLookupWscAndWahTable)
 
     // D. Read-only namespace, protocol, and WSC catalog queries + WSAIsBlocking / WSACancelBlockingCall / WSAGetQOSByName
     std::uint32_t nspLenA = 0U;
-    static_cast<void>(WS::InvokeWSAEnumNameSpaceProvidersExA(&nspLenA, nullptr));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSAEnumNameSpaceProvidersExA(&nspLenA, nullptr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSAEnumNameSpaceProvidersExA");
     if (nspLenA > 0U)
     {
         std::vector<std::uint8_t> bufA(nspLenA);
         EXPECT_GT(WS::InvokeWSAEnumNameSpaceProvidersExA(&nspLenA, bufA.data()).value_or(-1), 0);
     }
     std::uint32_t nspLenW = 0U;
-    static_cast<void>(WS::InvokeWSAEnumNameSpaceProvidersExW(&nspLenW, nullptr));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSAEnumNameSpaceProvidersExW(&nspLenW, nullptr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSAEnumNameSpaceProvidersExW");
     if (nspLenW > 0U)
     {
         std::vector<std::uint8_t> bufW(nspLenW);
@@ -565,7 +566,7 @@ TEST(Func_CapNet_Ws2_32, LoopbackWsaExAddrInfoLookupWscAndWahTable)
     }
     std::uint32_t protoLen = 0U;
     std::int32_t wscErr = 0;
-    static_cast<void>(WS::InvokeWSCEnumProtocols(nullptr, nullptr, &protoLen, &wscErr));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSCEnumProtocols(nullptr, nullptr, &protoLen, &wscErr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSCEnumProtocols");
     ASSERT_GT(protoLen, 0U);
     std::vector<std::uint8_t> protos(protoLen);
     const auto pCnt = WS::InvokeWSCEnumProtocols(nullptr, protos.data(), &protoLen, &wscErr).value_or(-1);
@@ -582,14 +583,14 @@ TEST(Func_CapNet_Ws2_32, LoopbackWsaExAddrInfoLookupWscAndWahTable)
         EXPECT_GT(pathLen, 0);
         std::uint32_t catInfo = 0U;
         std::size_t catSz = sizeof(catInfo);
-        static_cast<void>(WS::InvokeWSCGetProviderInfo(&pi.ProviderId, 0U /*ProviderInfoLspCategories*/, std::bit_cast<std::uint8_t*>(&catInfo), &catSz, 0U, &wscErr));
+        CbNt::Testing::ExpectValIn(WS::InvokeWSCGetProviderInfo(&pi.ProviderId, 0U /*ProviderInfoLspCategories*/, std::bit_cast<std::uint8_t*>(&catInfo), &catSz, 0U, &wscErr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSCGetProviderInfo");
     }
     std::uint32_t appCat = 0U;
     std::array<wchar_t, MAX_PATH> exePath{};
     const auto exeLen = ::GetModuleFileNameW(nullptr, exePath.data(), MAX_PATH);
-    static_cast<void>(WS::InvokeWSCGetApplicationCategory(exePath.data(), exeLen, nullptr, 0U, &appCat, &wscErr));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSCGetApplicationCategory(exePath.data(), exeLen, nullptr, 0U, &appCat, &wscErr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSCGetApplicationCategory");
     EXPECT_EQ(WS::InvokeWSAIsBlocking().value_or(-1), 0);
-    static_cast<void>(WS::InvokeWSACancelBlockingCall());
+    CbNt::Testing::ExpectValIn(WS::InvokeWSACancelBlockingCall(), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSACancelBlockingCall");
 
     // WSALookupServiceBeginW / NextW / End for localhost (SVCID_INET_HOSTADDRBYNAME)
     GUID hostGuid = { 0x0002A803U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
@@ -631,7 +632,7 @@ TEST(Func_CapNet_Ws2_32, LoopbackWsaExAddrInfoLookupWscAndWahTable)
         std::array<std::uintptr_t, 4> tidBuf{};
         if (WS::InvokeWahOpenCurrentThread(static_cast<std::uintptr_t>(hApc), std::bit_cast<HANDLE*>(tidBuf.data())).value_or(1U) == 0U)
         {
-            static_cast<void>(WS::InvokeWahCloseThread(static_cast<std::uintptr_t>(hApc), tidBuf.data()));
+            CbNt::Testing::ExpectValEq(WS::InvokeWahCloseThread(static_cast<std::uintptr_t>(hApc), tidBuf.data()), 0ULL, "InvokeWahCloseThread");
         }
         EXPECT_EQ(WS::InvokeWahCloseApcHelper(static_cast<std::uintptr_t>(hApc)).value_or(1U), 0U);
     }
@@ -643,7 +644,7 @@ TEST(Func_CapNet_Ws2_32, LoopbackWsaExAddrInfoLookupWscAndWahTable)
     void* hNotifHlp = nullptr;
     if (WS::InvokeWahOpenNotificationHandleHelper(&hNotifHlp).value_or(1U) == 0U && hNotifHlp != nullptr)
     {
-        static_cast<void>(WS::InvokeWahCloseNotificationHandleHelper(std::bit_cast<const std::uint16_t*>(hNotifHlp)));
+        CbNt::Testing::ExpectValEq(WS::InvokeWahCloseNotificationHandleHelper(std::bit_cast<const std::uint16_t*>(hNotifHlp)), 0ULL, "InvokeWahCloseNotificationHandleHelper");
     }
 }
 
@@ -677,9 +678,9 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
 
     // C. Pure utility, time, IPv6/IPv4 reverse name round-trip, name compare Ex/UTF8, status string
     EXPECT_GT(DNS::InvokeGetCurrentTimeInSeconds().value_or(0U), 0U);
-    static_cast<void>(DNS::InvokeUtil_IsIp6Running());
+    CbNt::Testing::ExpectBoolFlag(DNS::InvokeUtil_IsIp6Running(), "InvokeUtil_IsIp6Running");
     EXPECT_EQ(DNS::InvokeUtil_IsRunningOnXboxOne().value_or(1U), 0U);
-    static_cast<void>(DNS::InvokeDnsIsZtEnabled());
+    CbNt::Testing::ExpectValEq(DNS::InvokeDnsIsZtEnabled(), 0ULL, "InvokeDnsIsZtEnabled");
     EXPECT_NE(DNS::InvokeDnsStatusString(0).value_or(0U), 0U);
 
     // IPv4 reverse name: 127.0.0.1 -> "1.0.0.127.in-addr.arpa."
@@ -713,7 +714,7 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
     if (DNS::InvokeDnsQuery_A("localhost", 1U /*A*/, 0x00000010U, nullptr, &recA, nullptr).value_or(-1) == 0 && recA != nullptr)
     {
         std::int32_t isFlat = -1;
-        static_cast<void>(DNS::InvokeDnsIsFlatRecord(recA, 0ULL, &isFlat));
+        CbNt::Testing::ExpectValEq(DNS::InvokeDnsIsFlatRecord(recA, 0ULL, &isFlat), 0ULL, "InvokeDnsIsFlatRecord");
         static_cast<void>(DNS::InvokeDnsRecordListFree(recA, 1U /*DnsFreeRecordList*/));
     }
     void* recW = nullptr;
@@ -737,7 +738,7 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
     EXPECT_TRUE(DNS::InvokeDnsServiceFreeInstance(svc).has_value());
 
     // F. Read-only config, cache, adapters, well-known servers, NRPT, proxy, ZT queries
-    static_cast<void>(DNS::InvokeDnsQueryConfigDword(0U, nullptr));
+    CbNt::Testing::ExpectValEq(DNS::InvokeDnsQueryConfigDword(0U, nullptr), 0ULL, "InvokeDnsQueryConfigDword");
     if (const auto cfgAlloc = DNS::InvokeDnsQueryConfigAllocEx(1U /*DnsConfigPrimaryDomainName_W*/, nullptr, 0U).value_or(0U); cfgAlloc != 0U)
     {
         static_cast<void>(DNS::InvokeDnsFree(std::bit_cast<void*>(cfgAlloc), 0U));

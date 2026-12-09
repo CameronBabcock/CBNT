@@ -7,6 +7,7 @@
 ///        all 16 redirected-stdin readers, and 11 --child-exec abort/assert/purecall/GS/cexit probes.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/UcrtBaseExports.h>
 #include <TestFixtures.h>
@@ -142,6 +143,7 @@ void SuppressChildDialogs() noexcept
 
 int ChildUcrtStdinReaders()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     Fix::ScopedTempDir td(L"cbnt_ucrt_stdin");
     if (!td.Valid())
     {
@@ -162,8 +164,8 @@ int ChildUcrtStdinReaders()
         return 11;
     }
     const char* narrowData = "ABCDline1\nline2\nline3\nline4\n";
-    static_cast<void>(UCRT::Invokefwrite(narrowData, 1U, std::strlen(narrowData), wf));
-    static_cast<void>(UCRT::Invokefclose(wf));
+    childVerify.VerifyNe(UCRT::Invokefwrite(narrowData, 1U, std::strlen(narrowData), wf), 0ULL, "Invokefwrite");
+    childVerify.VerifyEq(UCRT::Invokefclose(wf), 0ULL, "Invokefclose");
 
     void* stdinStream = UCRT::Invoke_acrt_iob_func(0U).value_or(nullptr);
     if (stdinStream == nullptr)
@@ -195,8 +197,8 @@ int ChildUcrtStdinReaders()
         return 30;
     }
     const char* wideAsciiData = "WXYZwline1\nwline2\nwline3\nwline4\n";
-    static_cast<void>(UCRT::Invokefwrite(wideAsciiData, 1U, std::strlen(wideAsciiData), wf2));
-    static_cast<void>(UCRT::Invokefclose(wf2));
+    childVerify.VerifyNe(UCRT::Invokefwrite(wideAsciiData, 1U, std::strlen(wideAsciiData), wf2), 0ULL, "Invokefwrite");
+    childVerify.VerifyEq(UCRT::Invokefclose(wf2), 0ULL, "Invokefclose");
 
     void* reopenedW = nullptr;
     if (UCRT::Invoke_wfreopen_s(&reopenedW, widePathW.c_str(), L"r", stdinStream).value_or(1) != 0 || reopenedW == nullptr)
@@ -215,7 +217,7 @@ int ChildUcrtStdinReaders()
     if (UCRT::Invoke_o_getws(wlineBuf.data()).value_or(nullptr) == nullptr || std::wcscmp(wlineBuf.data(), L"wline3") != 0) return 38;
     if (UCRT::Invoke_o_getws_s(wlineBuf.data(), wlineBuf.size()).value_or(nullptr) == nullptr || std::wcscmp(wlineBuf.data(), L"wline4") != 0) return 39;
 
-    return 0;
+    return childVerify.ExitCode();
 }
 
 int ChildUcrtAssert()

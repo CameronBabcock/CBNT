@@ -6,6 +6,7 @@
 ///        Time/NLS/Char/Compare/Locale/IDN/Enums, and --child-exec isolated mutators/terminators.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/KernelBaseExports.h>
 #include <TestFixtures.h>
@@ -240,8 +241,8 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
 
     CRITICAL_SECTION cs{};
     ASSERT_NE(KB::InvokeInitializeCriticalSectionAndSpinCount(&cs, 400U).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeEnterCriticalSection(&cs).has_value());
-    EXPECT_TRUE(KB::InvokeLeaveCriticalSection(&cs).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(KB::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
+    CbNt::Testing::ExpectVoidAbiCall(KB::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
     ::DeleteCriticalSection(&cs);
 
     // B. SynchronizationBarrier (single-thread phase) + WaitOnAddress/WakeByAddress
@@ -261,8 +262,8 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
     EXPECT_TRUE(KB::InvokeInitializeSListHead(&slHead).has_value());
     LocalSListItem e1{ {}, 11U };
     LocalSListItem e2{ {}, 22U };
-    static_cast<void>(KB::InvokeInterlockedPushEntrySList(&slHead, &e1.entry));
-    static_cast<void>(KB::InvokeInterlockedPushEntrySList(&slHead, &e2.entry));
+    CbNt::Testing::ExpectPtrNull(KB::InvokeInterlockedPushEntrySList(&slHead, &e1.entry), "InvokeInterlockedPushEntrySList");
+    CbNt::Testing::ExpectValNe(KB::InvokeInterlockedPushEntrySList(&slHead, &e2.entry), 0ULL, "InvokeInterlockedPushEntrySList");
     EXPECT_EQ(KB::InvokeQueryDepthSList(&slHead).value_or(std::uint16_t{ 0 }), 2U);
     auto* popped = static_cast<SLIST_ENTRY*>(KB::InvokeInterlockedPopEntrySList(&slHead).value_or(nullptr));
     ASSERT_EQ(popped, &e2.entry);
@@ -395,7 +396,7 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
     ASSERT_NE(flsIdx, FLS_OUT_OF_INDEXES);
     EXPECT_NE(KB::InvokeFlsSetValue(flsIdx, &marker).value_or(0), 0);
     EXPECT_EQ(KB::InvokeFlsGetValue(flsIdx).value_or(nullptr), &marker);
-    static_cast<void>(KB::InvokeFlsGetValue2(flsIdx));
+    CbNt::Testing::ExpectValNe(KB::InvokeFlsGetValue2(flsIdx), 0ULL, "InvokeFlsGetValue2");
     EXPECT_NE(KB::InvokeFlsFree(flsIdx).value_or(0), 0);
 }
 
@@ -470,7 +471,7 @@ TEST(Func_CapKernelBase, PathCchFileDirVolumeDiskNamedPipeAndChangeNotif)
     HANDLE hFs = KB::InvokeFindFirstStreamW(srcW.c_str(), FindStreamInfoStandard, &fsd, 0U).value_or(INVALID_HANDLE_VALUE);
     if (hFs != INVALID_HANDLE_VALUE)
     {
-        static_cast<void>(KB::InvokeFindNextStreamW(hFs, &fsd));
+        CbNt::Testing::ExpectValEq(KB::InvokeFindNextStreamW(hFs, &fsd), 0ULL, "InvokeFindNextStreamW");
         ::FindClose(hFs);
     }
 
@@ -480,7 +481,7 @@ TEST(Func_CapKernelBase, PathCchFileDirVolumeDiskNamedPipeAndChangeNotif)
     if (hFn != INVALID_HANDLE_VALUE)
     {
         linkLen = MAX_PATH;
-        static_cast<void>(KB::InvokeFindNextFileNameW(hFn, &linkLen, linkNameBuf.data()));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeFindNextFileNameW(hFn, &linkLen, linkNameBuf.data()), "InvokeFindNextFileNameW");
         ::FindClose(hFn);
     }
 
@@ -499,7 +500,7 @@ TEST(Func_CapKernelBase, PathCchFileDirVolumeDiskNamedPipeAndChangeNotif)
         ::CloseHandle(*hD2);
         ::RemoveDirectoryW((dirW + L"\\d2w").c_str());
     }
-    static_cast<void>(KB::InvokeDeleteFile2W(movW.c_str(), 0U));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeDeleteFile2W(movW.c_str(), 0U), "InvokeDeleteFile2W");
     ::DeleteFileW(movW.c_str());
     ::DeleteFileW(lnkW.c_str());
     ::DeleteFileA(lnkA.c_str());
@@ -539,7 +540,7 @@ TEST(Func_CapKernelBase, PathCchFileDirVolumeDiskNamedPipeAndChangeNotif)
     HANDLE hFv = KB::InvokeFindFirstVolumeW(enumVol.data(), MAX_PATH).value_or(INVALID_HANDLE_VALUE);
     if (hFv != INVALID_HANDLE_VALUE)
     {
-        static_cast<void>(KB::InvokeFindNextVolumeW(hFv, enumVol.data(), MAX_PATH));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeFindNextVolumeW(hFv, enumVol.data(), MAX_PATH), "InvokeFindNextVolumeW");
         EXPECT_NE(KB::InvokeFindVolumeClose(hFv).value_or(0), 0);
     }
 
@@ -560,7 +561,7 @@ TEST(Func_CapKernelBase, PathCchFileDirVolumeDiskNamedPipeAndChangeNotif)
     HANDLE hEvConn = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
     OVERLAPPED ovConn{};
     ovConn.hEvent = hEvConn;
-    static_cast<void>(KB::InvokeConnectNamedPipe(hSrv, &ovConn));
+    CbNt::Testing::ExpectValEq(KB::InvokeConnectNamedPipe(hSrv, &ovConn), 0ULL, "InvokeConnectNamedPipe");
     EXPECT_NE(KB::InvokeWaitNamedPipeW(pipeName.c_str(), 1000U).value_or(0), 0);
 
     HANDLE hCli = ::CreateFileW(pipeName.c_str(), GENERIC_READ | GENERIC_WRITE, 0U, nullptr, OPEN_EXISTING, 0U, nullptr);
@@ -641,7 +642,7 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     }
 
     std::uint64_t physKb = 0ULL;
-    static_cast<void>(KB::InvokeGetPhysicallyInstalledSystemMemory(&physKb));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeGetPhysicallyInstalledSystemMemory(&physKb), "InvokeGetPhysicallyInstalledSystemMemory");
     std::uint32_t memErrCaps = 0U;
     EXPECT_NE(KB::InvokeGetMemoryErrorHandlingCapabilities(&memErrCaps).value_or(0), 0);
 
@@ -650,15 +651,15 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     GROUP_AFFINITY ga{};
     EXPECT_NE(KB::InvokeGetNumaNodeProcessorMaskEx(0U, &ga).value_or(0), 0);
     std::uint16_t reqMasks = 0U;
-    static_cast<void>(KB::InvokeGetNumaNodeProcessorMask2(0U, &ga, 1U, &reqMasks));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeGetNumaNodeProcessorMask2(0U, &ga, 1U, &reqMasks), "InvokeGetNumaNodeProcessorMask2");
     std::uint16_t proxNode = 0U;
-    static_cast<void>(KB::InvokeGetNumaProximityNodeEx(0U, &proxNode));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeGetNumaProximityNodeEx(0U, &proxNode), "InvokeGetNumaProximityNodeEx");
 
     const std::uint64_t xMask = KB::InvokeGetEnabledXStateFeatures().value_or(0ULL);
     EXPECT_GT(xMask, 0ULL);
-    static_cast<void>(KB::InvokeGetThreadEnabledXStateFeatures());
+    CbNt::Testing::ExpectValNe(KB::InvokeGetThreadEnabledXStateFeatures(), 0ULL, "InvokeGetThreadEnabledXStateFeatures");
     std::uint32_t ctxLen = 0U;
-    static_cast<void>(KB::InvokeInitializeContext(nullptr, CONTEXT_ALL, nullptr, &ctxLen));
+    CbNt::Testing::ExpectValEq(KB::InvokeInitializeContext(nullptr, CONTEXT_ALL, nullptr, &ctxLen), 0ULL, "InvokeInitializeContext");
     if (ctxLen > 0U)
     {
         std::vector<std::uint8_t> ctxBuf(ctxLen + 64U);
@@ -666,13 +667,13 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
         if (KB::InvokeInitializeContext(ctxBuf.data(), CONTEXT_ALL, &pCtx, &ctxLen).value_or(0) != 0 && pCtx != nullptr)
         {
             std::uint64_t gotMask = 0ULL;
-            static_cast<void>(KB::InvokeGetXStateFeaturesMask(pCtx, &gotMask));
+            CbNt::Testing::ExpectBoolTrue(KB::InvokeGetXStateFeaturesMask(pCtx, &gotMask), "InvokeGetXStateFeaturesMask");
             std::uint32_t featLen = 0U;
-            static_cast<void>(KB::InvokeLocateXStateFeature(pCtx, 0U, &featLen));
+            CbNt::Testing::ExpectValNe(KB::InvokeLocateXStateFeature(pCtx, 0U, &featLen), 0ULL, "InvokeLocateXStateFeature");
         }
         std::uint32_t ctxLen2 = static_cast<std::uint32_t>(ctxBuf.size());
         PCONTEXT pCtx2 = nullptr;
-        static_cast<void>(KB::InvokeInitializeContext2(ctxBuf.data(), CONTEXT_ALL, &pCtx2, &ctxLen2, 0ULL));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeInitializeContext2(ctxBuf.data(), CONTEXT_ALL, &pCtx2, &ctxLen2, 0ULL), "InvokeInitializeContext2");
     }
 
     // B. Memory notification, VirtualMemory offer/reclaim/discard/prefetch, NonTemporal, Heap, ProcessMemoryInfo, PageFiles
@@ -699,7 +700,7 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     WIN32_MEMORY_RANGE_ENTRY mr{ vm, 4096U };
     EXPECT_NE(KB::InvokePrefetchVirtualMemory(::GetCurrentProcess(), 1U, &mr, 0U).value_or(0), 0);
     EXPECT_EQ(KB::InvokeOfferVirtualMemory(vm, 4096U, VmOfferPriorityVeryLow).value_or(1U), 0U);
-    static_cast<void>(KB::InvokeReclaimVirtualMemory(vm, 4096U));
+    CbNt::Testing::ExpectValEq(KB::InvokeReclaimVirtualMemory(vm, 4096U), 0ULL, "InvokeReclaimVirtualMemory");
     EXPECT_EQ(KB::InvokeDiscardVirtualMemory(vm, 4096U).value_or(1U), 0U);
     ::VirtualFree(vm, 0U, MEM_RELEASE);
 
@@ -715,9 +716,9 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     HANDLE privHeap = ::HeapCreate(0U, 4096U, 0U);
     ASSERT_NE(privHeap, nullptr);
     EXPECT_NE(KB::InvokeHeapValidate(privHeap, 0U, nullptr).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeHeapCompact(privHeap, 0U).has_value());
+    CbNt::Testing::ExpectValNe(KB::InvokeHeapCompact(privHeap, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
     PROCESS_HEAP_ENTRY phe{};
-    static_cast<void>(KB::InvokeHeapWalk(privHeap, &phe));
+    CbNt::Testing::ExpectBoolFlag(KB::InvokeHeapWalk(privHeap, &phe), "InvokeHeapWalk");
     EXPECT_NE(KB::InvokeHeapDestroy(privHeap).value_or(0), 0);
 
     std::array<std::uint8_t, 128> pmcBuf{};
@@ -725,8 +726,8 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     std::memcpy(pmcBuf.data(), &pmcSize, sizeof(pmcSize));
     EXPECT_NE(KB::InvokeGetProcessMemoryInfo(::GetCurrentProcess(), pmcBuf.data(), pmcSize).value_or(0), 0);
     std::uint32_t pfCntA = 0U, pfCntW = 0U;
-    static_cast<void>(KB::InvokeEnumPageFilesA(std::bit_cast<void*>(&PageFileEnumProcA), &pfCntA));
-    static_cast<void>(KB::InvokeEnumPageFilesW(std::bit_cast<void*>(&PageFileEnumProcW), &pfCntW));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumPageFilesA(std::bit_cast<void*>(&PageFileEnumProcA), &pfCntA), "InvokeEnumPageFilesA");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumPageFilesW(std::bit_cast<void*>(&PageFileEnumProcW), &pfCntW), "InvokeEnumPageFilesW");
 
     // C. Activation Context + PrivateNamespace + WER + AppPolicy + ETW + Quirk + Data exports
     Fix::ScopedTempDir manDir(L"cbnt_kb_ac");
@@ -772,9 +773,9 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
                 HANDLE hNsOpen = KB::InvokeOpenPrivateNamespaceW(hBd, nsAlias.c_str()).value_or(nullptr);
                 if (hNsOpen != nullptr)
                 {
-                    static_cast<void>(KB::InvokeClosePrivateNamespace(hNsOpen, 0U));
+                    CbNt::Testing::ExpectBoolFlag(KB::InvokeClosePrivateNamespace(hNsOpen, 0U), "InvokeClosePrivateNamespace");
                 }
-                static_cast<void>(KB::InvokeClosePrivateNamespace(hNs, PRIVATE_NAMESPACE_FLAG_DESTROY));
+                CbNt::Testing::ExpectBoolTrue(KB::InvokeClosePrivateNamespace(hNs, PRIVATE_NAMESPACE_FLAG_DESTROY), "InvokeClosePrivateNamespace");
             }
         }
         ::FreeSid(worldSid);
@@ -810,8 +811,8 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     ASSERT_EQ(KB::InvokeEventRegister(&etwProv, nullptr, nullptr, &etwHnd).value_or(-1), 0);
     struct LocalEtwDesc { std::uint16_t id; std::uint8_t ver; std::uint8_t ch; std::uint8_t lvl; std::uint8_t op; std::uint16_t task; std::uint64_t kw; };
     LocalEtwDesc ed{ 1U, 0U, 0U, 4U, 0U, 0U, 0ULL };
-    static_cast<void>(KB::InvokeEventEnabled(etwHnd, &ed));
-    static_cast<void>(KB::InvokeEventProviderEnabled(etwHnd, 4U, 0ULL));
+    CbNt::Testing::ExpectValEq(KB::InvokeEventEnabled(etwHnd, &ed), 0ULL, "InvokeEventEnabled");
+    CbNt::Testing::ExpectValEq(KB::InvokeEventProviderEnabled(etwHnd, 4U, 0ULL), 0ULL, "InvokeEventProviderEnabled");
     EXPECT_EQ(KB::InvokeEventWrite(etwHnd, &ed, 0U, nullptr).value_or(1U), 0U);
     EXPECT_EQ(KB::InvokeEventWriteEx(etwHnd, &ed, 0ULL, 0U, nullptr, nullptr, 0U, nullptr).value_or(1U), 0U);
     EXPECT_EQ(KB::InvokeEventWriteString(etwHnd, 4U, 0ULL, L"cbnt").value_or(1U), 0U);
@@ -821,10 +822,10 @@ TEST(Func_CapKernelBase, MemoryXStateNumaFirmwareActCtxPrivateNsWerAppPolicyEtwA
     EXPECT_EQ(KB::InvokeEventUnregister(etwHnd).value_or(1U), 0U);
 
     // Quirk, CommandLineToArgvW, BaseGetNamedObjectDirectory, HashData, KernelBaseGetGlobalData, Data exports, Build-26340 resolves
-    static_cast<void>(KB::InvokeQuirkIsEnabled(1U));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeQuirkIsEnabled(1U), "InvokeQuirkIsEnabled");
     std::int32_t qEn = 0;
-    static_cast<void>(KB::InvokeQuirkIsEnabled2(1U, ::GetCurrentProcess(), &qEn));
-    static_cast<void>(KB::InvokeQuirkIsEnabledForProcess(::GetCurrentProcess(), 1, &qEn));
+    CbNt::Testing::ExpectValEq(KB::InvokeQuirkIsEnabled2(1U, ::GetCurrentProcess(), &qEn), 0ULL, "InvokeQuirkIsEnabled2");
+    CbNt::Testing::ExpectValEq(KB::InvokeQuirkIsEnabledForProcess(::GetCurrentProcess(), 1, &qEn), 0ULL, "InvokeQuirkIsEnabledForProcess");
 
     std::int32_t argc = 0;
     void* argv = KB::InvokeCommandLineToArgvW(L"prog.exe \"hello world\" 123", &argc).value_or(nullptr);
@@ -876,8 +877,8 @@ TEST(Func_CapKernelBase, TimeNlsCharCompareLocaleIdnEnumsAndChildIsolatedMutator
     EXPECT_NE(KB::InvokeQueryPerformanceFrequency(&qpf).value_or(0U), 0U);
     EXPECT_GT(qpf.QuadPart, 0LL);
     std::uint64_t auxOut = 0ULL, errOut = 0ULL;
-    static_cast<void>(KB::InvokeConvertPerformanceCounterToAuxiliaryCounter(static_cast<std::uint64_t>(qpc.QuadPart), &auxOut, &errOut));
-    static_cast<void>(KB::InvokeConvertAuxiliaryCounterToPerformanceCounter(auxOut, &auxOut, &errOut));
+    CbNt::Testing::ExpectHrErr(KB::InvokeConvertPerformanceCounterToAuxiliaryCounter(static_cast<std::uint64_t>(qpc.QuadPart), &auxOut, &errOut), "InvokeConvertPerformanceCounterToAuxiliaryCounter");
+    CbNt::Testing::ExpectHrErr(KB::InvokeConvertAuxiliaryCounterToPerformanceCounter(auxOut, &auxOut, &errOut), "InvokeConvertAuxiliaryCounterToPerformanceCounter");
 
     EXPECT_EQ(KB::InvokeMulDiv(10, 6, 3).value_or(0), 20);
     EXPECT_NE(KB::InvokeVerSetConditionMask(0ULL, VER_MAJORVERSION, VER_GREATER_EQUAL).value_or(0ULL), 0ULL);
@@ -887,9 +888,9 @@ TEST(Func_CapKernelBase, TimeNlsCharCompareLocaleIdnEnumsAndChildIsolatedMutator
     EXPECT_NE(KB::InvokeInternetTimeFromSystemTimeA(&st, 0U, inetTimeA.data(), static_cast<std::uint32_t>(inetTimeA.size())).value_or(0), 0);
     std::array<wchar_t, 64> inetTimeW{};
     EXPECT_NE(KB::InvokeInternetTimeFromSystemTimeW(&st, 0U, inetTimeW.data(), static_cast<std::uint32_t>(inetTimeW.size())).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeIsInternetESCEnabled().has_value());
-    EXPECT_TRUE(KB::InvokeWTSIsServerContainer().has_value());
-    EXPECT_TRUE(KB::InvokeNlsGetACPFromLocale(LOCALE_USER_DEFAULT, 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeIsInternetESCEnabled(), 0ULL, "InvokeIsInternetESCEnabled");
+    CbNt::Testing::ExpectValEq(KB::InvokeWTSIsServerContainer(), 0ULL, "InvokeWTSIsServerContainer");
+    CbNt::Testing::ExpectValNe(KB::InvokeNlsGetACPFromLocale(LOCALE_USER_DEFAULT, 0U), 0ULL, "InvokeNlsGetACPFromLocale");
     std::int64_t tNow = 0LL;
     EXPECT_GT(KB::Invoketime(&tNow).value_or(0LL), 0LL);
     EXPECT_GT(KB::Invoke_time64(&tNow).value_or(0LL), 0LL);
@@ -977,24 +978,24 @@ TEST(Func_CapKernelBase, TimeNlsCharCompareLocaleIdnEnumsAndChildIsolatedMutator
 
     // D. NLS Enumerators (stop after 1st hit!)
     std::uint32_t exCnt = 0U;
-    static_cast<void>(KB::InvokeEnumSystemLocalesA(std::bit_cast<void*>(&NlsEnumStopA), LCID_INSTALLED));
-    static_cast<void>(KB::InvokeEnumSystemLocalesW(std::bit_cast<void*>(&NlsEnumStopW), LCID_INSTALLED));
-    static_cast<void>(KB::InvokeEnumSystemLocalesEx(std::bit_cast<void*>(&NlsEnumExStopW), LOCALE_ALL, std::bit_cast<std::intptr_t>(&exCnt), nullptr));
-    static_cast<void>(KB::InvokeEnumSystemCodePagesW(std::bit_cast<void*>(&NlsEnumStopW), CP_INSTALLED));
-    static_cast<void>(KB::InvokeEnumSystemLanguageGroupsW(std::bit_cast<void*>(&NlsEnumLangGrpStopW), LGRPID_INSTALLED, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(KB::InvokeEnumUILanguagesW(std::bit_cast<void*>(&NlsEnumUiLangStopW), 0U, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(KB::InvokeEnumCalendarInfoW(std::bit_cast<void*>(&NlsEnumStopW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME));
-    static_cast<void>(KB::InvokeEnumCalendarInfoExW(std::bit_cast<void*>(&NlsEnumCalExStopW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME));
-    static_cast<void>(KB::InvokeEnumCalendarInfoExEx(std::bit_cast<void*>(&NlsEnumCalExExStopW), L"en-US", ENUM_ALL_CALENDARS, nullptr, CAL_SCALNAME, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(KB::InvokeEnumDateFormatsW(std::bit_cast<void*>(&NlsEnumStopW), LOCALE_USER_DEFAULT, DATE_SHORTDATE));
-    static_cast<void>(KB::InvokeEnumDateFormatsExW(std::bit_cast<void*>(&NlsEnumDateExStopW), LOCALE_USER_DEFAULT, DATE_SHORTDATE));
-    static_cast<void>(KB::InvokeEnumDateFormatsExEx(std::bit_cast<void*>(&NlsEnumDateExExStopW), L"en-US", DATE_SHORTDATE, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(KB::InvokeEnumTimeFormatsW(std::bit_cast<void*>(&NlsEnumStopW), LOCALE_USER_DEFAULT, 0U));
-    static_cast<void>(KB::InvokeEnumTimeFormatsEx(std::bit_cast<void*>(&NlsEnumTimeExStopW), L"en-US", 0U, std::bit_cast<std::intptr_t>(&exCnt)));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumSystemLocalesA(std::bit_cast<void*>(&NlsEnumStopA), LCID_INSTALLED), "InvokeEnumSystemLocalesA");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumSystemLocalesW(std::bit_cast<void*>(&NlsEnumStopW), LCID_INSTALLED), "InvokeEnumSystemLocalesW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumSystemLocalesEx(std::bit_cast<void*>(&NlsEnumExStopW), LOCALE_ALL, std::bit_cast<std::intptr_t>(&exCnt), nullptr), "InvokeEnumSystemLocalesEx");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumSystemCodePagesW(std::bit_cast<void*>(&NlsEnumStopW), CP_INSTALLED), "InvokeEnumSystemCodePagesW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumSystemLanguageGroupsW(std::bit_cast<void*>(&NlsEnumLangGrpStopW), LGRPID_INSTALLED, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumSystemLanguageGroupsW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumUILanguagesW(std::bit_cast<void*>(&NlsEnumUiLangStopW), 0U, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumUILanguagesW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumCalendarInfoW(std::bit_cast<void*>(&NlsEnumStopW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME), "InvokeEnumCalendarInfoW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumCalendarInfoExW(std::bit_cast<void*>(&NlsEnumCalExStopW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME), "InvokeEnumCalendarInfoExW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumCalendarInfoExEx(std::bit_cast<void*>(&NlsEnumCalExExStopW), L"en-US", ENUM_ALL_CALENDARS, nullptr, CAL_SCALNAME, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumCalendarInfoExEx");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumDateFormatsW(std::bit_cast<void*>(&NlsEnumStopW), LOCALE_USER_DEFAULT, DATE_SHORTDATE), "InvokeEnumDateFormatsW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumDateFormatsExW(std::bit_cast<void*>(&NlsEnumDateExStopW), LOCALE_USER_DEFAULT, DATE_SHORTDATE), "InvokeEnumDateFormatsExW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumDateFormatsExEx(std::bit_cast<void*>(&NlsEnumDateExExStopW), L"en-US", DATE_SHORTDATE, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumDateFormatsExEx");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumTimeFormatsW(std::bit_cast<void*>(&NlsEnumStopW), LOCALE_USER_DEFAULT, 0U), "InvokeEnumTimeFormatsW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumTimeFormatsEx(std::bit_cast<void*>(&NlsEnumTimeExStopW), L"en-US", 0U, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumTimeFormatsEx");
     DYNAMIC_TIME_ZONE_INFORMATION dtzi{};
     EXPECT_EQ(KB::InvokeEnumDynamicTimeZoneInformation(0U, &dtzi).value_or(1U), 0U);
-    static_cast<void>(KB::InvokeEnumSystemGeoID(GEOCLASS_NATION, 0, std::bit_cast<void*>(&NlsEnumGeoIdStop)));
-    static_cast<void>(KB::InvokeEnumSystemGeoNames(GEOCLASS_NATION, std::bit_cast<void*>(&NlsEnumGeoNameStop), std::bit_cast<std::intptr_t>(&exCnt)));
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumSystemGeoID(GEOCLASS_NATION, 0, std::bit_cast<void*>(&NlsEnumGeoIdStop)), "InvokeEnumSystemGeoID");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumSystemGeoNames(GEOCLASS_NATION, std::bit_cast<void*>(&NlsEnumGeoNameStop), std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumSystemGeoNames");
     EXPECT_GT(exCnt, 0U);
 
     // E. Isolated subprocesses for process-terminating & process-mutating KernelBase APIs

@@ -5,6 +5,7 @@
 ///        process/env/CWD/locale/handler/signal/thread/spawn/exec/exit APIs (+ _o_* twins).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/UcrtBaseExports.h>
 #include <SubsystemFixtures.h>
@@ -385,14 +386,15 @@ int ChildUcrtExecvLive()
 
 int ChildUcrtEnvCwdState()
 {
-    static_cast<void>(Invoke_initialize_narrow_environment());
-    static_cast<void>(Invoke_o_initialize_narrow_environment());
-    static_cast<void>(Invoke_initialize_wide_environment());
-    static_cast<void>(Invoke_o_initialize_wide_environment());
-    static_cast<void>(Invoke_configure_narrow_argv(1));
-    static_cast<void>(Invoke_o_configure_narrow_argv(1));
-    static_cast<void>(Invoke_configure_wide_argv(1));
-    static_cast<void>(Invoke_o_configure_wide_argv(1));
+    CbNt::Testing::ChildOutcomeTracker childVerify;
+    childVerify.VerifyEq(Invoke_initialize_narrow_environment(), 0ULL, "Invoke_initialize_narrow_environment");
+    childVerify.VerifyEq(Invoke_o_initialize_narrow_environment(), 0ULL, "Invoke_o_initialize_narrow_environment");
+    childVerify.VerifyEq(Invoke_initialize_wide_environment(), 0ULL, "Invoke_initialize_wide_environment");
+    childVerify.VerifyEq(Invoke_o_initialize_wide_environment(), 0ULL, "Invoke_o_initialize_wide_environment");
+    childVerify.VerifyEq(Invoke_configure_narrow_argv(1), 0ULL, "Invoke_configure_narrow_argv");
+    childVerify.VerifyEq(Invoke_o_configure_narrow_argv(1), 0ULL, "Invoke_o_configure_narrow_argv");
+    childVerify.VerifyEq(Invoke_configure_wide_argv(1), 0ULL, "Invoke_configure_wide_argv");
+    childVerify.VerifyEq(Invoke_o_configure_wide_argv(1), 0ULL, "Invoke_o_configure_wide_argv");
     ScopedTempDir tmp(L"cbnt_uc");
     if (!tmp.Valid())
     {
@@ -493,81 +495,81 @@ int ChildUcrtEnvCwdState()
         if (Invoke_o_wchdir(dirW.c_str()).value() != 0) return 52;
         if (Invoke_chdrive(drv).value() != 0) return 53;
         if (Invoke_o_chdrive(drv).value() != 0) return 54;
-        static_cast<void>(Invoke_wchdir(origW));
+        childVerify.VerifyEq(Invoke_wchdir(origW), 0ULL, "Invoke_wchdir");
     }
 
     // Umask, fmode, maxstdio, printf_count, error_mode, abort_behavior, app_type, new_mode, handlers, locale, signal/raise (+o)
     {
         const int oldUm = Invoke_umask(0).value();
-        static_cast<void>(Invoke_o_umask(oldUm));
+        childVerify.VerifyEq(Invoke_o_umask(oldUm), 0ULL, "Invoke_o_umask");
         int prevUm = 0;
         if (Invoke_umask_s(0, &prevUm).value() != 0) return 55;
         if (Invoke_o_umask_s(prevUm, &prevUm).value() != 0) return 56;
         if (Invoke_set_fmode(_O_BINARY).value() != 0) return 57;
         if (Invoke_o_set_fmode(_O_TEXT).value() != 0) return 58;
         if (Invoke_setmaxstdio(512).value() < 512) return 59;
-        static_cast<void>(Invoke_set_printf_count_output(0));
-        static_cast<void>(Invoke_set_error_mode(3));
+        childVerify.VerifyEq(Invoke_set_printf_count_output(0), 0ULL, "Invoke_set_printf_count_output");
+        childVerify.VerifyEq(Invoke_set_error_mode(3), 0ULL, "Invoke_set_error_mode");
         static_cast<void>(Invoke_seterrormode(0));
         static_cast<void>(Invoke_o_seterrormode(0));
-        static_cast<void>(Invoke_set_abort_behavior(0U, 0x3U));
-        static_cast<void>(Invoke_o_set_abort_behavior(0U, 0x3U));
+        childVerify.VerifyEq(Invoke_set_abort_behavior(0U, 0x3U), 0ULL, "Invoke_set_abort_behavior");
+        childVerify.VerifyEq(Invoke_o_set_abort_behavior(0U, 0x3U), 0ULL, "Invoke_o_set_abort_behavior");
         static_cast<void>(Invoke_set_app_type(1));
         static_cast<void>(Invoke_o_set_app_type(1));
         const int oldNm = Invoke_set_new_mode(0).value();
-        static_cast<void>(Invoke_o_set_new_mode(oldNm));
+        childVerify.VerifyEq(Invoke_o_set_new_mode(oldNm), 0ULL, "Invoke_o_set_new_mode");
         void* oldNh = Invoke_set_new_handler(std::bit_cast<void*>(&ChildNewHandler)).value();
-        static_cast<void>(Invoke_callnewh(16U));
-        static_cast<void>(Invoke_o_callnewh(16U));
-        static_cast<void>(Invoke_o_set_new_handler(oldNh));
+        childVerify.VerifyEq(Invoke_callnewh(16U), 0ULL, "Invoke_callnewh");
+        childVerify.VerifyEq(Invoke_o_callnewh(16U), 0ULL, "Invoke_o_callnewh");
+        childVerify.VerifyNull(Invoke_o_set_new_handler(oldNh), "Invoke_o_set_new_handler");
         void* oldIph = Invoke_set_invalid_parameter_handler(std::bit_cast<void*>(&ChildInvalidParamHandler)).value();
-        static_cast<void>(Invoke_o_set_invalid_parameter_handler(oldIph));
+        childVerify.VerifyNe(Invoke_o_set_invalid_parameter_handler(oldIph), 0ULL, "Invoke_o_set_invalid_parameter_handler");
         void* oldTiph = Invoke_set_thread_local_invalid_parameter_handler(std::bit_cast<void*>(&ChildInvalidParamHandler)).value();
-        static_cast<void>(Invoke_o_set_thread_local_invalid_parameter_handler(oldTiph));
+        childVerify.VerifyNull(Invoke_o_set_thread_local_invalid_parameter_handler(oldTiph), "Invoke_o_set_thread_local_invalid_parameter_handler");
         void* oldPc = Invoke_set_purecall_handler(std::bit_cast<void*>(&ChildPurecallHandler)).value();
-        static_cast<void>(Invoke_set_purecall_handler(oldPc));
+        childVerify.VerifyNe(Invoke_set_purecall_handler(oldPc), 0ULL, "Invoke_set_purecall_handler");
         void* oldTm = Invokeset_terminate(std::bit_cast<void*>(&ChildCustomTerminate)).value();
-        static_cast<void>(Invoke_o_set_terminate(oldTm));
+        childVerify.VerifyNe(Invoke_o_set_terminate(oldTm), 0ULL, "Invoke_o_set_terminate");
         void* oldUn = Invokeset_unexpected(std::bit_cast<void*>(&ChildCustomTerminate)).value();
-        static_cast<void>(Invokeset_unexpected(oldUn));
+        childVerify.VerifyNe(Invokeset_unexpected(oldUn), 0ULL, "Invokeset_unexpected");
         if (Invokesetlocale(0, "C").value() == nullptr) return 60;
         if (Invoke_o_setlocale(0, "C").value() == nullptr) return 61;
         if (Invoke_wsetlocale(0, L"C").value() == nullptr) return 62;
         if (Invoke_o_wsetlocale(0, L"C").value() == nullptr) return 63;
         const int curCp = Invoke_getmbcp().value();
-        static_cast<void>(Invoke_setmbcp(curCp));
-        static_cast<void>(Invoke_o_setmbcp(curCp));
+        childVerify.VerifyEq(Invoke_setmbcp(curCp), 0ULL, "Invoke_setmbcp");
+        childVerify.VerifyEq(Invoke_o_setmbcp(curCp), 0ULL, "Invoke_o_setmbcp");
         const int prevCtl = Invoke_configthreadlocale(0).value();
-        static_cast<void>(Invoke_o_configthreadlocale(prevCtl));
+        childVerify.VerifyNe(Invoke_o_configthreadlocale(prevCtl), 0ULL, "Invoke_o_configthreadlocale");
         static_cast<void>(Invoke_tzset());
         static_cast<void>(Invoke_o_tzset());
         if (Invoke_crt_atexit(std::bit_cast<void*>(&ChildAtexitCb)).value() != 0) return 64;
         if (Invoke_o_crt_atexit(std::bit_cast<void*>(&ChildAtexitCb)).value() != 0) return 65;
         if (Invoke_crt_at_quick_exit(std::bit_cast<void*>(&ChildAtexitCb)).value() != 0) return 66;
         g_signalCaught.store(0);
-        static_cast<void>(Invokesignal(SIGINT, std::bit_cast<void*>(&ChildSignalHandler)));
+        childVerify.VerifyNull(Invokesignal(SIGINT, std::bit_cast<void*>(&ChildSignalHandler)), "Invokesignal");
         if (Invokeraise(SIGINT).value() != 0 || g_signalCaught.load() != SIGINT) return 67;
 #if !defined(_M_IX86)
         const int fma = Invoke_get_FMA3_enable().value();
-        static_cast<void>(Invoke_set_FMA3_enable(fma));
+        childVerify.VerifyBoolTrue(Invoke_set_FMA3_enable(fma), "Invoke_set_FMA3_enable");
 #endif
     }
 
     // Console / stdout / stderr safe writes in piped child + popen + system (+o)
     {
-        static_cast<void>(Invokeputs("cbnt_puts"));
-        static_cast<void>(Invoke_flushall());
-        static_cast<void>(Invoke_o_puts("cbnt_oputs"));
-        static_cast<void>(Invoke_putws(L"cbnt_putws"));
-        static_cast<void>(Invoke_o_putws(L"cbnt_oputws"));
-        static_cast<void>(Invokeputchar('X'));
-        static_cast<void>(Invoke_o_putchar('Y'));
-        static_cast<void>(Invoke_fputchar('Z'));
-        static_cast<void>(Invoke_o_fputchar('\n'));
-        static_cast<void>(Invokeputwchar(L'W'));
-        static_cast<void>(Invoke_o_putwchar(L'W'));
-        static_cast<void>(Invoke_fputwchar(L'\n'));
-        static_cast<void>(Invoke_o_fputwchar(L'\n'));
+        childVerify.VerifyEq(Invokeputs("cbnt_puts"), 0ULL, "Invokeputs");
+        childVerify.VerifyNe(Invoke_flushall(), 0ULL, "Invoke_flushall");
+        childVerify.VerifyEq(Invoke_o_puts("cbnt_oputs"), 0ULL, "Invoke_o_puts");
+        childVerify.VerifyEq(Invoke_putws(L"cbnt_putws"), 0ULL, "Invoke_putws");
+        childVerify.VerifyEq(Invoke_o_putws(L"cbnt_oputws"), 0ULL, "Invoke_o_putws");
+        childVerify.VerifyNe(Invokeputchar('X'), 0ULL, "Invokeputchar");
+        childVerify.VerifyNe(Invoke_o_putchar('Y'), 0ULL, "Invoke_o_putchar");
+        childVerify.VerifyNe(Invoke_fputchar('Z'), 0ULL, "Invoke_fputchar");
+        childVerify.VerifyNe(Invoke_o_fputchar('\n'), 0ULL, "Invoke_o_fputchar");
+        childVerify.VerifyNe(Invokeputwchar(L'W'), 0ULL, "Invokeputwchar");
+        childVerify.VerifyNe(Invoke_o_putwchar(L'W'), 0ULL, "Invoke_o_putwchar");
+        childVerify.VerifyNe(Invoke_fputwchar(L'\n'), 0ULL, "Invoke_fputwchar");
+        childVerify.VerifyNe(Invoke_o_fputwchar(L'\n'), 0ULL, "Invoke_o_fputwchar");
         static_cast<void>(Invokeperror("cbnt_pe"));
         static_cast<void>(Invoke_wperror(L"cbnt_wpe"));
         static_cast<void>(Invoke_o_wperror(L"cbnt_owpe"));
@@ -577,7 +579,7 @@ int ChildUcrtEnvCwdState()
             void* p = Invoke_popen("cmd.exe /c echo POPEN_OK", "r").value();
             if (p == nullptr) return 70;
             char line[64]{};
-            static_cast<void>(Invokefgets(line, sizeof(line), p));
+            childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
             if (Invoke_pclose(p).value() != 0) return 71;
             if (std::strstr(line, "POPEN_OK") == nullptr) return 72;
         }
@@ -585,7 +587,7 @@ int ChildUcrtEnvCwdState()
             void* p = Invoke_o_popen("cmd.exe /c echo OPOPEN_OK", "r").value();
             if (p == nullptr) return 73;
             char line[64]{};
-            static_cast<void>(Invokefgets(line, sizeof(line), p));
+            childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
             if (Invoke_o_pclose(p).value() != 0) return 74;
             if (std::strstr(line, "OPOPEN_OK") == nullptr) return 75;
         }
@@ -593,7 +595,7 @@ int ChildUcrtEnvCwdState()
             void* p = Invoke_wpopen(L"cmd.exe /c echo WPOPEN_OK", L"r").value();
             if (p == nullptr) return 76;
             char line[64]{};
-            static_cast<void>(Invokefgets(line, sizeof(line), p));
+            childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
             if (Invoke_pclose(p).value() != 0) return 77;
             if (std::strstr(line, "WPOPEN_OK") == nullptr) return 78;
         }
@@ -601,7 +603,7 @@ int ChildUcrtEnvCwdState()
             void* p = Invoke_o_wpopen(L"cmd.exe /c echo OWPOPEN_OK", L"r").value();
             if (p == nullptr) return 79;
             char line[64]{};
-            static_cast<void>(Invokefgets(line, sizeof(line), p));
+            childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
             if (Invoke_o_pclose(p).value() != 0) return 80;
             if (std::strstr(line, "OWPOPEN_OK") == nullptr) return 81;
         }
@@ -612,12 +614,12 @@ int ChildUcrtEnvCwdState()
         if (Invoke_o_wsystem(L"exit /b 0").value() != 0) return 85;
 
         // _rmtmp & _fcloseall (+o) at end of child
-        static_cast<void>(Invoke_rmtmp());
-        static_cast<void>(Invoke_o_rmtmp());
-        static_cast<void>(Invoke_fcloseall());
-        static_cast<void>(Invoke_o_fcloseall());
+        childVerify.VerifyEq(Invoke_rmtmp(), 0ULL, "Invoke_rmtmp");
+        childVerify.VerifyEq(Invoke_o_rmtmp(), 0ULL, "Invoke_o_rmtmp");
+        childVerify.VerifyEq(Invoke_fcloseall(), 0ULL, "Invoke_fcloseall");
+        childVerify.VerifyEq(Invoke_o_fcloseall(), 0ULL, "Invoke_o_fcloseall");
     }
-    return 0;
+    return childVerify.ExitCode();
 }
 
 int ChildUcrtThreads()
@@ -865,10 +867,10 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
     }
     {
         std::uint16_t dw[4] = { 0x0000U, 0x0000U, 0x0000U, 0x3FF0U };
-        static_cast<void>(Invoke_dnorm(dw));
-        static_cast<void>(Invoke_o_dnorm(dw));
+        CbNt::Testing::ExpectBoolTrue(Invoke_dnorm(dw), "Invoke_dnorm");
+        CbNt::Testing::ExpectBoolTrue(Invoke_o_dnorm(dw), "Invoke_o_dnorm");
         std::uint16_t fw[2] = { 0x0000U, 0x3F80U };
-        static_cast<void>(Invoke_fdnorm(fw));
+        CbNt::Testing::ExpectBoolTrue(Invoke_fdnorm(fw), "Invoke_fdnorm");
     }
     {
         char outBuf[128]{};
@@ -894,24 +896,24 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         EXPECT_NE(Invoke_processing_throw().value(), nullptr);
         EXPECT_NE(Invoke_pxcptinfoptrs().value(), nullptr);
         std::int32_t isWinRt = 0;
-        static_cast<void>(Invoke_GetPlatformExceptionInfo(&isWinRt));
+        CbNt::Testing::ExpectPtrNull(Invoke_GetPlatformExceptionInfo(&isWinRt), "Invoke_GetPlatformExceptionInfo");
 #if !defined(_M_IX86)
-        static_cast<void>(Invoke_GetImageBase().value());
-        static_cast<void>(Invoke_GetThrowImageBase().value());
+        CbNt::Testing::ExpectValNe(Invoke_GetImageBase(), 0xFFFFFFFFFFFFFFFFULL, "Invoke_GetImageBase");
+        CbNt::Testing::ExpectValNe(Invoke_GetThrowImageBase(), 0xFFFFFFFFFFFFFFFFULL, "Invoke_GetThrowImageBase");
         EXPECT_GE(Invoke_get_FMA3_enable().value(), 0);
 #endif
         EXPECT_GE(Invoke_get_printf_count_output().value(), 0);
         EXPECT_GE(Invoke_query_app_type().value(), 0);
-        static_cast<void>(Invoke_query_new_handler().value());
+        CbNt::Testing::ExpectPtrNull(Invoke_query_new_handler(), "Invoke_query_new_handler");
         EXPECT_GE(Invoke_query_new_mode().value(), 0);
-        static_cast<void>(Invoke_get_invalid_parameter_handler().value());
-        static_cast<void>(Invoke_o_get_invalid_parameter_handler().value());
-        static_cast<void>(Invoke_get_thread_local_invalid_parameter_handler().value());
-        static_cast<void>(Invoke_o_get_thread_local_invalid_parameter_handler().value());
-        static_cast<void>(Invoke_get_purecall_handler().value());
-        static_cast<void>(Invoke_get_terminate().value());
-        static_cast<void>(Invoke_o_get_terminate().value());
-        static_cast<void>(Invoke_get_unexpected().value());
+        CbNt::Testing::ExpectValNe(Invoke_get_invalid_parameter_handler(), 0ULL, "Invoke_get_invalid_parameter_handler");
+        CbNt::Testing::ExpectValNe(Invoke_o_get_invalid_parameter_handler(), 0ULL, "Invoke_o_get_invalid_parameter_handler");
+        CbNt::Testing::ExpectPtrNull(Invoke_get_thread_local_invalid_parameter_handler(), "Invoke_get_thread_local_invalid_parameter_handler");
+        CbNt::Testing::ExpectPtrNull(Invoke_o_get_thread_local_invalid_parameter_handler(), "Invoke_o_get_thread_local_invalid_parameter_handler");
+        CbNt::Testing::ExpectPtrNull(Invoke_get_purecall_handler(), "Invoke_get_purecall_handler");
+        CbNt::Testing::ExpectValNe(Invoke_get_terminate(), 0ULL, "Invoke_get_terminate");
+        CbNt::Testing::ExpectValNe(Invoke_o_get_terminate(), 0ULL, "Invoke_o_get_terminate");
+        CbNt::Testing::ExpectValNe(Invoke_get_unexpected(), 0ULL, "Invoke_get_unexpected");
         EXPECT_GE(Invoke_getmaxstdio().value(), 512);
         EXPECT_EQ(static_cast<DWORD>(Invoke_getpid().value()), ::GetCurrentProcessId());
         const int drv = Invoke_getdrive().value();
@@ -940,8 +942,8 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         EXPECT_NE(Invoke_o_get_wide_winmain_command_line().value(), nullptr);
         EXPECT_NE(Invoke_get_initial_narrow_environment().value(), nullptr);
         EXPECT_NE(Invoke_o_get_initial_narrow_environment().value(), nullptr);
-        static_cast<void>(Invoke_get_initial_wide_environment().value());
-        static_cast<void>(Invoke_o_get_initial_wide_environment().value());
+        CbNt::Testing::ExpectValNe(Invoke_get_initial_wide_environment(), 0ULL, "Invoke_get_initial_wide_environment");
+        CbNt::Testing::ExpectValNe(Invoke_o_get_initial_wide_environment(), 0ULL, "Invoke_o_get_initial_wide_environment");
         wchar_t* osEnv = Invoke_dcrt_get_wide_environment_from_os().value();
         ASSERT_NE(osEnv, nullptr);
         static_cast<void>(Invokefree(osEnv));
@@ -1275,14 +1277,14 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
         EXPECT_EQ(Invoke_o_wfreopen_s(&fp, f1W.c_str(), L"rb", fp2).value(), 0); ASSERT_NE(fp, nullptr);
         EXPECT_EQ(Invoke_o_fclose_nolock(fp).value(), 0);
 
-        EXPECT_EQ(Invoke_o_fopen_s(&fp, f1A.c_str(), "rb").value(), 0); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
-        fp = Invoke_o_wfopen(f1W.c_str(), L"rb").value(); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
-        EXPECT_EQ(Invoke_wfopen_s(&fp, f1W.c_str(), L"rb").value(), 0); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
-        EXPECT_EQ(Invoke_o_wfopen_s(&fp, f1W.c_str(), L"rb").value(), 0); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
-        fp = Invoke_fsopen(f1A.c_str(), "rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
-        fp = Invoke_o_fsopen(f1A.c_str(), "rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
-        fp = Invoke_wfsopen(f1W.c_str(), L"rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
-        fp = Invoke_o_wfsopen(f1W.c_str(), L"rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); static_cast<void>(Invokefclose(fp));
+        EXPECT_EQ(Invoke_o_fopen_s(&fp, f1A.c_str(), "rb").value(), 0); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
+        fp = Invoke_o_wfopen(f1W.c_str(), L"rb").value(); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
+        EXPECT_EQ(Invoke_wfopen_s(&fp, f1W.c_str(), L"rb").value(), 0); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
+        EXPECT_EQ(Invoke_o_wfopen_s(&fp, f1W.c_str(), L"rb").value(), 0); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
+        fp = Invoke_fsopen(f1A.c_str(), "rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
+        fp = Invoke_o_fsopen(f1A.c_str(), "rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
+        fp = Invoke_wfsopen(f1W.c_str(), L"rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
+        fp = Invoke_o_wfsopen(f1W.c_str(), L"rb", _SH_DENYNO).value(); ASSERT_NE(fp, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fp), 0ULL, "Invokefclose");
     }
 
     // ALL 36 __stdio_common_v* (+_o_) with genuine va_list formatting and scanning!
@@ -1356,7 +1358,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
         EXPECT_EQ(CallVfprintfA(&Invoke_o_stdio_common_vfscanf, 0ULL, fa, "%d %d %d", nullptr, &v4, &v5, &v6), 3);
         EXPECT_EQ(v1, 11); EXPECT_EQ(v2, 22); EXPECT_EQ(v3, 33);
         EXPECT_EQ(v4, 44); EXPECT_EQ(v5, 55); EXPECT_EQ(v6, 66);
-        static_cast<void>(Invokefclose(fa));
+        CbNt::Testing::ExpectValEq(Invokefclose(fa), 0ULL, "Invokefclose");
 
         const std::wstring fmtW = dir.ChildPath(L"fmt_w.txt");
         void* fw = Invoke_wfopen(fmtW.c_str(), L"w+").value();
@@ -1373,22 +1375,22 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
         EXPECT_EQ(CallVfwprintfW(&Invoke_o_stdio_common_vfwscanf, 0ULL, fw, L"%d %d %d", nullptr, &v4, &v5, &v6), 3);
         EXPECT_EQ(v1, 10); EXPECT_EQ(v2, 20); EXPECT_EQ(v3, 30);
         EXPECT_EQ(v4, 40); EXPECT_EQ(v5, 50); EXPECT_EQ(v6, 60);
-        static_cast<void>(Invokefclose(fw));
+        CbNt::Testing::ExpectValEq(Invokefclose(fw), 0ULL, "Invokefclose");
     }
 
     // Temp file/name helpers (+_o_)
     {
         if (void* tf = Invoketmpfile().value(); tf != nullptr)
         {
-            static_cast<void>(Invokefclose(tf));
+            CbNt::Testing::ExpectValEq(Invokefclose(tf), 0ULL, "Invokefclose");
         }
         {
             void* tf = nullptr;
-            if (Invoketmpfile_s(&tf).value() == 0 && tf != nullptr) static_cast<void>(Invokefclose(tf));
+            if (Invoketmpfile_s(&tf).value() == 0 && tf != nullptr) CbNt::Testing::ExpectValEq(Invokefclose(tf), 0ULL, "Invokefclose");
         }
         {
             void* tf = nullptr;
-            if (Invoke_o_tmpfile_s(&tf).value() == 0 && tf != nullptr) static_cast<void>(Invokefclose(tf));
+            if (Invoke_o_tmpfile_s(&tf).value() == 0 && tf != nullptr) CbNt::Testing::ExpectValEq(Invokefclose(tf), 0ULL, "Invokefclose");
         }
         char tnBuf[L_tmpnam_s]{};
         EXPECT_NE(Invoketmpnam(tnBuf).value(), nullptr);
@@ -1513,12 +1515,12 @@ TEST(Func_UcrtBase_IoTimeAndChild, PosixFileDescriptorsStatFsPathAndFind)
         EXPECT_NE(Invoke_get_osfhandle(fd).value(), -1);
         EXPECT_NE(Invoke_o_get_osfhandle(fd).value(), -1);
 
-        void* fdp1 = Invoke_fdopen(d1, "rb").value(); ASSERT_NE(fdp1, nullptr); static_cast<void>(Invokefclose(fdp1));
-        void* fdp2 = Invoke_o_fdopen(d2, "rb").value(); ASSERT_NE(fdp2, nullptr); static_cast<void>(Invokefclose(fdp2));
+        void* fdp1 = Invoke_fdopen(d1, "rb").value(); ASSERT_NE(fdp1, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fdp1), 0ULL, "Invokefclose");
+        void* fdp2 = Invoke_o_fdopen(d2, "rb").value(); ASSERT_NE(fdp2, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fdp2), 0ULL, "Invokefclose");
         const int d3 = Invoke_dup(fd).value(); ASSERT_GE(d3, 0);
         const int d4 = Invoke_dup(fd).value(); ASSERT_GE(d4, 0);
-        void* wfdp1 = Invoke_wfdopen(d3, L"rb").value(); ASSERT_NE(wfdp1, nullptr); static_cast<void>(Invokefclose(wfdp1));
-        void* wfdp2 = Invoke_o_wfdopen(d4, L"rb").value(); ASSERT_NE(wfdp2, nullptr); static_cast<void>(Invokefclose(wfdp2));
+        void* wfdp1 = Invoke_wfdopen(d3, L"rb").value(); ASSERT_NE(wfdp1, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(wfdp1), 0ULL, "Invokefclose");
+        void* wfdp2 = Invoke_o_wfdopen(d4, L"rb").value(); ASSERT_NE(wfdp2, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(wfdp2), 0ULL, "Invokefclose");
 
         // _open_osfhandle (+o) on duplicated Win32 handles
         HANDLE rawH = std::bit_cast<HANDLE>(Invoke_get_osfhandle(fd).value());
@@ -1539,26 +1541,26 @@ TEST(Func_UcrtBase_IoTimeAndChild, PosixFileDescriptorsStatFsPathAndFind)
     // Remaining open/creat/sopen/pipe variants (+o)
     {
         const int wfd = Invoke_wopen(fW.c_str(), _O_RDONLY | _O_BINARY, 0).value();
-        ASSERT_GE(wfd, 0); static_cast<void>(Invoke_close(wfd));
+        ASSERT_GE(wfd, 0); CbNt::Testing::ExpectValEq(Invoke_close(wfd), 0ULL, "Invoke_close");
 
         const std::string cA = WideToAnsi(dir.ChildPath(L"cr_a.bin"));
         const std::wstring cW = dir.ChildPath(L"cr_w.bin");
-        int cf = Invoke_creat(cA.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); static_cast<void>(Invoke_close(cf));
-        cf = Invoke_o_creat(cA.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); static_cast<void>(Invoke_close(cf));
-        cf = Invoke_wcreat(cW.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); static_cast<void>(Invoke_close(cf));
-        cf = Invoke_o_wcreat(cW.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); static_cast<void>(Invoke_close(cf));
+        int cf = Invoke_creat(cA.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        cf = Invoke_o_creat(cA.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        cf = Invoke_wcreat(cW.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        cf = Invoke_o_wcreat(cW.c_str(), _S_IREAD | _S_IWRITE).value(); ASSERT_GE(cf, 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
 
-        cf = Invoke_sopen(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, 0).value(); ASSERT_GE(cf, 0); static_cast<void>(Invoke_close(cf));
-        cf = Invoke_o_sopen(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, 0).value(); ASSERT_GE(cf, 0); static_cast<void>(Invoke_close(cf));
-        cf = Invoke_wsopen(cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, 0).value(); ASSERT_GE(cf, 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_sopen_s(&cf, cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_o_sopen_s(&cf, cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_wsopen_s(&cf, cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_o_wsopen_s(&cf, cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_sopen_dispatch(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_o_sopen_dispatch(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_wsopen_dispatch(cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); static_cast<void>(Invoke_close(cf));
-        EXPECT_EQ(Invoke_o_wsopen_dispatch(cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); static_cast<void>(Invoke_close(cf));
+        cf = Invoke_sopen(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, 0).value(); ASSERT_GE(cf, 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        cf = Invoke_o_sopen(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, 0).value(); ASSERT_GE(cf, 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        cf = Invoke_wsopen(cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, 0).value(); ASSERT_GE(cf, 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_sopen_s(&cf, cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_o_sopen_s(&cf, cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_wsopen_s(&cf, cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_o_wsopen_s(&cf, cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_sopen_dispatch(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_o_sopen_dispatch(cA.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_wsopen_dispatch(cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
+        EXPECT_EQ(Invoke_o_wsopen_dispatch(cW.c_str(), _O_RDONLY | _O_BINARY, _SH_DENYNO, _S_IREAD, &cf, 1).value(), 0); CbNt::Testing::ExpectValEq(Invoke_close(cf), 0ULL, "Invoke_close");
 
         // _pipe (+o)
         std::int32_t pfds[2] = { -1, -1 };
@@ -1567,12 +1569,12 @@ TEST(Func_UcrtBase_IoTimeAndChild, PosixFileDescriptorsStatFsPathAndFind)
         char pb[4]{};
         EXPECT_EQ(Invoke_read(pfds[0], pb, 3U).value(), 3);
         EXPECT_EQ(std::memcmp(pb, "PIP", 3U), 0);
-        static_cast<void>(Invoke_close(pfds[0]));
-        static_cast<void>(Invoke_close(pfds[1]));
+        CbNt::Testing::ExpectValEq(Invoke_close(pfds[0]), 0ULL, "Invoke_close");
+        CbNt::Testing::ExpectValEq(Invoke_close(pfds[1]), 0ULL, "Invoke_close");
 
         EXPECT_EQ(Invoke_o_pipe(pfds, 256U, _O_BINARY).value(), 0);
-        static_cast<void>(Invoke_close(pfds[0]));
-        static_cast<void>(Invoke_close(pfds[1]));
+        CbNt::Testing::ExpectValEq(Invoke_close(pfds[0]), 0ULL, "Invoke_close");
+        CbNt::Testing::ExpectValEq(Invoke_close(pfds[1]), 0ULL, "Invoke_close");
     }
 
     // Stat / Access / Chmod / Utime / Mkdir / Rmdir / Rename / Unlink / Remove (+o)
@@ -1701,73 +1703,73 @@ TEST(Func_UcrtBase_IoTimeAndChild, PosixFileDescriptorsStatFsPathAndFind)
         {
             _finddata32_t fd{};
             auto h = Invoke_findfirst32(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_findnext32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_findnext32(h, &fd), 0ULL, "Invoke_findnext32");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_findfirst32(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_findnext32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_findnext32(h, &fd), 0ULL, "Invoke_o_findnext32");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
         {
             _finddata32i64_t fd{};
             auto h = Invoke_findfirst32i64(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_findnext32i64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_findnext32i64(h, &fd), 0ULL, "Invoke_findnext32i64");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_findfirst32i64(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_findnext32i64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_findnext32i64(h, &fd), 0ULL, "Invoke_o_findnext32i64");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
         {
             __finddata64_t fd{};
             auto h = Invoke_findfirst64(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_findnext64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_findnext64(h, &fd), 0ULL, "Invoke_findnext64");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_findfirst64(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_findnext64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_findnext64(h, &fd), 0ULL, "Invoke_o_findnext64");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
         {
             _finddata64i32_t fd{};
             auto h = Invoke_findfirst64i32(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_findnext64i32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_findnext64i32(h, &fd), 0ULL, "Invoke_findnext64i32");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_findfirst64i32(patA.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_findnext64i32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_findnext64i32(h, &fd), 0ULL, "Invoke_o_findnext64i32");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
         {
             _wfinddata32_t fd{};
             auto h = Invoke_wfindfirst32(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_wfindnext32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_wfindnext32(h, &fd), 0ULL, "Invoke_wfindnext32");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_wfindfirst32(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_wfindnext32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_wfindnext32(h, &fd), 0ULL, "Invoke_o_wfindnext32");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
         {
             _wfinddata32i64_t fd{};
             auto h = Invoke_wfindfirst32i64(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_wfindnext32i64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_wfindnext32i64(h, &fd), 0ULL, "Invoke_wfindnext32i64");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_wfindfirst32i64(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_wfindnext32i64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_wfindnext32i64(h, &fd), 0ULL, "Invoke_o_wfindnext32i64");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
         {
             _wfinddata64_t fd{};
             auto h = Invoke_wfindfirst64(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_wfindnext64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_wfindnext64(h, &fd), 0ULL, "Invoke_wfindnext64");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_wfindfirst64(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_wfindnext64(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_wfindnext64(h, &fd), 0ULL, "Invoke_o_wfindnext64");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
         {
             _wfinddata64i32_t fd{};
             auto h = Invoke_wfindfirst64i32(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_wfindnext64i32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_wfindnext64i32(h, &fd), 0ULL, "Invoke_wfindnext64i32");
             EXPECT_EQ(Invoke_findclose(h).value(), 0);
             h = Invoke_o_wfindfirst64i32(patW.c_str(), &fd).value(); ASSERT_NE(h, -1);
-            static_cast<void>(Invoke_o_wfindnext64i32(h, &fd));
+            CbNt::Testing::ExpectValEq(Invoke_o_wfindnext64i32(h, &fd), 0ULL, "Invoke_o_wfindnext64i32");
             EXPECT_EQ(Invoke_o_findclose(h).value(), 0);
         }
     }

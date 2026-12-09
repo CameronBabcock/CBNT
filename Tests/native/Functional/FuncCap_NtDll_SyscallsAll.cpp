@@ -7,6 +7,7 @@
 ///        NtTerminateThread/ZwTerminateThread/NtRaiseException/ZwRaiseException.
 
 #include <gtest/gtest.h>
+#include "../Common/OutcomeAssertions.h"
 
 #include "../Common/TestFixtures.h"
 #include "Native/WindowsNative.h"
@@ -215,7 +216,7 @@ TEST(Func_CapNtDll, SyscallPairsSyncIocpTimer2WaitPacketAndEventPair)
     EXPECT_EQ(InvokeNtRemoveIoCompletionEx(hIocp, std::bit_cast<NtBoolean*>(entries.data()), 4U, &removed, &zeroTo, 0).value_or(-1), 0);
     EXPECT_EQ(removed, 1U);
     EXPECT_EQ(entries[0].keyContext, std::bit_cast<void*>(static_cast<std::uintptr_t>(0x1111U)));
-    static_cast<void>(InvokeNtCancelWaitCompletionPacket(hWcp1, 1));
+    CbNt::Testing::ExpectNtErr(InvokeNtCancelWaitCompletionPacket(hWcp1, 1), "InvokeNtCancelWaitCompletionPacket");
     NtHandle hRes1 = nullptr;
     ASSERT_EQ(InvokeNtAllocateReserveObject(&hRes1, &oaAnon, 1U /*MemoryReserveObjectTypeIoCompletion*/).value_or(-1), 0);
     ASSERT_NE(hRes1, nullptr);
@@ -231,7 +232,7 @@ TEST(Func_CapNtDll, SyscallPairsSyncIocpTimer2WaitPacketAndEventPair)
     ASSERT_EQ(InvokeZwCreateWaitCompletionPacket(&hWcp2, MAXIMUM_ALLOWED, &oaAnon).value_or(-1), 0);
     NtBoolean already2 = 0;
     ASSERT_EQ(InvokeZwAssociateWaitCompletionPacket(hWcp2, hIocp, hEvt, std::bit_cast<void*>(static_cast<std::uintptr_t>(0x3333U)), nullptr, 0, 0U, &already2).value_or(-1), 0);
-    static_cast<void>(InvokeZwCancelWaitCompletionPacket(hWcp2, 1));
+    CbNt::Testing::ExpectNtOk(InvokeZwCancelWaitCompletionPacket(hWcp2, 1), "InvokeZwCancelWaitCompletionPacket");
     NtHandle hRes2 = nullptr;
     ASSERT_EQ(InvokeZwAllocateReserveObject(&hRes2, &oaAnon, 1U).value_or(-1), 0);
     ASSERT_NE(hRes2, nullptr);
@@ -246,8 +247,8 @@ TEST(Func_CapNtDll, SyscallPairsSyncIocpTimer2WaitPacketAndEventPair)
     ::CloseHandle(hIocp);
 
     // E. NtTestAlert / ZwTestAlert / NtAlertThread / ZwAlertThread
-    EXPECT_TRUE(InvokeNtTestAlert().has_value());
-    EXPECT_TRUE(InvokeZwTestAlert().has_value());
+    CbNt::Testing::ExpectNtOk(InvokeNtTestAlert(), "InvokeNtTestAlert");
+    CbNt::Testing::ExpectNtOk(InvokeZwTestAlert(), "InvokeZwTestAlert");
     HANDLE hCurThr = ::GetCurrentThread();
     EXPECT_EQ(InvokeNtAlertThread(hCurThr).value_or(-1), 0);
     EXPECT_EQ(InvokeNtTestAlert().value_or(-1), 0x00000101 /*STATUS_ALERTED*/);
@@ -329,8 +330,8 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
     {
         std::array<std::uint8_t, 64> pInfo{};
         std::uint32_t pRet = 0U;
-        static_cast<void>(InvokeNtAlpcQueryInformation(hPort1, static_cast<AlpcPortInformationClass>(0), pInfo.data(), static_cast<std::uint32_t>(pInfo.size()), &pRet));
-        static_cast<void>(InvokeZwAlpcQueryInformation(hPort1, static_cast<AlpcPortInformationClass>(0), pInfo.data(), static_cast<std::uint32_t>(pInfo.size()), &pRet));
+        CbNt::Testing::ExpectNtOk(InvokeNtAlpcQueryInformation(hPort1, static_cast<AlpcPortInformationClass>(0), pInfo.data(), static_cast<std::uint32_t>(pInfo.size()), &pRet), "InvokeNtAlpcQueryInformation");
+        CbNt::Testing::ExpectNtOk(InvokeZwAlpcQueryInformation(hPort1, static_cast<AlpcPortInformationClass>(0), pInfo.data(), static_cast<std::uint32_t>(pInfo.size()), &pRet), "InvokeZwAlpcQueryInformation");
         std::uint64_t secHnd = 0ULL;
         SizeT actualSz = 0U;
         if (InvokeNtAlpcCreatePortSection(hPort1, 0U, nullptr, std::bit_cast<void*>(static_cast<std::uintptr_t>(4096U)), &secHnd, &actualSz).value_or(-1) == 0 && secHnd != 0ULL)
@@ -340,9 +341,9 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
         std::uint32_t resId = 0U;
         if (InvokeNtAlpcCreateResourceReserve(hPort1, 0, 256U, &resId).value_or(-1) == 0)
         {
-            static_cast<void>(InvokeNtAlpcDeleteResourceReserve(hPort1, 0U, std::bit_cast<NtHandle>(static_cast<std::uintptr_t>(resId))));
+            CbNt::Testing::ExpectNtOk(InvokeNtAlpcDeleteResourceReserve(hPort1, 0U, std::bit_cast<NtHandle>(static_cast<std::uintptr_t>(resId))), "InvokeNtAlpcDeleteResourceReserve");
         }
-        static_cast<void>(InvokeNtAlpcDisconnectPort(hPort1, 0U));
+        CbNt::Testing::ExpectNtOk(InvokeNtAlpcDisconnectPort(hPort1, 0U), "InvokeNtAlpcDisconnectPort");
         ::CloseHandle(hPort1);
     }
     NtHandle hPort2 = nullptr;
@@ -357,9 +358,9 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
         std::uint32_t resId = 0U;
         if (InvokeZwAlpcCreateResourceReserve(hPort2, 0, 256U, &resId).value_or(-1) == 0)
         {
-            static_cast<void>(InvokeZwAlpcDeleteResourceReserve(hPort2, 0U, std::bit_cast<NtHandle>(static_cast<std::uintptr_t>(resId))));
+            CbNt::Testing::ExpectNtOk(InvokeZwAlpcDeleteResourceReserve(hPort2, 0U, std::bit_cast<NtHandle>(static_cast<std::uintptr_t>(resId))), "InvokeZwAlpcDeleteResourceReserve");
         }
-        static_cast<void>(InvokeZwAlpcDisconnectPort(hPort2, 0U));
+        CbNt::Testing::ExpectNtOk(InvokeZwAlpcDisconnectPort(hPort2, 0U), "InvokeZwAlpcDisconnectPort");
         ::CloseHandle(hPort2);
     }
 
@@ -423,8 +424,8 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
     std::uint64_t flBase = std::bit_cast<std::uintptr_t>(mem);
     SizeT flSz = 4096U;
     std::array<std::uint64_t, 2> iosb{};
-    static_cast<void>(InvokeNtFlushVirtualMemory(curProc, &flBase, &flSz, std::bit_cast<std::uint32_t*>(iosb.data())));
-    static_cast<void>(InvokeZwFlushVirtualMemory(curProc, &flBase, &flSz, std::bit_cast<std::uint32_t*>(iosb.data())));
+    CbNt::Testing::ExpectNtErr(InvokeNtFlushVirtualMemory(curProc, &flBase, &flSz, std::bit_cast<std::uint32_t*>(iosb.data())), "InvokeNtFlushVirtualMemory");
+    CbNt::Testing::ExpectNtErr(InvokeZwFlushVirtualMemory(curProc, &flBase, &flSz, std::bit_cast<std::uint32_t*>(iosb.data())), "InvokeZwFlushVirtualMemory");
     ::VirtualFree(mem, 0U, MEM_RELEASE);
 
     // F. Token Ex / Compare / QuerySecurityObject / AccessCheck (Nt & Zw)
@@ -438,7 +439,7 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
     EXPECT_EQ(InvokeZwCompareTokens(tok1, tok2, &tokEq).value_or(-1), 0);
     EXPECT_NE(tokEq, 0U);
     std::uint32_t sdLen = 0U;
-    static_cast<void>(InvokeNtQuerySecurityObject(tok1, OWNER_SECURITY_INFORMATION, nullptr, 0U, &sdLen));
+    CbNt::Testing::ExpectNtErr(InvokeNtQuerySecurityObject(tok1, OWNER_SECURITY_INFORMATION, nullptr, 0U, &sdLen), "InvokeNtQuerySecurityObject");
     EXPECT_GT(sdLen, 0U);
     std::vector<std::uint8_t> sdBuf(sdLen);
     EXPECT_EQ(InvokeNtQuerySecurityObject(tok1, OWNER_SECURITY_INFORMATION, sdBuf.data(), sdLen, &sdLen).value_or(-1), 0);
@@ -447,8 +448,8 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
     PRIVILEGE_SET ps{};
     std::uint32_t psLen = sizeof(ps), granted = 0U;
     NtStatus accSt = 0;
-    static_cast<void>(InvokeNtAccessCheck(sdBuf.data(), tok1, 1U, &gm, &ps, &psLen, &granted, &accSt));
-    static_cast<void>(InvokeZwAccessCheck(sdBuf.data(), tok1, 1U, &gm, &ps, &psLen, &granted, &accSt));
+    CbNt::Testing::ExpectNtErr(InvokeNtAccessCheck(sdBuf.data(), tok1, 1U, &gm, &ps, &psLen, &granted, &accSt), "InvokeNtAccessCheck");
+    CbNt::Testing::ExpectNtErr(InvokeZwAccessCheck(sdBuf.data(), tok1, 1U, &gm, &ps, &psLen, &granted, &accSt), "InvokeZwAccessCheck");
     ::CloseHandle(tok2);
     ::CloseHandle(tok1);
 
@@ -469,8 +470,8 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
     EXPECT_GT(curR, 0U);
     EXPECT_EQ(InvokeZwQueryTimerResolution(&maxR, &minR, &curR).value_or(-1), 0);
     std::uint64_t auxFreq = 0ULL;
-    static_cast<void>(InvokeNtQueryAuxiliaryCounterFrequency(&auxFreq));
-    static_cast<void>(InvokeZwQueryAuxiliaryCounterFrequency(&auxFreq));
+    CbNt::Testing::ExpectNtErr(InvokeNtQueryAuxiliaryCounterFrequency(&auxFreq), "InvokeNtQueryAuxiliaryCounterFrequency");
+    CbNt::Testing::ExpectNtErr(InvokeZwQueryAuxiliaryCounterFrequency(&auxFreq), "InvokeZwQueryAuxiliaryCounterFrequency");
 
     ULARGE_INTEGER uuidTime{};
     std::uint32_t uuidRange = 0U, uuidSeq = 0U;
@@ -481,11 +482,11 @@ TEST(Func_CapNtDll, SyscallPairsObjectsDirsSymlinksJobsAlpcTxAndMemory)
     std::wstring licName = L"Kernel-ProductInfo";
     UnicodeString licUs = MakeUs(licName.data(), licName.size());
     std::uint32_t licType = 0U, licOutSz = 0U, licVal = 0U;
-    static_cast<void>(InvokeNtQueryLicenseValue(&licUs, &licType, &licVal, sizeof(licVal), &licOutSz));
-    static_cast<void>(InvokeZwQueryLicenseValue(&licUs, &licType, &licVal, sizeof(licVal), &licOutSz));
+    CbNt::Testing::ExpectNtOk(InvokeNtQueryLicenseValue(&licUs, &licType, &licVal, sizeof(licVal), &licOutSz), "InvokeNtQueryLicenseValue");
+    CbNt::Testing::ExpectNtOk(InvokeZwQueryLicenseValue(&licUs, &licType, &licVal, sizeof(licVal), &licOutSz), "InvokeZwQueryLicenseValue");
     std::uint32_t bootCnt = 0U;
-    static_cast<void>(InvokeNtQueryBootEntryOrder(nullptr, &bootCnt));
-    static_cast<void>(InvokeZwQueryBootEntryOrder(nullptr, &bootCnt));
+    CbNt::Testing::ExpectNtErr(InvokeNtQueryBootEntryOrder(nullptr, &bootCnt), "InvokeNtQueryBootEntryOrder");
+    CbNt::Testing::ExpectNtErr(InvokeZwQueryBootEntryOrder(nullptr, &bootCnt), "InvokeZwQueryBootEntryOrder");
 }
 
 // ============================================================================

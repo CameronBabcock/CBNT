@@ -5,6 +5,7 @@
 ///        console I/O (_getche*/_putch*/_cputs*/_cgets*/__conio_common_vc* + all _o_* twins).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/UcrtBaseExports.h>
 #include <SubsystemFixtures.h>
@@ -70,42 +71,43 @@ void __cdecl DummyTlsAtExit(void*, unsigned long, void*) noexcept
 // ============================================================================
 int ChildUcrtConioAndRuntime()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     // Suppress invalid-parameter fastfail so negative conio/cgets checks return EINVAL cleanly
-    static_cast<void>(UCRT::Invoke_set_invalid_parameter_handler(std::bit_cast<void*>(&DummyInvalidParam)));
-    static_cast<void>(UCRT::Invoke_set_abort_behavior(0U, 0x00000003U));
+    childVerify.VerifyNull(UCRT::Invoke_set_invalid_parameter_handler(std::bit_cast<void*>(&DummyInvalidParam)), "Invoke_set_invalid_parameter_handler");
+    childVerify.VerifyEq(UCRT::Invoke_set_abort_behavior(0U, 0x00000003U), 0ULL, "Invoke_set_abort_behavior");
 
     // 1. Pushback-backed _getche* / _getwche* + _o_* (8 exports: reads pushed char without blocking CONIN$!)
-    static_cast<void>(UCRT::Invoke_ungetch('A'));
+    childVerify.VerifyNe(UCRT::Invoke_ungetch('A'), 0ULL, "Invoke_ungetch");
     if (UCRT::Invoke_getche().value_or(-1) != 'A') return 11;
-    static_cast<void>(UCRT::Invoke_ungetch('B'));
+    childVerify.VerifyNe(UCRT::Invoke_ungetch('B'), 0ULL, "Invoke_ungetch");
     if (UCRT::Invoke_getche_nolock().value_or(-1) != 'B') return 12;
-    static_cast<void>(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'C')));
+    childVerify.VerifyNe(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'C')), 0ULL, "Invoke_ungetwch");
     if (UCRT::Invoke_getwche().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'C')) return 13;
-    static_cast<void>(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'D')));
+    childVerify.VerifyNe(UCRT::Invoke_ungetwch(static_cast<std::uint16_t>(L'D')), 0ULL, "Invoke_ungetwch");
     if (UCRT::Invoke_getwche_nolock().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'D')) return 14;
 
-    static_cast<void>(UCRT::Invoke_o_ungetch('E'));
+    childVerify.VerifyNe(UCRT::Invoke_o_ungetch('E'), 0ULL, "Invoke_o_ungetch");
     if (UCRT::Invoke_o_getche().value_or(-1) != 'E') return 15;
-    static_cast<void>(UCRT::Invoke_o_ungetch('F'));
+    childVerify.VerifyNe(UCRT::Invoke_o_ungetch('F'), 0ULL, "Invoke_o_ungetch");
     if (UCRT::Invoke_o_getche_nolock().value_or(-1) != 'F') return 16;
-    static_cast<void>(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'G')));
+    childVerify.VerifyNe(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'G')), 0ULL, "Invoke_o_ungetwch");
     if (UCRT::Invoke_o_getwche().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'G')) return 17;
-    static_cast<void>(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'H')));
+    childVerify.VerifyNe(UCRT::Invoke_o_ungetwch(static_cast<std::uint16_t>(L'H')), 0ULL, "Invoke_o_ungetwch");
     if (UCRT::Invoke_o_getwche_nolock().value_or(std::uint16_t{ 0 }) != static_cast<std::uint16_t>(L'H')) return 18;
 
     // 2. Console output _putch* / _putwch* / _cputs / _cputws + _o_* (12 exports, headless child never pollutes parent)
-    static_cast<void>(UCRT::Invoke_putch('x'));
-    static_cast<void>(UCRT::Invoke_putch_nolock('x'));
-    static_cast<void>(UCRT::Invoke_putwch(L'x'));
-    static_cast<void>(UCRT::Invoke_putwch_nolock(L'x'));
-    static_cast<void>(UCRT::Invoke_cputs(""));
-    static_cast<void>(UCRT::Invoke_cputws(L""));
-    static_cast<void>(UCRT::Invoke_o_putch('y'));
-    static_cast<void>(UCRT::Invoke_o_putch_nolock('y'));
-    static_cast<void>(UCRT::Invoke_o_putwch(L'y'));
-    static_cast<void>(UCRT::Invoke_o_putwch_nolock(L'y'));
-    static_cast<void>(UCRT::Invoke_o_cputs(""));
-    static_cast<void>(UCRT::Invoke_o_cputws(L""));
+    childVerify.VerifyNe(UCRT::Invoke_putch('x'), 0ULL, "Invoke_putch");
+    childVerify.VerifyNe(UCRT::Invoke_putch_nolock('x'), 0ULL, "Invoke_putch_nolock");
+    childVerify.VerifyNe(UCRT::Invoke_putwch(L'x'), 0ULL, "Invoke_putwch");
+    childVerify.VerifyNe(UCRT::Invoke_putwch_nolock(L'x'), 0ULL, "Invoke_putwch_nolock");
+    childVerify.VerifyEq(UCRT::Invoke_cputs(""), 0ULL, "Invoke_cputs");
+    childVerify.VerifyEq(UCRT::Invoke_cputws(L""), 0ULL, "Invoke_cputws");
+    childVerify.VerifyNe(UCRT::Invoke_o_putch('y'), 0ULL, "Invoke_o_putch");
+    childVerify.VerifyNe(UCRT::Invoke_o_putch_nolock('y'), 0ULL, "Invoke_o_putch_nolock");
+    childVerify.VerifyNe(UCRT::Invoke_o_putwch(L'y'), 0ULL, "Invoke_o_putwch");
+    childVerify.VerifyNe(UCRT::Invoke_o_putwch_nolock(L'y'), 0ULL, "Invoke_o_putwch_nolock");
+    childVerify.VerifyEq(UCRT::Invoke_o_cputs(""), 0ULL, "Invoke_o_cputs");
+    childVerify.VerifyEq(UCRT::Invoke_o_cputws(L""), 0ULL, "Invoke_o_cputws");
 
     // 3. Console input _cgets* / _cgetws* + _o_* (7 exports: invalid null/zero buffer returns nullptr/EINVAL immediately!)
     std::size_t outSz = 0U;
@@ -119,22 +121,22 @@ int ChildUcrtConioAndRuntime()
 
     // 4. All 16 __conio_common_vc* + _o___conio_common_vc* formatters & scanners (null fmt -> -1 / EINVAL, non-blocking!)
     char dummyVa[16]{};
-    static_cast<void>(UCRT::Invoke_conio_common_vcprintf(0ULL, "", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa));
+    childVerify.VerifyEq(UCRT::Invoke_conio_common_vcprintf(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcprintf");
+    childVerify.VerifyEq(UCRT::Invoke_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcprintf_p");
+    childVerify.VerifyEq(UCRT::Invoke_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcprintf_s");
     if (UCRT::Invoke_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 31;
-    static_cast<void>(UCRT::Invoke_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa));
+    childVerify.VerifyEq(UCRT::Invoke_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcwprintf");
+    childVerify.VerifyEq(UCRT::Invoke_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcwprintf_p");
+    childVerify.VerifyEq(UCRT::Invoke_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_conio_common_vcwprintf_s");
     if (UCRT::Invoke_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 32;
 
-    static_cast<void>(UCRT::Invoke_o_conio_common_vcprintf(0ULL, "", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_o_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_o_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa));
+    childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcprintf(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcprintf");
+    childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcprintf_p(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcprintf_p");
+    childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcprintf_s(0ULL, "", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcprintf_s");
     if (UCRT::Invoke_o_conio_common_vcscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 33;
-    static_cast<void>(UCRT::Invoke_o_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_o_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa));
-    static_cast<void>(UCRT::Invoke_o_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa));
+    childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcwprintf(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcwprintf");
+    childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcwprintf_p(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcwprintf_p");
+    childVerify.VerifyEq(UCRT::Invoke_o_conio_common_vcwprintf_s(0ULL, L"", nullptr, dummyVa), 0ULL, "Invoke_o_conio_common_vcwprintf_s");
     if (UCRT::Invoke_o_conio_common_vcwscanf(0ULL, nullptr, nullptr, dummyVa).value_or(0) >= 0) return 34;
 
     // 5. Global CRT callbacks, _invalid_parameter_noinfo, _except1, _set_se_translator, _SetImageBase/_SetThrowImageBase
@@ -143,14 +145,14 @@ int ChildUcrtConioAndRuntime()
     static_cast<void>(UCRT::Invoke_register_thread_local_exe_atexit_callback(std::bit_cast<void*>(&DummyTlsAtExit)));
     static_cast<void>(UCRT::Invoke_invalid_parameter_noinfo());
     static_cast<void>(UCRT::Invoke_o_invalid_parameter_noinfo());
-    static_cast<void>(UCRT::Invoke_except1(0, 1, 1.0, 2.0, 0U));
-    static_cast<void>(UCRT::Invoke_o_except1(0, 1, 1.0, 2.0, 0U));
-    static_cast<void>(UCRT::Invoke_set_se_translator(0));
+    childVerify.VerifyNe(UCRT::Invoke_except1(0, 1, 1.0, 2.0, 0U), 0ULL, "Invoke_except1");
+    childVerify.VerifyNe(UCRT::Invoke_o_except1(0, 1, 1.0, 2.0, 0U), 0ULL, "Invoke_o_except1");
+    childVerify.VerifyNull(UCRT::Invoke_set_se_translator(0), "Invoke_set_se_translator");
 #if defined(_WIN64)
     static_cast<void>(UCRT::Invoke_SetImageBase(0U));
     static_cast<void>(UCRT::Invoke_SetThrowImageBase(0U));
 #endif
-    return 0;
+    return childVerify.ExitCode();
 }
 
 int ChildUcrtSetjmpLongjmp()

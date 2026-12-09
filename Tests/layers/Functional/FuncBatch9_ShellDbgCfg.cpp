@@ -10,6 +10,7 @@
 ///        CfgMgr32 (read-only PnP root/child/parent/sibling walk, device ID lists, devnode properties, class & interface enum).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/CfgMgr32Exports.h>
 #include <Layers/DbgHelpExports.h>
@@ -468,7 +469,7 @@ TEST(Func_ShellDbgCfg, ShlwApiPathUrlStringStreamColorRegistryAndAssoc)
         EXPECT_EQ(SHLW::InvokeUrlHashW(L"https://cbnt.dev", uHash.data(), 8U).value(), S_OK);
         EXPECT_NE(SHLW::InvokeUrlIsW(L"https://cbnt.dev", 0U /* URLIS_URL */).value(), 0);
         EXPECT_NE(SHLW::InvokeUrlIsOpaqueW(L"mailto:test@example.com").value(), 0);
-        static_cast<void>(SHLW::InvokeUrlIsNoHistoryW(L"https://cbnt.dev"));
+        CbNt::Testing::ExpectValEq(SHLW::InvokeUrlIsNoHistoryW(L"https://cbnt.dev"), 0ULL, "InvokeUrlIsNoHistoryW");
     }
 
     // 3. Str* A & W, HashData, ColorRGB/HLS, SHCreateMemStream + IStream_*
@@ -527,10 +528,10 @@ TEST(Func_ShellDbgCfg, ShlwApiPathUrlStringStreamColorRegistryAndAssoc)
         ::LocalFree(dupA);
 
         wchar_t catBuf[32] = L"CB";
-        static_cast<void>(SHLW::InvokeStrCatBuffW(catBuf, L"NT", 32));
+        CbNt::Testing::ExpectValNe(SHLW::InvokeStrCatBuffW(catBuf, L"NT", 32), 0ULL, "InvokeStrCatBuffW");
         EXPECT_STREQ(catBuf, L"CBNT");
         wchar_t cpyBuf[16]{};
-        static_cast<void>(SHLW::InvokeStrCpyNW(cpyBuf, L"ABCDEF", 4));
+        CbNt::Testing::ExpectValNe(SHLW::InvokeStrCpyNW(cpyBuf, L"ABCDEF", 4), 0ULL, "InvokeStrCpyNW");
         EXPECT_STREQ(cpyBuf, L"ABC");
 
         std::uint8_t hIn[4] = { 1U, 2U, 3U, 4U };
@@ -571,7 +572,7 @@ TEST(Func_ShellDbgCfg, ShlwApiPathUrlStringStreamColorRegistryAndAssoc)
         static_cast<void>(SHLW::InvokeColorRGBToHLS(RGB(0, 128, 255), &hue, &lum, &sat));
         const std::uint32_t rgbBack = SHLW::InvokeColorHLSToRGB(hue, lum, sat).value();
         EXPECT_NE(rgbBack, 0U);
-        static_cast<void>(SHLW::InvokeColorAdjustLuma(rgbBack, 100, TRUE));
+        CbNt::Testing::ExpectValNe(SHLW::InvokeColorAdjustLuma(rgbBack, 100, TRUE), 0ULL, "InvokeColorAdjustLuma");
     }
 
     // 4. SHReg* & SHSet/Get/Query/DeleteValue on volatile HKCU key + Assoc + IsOS
@@ -616,17 +617,17 @@ TEST(Func_ShellDbgCfg, ShlwApiPathUrlStringStreamColorRegistryAndAssoc)
         void* hUsParent = nullptr;
         if (SHLW::InvokeSHRegOpenUSKeyW(regKey.SubKeyPath().c_str(), KEY_ALL_ACCESS, nullptr, &hUsParent, FALSE).value() == ERROR_SUCCESS && hUsParent != nullptr)
         {
-            static_cast<void>(SHLW::InvokeSHRegDeleteEmptyUSKeyW(hUsParent, L"UsChild", 1U));
-            static_cast<void>(SHLW::InvokeSHRegCloseUSKey(hUsParent));
+            CbNt::Testing::ExpectValEq(SHLW::InvokeSHRegDeleteEmptyUSKeyW(hUsParent, L"UsChild", 1U), 0ULL, "InvokeSHRegDeleteEmptyUSKeyW");
+            CbNt::Testing::ExpectValEq(SHLW::InvokeSHRegCloseUSKey(hUsParent), 0ULL, "InvokeSHRegCloseUSKey");
         }
 
         wchar_t assocBuf[256]{};
         std::uint32_t assocLen = 256U;
-        static_cast<void>(SHLW::InvokeAssocQueryStringW(0U, 2U /* ASSOCSTR_EXECUTABLE */, L".txt", nullptr, assocBuf, &assocLen));
+        CbNt::Testing::ExpectValEq(SHLW::InvokeAssocQueryStringW(0U, 2U /* ASSOCSTR_EXECUTABLE */, L".txt", nullptr, assocBuf, &assocLen), 0ULL, "InvokeAssocQueryStringW");
         EXPECT_NE(SHLW::InvokeAssocIsDangerous(L".exe").value(), 0);
         wchar_t langBuf[128]{};
         std::uint32_t langLen = 128U;
-        static_cast<void>(SHLW::InvokeGetAcceptLanguagesW(langBuf, &langLen));
+        CbNt::Testing::ExpectValEq(SHLW::InvokeGetAcceptLanguagesW(langBuf, &langLen), 0ULL, "InvokeGetAcceptLanguagesW");
         EXPECT_NE(SHLW::InvokeIsOS(29U /* OS_WINDOWS */).value(), 0);
     }
 
@@ -759,9 +760,9 @@ TEST(Func_ShellDbgCfg, Shell32CommandLineKnownFoldersPidlsShellItemsAndFileInfo)
     wchar_t uniq2[MAX_PATH]{};
     EXPECT_NE(SH32::InvokePathMakeUniqueName(uniq2, MAX_PATH, L"item.txt", L"item long.txt", tmpDir.Path().c_str()).value(), 0);
 
-    static_cast<void>(SH32::InvokeIsUserAnAdmin());
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeIsUserAnAdmin(), "InvokeIsUserAnAdmin");
     std::uint32_t qns = 0U;
-    static_cast<void>(SH32::InvokeSHQueryUserNotificationState(&qns));
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHQueryUserNotificationState(&qns), 0ULL, "InvokeSHQueryUserNotificationState");
     LocalShStockIconInfo sii{};
     sii.cbSize = sizeof(sii);
     EXPECT_EQ(SH32::InvokeSHGetStockIconInfo(0U, 0U, &sii).value(), S_OK);
@@ -816,7 +817,7 @@ TEST(Func_ShellDbgCfg, DbgHelpPeImagesSymbolsUndecorateDirectoryAndMiniDump)
     // 3. SymInitializeW -> SymFromAddr/SymFromName/SymGetModuleInfo64/SymEnumerateModules64 -> SymCleanup
     const HANDLE hProc = ::GetCurrentProcess();
     const std::uint32_t origOpts = DBG::InvokeSymGetOptions().value();
-    static_cast<void>(DBG::InvokeSymSetOptions(origOpts | 0x00000002U /* SYMOPT_UNDNAME */));
+    CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymSetOptions(origOpts | 0x00000002U /* SYMOPT_UNDNAME */), "InvokeSymSetOptions");
 
     ASSERT_NE(DBG::InvokeSymInitializeW(hProc, nullptr, TRUE).value(), 0);
 
@@ -860,12 +861,12 @@ TEST(Func_ShellDbgCfg, DbgHelpPeImagesSymbolsUndecorateDirectoryAndMiniDump)
     LocalSymbolInfoA byNameA{};
     byNameA.sizeOfStruct = offsetof(LocalSymbolInfoA, name) + 1U;
     byNameA.maxNameLen = 255U;
-    static_cast<void>(DBG::InvokeSymFromName(hProc, "ntdll!NtClose", &byNameA));
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymFromName(hProc, "ntdll!NtClose", &byNameA), "InvokeSymFromName");
 
     LocalSymbolInfoW byNameW{};
     byNameW.sizeOfStruct = offsetof(LocalSymbolInfoW, name) + sizeof(wchar_t);
     byNameW.maxNameLen = 255U;
-    static_cast<void>(DBG::InvokeSymFromNameW(hProc, L"ntdll!NtClose", &byNameW));
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymFromNameW(hProc, L"ntdll!NtClose", &byNameW), "InvokeSymFromNameW");
 
     std::int32_t modCountA = 0, modCountW = 0;
     EXPECT_NE(DBG::InvokeSymEnumerateModules64(hProc, std::bit_cast<void*>(&CountSymModsA), &modCountA).value(), 0);
@@ -874,7 +875,7 @@ TEST(Func_ShellDbgCfg, DbgHelpPeImagesSymbolsUndecorateDirectoryAndMiniDump)
     EXPECT_GT(modCountW, 0);
 
     EXPECT_NE(DBG::InvokeSymCleanup(hProc).value(), 0);
-    static_cast<void>(DBG::InvokeSymSetOptions(origOpts));
+    CbNt::Testing::ExpectVoidAbiCall(DBG::InvokeSymSetOptions(origOpts), "InvokeSymSetOptions");
 
     // 4. MakeSureDirectoryPathExists + MiniDumpWriteDump verifying exact "MDMP" header signature
     {
@@ -962,20 +963,20 @@ TEST(Func_ShellDbgCfg, CfgMgr32ReadOnlyPnpTreePropertiesClassesAndInterfaces)
     EXPECT_EQ(childDepth, 1U);
 
     std::uint32_t sibDn = 0U;
-    static_cast<void>(CFG::InvokeCM_Get_Sibling(&sibDn, childDn, 0U));
+    CbNt::Testing::ExpectValEq(CFG::InvokeCM_Get_Sibling(&sibDn, childDn, 0U), 0ULL, "InvokeCM_Get_Sibling");
 
     std::uint32_t status = 0U, problem = 0U;
     EXPECT_EQ(CFG::InvokeCM_Get_DevNode_Status(&status, &problem, childDn, 0U).value(), 0U);
 
     std::uint32_t keyCount = 0U;
-    static_cast<void>(CFG::InvokeCM_Get_DevNode_Property_Keys(childDn, nullptr, &keyCount, 0U));
+    CbNt::Testing::ExpectWin32Err(CFG::InvokeCM_Get_DevNode_Property_Keys(childDn, nullptr, &keyCount, 0U), "InvokeCM_Get_DevNode_Property_Keys");
     if (keyCount > 0U && keyCount < 512U)
     {
         std::vector<LocalDevPropKey> keys(keyCount);
         if (CFG::InvokeCM_Get_DevNode_Property_Keys(childDn, keys.data(), &keyCount, 0U).value() == 0U && keyCount > 0U)
         {
             std::uint32_t propType = 0U, propBytes = 0U;
-            static_cast<void>(CFG::InvokeCM_Get_DevNode_PropertyW(childDn, &keys[0], &propType, nullptr, &propBytes, 0U));
+            CbNt::Testing::ExpectWin32Err(CFG::InvokeCM_Get_DevNode_PropertyW(childDn, &keys[0], &propType, nullptr, &propBytes, 0U), "InvokeCM_Get_DevNode_PropertyW");
             if (propBytes > 0U && propBytes < 4096U)
             {
                 std::vector<std::uint8_t> propBuf(propBytes);
@@ -987,10 +988,10 @@ TEST(Func_ShellDbgCfg, CfgMgr32ReadOnlyPnpTreePropertiesClassesAndInterfaces)
     std::uint32_t regType = 0U;
     wchar_t descW[256]{};
     std::uint32_t descWBytes = sizeof(descW);
-    static_cast<void>(CFG::InvokeCM_Get_DevNode_Registry_PropertyW(childDn, 1U /* CM_DRP_DEVICEDESC */, &regType, descW, &descWBytes, 0U));
+    CbNt::Testing::ExpectValEq(CFG::InvokeCM_Get_DevNode_Registry_PropertyW(childDn, 1U /* CM_DRP_DEVICEDESC */, &regType, descW, &descWBytes, 0U), 0ULL, "InvokeCM_Get_DevNode_Registry_PropertyW");
     char descA[256]{};
     std::uint32_t descABytes = sizeof(descA);
-    static_cast<void>(CFG::InvokeCM_Get_DevNode_Registry_PropertyA(childDn, 1U, &regType, descA, &descABytes, 0U));
+    CbNt::Testing::ExpectValEq(CFG::InvokeCM_Get_DevNode_Registry_PropertyA(childDn, 1U, &regType, descA, &descABytes, 0U), 0ULL, "InvokeCM_Get_DevNode_Registry_PropertyA");
 
     // Device ID list (present devices) W & A
     std::uint32_t listLenW = 0U;
@@ -1017,7 +1018,7 @@ TEST(Func_ShellDbgCfg, CfgMgr32ReadOnlyPnpTreePropertiesClassesAndInterfaces)
     std::uint32_t clsNameALen = 128U;
     EXPECT_EQ(CFG::InvokeCM_Get_Class_NameA(&clsGuid, clsNameA, &clsNameALen, 0U).value(), 0U);
     std::uint32_t clsPropKeys = 0U;
-    static_cast<void>(CFG::InvokeCM_Get_Class_Property_Keys(&clsGuid, nullptr, &clsPropKeys, 0U));
+    CbNt::Testing::ExpectWin32Err(CFG::InvokeCM_Get_Class_Property_Keys(&clsGuid, nullptr, &clsPropKeys, 0U), "InvokeCM_Get_Class_Property_Keys");
 
     LocalGuid volGuid = kGuidDevInterfaceVolume;
     std::uint32_t ifLenW = 0U, ifLenA = 0U;

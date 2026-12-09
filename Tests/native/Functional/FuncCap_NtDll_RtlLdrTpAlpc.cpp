@@ -6,6 +6,7 @@
 ///        DbgPrint, and child-isolated RtlAddVectoredExceptionHandler/ContinueHandler.
 
 #include <gtest/gtest.h>
+#include "../Common/OutcomeAssertions.h"
 
 #include "../Common/TestFixtures.h"
 #include "Native/WindowsNative.h"
@@ -115,7 +116,7 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
     EXPECT_EQ(bmWords[0] & 0x0F00U, 0x0F00U);
     EXPECT_TRUE(InvokeRtlInterlockedClearBitRun(&bm, std::bit_cast<const void*>(static_cast<std::uintptr_t>(8U)), 2U).has_value());
     EXPECT_EQ(bmWords[0] & 0x0F00U, 0x0C00U);
-    EXPECT_TRUE(InvokeRtlInterlockedClearBitRunEx(&bm, 10U, 2U).has_value());
+    CbNt::Testing::ExpectValEq(InvokeRtlInterlockedClearBitRunEx(&bm, 10U, 2U), 0xFFFFF3FFU, "InvokeRtlInterlockedClearBitRunEx");
     EXPECT_EQ(bmWords[0] & 0x0F00U, 0U);
 
     EXPECT_EQ(InvokeRtlFindClearBits(&bm, 4U, 0U).value_or(0xFFFFFFFFU), 0U);
@@ -147,7 +148,7 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
 
     SID_IDENTIFIER_AUTHORITY worldAuth = SECURITY_WORLD_SID_AUTHORITY;
     void* worldSid = nullptr;
-    static_cast<void>(InvokeRtlAllocateAndInitializeSid(&worldAuth, 1U, SECURITY_WORLD_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, &worldSid));
+    CbNt::Testing::ExpectPtrNull(InvokeRtlAllocateAndInitializeSid(&worldAuth, 1U, SECURITY_WORLD_RID, 0U, 0U, 0U, 0U, 0U, 0U, 0U, &worldSid), "InvokeRtlAllocateAndInitializeSid");
     ASSERT_NE(worldSid, nullptr);
     EXPECT_NE(InvokeRtlEqualPrefixSid(worldSid, worldSid).value_or(0), 0);
     EXPECT_TRUE(InvokeRtlSubAuthorityCountSid(worldSid).has_value());
@@ -249,7 +250,7 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
     EXPECT_EQ(ip6Parsed, ip6);
 
     std::uint32_t rndSeed = 0x12345678U;
-    EXPECT_TRUE(InvokeRtlRandom(&rndSeed).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlRandom(&rndSeed), 0ULL, "InvokeRtlRandom");
 
     LARGE_INTEGER sysT{}, locT{}, backT{};
     ::GetSystemTimeAsFileTime(std::bit_cast<FILETIME*>(&sysT));
@@ -305,7 +306,7 @@ TEST(Func_CapNtDll, DataExportsBitMapCorrelationVectorSecurityAndStrings)
     ASSERT_NE(privH, nullptr);
     EXPECT_EQ(InvokeRtlZeroHeap(privH, 0U).value_or(-1), 0);
     ::HeapDestroy(privH);
-    EXPECT_TRUE(InvokeRtlAllocateWnfSerializationGroup().has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlAllocateWnfSerializationGroup(), "InvokeRtlAllocateWnfSerializationGroup");
     std::array<std::uint8_t, 128> memStreamBuf{};
     EXPECT_TRUE(InvokeRtlInitMemoryStream(memStreamBuf.data()).has_value());
 }
@@ -344,7 +345,7 @@ TEST(Func_CapNtDll, LdrEtwAlpcCsrApiSetDbgAndChildVectoredHandlers)
     EXPECT_EQ(InvokeLdrEnumerateLoadedModules(nullptr, std::bit_cast<void*>(&LdrEnumCounter), &ldrCnt).value_or(-1), 0);
     EXPECT_GE(ldrCnt, 1U);
     std::uint32_t modNeeded = 0U;
-    static_cast<void>(InvokeLdrQueryProcessModuleInformation(nullptr, 0U, &modNeeded));
+    CbNt::Testing::ExpectNtErr(InvokeLdrQueryProcessModuleInformation(nullptr, 0U, &modNeeded), "InvokeLdrQueryProcessModuleInformation");
     EXPECT_GT(modNeeded, 0U);
 
     // C. EtwEvent* full provider lifecycle
@@ -353,14 +354,14 @@ TEST(Func_CapNtDll, LdrEtwAlpcCsrApiSetDbgAndChildVectoredHandlers)
     ASSERT_EQ(InvokeEtwEventRegister(&prov, nullptr, nullptr, &regH).value_or(-1), 0);
     struct LocalEtwDesc { std::uint16_t id; std::uint8_t ver; std::uint8_t ch; std::uint8_t lvl; std::uint8_t op; std::uint16_t task; std::uint64_t kw; };
     LocalEtwDesc ed{ 1U, 0U, 0U, 4U, 0U, 0U, 0ULL };
-    static_cast<void>(InvokeEtwEventEnabled(regH, &ed));
-    static_cast<void>(InvokeEtwEventProviderEnabled(regH, 4U, 0ULL));
+    CbNt::Testing::ExpectWin32Ok(InvokeEtwEventEnabled(regH, &ed), "InvokeEtwEventEnabled");
+    CbNt::Testing::ExpectWin32Ok(InvokeEtwEventProviderEnabled(regH, 4U, 0ULL), "InvokeEtwEventProviderEnabled");
     EXPECT_EQ(InvokeEtwEventWrite(regH, &ed, 0U, nullptr).value_or(1U), 0U);
     EXPECT_EQ(InvokeEtwEventWriteEx(regH, &ed, 0ULL, 0U, nullptr, nullptr, 0U, nullptr).value_or(1U), 0U);
     EXPECT_EQ(InvokeEtwEventWriteString(regH, 4U, 0ULL, L"cbnt_nt_etw").value_or(1U), 0U);
     EXPECT_EQ(InvokeEtwEventWriteTransfer(regH, &ed, nullptr, nullptr, 0U, nullptr).value_or(1U), 0U);
     std::uint32_t etwOutSz = 0U;
-    static_cast<void>(InvokeEtwEnumerateProcessRegGuids(nullptr, 0U, &etwOutSz));
+    CbNt::Testing::ExpectWin32Err(InvokeEtwEnumerateProcessRegGuids(nullptr, 0U, &etwOutSz), "InvokeEtwEnumerateProcessRegGuids");
     EXPECT_EQ(InvokeEtwEventUnregister(regH).value_or(1U), 0U);
 
     // D. ALPC message attribute helpers & DbgPrint
@@ -371,7 +372,7 @@ TEST(Func_CapNtDll, LdrEtwAlpcCsrApiSetDbgAndChildVectoredHandlers)
     std::size_t reqAttrSz = 0U;
     EXPECT_EQ(InvokeAlpcInitializeMessageAttribute(0x80000000U, std::bit_cast<std::uint32_t*>(attrBuf.data()), attrBuf.size(), &reqAttrSz).value_or(-1), 0);
     EXPECT_NE(InvokeAlpcGetMessageAttribute(std::bit_cast<ULongPtr>(attrBuf.data()), 0x80000000U).value_or(nullptr), nullptr);
-    EXPECT_TRUE(InvokeDbgPrint("", nullptr).has_value());
+    CbNt::Testing::ExpectValEq(InvokeDbgPrint("", nullptr), 0ULL, "InvokeDbgPrint");
 
     // E. Child-isolated Vectored Exception & Continue Handlers
     const auto rVeh = RunSelfChildProbe("cap_nt_veh_vch", 15000U);
@@ -417,7 +418,7 @@ TEST(Func_CapNtDll, CrtWideStringMathPathAndPrefixTable)
     EXPECT_NE(Invokestrcat(std::bit_cast<const std::uint64_t*>(nBuf.data()), std::bit_cast<ULongPtr>(ntSuffix)).value_or(0U), 0U);
     EXPECT_EQ(std::string(nBuf.data()), "Hello_NT");
     std::array<char, 32> nBuf2{};
-    EXPECT_TRUE(Invokestrncpy(std::bit_cast<ULongPtr>(nBuf2.data()), std::bit_cast<void*>(nBuf.data()), 5U).has_value());
+    CbNt::Testing::ExpectValNe(Invokestrncpy(std::bit_cast<ULongPtr>(nBuf2.data()), std::bit_cast<void*>(nBuf.data()), 5U), 0ULL, "Invokestrncpy");
     nBuf2[5] = '\0';
     EXPECT_NE(Invokestrncat(std::bit_cast<const std::uint64_t*>(nBuf2.data()), std::bit_cast<const std::uint64_t*>(xyzSuffix), 2U).value_or(0U), 0U);
     EXPECT_EQ(std::string(nBuf2.data()), "Hello_X");

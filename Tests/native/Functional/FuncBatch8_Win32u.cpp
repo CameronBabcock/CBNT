@@ -6,6 +6,7 @@
 ///        menus, accelerator tables, clipboard/input/DPI/GUI resource queries, WindowStation/Desktop/ObjectInfo).
 
 #include <gtest/gtest.h>
+#include "../Common/OutcomeAssertions.h"
 
 #include "../Common/TestFixtures.h"
 #include "Native/Win32uGdi.h"
@@ -159,16 +160,16 @@ TEST(Func_Win32u, NtGdiRegionsDcsBitmapsPixelsDrawingClippingAndTransforms)
         EXPECT_NE(InvokeNtGdiIntersectClipRect(srcDc.Dc(), 4, 4, 18, 18).value(), ERROR);
         EXPECT_NE(InvokeNtGdiExcludeClipRect(srcDc.Dc(), 6, 6, 8, 8).value(), ERROR);
         HRGN randRgn = ::CreateRectRgn(0, 0, 1, 1);
-        static_cast<void>(InvokeNtGdiGetRandomRgn(srcDc.Dc(), randRgn, SYSRGN));
-        static_cast<void>(InvokeNtGdiExtSelectClipRgn(srcDc.Dc(), nullptr, RGN_COPY));
+        CbNt::Testing::ExpectBoolTrue(InvokeNtGdiGetRandomRgn(srcDc.Dc(), randRgn, SYSRGN), "InvokeNtGdiGetRandomRgn");
+        CbNt::Testing::ExpectValNe(InvokeNtGdiExtSelectClipRgn(srcDc.Dc(), nullptr, RGN_COPY), 0ULL, "InvokeNtGdiExtSelectClipRgn");
 
         // Bounds, Palette, Transforms, Flush
         RECT bnd{};
-        static_cast<void>(InvokeNtGdiSetBoundsRect(srcDc.Dc(), nullptr, DCB_ENABLE | DCB_RESET));
-        static_cast<void>(InvokeNtGdiGetBoundsRect(srcDc.Dc(), &bnd, 0U));
-        static_cast<void>(InvokeNtGdiComputeXformCoefficients(srcDc.Dc()));
+        CbNt::Testing::ExpectValNe(InvokeNtGdiSetBoundsRect(srcDc.Dc(), nullptr, DCB_ENABLE | DCB_RESET), 0ULL, "InvokeNtGdiSetBoundsRect");
+        CbNt::Testing::ExpectBoolTrue(InvokeNtGdiGetBoundsRect(srcDc.Dc(), &bnd, 0U), "InvokeNtGdiGetBoundsRect");
+        CbNt::Testing::ExpectBoolTrue(InvokeNtGdiComputeXformCoefficients(srcDc.Dc()), "InvokeNtGdiComputeXformCoefficients");
         EXPECT_NE(InvokeNtGdiModifyWorldTransform(srcDc.Dc(), nullptr, MWT_IDENTITY).value(), 0);
-        static_cast<void>(InvokeNtGdiFlush());
+        CbNt::Testing::ExpectBoolFlag(InvokeNtGdiFlush(), "InvokeNtGdiFlush");
 
         struct LocalLogPal
         {
@@ -181,9 +182,9 @@ TEST(Func_Win32u, NtGdiRegionsDcsBitmapsPixelsDrawingClippingAndTransforms)
         EXPECT_NE(InvokeNtGdiDeleteObjectApp(std::bit_cast<NtHandle>(hPal)).value(), 0);
 
         EXPECT_NE(InvokeNtGdiRestoreDC(srcDc.Dc(), saved).value(), 0);
-        static_cast<void>(InvokeNtGdiSelectPen(srcDc.Dc(), std::bit_cast<HPEN>(oldPen)));
-        static_cast<void>(InvokeNtGdiSelectBrush(srcDc.Dc(), std::bit_cast<HBRUSH>(oldBrush)));
-        static_cast<void>(InvokeNtGdiSelectBitmap(compatDc, std::bit_cast<void*>(oldCompatBmp)));
+        CbNt::Testing::ExpectValNe(InvokeNtGdiSelectPen(srcDc.Dc(), std::bit_cast<HPEN>(oldPen)), 0ULL, "InvokeNtGdiSelectPen");
+        CbNt::Testing::ExpectValNe(InvokeNtGdiSelectBrush(srcDc.Dc(), std::bit_cast<HBRUSH>(oldBrush)), 0ULL, "InvokeNtGdiSelectBrush");
+        CbNt::Testing::ExpectValNe(InvokeNtGdiSelectBitmap(compatDc, std::bit_cast<void*>(oldCompatBmp)), 0ULL, "InvokeNtGdiSelectBitmap");
 
         EXPECT_NE(InvokeNtGdiDeleteObjectApp(randRgn).value(), 0);
         EXPECT_NE(InvokeNtGdiDeleteObjectApp(clipRgn).value(), 0);
@@ -205,13 +206,13 @@ TEST(Func_Win32u, NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries)
     EXPECT_GT(InvokeNtUserGetDoubleClickTime().value(), 0U);
     EXPECT_GT(InvokeNtUserGetCaretBlinkTime().value(), 0U);
     EXPECT_NE(InvokeNtUserGetKeyboardLayout(0U).value(), nullptr);
-    static_cast<void>(InvokeNtUserGetKeyState(VK_SHIFT));
-    static_cast<void>(InvokeNtUserGetAsyncKeyState(VK_SHIFT));
-    static_cast<void>(InvokeNtUserGetQueueStatus(QS_ALLINPUT));
-    static_cast<void>(InvokeNtUserGetForegroundWindow());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetKeyState(VK_SHIFT), "InvokeNtUserGetKeyState");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetAsyncKeyState(VK_SHIFT), "InvokeNtUserGetAsyncKeyState");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetQueueStatus(QS_ALLINPUT), "InvokeNtUserGetQueueStatus");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetForegroundWindow(), "InvokeNtUserGetForegroundWindow");
     EXPECT_GE(InvokeNtUserCountClipboardFormats().value(), 0);
-    static_cast<void>(InvokeNtUserGetClipboardSequenceNumber());
-    static_cast<void>(InvokeNtUserGetGuiResources(::GetCurrentProcess(), GR_GDIOBJECTS));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetClipboardSequenceNumber(), "InvokeNtUserGetClipboardSequenceNumber");
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetGuiResources(::GetCurrentProcess(), GR_GDIOBJECTS), 0ULL, "InvokeNtUserGetGuiResources");
 
     std::uint32_t defLayout = 0U;
     EXPECT_NE(InvokeNtUserGetProcessDefaultLayout(&defLayout).value(), 0);
@@ -254,7 +255,7 @@ TEST(Func_Win32u, NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries)
 
         // QUERY_WINDOW_UNIQUE_PROCESS_ID == 0
         EXPECT_EQ(InvokeNtUserQueryWindow(hwnd, 0U).value(), static_cast<ULongPtr>(::GetCurrentProcessId()));
-        static_cast<void>(InvokeNtUserGetThreadState(0U));
+        CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetThreadState(0U), "InvokeNtUserGetThreadState");
 
         // win32k NtUser*Prop expects a global atom cast to pointer
         const ATOM propAtom = ::GlobalAddAtomW(L"CbNtW32uPropAtom");
@@ -275,7 +276,7 @@ TEST(Func_Win32u, NtUserWindowPropsTimersMenusAccelsWinstaAndStateQueries)
         HDC wdc = InvokeNtUserGetDC(hwnd).value();
         if (wdc != nullptr)
         {
-            static_cast<void>(InvokeNtUserReleaseDC(wdc));
+            CbNt::Testing::ExpectBoolTrue(InvokeNtUserReleaseDC(wdc), "InvokeNtUserReleaseDC");
         }
     }
 

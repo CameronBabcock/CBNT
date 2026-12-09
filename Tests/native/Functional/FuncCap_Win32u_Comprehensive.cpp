@@ -7,6 +7,7 @@
 ///        (gDispatchTableValues, 7 Build-26340 ABI_Get_* accessors, and 46 retired tombstones).
 
 #include <gtest/gtest.h>
+#include "../Common/OutcomeAssertions.h"
 
 #include "../Common/TestFixtures.h"
 #include "../Common/TestHelpers.h"
@@ -98,7 +99,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     EXPECT_NE(InvokeNtGdiDeleteObjectApp(htPal).value_or(0), 0);
 
     EXPECT_NE(InvokeNtGdiGetNearestColor(dc.Dc(), RGB(16, 32, 48)).value_or(CLR_INVALID), CLR_INVALID);
-    static_cast<void>(InvokeNtGdiGetSystemPaletteUse(dc.Dc()));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiGetSystemPaletteUse(dc.Dc()), "InvokeNtGdiGetSystemPaletteUse");
 
     const ULongPtr hatchBr = InvokeNtGdiCreateHatchBrushInternal(HS_CROSS, RGB(0x40, 0x80, 0xC0), 0).value_or(0U);
     if (hatchBr != 0U)
@@ -147,8 +148,8 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     EXPECT_NE(InvokeNtGdiGetMiterLimit(dc.Dc(), &miter).value_or(0), 0);
     EXPECT_GT(miter, 0.0f);
     float oldMiter = 0.0f;
-    EXPECT_TRUE(InvokeNtGdiSetMiterLimit(dc.Dc(), 8.0f, &oldMiter).has_value());
-    EXPECT_TRUE(InvokeNtGdiSetMiterLimit(dc.Dc(), miter, &oldMiter).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiSetMiterLimit(dc.Dc(), 8.0f, &oldMiter), "InvokeNtGdiSetMiterLimit");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiSetMiterLimit(dc.Dc(), miter, &oldMiter), "InvokeNtGdiSetMiterLimit");
 
     XFORM xf{};
     EXPECT_NE(InvokeNtGdiGetTransform(dc.Dc(), 0x0203U /*GdiWorldSpaceToPageSpace*/, &xf).value_or(0U), 0U);
@@ -165,7 +166,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     HBRUSH fillBr = ::CreateSolidBrush(RGB(0x22, 0x44, 0x66));
     ASSERT_NE(fillBr, nullptr);
     EXPECT_NE(InvokeNtGdiFillRgn(dc.Dc(), opRgn, fillBr).value_or(0), 0);
-    EXPECT_TRUE(InvokeNtGdiFrameRgn(dc.Dc(), opRgn, fillBr, 1, 1).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiFrameRgn(dc.Dc(), opRgn, fillBr, 1, 1), "InvokeNtGdiFrameRgn");
     EXPECT_NE(InvokeNtGdiInvertRgn(dc.Dc(), opRgn).value_or(0), 0);
     EXPECT_NE(InvokeNtGdiOffsetClipRgn(dc.Dc(), 0, 0).value_or(ERROR), ERROR);
     ::DeleteObject(fillBr);
@@ -180,7 +181,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     EXPECT_NE(InvokeNtGdiMaskBlt(dc2.Dc(), 0U, 0U, 16U, 16U, dc.Dc(), 0U, 0U, nullptr, 0U, 0U, SRCCOPY, 0U).value_or(0U), 0U);
     std::array<POINT, 3> plgPts = { POINT{ 0, 0 }, POINT{ 16, 0 }, POINT{ 0, 16 } };
     EXPECT_NE(InvokeNtGdiPlgBlt(dc2.Dc(), plgPts.data(), dc.Dc(), 0U, 0U, 16U, 16U, nullptr, 0U, 0U, 0U).value_or(0U), 0U);
-    static_cast<void>(InvokeNtGdiExtFloodFill(dc.Dc(), 8, 8, RGB(0, 0, 0), FLOODFILLSURFACE));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiExtFloodFill(dc.Dc(), 8, 8, RGB(0, 0, 0), FLOODFILLSURFACE), "InvokeNtGdiExtFloodFill");
 
     std::array<TRIVERTEX, 2> verts{};
     verts[0] = { 0, 0, 0xFFFFU, 0U, 0U, 0xFFFFU };
@@ -202,7 +203,7 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     POINT dcPt{};
     EXPECT_NE(InvokeNtGdiGetDCPoint(dc.Dc(), 1U /*GdiGetViewPortOrg*/, &dcPt).value_or(0U), 0U);
     PIXELFORMATDESCRIPTOR pfd{};
-    static_cast<void>(InvokeNtGdiDescribePixelFormat(dc.Dc(), 1, sizeof(pfd), &pfd));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiDescribePixelFormat(dc.Dc(), 1, sizeof(pfd), &pfd), "InvokeNtGdiDescribePixelFormat");
 
     // D. Text & Font metrics syscalls (TMW_INTERNAL size = 68 bytes)
     std::array<std::uint8_t, 256> tmwBuf{};
@@ -217,23 +218,23 @@ TEST(Func_CapWin32u, NtGdiPathsBrushesBitmapsTextAndMetrics)
     std::array<std::int32_t, 4> cwBuf{};
     EXPECT_NE(InvokeNtGdiGetCharWidthW(dc.Dc(), L'A', 4U, nullptr, 1U /*GCW_WIN3*/, cwBuf.data()).value_or(0U), 0U);
     std::array<ABC, 4> abcBuf{};
-    static_cast<void>(InvokeNtGdiGetCharABCWidthsW(dc.Dc(), L'A', 4U, nullptr, 1U, abcBuf.data()));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtGdiGetCharABCWidthsW(dc.Dc(), L'A', 4U, nullptr, 1U, abcBuf.data()), "InvokeNtGdiGetCharABCWidthsW");
     FONTSIGNATURE fsig{};
-    static_cast<void>(InvokeNtGdiGetTextCharsetInfo(dc.Dc(), &fsig, 0U));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtGdiGetTextCharsetInfo(dc.Dc(), &fsig, 0U), "InvokeNtGdiGetTextCharsetInfo");
     EXPECT_GT(InvokeNtGdiGetFontUnicodeRanges(dc.Dc(), nullptr).value_or(0U), 0U);
-    static_cast<void>(InvokeNtGdiGetFontData(dc.Dc(), 0U, 0U, nullptr, 0U));
+    CbNt::Testing::ExpectValEq(InvokeNtGdiGetFontData(dc.Dc(), 0U, 0U, nullptr, 0U), 0xFFFFFFFFU, "InvokeNtGdiGetFontData");
     LARGE_INTEGER fontFileTime{};
     EXPECT_GT(InvokeNtGdiQueryFonts(nullptr, 0U, &fontFileTime).value_or(0U), 0U);
 
     // E. Safe misc GDI & DdQuery/Eng syscalls
-    EXPECT_TRUE(InvokeNtGdiInit().has_value());
-    EXPECT_TRUE(InvokeNtGdiInit2().has_value());
-    EXPECT_TRUE(InvokeNtGdiDdQueryVisRgnUniqueness().has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeNtGdiInit(), "InvokeNtGdiInit");
+    CbNt::Testing::ExpectVoidAbiCall(InvokeNtGdiInit2(), "InvokeNtGdiInit2");
+    CbNt::Testing::ExpectValNe(InvokeNtGdiDdQueryVisRgnUniqueness(), 0ULL, "InvokeNtGdiDdQueryVisRgnUniqueness");
     std::array<std::uint32_t, 4> engPalColors = { 0x000000U, 0xFF0000U, 0x00FF00U, 0x0000FFU };
     const ULongPtr engPal = InvokeNtGdiEngCreatePalette(1U /*PAL_INDEXED*/, 4U, engPalColors.data(), 0U, 0U, 0U).value_or(0U);
     if (engPal != 0U)
     {
-        static_cast<void>(InvokeNtGdiEngDeletePalette(std::bit_cast<HPALETTE>(engPal)));
+        CbNt::Testing::ExpectBoolTrue(InvokeNtGdiEngDeletePalette(std::bit_cast<HPALETTE>(engPal)), "InvokeNtGdiEngDeletePalette");
     }
 }
 
@@ -263,14 +264,14 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     {
         EXPECT_NE(InvokeNtUserReleaseDC(dcEx).value_or(0), 0);
     }
-    static_cast<void>(InvokeNtUserInvalidateRgn(hwnd, nullptr, 0));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserInvalidateRgn(hwnd, nullptr, 0), "InvokeNtUserInvalidateRgn");
     EXPECT_NE(InvokeNtUserRedrawWindow(hwnd, nullptr, nullptr, RDW_NOERASE).value_or(0), 0);
     HRGN wndRgn = ::CreateRectRgn(0, 0, 1, 1);
     ASSERT_NE(wndRgn, nullptr);
-    static_cast<void>(InvokeNtUserGetWindowRgnEx(hwnd, wndRgn, 0U));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetWindowRgnEx(hwnd, wndRgn, 0U), "InvokeNtUserGetWindowRgnEx");
     ::DeleteObject(wndRgn);
 
-    EXPECT_TRUE(InvokeNtUserShowWindow(hwnd, SW_HIDE).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserShowWindow(hwnd, SW_HIDE), "InvokeNtUserShowWindow");
     EXPECT_NE(InvokeNtUserMoveWindow(hwnd, 0, 0, 16, 16, 0).value_or(0), 0);
     EXPECT_NE(InvokeNtUserSetWindowPos(hwnd, nullptr, 0, 0, 16, 16, SWP_NOACTIVATE | SWP_NOZORDER).value_or(0), 0);
     HDWP hdwp = InvokeNtUserBeginDeferWindowPos(1).value_or(nullptr);
@@ -286,18 +287,18 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     wp.length = sizeof(wp);
     EXPECT_NE(InvokeNtUserGetWindowPlacement(hwnd, &wp).value_or(0), 0);
     EXPECT_NE(InvokeNtUserGetAncestor(hwnd, GA_ROOT).value_or(nullptr), nullptr);
-    EXPECT_TRUE(InvokeNtUserIsTopLevelWindow(hwnd).has_value());
-    EXPECT_TRUE(InvokeNtUserIsChildWindowDpiMessageEnabled(hwnd).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserIsTopLevelWindow(hwnd), "InvokeNtUserIsTopLevelWindow");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserIsChildWindowDpiMessageEnabled(hwnd), "InvokeNtUserIsChildWindowDpiMessageEnabled");
     std::array<wchar_t, 64> wndTxt{};
-    static_cast<void>(InvokeNtUserInternalGetWindowText(hwnd, wndTxt.data(), static_cast<std::int32_t>(wndTxt.size())));
+    CbNt::Testing::ExpectValNe(InvokeNtUserInternalGetWindowText(hwnd, wndTxt.data(), static_cast<std::int32_t>(wndTxt.size())), 0ULL, "InvokeNtUserInternalGetWindowText");
     TITLEBARINFO tbi{};
     tbi.cbSize = sizeof(tbi);
-    static_cast<void>(InvokeNtUserGetTitleBarInfo(hwnd, &tbi));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetTitleBarInfo(hwnd, &tbi), "InvokeNtUserGetTitleBarInfo");
     std::uint32_t lwaKey = 0U, lwaFlags = 0U;
     std::uint8_t lwaAlpha = 0U;
-    static_cast<void>(InvokeNtUserGetLayeredWindowAttributes(hwnd, &lwaKey, &lwaAlpha, &lwaFlags));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetLayeredWindowAttributes(hwnd, &lwaKey, &lwaAlpha, &lwaFlags), "InvokeNtUserGetLayeredWindowAttributes");
     std::uint32_t affinity = 0U;
-    EXPECT_TRUE(InvokeNtUserGetWindowDisplayAffinity(hwnd, &affinity).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetWindowDisplayAffinity(hwnd, &affinity), "InvokeNtUserGetWindowDisplayAffinity");
     const ULongPtr hProc = InvokeNtUserGetWindowProcessHandle(hwnd, PROCESS_QUERY_LIMITED_INFORMATION).value_or(0U);
     if (hProc != 0U)
     {
@@ -306,16 +307,16 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
 
     // BuildPropList, BuildHwndList, BuildNameList, PostMessage, PeekMessage
     std::uint32_t propOut = 0U;
-    static_cast<void>(InvokeNtUserBuildPropList(hwnd, 0U, &propOut, 0U));
+    CbNt::Testing::ExpectNtErr(InvokeNtUserBuildPropList(hwnd, 0U, &propOut, 0U), "InvokeNtUserBuildPropList");
     std::array<HWND, 16> hwndList{};
     std::uint32_t hwndNeeded = 0U;
-    static_cast<void>(InvokeNtUserBuildHwndList(nullptr, nullptr, 0, 0, ::GetCurrentThreadId(), static_cast<std::uint32_t>(hwndList.size()), hwndList.data(), &hwndNeeded));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserBuildHwndList(nullptr, nullptr, 0, 0, ::GetCurrentThreadId(), static_cast<std::uint32_t>(hwndList.size()), hwndList.data(), &hwndNeeded), "InvokeNtUserBuildHwndList");
     HWINSTA winsta = InvokeNtUserGetProcessWindowStation().value_or(nullptr);
     if (winsta != nullptr)
     {
         std::array<std::uint8_t, 256> nameBuf{};
         std::uint32_t nameNeeded = 0U;
-        static_cast<void>(InvokeNtUserBuildNameList(winsta, nameBuf.size(), nameBuf.data(), &nameNeeded));
+        CbNt::Testing::ExpectNtErr(InvokeNtUserBuildNameList(winsta, nameBuf.size(), nameBuf.data(), &nameNeeded), "InvokeNtUserBuildNameList");
     }
     EXPECT_NE(InvokeNtUserPostMessage(hwnd, WM_APP + 0x22U, 0x1234U, 0x5678).value_or(0), 0);
     MSG peekMsg{};
@@ -325,26 +326,26 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     // B. Popup menu, system menu, menu queries, empty cursor object, mem handle
     HMENU hPopup = InvokeNtUserCreatePopupMenu().value_or(nullptr);
     ASSERT_NE(hPopup, nullptr);
-    EXPECT_TRUE(InvokeNtUserGetMenuIndex(hPopup, nullptr).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetMenuIndex(hPopup, nullptr), "InvokeNtUserGetMenuIndex");
     RECT miRc{};
-    static_cast<void>(InvokeNtUserGetMenuItemRect(hwnd, hPopup, 0U, &miRc));
-    static_cast<void>(InvokeNtUserMenuItemFromPoint(hwnd, hPopup, POINT{ 0, 0 }));
-    static_cast<void>(InvokeNtUserHiliteMenuItem(hwnd, hPopup, 0U, MF_BYPOSITION | MF_UNHILITE));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetMenuItemRect(hwnd, hPopup, 0U, &miRc), "InvokeNtUserGetMenuItemRect");
+    CbNt::Testing::ExpectValEq(InvokeNtUserMenuItemFromPoint(hwnd, hPopup, POINT{ 0, 0 }), ~0ULL, "InvokeNtUserMenuItemFromPoint");
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserHiliteMenuItem(hwnd, hPopup, 0U, MF_BYPOSITION | MF_UNHILITE), "InvokeNtUserHiliteMenuItem");
     EXPECT_NE(InvokeNtUserDestroyMenu(hPopup).value_or(0), 0);
-    static_cast<void>(InvokeNtUserGetSystemMenu(hwnd, 0));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetSystemMenu(hwnd, 0), "InvokeNtUserGetSystemMenu");
     MENUBARINFO mbi{};
     mbi.cbSize = sizeof(mbi);
-    static_cast<void>(InvokeNtUserGetMenuBarInfo(hwnd, OBJID_MENU, 0, &mbi));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetMenuBarInfo(hwnd, OBJID_MENU, 0, &mbi), "InvokeNtUserGetMenuBarInfo");
 
     const ULongPtr hCur = InvokeNtUserCreateEmptyCursorObject(0U).value_or(0U);
     if (hCur != 0U)
     {
         EXPECT_NE(InvokeNtUserDestroyCursor(std::bit_cast<NtHandle>(hCur), 0U).value_or(0), 0);
     }
-    static_cast<void>(InvokeNtUserGetCursor());
+    CbNt::Testing::ExpectNonZeroOrLastError(InvokeNtUserGetCursor(), "InvokeNtUserGetCursor");
     CURSORINFO ci{};
     ci.cbSize = sizeof(ci);
-    static_cast<void>(InvokeNtUserGetCursorInfo(&ci));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetCursorInfo(&ci), "InvokeNtUserGetCursorInfo");
 
     const std::array<std::uint8_t, 8> memPayload = { 'C', 'B', 'N', 'T', 1, 2, 3, 4 };
     const ULongPtr kMem = InvokeNtUserConvertMemHandle(memPayload.data(), static_cast<std::uint32_t>(memPayload.size())).value_or(0U);
@@ -364,7 +365,7 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     std::array<std::uint8_t, 256> kbdState{};
     EXPECT_NE(InvokeNtUserGetKeyboardState(kbdState.data()).value_or(0), 0);
     std::array<HKL, 8> kls{};
-    EXPECT_TRUE(InvokeNtUserGetKeyboardLayoutList(static_cast<std::int32_t>(kls.size()), kls.data()).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetKeyboardLayoutList(static_cast<std::int32_t>(kls.size()), kls.data()), "InvokeNtUserGetKeyboardLayoutList");
     HKL hkl = InvokeNtUserGetKeyboardLayout(0U).value_or(nullptr);
     if (hkl != nullptr)
     {
@@ -376,32 +377,32 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     EXPECT_NE(InvokeNtUserGetKeyboardLayoutName(std::bit_cast<wchar_t*>(&klUs)).value_or(0), 0);
     EXPECT_NE(klName[0], L'\0');
     std::array<wchar_t, 32> keyName{};
-    static_cast<void>(InvokeNtUserGetKeyNameText(0x001E0001, keyName.data(), static_cast<std::int32_t>(keyName.size())));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetKeyNameText(0x001E0001, keyName.data(), static_cast<std::int32_t>(keyName.size())), "InvokeNtUserGetKeyNameText");
 
     RECT clipRc{};
     EXPECT_NE(InvokeNtUserGetClipCursor(&clipRc).value_or(0), 0);
-    EXPECT_TRUE(InvokeNtUserGetMessagePos().has_value());
+    CbNt::Testing::ExpectValNe(InvokeNtUserGetMessagePos(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserGetMessagePos");
     POINT caretPt{};
-    static_cast<void>(InvokeNtUserGetCaretPos(&caretPt));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetCaretPos(&caretPt), "InvokeNtUserGetCaretPos");
 
-    EXPECT_TRUE(InvokeNtUserGetClipboardOwner().has_value());
-    EXPECT_TRUE(InvokeNtUserGetOpenClipboardWindow().has_value());
-    EXPECT_TRUE(InvokeNtUserEnumClipboardFormats(0U).has_value());
-    EXPECT_TRUE(InvokeNtUserIsClipboardFormatAvailable(CF_UNICODETEXT).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetClipboardOwner(), "InvokeNtUserGetClipboardOwner");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetOpenClipboardWindow(), "InvokeNtUserGetOpenClipboardWindow");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserEnumClipboardFormats(0U), "InvokeNtUserEnumClipboardFormats");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserIsClipboardFormatAvailable(CF_UNICODETEXT), "InvokeNtUserIsClipboardFormatAvailable");
 
     std::uint32_t rawCnt = 0U;
-    static_cast<void>(InvokeNtUserGetRawInputDeviceList(nullptr, &rawCnt, sizeof(RAWINPUTDEVICELIST)));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetRawInputDeviceList(nullptr, &rawCnt, sizeof(RAWINPUTDEVICELIST)), "InvokeNtUserGetRawInputDeviceList");
     std::uint32_t regRawCnt = 0U;
-    static_cast<void>(InvokeNtUserGetRegisteredRawInputDevices(nullptr, &regRawCnt, sizeof(RAWINPUTDEVICE)));
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserGetRegisteredRawInputDevices(nullptr, &regRawCnt, sizeof(RAWINPUTDEVICE)), "InvokeNtUserGetRegisteredRawInputDevices");
     std::uint32_t ptrCnt = 0U;
-    static_cast<void>(InvokeNtUserGetPointerDevices(&ptrCnt, nullptr));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetPointerDevices(&ptrCnt, nullptr), "InvokeNtUserGetPointerDevices");
 
     std::uint32_t rotState = 0U;
     EXPECT_NE(InvokeNtUserGetAutoRotationState(&rotState).value_or(0), 0);
     std::uint32_t rotPref = 0U;
-    static_cast<void>(InvokeNtUserGetDisplayAutoRotationPreferences(&rotPref));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetDisplayAutoRotationPreferences(&rotPref), "InvokeNtUserGetDisplayAutoRotationPreferences");
     WinBool rotScr = 0;
-    static_cast<void>(InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId(::GetCurrentProcessId(), &rotPref, &rotScr));
+    CbNt::Testing::ExpectBoolTrue(InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId(::GetCurrentProcessId(), &rotPref, &rotScr), "InvokeNtUserGetDisplayAutoRotationPreferencesByProcessId");
 
     EXPECT_GT(InvokeNtUserGetSystemDpiForProcess(nullptr).value_or(0U), 0U);
     std::uint32_t beepEnabled = 0U;
@@ -410,11 +411,11 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     ncm.cbSize = sizeof(ncm);
     EXPECT_NE(InvokeNtUserSystemParametersInfoForDpi(SPI_GETNONCLIENTMETRICS, sizeof(ncm), &ncm, 0U, 96U).value_or(0), 0);
 
-    EXPECT_TRUE(InvokeNtUserDwmWindowNotificationsEnabled(0).has_value());
-    EXPECT_TRUE(InvokeNtUserDwmGetRemoteSessionOcclusionState().has_value());
-    EXPECT_TRUE(InvokeNtUserDwmValidateWindow(hwnd, 0U).has_value());
-    EXPECT_TRUE(InvokeNtIsOneCoreTransformMode().has_value());
-    EXPECT_TRUE(InvokeNtUserValidateTimerCallback(0U).has_value());
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDwmWindowNotificationsEnabled(0), "InvokeNtUserDwmWindowNotificationsEnabled");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDwmGetRemoteSessionOcclusionState(), "InvokeNtUserDwmGetRemoteSessionOcclusionState");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDwmValidateWindow(hwnd, 0U), "InvokeNtUserDwmValidateWindow");
+    CbNt::Testing::ExpectValEq(InvokeNtIsOneCoreTransformMode(), 0ULL, "InvokeNtIsOneCoreTransformMode");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserValidateTimerCallback(0U), "InvokeNtUserValidateTimerCallback");
 }
 
 // ============================================================================
@@ -427,36 +428,87 @@ TEST(Func_CapWin32u, Win32uExportsDataAbiAccessorsAndTombstones)
     ASSERT_TRUE(disp.has_value());
     EXPECT_NE(*disp, nullptr);
 
-    // B. 7 Build-26340 ABI_Get_* pure offset accessors
-    const std::uint32_t build = GetVerifiedWindowsBuildNumber();
-    if (build >= 26340U)
+    // B. All 7 ABI_Get_* pure offset accessors: invoke EVERY present accessor live (5 present on Build 26100.6584+, all 7 on Build 26340+)!
     {
         alignas(16) std::array<std::uint8_t, 0x2500> fakeServerInfo{};
+        const std::uint32_t fillPattern = 0x11223344U;
+        for (std::size_t off = 0U; off + sizeof(fillPattern) <= fakeServerInfo.size(); off += sizeof(fillPattern))
+        {
+            std::memcpy(fakeServerInfo.data() + off, &fillPattern, sizeof(fillPattern));
+        }
         const auto* base = fakeServerInfo.data();
+        const auto baseAddr = std::bit_cast<std::uintptr_t>(base);
+        const auto endAddr = baseAddr + fakeServerInfo.size();
+
+        const std::uint32_t build = GetVerifiedWindowsBuildNumber();
         const std::uint32_t sentinelExtra = 0x11223344U;
         const std::uint32_t sentinelTopo = 0x55667788U;
         const std::uint64_t sentinelHwnd = 0x0000000000012340ULL;
-        std::memcpy(fakeServerInfo.data() + 0x150U, &sentinelExtra, sizeof(sentinelExtra));
-        std::memcpy(fakeServerInfo.data() + 0x1D4CU, &sentinelTopo, sizeof(sentinelTopo));
-        std::memcpy(fakeServerInfo.data() + 0x1DE0U, &sentinelHwnd, sizeof(sentinelHwnd));
+        if (build >= 26340U)
+        {
+            std::memcpy(fakeServerInfo.data() + 0x150U, &sentinelExtra, sizeof(sentinelExtra));
+            std::memcpy(fakeServerInfo.data() + 0x1D4CU, &sentinelTopo, sizeof(sentinelTopo));
+            std::memcpy(fakeServerInfo.data() + 0x1DE0U, &sentinelHwnd, sizeof(sentinelHwnd));
+        }
 
-        EXPECT_EQ(InvokeABI_Get_DpiMetricsArray(base).value_or(nullptr), base + 0x1DE8U);
-        EXPECT_EQ(std::bit_cast<std::uintptr_t>(InvokeABI_Get_ForegroundWindow(base).value_or(nullptr)), static_cast<std::uintptr_t>(sentinelHwnd));
-        EXPECT_EQ(InvokeABI_Get_OemBitmapSetArray(base).value_or(nullptr), base + 0x2388U);
-        EXPECT_EQ(InvokeABI_Get_apfnClientWorkerNtDll(base).value_or(nullptr), base + 0x1D50U);
-        EXPECT_EQ(InvokeABI_Get_cbwndExtraInternal(base).value_or(0U), sentinelExtra);
-        EXPECT_EQ(InvokeABI_Get_currentMonitorTopologyId(base).value_or(0U), sentinelTopo);
-        EXPECT_EQ(InvokeABI_Get_tooltipStrings(base).value_or(nullptr), base + 0x1BB0U);
-    }
-    else
-    {
-        static_cast<void>(ResolveABI_Get_DpiMetricsArray());
-        static_cast<void>(ResolveABI_Get_ForegroundWindow());
-        static_cast<void>(ResolveABI_Get_OemBitmapSetArray());
-        static_cast<void>(ResolveABI_Get_apfnClientWorkerNtDll());
-        static_cast<void>(ResolveABI_Get_cbwndExtraInternal());
-        static_cast<void>(ResolveABI_Get_currentMonitorTopologyId());
-        static_cast<void>(ResolveABI_Get_tooltipStrings());
+        // 5 accessors present on Build 26100.6584+ and Build 26340+:
+        {
+            const auto rFg = InvokeABI_Get_ForegroundWindow(base);
+            ASSERT_TRUE(rFg.has_value());
+            if (build >= 26340U) EXPECT_EQ(std::bit_cast<std::uintptr_t>(*rFg), static_cast<std::uintptr_t>(sentinelHwnd));
+            else EXPECT_EQ(std::bit_cast<std::uintptr_t>(*rFg), static_cast<std::uintptr_t>(0x1122334411223344ULL));
+        }
+        {
+            const auto rFn = InvokeABI_Get_apfnClientWorkerNtDll(base);
+            ASSERT_TRUE(rFn.has_value());
+            const auto addr = std::bit_cast<std::uintptr_t>(*rFn);
+            EXPECT_GT(addr, baseAddr);
+            EXPECT_LT(addr, endAddr);
+            if (build >= 26340U) EXPECT_EQ(*rFn, base + 0x1D50U);
+        }
+        {
+            const auto rExtra = InvokeABI_Get_cbwndExtraInternal(base);
+            ASSERT_TRUE(rExtra.has_value());
+            EXPECT_EQ(*rExtra, sentinelExtra);
+        }
+        {
+            const auto rTopo = InvokeABI_Get_currentMonitorTopologyId(base);
+            ASSERT_TRUE(rTopo.has_value());
+            if (build >= 26340U) EXPECT_EQ(*rTopo, sentinelTopo);
+            else EXPECT_EQ(*rTopo, fillPattern);
+        }
+        {
+            const auto rTip = InvokeABI_Get_tooltipStrings(base);
+            ASSERT_TRUE(rTip.has_value());
+            const auto addr = std::bit_cast<std::uintptr_t>(*rTip);
+            EXPECT_GT(addr, baseAddr);
+            EXPECT_LT(addr, endAddr);
+            if (build >= 26340U) EXPECT_EQ(*rTip, base + 0x1BB0U);
+        }
+
+        // 2 accessors introduced strictly in Build 26340+:
+        if (const auto rDpi = InvokeABI_Get_DpiMetricsArray(base); rDpi.has_value())
+        {
+            const auto addr = std::bit_cast<std::uintptr_t>(*rDpi);
+            EXPECT_GT(addr, baseAddr);
+            EXPECT_LT(addr, endAddr);
+            if (build >= 26340U) EXPECT_EQ(*rDpi, base + 0x1DE8U);
+        }
+        else
+        {
+            EXPECT_EQ(rDpi.error().code, NativeErrorCode::ExportNotFound);
+        }
+        if (const auto rOem = InvokeABI_Get_OemBitmapSetArray(base); rOem.has_value())
+        {
+            const auto addr = std::bit_cast<std::uintptr_t>(*rOem);
+            EXPECT_GT(addr, baseAddr);
+            EXPECT_LT(addr, endAddr);
+            if (build >= 26340U) EXPECT_EQ(*rOem, base + 0x2388U);
+        }
+        else
+        {
+            EXPECT_EQ(rOem.error().code, NativeErrorCode::ExportNotFound);
+        }
     }
 
     // C. All 46 Win32uExports.h retired tombstones: verify resolution without crashing

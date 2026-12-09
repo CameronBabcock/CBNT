@@ -5,6 +5,7 @@
 ///        GetUserName A/W, SystemFunction036, and ETW EventRegister/ActivityIdControl/Unregister.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/AdvApi32Exports.h>
 #include <Layers/SecHostExports.h>
@@ -105,7 +106,7 @@ TEST(Func_AdvApiSecHost, VolatileRegistryCrudAndSecurityRoundTrips)
     EXPECT_EQ(ADV::InvokeRegCopyTreeW(reg.Get(), L"SubW", hDest).value(), ERROR_SUCCESS);
     EXPECT_EQ(ADV::InvokeRegFlushKey(hDest).value(), ERROR_SUCCESS);
     std::uint32_t sdSz = 0U;
-    static_cast<void>(ADV::InvokeRegGetKeySecurity(hDest, OWNER_SECURITY_INFORMATION, nullptr, &sdSz));
+    CbNt::Testing::ExpectWin32Err(ADV::InvokeRegGetKeySecurity(hDest, OWNER_SECURITY_INFORMATION, nullptr, &sdSz), "InvokeRegGetKeySecurity");
     if (sdSz > 0U)
     {
         std::vector<std::uint8_t> sdBuf(sdSz);
@@ -136,7 +137,7 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         ScopedWinHandle gTok(hTok);
 
         std::uint32_t len = 0U;
-        static_cast<void>(ADV::InvokeGetTokenInformation(hTok, TokenUser, nullptr, 0U, &len));
+        CbNt::Testing::ExpectValEq(ADV::InvokeGetTokenInformation(hTok, TokenUser, nullptr, 0U, &len), 0ULL, "InvokeGetTokenInformation");
         ASSERT_GT(len, 0U);
         std::vector<std::uint8_t> tuBuf(len);
         EXPECT_NE(ADV::InvokeGetTokenInformation(hTok, TokenUser, tuBuf.data(), len, &len).value(), 0);
@@ -214,7 +215,7 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         EXPECT_NE(daclPres, 0);
 
         std::uint32_t srLen = 0U;
-        static_cast<void>(ADV::InvokeMakeSelfRelativeSD(&sd, nullptr, &srLen));
+        CbNt::Testing::ExpectValEq(ADV::InvokeMakeSelfRelativeSD(&sd, nullptr, &srLen), 0ULL, "InvokeMakeSelfRelativeSD");
         ASSERT_GT(srLen, 0U);
         std::vector<std::uint8_t> srBuf(srLen);
         EXPECT_NE(ADV::InvokeMakeSelfRelativeSD(&sd, srBuf.data(), &srLen).value(), 0);
@@ -251,7 +252,7 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         EXPECT_NE(accessOk, 0);
         EXPECT_NE(granted & FILE_READ_DATA, 0U);
 
-        static_cast<void>(ADV::InvokeFreeSid(worldSid));
+        CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeFreeSid(worldSid), "InvokeFreeSid");
         static_cast<void>(sidLen);
     }
 
@@ -373,8 +374,8 @@ TEST(Func_AdvApiSecHost, EphemeralCryptoApiRoundTripsUserNameAndEtw)
     ASSERT_EQ(ADV::InvokeEventRegister(&testProv, nullptr, nullptr, &regH).value(), ERROR_SUCCESS);
     EXPECT_NE(regH, 0ULL);
     std::array<std::uint8_t, 16U> evDesc{};
-    static_cast<void>(ADV::InvokeEventEnabled(regH, evDesc.data()).value());
-    static_cast<void>(ADV::InvokeEventProviderEnabled(regH, 4U, 0ULL).value());
+    CbNt::Testing::ExpectValEq(ADV::InvokeEventEnabled(regH, evDesc.data()), 0ULL, "InvokeEventEnabled");
+    CbNt::Testing::ExpectValEq(ADV::InvokeEventProviderEnabled(regH, 4U, 0ULL), 0ULL, "InvokeEventProviderEnabled");
     GUID actId{};
     EXPECT_EQ(ADV::InvokeEventActivityIdControl(3U /* EVENT_ACTIVITY_CTRL_CREATE_ID */, &actId).value(), ERROR_SUCCESS);
     EXPECT_EQ(ADV::InvokeEventUnregister(regH).value(), ERROR_SUCCESS);

@@ -6,6 +6,7 @@
 #include "../../../Include/Layers/UcrtBaseExports.h"
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <array>
 #include <bit>
@@ -725,10 +726,10 @@ TEST(Func_UcrtBase_StrAndStdlib, HeapBitDivSortSearchFenvErrnoAndLocaleQueries)
             void* p = Invoke_o_calloc(4U, 4U).value(); ASSERT_NE(p, nullptr); p = Invoke_o_recalloc(p, 8U, 4U).value(); ASSERT_NE(p, nullptr); static_cast<void>(Invoke_o_free(p));
         }
         {
-            void* p = Invokemalloc(64U).value(); ASSERT_NE(p, nullptr); static_cast<void>(Invoke_expand(p, 32U)); static_cast<void>(Invokefree(p));
+            void* p = Invokemalloc(64U).value(); ASSERT_NE(p, nullptr); CbNt::Testing::ExpectValNe(Invoke_expand(p, 32U), 0ULL, "Invoke_expand"); static_cast<void>(Invokefree(p));
         }
         {
-            void* p = Invokemalloc(64U).value(); ASSERT_NE(p, nullptr); static_cast<void>(Invoke_o_expand(p, 32U)); static_cast<void>(Invokefree(p));
+            void* p = Invokemalloc(64U).value(); ASSERT_NE(p, nullptr); CbNt::Testing::ExpectValNe(Invoke_o_expand(p, 32U), 0ULL, "Invoke_o_expand"); static_cast<void>(Invokefree(p));
         }
         {
         void* p = Invoke_aligned_malloc(64U, 64U).value(); ASSERT_NE(p, nullptr); EXPECT_EQ(std::bit_cast<std::uintptr_t>(p) & 63U, 0U);
@@ -830,10 +831,10 @@ TEST(Func_UcrtBase_StrAndStdlib, HeapBitDivSortSearchFenvErrnoAndLocaleQueries)
         }
         { std::uint32_t cw = 0U; EXPECT_EQ(Invoke_controlfp_s(&cw, 0U, 0U).value(), 0); }
         { std::uint32_t cw = 0U; EXPECT_EQ(Invoke_o_controlfp_s(&cw, 0U, 0U).value(), 0); }
-        static_cast<void>(Invoke_controlfp(0U, 0U));
-        static_cast<void>(Invoke_control87(0U, 0U));
-        static_cast<void>(Invoke_statusfp());
-        static_cast<void>(Invoke_clearfp());
+        CbNt::Testing::ExpectValNe(Invoke_controlfp(0U, 0U), 0ULL, "Invoke_controlfp");
+        CbNt::Testing::ExpectValNe(Invoke_control87(0U, 0U), 0ULL, "Invoke_control87");
+        CbNt::Testing::ExpectValEq(Invoke_statusfp(), 0ULL, "Invoke_statusfp");
+        CbNt::Testing::ExpectValEq(Invoke_clearfp(), 0ULL, "Invoke_clearfp");
     }
     {
         EXPECT_EQ(Invoke_set_errno(13).value(), 0);
@@ -868,10 +869,10 @@ TEST(Func_UcrtBase_StrAndStdlib, HeapBitDivSortSearchFenvErrnoAndLocaleQueries)
         EXPECT_GE(Invoke_mb_cur_max_func().value(), 1);
         EXPECT_GE(Invoke_o_mb_cur_max_func().value(), 1);
         { ScopedCrtLoc l2; EXPECT_GE(Invoke_mb_cur_max_l_func(l2.Get()).value(), 1); }
-        static_cast<void>(Invoke_lc_codepage_func().value());
-        static_cast<void>(Invoke_o_lc_codepage_func().value());
-        static_cast<void>(Invoke_lc_collate_cp_func().value());
-        static_cast<void>(Invoke_o_lc_collate_cp_func().value());
+        CbNt::Testing::ExpectValEq(Invoke_lc_codepage_func(), 0ULL, "Invoke_lc_codepage_func");
+        CbNt::Testing::ExpectValEq(Invoke_o_lc_codepage_func(), 0ULL, "Invoke_o_lc_codepage_func");
+        CbNt::Testing::ExpectValEq(Invoke_lc_collate_cp_func(), 0ULL, "Invoke_lc_collate_cp_func");
+        CbNt::Testing::ExpectValEq(Invoke_o_lc_collate_cp_func(), 0ULL, "Invoke_o_lc_collate_cp_func");
         EXPECT_NE(Invoke_lc_locale_name_func().value(), nullptr);
         EXPECT_NE(Invoke_o_lc_locale_name_func().value(), nullptr);
         EXPECT_GE(Invoke_getmbcp().value(), 0);

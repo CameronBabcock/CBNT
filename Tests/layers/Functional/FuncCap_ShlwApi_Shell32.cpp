@@ -9,6 +9,7 @@
 ///        Shell_MergeMenus, and Str* forwarder parity).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/Ole32Exports.h>
 #include <Layers/Shell32Exports.h>
@@ -163,8 +164,8 @@ TEST(Func_CapShlwApi, PathStringUrlFormattingAndCoreUtilities)
     EXPECT_EQ(SHL::InvokeDllGetVersion(std::bit_cast<std::uint32_t*>(&dvi)).value_or(-1), 0);
     EXPECT_GE(dvi.dwMajorVersion, 6U);
     EXPECT_GT(SHL::InvokeWhichPlatform().value_or(0U), 0U);
-    static_cast<void>(SHL::InvokeIsInternetESCEnabled());
-    static_cast<void>(SHL::InvokeSHIsLowMemoryMachine(0U));
+    CbNt::Testing::ExpectValEq(SHL::InvokeIsInternetESCEnabled(), 0ULL, "InvokeIsInternetESCEnabled");
+    CbNt::Testing::ExpectValEq(SHL::InvokeSHIsLowMemoryMachine(0U), 0ULL, "InvokeSHIsLowMemoryMachine");
 
     EXPECT_NE(SHL::InvokeIsCharSpaceA(' ').value_or(0), 0);
     EXPECT_EQ(SHL::InvokeIsCharSpaceA('A').value_or(1), 0);
@@ -179,7 +180,7 @@ TEST(Func_CapShlwApi, PathStringUrlFormattingAndCoreUtilities)
 
     std::array<char, 64> langBuf{};
     std::uint32_t langLen = 64U;
-    static_cast<void>(SHL::InvokeGetAcceptLanguagesA(langBuf.data(), &langLen));
+    CbNt::Testing::ExpectValEq(SHL::InvokeGetAcceptLanguagesA(langBuf.data(), &langLen), 0ULL, "InvokeGetAcceptLanguagesA");
 
     std::array<char, 64> convA{};
     std::array<wchar_t, 64> convW{};
@@ -240,9 +241,9 @@ TEST(Func_CapShlwApi, PathStringUrlFormattingAndCoreUtilities)
     if (dc.Valid())
     {
         std::array<char, 64> dcPA = { "C:\\Windows\\System32\\ntdll.dll" };
-        static_cast<void>(SHL::InvokePathCompactPathA(dc.Dc(), dcPA.data(), 40U));
+        CbNt::Testing::ExpectBoolTrue(SHL::InvokePathCompactPathA(dc.Dc(), dcPA.data(), 40U), "InvokePathCompactPathA");
         std::array<wchar_t, 64> dcPW = { L"C:\\Windows\\System32\\ntdll.dll" };
-        static_cast<void>(SHL::InvokePathCompactPathW(dc.Dc(), dcPW.data(), 40U));
+        CbNt::Testing::ExpectBoolTrue(SHL::InvokePathCompactPathW(dc.Dc(), dcPW.data(), 40U), "InvokePathCompactPathW");
     }
 
     EXPECT_NE(SHL::InvokePathFindNextComponentA("C:\\foo\\bar").value_or(nullptr), nullptr);
@@ -309,13 +310,13 @@ TEST(Func_CapShlwApi, PathStringUrlFormattingAndCoreUtilities)
     std::array<wchar_t, MAX_PATH> qualW{};
     EXPECT_NE(SHL::InvokePathSearchAndQualifyW(L"test.txt", qualW.data(), MAX_PATH).value_or(0), 0);
     std::array<char, MAX_PATH> unexA{};
-    static_cast<void>(SHL::InvokePathUnExpandEnvStringsA("C:\\Windows\\System32", unexA.data(), MAX_PATH));
+    CbNt::Testing::ExpectBoolTrue(SHL::InvokePathUnExpandEnvStringsA("C:\\Windows\\System32", unexA.data(), MAX_PATH), "InvokePathUnExpandEnvStringsA");
     std::array<wchar_t, MAX_PATH> unexW{};
-    static_cast<void>(SHL::InvokePathUnExpandEnvStringsW(L"C:\\Windows\\System32", unexW.data(), MAX_PATH));
+    CbNt::Testing::ExpectBoolTrue(SHL::InvokePathUnExpandEnvStringsW(L"C:\\Windows\\System32", unexW.data(), MAX_PATH), "InvokePathUnExpandEnvStringsW");
     std::array<char, MAX_PATH> fopA = { "ntdll.dll" };
-    static_cast<void>(SHL::InvokePathFindOnPathA(fopA.data(), nullptr));
+    CbNt::Testing::ExpectBoolTrue(SHL::InvokePathFindOnPathA(fopA.data(), nullptr), "InvokePathFindOnPathA");
     std::array<wchar_t, MAX_PATH> fopW = { L"ntdll.dll" };
-    static_cast<void>(SHL::InvokePathFindOnPathW(fopW.data(), nullptr));
+    CbNt::Testing::ExpectBoolTrue(SHL::InvokePathFindOnPathW(fopW.data(), nullptr), "InvokePathFindOnPathW");
 
     Fix::ScopedTempDir td(L"cbnt_shl_dir");
     ASSERT_TRUE(td.Valid());
@@ -329,8 +330,8 @@ TEST(Func_CapShlwApi, PathStringUrlFormattingAndCoreUtilities)
     EXPECT_NE(SHL::InvokePathFileExistsAndAttributesW(mutTdW.data(), &pfAttr).value_or(0U), 0U);
     EXPECT_EQ(SHL::InvokePathIsSystemFolderA(tdA.c_str(), 0U).value_or(1), 0);
     EXPECT_EQ(SHL::InvokePathIsSystemFolderW(tdW.c_str(), 0U).value_or(1), 0);
-    static_cast<void>(SHL::InvokePathIsContentTypeA("file.txt", "text/plain"));
-    static_cast<void>(SHL::InvokePathIsContentTypeW(L"file.txt", L"text/plain"));
+    CbNt::Testing::ExpectBoolTrue(SHL::InvokePathIsContentTypeA("file.txt", "text/plain"), "InvokePathIsContentTypeA");
+    CbNt::Testing::ExpectBoolTrue(SHL::InvokePathIsContentTypeW(L"file.txt", L"text/plain"), "InvokePathIsContentTypeW");
 
     // C. Remaining Str*A/W APIs
     EXPECT_EQ(SHL::InvokeStrCSpnA("abcdef", "de").value_or(-1), 3);
@@ -505,7 +506,7 @@ TEST(Func_CapShlwApi, RegistryStreamsSharedMemAssocComAndPaletteHelpers)
     EXPECT_EQ(SHL::InvokeSHRegSetPathW(hRoot, L"Sub1", L"pW", L"C:\\Windows", 0U).value_or(1), 0);
     std::array<wchar_t, MAX_PATH> regPathW{};
     EXPECT_EQ(SHL::InvokeSHRegGetPathW(hRoot, L"Sub1", L"pW", regPathW.data(), 0U).value_or(1), 0);
-    static_cast<void>(SHL::InvokeSHRegGetIntW(hRoot, L"missing", 77));
+    CbNt::Testing::ExpectValNe(SHL::InvokeSHRegGetIntW(hRoot, L"missing", 77), 0ULL, "InvokeSHRegGetIntW");
 
     // SHOpenRegStreamA/W + SHOpenRegStream2A/W
     if (void* rs1 = SHL::InvokeSHOpenRegStream2A(hRoot, "Sub1", "s1", STGM_READWRITE).value_or(nullptr); rs1 != nullptr) ReleaseCom(rs1);
@@ -520,20 +521,20 @@ TEST(Func_CapShlwApi, RegistryStreamsSharedMemAssocComAndPaletteHelpers)
         EXPECT_EQ(SHL::InvokeSHRegWriteUSValueA(hUs, "usv", REG_SZ, valA, static_cast<std::uint32_t>(sizeof(valA)), 0x00000002U).value_or(1), 0);
         gotSz = 64U;
         EXPECT_EQ(SHL::InvokeSHRegQueryUSValueA(hUs, "usv", &gotType, gotA.data(), &gotSz, 0, nullptr, 0U).value_or(1), 0);
-        static_cast<void>(SHL::InvokeSHRegQueryInfoUSKeyA(hUs, &cSub, &maxSub, &cVal, &maxVal, 0U /*SHREGENUM_DEFAULT*/));
-        static_cast<void>(SHL::InvokeSHRegQueryInfoUSKeyW(hUs, &cSub, &maxSub, &cVal, &maxVal, 0U));
+        CbNt::Testing::ExpectValEq(SHL::InvokeSHRegQueryInfoUSKeyA(hUs, &cSub, &maxSub, &cVal, &maxVal, 0U /*SHREGENUM_DEFAULT*/), 0ULL, "InvokeSHRegQueryInfoUSKeyA");
+        CbNt::Testing::ExpectValEq(SHL::InvokeSHRegQueryInfoUSKeyW(hUs, &cSub, &maxSub, &cVal, &maxVal, 0U), 0ULL, "InvokeSHRegQueryInfoUSKeyW");
         ekLen = 64U;
-        static_cast<void>(SHL::InvokeSHRegEnumUSKeyA(hUs, 0U, ekA.data(), &ekLen, 0U));
+        CbNt::Testing::ExpectValEq(SHL::InvokeSHRegEnumUSKeyA(hUs, 0U, ekA.data(), &ekLen, 0U), 0ULL, "InvokeSHRegEnumUSKeyA");
         ekLen = 64U;
-        static_cast<void>(SHL::InvokeSHRegEnumUSKeyW(hUs, 0U, ekW.data(), &ekLen, 0U));
+        CbNt::Testing::ExpectValEq(SHL::InvokeSHRegEnumUSKeyW(hUs, 0U, ekW.data(), &ekLen, 0U), 0ULL, "InvokeSHRegEnumUSKeyW");
         evNameLen = 64U;
         gotSz = 64U;
-        static_cast<void>(SHL::InvokeSHRegEnumUSValueA(hUs, 0U, evNameA.data(), &evNameLen, &gotType, gotA.data(), &gotSz, 0U));
+        CbNt::Testing::ExpectValEq(SHL::InvokeSHRegEnumUSValueA(hUs, 0U, evNameA.data(), &evNameLen, &gotType, gotA.data(), &gotSz, 0U), 0ULL, "InvokeSHRegEnumUSValueA");
         evNameLen = 64U;
         gotSzW = 128U;
-        static_cast<void>(SHL::InvokeSHRegEnumUSValueW(hUs, 0U, evNameW.data(), &evNameLen, &gotType, gotW.data(), &gotSzW, 0U));
+        CbNt::Testing::ExpectValEq(SHL::InvokeSHRegEnumUSValueW(hUs, 0U, evNameW.data(), &evNameLen, &gotType, gotW.data(), &gotSzW, 0U), 0ULL, "InvokeSHRegEnumUSValueW");
         EXPECT_EQ(SHL::InvokeSHRegDeleteUSValueA(hUs, "usv", 0x00000001U /*SHREGDEL_HKCU*/).value_or(1), 0);
-        static_cast<void>(SHL::InvokeSHRegCloseUSKey(hUs));
+        CbNt::Testing::ExpectValEq(SHL::InvokeSHRegCloseUSKey(hUs), 0ULL, "InvokeSHRegCloseUSKey");
     }
     EXPECT_EQ(SHL::InvokeSHRegGetBoolUSValueA(regSubA.c_str(), "nope", 0, 1).value_or(0), 1);
     EXPECT_EQ(SHL::InvokeSHRegGetBoolUSValueW(regSubW.c_str(), L"nope", 0, 1).value_or(0), 1);
@@ -612,13 +613,13 @@ TEST(Func_CapShlwApi, RegistryStreamsSharedMemAssocComAndPaletteHelpers)
     }
     std::array<char, 260> assocA{};
     std::uint32_t assocLen = 260U;
-    static_cast<void>(SHL::InvokeAssocQueryStringA(0U, 2U /*ASSOCSTR_EXECUTABLE*/, ".txt", nullptr, assocA.data(), &assocLen));
+    CbNt::Testing::ExpectValEq(SHL::InvokeAssocQueryStringA(0U, 2U /*ASSOCSTR_EXECUTABLE*/, ".txt", nullptr, assocA.data(), &assocLen), 0ULL, "InvokeAssocQueryStringA");
     HKEY hkAssoc = nullptr;
     if (SHL::InvokeAssocQueryKeyW(0U, 1U /*ASSOCKEY_SHELLEXECCLASS*/, L".txt", nullptr, &hkAssoc).value_or(-1) == 0 && hkAssoc != nullptr)
     {
         std::array<wchar_t, 260> assocByKeyW{};
         std::uint32_t abkLen = 260U;
-        static_cast<void>(SHL::InvokeAssocQueryStringByKeyW(0U, 3U /*ASSOCSTR_FRIENDLYDOCNAME*/, hkAssoc, nullptr, assocByKeyW.data(), &abkLen));
+        CbNt::Testing::ExpectValEq(SHL::InvokeAssocQueryStringByKeyW(0U, 3U /*ASSOCSTR_FRIENDLYDOCNAME*/, hkAssoc, nullptr, assocByKeyW.data(), &abkLen), 0ULL, "InvokeAssocQueryStringByKeyW");
         ::RegCloseKey(hkAssoc);
     }
 
@@ -658,7 +659,7 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     dvi.cbSize = sizeof(dvi);
     EXPECT_EQ(SH32::InvokeDllGetVersion(std::bit_cast<std::uint32_t*>(&dvi)).value_or(-1), 0);
     EXPECT_GE(dvi.dwMajorVersion, 10U);
-    static_cast<void>(SH32::InvokeDllCanUnloadNow());
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeDllCanUnloadNow(), "InvokeDllCanUnloadNow");
     EXPECT_EQ(SH32::InvokeIsDesktopExplorerProcess().value_or(1), 0);
     EXPECT_EQ(SH32::InvokeIsProcessAnExplorer().value_or(1), 0);
 
@@ -672,7 +673,7 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     EXPECT_NE(SH32::InvokeIsLFNDrive(L"C:\\").value_or(0), 0);
     EXPECT_NE(SH32::InvokeIsLFNDriveA("C:\\").value_or(0), 0);
     EXPECT_NE(SH32::InvokeIsLFNDriveW(L"C:\\").value_or(0), 0);
-    static_cast<void>(SH32::InvokeIsNetDrive(2));
+    CbNt::Testing::ExpectValEq(SH32::InvokeIsNetDrive(2), 0ULL, "InvokeIsNetDrive");
 
     GUID shClsid{};
     EXPECT_EQ(SH32::InvokeSHCLSIDFromString(L"{00000000-0000-0000-C000-000000000046}", &shClsid).value_or(-1), 0);
@@ -689,7 +690,7 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     }
 
     std::array<std::uint8_t, 64> cabState{};
-    static_cast<void>(SH32::InvokeReadCabinetState(cabState.data(), 64));
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeReadCabinetState(cabState.data(), 64), "InvokeReadCabinetState");
 
     // B. Temp Directory + SHCreateDirectory* + Win32DeleteFile + PIDL + ShellItem + Stream
     Fix::ScopedTempDir td(L"cbnt_sh32");
@@ -824,8 +825,8 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
         if (hLg != nullptr) ::DestroyIcon(hLg);
         if (hSm != nullptr) ::DestroyIcon(hSm);
     }
-    static_cast<void>(SH32::InvokeShell_GetCachedImageIndexW(sh32W.c_str(), 0, 0U));
-    static_cast<void>(SH32::InvokeShell_GetCachedImageIndexA(sh32A.c_str(), 0, 0U));
+    CbNt::Testing::ExpectValEq(SH32::InvokeShell_GetCachedImageIndexW(sh32W.c_str(), 0, 0U), 0ULL, "InvokeShell_GetCachedImageIndexW");
+    CbNt::Testing::ExpectValEq(SH32::InvokeShell_GetCachedImageIndexA(sh32A.c_str(), 0, 0U), 0ULL, "InvokeShell_GetCachedImageIndexA");
 
     // Menu merge & DragAcceptFiles on HWND_MESSAGE
     HMENU m1 = ::CreateMenu();
@@ -833,7 +834,7 @@ TEST(Func_CapShell32, PidlsShellItemsIconsPathsEnvSubstMenusAndStrParity)
     if (m1 != nullptr && m2 != nullptr)
     {
         ::AppendMenuW(m2, MF_STRING, 10U, L"Sub");
-        static_cast<void>(SH32::InvokeShell_MergeMenus(m1, m2, 0U, 100U, 200U, 0U));
+        CbNt::Testing::ExpectValNe(SH32::InvokeShell_MergeMenus(m1, m2, 0U, 100U, 200U, 0U), 0ULL, "InvokeShell_MergeMenus");
     }
     if (m1 != nullptr) ::DestroyMenu(m1);
     if (m2 != nullptr) ::DestroyMenu(m2);

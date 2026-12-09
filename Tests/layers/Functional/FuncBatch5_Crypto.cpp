@@ -6,6 +6,7 @@
 ///        Crypt32 (memory store, self-signed cert, X.500 names, Base64/Hex, ASN.1, DPAPI, PFX, PKCS#7).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/BCryptExports.h>
 #include <Layers/Crypt32Exports.h>
@@ -419,7 +420,7 @@ TEST(Func_Crypto_NCryptAndCrypt32, EphemeralNCryptKeysAndCrypt32CertsDpapiPfxPkc
         void* pList = nullptr;
         ASSERT_EQ(NC::InvokeNCryptEnumStorageProviders(&pCnt, &pList, 0U).value(), ERROR_SUCCESS);
         EXPECT_GT(pCnt, 0U);
-        static_cast<void>(NC::InvokeNCryptFreeBuffer(pList));
+        CbNt::Testing::ExpectValEq(NC::InvokeNCryptFreeBuffer(pList), 0ULL, "InvokeNCryptFreeBuffer");
 
         std::uintptr_t hProv = 0U;
         ASSERT_EQ(NC::InvokeNCryptOpenStorageProvider(&hProv, L"Microsoft Software Key Storage Provider", 0U).value(), ERROR_SUCCESS);
@@ -427,7 +428,7 @@ TEST(Func_Crypto_NCryptAndCrypt32, EphemeralNCryptKeysAndCrypt32CertsDpapiPfxPkc
         void* aList = nullptr;
         ASSERT_EQ(NC::InvokeNCryptEnumAlgorithms(hProv, kNCryptSigOp, &aCnt, &aList, 0U).value(), ERROR_SUCCESS);
         EXPECT_GT(aCnt, 0U);
-        static_cast<void>(NC::InvokeNCryptFreeBuffer(aList));
+        CbNt::Testing::ExpectValEq(NC::InvokeNCryptFreeBuffer(aList), 0ULL, "InvokeNCryptFreeBuffer");
         EXPECT_EQ(NC::InvokeNCryptIsAlgSupported(hProv, L"ECDSA_P256", 0U).value(), ERROR_SUCCESS);
 
         std::uintptr_t hEc = 0U;
@@ -526,7 +527,7 @@ TEST(Func_Crypto_NCryptAndCrypt32, EphemeralNCryptKeysAndCrypt32CertsDpapiPfxPkc
         ASSERT_EQ(NC::InvokeNCryptOpenStorageProvider(&hKsp, L"Microsoft Software Key Storage Provider", 0U).value(), ERROR_SUCCESS);
         ASSERT_EQ(NC::InvokeNCryptCreatePersistedKey(hKsp, &hCertKey, L"RSA", nullptr, 0U, 0U).value(), ERROR_SUCCESS);
         std::uint32_t expPolicy = kNCryptAllowExport | kNCryptAllowPlaintextExport;
-        static_cast<void>(NC::InvokeNCryptSetProperty(hCertKey, L"Export Policy", std::bit_cast<std::uint8_t*>(&expPolicy), sizeof(expPolicy), 0U));
+        CbNt::Testing::ExpectValEq(NC::InvokeNCryptSetProperty(hCertKey, L"Export Policy", std::bit_cast<std::uint8_t*>(&expPolicy), sizeof(expPolicy), 0U), 0ULL, "InvokeNCryptSetProperty");
         ASSERT_EQ(NC::InvokeNCryptFinalizeKey(hCertKey, 0U).value(), ERROR_SUCCESS);
 
         char rsaSha256Oid[] = "1.2.840.113549.1.1.11";

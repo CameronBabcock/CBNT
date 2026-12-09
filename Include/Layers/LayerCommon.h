@@ -91,7 +91,7 @@ struct DComplex
 static_assert(sizeof(DComplex) == 16U, "DComplex must match UCRT _Dcomplex size");
 
 /// @brief MSVC ABI-identical by-value `VARIANT`/`VARIANTARG` layout (16 B on Win32, 24 B on x64).
-struct alignas(8) VariantValue
+struct VariantValue
 {
     std::uint16_t vt{ 0U };
     std::uint16_t reserved1{ 0U };
@@ -104,6 +104,7 @@ struct alignas(8) VariantValue
     } payload;
 };
 static_assert(sizeof(VariantValue) == (sizeof(void*) == 8U ? 24U : 16U), "VariantValue must match MSVC VARIANT size");
+static_assert(alignof(VariantValue) == 8U, "VariantValue must retain natural 8-byte alignment without over-aligned x86 parameter passing");
 
 /// @brief 20-byte by-value DNS host address entry (`REGISTER_HOST_ENTRY`: 16 B address + 4 B options).
 struct alignas(4) HostAddrEntry20

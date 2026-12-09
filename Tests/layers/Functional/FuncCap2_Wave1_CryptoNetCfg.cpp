@@ -6,6 +6,7 @@
 ///        security-boundary verification with zero host OS mutation.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/BCryptExports.h>
 #include <Layers/CfgMgr32Exports.h>
@@ -107,6 +108,7 @@ struct LocalLruCacheConfig
 // ============================================================================
 int ChildWave1RestrictedSecurityBoundaries()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     Fix::ScopedRestrictedThreadToken restr;
     if (!restr.Active())
     {
@@ -168,7 +170,7 @@ int ChildWave1RestrictedSecurityBoundaries()
         };
         const auto prevHook = WS::InvokeWSASetBlockingHook(std::bit_cast<void*>(&LocalWsBlockingHook::Hook));
         const auto unh = WS::InvokeWSAUnhookBlockingHook();
-        static_cast<void>(WS::InvokeWSACleanup());
+        childVerify.VerifyWin32Ok(WS::InvokeWSACleanup(), "InvokeWSACleanup");
         if (!prevHook.has_value() || !unh.has_value())
         {
             return 19;
@@ -182,7 +184,7 @@ int ChildWave1RestrictedSecurityBoundaries()
         return 20;
     }
 
-    return 0;
+    return childVerify.ExitCode();
 }
 
 const Fix::ChildSpecRegistrar g_regWave1Restr("wave1_restricted_boundaries", &ChildWave1RestrictedSecurityBoundaries);
@@ -230,7 +232,7 @@ TEST(Func_Cap2_Wave1, BCryptAndNCryptCompleteRemaining)
     if (NC::InvokeSslOpenProvider(&hSslProv, L"Microsoft SSL Protocol Provider", 0U).value_or(-1) == 0 && hSslProv != nullptr)
     {
         EXPECT_FALSE(NtOk(NC::InvokeSslDeriveSessionTicketKey(static_cast<std::uint32_t*>(hSslProv), 0U, 0U, 0U, 0U, 0, nullptr, 0).value_or(0)));
-        static_cast<void>(NC::InvokeSslFreeObject(static_cast<std::int32_t*>(hSslProv), 0U));
+        CbNt::Testing::ExpectValEq(NC::InvokeSslFreeObject(static_cast<std::int32_t*>(hSslProv), 0U), 0ULL, "InvokeSslFreeObject");
     }
     else
     {
@@ -301,9 +303,9 @@ TEST(Func_Cap2_Wave1, WinHttpCompleteRemaining)
     EXPECT_EQ(WH::InvokeWinHttpSetDefaultProxyConfiguration(&badProxyInfo).value_or(1), 0);
     EXPECT_EQ(::GetLastError(), static_cast<DWORD>(ERROR_INVALID_PARAMETER));
 
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hRes));
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hAsyncSess));
-    static_cast<void>(WH::InvokeWinHttpCloseHandle(hSess));
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hRes), "InvokeWinHttpCloseHandle");
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hAsyncSess), "InvokeWinHttpCloseHandle");
+    CbNt::Testing::ExpectBoolTrue(WH::InvokeWinHttpCloseHandle(hSess), "InvokeWinHttpCloseHandle");
 }
 
 // ============================================================================
@@ -505,7 +507,7 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
     EXPECT_TRUE(C32::InvokeI_CryptRemoveLruEntry(static_cast<void**>(hEntry1), 0, nullptr).has_value());
     EXPECT_TRUE(C32::InvokeI_CryptReleaseLruEntry(static_cast<HLOCAL>(hEntry1)).has_value());
     EXPECT_TRUE(C32::InvokeI_CryptFlushLruCache(std::bit_cast<std::uintptr_t>(hCache), 0, nullptr).has_value());
-    EXPECT_TRUE(C32::InvokeI_CryptFreeLruCache(hCache, 0, nullptr).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(C32::InvokeI_CryptFreeLruCache(hCache, 0, nullptr), "InvokeI_CryptFreeLruCache");
     EXPECT_GE(g_lruFreeCount.load(std::memory_order_relaxed), 1U);
 
     // D. Cert / CTL / OID / DefaultContext / Countersign / Locator / Diag / Protect boundaries
@@ -596,8 +598,8 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
         // Live CryptMsgCountersign on real in-memory CMSG_SIGNED handle (0 countersigners -> FALSE cleanly)
         EXPECT_EQ(C32::InvokeCryptMsgCountersign(hMsg, 0U, 0U, nullptr).value_or(1), 0);
 
-        static_cast<void>(C32::InvokeCertFreeCTLContext(pCtl));
-        static_cast<void>(C32::InvokeCryptMsgClose(hMsg));
+        CbNt::Testing::ExpectBoolTrue(C32::InvokeCertFreeCTLContext(pCtl), "InvokeCertFreeCTLContext");
+        CbNt::Testing::ExpectBoolTrue(C32::InvokeCryptMsgClose(hMsg), "InvokeCryptMsgClose");
         ::LocalFree(ctlDer);
     }
     void* logoOut = nullptr;
@@ -607,10 +609,10 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
     {
         ::LocalFree(logoOut);
     }
-    static_cast<void>(C32::InvokeCertFreeCertificateContext(pRealCert));
+    CbNt::Testing::ExpectBoolTrue(C32::InvokeCertFreeCertificateContext(pRealCert), "InvokeCertFreeCertificateContext");
     if (hRootStore != nullptr)
     {
-        static_cast<void>(C32::InvokeCertCloseStore(hRootStore, 0U));
+        CbNt::Testing::ExpectBoolTrue(C32::InvokeCertCloseStore(hRootStore, 0U), "InvokeCertCloseStore");
     }
     std::uint32_t selCnt = 0U;
     void* selChains = nullptr;
@@ -663,7 +665,7 @@ TEST(Func_Cap2_Wave1, Crypt32CompleteRemaining)
     std::uint32_t srvOutSz = 0U;
     EXPECT_NE(C32::InvokeI_CertSrvProtectFunction(nullptr, 0xFFFFFFFFU, 0U, nullptr, nullptr, 0U, &srvOut, &srvOutSz, nullptr, nullptr).value_or(0U), 0U);
 
-    static_cast<void>(C32::InvokeCertCloseStore(hMemStore, 0U));
+    CbNt::Testing::ExpectBoolTrue(C32::InvokeCertCloseStore(hMemStore, 0U), "InvokeCertCloseStore");
 }
 
 // ============================================================================
@@ -676,14 +678,14 @@ TEST(Func_Cap2_Wave1, Ws2_32CompleteRemaining)
 
     // A. Positive 32-bit/Ex catalog enumerations (size query + fill!)
     std::uint32_t nspLen32 = 0U;
-    static_cast<void>(WS::InvokeWSCEnumNameSpaceProviders32(&nspLen32, nullptr));
+    CbNt::Testing::ExpectNt26340OrErr(WS::InvokeWSCEnumNameSpaceProviders32(&nspLen32, nullptr), "InvokeWSCEnumNameSpaceProviders32");
     if (nspLen32 > 0U)
     {
         std::vector<std::uint8_t> buf(nspLen32);
         EXPECT_GT(WS::InvokeWSCEnumNameSpaceProviders32(&nspLen32, buf.data()).value_or(-1), 0);
     }
     std::uint32_t nspExLen32 = 0U;
-    static_cast<void>(WS::InvokeWSCEnumNameSpaceProvidersEx32(&nspExLen32, nullptr));
+    CbNt::Testing::ExpectNt26340OrErr(WS::InvokeWSCEnumNameSpaceProvidersEx32(&nspExLen32, nullptr), "InvokeWSCEnumNameSpaceProvidersEx32");
     if (nspExLen32 > 0U)
     {
         std::vector<std::uint8_t> buf(nspExLen32);
@@ -691,14 +693,14 @@ TEST(Func_Cap2_Wave1, Ws2_32CompleteRemaining)
     }
     std::uint32_t protoLen32 = 0U;
     std::int32_t wscErr = 0;
-    static_cast<void>(WS::InvokeWSCEnumProtocols32(nullptr, nullptr, &protoLen32, &wscErr));
+    CbNt::Testing::ExpectNt26340OrErr(WS::InvokeWSCEnumProtocols32(nullptr, nullptr, &protoLen32, &wscErr), "InvokeWSCEnumProtocols32");
     if (protoLen32 > 0U)
     {
         std::vector<std::uint8_t> buf(protoLen32);
         EXPECT_GT(WS::InvokeWSCEnumProtocols32(nullptr, buf.data(), &protoLen32, &wscErr).value_or(-1), 0);
     }
     std::uint32_t protoExLen = 0U;
-    static_cast<void>(WS::InvokeWSCEnumProtocolsEx(nullptr, nullptr, &protoExLen, &wscErr, nullptr));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSCEnumProtocolsEx(nullptr, nullptr, &protoExLen, &wscErr, nullptr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSCEnumProtocolsEx");
     if (protoExLen > 0U)
     {
         std::vector<std::uint8_t> buf(protoExLen);
@@ -721,7 +723,7 @@ TEST(Func_Cap2_Wave1, Ws2_32CompleteRemaining)
     auto cancelIfValid = [](HANDLE h) noexcept {
         if (h != nullptr)
         {
-            static_cast<void>(WS::InvokeWSACancelAsyncRequest(h));
+            CbNt::Testing::ExpectValEq(WS::InvokeWSACancelAsyncRequest(h), 0ULL, "InvokeWSACancelAsyncRequest");
         }
     };
     const auto hGaAddr = WS::InvokeWSAAsyncGetHostByAddr(msgWin.Get(), WM_USER + 1U, loopbackAddr.data(), 4, 2, asyncBuf.data(), 1024);
@@ -832,7 +834,7 @@ TEST(Func_Cap2_Wave1, Ws2_32CompleteRemaining)
     // G. WahQueueUserApc / WahWaitForNotification / WahWriteLSPEvent
     EXPECT_NE(WS::InvokeWahQueueUserApc(0U, nullptr, nullptr, 0U).value_or(0U), 0U);
     EXPECT_NE(WS::InvokeWahWaitForNotification(nullptr, nullptr, nullptr, nullptr).value_or(0U), 0U);
-    EXPECT_TRUE(WS::InvokeWahWriteLSPEvent(0U, 0U).has_value());
+    CbNt::Testing::ExpectValNe(WS::InvokeWahWriteLSPEvent(0U, 0U), 0ULL, "InvokeWahWriteLSPEvent");
 
     // H. Child-isolated subprocess covering WinHttp/CfgMgr32/Ws2_32/Crypt32 restricted & global-state exports
     const auto rChild = Fix::RunSelfChildProbe("wave1_restricted_boundaries", 15000U);

@@ -5,6 +5,7 @@
 ///        and child-isolated NtTerminateProcess / ZwTerminateProcess.
 
 #include <gtest/gtest.h>
+#include "../Common/OutcomeAssertions.h"
 
 #include "../Common/TestFixtures.h"
 #include "Native/WindowsNative.h"
@@ -156,7 +157,7 @@ TEST(Func_NtDll_SyscallsAndZwTwins, FileMemoryAndSectionNtZwRoundTrips)
         EXPECT_TRUE(IsNtSuccess(InvokeZwQueryVirtualMemory(curProc, base1, MemoryInformationClass::MemoryBasicInformation, &mbi, sizeof(mbi), &retLen).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeNtFlushInstructionCache(curProc, base1, 64U).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeZwFlushInstructionCache(curProc, base1, 64U).value()));
-        static_cast<void>(InvokeNtFlushProcessWriteBuffers());
+        CbNt::Testing::ExpectNtOk(InvokeNtFlushProcessWriteBuffers(), "InvokeNtFlushProcessWriteBuffers");
         sz1 = 0U;
         EXPECT_TRUE(IsNtSuccess(InvokeNtFreeVirtualMemory(curProc, &base1, &sz1, MEM_RELEASE).value()));
 
@@ -283,8 +284,8 @@ TEST(Func_NtDll_SyscallsAndZwTwins, SyncObjectsIocpJobsTokensSystemAtomsAndRegis
         delay.QuadPart = -1000LL;
         EXPECT_TRUE(IsNtSuccess(InvokeNtDelayExecution(0U, &delay).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeZwDelayExecution(0U, &delay).value()));
-        static_cast<void>(InvokeNtYieldExecution());
-        static_cast<void>(InvokeZwYieldExecution());
+        CbNt::Testing::ExpectNtOk(InvokeNtYieldExecution(), "InvokeNtYieldExecution");
+        CbNt::Testing::ExpectNtOk(InvokeZwYieldExecution(), "InvokeZwYieldExecution");
     }
 
     // 2. IOCP, Jobs, Tokens, LUID, SystemInfo, Time, QPC, Atoms (Nt + Zw twins)
@@ -317,8 +318,8 @@ TEST(Func_NtDll_SyscallsAndZwTwins, SyncObjectsIocpJobsTokensSystemAtomsAndRegis
         JOBOBJECT_BASIC_LIMIT_INFORMATION jbli{};
         EXPECT_TRUE(IsNtSuccess(InvokeNtQueryInformationJobObject(job1, JobObjectInformationClass::JobObjectBasicLimitInformation, &jbli, sizeof(jbli), &rlen).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeZwQueryInformationJobObject(job2, JobObjectInformationClass::JobObjectBasicLimitInformation, &jbli, sizeof(jbli), &rlen).value()));
-        static_cast<void>(InvokeNtIsProcessInJob(curProc, job1));
-        static_cast<void>(InvokeZwIsProcessInJob(curProc, job2));
+        CbNt::Testing::ExpectNtOk(InvokeNtIsProcessInJob(curProc, job1), "InvokeNtIsProcessInJob");
+        CbNt::Testing::ExpectNtOk(InvokeZwIsProcessInJob(curProc, job2), "InvokeZwIsProcessInJob");
         EXPECT_TRUE(IsNtSuccess(InvokeNtClose(job1).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeZwClose(job2).value()));
 

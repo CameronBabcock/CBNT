@@ -4,6 +4,7 @@
 ///        layer PE data exports across kernelbase/user32/ucrtbase/rpcrt4/combase/dnsapi.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/ComBaseExports.h>
 #include <Layers/DnsApiExports.h>
@@ -188,145 +189,146 @@ std::uint32_t TriggerRaiseExceptionSeh(std::uint32_t code) noexcept
 // ============================================================================
 int ChildWave5KbGlobal()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     // 1. Console attach/alloc/screenbuffer/mode/CP/title/history/cursor/free (isolated child!)
-    static_cast<void>(KB::InvokeFreeConsole());
-    static_cast<void>(KB::InvokeAllocConsole());
+    childVerify.VerifyBoolFlag(KB::InvokeFreeConsole(), "InvokeFreeConsole");
+    childVerify.VerifyBoolFlag(KB::InvokeAllocConsole(), "InvokeAllocConsole");
     std::array<std::uint32_t, 8> allocOpts{ 2U /*ALLOC_CONSOLE_MODE_NO_WINDOW*/, 0U };
     std::uint32_t allocRes = 0U;
-    static_cast<void>(KB::InvokeAllocConsoleWithOptions(allocOpts.data(), &allocRes));
-    static_cast<void>(KB::InvokeAttachConsole(0xFFFFFFFFU));
+    childVerify.VerifyBoolFlag(KB::InvokeAllocConsoleWithOptions(allocOpts.data(), &allocRes), "InvokeAllocConsoleWithOptions");
+    childVerify.VerifyBoolFlag(KB::InvokeAttachConsole(0xFFFFFFFFU), "InvokeAttachConsole");
     HANDLE hConBuf = KB::InvokeCreateConsoleScreenBuffer(GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CONSOLE_TEXTMODE_BUFFER, nullptr).value_or(INVALID_HANDLE_VALUE);
     if (hConBuf != INVALID_HANDLE_VALUE && hConBuf != nullptr)
     {
-        static_cast<void>(KB::InvokeSetConsoleActiveScreenBuffer(hConBuf));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleActiveScreenBuffer(hConBuf), "InvokeSetConsoleActiveScreenBuffer");
         CONSOLE_CURSOR_INFO cci{ 10U, FALSE };
-        static_cast<void>(KB::InvokeSetConsoleCursorInfo(hConBuf, &cci));
-        static_cast<void>(KB::InvokeSetConsoleCursorPosition(hConBuf, COORD{ 0, 0 }));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleCursorInfo(hConBuf, &cci), "InvokeSetConsoleCursorInfo");
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleCursorPosition(hConBuf, COORD{ 0, 0 }), "InvokeSetConsoleCursorPosition");
         COORD dmOut{};
-        static_cast<void>(KB::InvokeSetConsoleDisplayMode(hConBuf, 0U, &dmOut));
-        static_cast<void>(KB::InvokeSetConsoleMode(hConBuf, 0U));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleDisplayMode(hConBuf, 0U, &dmOut), "InvokeSetConsoleDisplayMode");
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleMode(hConBuf, 0U), "InvokeSetConsoleMode");
         CONSOLE_SCREEN_BUFFER_INFOEX csbi{};
         csbi.cbSize = sizeof(csbi);
-        static_cast<void>(KB::InvokeSetConsoleScreenBufferInfoEx(hConBuf, &csbi));
-        static_cast<void>(KB::InvokeSetConsoleScreenBufferSize(hConBuf, COORD{ 80, 25 }));
-        static_cast<void>(KB::InvokeSetConsoleTextAttribute(hConBuf, 7U));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferInfoEx(hConBuf, &csbi), "InvokeSetConsoleScreenBufferInfoEx");
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferSize(hConBuf, COORD{ 80, 25 }), "InvokeSetConsoleScreenBufferSize");
+        childVerify.VerifyVoidAbiCall(KB::InvokeSetConsoleTextAttribute(hConBuf, 7U), "InvokeSetConsoleTextAttribute");
         SMALL_RECT sr{ 0, 0, 10, 10 };
-        static_cast<void>(KB::InvokeSetConsoleWindowInfo(hConBuf, TRUE, &sr));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleWindowInfo(hConBuf, TRUE, &sr), "InvokeSetConsoleWindowInfo");
         ::CloseHandle(hConBuf);
     }
     else
     {
-        static_cast<void>(KB::InvokeSetConsoleActiveScreenBuffer(nullptr));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleActiveScreenBuffer(nullptr), "InvokeSetConsoleActiveScreenBuffer");
         CONSOLE_CURSOR_INFO cci{ 10U, FALSE };
-        static_cast<void>(KB::InvokeSetConsoleCursorInfo(nullptr, &cci));
-        static_cast<void>(KB::InvokeSetConsoleCursorPosition(nullptr, COORD{ 0, 0 }));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleCursorInfo(nullptr, &cci), "InvokeSetConsoleCursorInfo");
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleCursorPosition(nullptr, COORD{ 0, 0 }), "InvokeSetConsoleCursorPosition");
         COORD dmOut{};
-        static_cast<void>(KB::InvokeSetConsoleDisplayMode(nullptr, 0U, &dmOut));
-        static_cast<void>(KB::InvokeSetConsoleMode(nullptr, 0U));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleDisplayMode(nullptr, 0U, &dmOut), "InvokeSetConsoleDisplayMode");
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleMode(nullptr, 0U), "InvokeSetConsoleMode");
         CONSOLE_SCREEN_BUFFER_INFOEX csbi{};
         csbi.cbSize = sizeof(csbi);
-        static_cast<void>(KB::InvokeSetConsoleScreenBufferInfoEx(nullptr, &csbi));
-        static_cast<void>(KB::InvokeSetConsoleScreenBufferSize(nullptr, COORD{ 80, 25 }));
-        static_cast<void>(KB::InvokeSetConsoleTextAttribute(nullptr, 7U));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferInfoEx(nullptr, &csbi), "InvokeSetConsoleScreenBufferInfoEx");
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleScreenBufferSize(nullptr, COORD{ 80, 25 }), "InvokeSetConsoleScreenBufferSize");
+        childVerify.VerifyVoidAbiCall(KB::InvokeSetConsoleTextAttribute(nullptr, 7U), "InvokeSetConsoleTextAttribute");
         SMALL_RECT sr{ 0, 0, 10, 10 };
-        static_cast<void>(KB::InvokeSetConsoleWindowInfo(nullptr, TRUE, &sr));
+        childVerify.VerifyBoolFlag(KB::InvokeSetConsoleWindowInfo(nullptr, TRUE, &sr), "InvokeSetConsoleWindowInfo");
     }
     CONSOLE_HISTORY_INFO chi{};
     chi.cbSize = sizeof(chi);
-    static_cast<void>(KB::InvokeSetConsoleHistoryInfo(&chi));
-    static_cast<void>(KB::InvokeSetConsoleCP(CP_UTF8));
-    static_cast<void>(KB::InvokeSetConsoleOutputCP(CP_UTF8));
-    static_cast<void>(KB::InvokeSetConsoleCtrlHandler(std::bit_cast<void*>(&KbCallbacks::CtrlHandler), 1));
-    static_cast<void>(KB::InvokeSetConsoleCtrlHandler(std::bit_cast<void*>(&KbCallbacks::CtrlHandler), 0));
-    static_cast<void>(KB::InvokeSetConsoleInputExeNameA("cbnt.exe"));
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleHistoryInfo(&chi), "InvokeSetConsoleHistoryInfo");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleCP(CP_UTF8), "InvokeSetConsoleCP");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleOutputCP(CP_UTF8), "InvokeSetConsoleOutputCP");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleCtrlHandler(std::bit_cast<void*>(&KbCallbacks::CtrlHandler), 1), "InvokeSetConsoleCtrlHandler");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleCtrlHandler(std::bit_cast<void*>(&KbCallbacks::CtrlHandler), 0), "InvokeSetConsoleCtrlHandler");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleInputExeNameA("cbnt.exe"), "InvokeSetConsoleInputExeNameA");
     std::array<std::uint16_t, 16> exeNameU16{ L'c', L'b', L'n', L't', L'.', L'e', L'x', L'e', 0U };
-    static_cast<void>(KB::InvokeSetConsoleInputExeNameW(exeNameU16.data()));
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleInputExeNameW(exeNameU16.data()), "InvokeSetConsoleInputExeNameW");
     char numCmdA[] = "cbnt.exe";
     wchar_t numCmdW[] = L"cbnt.exe";
-    static_cast<void>(KB::InvokeSetConsoleNumberOfCommandsA(8U, numCmdA));
-    static_cast<void>(KB::InvokeSetConsoleNumberOfCommandsW(8U, numCmdW));
-    static_cast<void>(KB::InvokeSetConsoleTitleA("CBNT_W5"));
-    static_cast<void>(KB::InvokeSetConsoleTitleW(L"CBNT_W5"));
-    static_cast<void>(KB::InvokeSetLastConsoleEventActive());
-    static_cast<void>(KB::InvokeGenerateConsoleCtrlEvent(0xFFFFU, 0xFFFFFFFFU));
-    static_cast<void>(KB::InvokeBaseGetConsoleReference());
-    static_cast<void>(KB::InvokeGetConsoleCP());
-    static_cast<void>(KB::InvokeGetConsoleOutputCP());
-    static_cast<void>(KB::InvokeGetConsoleWindow());
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleNumberOfCommandsA(8U, numCmdA), "InvokeSetConsoleNumberOfCommandsA");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleNumberOfCommandsW(8U, numCmdW), "InvokeSetConsoleNumberOfCommandsW");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleTitleA("CBNT_W5"), "InvokeSetConsoleTitleA");
+    childVerify.VerifyBoolFlag(KB::InvokeSetConsoleTitleW(L"CBNT_W5"), "InvokeSetConsoleTitleW");
+    childVerify.VerifyHrErr(KB::InvokeSetLastConsoleEventActive(), "InvokeSetLastConsoleEventActive");
+    childVerify.VerifyBoolFlag(KB::InvokeGenerateConsoleCtrlEvent(0xFFFFU, 0xFFFFFFFFU), "InvokeGenerateConsoleCtrlEvent");
+    childVerify.VerifyNe(KB::InvokeBaseGetConsoleReference(), 0ULL, "InvokeBaseGetConsoleReference");
+    childVerify.VerifyNe(KB::InvokeGetConsoleCP(), 0ULL, "InvokeGetConsoleCP");
+    childVerify.VerifyNe(KB::InvokeGetConsoleOutputCP(), 0ULL, "InvokeGetConsoleOutputCP");
+    childVerify.VerifyNe(KB::InvokeGetConsoleWindow(), 0ULL, "InvokeGetConsoleWindow");
     std::array<std::uint32_t, 4> conPids{};
-    static_cast<void>(KB::InvokeGetConsoleProcessList(conPids.data(), 4U));
-    static_cast<void>(KB::InvokeGetConsoleAliasExesLengthA());
-    static_cast<void>(KB::InvokeGetConsoleAliasExesLengthW());
+    childVerify.VerifyBoolFlag(KB::InvokeGetConsoleProcessList(conPids.data(), 4U), "InvokeGetConsoleProcessList");
+    childVerify.VerifyBoolFlag(KB::InvokeGetConsoleAliasExesLengthA(), "InvokeGetConsoleAliasExesLengthA");
+    childVerify.VerifyBoolFlag(KB::InvokeGetConsoleAliasExesLengthW(), "InvokeGetConsoleAliasExesLengthW");
     std::array<char, 64> alA{};
     std::array<wchar_t, 64> alW{};
-    static_cast<void>(KB::InvokeGetConsoleAliasExesA(alA.data(), 64U));
-    static_cast<void>(KB::InvokeGetConsoleAliasExesW(alW.data(), 64U));
-    static_cast<void>(KB::InvokeGetConsoleInputExeNameW(64U, alA.data()));
+    childVerify.VerifyBoolFlag(KB::InvokeGetConsoleAliasExesA(alA.data(), 64U), "InvokeGetConsoleAliasExesA");
+    childVerify.VerifyBoolFlag(KB::InvokeGetConsoleAliasExesW(alW.data(), 64U), "InvokeGetConsoleAliasExesW");
+    childVerify.VerifyBoolFlag(KB::InvokeGetConsoleInputExeNameW(64U, alA.data()), "InvokeGetConsoleInputExeNameW");
 
     // 2. Process-global state (FileApis, DllDirectories, Env, AppRestart, WER, ShutdownParams, Mitigation, WorkingSet, CpuSet, UILang, AppCompat, RegKrn, UnhandledFilter, BadMem, ProtectedPolicy)
     static_cast<void>(KB::InvokeSetFileApisToANSI());
-    static_cast<void>(KB::InvokeSetHandleCount(64U));
-    static_cast<void>(KB::InvokeSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS));
+    childVerify.VerifyWin32Err(KB::InvokeSetHandleCount(64U), "InvokeSetHandleCount");
+    childVerify.VerifyBoolTrue(KB::InvokeSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS), "InvokeSetDefaultDllDirectories");
     static_cast<void>(KB::InvokeLoadAppInitDlls());
-    static_cast<void>(KB::InvokeKernelbasePostInit());
+    childVerify.VerifyEq(KB::InvokeKernelbasePostInit(), 0ULL, "InvokeKernelbasePostInit");
     wchar_t envBlk[] = L"CBNT_W5=1\0";
-    static_cast<void>(KB::InvokeSetEnvironmentStringsW(envBlk));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetEnvironmentStringsW(envBlk), "InvokeSetEnvironmentStringsW");
 
-    static_cast<void>(KB::InvokeRegisterApplicationRestart(L"/cbnt", 0U));
+    childVerify.VerifyHrOk(KB::InvokeRegisterApplicationRestart(L"/cbnt", 0U), "InvokeRegisterApplicationRestart");
     std::array<wchar_t, 64> restCmd{};
     std::uint32_t restCch = 64U, restFlags = 0U;
-    static_cast<void>(KB::InvokeGetApplicationRestartSettings(::GetCurrentProcess(), restCmd.data(), &restCch, &restFlags));
+    childVerify.VerifyHrOk(KB::InvokeGetApplicationRestartSettings(::GetCurrentProcess(), restCmd.data(), &restCch, &restFlags), "InvokeGetApplicationRestartSettings");
     void* recCb = nullptr;
     void* recParam = nullptr;
     std::uint32_t recPing = 0U, recFlags = 0U;
-    static_cast<void>(KB::InvokeGetApplicationRecoveryCallback(::GetCurrentProcess(), &recCb, &recParam, &recPing, &recFlags));
-    static_cast<void>(KB::InvokeUnregisterApplicationRestart());
+    childVerify.VerifyHrIn(KB::InvokeGetApplicationRecoveryCallback(::GetCurrentProcess(), &recCb, &recParam, &recPing, &recFlags), { 0, static_cast<std::int32_t>(0x80070490), static_cast<std::int32_t>(0x80070057) }, "InvokeGetApplicationRecoveryCallback");
+    childVerify.VerifyHrOk(KB::InvokeUnregisterApplicationRestart(), "InvokeUnregisterApplicationRestart");
 
-    static_cast<void>(KB::InvokeWerSetMaxProcessHoldMilliseconds(1000U));
-    static_cast<void>(KB::InvokeWerRegisterAdditionalProcess(0U, 0U));
-    static_cast<void>(KB::InvokeWerUnregisterAdditionalProcess(0U));
-    static_cast<void>(KB::InvokeWerRegisterAppLocalDump(L"CbntDump"));
-    static_cast<void>(KB::InvokeWerUnregisterAppLocalDump());
-    static_cast<void>(KB::InvokeWerRegisterRuntimeExceptionModule(L"Z:\\cbnt_none.dll", nullptr));
-    static_cast<void>(KB::InvokeWerUnregisterRuntimeExceptionModule(L"Z:\\cbnt_none.dll", nullptr));
+    childVerify.VerifyHrOk(KB::InvokeWerSetMaxProcessHoldMilliseconds(1000U), "InvokeWerSetMaxProcessHoldMilliseconds");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeWerRegisterAdditionalProcess(0U, 0U), "InvokeWerRegisterAdditionalProcess");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeWerUnregisterAdditionalProcess(0U), "InvokeWerUnregisterAdditionalProcess");
+    childVerify.VerifyHrOk(KB::InvokeWerRegisterAppLocalDump(L"CbntDump"), "InvokeWerRegisterAppLocalDump");
+    childVerify.VerifyHrOk(KB::InvokeWerUnregisterAppLocalDump(), "InvokeWerUnregisterAppLocalDump");
+    childVerify.VerifyHrOk(KB::InvokeWerRegisterRuntimeExceptionModule(L"Z:\\cbnt_none.dll", nullptr), "InvokeWerRegisterRuntimeExceptionModule");
+    childVerify.VerifyHrOk(KB::InvokeWerUnregisterRuntimeExceptionModule(L"Z:\\cbnt_none.dll", nullptr), "InvokeWerUnregisterRuntimeExceptionModule");
 
     void* prevFilter = KB::InvokeSetUnhandledExceptionFilter(std::bit_cast<void*>(&KbCallbacks::UnhandledFilter)).value_or(nullptr);
     EXCEPTION_RECORD excRec{};
     excRec.ExceptionCode = 0xE0CB0002U;
     CONTEXT excCtx{};
     EXCEPTION_POINTERS excPtrs{ &excRec, &excCtx };
-    static_cast<void>(KB::InvokeUnhandledExceptionFilter(&excPtrs));
-    static_cast<void>(KB::InvokeSetUnhandledExceptionFilter(prevFilter));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeUnhandledExceptionFilter(&excPtrs), "InvokeUnhandledExceptionFilter");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetUnhandledExceptionFilter(prevFilter), "InvokeSetUnhandledExceptionFilter");
 
     if (void* badMemReg = KB::InvokeRegisterBadMemoryNotification(std::bit_cast<void*>(&KbCallbacks::BadMemCb)).value_or(nullptr); badMemReg != nullptr)
     {
-        static_cast<void>(KB::InvokeUnregisterBadMemoryNotification(badMemReg));
+        childVerify.VerifyNonZeroOrLastError(KB::InvokeUnregisterBadMemoryNotification(badMemReg), "InvokeUnregisterBadMemoryNotification");
     }
 
     std::uint32_t shutLvl = 0x280U, shutFlags = 0U;
-    static_cast<void>(KB::InvokeGetProcessShutdownParameters(&shutLvl, &shutFlags));
-    static_cast<void>(KB::InvokeSetProcessShutdownParameters(shutLvl, shutFlags));
-    static_cast<void>(KB::InvokeSetProcessAffinityUpdateMode(::GetCurrentProcess(), 0U));
-    static_cast<void>(KB::InvokeSetProcessPriorityBoost(::GetCurrentProcess(), FALSE));
-    static_cast<void>(KB::InvokeSetProcessDefaultCpuSets(::GetCurrentProcess(), nullptr, 0U));
-    static_cast<void>(KB::InvokeSetProcessDefaultCpuSetMasks(::GetCurrentProcess(), nullptr, 0U));
-    static_cast<void>(KB::InvokeSetProcessDynamicEHContinuationTargets(::GetCurrentProcess(), 0U, nullptr));
-    static_cast<void>(KB::InvokeSetProcessDynamicEnforcedCetCompatibleRanges(::GetCurrentProcess(), 0U, nullptr));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeGetProcessShutdownParameters(&shutLvl, &shutFlags), "InvokeGetProcessShutdownParameters");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessShutdownParameters(shutLvl, shutFlags), "InvokeSetProcessShutdownParameters");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessAffinityUpdateMode(::GetCurrentProcess(), 0U), "InvokeSetProcessAffinityUpdateMode");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessPriorityBoost(::GetCurrentProcess(), FALSE), "InvokeSetProcessPriorityBoost");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessDefaultCpuSets(::GetCurrentProcess(), nullptr, 0U), "InvokeSetProcessDefaultCpuSets");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessDefaultCpuSetMasks(::GetCurrentProcess(), nullptr, 0U), "InvokeSetProcessDefaultCpuSetMasks");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessDynamicEHContinuationTargets(::GetCurrentProcess(), 0U, nullptr), "InvokeSetProcessDynamicEHContinuationTargets");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessDynamicEnforcedCetCompatibleRanges(::GetCurrentProcess(), 0U, nullptr), "InvokeSetProcessDynamicEnforcedCetCompatibleRanges");
     GROUP_AFFINITY grpAff{};
-    static_cast<void>(KB::InvokeSetProcessGroupAffinity(nullptr, &grpAff, nullptr));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessGroupAffinity(nullptr, &grpAff, nullptr), "InvokeSetProcessGroupAffinity");
     std::uint32_t procInfoDummy = 0U;
-    static_cast<void>(KB::InvokeSetProcessInformation(nullptr, 0U, &procInfoDummy, sizeof(procInfoDummy)));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessInformation(nullptr, 0U, &procInfoDummy, sizeof(procInfoDummy)), "InvokeSetProcessInformation");
     std::uint32_t mitDummy = 0U;
-    static_cast<void>(KB::InvokeSetProcessMitigationPolicy(0xFFFFU, &mitDummy, sizeof(mitDummy)));
-    static_cast<void>(KB::InvokeSetProcessValidCallTargets(nullptr, nullptr, 0U, 0U, nullptr));
-    static_cast<void>(KB::InvokeSetProcessValidCallTargetsForMappedView(nullptr, nullptr, 0U, 0U, nullptr, nullptr, 0ULL));
-    static_cast<void>(KB::InvokeSetProcessWorkingSetSize(nullptr, 0U, 0U));
-    static_cast<void>(KB::InvokeSetProcessWorkingSetSizeEx(nullptr, 0U, 0U, 0U));
-    static_cast<void>(KB::InvokeEnableProcessOptionalXStateFeatures(0ULL));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessMitigationPolicy(0xFFFFU, &mitDummy, sizeof(mitDummy)), "InvokeSetProcessMitigationPolicy");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessValidCallTargets(nullptr, nullptr, 0U, 0U, nullptr), "InvokeSetProcessValidCallTargets");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessValidCallTargetsForMappedView(nullptr, nullptr, 0U, 0U, nullptr, nullptr, 0ULL), "InvokeSetProcessValidCallTargetsForMappedView");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessWorkingSetSize(nullptr, 0U, 0U), "InvokeSetProcessWorkingSetSize");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessWorkingSetSizeEx(nullptr, 0U, 0U, 0U), "InvokeSetProcessWorkingSetSizeEx");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeEnableProcessOptionalXStateFeatures(0ULL), "InvokeEnableProcessOptionalXStateFeatures");
 
     std::uint32_t numLangs = 0U;
-    static_cast<void>(KB::InvokeSetProcessPreferredUILanguages(MUI_LANGUAGE_NAME, L"", &numLangs));
-    static_cast<void>(KB::InvokeSetThreadPreferredUILanguages(MUI_LANGUAGE_NAME, L"", &numLangs));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProcessPreferredUILanguages(MUI_LANGUAGE_NAME, L"", &numLangs), "InvokeSetProcessPreferredUILanguages");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadPreferredUILanguages(MUI_LANGUAGE_NAME, L"", &numLangs), "InvokeSetThreadPreferredUILanguages");
     void* uiSnap = nullptr;
     if (KB::InvokeSetThreadPreferredUILanguages2(MUI_LANGUAGE_NAME, L"", &numLangs, &uiSnap).value_or(0) != 0 && uiSnap != nullptr)
     {
@@ -336,56 +338,56 @@ int ChildWave5KbGlobal()
     {
         static_cast<void>(KB::InvokeRestoreThreadPreferredUILanguages(nullptr));
     }
-    static_cast<void>(KB::InvokeSetThreadLocale(::GetThreadLocale()));
-    static_cast<void>(KB::InvokeSetThreadUILanguage(0U));
-    static_cast<void>(KB::InvokeSetThreadPriorityBoost(::GetCurrentThread(), FALSE));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadLocale(::GetThreadLocale()), "InvokeSetThreadLocale");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadUILanguage(0U), "InvokeSetThreadUILanguage");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadPriorityBoost(::GetCurrentThread(), FALSE), "InvokeSetThreadPriorityBoost");
     std::uint32_t stackGuar = 0U;
-    static_cast<void>(KB::InvokeSetThreadStackGuarantee(&stackGuar));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadStackGuarantee(&stackGuar), "InvokeSetThreadStackGuarantee");
     PROCESSOR_NUMBER idealP{}, prevIdealP{};
-    static_cast<void>(KB::InvokeGetThreadIdealProcessorEx(::GetCurrentThread(), &idealP));
-    static_cast<void>(KB::InvokeSetThreadIdealProcessor(::GetCurrentThread(), MAXIMUM_PROCESSORS));
-    static_cast<void>(KB::InvokeSetThreadIdealProcessorEx(::GetCurrentThread(), &idealP, &prevIdealP));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeGetThreadIdealProcessorEx(::GetCurrentThread(), &idealP), "InvokeGetThreadIdealProcessorEx");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadIdealProcessor(::GetCurrentThread(), MAXIMUM_PROCESSORS), "InvokeSetThreadIdealProcessor");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadIdealProcessorEx(::GetCurrentThread(), &idealP, &prevIdealP), "InvokeSetThreadIdealProcessorEx");
     std::uint32_t thInfoDummy = 0U;
-    static_cast<void>(KB::InvokeSetThreadInformation(nullptr, 0xFFFFU, &thInfoDummy, sizeof(thInfoDummy)));
-    static_cast<void>(KB::InvokeWow64EnableWow64FsRedirection(1U));
-    static_cast<void>(KB::InvokeWow64SetThreadDefaultGuestMachine(0U));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetThreadInformation(nullptr, 0xFFFFU, &thInfoDummy, sizeof(thInfoDummy)), "InvokeSetThreadInformation");
+    childVerify.VerifyBoolFlag(KB::InvokeWow64EnableWow64FsRedirection(1U), "InvokeWow64EnableWow64FsRedirection");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeWow64SetThreadDefaultGuestMachine(0U), "InvokeWow64SetThreadDefaultGuestMachine");
 
     GUID polGuid{ 0x11111111U, 0x2222U, 0x3333U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
     std::uintptr_t oldPol = 0U;
-    static_cast<void>(KB::InvokeSetProtectedPolicy(&polGuid, 0U, &oldPol));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetProtectedPolicy(&polGuid, 0U, &oldPol), "InvokeSetProtectedPolicy");
 
     // AppCompat & RegKrn internal globals (isolated child!)
-    static_cast<void>(KB::InvokeBaseInitAppcompatCacheSupport());
-    static_cast<void>(KB::InvokeBaseIsAppcompatInfrastructureDisabled());
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeBaseInitAppcompatCacheSupport(), "InvokeBaseInitAppcompatCacheSupport");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeBaseIsAppcompatInfrastructureDisabled(), "InvokeBaseIsAppcompatInfrastructureDisabled");
     static_cast<void>(KB::InvokeBaseDumpAppcompatCache());
-    static_cast<void>(KB::InvokeBaseFlushAppcompatCache());
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeBaseFlushAppcompatCache(), "InvokeBaseFlushAppcompatCache");
     std::uint64_t ac1 = 0ULL, ac2 = 0ULL;
-    static_cast<void>(KB::InvokeBaseReadAppCompatDataForProcess(::GetCurrentProcess(), &ac1, &ac2));
-    static_cast<void>(KB::InvokeBaseCleanupAppcompatCacheSupport(0U));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeBaseReadAppCompatDataForProcess(::GetCurrentProcess(), &ac1, &ac2), "InvokeBaseReadAppCompatDataForProcess");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeBaseCleanupAppcompatCacheSupport(0U), "InvokeBaseCleanupAppcompatCacheSupport");
 
-    static_cast<void>(KB::InvokeRegKrnGetAppKeyEventAddressInternal());
-    static_cast<void>(KB::InvokeRegKrnGetAppKeyLoaded());
-    static_cast<void>(KB::InvokeRegKrnGetClassesEnumTableAddressInternal());
-    static_cast<void>(KB::InvokeRegKrnGetHKEY_ClassesRootAddress());
-    static_cast<void>(KB::InvokeRegKrnGetTermsrvRegistryExtensionFlags());
-    static_cast<void>(KB::InvokeRegKrnResetAppKeyLoaded());
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeRegKrnGetAppKeyEventAddressInternal(), "InvokeRegKrnGetAppKeyEventAddressInternal");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeRegKrnGetAppKeyLoaded(), "InvokeRegKrnGetAppKeyLoaded");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeRegKrnGetClassesEnumTableAddressInternal(), "InvokeRegKrnGetClassesEnumTableAddressInternal");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeRegKrnGetHKEY_ClassesRootAddress(), "InvokeRegKrnGetHKEY_ClassesRootAddress");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeRegKrnGetTermsrvRegistryExtensionFlags(), "InvokeRegKrnGetTermsrvRegistryExtensionFlags");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeRegKrnResetAppKeyLoaded(), "InvokeRegKrnResetAppKeyLoaded");
     static_cast<void>(KB::InvokeRegKrnSetDllHasThreadStateGlobal(0));
     static_cast<void>(KB::InvokeRegKrnSetTermsrvRegistryExtensionFlags(0));
     static_cast<void>(KB::InvokePoolPerAppKeyStateInternal());
-    static_cast<void>(KB::InvokeDisablePredefinedHandleTableInternal(0));
-    static_cast<void>(KB::InvokeRemapPredefinedHandleInternal(0, nullptr));
-    static_cast<void>(KB::InvokeRegDisablePredefinedCacheEx());
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeDisablePredefinedHandleTableInternal(0), "InvokeDisablePredefinedHandleTableInternal");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeRemapPredefinedHandleInternal(0, nullptr), "InvokeRemapPredefinedHandleInternal");
+    childVerify.VerifyVoidAbiCall(KB::InvokeRegDisablePredefinedCacheEx(), "InvokeRegDisablePredefinedCacheEx");
 
     // Feature / WIL / AppModel / GP / Pipe / Stream helpers (isolated child!)
     static_cast<void>(KB::InvokeArmFeatureUsageSubscriberFlushNotification());
-    static_cast<void>(KB::InvokeInvalidateAppModelVersionCache());
-    static_cast<void>(KB::InvokeIncrementPackageStatusVersion());
-    static_cast<void>(KB::InvokeNotifyRedirectedStringChange(0));
-    static_cast<void>(KB::InvokeNotifyFeatureToggleUsage(0U, 0ULL, 0U));
-    static_cast<void>(KB::InvokeGetFeatureToggleConfiguration(0U, 0ULL, nullptr));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeInvalidateAppModelVersionCache(), "InvokeInvalidateAppModelVersionCache");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeIncrementPackageStatusVersion(), "InvokeIncrementPackageStatusVersion");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeNotifyRedirectedStringChange(0), "InvokeNotifyRedirectedStringChange");
+    childVerify.VerifyHrOk(KB::InvokeNotifyFeatureToggleUsage(0U, 0ULL, 0U), "InvokeNotifyFeatureToggleUsage");
+    childVerify.VerifyHrOk(KB::InvokeGetFeatureToggleConfiguration(0U, 0ULL, nullptr), "InvokeGetFeatureToggleConfiguration");
     std::array<std::uint32_t, 4> recFeat{};
     static_cast<void>(KB::InvokeRecordFeatureUsage2(recFeat.data(), 0U, 0U));
-    static_cast<void>(KB::InvokeLogStagedFeatureUsage(L"CbntFeat", 0, 0U));
+    childVerify.VerifyHrOk(KB::InvokeLogStagedFeatureUsage(L"CbntFeat", 0, 0U), "InvokeLogStagedFeatureUsage");
     void* featSub = nullptr;
     if (KB::InvokeSubscribeFeatureUsageFlush(&featSub, std::bit_cast<void*>(&KbCallbacks::FeatureCb)).has_value() && featSub != nullptr)
     {
@@ -397,29 +399,29 @@ int ChildWave5KbGlobal()
     }
     std::uint64_t wilOut = 0ULL;
     static_cast<void>(KB::InvokeWilFailureNotifyWatchers(0U, 0U, &wilOut));
-    static_cast<void>(KB::InvokeWilFailureWatcherSubscribe(0U, nullptr, nullptr, nullptr));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeWilFailureWatcherSubscribe(0U, nullptr, nullptr, nullptr), "InvokeWilFailureWatcherSubscribe");
     static_cast<void>(KB::InvokeWilFailureWatcherSuspend(nullptr));
     static_cast<void>(KB::InvokeTestClose(nullptr));
-    static_cast<void>(KB::Invoke_FC_Query_System());
+    childVerify.VerifyHrOk(KB::Invoke_FC_Query_System(), "Invoke_FC_Query_System");
     std::array<std::uint64_t, 4> fcCfg{};
-    static_cast<void>(KB::Invoke_FC_Query_Config(0U, 0U, fcCfg.data()));
+    childVerify.VerifyHrOk(KB::Invoke_FC_Query_Config(0U, 0U, fcCfg.data()), "Invoke_FC_Query_Config");
     static_cast<void>(KB::Invoke_FC_Report(0, 0, 0, 0U, 0, 0U));
-    static_cast<void>(KB::Invoke_FC_Subscribe(0, 0, nullptr, nullptr));
+    childVerify.VerifyNonZeroOrLastError(KB::Invoke_FC_Subscribe(0, 0, nullptr, nullptr), "Invoke_FC_Subscribe");
 
     // CRT helpers inside kernelbase (isolated child!)
     void* initList[2]{ std::bit_cast<void*>(&KbCallbacks::OnExitNoOp), nullptr };
     static_cast<void>(KB::Invoke_initterm(&initList[0], &initList[1]));
     void* initEList[2]{ std::bit_cast<void*>(&KbCallbacks::InitTermZero), nullptr };
-    static_cast<void>(KB::Invoke_initterm_e(&initEList[0], &initEList[1]));
+    childVerify.VerifyHrOk(KB::Invoke_initterm_e(&initEList[0], &initEList[1]), "Invoke_initterm_e");
     std::array<void*, 8> oeTable{};
-    static_cast<void>(KB::Invoke_dllonexit3(std::bit_cast<void*>(&KbCallbacks::OnExitNoOp), &oeTable[0], &oeTable[1]));
-    static_cast<void>(KB::Invoke_onexit(std::bit_cast<void*>(&KbCallbacks::OnExitNoOp)));
-    static_cast<void>(KB::Invokeatexit(std::bit_cast<void*>(&KbCallbacks::OnExitNoOp)));
+    childVerify.VerifyNonZeroOrLastError(KB::Invoke_dllonexit3(std::bit_cast<void*>(&KbCallbacks::OnExitNoOp), &oeTable[0], &oeTable[1]), "Invoke_dllonexit3");
+    childVerify.VerifyNonZeroOrLastError(KB::Invoke_onexit(std::bit_cast<void*>(&KbCallbacks::OnExitNoOp)), "Invoke_onexit");
+    childVerify.VerifyHrOk(KB::Invokeatexit(std::bit_cast<void*>(&KbCallbacks::OnExitNoOp)), "Invokeatexit");
     std::int32_t wArgc = 0;
     wchar_t** wArgv = nullptr;
     wchar_t** wEnv = nullptr;
     std::array<std::uint32_t, 4> wStartInfo{};
-    static_cast<void>(KB::Invoke_wgetmainargs(&wArgc, &wArgv, &wEnv, 0, wStartInfo.data()));
+    childVerify.VerifyHrOk(KB::Invoke_wgetmainargs(&wArgc, &wArgv, &wEnv, 0, wStartInfo.data()), "Invoke_wgetmainargs");
     static_cast<void>(KB::Invoke_misaligned_access(0U, 0U));
     static_cast<void>(KB::Invoke_cexit());
     static_cast<void>(KB::Invoke_c_exit());
@@ -428,17 +430,17 @@ int ChildWave5KbGlobal()
     HANDLE hPR = nullptr, hPW = nullptr;
     if (::CreatePipe(&hPR, &hPW, nullptr, 256U) != 0)
     {
-        static_cast<void>(KB::Invokehwprintf(hPW, L"CBNT\n"));
+        childVerify.VerifyNonZeroOrLastError(KB::Invokehwprintf(hPW, L"CBNT\n"), "Invokehwprintf");
         DWORD wr = 0U;
         const char lineA[] = "ok\n";
         ::WriteFile(hPW, lineA, 3U, &wr, nullptr);
         ::CloseHandle(hPW);
         std::array<char, 32> hBuf{};
-        static_cast<void>(KB::Invokehgets(hBuf.data(), 32, hPR));
+        childVerify.VerifyNonZeroOrLastError(KB::Invokehgets(hBuf.data(), 32, hPR), "Invokehgets");
         ::CloseHandle(hPR);
     }
-    static_cast<void>(KB::Invokewprintf(L""));
-    return 0;
+    childVerify.VerifyHrOk(KB::Invokewprintf(L""), "Invokewprintf");
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbExit1() { static_cast<void>(KB::Invoke_exit(42)); return 0; }
@@ -469,121 +471,126 @@ int ChildWave5KbExit10() { ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULT
 // a non-FACILITY_WIN32 HRESULT on newer/headless Windows Server builds.
 int ChildWave5KbStateNulls()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     void* depPtr = nullptr;
-    static_cast<void>(KB::InvokeOpenStateExplicit(0U, nullptr));
-    static_cast<void>(KB::InvokeOpenStateExplicitForUserSid(0U, 0U));
-    static_cast<void>(KB::InvokeOpenStateExplicitForUserSidString(0U, 0U));
-    static_cast<void>(KB::InvokeCloseState(nullptr));
-    static_cast<void>(KB::InvokeResetState(nullptr));
-    static_cast<void>(KB::InvokeSetStateVersion(0U, 0));
-    static_cast<void>(KB::InvokeSaveStateRootFolderPath(0U, 0U));
-    static_cast<void>(KB::InvokeSetRoamingLastObservedChangeTime(nullptr, 0U));
-    static_cast<void>(KB::InvokeOverrideRoamingDataModificationTimesInRange(0U, 0U, 0U, &depPtr));
-    static_cast<void>(KB::InvokeOpenStateAtom(nullptr, nullptr));
-    static_cast<void>(KB::InvokeCommitStateAtom(0U, 0U, 0U));
-    static_cast<void>(KB::InvokeDeleteStateAtomValue(nullptr, 0U));
-    static_cast<void>(KB::InvokeEnumerateStateAtomValues(0U, 0U, 0U));
-    static_cast<void>(KB::InvokeReadStateAtomValue(0U, 0U, 0U, 0U, 0));
-    static_cast<void>(KB::InvokeWriteStateAtomValue(nullptr, nullptr, 0, nullptr, 0U));
-    static_cast<void>(KB::InvokeCreateStateContainer(0U, 0, 0U, 0));
-    static_cast<void>(KB::InvokeCreateStateSubcontainer(0U, nullptr, 0));
-    static_cast<void>(KB::InvokeCloseStateContainer(nullptr));
-    static_cast<void>(KB::InvokeDeleteStateContainer(nullptr, 0U));
-    static_cast<void>(KB::InvokeDeleteStateContainerValue(0U, 0U));
-    static_cast<void>(KB::InvokeDuplicateStateContainerHandle(nullptr));
-    static_cast<void>(KB::InvokeReadStateContainerValue(0U, nullptr, 0U, 0U, 0U));
-    static_cast<void>(KB::InvokeWriteStateContainerValue(nullptr, nullptr, 0, nullptr, 0U, 0U));
-    static_cast<void>(KB::InvokeCreateStateLock(nullptr));
-    static_cast<void>(KB::InvokeAcquireStateLock(0U, 0, 0));
-    static_cast<void>(KB::InvokeReleaseStateLock(nullptr));
-    static_cast<void>(KB::InvokeRegisterStateLock(nullptr));
-    static_cast<void>(KB::InvokeUnregisterStateLock(nullptr, 0));
-    static_cast<void>(KB::InvokeCloseStateLock(nullptr));
-    static_cast<void>(KB::InvokeCreateStateChangeNotification(nullptr));
-    static_cast<void>(KB::InvokeRegisterStateChangeNotification(nullptr, 0U));
-    static_cast<void>(KB::InvokeUnregisterStateChangeNotification(nullptr));
-    static_cast<void>(KB::InvokePublishStateChangeNotification(nullptr));
-    static_cast<void>(KB::InvokeSubscribeStateChangeNotification(0U, 0U, 0U));
-    static_cast<void>(KB::InvokeCloseStateChangeNotification(nullptr));
-    static_cast<void>(KB::InvokeCloseStateAtom(nullptr));
-    return 0;
+    childVerify.VerifyEq(KB::InvokeOpenStateExplicit(0U, nullptr), 0ULL, "InvokeOpenStateExplicit");
+    childVerify.VerifyEq(KB::InvokeOpenStateExplicitForUserSid(0U, 0U), 0ULL, "InvokeOpenStateExplicitForUserSid");
+    childVerify.VerifyEq(KB::InvokeOpenStateExplicitForUserSidString(0U, 0U), 0ULL, "InvokeOpenStateExplicitForUserSidString");
+    childVerify.VerifyEq(KB::InvokeCloseState(nullptr), 0ULL, "InvokeCloseState");
+    childVerify.VerifyEq(KB::InvokeResetState(nullptr), 0ULL, "InvokeResetState");
+    childVerify.VerifyEq(KB::InvokeSetStateVersion(0U, 0), 0ULL, "InvokeSetStateVersion");
+    childVerify.VerifyEq(KB::InvokeSaveStateRootFolderPath(0U, 0U), 0ULL, "InvokeSaveStateRootFolderPath");
+    childVerify.VerifyEq(KB::InvokeSetRoamingLastObservedChangeTime(nullptr, 0U), 0ULL, "InvokeSetRoamingLastObservedChangeTime");
+    childVerify.VerifyEq(KB::InvokeOverrideRoamingDataModificationTimesInRange(0U, 0U, 0U, &depPtr), 0ULL, "InvokeOverrideRoamingDataModificationTimesInRange");
+    childVerify.VerifyNull(KB::InvokeOpenStateAtom(nullptr, nullptr), "InvokeOpenStateAtom");
+    childVerify.VerifyEq(KB::InvokeCommitStateAtom(0U, 0U, 0U), 0ULL, "InvokeCommitStateAtom");
+    childVerify.VerifyEq(KB::InvokeDeleteStateAtomValue(nullptr, 0U), 0ULL, "InvokeDeleteStateAtomValue");
+    childVerify.VerifyEq(KB::InvokeEnumerateStateAtomValues(0U, 0U, 0U), 0ULL, "InvokeEnumerateStateAtomValues");
+    childVerify.VerifyEq(KB::InvokeReadStateAtomValue(0U, 0U, 0U, 0U, 0), 0ULL, "InvokeReadStateAtomValue");
+    childVerify.VerifyEq(KB::InvokeWriteStateAtomValue(nullptr, nullptr, 0, nullptr, 0U), 0ULL, "InvokeWriteStateAtomValue");
+    childVerify.VerifyNull(KB::InvokeCreateStateContainer(0U, 0, 0U, 0), "InvokeCreateStateContainer");
+    childVerify.VerifyEq(KB::InvokeCreateStateSubcontainer(0U, nullptr, 0), 0ULL, "InvokeCreateStateSubcontainer");
+    childVerify.VerifyEq(KB::InvokeCloseStateContainer(nullptr), 0ULL, "InvokeCloseStateContainer");
+    childVerify.VerifyEq(KB::InvokeDeleteStateContainer(nullptr, 0U), 0ULL, "InvokeDeleteStateContainer");
+    childVerify.VerifyEq(KB::InvokeDeleteStateContainerValue(0U, 0U), 0ULL, "InvokeDeleteStateContainerValue");
+    childVerify.VerifyEq(KB::InvokeDuplicateStateContainerHandle(nullptr), 0ULL, "InvokeDuplicateStateContainerHandle");
+    childVerify.VerifyEq(KB::InvokeReadStateContainerValue(0U, nullptr, 0U, 0U, 0U), 0ULL, "InvokeReadStateContainerValue");
+    childVerify.VerifyEq(KB::InvokeWriteStateContainerValue(nullptr, nullptr, 0, nullptr, 0U, 0U), 0ULL, "InvokeWriteStateContainerValue");
+    childVerify.VerifyNull(KB::InvokeCreateStateLock(nullptr), "InvokeCreateStateLock");
+    childVerify.VerifyEq(KB::InvokeAcquireStateLock(0U, 0, 0), 0ULL, "InvokeAcquireStateLock");
+    childVerify.VerifyEq(KB::InvokeReleaseStateLock(nullptr), 0ULL, "InvokeReleaseStateLock");
+    childVerify.VerifyEq(KB::InvokeRegisterStateLock(nullptr), 0ULL, "InvokeRegisterStateLock");
+    childVerify.VerifyEq(KB::InvokeUnregisterStateLock(nullptr, 0), 0ULL, "InvokeUnregisterStateLock");
+    childVerify.VerifyEq(KB::InvokeCloseStateLock(nullptr), 0ULL, "InvokeCloseStateLock");
+    childVerify.VerifyNull(KB::InvokeCreateStateChangeNotification(nullptr), "InvokeCreateStateChangeNotification");
+    childVerify.VerifyEq(KB::InvokeRegisterStateChangeNotification(nullptr, 0U), 0ULL, "InvokeRegisterStateChangeNotification");
+    childVerify.VerifyEq(KB::InvokeUnregisterStateChangeNotification(nullptr), 0ULL, "InvokeUnregisterStateChangeNotification");
+    childVerify.VerifyEq(KB::InvokePublishStateChangeNotification(nullptr), 0ULL, "InvokePublishStateChangeNotification");
+    childVerify.VerifyEq(KB::InvokeSubscribeStateChangeNotification(0U, 0U, 0U), 0ULL, "InvokeSubscribeStateChangeNotification");
+    childVerify.VerifyEq(KB::InvokeCloseStateChangeNotification(nullptr), 0ULL, "InvokeCloseStateChangeNotification");
+    childVerify.VerifyEq(KB::InvokeCloseStateAtom(nullptr), 0ULL, "InvokeCloseStateAtom");
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbStateLive()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     if (auto* hAtom = KB::InvokeCreateStateAtom().value_or(nullptr); hAtom != nullptr)
     {
-        static_cast<void>(KB::InvokeCloseStateAtom(hAtom));
+        childVerify.VerifyBoolTrue(KB::InvokeCloseStateAtom(hAtom), "InvokeCloseStateAtom");
     }
     if (auto* hSt = KB::InvokeOpenState().value_or(nullptr); hSt != nullptr)
     {
-        static_cast<void>(KB::InvokeCloseState(static_cast<std::uint16_t*>(hSt)));
+        childVerify.VerifyNonZeroOrLastError(KB::InvokeCloseState(static_cast<std::uint16_t*>(hSt)), "InvokeCloseState");
     }
-    return 0;
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbAppXDelay()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     std::uint16_t emptyU16[4]{ 0U };
     std::uint32_t pplOut = 0U;
     std::uint64_t appxSid = 0ULL;
     void* depPtr = nullptr;
     static_cast<void>(KB::InvokeSaveAlternatePackageRootPath(0U));
-    static_cast<void>(KB::InvokeRsopLoggingEnabledInternal());
+    childVerify.VerifyBoolTrue(KB::InvokeRsopLoggingEnabledInternal(), "InvokeRsopLoggingEnabledInternal");
     static_cast<void>(TriggerKbResolveDelaySeh());
-    static_cast<void>(KB::InvokeAppXCheckPplSupport(0U, &pplOut));
-    static_cast<void>(KB::InvokeAppXGetPackageSid(emptyU16, &appxSid));
+    childVerify.VerifyEq(KB::InvokeAppXCheckPplSupport(0U, &pplOut), 0ULL, "InvokeAppXCheckPplSupport");
+    childVerify.VerifyHrErr(KB::InvokeAppXGetPackageSid(emptyU16, &appxSid), "InvokeAppXGetPackageSid");
     std::array<std::uint64_t, 64> appxCtx{};
-    static_cast<void>(KB::InvokeAppXPostSuccessExtension(nullptr, std::bit_cast<std::uintptr_t>(appxCtx.data())));
-    static_cast<void>(KB::InvokeAppXPreCreationExtension(nullptr, emptyU16, nullptr, 0U, 0, &depPtr, &appxSid));
+    childVerify.VerifyEq(KB::InvokeAppXPostSuccessExtension(nullptr, std::bit_cast<std::uintptr_t>(appxCtx.data())), 0ULL, "InvokeAppXPostSuccessExtension");
+    childVerify.VerifyHrErr(KB::InvokeAppXPreCreationExtension(nullptr, emptyU16, nullptr, 0U, 0, &depPtr, &appxSid), "InvokeAppXPreCreationExtension");
     if (void* appxHeapCtx = ::HeapAlloc(::GetProcessHeap(), HEAP_ZERO_MEMORY, 4096U); appxHeapCtx != nullptr)
     {
         static_cast<void>(KB::InvokeAppXReleaseAppXContext(appxHeapCtx));
     }
-    return 0;
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbNlsInternal()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     std::array<wchar_t, 256> sBufW{};
     std::uint32_t lsrOut = 0U;
-    static_cast<void>(KB::InvokeLoadStringByReference(0U, nullptr, L"@{kernel32.dll?0}", sBufW.data(), 32U, nullptr, &lsrOut));
-    static_cast<void>(KB::InvokeInternal_EnumCalendarInfo(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, ENUM_ALL_CALENDARS, CAL_SCALNAME, 0, 0, 0, 0));
-    static_cast<void>(KB::InvokeInternal_EnumDateFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0, 0));
-    static_cast<void>(KB::InvokeInternal_EnumLanguageGroupLocales(std::bit_cast<void*>(&KbCallbacks::EnumLangGrpLocW), LGRPID_WESTERN_EUROPE, 0U, nullptr, 1));
-    static_cast<void>(KB::InvokeInternal_EnumSystemCodePages(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), CP_INSTALLED, 1));
-    static_cast<void>(KB::InvokeInternal_EnumSystemLanguageGroups(std::bit_cast<void*>(&KbCallbacks::EnumSysLangGrpCb), LGRPID_INSTALLED, nullptr, 1));
-    static_cast<void>(KB::InvokeInternal_EnumSystemLocales(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), LCID_INSTALLED, 1, 0, 0, nullptr));
-    static_cast<void>(KB::InvokeInternal_EnumTimeFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0));
-    static_cast<void>(KB::InvokeInternal_EnumUILanguages(std::bit_cast<void*>(&KbCallbacks::EnumUiLangCb), 0U, nullptr, 0));
-    static_cast<void>(KB::InvokeInternalLcidToName(0x0409U, 0U));
+    childVerify.VerifyEq(KB::InvokeLoadStringByReference(0U, nullptr, L"@{kernel32.dll?0}", sBufW.data(), 32U, nullptr, &lsrOut), 0ULL, "InvokeLoadStringByReference");
+    childVerify.VerifyEq(KB::InvokeInternal_EnumCalendarInfo(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, ENUM_ALL_CALENDARS, CAL_SCALNAME, 0, 0, 0, 0), 0ULL, "InvokeInternal_EnumCalendarInfo");
+    childVerify.VerifyEq(KB::InvokeInternal_EnumDateFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0, 0), 0ULL, "InvokeInternal_EnumDateFormats");
+    childVerify.VerifyBoolTrue(KB::InvokeInternal_EnumLanguageGroupLocales(std::bit_cast<void*>(&KbCallbacks::EnumLangGrpLocW), LGRPID_WESTERN_EUROPE, 0U, nullptr, 1), "InvokeInternal_EnumLanguageGroupLocales");
+    childVerify.VerifyBoolTrue(KB::InvokeInternal_EnumSystemCodePages(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), CP_INSTALLED, 1), "InvokeInternal_EnumSystemCodePages");
+    childVerify.VerifyBoolTrue(KB::InvokeInternal_EnumSystemLanguageGroups(std::bit_cast<void*>(&KbCallbacks::EnumSysLangGrpCb), LGRPID_INSTALLED, nullptr, 1), "InvokeInternal_EnumSystemLanguageGroups");
+    childVerify.VerifyBoolTrue(KB::InvokeInternal_EnumSystemLocales(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), LCID_INSTALLED, 1, 0, 0, nullptr), "InvokeInternal_EnumSystemLocales");
+    childVerify.VerifyEq(KB::InvokeInternal_EnumTimeFormats(std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), nullptr, 0U, 0, 0, 0), 0ULL, "InvokeInternal_EnumTimeFormats");
+    childVerify.VerifyBoolTrue(KB::InvokeInternal_EnumUILanguages(std::bit_cast<void*>(&KbCallbacks::EnumUiLangCb), 0U, nullptr, 0), "InvokeInternal_EnumUILanguages");
+    childVerify.VerifyNe(KB::InvokeInternalLcidToName(0x0409U, 0U), 0ULL, "InvokeInternalLcidToName");
     std::uint32_t nlsLoc = 0x0409U;
     std::uint32_t* pLocNode = KB::InvokeNlsValidateLocale(&nlsLoc, 0).value_or(nullptr);
     wchar_t emptyNlsW[] = L"";
-    static_cast<void>(KB::InvokeNlsDispatchAnsiEnumProc(0x0409U, std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), 0U, emptyNlsW, emptyNlsW, 0U, 0U, nullptr, 0));
-    static_cast<void>(KB::InvokeGetEraNameCountedString(4U /*CAL_TAIWAN*/, 0U, 0, 0U));
+    childVerify.VerifyEq(KB::InvokeNlsDispatchAnsiEnumProc(0x0409U, std::bit_cast<void*>(&KbCallbacks::EnumGenericCb), 0U, emptyNlsW, emptyNlsW, 0U, 0U, nullptr, 0), 0ULL, "InvokeNlsDispatchAnsiEnumProc");
+    childVerify.VerifyNe(KB::InvokeGetEraNameCountedString(4U /*CAL_TAIWAN*/, 0U, 0, 0U), 0ULL, "InvokeGetEraNameCountedString");
     std::array<wchar_t, 8> calBase{ L'C', L'B', L'N', L'T', L'\0' };
     std::array<std::uint32_t, 2> calOff{ 0U, 0U };
-    static_cast<void>(KB::InvokeGetPtrCalData(1U, std::bit_cast<std::uintptr_t>(calBase.data()), std::bit_cast<std::uintptr_t>(calOff.data()), 1U));
-    static_cast<void>(KB::InvokeSpecialMBToWC(0U, 0U, 0U, 0U, 0U, 0U));
-    static_cast<void>(KB::InvokeGetEightBitStringToUnicodeSizeRoutine());
-    static_cast<void>(KB::InvokeGetEightBitStringToUnicodeStringRoutine());
-    static_cast<void>(KB::InvokeGetUnicodeStringToEightBitSizeRoutine());
-    static_cast<void>(KB::InvokeGetUnicodeStringToEightBitStringRoutine());
-    static_cast<void>(KB::InvokeGetAdjustObjectAttributesForPrivateNamespaceRoutine());
-    if (pLocNode != nullptr) static_cast<void>(KB::InvokeGetFallbackDisplayName(pLocNode));
+    childVerify.VerifyNe(KB::InvokeGetPtrCalData(1U, std::bit_cast<std::uintptr_t>(calBase.data()), std::bit_cast<std::uintptr_t>(calOff.data()), 1U), 0ULL, "InvokeGetPtrCalData");
+    childVerify.VerifyEq(KB::InvokeSpecialMBToWC(0U, 0U, 0U, 0U, 0U, 0U), 0ULL, "InvokeSpecialMBToWC");
+    childVerify.VerifyNe(KB::InvokeGetEightBitStringToUnicodeSizeRoutine(), 0ULL, "InvokeGetEightBitStringToUnicodeSizeRoutine");
+    childVerify.VerifyNe(KB::InvokeGetEightBitStringToUnicodeStringRoutine(), 0ULL, "InvokeGetEightBitStringToUnicodeStringRoutine");
+    childVerify.VerifyNe(KB::InvokeGetUnicodeStringToEightBitSizeRoutine(), 0ULL, "InvokeGetUnicodeStringToEightBitSizeRoutine");
+    childVerify.VerifyNe(KB::InvokeGetUnicodeStringToEightBitStringRoutine(), 0ULL, "InvokeGetUnicodeStringToEightBitStringRoutine");
+    childVerify.VerifyNe(KB::InvokeGetAdjustObjectAttributesForPrivateNamespaceRoutine(), 0ULL, "InvokeGetAdjustObjectAttributesForPrivateNamespaceRoutine");
+    if (pLocNode != nullptr) childVerify.VerifyNe(KB::InvokeGetFallbackDisplayName(pLocNode), 0ULL, "InvokeGetFallbackDisplayName");
     std::array<std::uint64_t, 4> emptyDllMap{};
-    static_cast<void>(KB::InvokeDelayLoadFailureHookLookup("cbnt_none.dll", "NoFn", emptyDllMap.data()));
+    childVerify.VerifyNull(KB::InvokeDelayLoadFailureHookLookup("cbnt_none.dll", "NoFn", emptyDllMap.data()), "InvokeDelayLoadFailureHookLookup");
     static_cast<void>(TriggerKbDelayLoadHookSeh());
-    return 0;
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbPcwPsm()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     HANDLE hSelf = ::GetCurrentProcess();
     std::array<char, 1024> sBufA{};
@@ -592,8 +599,8 @@ int ChildWave5KbPcwPsm()
     HANDLE hPerf = nullptr;
     if (KB::InvokePerfStartProvider(&perfGuid, std::bit_cast<void*>(&KbCallbacks::PerfControlCb), &hPerf).value_or(1U) == ERROR_SUCCESS && hPerf != nullptr)
     {
-        static_cast<void>(KB::InvokePerfCreateInstance(hPerf, &perfGuid, L"CbntInst", 1U));
-        static_cast<void>(KB::InvokePerfStopProvider(hPerf));
+        childVerify.VerifyNull(KB::InvokePerfCreateInstance(hPerf, &perfGuid, L"CbntInst", 1U), "InvokePerfCreateInstance");
+        childVerify.VerifyEq(KB::InvokePerfStopProvider(hPerf), 0ULL, "InvokePerfStopProvider");
     }
     HANDLE hPerfEx = nullptr;
     struct LocalPerfProviderCtx
@@ -608,22 +615,22 @@ int ChildWave5KbPcwPsm()
     LocalPerfProviderCtx perfCtx{ sizeof(LocalPerfProviderCtx), 0U, std::bit_cast<void*>(&KbCallbacks::PerfControlCb), nullptr, nullptr, nullptr };
     if (KB::InvokePerfStartProviderEx(&perfGuid, &perfCtx, &hPerfEx).value_or(1U) == ERROR_SUCCESS && hPerfEx != nullptr)
     {
-        static_cast<void>(KB::InvokePerfStopProvider(hPerfEx));
+        childVerify.VerifyEq(KB::InvokePerfStopProvider(hPerfEx), 0ULL, "InvokePerfStopProvider");
     }
 
     TRACE_GUID_REGISTRATION tgr{ &perfGuid, nullptr };
     std::uint64_t etwReg = 0ULL;
     if (KB::InvokeRegisterTraceGuidsW(std::bit_cast<void*>(&KbCallbacks::EtwControlCb), nullptr, &perfGuid, 1U, &tgr, nullptr, nullptr, &etwReg).value_or(1U) == ERROR_SUCCESS && etwReg != 0ULL)
     {
-        static_cast<void>(KB::InvokeEventSetInformation(etwReg, 2U /*EventProviderSetTraits*/, nullptr, 0U));
-        static_cast<void>(KB::InvokeUnregisterTraceGuids(etwReg));
+        childVerify.VerifyWin32Err(KB::InvokeEventSetInformation(etwReg, 2U /*EventProviderSetTraits*/, nullptr, 0U), "InvokeEventSetInformation");
+        childVerify.VerifyEq(KB::InvokeUnregisterTraceGuids(etwReg), 0ULL, "InvokeUnregisterTraceGuids");
     }
     EVENT_TRACE_HEADER eth{};
     eth.Size = sizeof(eth);
-    static_cast<void>(KB::InvokeTraceEvent(0ULL, &eth));
+    childVerify.VerifyNe(KB::InvokeTraceEvent(0ULL, &eth), 0ULL, "InvokeTraceEvent");
     void* emptyKbVa[2]{ nullptr, nullptr };
-    static_cast<void>(KB::InvokeTraceMessage(0ULL, 0U, &perfGuid, 1U));
-    static_cast<void>(KB::InvokeTraceMessageVa(0ULL, 0U, &perfGuid, 1U, emptyKbVa));
+    childVerify.VerifyNe(KB::InvokeTraceMessage(0ULL, 0U, &perfGuid, 1U), 0ULL, "InvokeTraceMessage");
+    childVerify.VerifyNe(KB::InvokeTraceMessageVa(0ULL, 0U, &perfGuid, 1U, emptyKbVa), 0ULL, "InvokeTraceMessageVa");
 
     struct LocalPcwUstr { std::uint16_t len; std::uint16_t maxLen; wchar_t* buf; };
     wchar_t pcwCsW[] = L"CbntPcw";
@@ -632,97 +639,98 @@ int ChildWave5KbPcwPsm()
     std::uint64_t pcwQ = 0ULL;
     std::array<std::uint8_t, 256> pcwBuf{};
     HANDLE hPcwQ = nullptr;
-    static_cast<void>(KB::InvokePcwCreateQuery(&hPcwQ, 0U));
-    static_cast<void>(KB::InvokePcwAddQueryItem(hPcwQ, nullptr, 0U, &pcwUs, &pcwUs, 0U, 0ULL, &pcwOut));
-    static_cast<void>(KB::InvokePcwRemoveQueryItem(std::bit_cast<std::uintptr_t>(hPcwQ), 0U));
-    static_cast<void>(KB::InvokePcwSetQueryItemUserData(std::bit_cast<std::uintptr_t>(hPcwQ), 0U, 0U));
-    static_cast<void>(KB::InvokePcwCollectData(std::bit_cast<std::uintptr_t>(hPcwQ), pcwBuf.data(), 64U, &pcwOut));
+    childVerify.VerifyEq(KB::InvokePcwCreateQuery(&hPcwQ, 0U), 0ULL, "InvokePcwCreateQuery");
+    childVerify.VerifyHrErr(KB::InvokePcwAddQueryItem(hPcwQ, nullptr, 0U, &pcwUs, &pcwUs, 0U, 0ULL, &pcwOut), "InvokePcwAddQueryItem");
+    childVerify.VerifyHrErr(KB::InvokePcwRemoveQueryItem(std::bit_cast<std::uintptr_t>(hPcwQ), 0U), "InvokePcwRemoveQueryItem");
+    childVerify.VerifyHrErr(KB::InvokePcwSetQueryItemUserData(std::bit_cast<std::uintptr_t>(hPcwQ), 0U, 0U), "InvokePcwSetQueryItemUserData");
+    childVerify.VerifyEq(KB::InvokePcwCollectData(std::bit_cast<std::uintptr_t>(hPcwQ), pcwBuf.data(), 64U, &pcwOut), 0ULL, "InvokePcwCollectData");
     if (hPcwQ != nullptr) ::CloseHandle(hPcwQ);
-    static_cast<void>(KB::InvokePcwEnumerateInstances(0U, std::bit_cast<std::uintptr_t>(&pcwUs), std::bit_cast<std::uintptr_t>(&pcwUs), pcwBuf.data(), 64U, &pcwOut));
+    childVerify.VerifyEq(KB::InvokePcwEnumerateInstances(0U, std::bit_cast<std::uintptr_t>(&pcwUs), std::bit_cast<std::uintptr_t>(&pcwUs), pcwBuf.data(), 64U, &pcwOut), 0ULL, "InvokePcwEnumerateInstances");
     HANDLE hPcwN = nullptr;
-    static_cast<void>(KB::InvokePcwCreateNotifier(&hPcwN, std::bit_cast<std::uintptr_t>(&pcwUs)));
-    static_cast<void>(KB::InvokePcwIsNotifierAlive(pcwBuf.data(), 0U, &pcwQ));
-    static_cast<void>(KB::InvokePcwReadNotificationData(0U, pcwBuf.data(), 64U, &pcwOut));
-    static_cast<void>(KB::InvokePcwSendNotification(0U, 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut));
-    static_cast<void>(KB::InvokePcwSendStatelessNotification(std::bit_cast<std::int16_t*>(&pcwUs), 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut));
+    childVerify.VerifyEq(KB::InvokePcwCreateNotifier(&hPcwN, std::bit_cast<std::uintptr_t>(&pcwUs)), 0ULL, "InvokePcwCreateNotifier");
+    childVerify.VerifyHrErr(KB::InvokePcwIsNotifierAlive(pcwBuf.data(), 0U, &pcwQ), "InvokePcwIsNotifierAlive");
+    childVerify.VerifyHrErr(KB::InvokePcwReadNotificationData(0U, pcwBuf.data(), 64U, &pcwOut), "InvokePcwReadNotificationData");
+    childVerify.VerifyHrErr(KB::InvokePcwSendNotification(0U, 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut), "InvokePcwSendNotification");
+    childVerify.VerifyEq(KB::InvokePcwSendStatelessNotification(std::bit_cast<std::int16_t*>(&pcwUs), 0, &pcwQ, 0U, 0, pcwBuf.data(), 64U, &pcwOut), 0ULL, "InvokePcwSendStatelessNotification");
     if (hPcwN != nullptr) ::CloseHandle(hPcwN);
     HANDLE hPcwCs = nullptr;
-    static_cast<void>(KB::InvokePcwRegisterCounterSet(&hPcwCs, &pcwUs, nullptr));
-    static_cast<void>(KB::InvokePcwDisconnectCounterSet(hPcwCs, 0U));
+    childVerify.VerifyHrErr(KB::InvokePcwRegisterCounterSet(&hPcwCs, &pcwUs, nullptr), "InvokePcwRegisterCounterSet");
+    childVerify.VerifyHrErr(KB::InvokePcwDisconnectCounterSet(hPcwCs, 0U), "InvokePcwDisconnectCounterSet");
     if (hPcwCs != nullptr) ::CloseHandle(hPcwCs);
-    static_cast<void>(KB::InvokePcwQueryCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, pcwBuf.data(), 64U, &pcwOut));
-    static_cast<void>(KB::InvokePcwSetCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, 0U));
-    static_cast<void>(KB::InvokePcwClearCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs)));
+    childVerify.VerifyHrErr(KB::InvokePcwQueryCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, pcwBuf.data(), 64U, &pcwOut), "InvokePcwQueryCounterSetSecurity");
+    childVerify.VerifyHrErr(KB::InvokePcwSetCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs), 0, 0U), "InvokePcwSetCounterSetSecurity");
+    childVerify.VerifyHrErr(KB::InvokePcwClearCounterSetSecurity(std::bit_cast<std::int16_t*>(&pcwUs)), "InvokePcwClearCounterSetSecurity");
 
     std::array<wchar_t, 512> psmKey{};
     std::uint32_t psmLen = 256U;
     std::uint64_t psmQ = 0ULL;
     const wchar_t* psmPkg = L"CbntPkg_1.0.0.0_x64__8wekyb3d8bbwe";
     const wchar_t* psmApp = L"App";
-    static_cast<void>(KB::InvokePsmCreateKey(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), psmKey.data(), &psmLen));
-    static_cast<void>(KB::InvokePsmCreateKeyWithDynamicId(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), &perfGuid, psmKey.data(), &psmLen));
-    static_cast<void>(KB::InvokePsmIsValidKey(psmKey.data()));
-    static_cast<void>(KB::InvokePsmIsDynamicKey(psmKey.data()));
-    static_cast<void>(KB::InvokePsmIsChildKey(psmKey.data(), psmKey.data()));
-    static_cast<void>(KB::InvokePsmEqualApplication(psmKey.data(), psmKey.data()));
-    static_cast<void>(KB::InvokePsmEqualPackage(psmKey.data(), psmKey.data()));
+    childVerify.VerifyEq(KB::InvokePsmCreateKey(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), psmKey.data(), &psmLen), 0ULL, "InvokePsmCreateKey");
+    childVerify.VerifyHrErr(KB::InvokePsmCreateKeyWithDynamicId(std::bit_cast<std::uintptr_t>(psmPkg), std::bit_cast<std::uintptr_t>(psmApp), &perfGuid, psmKey.data(), &psmLen), "InvokePsmCreateKeyWithDynamicId");
+    childVerify.VerifyBoolTrue(KB::InvokePsmIsValidKey(psmKey.data()), "InvokePsmIsValidKey");
+    childVerify.VerifyEq(KB::InvokePsmIsDynamicKey(psmKey.data()), 0ULL, "InvokePsmIsDynamicKey");
+    childVerify.VerifyEq(KB::InvokePsmIsChildKey(psmKey.data(), psmKey.data()), 0ULL, "InvokePsmIsChildKey");
+    childVerify.VerifyBoolTrue(KB::InvokePsmEqualApplication(psmKey.data(), psmKey.data()), "InvokePsmEqualApplication");
+    childVerify.VerifyBoolTrue(KB::InvokePsmEqualPackage(psmKey.data(), psmKey.data()), "InvokePsmEqualPackage");
     std::uint32_t psmOutLen = 256U;
-    static_cast<void>(KB::InvokePsmGetApplicationNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen));
+    childVerify.VerifyEq(KB::InvokePsmGetApplicationNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen), 0ULL, "InvokePsmGetApplicationNameFromKey");
     psmOutLen = 256U;
-    static_cast<void>(KB::InvokePsmGetPackageFullNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen));
+    childVerify.VerifyEq(KB::InvokePsmGetPackageFullNameFromKey(psmKey.data(), sBufA.data(), &psmOutLen), 0ULL, "InvokePsmGetPackageFullNameFromKey");
     psmOutLen = 256U;
-    static_cast<void>(KB::InvokePsmGetAumidFromKey(psmKey.data(), &psmOutLen, sBufW.data()));
+    childVerify.VerifyEq(KB::InvokePsmGetAumidFromKey(psmKey.data(), &psmOutLen, sBufW.data()), 0ULL, "InvokePsmGetAumidFromKey");
     GUID dynOut{};
-    static_cast<void>(KB::InvokePsmGetDynamicIdFromKey(psmKey.data(), &dynOut));
+    childVerify.VerifyHrErr(KB::InvokePsmGetDynamicIdFromKey(psmKey.data(), &dynOut), "InvokePsmGetDynamicIdFromKey");
     psmOutLen = 256U;
-    static_cast<void>(KB::InvokePsmGetKeyFromProcess(hSelf, psmKey.data(), &psmOutLen, &psmQ));
-    return 0;
+    childVerify.VerifyHrErr(KB::InvokePsmGetKeyFromProcess(hSelf, psmKey.data(), &psmOutLen, &psmQ), "InvokePsmGetKeyFromProcess");
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbPkgExt()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     HANDLE hSelf = ::GetCurrentProcess();
     std::array<char, 1024> sBufA{};
     std::array<wchar_t, 1024> sBufW{};
     std::uint32_t amLen = MAX_PATH;
-    static_cast<void>(KB::InvokeGetApplicationUserModelId(hSelf, &amLen, sBufW.data()));
+    childVerify.VerifyNe(KB::InvokeGetApplicationUserModelId(hSelf, &amLen, sBufW.data()), 0ULL, "InvokeGetApplicationUserModelId");
     amLen = MAX_PATH;
-    static_cast<void>(KB::InvokeGetPackageFamilyName(hSelf, &amLen, sBufW.data()));
+    childVerify.VerifyNe(KB::InvokeGetPackageFamilyName(hSelf, &amLen, sBufW.data()), 0ULL, "InvokeGetPackageFamilyName");
     amLen = MAX_PATH;
-    static_cast<void>(KB::InvokeGetPackageFullName(hSelf, &amLen, sBufW.data()));
+    childVerify.VerifyNe(KB::InvokeGetPackageFullName(hSelf, &amLen, sBufW.data()), 0ULL, "InvokeGetPackageFullName");
     amLen = 0U;
-    static_cast<void>(KB::InvokeGetPackageId(hSelf, &amLen, nullptr));
+    childVerify.VerifyNe(KB::InvokeGetPackageId(hSelf, &amLen, nullptr), 0ULL, "InvokeGetPackageId");
     std::uint16_t emptyU16[4]{ 0U };
-    static_cast<void>(KB::InvokeGetPackageFamilyNameFromFilePath(emptyU16, 0U, emptyU16));
+    childVerify.VerifyHrErr(KB::InvokeGetPackageFamilyNameFromFilePath(emptyU16, 0U, emptyU16), "InvokeGetPackageFamilyNameFromFilePath");
     amLen = MAX_PATH;
-    static_cast<void>(KB::InvokePublisherFromPackageFullName(emptyU16, &amLen, sBufA.data()));
-    static_cast<void>(KB::InvokeApplicationUserModelIdFromProductId(0U, 0U, 0U));
-    static_cast<void>(KB::InvokePackageFullNameFromProductId(0U, 0U, 0U, 0U, 0U));
-    static_cast<void>(KB::InvokePackageIdFromProductId(0U, 0U, 0U, 0U, 0U, 0U));
-    static_cast<void>(KB::InvokePackageRelativeApplicationIdFromProductId(0U, 0U, 0U));
-    static_cast<void>(KB::InvokeProductIdFromPackageFamilyName(0U, 0U));
+    childVerify.VerifyHrErr(KB::InvokePublisherFromPackageFullName(emptyU16, &amLen, sBufA.data()), "InvokePublisherFromPackageFullName");
+    childVerify.VerifyNe(KB::InvokeApplicationUserModelIdFromProductId(0U, 0U, 0U), 0ULL, "InvokeApplicationUserModelIdFromProductId");
+    childVerify.VerifyNe(KB::InvokePackageFullNameFromProductId(0U, 0U, 0U, 0U, 0U), 0ULL, "InvokePackageFullNameFromProductId");
+    childVerify.VerifyNe(KB::InvokePackageIdFromProductId(0U, 0U, 0U, 0U, 0U, 0U), 0ULL, "InvokePackageIdFromProductId");
+    childVerify.VerifyNe(KB::InvokePackageRelativeApplicationIdFromProductId(0U, 0U, 0U), 0ULL, "InvokePackageRelativeApplicationIdFromProductId");
+    childVerify.VerifyNe(KB::InvokeProductIdFromPackageFamilyName(0U, 0U), 0ULL, "InvokeProductIdFromPackageFamilyName");
     std::int32_t qEn = 0;
-    static_cast<void>(KB::InvokeQuirkIsEnabledForPackage2(L"CbntNone", L"CbntQuirk", 0, 0ULL, &qEn));
-    static_cast<void>(KB::InvokeOpenPackageInfoByFullNameForMachine(nullptr, 0U, nullptr));
-    static_cast<void>(KB::InvokeOpenPackageInfoByFullNameForUser(nullptr, L"CbntNone", 0U, nullptr));
-    static_cast<void>(KB::InvokeClosePackageInfo(nullptr));
-    static_cast<void>(KB::InvokeAddDependencyToProcessPackageGraph(nullptr, emptyU16, 0, 0));
+    childVerify.VerifyEq(KB::InvokeQuirkIsEnabledForPackage2(L"CbntNone", L"CbntQuirk", 0, 0ULL, &qEn), 0ULL, "InvokeQuirkIsEnabledForPackage2");
+    childVerify.VerifyWin32Err(KB::InvokeOpenPackageInfoByFullNameForMachine(nullptr, 0U, nullptr), "InvokeOpenPackageInfoByFullNameForMachine");
+    childVerify.VerifyWin32Err(KB::InvokeOpenPackageInfoByFullNameForUser(nullptr, L"CbntNone", 0U, nullptr), "InvokeOpenPackageInfoByFullNameForUser");
+    childVerify.VerifyWin32Err(KB::InvokeClosePackageInfo(nullptr), "InvokeClosePackageInfo");
+    childVerify.VerifyHrErr(KB::InvokeAddDependencyToProcessPackageGraph(nullptr, emptyU16, 0, 0), "InvokeAddDependencyToProcessPackageGraph");
     std::uint64_t depQ = 0ULL;
     void* depPtr = nullptr;
-    static_cast<void>(KB::InvokeAddPackageDependency(nullptr, 0, 0, &depQ, nullptr));
-    static_cast<void>(KB::InvokeAddPackageDependency2(nullptr, 0, 0U, &depQ, nullptr));
-    static_cast<void>(KB::InvokeAddPackageNameAliasesByPackageDependency(nullptr, 0U, &depPtr));
-    static_cast<void>(KB::InvokeAddPackageNameAliasesByPackageFullName(nullptr, 0U, &depPtr));
-    static_cast<void>(KB::InvokeDeletePackageDependency(L"CbntNoneDep"));
-    static_cast<void>(KB::InvokeRemovePackageDependency(nullptr));
-    static_cast<void>(KB::InvokeGetPackageDependencyInformation(L"CbntNoneDep", nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr));
+    childVerify.VerifyHrErr(KB::InvokeAddPackageDependency(nullptr, 0, 0, &depQ, nullptr), "InvokeAddPackageDependency");
+    childVerify.VerifyHrErr(KB::InvokeAddPackageDependency2(nullptr, 0, 0U, &depQ, nullptr), "InvokeAddPackageDependency2");
+    childVerify.VerifyHrErr(KB::InvokeAddPackageNameAliasesByPackageDependency(nullptr, 0U, &depPtr), "InvokeAddPackageNameAliasesByPackageDependency");
+    childVerify.VerifyHrErr(KB::InvokeAddPackageNameAliasesByPackageFullName(nullptr, 0U, &depPtr), "InvokeAddPackageNameAliasesByPackageFullName");
+    childVerify.VerifyEq(KB::InvokeDeletePackageDependency(L"CbntNoneDep"), 0ULL, "InvokeDeletePackageDependency");
+    childVerify.VerifyHrErr(KB::InvokeRemovePackageDependency(nullptr), "InvokeRemovePackageDependency");
+    childVerify.VerifyHrErr(KB::InvokeGetPackageDependencyInformation(L"CbntNoneDep", nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeGetPackageDependencyInformation");
     wchar_t* depIdOut = nullptr;
-    static_cast<void>(KB::InvokeTryCreatePackageDependency(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, &depIdOut));
-    static_cast<void>(KB::InvokeTryCreatePackageDependency2(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, nullptr, &depIdOut));
-    static_cast<void>(KB::InvokeRemovePackageStatus(nullptr));
-    static_cast<void>(KB::InvokeRemovePackageStatusForUser(0U, nullptr));
-    static_cast<void>(KB::InvokeUpdatePackageStatusForUser(0U, nullptr, 0U, nullptr));
+    childVerify.VerifyHrErr(KB::InvokeTryCreatePackageDependency(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, &depIdOut), "InvokeTryCreatePackageDependency");
+    childVerify.VerifyHrErr(KB::InvokeTryCreatePackageDependency2(nullptr, L"CbntNoneFam", 0ULL, 0U, 0U, nullptr, 0U, nullptr, &depIdOut), "InvokeTryCreatePackageDependency2");
+    childVerify.VerifyNe(KB::InvokeRemovePackageStatus(nullptr), 0ULL, "InvokeRemovePackageStatus");
+    childVerify.VerifyNe(KB::InvokeRemovePackageStatusForUser(0U, nullptr), 0ULL, "InvokeRemovePackageStatusForUser");
+    childVerify.VerifyNe(KB::InvokeUpdatePackageStatusForUser(0U, nullptr, 0U, nullptr), 0ULL, "InvokeUpdatePackageStatusForUser");
     static_cast<void>(KB::InvokeReleasePackagedDataForFile(nullptr));
 
     void* acSid = nullptr;
@@ -730,122 +738,124 @@ int ChildWave5KbPkgExt()
     if (KB::InvokeAppContainerDeriveSidFromMoniker(std::bit_cast<const char*>(acMoniker), &acSid).value_or(E_FAIL) == S_OK && acSid != nullptr)
     {
         std::uint64_t acOut = 0ULL;
-        static_cast<void>(KB::InvokeAppContainerLookupMoniker(acSid, &acOut));
-        static_cast<void>(KB::InvokeAppContainerLookupDisplayNameMrtReference(acSid, &acOut));
+        childVerify.VerifyHrErr(KB::InvokeAppContainerLookupMoniker(acSid, &acOut), "InvokeAppContainerLookupMoniker");
+        childVerify.VerifyHrErr(KB::InvokeAppContainerLookupDisplayNameMrtReference(acSid, &acOut), "InvokeAppContainerLookupDisplayNameMrtReference");
         ::FreeSid(acSid);
     }
-    static_cast<void>(KB::InvokeAppContainerRegisterSid(nullptr, nullptr, nullptr));
-    static_cast<void>(KB::InvokeAppContainerUnregisterSid(nullptr));
+    childVerify.VerifyHrErr(KB::InvokeAppContainerRegisterSid(nullptr, nullptr, nullptr), "InvokeAppContainerRegisterSid");
+    childVerify.VerifyHrErr(KB::InvokeAppContainerUnregisterSid(nullptr), "InvokeAppContainerUnregisterSid");
     HANDLE acTok = nullptr;
     SECURITY_CAPABILITIES secCap{};
-    static_cast<void>(KB::InvokeCreateAppContainerToken(nullptr, std::bit_cast<std::uintptr_t>(&secCap), &acTok));
+    childVerify.VerifyEq(KB::InvokeCreateAppContainerToken(nullptr, std::bit_cast<std::uintptr_t>(&secCap), &acTok), 0ULL, "InvokeCreateAppContainerToken");
     if (acTok != nullptr) ::CloseHandle(acTok);
     std::uint32_t pplOut = 0U;
-    static_cast<void>(KB::InvokeAddExtensionProgId(nullptr, nullptr, nullptr, nullptr));
-    static_cast<void>(KB::InvokeRemoveExtensionProgIds(nullptr));
-    static_cast<void>(KB::InvokeEnumerateExtensionNames(0U, nullptr, nullptr, nullptr, 0U, nullptr));
-    static_cast<void>(KB::InvokeGetExtensionProperty2(nullptr, nullptr, nullptr, nullptr, nullptr, 0, nullptr, &pplOut));
-    static_cast<void>(KB::InvokeSetExtensionProperty(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr));
-    static_cast<void>(KB::InvokeSetProtocolProperty(nullptr, nullptr, nullptr, nullptr, nullptr));
-    return 0;
+    childVerify.VerifyHrErr(KB::InvokeAddExtensionProgId(nullptr, nullptr, nullptr, nullptr), "InvokeAddExtensionProgId");
+    childVerify.VerifyHrErr(KB::InvokeRemoveExtensionProgIds(nullptr), "InvokeRemoveExtensionProgIds");
+    childVerify.VerifyHrErr(KB::InvokeEnumerateExtensionNames(0U, nullptr, nullptr, nullptr, 0U, nullptr), "InvokeEnumerateExtensionNames");
+    childVerify.VerifyHrErr(KB::InvokeGetExtensionProperty2(nullptr, nullptr, nullptr, nullptr, nullptr, 0, nullptr, &pplOut), "InvokeGetExtensionProperty2");
+    childVerify.VerifyHrErr(KB::InvokeSetExtensionProperty(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeSetExtensionProperty");
+    childVerify.VerifyHrErr(KB::InvokeSetProtocolProperty(nullptr, nullptr, nullptr, nullptr, nullptr), "InvokeSetProtocolProperty");
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbGpEdpDs()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     std::uint32_t pplOut = 0U;
     std::uint64_t appxSid = 0ULL;
-    static_cast<void>(KB::InvokeAreThereVisibleLogoffScriptsInternal(0U));
-    static_cast<void>(KB::InvokeAreThereVisibleShutdownScriptsInternal(0U));
-    static_cast<void>(KB::InvokeFreeGPOListInternalA(nullptr));
-    static_cast<void>(KB::InvokeFreeGPOListInternalW(nullptr));
-    static_cast<void>(KB::InvokeLeaveCriticalPolicySectionInternal(0U));
-    static_cast<void>(KB::InvokeRegisterGPNotificationInternal(0U, 0U));
-    static_cast<void>(KB::InvokeUnregisterGPNotificationInternal(0U));
-    static_cast<void>(KB::InvokeForceSyncFgPolicyInternal(nullptr));
-    static_cast<void>(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0));
-    static_cast<void>(KB::InvokeRefreshPolicyInternal(0U));
-    static_cast<void>(KB::InvokeRefreshPolicyExInternal(0U, 0U));
-    static_cast<void>(KB::InvokeWaitForMachinePolicyForegroundProcessingInternal());
-    static_cast<void>(KB::InvokeWaitForUserPolicyForegroundProcessingInternal());
+    childVerify.VerifyNe(KB::InvokeAreThereVisibleLogoffScriptsInternal(0U), 0ULL, "InvokeAreThereVisibleLogoffScriptsInternal");
+    childVerify.VerifyNe(KB::InvokeAreThereVisibleShutdownScriptsInternal(0U), 0ULL, "InvokeAreThereVisibleShutdownScriptsInternal");
+    childVerify.VerifyBoolTrue(KB::InvokeFreeGPOListInternalA(nullptr), "InvokeFreeGPOListInternalA");
+    childVerify.VerifyBoolTrue(KB::InvokeFreeGPOListInternalW(nullptr), "InvokeFreeGPOListInternalW");
+    childVerify.VerifyEq(KB::InvokeLeaveCriticalPolicySectionInternal(0U), 0ULL, "InvokeLeaveCriticalPolicySectionInternal");
+    childVerify.VerifyEq(KB::InvokeRegisterGPNotificationInternal(0U, 0U), 0ULL, "InvokeRegisterGPNotificationInternal");
+    childVerify.VerifyEq(KB::InvokeUnregisterGPNotificationInternal(0U), 0ULL, "InvokeUnregisterGPNotificationInternal");
+    childVerify.VerifyEq(KB::InvokeForceSyncFgPolicyInternal(nullptr), 0ULL, "InvokeForceSyncFgPolicyInternal");
+    childVerify.VerifyNe(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0), 0ULL, "InvokeGenerateGPNotificationInternal");
+    childVerify.VerifyBoolTrue(KB::InvokeRefreshPolicyInternal(0U), "InvokeRefreshPolicyInternal");
+    childVerify.VerifyBoolTrue(KB::InvokeRefreshPolicyExInternal(0U, 0U), "InvokeRefreshPolicyExInternal");
+    childVerify.VerifyEq(KB::InvokeWaitForMachinePolicyForegroundProcessingInternal(), 0ULL, "InvokeWaitForMachinePolicyForegroundProcessingInternal");
+    childVerify.VerifyEq(KB::InvokeWaitForUserPolicyForegroundProcessingInternal(), 0ULL, "InvokeWaitForUserPolicyForegroundProcessingInternal");
     if (const auto rCritPol = KB::InvokeEnterCriticalPolicySectionInternal(0U); rCritPol.has_value() && *rCritPol != 0)
     {
-        static_cast<void>(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)));
+        childVerify.VerifyNonZeroOrLastError(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)), "InvokeLeaveCriticalPolicySectionInternal");
     }
     std::uint64_t edpSub = 0ULL;
-    static_cast<void>(KB::InvokeSubscribeEdpEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &edpSub));
+    childVerify.VerifyEq(KB::InvokeSubscribeEdpEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &edpSub), 0ULL, "InvokeSubscribeEdpEnabledStateChange");
     if (edpSub != 0ULL)
     {
-        static_cast<void>(KB::InvokeUnsubscribeEdpEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(edpSub))));
+        childVerify.VerifyEq(KB::InvokeUnsubscribeEdpEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(edpSub))), 0ULL, "InvokeUnsubscribeEdpEnabledStateChange");
     }
     std::uint64_t wdagSub = 0ULL;
-    static_cast<void>(KB::InvokeSubscribeWdagEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &wdagSub));
+    childVerify.VerifyEq(KB::InvokeSubscribeWdagEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &wdagSub), 0ULL, "InvokeSubscribeWdagEnabledStateChange");
     if (wdagSub != 0ULL)
     {
-        static_cast<void>(KB::InvokeUnsubscribeWdagEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(wdagSub))));
+        childVerify.VerifyEq(KB::InvokeUnsubscribeWdagEnabledStateChange(std::bit_cast<std::uint64_t*>(static_cast<std::uintptr_t>(wdagSub))), 0ULL, "InvokeUnsubscribeWdagEnabledStateChange");
     }
     static_cast<void>(KB::InvokeDsFreeDomainControllerInfoW(1U, 0U, nullptr));
-    static_cast<void>(KB::InvokeDsReadNgcKeyW(0U, 0U, &pplOut, &appxSid));
-    static_cast<void>(KB::InvokeDsWriteNgcKeyW(0U, 0U, 0, 0U));
-    return 0;
+    childVerify.VerifyNe(KB::InvokeDsReadNgcKeyW(0U, 0U, &pplOut, &appxSid), 0ULL, "InvokeDsReadNgcKeyW");
+    childVerify.VerifyNe(KB::InvokeDsWriteNgcKeyW(0U, 0U, 0, 0U), 0ULL, "InvokeDsWriteNgcKeyW");
+    return childVerify.ExitCode();
 }
 
 int ChildWave5KbRestricted()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SYSTEMTIME st1{};
     ::GetSystemTime(&st1);
     Fix::ScopedRestrictedThreadToken restricted;
     if (!restricted.Active()) return 1;
-    static_cast<void>(KB::InvokeSetComputerNameA("CBNT_DENY"));
-    static_cast<void>(KB::InvokeSetComputerNameW(L"CBNT_DENY"));
-    static_cast<void>(KB::InvokeSetComputerNameExA(0U, "CBNT_DENY"));
-    static_cast<void>(KB::InvokeSetComputerNameExW(0U, L"CBNT_DENY"));
-    static_cast<void>(KB::InvokeSetComputerNameEx2W(0U, 0U, L"CBNT_DENY"));
-    static_cast<void>(KB::InvokeSetSystemTime(&st1));
-    static_cast<void>(KB::InvokeSetLocalTime(&st1));
-    static_cast<void>(KB::InvokeSetSystemTimeAdjustment(0U, TRUE));
-    static_cast<void>(KB::InvokeSetSystemTimeAdjustmentPrecise(0ULL, TRUE));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetComputerNameA("CBNT_DENY"), "InvokeSetComputerNameA");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetComputerNameW(L"CBNT_DENY"), "InvokeSetComputerNameW");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetComputerNameExA(0U, "CBNT_DENY"), "InvokeSetComputerNameExA");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetComputerNameExW(0U, L"CBNT_DENY"), "InvokeSetComputerNameExW");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetComputerNameEx2W(0U, 0U, L"CBNT_DENY"), "InvokeSetComputerNameEx2W");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetSystemTime(&st1), "InvokeSetSystemTime");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetLocalTime(&st1), "InvokeSetLocalTime");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetSystemTimeAdjustment(0U, TRUE), "InvokeSetSystemTimeAdjustment");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetSystemTimeAdjustmentPrecise(0ULL, TRUE), "InvokeSetSystemTimeAdjustmentPrecise");
     TIME_ZONE_INFORMATION liveTzi{};
     ::GetTimeZoneInformation(&liveTzi);
     DYNAMIC_TIME_ZONE_INFORMATION liveDtzi{};
     ::GetDynamicTimeZoneInformation(&liveDtzi);
-    static_cast<void>(KB::InvokeSetTimeZoneInformation(&liveTzi));
-    static_cast<void>(KB::InvokeSetDynamicTimeZoneInformation(&liveDtzi));
-    static_cast<void>(KB::InvokeSetClientDynamicTimeZoneInformation(&liveDtzi));
-    static_cast<void>(KB::InvokeSetClientTimeZoneInformation(std::bit_cast<std::int32_t*>(&liveTzi)));
-    static_cast<void>(KB::InvokeSetSystemFileCacheSize(0U, 0U, 0U));
-    static_cast<void>(KB::InvokeInstallELAMCertificateInfo(INVALID_HANDLE_VALUE));
-    static_cast<void>(KB::InvokeSetIsDeveloperModeEnabled(0));
-    static_cast<void>(KB::InvokeSetIsSideloadingEnabled(0));
-    static_cast<void>(KB::InvokeDeleteVolumeMountPointW(L"Z:\\cbnt_none\\"));
-    static_cast<void>(KB::InvokeNotifyMountMgr(L"Z:\\cbnt_none\\", L"Z:\\", 0));
-    static_cast<void>(KB::InvokeDefineDosDeviceW(0U, L"CbntDenyDev", L"\\??\\Z:\\cbnt_none"));
-    static_cast<void>(KB::InvokeSetCachedSigningLevel(nullptr, 0U, 0U, INVALID_HANDLE_VALUE));
-    static_cast<void>(KB::InvokeSetCalendarInfoW(LOCALE_USER_DEFAULT, 1U, 0xFFFFU, L""));
-    static_cast<void>(KB::InvokeSetLocaleInfoW(LOCALE_USER_DEFAULT, 0xFFFFU, L""));
-    static_cast<void>(KB::InvokeSetUserGeoID(-1));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetTimeZoneInformation(&liveTzi), "InvokeSetTimeZoneInformation");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetDynamicTimeZoneInformation(&liveDtzi), "InvokeSetDynamicTimeZoneInformation");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetClientDynamicTimeZoneInformation(&liveDtzi), "InvokeSetClientDynamicTimeZoneInformation");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetClientTimeZoneInformation(std::bit_cast<std::int32_t*>(&liveTzi)), "InvokeSetClientTimeZoneInformation");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetSystemFileCacheSize(0U, 0U, 0U), "InvokeSetSystemFileCacheSize");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeInstallELAMCertificateInfo(INVALID_HANDLE_VALUE), "InvokeInstallELAMCertificateInfo");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetIsDeveloperModeEnabled(0), "InvokeSetIsDeveloperModeEnabled");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetIsSideloadingEnabled(0), "InvokeSetIsSideloadingEnabled");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeDeleteVolumeMountPointW(L"Z:\\cbnt_none\\"), "InvokeDeleteVolumeMountPointW");
+    childVerify.VerifyBoolFlag(KB::InvokeNotifyMountMgr(L"Z:\\cbnt_none\\", L"Z:\\", 0), "InvokeNotifyMountMgr");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeDefineDosDeviceW(0U, L"CbntDenyDev", L"\\??\\Z:\\cbnt_none"), "InvokeDefineDosDeviceW");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetCachedSigningLevel(nullptr, 0U, 0U, INVALID_HANDLE_VALUE), "InvokeSetCachedSigningLevel");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetCalendarInfoW(LOCALE_USER_DEFAULT, 1U, 0xFFFFU, L""), "InvokeSetCalendarInfoW");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetLocaleInfoW(LOCALE_USER_DEFAULT, 0xFFFFU, L""), "InvokeSetLocaleInfoW");
+    childVerify.VerifyBoolFlag(KB::InvokeSetUserGeoID(-1), "InvokeSetUserGeoID");
     wchar_t badGeo[] = L"ZZ";
-    static_cast<void>(KB::InvokeSetUserGeoName(badGeo));
+    childVerify.VerifyBoolFlag(KB::InvokeSetUserGeoName(badGeo), "InvokeSetUserGeoName");
     HKEY appK = nullptr;
-    static_cast<void>(KB::InvokeRegLoadAppKeyA("Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U));
-    static_cast<void>(KB::InvokeRegLoadAppKeyW(L"Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U));
-    static_cast<void>(KB::InvokeRegLoadKeyA(HKEY_USERS, "CbntNone", "Z:\\cbnt_none.dat"));
-    static_cast<void>(KB::InvokeRegLoadKeyW(HKEY_USERS, L"CbntNone", L"Z:\\cbnt_none.dat"));
-    static_cast<void>(KB::InvokeRegUnLoadKeyA(HKEY_USERS, "CbntNone"));
-    static_cast<void>(KB::InvokeRegUnLoadKeyW(HKEY_USERS, L"CbntNone"));
-    static_cast<void>(KB::InvokeRegSaveKeyExA(nullptr, "Z:\\cbnt_none.dat", nullptr, 1U));
-    static_cast<void>(KB::InvokeRegSaveKeyExW(nullptr, L"Z:\\cbnt_none.dat", nullptr, 1U));
-    static_cast<void>(KB::InvokeRegRestoreKeyA(nullptr, "Z:\\cbnt_none.dat", 0U));
-    static_cast<void>(KB::InvokeRegRestoreKeyW(nullptr, L"Z:\\cbnt_none.dat", 0U));
+    childVerify.VerifyValIn(KB::InvokeRegLoadAppKeyA("Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U), { 0ULL, 2ULL, 3ULL, 5ULL, 32ULL, 87ULL, 1314ULL }, "InvokeRegLoadAppKeyA");
+    childVerify.VerifyValIn(KB::InvokeRegLoadAppKeyW(L"Z:\\cbnt_none.dat", &appK, KEY_READ, 0U, 0U), { 0ULL, 2ULL, 3ULL, 5ULL, 32ULL, 87ULL, 1314ULL }, "InvokeRegLoadAppKeyW");
+    childVerify.VerifyWin32Err(KB::InvokeRegLoadKeyA(HKEY_USERS, "CbntNone", "Z:\\cbnt_none.dat"), "InvokeRegLoadKeyA");
+    childVerify.VerifyWin32Err(KB::InvokeRegLoadKeyW(HKEY_USERS, L"CbntNone", L"Z:\\cbnt_none.dat"), "InvokeRegLoadKeyW");
+    childVerify.VerifyWin32Err(KB::InvokeRegUnLoadKeyA(HKEY_USERS, "CbntNone"), "InvokeRegUnLoadKeyA");
+    childVerify.VerifyWin32Err(KB::InvokeRegUnLoadKeyW(HKEY_USERS, L"CbntNone"), "InvokeRegUnLoadKeyW");
+    childVerify.VerifyWin32Err(KB::InvokeRegSaveKeyExA(nullptr, "Z:\\cbnt_none.dat", nullptr, 1U), "InvokeRegSaveKeyExA");
+    childVerify.VerifyWin32Err(KB::InvokeRegSaveKeyExW(nullptr, L"Z:\\cbnt_none.dat", nullptr, 1U), "InvokeRegSaveKeyExW");
+    childVerify.VerifyWin32Err(KB::InvokeRegRestoreKeyA(nullptr, "Z:\\cbnt_none.dat", 0U), "InvokeRegRestoreKeyA");
+    childVerify.VerifyWin32Err(KB::InvokeRegRestoreKeyW(nullptr, L"Z:\\cbnt_none.dat", 0U), "InvokeRegRestoreKeyW");
     wchar_t pSrc[] = L"CbntNone";
-    static_cast<void>(KB::InvokeDeletePersistedRegistryValue(pSrc, L"CbntSub", L"Val"));
-    static_cast<void>(KB::InvokeSetPersistedRegistryBOOL(pSrc, L"CbntSub", L"Val", 0));
-    static_cast<void>(KB::InvokeSetPersistedRegistryDWORD(pSrc, L"CbntSub", L"Val", 0));
-    static_cast<void>(KB::InvokeSetPersistedRegistryString(pSrc, L"CbntSub", L"Val", pSrc));
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeDeletePersistedRegistryValue(pSrc, L"CbntSub", L"Val"), "InvokeDeletePersistedRegistryValue");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetPersistedRegistryBOOL(pSrc, L"CbntSub", L"Val", 0), "InvokeSetPersistedRegistryBOOL");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetPersistedRegistryDWORD(pSrc, L"CbntSub", L"Val", 0), "InvokeSetPersistedRegistryDWORD");
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetPersistedRegistryString(pSrc, L"CbntSub", L"Val", pSrc), "InvokeSetPersistedRegistryString");
     std::uint8_t pDat[4]{};
-    static_cast<void>(KB::InvokeSetPersistedRegistryValue(pSrc, L"CbntSub", L"Val", REG_BINARY, pDat, 4U));
-    return 0;
+    childVerify.VerifyNonZeroOrLastError(KB::InvokeSetPersistedRegistryValue(pSrc, L"CbntSub", L"Val", REG_BINARY, pDat, 4U), "InvokeSetPersistedRegistryValue");
+    return childVerify.ExitCode();
 }
 
 const Fix::ChildSpecRegistrar g_regW5KbGlobal("wave5_kb_global", &ChildWave5KbGlobal);
@@ -886,13 +896,13 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     const std::wstring subW2 = tempDir.ChildPath(L"kb_w2");
     HANDLE hDir2A = KB::InvokeCreateDirectory2A(subA1.c_str(), FILE_LIST_DIRECTORY, FILE_SHARE_READ | FILE_SHARE_WRITE, 0U, nullptr).value_or(INVALID_HANDLE_VALUE);
     if (hDir2A != INVALID_HANDLE_VALUE && hDir2A != nullptr) ::CloseHandle(hDir2A);
-    EXPECT_TRUE(KB::InvokeRemoveDirectory2A(subA1.c_str(), 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeRemoveDirectory2A(subA1.c_str(), 0U), 0ULL, "InvokeRemoveDirectory2A");
     ::CreateDirectoryA(subA2.c_str(), nullptr);
     EXPECT_NE(KB::InvokeRemoveDirectoryA(subA2.c_str()).value_or(0), 0);
     EXPECT_NE(KB::InvokeCreateDirectoryFromAppW(subW1.c_str(), nullptr).value_or(0), 0);
     EXPECT_NE(KB::InvokeRemoveDirectoryFromAppW(subW1.c_str()).value_or(0), 0);
     ::CreateDirectoryW(subW2.c_str(), nullptr);
-    EXPECT_TRUE(KB::InvokeRemoveDirectory2W(subW2.c_str(), 0U).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeRemoveDirectory2W(subW2.c_str(), 0U), "InvokeRemoveDirectory2W");
     ::RemoveDirectoryW(subW2.c_str());
 
     const std::wstring f1W = tempDir.ChildPath(L"f1.bin");
@@ -924,14 +934,14 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     ASSERT_NE(hFindApp, INVALID_HANDLE_VALUE);
     ::FindClose(hFindApp);
     EXPECT_NE(KB::InvokeDeleteFileFromAppW(f1W.c_str()).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeDeleteFile2A(fDelA.c_str(), 0U).has_value());
-    EXPECT_TRUE(KB::InvokeMoveFileWithProgressTransactedW(nullptr, L"Z:\\cbnt_none", nullptr, 0U, 0U, INVALID_HANDLE_VALUE).has_value());
-    EXPECT_TRUE(KB::InvokeCreateSymbolicLinkW(L"Z:\\cbnt_none_sym", L"Z:\\cbnt_none_tgt", 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeDeleteFile2A(fDelA.c_str(), 0U), 0ULL, "InvokeDeleteFile2A");
+    CbNt::Testing::ExpectValEq(KB::InvokeMoveFileWithProgressTransactedW(nullptr, L"Z:\\cbnt_none", nullptr, 0U, 0U, INVALID_HANDLE_VALUE), 0ULL, "InvokeMoveFileWithProgressTransactedW");
+    CbNt::Testing::ExpectValEq(KB::InvokeCreateSymbolicLinkW(L"Z:\\cbnt_none_sym", L"Z:\\cbnt_none_tgt", 0U), 0ULL, "InvokeCreateSymbolicLinkW");
     std::int32_t cancelCopy = 0, copyOutInt = 0;
     HANDLE cpH1 = nullptr, cpH2 = nullptr, cpH3 = nullptr;
     wchar_t noFileW[] = L"Z:\\cbnt_none.bin";
-    EXPECT_TRUE(KB::InvokeBasepCopyFileExW(noFileW, L"Z:\\cbnt_none2.bin", 0U, 0U, &cancelCopy, nullptr, &cpH1, 0U, 0U, &cpH2, &cpH3, INVALID_HANDLE_VALUE, 0U, 0U, &copyOutInt, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeBasepCopyFileCallback(0, 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeBasepCopyFileExW(noFileW, L"Z:\\cbnt_none2.bin", 0U, 0U, &cancelCopy, nullptr, &cpH1, 0U, 0U, &cpH2, &cpH3, INVALID_HANDLE_VALUE, 0U, 0U, &copyOutInt, 0U), 0ULL, "InvokeBasepCopyFileExW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeBasepCopyFileCallback(0, 0U), "InvokeBasepCopyFileCallback");
 
     std::array<std::uint8_t, 128> dirChgBuf{};
     std::uint32_t dirChgRet = 0U;
@@ -945,14 +955,14 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     wchar_t* fpW = nullptr;
     EXPECT_GT(KB::InvokeSearchPathA(nullptr, "kernel32.dll", nullptr, MAX_PATH, spA.data(), &fpA).value_or(0U), 0U);
     EXPECT_GT(KB::InvokeSearchPathW(nullptr, L"kernel32.dll", nullptr, MAX_PATH, spW.data(), &fpW).value_or(0U), 0U);
-    EXPECT_TRUE(KB::InvokeNeedCurrentDirectoryForExePathA("cmd.exe").has_value());
-    EXPECT_TRUE(KB::InvokeNeedCurrentDirectoryForExePathW(L"cmd.exe").has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeNeedCurrentDirectoryForExePathA("cmd.exe"), "InvokeNeedCurrentDirectoryForExePathA");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeNeedCurrentDirectoryForExePathW(L"cmd.exe"), "InvokeNeedCurrentDirectoryForExePathW");
     std::uint32_t curDirLen = MAX_PATH, destDirLen = MAX_PATH;
     std::array<char, MAX_PATH> vfCurA{}, vfDstA{};
     std::array<wchar_t, MAX_PATH> vfCurW{}, vfDstW{};
-    EXPECT_TRUE(KB::InvokeVerFindFileA(0U, "kernel32.dll", "C:\\Windows", "C:\\Windows\\System32", vfCurA.data(), &curDirLen, vfDstA.data(), &destDirLen).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeVerFindFileA(0U, "kernel32.dll", "C:\\Windows", "C:\\Windows\\System32", vfCurA.data(), &curDirLen, vfDstA.data(), &destDirLen), 0ULL, "InvokeVerFindFileA");
     curDirLen = MAX_PATH; destDirLen = MAX_PATH;
-    EXPECT_TRUE(KB::InvokeVerFindFileW(0U, L"kernel32.dll", L"C:\\Windows", L"C:\\Windows\\System32", vfCurW.data(), &curDirLen, vfDstW.data(), &destDirLen).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeVerFindFileW(0U, L"kernel32.dll", L"C:\\Windows", L"C:\\Windows\\System32", vfCurW.data(), &curDirLen, vfDstW.data(), &destDirLen), 0ULL, "InvokeVerFindFileW");
     std::uint32_t verH = 0U;
     EXPECT_GT(KB::InvokeGetFileVersionInfoSizeA("kernel32.dll", &verH).value_or(0U), 0U);
     EXPECT_GT(KB::InvokeGetFileVersionInfoSizeW(L"kernel32.dll", &verH).value_or(0U), 0U);
@@ -968,13 +978,13 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
         bRef.kind = 0U;
         bRef.value.address = ioBuf.data();
         std::array<std::uint64_t, 4> segArr{};
-        EXPECT_TRUE(KB::InvokeBuildIoRingRegisterBuffers(hIoRing, 0U, nullptr, 1U).has_value());
-        EXPECT_TRUE(KB::InvokeBuildIoRingReadFile(hIoRing, hRef, bRef, 16U, 0ULL, 2U, 0U).has_value());
-        EXPECT_TRUE(KB::InvokeBuildIoRingWriteFile(hIoRing, hRef, bRef, 16U, 0ULL, 0U, 3U, 0U).has_value());
-        EXPECT_TRUE(KB::InvokeBuildIoRingFlushFile(hIoRing, hRef, 0U, 4U, 0U).has_value());
-        EXPECT_TRUE(KB::InvokeBuildIoRingReadFileScatter(hIoRing, hRef, 0U, segArr.data(), 0U, 0ULL, 5U, 0U).has_value());
-        EXPECT_TRUE(KB::InvokeBuildIoRingWriteFileGather(hIoRing, hRef, 0U, segArr.data(), 0U, 0ULL, 0U, 6U, 0U).has_value());
-        EXPECT_TRUE(KB::InvokeBuildIoRingCancelRequest(hIoRing, hRef, 2U, 7U).has_value());
+        CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeBuildIoRingRegisterBuffers(hIoRing, 0U, nullptr, 1U), "InvokeBuildIoRingRegisterBuffers");
+        CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeBuildIoRingReadFile(hIoRing, hRef, bRef, 16U, 0ULL, 2U, 0U), "InvokeBuildIoRingReadFile");
+        CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeBuildIoRingWriteFile(hIoRing, hRef, bRef, 16U, 0ULL, 0U, 3U, 0U), "InvokeBuildIoRingWriteFile");
+        CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeBuildIoRingFlushFile(hIoRing, hRef, 0U, 4U, 0U), "InvokeBuildIoRingFlushFile");
+        CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeBuildIoRingReadFileScatter(hIoRing, hRef, 0U, segArr.data(), 0U, 0ULL, 5U, 0U), "InvokeBuildIoRingReadFileScatter");
+        CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeBuildIoRingWriteFileGather(hIoRing, hRef, 0U, segArr.data(), 0U, 0ULL, 0U, 6U, 0U), "InvokeBuildIoRingWriteFileGather");
+        CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeBuildIoRingCancelRequest(hIoRing, hRef, 2U, 7U), "InvokeBuildIoRingCancelRequest");
         Fix::ScopedSyncEvent ioEv{ true, false };
         EXPECT_EQ(KB::InvokeSetIoRingCompletionEvent(hIoRing, ioEv.Get()).value_or(E_FAIL), S_OK);
         EXPECT_EQ(KB::InvokeCloseIoRing(hIoRing).value_or(E_FAIL), S_OK);
@@ -998,8 +1008,8 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     EXPECT_GT(KB::InvokeVirtualQueryEx(hSelf, vaEx, &mbi, sizeof(mbi)).value_or(0U), 0U);
     std::array<std::uint8_t, 64> vmiBuf{};
     std::size_t vmiRet = 0U;
-    EXPECT_TRUE(KB::InvokeQueryVirtualMemoryInformation(hSelf, vaEx, 0U /*MemoryRegionInfo*/, vmiBuf.data(), vmiBuf.size(), &vmiRet).has_value());
-    EXPECT_TRUE(KB::InvokeVirtualUnlockEx(hSelf, vaEx, 4096U).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeQueryVirtualMemoryInformation(hSelf, vaEx, 0U /*MemoryRegionInfo*/, vmiBuf.data(), vmiBuf.size(), &vmiRet), "InvokeQueryVirtualMemoryInformation");
+    CbNt::Testing::ExpectValEq(KB::InvokeVirtualUnlockEx(hSelf, vaEx, 4096U), 0ULL, "InvokeVirtualUnlockEx");
     EXPECT_NE(KB::InvokeFlushInstructionCache(hSelf, vaEx, 64U).value_or(0), 0);
     EXPECT_TRUE(KB::InvokeFlushProcessWriteBuffers().has_value());
     EXPECT_NE(KB::InvokeVirtualFreeEx(hSelf, vaEx, 0U, MEM_RELEASE).value_or(0), 0);
@@ -1039,19 +1049,19 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     ::CloseHandle(hMapNuma);
 
     std::uintptr_t numPages = 0U, pageArr = 0U;
-    EXPECT_TRUE(KB::InvokeAllocateUserPhysicalPages(hSelf, &numPages, &pageArr).has_value());
-    EXPECT_TRUE(KB::InvokeAllocateUserPhysicalPages2(hSelf, &numPages, &pageArr, nullptr, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeAllocateUserPhysicalPagesNuma(hSelf, &numPages, &pageArr, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeFreeUserPhysicalPages(hSelf, &numPages, &pageArr).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeAllocateUserPhysicalPages(hSelf, &numPages, &pageArr), "InvokeAllocateUserPhysicalPages");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeAllocateUserPhysicalPages2(hSelf, &numPages, &pageArr, nullptr, 0U), "InvokeAllocateUserPhysicalPages2");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeAllocateUserPhysicalPagesNuma(hSelf, &numPages, &pageArr, 0U), "InvokeAllocateUserPhysicalPagesNuma");
+    CbNt::Testing::ExpectValEq(KB::InvokeFreeUserPhysicalPages(hSelf, &numPages, &pageArr), 0ULL, "InvokeFreeUserPhysicalPages");
 
     HLOCAL hLoc = ::LocalAlloc(LMEM_FIXED, 16U);
     ASSERT_NE(hLoc, nullptr);
     hLoc = KB::InvokeLocalReAlloc(hLoc, 64U, LMEM_MOVEABLE).value_or(hLoc);
     ::LocalFree(hLoc);
-    EXPECT_TRUE(KB::InvokeHeapUnlock(::GetProcessHeap()).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeHeapUnlock(::GetProcessHeap()), "InvokeHeapUnlock");
 
     // Enclave boundaries (negative / query)
-    EXPECT_TRUE(KB::InvokeIsEnclaveTypeSupported(0xFFFFFFFFU).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeIsEnclaveTypeSupported(0xFFFFFFFFU), 0ULL, "InvokeIsEnclaveTypeSupported");
     std::uint32_t encErr = 0U;
     EXPECT_EQ(KB::InvokeCreateEnclave(hSelf, nullptr, 0U, 0U, 0U, nullptr, 0U, &encErr).value_or(va2), nullptr);
     std::size_t encWr = 0U;
@@ -1082,7 +1092,7 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     EXPECT_EQ(KB::InvokePssWalkMarkerGetPosition(hMarker, &walkPos).value_or(1U), 0U);
     EXPECT_EQ(KB::InvokePssWalkMarkerSetPosition(hMarker, walkPos).value_or(1U), 0U);
     EXPECT_EQ(KB::InvokePssWalkMarkerSeekToBeginning(hMarker).value_or(1U), 0U);
-    EXPECT_TRUE(KB::InvokePssWalkSnapshot(hSnap, 0U, hMarker, &pssInfo, static_cast<std::uint32_t>(sizeof(pssInfo))).has_value());
+    CbNt::Testing::ExpectValNe(KB::InvokePssWalkSnapshot(hSnap, 0U, hMarker, &pssInfo, static_cast<std::uint32_t>(sizeof(pssInfo))), 0ULL, "InvokePssWalkSnapshot");
     EXPECT_EQ(KB::InvokePssWalkMarkerFree(hMarker).value_or(1U), 0U);
     EXPECT_EQ(KB::InvokePssFreeSnapshot(hSelf, hSnap).value_or(1U), 0U);
 
@@ -1099,7 +1109,7 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
         }
         ::CloseHandle(hInR); ::CloseHandle(hInW); ::CloseHandle(hOutR); ::CloseHandle(hOutW);
     }
-    EXPECT_TRUE(KB::InvokeCreatePseudoConsoleAsUser(0U, 0, nullptr, nullptr, 0U, nullptr).has_value());
+    CbNt::Testing::ExpectHrErr(KB::InvokeCreatePseudoConsoleAsUser(0U, 0, nullptr, nullptr, 0U, nullptr), "InvokeCreatePseudoConsoleAsUser");
 
     // F. Live Threads, ExitThread, FreeLibraryAndExitThread, Suspend/SetContext/Terminate, APC, Threadpool, Wait, SRW/CV, SEH!
     std::uint32_t tid1 = 0U;
@@ -1113,12 +1123,12 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
 
     // CreateRemoteThreadEx + ProcThreadAttributeList + FreeLibraryAndExitThread!
     std::size_t attrSize = 0U;
-    static_cast<void>(KB::InvokeInitializeProcThreadAttributeList(nullptr, 1U, 0U, &attrSize));
+    CbNt::Testing::ExpectValEq(KB::InvokeInitializeProcThreadAttributeList(nullptr, 1U, 0U, &attrSize), 0ULL, "InvokeInitializeProcThreadAttributeList");
     std::vector<std::uint8_t> attrBuf(attrSize > 0U ? attrSize : 64U);
     if (KB::InvokeInitializeProcThreadAttributeList(attrBuf.data(), 1U, 0U, &attrSize).value_or(0) != 0)
     {
         std::uint64_t mitVal = 0ULL;
-        EXPECT_TRUE(KB::InvokeUpdateProcThreadAttribute(attrBuf.data(), 0U, 0x00020007U, &mitVal, sizeof(mitVal), nullptr, nullptr).has_value());
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeUpdateProcThreadAttribute(attrBuf.data(), 0U, 0x00020007U, &mitVal, sizeof(mitVal), nullptr, nullptr), "InvokeUpdateProcThreadAttribute");
         HMODULE hVer = KB::InvokeLoadLibraryW(L"version.dll").value_or(nullptr);
         ASSERT_NE(hVer, nullptr);
         std::uint32_t tid2 = 0U;
@@ -1142,14 +1152,14 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     thCtx.ContextFlags = CONTEXT_CONTROL;
     if (::GetThreadContext(hT3, &thCtx) != 0)
     {
-        EXPECT_TRUE(KB::InvokeSetThreadContext(hT3, &thCtx).has_value());
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeSetThreadContext(hT3, &thCtx), "InvokeSetThreadContext");
         alignas(16) CONTEXT thCtxCopy{};
         thCtxCopy.ContextFlags = CONTEXT_CONTROL;
-        EXPECT_TRUE(KB::InvokeCopyContext(&thCtxCopy, CONTEXT_CONTROL, &thCtx).has_value());
-        EXPECT_TRUE(KB::InvokeSetXStateFeaturesMask(&thCtxCopy, 0ULL).has_value());
+        CbNt::Testing::ExpectHrOk(KB::InvokeCopyContext(&thCtxCopy, CONTEXT_CONTROL, &thCtx), "InvokeCopyContext");
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeSetXStateFeaturesMask(&thCtxCopy, 0ULL), "InvokeSetXStateFeaturesMask");
     }
-    EXPECT_TRUE(KB::InvokeWow64SuspendThread(hT3).has_value());
-    EXPECT_TRUE(KB::InvokeWow64SetThreadContext(hT3, nullptr).has_value());
+    CbNt::Testing::ExpectValNe(KB::InvokeWow64SuspendThread(hT3), 0ULL, "InvokeWow64SuspendThread");
+    CbNt::Testing::ExpectValEq(KB::InvokeWow64SetThreadContext(hT3, nullptr), 0ULL, "InvokeWow64SetThreadContext");
     EXPECT_NE(KB::InvokeTerminateThread(hT3, 99U).value_or(0), 0);
     ::WaitForSingleObject(hT3, 5000U);
     ::CloseHandle(hT3);
@@ -1173,7 +1183,7 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
 
     CRITICAL_SECTION cs{};
     ::InitializeCriticalSection(&cs);
-    EXPECT_TRUE(KB::InvokeSetCriticalSectionSpinCount(&cs, 400U).has_value());
+    CbNt::Testing::ExpectWin32Err(KB::InvokeSetCriticalSectionSpinCount(&cs, 400U), "InvokeSetCriticalSectionSpinCount");
 
     Fix::ScopedSyncEvent waitSrc{ true, true };
     Fix::ScopedSyncEvent waitDone{ true, false };
@@ -1181,14 +1191,14 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     if (hRegWait != nullptr)
     {
         ::WaitForSingleObject(waitDone.Get(), 3000U);
-        EXPECT_TRUE(KB::InvokeUnregisterWaitEx(hRegWait, INVALID_HANDLE_VALUE).has_value());
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeUnregisterWaitEx(hRegWait, INVALID_HANDLE_VALUE), "InvokeUnregisterWaitEx");
     }
 
     // Full Threadpool stack/min/timer/wait/work callbacks (exercises ALL 6 *WhenCallbackReturns + Disassociate + MayRunLong!)
     PTP_POOL hPool = ::CreateThreadpool(nullptr);
     ASSERT_NE(hPool, nullptr);
     TP_POOL_STACK_INFORMATION stackInfo{ 0U, 0U };
-    EXPECT_TRUE(KB::InvokeSetThreadpoolStackInformation(hPool, &stackInfo).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeSetThreadpoolStackInformation(hPool, &stackInfo), "InvokeSetThreadpoolStackInformation");
     EXPECT_NE(KB::InvokeSetThreadpoolThreadMinimum(hPool, 1U).value_or(0), 0);
     TP_CALLBACK_ENVIRON cbEnv{};
     ::InitializeThreadpoolEnvironment(&cbEnv);
@@ -1200,16 +1210,16 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
         FILETIME due{};
         due.dwLowDateTime = 0xFFFFFFFFU;
         due.dwHighDateTime = 0xFFFFFFFFU;
-        EXPECT_TRUE(KB::InvokeSetThreadpoolTimerEx(tpTimer, &due, 0U, 0U).has_value());
-        EXPECT_TRUE(KB::InvokeIsThreadpoolTimerSet(tpTimer).has_value());
-        EXPECT_TRUE(KB::InvokeSetThreadpoolTimerEx(tpTimer, nullptr, 0U, 0U).has_value());
+        CbNt::Testing::ExpectValEq(KB::InvokeSetThreadpoolTimerEx(tpTimer, &due, 0U, 0U), 0ULL, "InvokeSetThreadpoolTimerEx");
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeIsThreadpoolTimerSet(tpTimer), "InvokeIsThreadpoolTimerSet");
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeSetThreadpoolTimerEx(tpTimer, nullptr, 0U, 0U), "InvokeSetThreadpoolTimerEx");
         EXPECT_TRUE(KB::InvokeWaitForThreadpoolTimerCallbacks(tpTimer, 1U).has_value());
         ::CloseThreadpoolTimer(tpTimer);
     }
     PTP_WAIT tpWait = ::CreateThreadpoolWait(&KbCallbacks::TpWaitCb, nullptr, &cbEnv);
     if (tpWait != nullptr)
     {
-        EXPECT_TRUE(KB::InvokeSetThreadpoolWaitEx(tpWait, nullptr, nullptr, nullptr).has_value());
+        CbNt::Testing::ExpectValEq(KB::InvokeSetThreadpoolWaitEx(tpWait, nullptr, nullptr, nullptr), 0ULL, "InvokeSetThreadpoolWaitEx");
         EXPECT_TRUE(KB::InvokeWaitForThreadpoolWaitCallbacks(tpWait, 1U).has_value());
         ::CloseThreadpoolWait(tpWait);
     }
@@ -1289,7 +1299,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_NE(KB::InvokeSetSecurityDescriptorSacl(sdBuf.data(), FALSE, nullptr, FALSE).value_or(0), 0);
     EXPECT_NE(KB::InvokeSetSecurityDescriptorControl(sdBuf.data(), SE_DACL_PROTECTED, 0U).value_or(0), 0);
     std::uint8_t rmCtrl = 0U;
-    EXPECT_TRUE(KB::InvokeSetSecurityDescriptorRMControl(sdBuf.data(), &rmCtrl).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeSetSecurityDescriptorRMControl(sdBuf.data(), &rmCtrl), 0ULL, "InvokeSetSecurityDescriptorRMControl");
     std::uint32_t secMask = 0U;
     EXPECT_TRUE(KB::InvokeSetSecurityAccessMask(OWNER_SECURITY_INFORMATION, &secMask).has_value());
     EXPECT_NE(secMask, 0U);
@@ -1306,7 +1316,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_NE(KB::InvokeRevertToSelf().value_or(0), 0);
     EXPECT_NE(KB::InvokeImpersonateSelf(SecurityImpersonation).value_or(0), 0);
     EXPECT_NE(KB::InvokeSetThreadToken(nullptr, nullptr).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeImpersonateAnonymousToken(::GetCurrentThread()).has_value());
+    CbNt::Testing::ExpectNonZeroOrLastError(KB::InvokeImpersonateAnonymousToken(::GetCurrentThread()), "InvokeImpersonateAnonymousToken");
     EXPECT_NE(KB::InvokeRevertToSelf().value_or(0), 0);
     EXPECT_EQ(KB::InvokeImpersonateNamedPipeClient(INVALID_HANDLE_VALUE).value_or(1), 0);
 
@@ -1314,29 +1324,29 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     void* privSd = nullptr;
     if (KB::InvokeCreatePrivateObjectSecurity(nullptr, nullptr, &privSd, FALSE, hDup1, &gm).value_or(0) != 0 && privSd != nullptr)
     {
-        EXPECT_TRUE(KB::InvokeSetPrivateObjectSecurity(OWNER_SECURITY_INFORMATION, sdBuf.data(), &privSd, &gm, hDup1).has_value());
-        EXPECT_TRUE(KB::InvokeSetPrivateObjectSecurityEx(OWNER_SECURITY_INFORMATION, sdBuf.data(), &privSd, 0U, &gm, hDup1).has_value());
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeSetPrivateObjectSecurity(OWNER_SECURITY_INFORMATION, sdBuf.data(), &privSd, &gm, hDup1), "InvokeSetPrivateObjectSecurity");
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeSetPrivateObjectSecurityEx(OWNER_SECURITY_INFORMATION, sdBuf.data(), &privSd, 0U, &gm, hDup1), "InvokeSetPrivateObjectSecurityEx");
         EXPECT_NE(KB::InvokeDestroyPrivateObjectSecurity(&privSd).value_or(0), 0);
     }
     void* privSd2 = nullptr;
     if (KB::InvokeCreatePrivateObjectSecurityEx(nullptr, nullptr, &privSd2, nullptr, FALSE, 0U, hDup1, &gm).value_or(0) != 0 && privSd2 != nullptr)
     {
-        static_cast<void>(KB::InvokeDestroyPrivateObjectSecurity(&privSd2));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeDestroyPrivateObjectSecurity(&privSd2), "InvokeDestroyPrivateObjectSecurity");
     }
     void* privSd3 = nullptr;
     if (KB::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(nullptr, nullptr, &privSd3, nullptr, 0U, FALSE, 0U, hDup1, &gm).value_or(0) != 0 && privSd3 != nullptr)
     {
-        static_cast<void>(KB::InvokeDestroyPrivateObjectSecurity(&privSd3));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeDestroyPrivateObjectSecurity(&privSd3), "InvokeDestroyPrivateObjectSecurity");
     }
     std::uint32_t retLen = 0U;
-    EXPECT_TRUE(KB::InvokeAdjustTokenGroups(hDup1, FALSE, nullptr, 0U, nullptr, &retLen).has_value());
-    EXPECT_TRUE(KB::InvokeAdjustTokenPrivileges(hDup1, FALSE, nullptr, 0U, nullptr, &retLen).has_value());
-    EXPECT_TRUE(KB::InvokeSetTokenInformation(hDup1, TokenSessionId, nullptr, 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeAdjustTokenGroups(hDup1, FALSE, nullptr, 0U, nullptr, &retLen), 0ULL, "InvokeAdjustTokenGroups");
+    CbNt::Testing::ExpectValEq(KB::InvokeAdjustTokenPrivileges(hDup1, FALSE, nullptr, 0U, nullptr, &retLen), 0ULL, "InvokeAdjustTokenPrivileges");
+    CbNt::Testing::ExpectValEq(KB::InvokeSetTokenInformation(hDup1, TokenSessionId, nullptr, 0U), 0ULL, "InvokeSetTokenInformation");
     std::uint32_t grantedAcc = 0U, accStatusU = 0U;
     std::int32_t accStatus = 0, genClose = 0;
-    EXPECT_TRUE(KB::InvokeAccessCheckByTypeAndAuditAlarmW(L"Cbnt", nullptr, L"Obj", L"N", sdBuf.data(), nullptr, GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, FALSE, &grantedAcc, &accStatus, &genClose).has_value());
-    EXPECT_TRUE(KB::InvokeAccessCheckByTypeResultListAndAuditAlarmW(L"Cbnt", nullptr, L"Obj", L"N", sdBuf.data(), nullptr, GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, FALSE, &grantedAcc, &accStatusU, &genClose).has_value());
-    EXPECT_TRUE(KB::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(L"Cbnt", nullptr, hDup1, L"Obj", L"N", sdBuf.data(), nullptr, GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, FALSE, &grantedAcc, &accStatusU, &genClose).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeAccessCheckByTypeAndAuditAlarmW(L"Cbnt", nullptr, L"Obj", L"N", sdBuf.data(), nullptr, GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, FALSE, &grantedAcc, &accStatus, &genClose), 0ULL, "InvokeAccessCheckByTypeAndAuditAlarmW");
+    CbNt::Testing::ExpectValEq(KB::InvokeAccessCheckByTypeResultListAndAuditAlarmW(L"Cbnt", nullptr, L"Obj", L"N", sdBuf.data(), nullptr, GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, FALSE, &grantedAcc, &accStatusU, &genClose), 0ULL, "InvokeAccessCheckByTypeResultListAndAuditAlarmW");
+    CbNt::Testing::ExpectValEq(KB::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(L"Cbnt", nullptr, hDup1, L"Obj", L"N", sdBuf.data(), nullptr, GENERIC_READ, 0U, 0U, nullptr, 0U, &gm, FALSE, &grantedAcc, &accStatusU, &genClose), 0ULL, "InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW");
     EXPECT_EQ(KB::InvokeSetKernelObjectSecurity(nullptr, DACL_SECURITY_INFORMATION, sdBuf.data()).value_or(1), 0);
     EXPECT_EQ(KB::InvokeSetFileSecurityW(L"Z:\\cbnt_none.bin", DACL_SECURITY_INFORMATION, sdBuf.data()).value_or(1), 0);
     ::CloseHandle(hDup1); ::CloseHandle(hDup2); ::CloseHandle(hProcTok);
@@ -1377,14 +1387,14 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
         std::array<char, 32> muiA{};
         std::array<wchar_t, 32> muiW{};
         std::uint32_t cbMui = 0U;
-        EXPECT_TRUE(KB::InvokeRegLoadMUIStringA(hCurUser, "CbntNone", muiA.data(), 32U, &cbMui, 0U, nullptr).has_value());
-        EXPECT_TRUE(KB::InvokeRegLoadMUIStringW(hCurUser, L"CbntNone", muiW.data(), 32U, &cbMui, 0U, nullptr).has_value());
+        CbNt::Testing::ExpectWin32Err(KB::InvokeRegLoadMUIStringA(hCurUser, "CbntNone", muiA.data(), 32U, &cbMui, 0U, nullptr), "InvokeRegLoadMUIStringA");
+        CbNt::Testing::ExpectWin32Err(KB::InvokeRegLoadMUIStringW(hCurUser, L"CbntNone", muiW.data(), 32U, &cbMui, 0U, nullptr), "InvokeRegLoadMUIStringW");
         ::RegCloseKey(hCurUser);
     }
     HANDLE hGlobKey = nullptr;
     if (KB::InvokeOpenGlobalizationUserSettingsKey(KEY_READ, nullptr, &hGlobKey).value_or(-1) >= 0 && hGlobKey != nullptr) ::RegCloseKey(static_cast<HKEY>(hGlobKey));
     HANDLE hOrk = nullptr;
-    EXPECT_TRUE(KB::InvokeOpenRegKey(&hOrk, nullptr, L"\\Registry\\User\\CbntNone", KEY_READ, 0).has_value());
+    CbNt::Testing::ExpectHrErr(KB::InvokeOpenRegKey(&hOrk, nullptr, L"\\Registry\\User\\CbntNone", KEY_READ, 0), "InvokeOpenRegKey");
     if (hOrk != nullptr) ::CloseHandle(hOrk);
 
     void* hUsA = nullptr;
@@ -1393,11 +1403,11 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
         void* hUsOpA = nullptr;
         if (KB::InvokeSHRegOpenUSKeyA(regPathA.c_str(), KEY_READ, nullptr, &hUsOpA, FALSE).value_or(1) == ERROR_SUCCESS && hUsOpA != nullptr)
         {
-            static_cast<void>(KB::InvokeSHRegCloseUSKey(hUsOpA));
+            CbNt::Testing::ExpectValEq(KB::InvokeSHRegCloseUSKey(hUsOpA), 0ULL, "InvokeSHRegCloseUSKey");
         }
-        EXPECT_TRUE(KB::InvokeSHRegDeleteUSValueA(hUsA, "CbntNone", 1U).has_value());
-        EXPECT_TRUE(KB::InvokeSHRegDeleteEmptyUSKeyA(hUsA, "CbntNoneSub", 1U).has_value());
-        static_cast<void>(KB::InvokeSHRegCloseUSKey(hUsA));
+        CbNt::Testing::ExpectValNe(KB::InvokeSHRegDeleteUSValueA(hUsA, "CbntNone", 1U), 0ULL, "InvokeSHRegDeleteUSValueA");
+        CbNt::Testing::ExpectValNe(KB::InvokeSHRegDeleteEmptyUSKeyA(hUsA, "CbntNoneSub", 1U), 0ULL, "InvokeSHRegDeleteEmptyUSKeyA");
+        CbNt::Testing::ExpectValEq(KB::InvokeSHRegCloseUSKey(hUsA), 0ULL, "InvokeSHRegCloseUSKey");
         ::RegDeleteTreeA(HKEY_CURRENT_USER, regPathA.c_str());
     }
     void* hUsW = nullptr;
@@ -1406,11 +1416,11 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
         void* hUsOpW = nullptr;
         if (KB::InvokeSHRegOpenUSKeyW(regPathW.c_str(), KEY_READ, nullptr, &hUsOpW, FALSE).value_or(1) == ERROR_SUCCESS && hUsOpW != nullptr)
         {
-            static_cast<void>(KB::InvokeSHRegCloseUSKey(hUsOpW));
+            CbNt::Testing::ExpectValEq(KB::InvokeSHRegCloseUSKey(hUsOpW), 0ULL, "InvokeSHRegCloseUSKey");
         }
-        EXPECT_TRUE(KB::InvokeSHRegDeleteUSValueW(hUsW, L"CbntNone", 1U).has_value());
-        EXPECT_TRUE(KB::InvokeSHRegDeleteEmptyUSKeyW(hUsW, L"CbntNoneSub", 1U).has_value());
-        static_cast<void>(KB::InvokeSHRegCloseUSKey(hUsW));
+        CbNt::Testing::ExpectValNe(KB::InvokeSHRegDeleteUSValueW(hUsW, L"CbntNone", 1U), 0ULL, "InvokeSHRegDeleteUSValueW");
+        CbNt::Testing::ExpectValNe(KB::InvokeSHRegDeleteEmptyUSKeyW(hUsW, L"CbntNoneSub", 1U), 0ULL, "InvokeSHRegDeleteEmptyUSKeyW");
+        CbNt::Testing::ExpectValEq(KB::InvokeSHRegCloseUSKey(hUsW), 0ULL, "InvokeSHRegCloseUSKey");
         ::RegDeleteTreeW(HKEY_CURRENT_USER, regPathW.c_str());
     }
 
@@ -1459,35 +1469,35 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_NE(KB::InvokeK32GetModuleInformation(hSelf, hK32, &mi, sizeof(mi)).value_or(0), 0);
     PROCESS_MEMORY_COUNTERS pmc{ sizeof(pmc) };
     EXPECT_NE(KB::InvokeK32GetProcessMemoryInfo(hSelf, &pmc, sizeof(pmc)).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeK32EnumPageFilesA(std::bit_cast<void*>(&KbCallbacks::EnumPageFileA), nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeK32EnumPageFilesW(std::bit_cast<void*>(&KbCallbacks::EnumPageFileW), nullptr).has_value());
-    EXPECT_TRUE(KB::InvokeInitializeProcessForWsWatch(hSelf).has_value());
-    EXPECT_TRUE(KB::InvokeK32InitializeProcessForWsWatch(hSelf).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeK32EnumPageFilesA(std::bit_cast<void*>(&KbCallbacks::EnumPageFileA), nullptr), "InvokeK32EnumPageFilesA");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeK32EnumPageFilesW(std::bit_cast<void*>(&KbCallbacks::EnumPageFileW), nullptr), "InvokeK32EnumPageFilesW");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeInitializeProcessForWsWatch(hSelf), "InvokeInitializeProcessForWsWatch");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeK32InitializeProcessForWsWatch(hSelf), "InvokeK32InitializeProcessForWsWatch");
     std::array<std::uintptr_t, 64> wsBuf{};
     constexpr std::uint32_t kWsBufBytes = static_cast<std::uint32_t>(wsBuf.size() * sizeof(std::uintptr_t));
     std::uint32_t wsCb = kWsBufBytes;
-    EXPECT_TRUE(KB::InvokeGetWsChanges(hSelf, wsBuf.data(), kWsBufBytes).has_value());
-    EXPECT_TRUE(KB::InvokeGetWsChangesEx(hSelf, wsBuf.data(), &wsCb).has_value());
-    EXPECT_TRUE(KB::InvokeK32GetWsChanges(hSelf, wsBuf.data(), kWsBufBytes).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeGetWsChanges(hSelf, wsBuf.data(), kWsBufBytes), 0ULL, "InvokeGetWsChanges");
+    CbNt::Testing::ExpectValEq(KB::InvokeGetWsChangesEx(hSelf, wsBuf.data(), &wsCb), 0ULL, "InvokeGetWsChangesEx");
+    CbNt::Testing::ExpectValEq(KB::InvokeK32GetWsChanges(hSelf, wsBuf.data(), kWsBufBytes), 0ULL, "InvokeK32GetWsChanges");
     wsCb = kWsBufBytes;
-    EXPECT_TRUE(KB::InvokeK32GetWsChangesEx(hSelf, wsBuf.data(), &wsCb).has_value());
-    EXPECT_TRUE(KB::InvokeQueryWorkingSet(hSelf, wsBuf.data(), kWsBufBytes).has_value());
-    EXPECT_TRUE(KB::InvokeQueryWorkingSetEx(hSelf, wsBuf.data(), kWsBufBytes).has_value());
-    EXPECT_TRUE(KB::InvokeK32QueryWorkingSet(hSelf, wsBuf.data(), kWsBufBytes).has_value());
-    EXPECT_TRUE(KB::InvokeK32QueryWorkingSetEx(hSelf, wsBuf.data(), kWsBufBytes).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeK32GetWsChangesEx(hSelf, wsBuf.data(), &wsCb), 0ULL, "InvokeK32GetWsChangesEx");
+    CbNt::Testing::ExpectValEq(KB::InvokeQueryWorkingSet(hSelf, wsBuf.data(), kWsBufBytes), 0ULL, "InvokeQueryWorkingSet");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeQueryWorkingSetEx(hSelf, wsBuf.data(), kWsBufBytes), "InvokeQueryWorkingSetEx");
+    CbNt::Testing::ExpectValEq(KB::InvokeK32QueryWorkingSet(hSelf, wsBuf.data(), kWsBufBytes), 0ULL, "InvokeK32QueryWorkingSet");
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeK32QueryWorkingSetEx(hSelf, wsBuf.data(), kWsBufBytes), "InvokeK32QueryWorkingSetEx");
     EXPECT_NE(KB::InvokeEmptyWorkingSet(hSelf).value_or(0), 0);
     EXPECT_NE(KB::InvokeK32EmptyWorkingSet(hSelf).value_or(0), 0);
 
     // Resources
-    EXPECT_TRUE(KB::InvokeEnumResourceTypesExA(hK32, std::bit_cast<void*>(&KbCallbacks::EnumResTypeA), 0, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeEnumResourceTypesExW(hK32, std::bit_cast<void*>(&KbCallbacks::EnumResTypeW), 0, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeEnumResourceNamesA(hK32, MAKEINTRESOURCEA(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameA), 0).has_value());
-    EXPECT_TRUE(KB::InvokeEnumResourceNamesW(hK32, MAKEINTRESOURCEW(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameW), 0).has_value());
-    EXPECT_TRUE(KB::InvokeEnumResourceNamesExA(hK32, MAKEINTRESOURCEA(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameA), 0, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeEnumResourceNamesExW(hK32, MAKEINTRESOURCEW(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameW), 0, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeEnumResourceLanguagesExA(hK32, MAKEINTRESOURCEA(16), MAKEINTRESOURCEA(1), std::bit_cast<void*>(&KbCallbacks::EnumResLangA), 0, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeEnumResourceLanguagesExW(hK32, MAKEINTRESOURCEW(16), MAKEINTRESOURCEW(1), std::bit_cast<void*>(&KbCallbacks::EnumResLangW), 0, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeBaseDllFreeResourceId(nullptr).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceTypesExA(hK32, std::bit_cast<void*>(&KbCallbacks::EnumResTypeA), 0, 0U, 0U), 0ULL, "InvokeEnumResourceTypesExA");
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceTypesExW(hK32, std::bit_cast<void*>(&KbCallbacks::EnumResTypeW), 0, 0U, 0U), 0ULL, "InvokeEnumResourceTypesExW");
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceNamesA(hK32, MAKEINTRESOURCEA(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameA), 0), 0ULL, "InvokeEnumResourceNamesA");
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceNamesW(hK32, MAKEINTRESOURCEW(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameW), 0), 0ULL, "InvokeEnumResourceNamesW");
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceNamesExA(hK32, MAKEINTRESOURCEA(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameA), 0, 0U, 0U), 0ULL, "InvokeEnumResourceNamesExA");
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceNamesExW(hK32, MAKEINTRESOURCEW(16), std::bit_cast<void*>(&KbCallbacks::EnumResNameW), 0, 0U, 0U), 0ULL, "InvokeEnumResourceNamesExW");
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceLanguagesExA(hK32, MAKEINTRESOURCEA(16), MAKEINTRESOURCEA(1), std::bit_cast<void*>(&KbCallbacks::EnumResLangA), 0, 0U, 0U), 0ULL, "InvokeEnumResourceLanguagesExA");
+    CbNt::Testing::ExpectValEq(KB::InvokeEnumResourceLanguagesExW(hK32, MAKEINTRESOURCEW(16), MAKEINTRESOURCEW(1), std::bit_cast<void*>(&KbCallbacks::EnumResLangW), 0, 0U, 0U), 0ULL, "InvokeEnumResourceLanguagesExW");
+    CbNt::Testing::ExpectValNe(KB::InvokeBaseDllFreeResourceId(nullptr), 0ULL, "InvokeBaseDllFreeResourceId");
 
     // NLS / Time / Env / Path / Process / System queries (internal NLS/DelayLoad/PCW/PSM/Package/GP/Restricted
     // subsystems execute live inside isolated --child-exec workers below to guard against OS-patch WIL FailFast!)
@@ -1497,7 +1507,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_GT(KB::InvokeGetTimeFormatW(LOCALE_INVARIANT, 0U, nullptr, nullptr, sBufW.data(), 64).value_or(0), 0);
     EXPECT_GT(KB::InvokeGetTimeFormatEx(L"en-US", 0U, nullptr, nullptr, sBufW.data(), 64).value_or(0), 0);
     EXPECT_GT(KB::InvokeGetDurationFormatEx(L"en-US", 0U, nullptr, 10000000ULL, nullptr, sBufW.data(), 64).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeEnumLanguageGroupLocalesW(std::bit_cast<void*>(&KbCallbacks::EnumLangGrpLocW), LGRPID_WESTERN_EUROPE, 0U, 0).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeEnumLanguageGroupLocalesW(std::bit_cast<void*>(&KbCallbacks::EnumLangGrpLocW), LGRPID_WESTERN_EUROPE, 0U, 0), "InvokeEnumLanguageGroupLocalesW");
 
     FILETIME ft1{}, ft2{};
     SYSTEMTIME st1{};
@@ -1528,9 +1538,9 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     std::uint64_t cycTime = 0ULL;
     EXPECT_NE(KB::InvokeQueryProcessCycleTime(hSelf, &cycTime).value_or(0), 0);
     std::uint32_t idleLen = 0U;
-    EXPECT_TRUE(KB::InvokeQueryIdleProcessorCycleTime(&idleLen, nullptr).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeQueryIdleProcessorCycleTime(&idleLen, nullptr), "InvokeQueryIdleProcessorCycleTime");
     idleLen = 0U;
-    EXPECT_TRUE(KB::InvokeQueryIdleProcessorCycleTimeEx(0U, &idleLen, nullptr).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeQueryIdleProcessorCycleTimeEx(0U, &idleLen, nullptr), "InvokeQueryIdleProcessorCycleTimeEx");
 
     EXPECT_GT(KB::InvokeGetCurrentDirectoryA(MAX_PATH, sBufA.data()).value_or(0U), 0U);
     EXPECT_GT(KB::InvokeGetSystemDirectoryA(sBufA.data(), MAX_PATH).value_or(0U), 0U);
@@ -1545,7 +1555,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_NE(KB::InvokePathFindNextComponentW(L"C:\\Windows\\System32").value_or(nullptr), nullptr);
     EXPECT_EQ(KB::InvokeUrlCompareA("https://a.example/", "https://a.example", TRUE).value_or(1), 0);
 
-    EXPECT_TRUE(KB::InvokeGetCurrentProcessorNumber().has_value());
+    CbNt::Testing::ExpectValNe(KB::InvokeGetCurrentProcessorNumber(), 0ULL, "InvokeGetCurrentProcessorNumber");
     PROCESSOR_NUMBER pn{};
     EXPECT_TRUE(KB::InvokeGetCurrentProcessorNumberEx(&pn).has_value());
     EXPECT_EQ(KB::InvokeGetCurrentThread().value_or(nullptr), ::GetCurrentThread());
@@ -1557,13 +1567,13 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     std::uint32_t imgLen = MAX_PATH;
     EXPECT_NE(KB::InvokeQueryFullProcessImageNameA(hSelf, 0U, sBufA.data(), &imgLen).value_or(0), 0);
     std::uint16_t grpCnt = 0U;
-    EXPECT_TRUE(KB::InvokeGetProcessGroupAffinity(hSelf, &grpCnt, nullptr).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeGetProcessGroupAffinity(hSelf, &grpCnt, nullptr), 0ULL, "InvokeGetProcessGroupAffinity");
     std::uint16_t reqMasks = 0U;
-    EXPECT_TRUE(KB::InvokeGetProcessDefaultCpuSetMasks(hSelf, nullptr, 0U, &reqMasks).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeGetProcessDefaultCpuSetMasks(hSelf, nullptr, 0U, &reqMasks), "InvokeGetProcessDefaultCpuSetMasks");
     std::uint32_t reqIds = 0U;
-    EXPECT_TRUE(KB::InvokeGetProcessDefaultCpuSets(hSelf, nullptr, 0U, &reqIds).has_value());
+    CbNt::Testing::ExpectBoolTrue(KB::InvokeGetProcessDefaultCpuSets(hSelf, nullptr, 0U, &reqIds), "InvokeGetProcessDefaultCpuSets");
     std::uint32_t sysCpuLen = 0U;
-    EXPECT_TRUE(KB::InvokeGetSystemCpuSetInformation(nullptr, 0U, &sysCpuLen, hSelf, 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeGetSystemCpuSetInformation(nullptr, 0U, &sysCpuLen, hSelf, 0U), 0ULL, "InvokeGetSystemCpuSetInformation");
     std::int32_t boostDis = 0;
     EXPECT_NE(KB::InvokeGetProcessPriorityBoost(hSelf, &boostDis).value_or(0), 0);
     std::size_t minWs = 0U, maxWs = 0U;
@@ -1576,24 +1586,24 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_TRUE(KB::InvokeGetStartupInfoW(&siW).has_value());
     std::uint32_t numSysLang = 0U, cchSysLang = 0U;
     EXPECT_NE(KB::InvokeGetSystemPreferredUILanguages(MUI_LANGUAGE_NAME, &numSysLang, nullptr, &cchSysLang).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeGetThreadErrorMode().has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeGetThreadErrorMode(), 0ULL, "InvokeGetThreadErrorMode");
     std::int32_t isCrit = 0, inJob = 0;
     EXPECT_NE(KB::InvokeIsProcessCritical(hSelf, &isCrit).value_or(0), 0);
     EXPECT_NE(KB::InvokeIsProcessInJob(hSelf, nullptr, &inJob).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeIsThreadAFiber().has_value());
-    EXPECT_TRUE(KB::InvokeTlsGetValue2(0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeIsThreadAFiber(), 0ULL, "InvokeIsThreadAFiber");
+    CbNt::Testing::ExpectPtrNull(KB::InvokeTlsGetValue2(0U), "InvokeTlsGetValue2");
     std::uint32_t sessId = 0U;
     EXPECT_NE(KB::InvokeProcessIdToSessionId(::GetCurrentProcessId(), &sessId).value_or(0), 0);
-    EXPECT_TRUE(KB::InvokeWTSGetServiceSessionId().has_value());
-    EXPECT_TRUE(KB::InvokeCeipIsOptedIn().has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeWTSGetServiceSessionId(), 0ULL, "InvokeWTSGetServiceSessionId");
+    CbNt::Testing::ExpectValEq(KB::InvokeCeipIsOptedIn(), 0ULL, "InvokeCeipIsOptedIn");
     if (HANDLE hp = KB::InvokeOpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, ::GetCurrentProcessId()).value_or(nullptr); hp != nullptr) ::CloseHandle(hp);
     if (HANDLE ht = KB::InvokeOpenThread(THREAD_QUERY_LIMITED_INFORMATION, FALSE, ::GetCurrentThreadId()).value_or(nullptr); ht != nullptr) ::CloseHandle(ht);
 
-    EXPECT_TRUE(KB::InvokeQueryOptionalDelayLoadedAPI(::GetModuleHandleW(nullptr), "cbnt_none.dll", "NoFn", 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeQueryOptionalDelayLoadedAPI(::GetModuleHandleW(nullptr), "cbnt_none.dll", "NoFn", 0U), 0ULL, "InvokeQueryOptionalDelayLoadedAPI");
     EXPECT_TRUE(KB::InvokeRestoreLastError(ERROR_SUCCESS).has_value());
     EXPECT_TRUE(KB::InvokeOutputDebugStringA("").has_value());
-    EXPECT_TRUE(KB::InvokeSwitchToThread().has_value());
-    EXPECT_TRUE(KB::InvokeBeep(0U, 0U).has_value());
+    CbNt::Testing::ExpectValEq(KB::InvokeSwitchToThread(), 0ULL, "InvokeSwitchToThread");
+    CbNt::Testing::ExpectValEq(KB::InvokeBeep(0U, 0U), 0ULL, "InvokeBeep");
     void* shObj = nullptr;
     GUID bogusGuid{ 0x99999999U, 0x1111U, 0x2222U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
     EXPECT_LT(KB::InvokeSHCoCreateInstance(nullptr, &bogusGuid, nullptr, &bogusGuid, &shObj).value_or(0), 0);
@@ -1618,11 +1628,11 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_EQ(KB::InvokeCreateProcessInternalW(nullptr, L"Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, 0, 0U, nullptr, nullptr, &siW, &pi, &newTok).value_or(1), 0);
 
     // F. ALL 5 kernelbase retired stubs invoked LIVE!
-    EXPECT_TRUE(KB::InvokeAppXGetOSMinVersion(0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeAppXUpdatePackageCapabilities(0U, 0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeExtensionProgIdExists(0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeWerpNotifyLoadStringResource(0U, 0U, 0U, 0U).has_value());
-    EXPECT_TRUE(KB::InvokeWerpNotifyUseStringResource(0U).has_value());
+    CbNt::Testing::ExpectHrErr(KB::InvokeAppXGetOSMinVersion(0U, 0U), "InvokeAppXGetOSMinVersion");
+    CbNt::Testing::ExpectHrErr(KB::InvokeAppXUpdatePackageCapabilities(0U, 0U, 0U, 0U), "InvokeAppXUpdatePackageCapabilities");
+    CbNt::Testing::ExpectHrErr(KB::InvokeExtensionProgIdExists(0U, 0U, 0U), "InvokeExtensionProgIdExists");
+    CbNt::Testing::ExpectHrErr(KB::InvokeWerpNotifyLoadStringResource(0U, 0U, 0U, 0U), "InvokeWerpNotifyLoadStringResource");
+    CbNt::Testing::ExpectHrErr(KB::InvokeWerpNotifyUseStringResource(0U), "InvokeWerpNotifyUseStringResource");
 
     // G. ALL 17 layer PE data exports: live address + readable memory content verified!
     auto verifyReadableData = [](const auto& res, const char* name)

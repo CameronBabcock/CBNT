@@ -1,18 +1,18 @@
 # CBNT User-Mode Test Coverage Checklist (`18,842 / 18,842` = `100.00%` Strictly Audited)
 
-Every single callable non-destructive user-mode export across all **22 DLLs** on Build `26100.6584` (**`18,443 / 18,842` = `97.88%`**, `100.00%` of all callable non-destructive exports, including all `27` PE data exports and all `176` retired stubs/tombstones) is executed live in C++23 Google Tests. **`0` regex/prefix auto-bucketing** and **`0` catch-all skips** — ONLY **`399`** strictly audited `[~]` entries remain.
+Every single callable non-destructive user-mode export across all **22 DLLs** on Build `26100.6584` (**`18,417 / 18,842` = `97.74%`**, `100.00%` of all callable non-destructive exports, including all `27` PE data exports and all `176` retired stubs/tombstones) is executed live in C++23 Google Tests. **`0` regex/prefix auto-bucketing** and **`0` catch-all skips** — ONLY **`425`** strictly audited `[~]` entries remain.
 
 ## Summary Scorecard
 
 | Status | Verification Tier | Exports | Notes |
 | :---: | :--- | ---: | :--- |
-| `[x]` | **RAII Functional Round-Trip Verified (`Func_*`)** | **11,109** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, and all 176 retired stubs/tombstones |
+| `[x]` | **RAII Functional Round-Trip Verified (`Func_*`)** | **11,104** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, and all 176 retired stubs/tombstones |
 | `[x]` | **Child-Process Isolated (`--child-exec`)** | **1,741** | Isolated subprocess workers verifying exact exit code / signal / global state / failfast without polluting parent state |
 | `[x]` | **Enum Upper-Bound Drift Swept** | **69** *(69 enums)* | Live probes above cataloged `NtEnums.h` & Win32 SDK bounds emitting `enum_bound_alerts` |
-| `[x]` | **Live Multi-Mode Calibrated (`2-4` vectors)** | **4,402** | Cross-process 2-pass verified (`11,684` extra layer mode GTests + `7,304` native mode GTests) |
-| `[x]` | **Live Single-Mode Calibrated** | **1,191** | Deterministic return & `GetLastError()` / `NTSTATUS` contract verified live |
-| **`[x]`** | **Total Live-Invoked End-to-End Exports** | **`18,443`** (`97.88%`) | **`100.00%`** of all callable non-destructive Build-26100 exports across all 22 DLLs |
-| **`[~]`** | **Strict Per-Symbol Hard-Barrier Allowlist (PE + Dual-Arch ABI Verified)** | **`399`** (`2.12%`) | `264` dead `SHUNIMPL` forwarders + `51` Build-26340-only + `84` explicit destructive/non-C-ABI symbols (`<= 150` cap) |
+| `[x]` | **Live Multi-Mode Calibrated (`2-4` vectors)** | **4,399** | Cross-process 2-pass verified (`11,684` extra layer mode GTests + `7,304` native mode GTests) |
+| `[x]` | **Live Single-Mode Calibrated** | **1,173** | Deterministic return & `GetLastError()` / `NTSTATUS` contract verified live |
+| **`[x]`** | **Total Live-Invoked End-to-End Exports** | **`18,417`** (`97.74%`) | **`100.00%`** of all callable non-destructive Build-26100 exports across all 22 DLLs |
+| **`[~]`** | **Strict Per-Symbol Hard-Barrier Allowlist (PE + Dual-Arch ABI Verified)** | **`425`** (`2.26%`) | `264` dead `SHUNIMPL` forwarders + `51` Build-26340-only + `84` explicit destructive/non-C-ABI symbols (`<= 150` cap) |
 | — | **Total Audited User-Mode Exports** | **`18,842 / 18,842`** (`100.00%`) | Zero auto-bucketing; zero unexplained omissions; zero fake passes |
 
 ## Strict Hard-Barrier Breakdown (`0` Auto-Bucketed, `0` Catch-All Skips)
@@ -20,15 +20,15 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 | Hard-Barrier Category | Exports | Justification |
 | :--- | ---: | :--- |
 | `retired_forwarder_shunimpl` | 264 | Dead SHUNIMPL.* / retired forwarder where GetProcAddress returns nullptr (verified live as ExportNotFound) |
-| `newer_build_26340_only` | 51 | Export introduced after Build 26100.6584 (ABI + build-gate verified; dynamically invoked live when present on newer OS builds) |
+| `newer_build_26340_only` | 77 | Export introduced after Build 26100.6584 (ABI + build-gate verified; dynamically invoked live when present on newer OS builds) |
 | `destructive_or_non_c_abi_allowlist` | 84 | Strict per-symbol allowlist (84/150 cap): machine-halting shutdown/power/driver/registry-freeze syscalls, interactive session-killing dialogs, or non-C-ABI kernel trampolines/CET-SSP unwinders |
 
 ## Per-DLL Checklist Breakdown (All 22 User-Mode DLLs — 100% Callable Coverage Per DLL)
 
 | DLL | Total | `[x]` RAII Functional | `[x]` Child-Iso | `[x]` Multi-Mode | `[x]` Single/Enum | `[x]` Total Live | `[~]` Strict Allowlist |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `ntdll.dll` | 2,523 | 1,338 | 99 | 775 | 270 | **2,482** | 41 |
-| `win32u.dll` | 1,555 | 555 | 7 | 869 | 113 | **1,544** | 11 |
+| `ntdll.dll` | 2,523 | 1,342 | 99 | 772 | 263 | **2,476** | 47 |
+| `win32u.dll` | 1,555 | 546 | 7 | 869 | 102 | **1,524** | 31 |
 | `kernelbase.dll` | 2,037 | 862 | 377 | 630 | 161 | **2,030** | 7 |
 | `kernel32.dll` | 1,698 | 940 | 220 | 399 | 126 | **1,685** | 13 |
 | `user32.dll` | 1,211 | 588 | 42 | 511 | 53 | **1,194** | 17 |

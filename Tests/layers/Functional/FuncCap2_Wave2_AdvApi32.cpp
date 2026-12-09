@@ -7,6 +7,7 @@
 ///        and --child-exec + ScopedRestrictedThreadToken for global/registry/security mutators.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/AdvApi32Exports.h>
 #include <SubsystemFixtures.h>
@@ -38,42 +39,43 @@ namespace Fix = CbNt::Testing;
 // ============================================================================
 int ChildWave2AdvApi32Isolated()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     // 1. Process-global predefined registry override & cache disable (safe inside child!)
     if (ADV::InvokeRegOverridePredefKey(HKEY_CURRENT_USER, nullptr).value_or(-1) != 0)
     {
         return 11;
     }
-    static_cast<void>(ADV::InvokeRegDisablePredefinedCache());
-    static_cast<void>(ADV::InvokeRegDisablePredefinedCacheEx());
+    childVerify.VerifyVoidAbiCall(ADV::InvokeRegDisablePredefinedCache(), "InvokeRegDisablePredefinedCache");
+    childVerify.VerifyVoidAbiCall(ADV::InvokeRegDisablePredefinedCacheEx(), "InvokeRegDisablePredefinedCacheEx");
 
     // 2. Process-global thread token impersonation & revert + WaitChain COM callback + Idle task reg
     if (ADV::InvokeImpersonateAnonymousToken(::GetCurrentThread()).value_or(0) != 0)
     {
-        static_cast<void>(ADV::InvokeSetThreadToken(nullptr, nullptr));
+        childVerify.VerifyBoolTrue(ADV::InvokeSetThreadToken(nullptr, nullptr), "InvokeSetThreadToken");
     }
     static_cast<void>(ADV::InvokeRegisterWaitChainCOMCallback(nullptr, nullptr));
     HANDLE hIdleStart = nullptr;
     HANDLE hIdleStop = nullptr;
-    static_cast<void>(ADV::InvokeRegisterIdleTask(0, 0U, &hIdleStart, &hIdleStop));
-    static_cast<void>(ADV::InvokeUnregisterIdleTask(0U, nullptr, nullptr));
+    childVerify.VerifyWin32Err(ADV::InvokeRegisterIdleTask(0, 0U, &hIdleStart, &hIdleStop), "InvokeRegisterIdleTask");
+    childVerify.VerifyEq(ADV::InvokeUnregisterIdleTask(0U, nullptr, nullptr), 0ULL, "InvokeUnregisterIdleTask");
 
     // 3. Credential profile notifications & internal Credp* helpers
-    static_cast<void>(ADV::InvokeCredProfileLoadedEx(0U));
-    static_cast<void>(ADV::InvokeCredProfileUnloaded());
+    childVerify.VerifyBoolTrue(ADV::InvokeCredProfileLoadedEx(0U), "InvokeCredProfileLoadedEx");
+    childVerify.VerifyBoolTrue(ADV::InvokeCredProfileUnloaded(), "InvokeCredProfileUnloaded");
     std::array<std::uint64_t, 16> emptyCred{};
-    static_cast<void>(ADV::InvokeCredpConvertOneCredentialSize(0, emptyCred.data()));
+    childVerify.VerifyNe(ADV::InvokeCredpConvertOneCredentialSize(0, emptyCred.data()), 0ULL, "InvokeCredpConvertOneCredentialSize");
     void* convCredOut = nullptr;
-    static_cast<void>(ADV::InvokeCredpConvertCredential(0, 0, nullptr, &convCredOut));
+    childVerify.VerifyWin32Err(ADV::InvokeCredpConvertCredential(0, 0, nullptr, &convCredOut), "InvokeCredpConvertCredential");
     if (convCredOut != nullptr) ::LocalFree(convCredOut);
     void* convTiOut = nullptr;
     std::uint32_t tiOut = 0U;
-    static_cast<void>(ADV::InvokeCredpConvertTargetInfo(0, nullptr, &convTiOut, &tiOut));
+    childVerify.VerifyWin32Err(ADV::InvokeCredpConvertTargetInfo(0, nullptr, &convTiOut, &tiOut), "InvokeCredpConvertTargetInfo");
     if (convTiOut != nullptr) ::LocalFree(convTiOut);
-    static_cast<void>(ADV::InvokeCredpDecodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())));
-    static_cast<void>(ADV::InvokeCredpEncodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())));
+    childVerify.VerifyBoolTrue(ADV::InvokeCredpDecodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())), "InvokeCredpDecodeCredential");
+    childVerify.VerifyBoolTrue(ADV::InvokeCredpEncodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())), "InvokeCredpEncodeCredential");
     void* encSecretOut = nullptr;
     std::uint32_t encOut = 0U;
-    static_cast<void>(ADV::InvokeCredpEncodeSecret(0, nullptr, 0U, &encSecretOut, &encOut));
+    childVerify.VerifyEq(ADV::InvokeCredpEncodeSecret(0, nullptr, 0U, &encSecretOut, &encOut), 0ULL, "InvokeCredpEncodeSecret");
     if (encSecretOut != nullptr) ::LocalFree(encSecretOut);
 
     // 4. Restricted-token mutators (Audit, Safer, IdleTasks, Shutdown Abort, SCM, Reg hive load/unload, LSA)
@@ -83,8 +85,8 @@ int ChildWave2AdvApi32Isolated()
         return 12;
     }
 
-    static_cast<void>(ADV::InvokeProcessIdleTasks());
-    static_cast<void>(ADV::InvokeProcessIdleTasksW(nullptr, nullptr, L"", 0));
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeProcessIdleTasks(), "InvokeProcessIdleTasks");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeProcessIdleTasksW(nullptr, nullptr, L"", 0), "InvokeProcessIdleTasksW");
 
     SECURITY_DESCRIPTOR emptyAuditSd{};
     ::InitializeSecurityDescriptor(&emptyAuditSd, SECURITY_DESCRIPTOR_REVISION);
@@ -97,29 +99,29 @@ int ChildWave2AdvApi32Isolated()
     if (ADV::InvokeAuditSetSystemPolicy(nullptr, 0U).value_or(static_cast<std::uint8_t>(1U)) != 0U) return 19;
 
     std::uint32_t popOut = 0U;
-    static_cast<void>(ADV::InvokeSaferiPopulateDefaultsInRegistry(nullptr, &popOut));
-    static_cast<void>(ADV::InvokeSetInformationCodeAuthzPolicyW(1U, 0U, 0U, nullptr, nullptr));
-    static_cast<void>(ADV::InvokeNotifyBootConfigStatus(1));
-    static_cast<void>(ADV::InvokeI_ScReparseServiceDatabase(0U));
-    static_cast<void>(ADV::InvokeI_ScSendTSMessage(0U, 0, 0, 0U));
-    static_cast<void>(ADV::InvokeLsaConfigureAutoLogonCredentials());
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeSaferiPopulateDefaultsInRegistry(nullptr, &popOut), "InvokeSaferiPopulateDefaultsInRegistry");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeSetInformationCodeAuthzPolicyW(1U, 0U, 0U, nullptr, nullptr), "InvokeSetInformationCodeAuthzPolicyW");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeNotifyBootConfigStatus(1), "InvokeNotifyBootConfigStatus");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeI_ScReparseServiceDatabase(0U), "InvokeI_ScReparseServiceDatabase");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeI_ScSendTSMessage(0U, 0, 0, 0U), "InvokeI_ScSendTSMessage");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaConfigureAutoLogonCredentials(), "InvokeLsaConfigureAutoLogonCredentials");
 
     HKEY hApp = nullptr;
-    static_cast<void>(ADV::InvokeRegLoadAppKeyA("Z:\\cbnt_nonexistent_hive.dat", &hApp, KEY_READ, 0U, 0U));
-    static_cast<void>(ADV::InvokeRegLoadAppKeyW(L"Z:\\cbnt_nonexistent_hive.dat", &hApp, KEY_READ, 0U, 0U));
-    static_cast<void>(ADV::InvokeRegLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE", "Z:\\cbnt_nonexistent_hive.dat"));
-    static_cast<void>(ADV::InvokeRegLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE", L"Z:\\cbnt_nonexistent_hive.dat"));
-    static_cast<void>(ADV::InvokeRegUnLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE"));
-    static_cast<void>(ADV::InvokeRegUnLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE"));
-    static_cast<void>(ADV::InvokeRegReplaceKeyA(HKEY_CURRENT_USER, "Software\\CBNT_NONEXISTENT_KEY_999", "Z:\\a.hiv", "Z:\\b.hiv"));
-    static_cast<void>(ADV::InvokeRegReplaceKeyW(HKEY_CURRENT_USER, L"Software\\CBNT_NONEXISTENT_KEY_999", L"Z:\\a.hiv", L"Z:\\b.hiv"));
-    static_cast<void>(ADV::InvokeRegRestoreKeyA(nullptr, "Z:\\a.hiv", 0U));
-    static_cast<void>(ADV::InvokeRegRestoreKeyW(nullptr, L"Z:\\a.hiv", 0U));
-    static_cast<void>(ADV::InvokeLsaDisableUserArso(nullptr));
-    static_cast<void>(ADV::InvokeLsaEnableUserArso(nullptr));
-    static_cast<void>(ADV::InvokeLsaProfileDeleted(nullptr));
-    static_cast<void>(ADV::InvokeLsaSetCAPs(nullptr, 0U, 0U));
-    static_cast<void>(ADV::InvokeLsaSetLocalSystemAccess(nullptr));
+    childVerify.VerifyValIn(ADV::InvokeRegLoadAppKeyA("Z:\\cbnt_nonexistent_hive.dat", &hApp, KEY_READ, 0U, 0U), { 0ULL, 2ULL, 3ULL, 5ULL, 32ULL, 87ULL, 1314ULL }, "InvokeRegLoadAppKeyA");
+    childVerify.VerifyValIn(ADV::InvokeRegLoadAppKeyW(L"Z:\\cbnt_nonexistent_hive.dat", &hApp, KEY_READ, 0U, 0U), { 0ULL, 2ULL, 3ULL, 5ULL, 32ULL, 87ULL, 1314ULL }, "InvokeRegLoadAppKeyW");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE", "Z:\\cbnt_nonexistent_hive.dat"), "InvokeRegLoadKeyA");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE", L"Z:\\cbnt_nonexistent_hive.dat"), "InvokeRegLoadKeyW");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegUnLoadKeyA(HKEY_USERS, "CBNT_NONEXISTENT_HIVE"), "InvokeRegUnLoadKeyA");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegUnLoadKeyW(HKEY_USERS, L"CBNT_NONEXISTENT_HIVE"), "InvokeRegUnLoadKeyW");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegReplaceKeyA(HKEY_CURRENT_USER, "Software\\CBNT_NONEXISTENT_KEY_999", "Z:\\a.hiv", "Z:\\b.hiv"), "InvokeRegReplaceKeyA");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegReplaceKeyW(HKEY_CURRENT_USER, L"Software\\CBNT_NONEXISTENT_KEY_999", L"Z:\\a.hiv", L"Z:\\b.hiv"), "InvokeRegReplaceKeyW");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegRestoreKeyA(nullptr, "Z:\\a.hiv", 0U), "InvokeRegRestoreKeyA");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeRegRestoreKeyW(nullptr, L"Z:\\a.hiv", 0U), "InvokeRegRestoreKeyW");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaDisableUserArso(nullptr), "InvokeLsaDisableUserArso");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaEnableUserArso(nullptr), "InvokeLsaEnableUserArso");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaProfileDeleted(nullptr), "InvokeLsaProfileDeleted");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaSetCAPs(nullptr, 0U, 0U), "InvokeLsaSetCAPs");
+    childVerify.VerifyNonZeroOrLastError(ADV::InvokeLsaSetLocalSystemAccess(nullptr), "InvokeLsaSetLocalSystemAccess");
 
     // 5. StartServiceCtrlDispatcherA/W (sets one-shot global latch; empty terminator table fails cleanly!)
     SERVICE_TABLE_ENTRYA emptyTblA[1]{ { nullptr, nullptr } };
@@ -127,7 +129,7 @@ int ChildWave2AdvApi32Isolated()
     if (ADV::InvokeStartServiceCtrlDispatcherA(emptyTblA).value_or(1) != 0) return 20;
     if (ADV::InvokeStartServiceCtrlDispatcherW(emptyTblW).value_or(1) != 0) return 21;
 
-    return 0;
+    return childVerify.ExitCode();
 }
 
 const Fix::ChildSpecRegistrar g_regWave2AdvApi("wave2_advapi32_isolated", &ChildWave2AdvApi32Isolated);
@@ -235,7 +237,7 @@ TEST(Func_Cap2_Wave2, AdvApi32CryptoSystemFunctionsAndLiveSubsystems)
     std::uintptr_t hProv = 0U;
     ASSERT_NE(ADV::InvokeCryptAcquireContextA(&hProv, nullptr, nullptr, 1U /*PROV_RSA_FULL*/, 0xF0000000U /*CRYPT_VERIFYCONTEXT*/).value_or(0), 0);
     ASSERT_NE(hProv, 0U);
-    static_cast<void>(ADV::InvokeCryptReleaseContext(hProv, 0U));
+    CbNt::Testing::ExpectBoolTrue(ADV::InvokeCryptReleaseContext(hProv, 0U), "InvokeCryptReleaseContext");
 
     std::uint32_t provType = 0U;
     std::uint32_t cbName = 0U;
@@ -257,8 +259,8 @@ TEST(Func_Cap2_Wave2, AdvApi32CryptoSystemFunctionsAndLiveSubsystems)
 
     struct LocalOpStart { std::uint32_t version; std::uint32_t opId; std::uint32_t flags; };
     LocalOpStart opS{ 1U, 777U, 0U };
-    EXPECT_TRUE(ADV::InvokeOperationStart(&opS).has_value());
-    EXPECT_TRUE(ADV::InvokeOperationEnd(&opS).has_value());
+    CbNt::Testing::ExpectBoolTrue(ADV::InvokeOperationStart(&opS), "InvokeOperationStart");
+    CbNt::Testing::ExpectBoolTrue(ADV::InvokeOperationEnd(&opS), "InvokeOperationEnd");
 
     GUID perfGuid{ 0x6B112233U, 0x4455U, 0x6677U, { 0x88U, 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0xEEU, 0x01U } };
     HANDLE hPerfProv = nullptr;
@@ -279,16 +281,16 @@ TEST(Func_Cap2_Wave2, AdvApi32CryptoSystemFunctionsAndLiveSubsystems)
 
     // D. PerfReg*, BaseReg*, RemoteReg*, Reg*Transacted/Save/MUI/CurrentUser
     HKEY hPerfNull = nullptr;
-    EXPECT_TRUE(ADV::InvokePerfRegCloseKey(&hPerfNull).has_value());
+    CbNt::Testing::ExpectValEq(ADV::InvokePerfRegCloseKey(&hPerfNull), 0ULL, "InvokePerfRegCloseKey");
     std::array<std::uint16_t, 64> perfName{};
     std::uint64_t perfQ = 0ULL;
     EXPECT_EQ(ADV::InvokePerfRegEnumKey(0U, 0U, perfName.data(), 0U, nullptr, &perfQ).value_or(0U), 259U);
     struct LocalUs { std::uint16_t length; std::uint16_t maxLength; wchar_t* buffer; };
     LocalUs emptyPerfClass{ 0U, 0U, nullptr };
     std::uint32_t u1 = 0U, u2 = 0U, u3 = 0U, u4 = 0U, u5 = 0U, u6 = 0U, lenNeed = 0U;
-    EXPECT_TRUE(ADV::InvokePerfRegQueryInfoKey(nullptr, std::bit_cast<std::uintptr_t>(&emptyPerfClass), 0U, &u1, &u2, &u3, &u4, &u5, &u6, &lenNeed, &perfQ).has_value());
+    CbNt::Testing::ExpectValEq(ADV::InvokePerfRegQueryInfoKey(nullptr, std::bit_cast<std::uintptr_t>(&emptyPerfClass), 0U, &u1, &u2, &u3, &u4, &u5, &u6, &lenNeed, &perfQ), 0ULL, "InvokePerfRegQueryInfoKey");
     wchar_t emptyPerfW[] = L"";
-    EXPECT_TRUE(ADV::InvokePerfRegSetValue(0, emptyPerfW, 0U, 0U, nullptr, 0U).has_value());
+    CbNt::Testing::ExpectWin32Err(ADV::InvokePerfRegSetValue(0, emptyPerfW, 0U, 0U, nullptr, 0U), "InvokePerfRegSetValue");
 
     HKEY hRpcNull = nullptr;
     EXPECT_TRUE(CallMayRaiseRpcException([&] { return ADV::InvokeBaseRegCloseKey(&hRpcNull); }));
@@ -323,11 +325,11 @@ TEST(Func_Cap2_Wave2, AdvApi32CryptoSystemFunctionsAndLiveSubsystems)
     EXPECT_NE(ADV::InvokeRegSaveKeyW(nullptr, L"Z:\\cbnt_none.hiv", nullptr).value_or(0), 0);
     EXPECT_NE(ADV::InvokeRegSaveKeyExA(nullptr, "Z:\\cbnt_none.hiv", nullptr, 1U).value_or(0), 0);
     EXPECT_NE(ADV::InvokeRegSaveKeyExW(nullptr, L"Z:\\cbnt_none.hiv", nullptr, 1U).value_or(0), 0);
-    static_cast<void>(ADV::InvokeRegCloseKey(hCurUser));
+    CbNt::Testing::ExpectValEq(ADV::InvokeRegCloseKey(hCurUser), 0ULL, "InvokeRegCloseKey");
 
     // E. Misc: Ordinal_1000, MIDL_user_free_Ext, NpGetUserName, AppMgmt/MSI
-    EXPECT_TRUE(ADV::InvokeOrdinal_1000(0U, 0).has_value());
-    EXPECT_TRUE(ADV::InvokeMIDL_user_free_Ext(nullptr).has_value());
+    CbNt::Testing::ExpectValNe(ADV::InvokeOrdinal_1000(0U, 0), 0ULL, "InvokeOrdinal_1000");
+    CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeMIDL_user_free_Ext(nullptr), "InvokeMIDL_user_free_Ext");
     std::array<wchar_t, 64> npBuf{};
     EXPECT_EQ(ADV::InvokeNpGetUserName(nullptr, npBuf.data(), 64U).value_or(static_cast<std::uint8_t>(1U)), 0U);
     wchar_t emptyMsi[] = L"";
@@ -347,7 +349,7 @@ TEST(Func_Cap2_Wave2, AdvApi32CryptoSystemFunctionsAndLiveSubsystems)
     badInstallInfo[0] = 0xFFFFFFFFU; // Invalid INSTALLSPECTYPE -> returns ERROR_INVALID_PARAMETER cleanly
     EXPECT_NE(ADV::InvokeInstallApplication(badInstallInfo.data()).value_or(0U), 0U);
     wchar_t fakeProdCode[] = L"{00000000-0000-0000-0000-000000000000}";
-    EXPECT_TRUE(ADV::InvokeUninstallApplication(fakeProdCode, 0U).has_value());
+    CbNt::Testing::ExpectValEq(ADV::InvokeUninstallApplication(fakeProdCode, 0U), 0ULL, "InvokeUninstallApplication");
 }
 
 // ============================================================================
@@ -402,22 +404,22 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
         void* privSdEx = nullptr;
         if (ADV::InvokeCreatePrivateObjectSecurityEx(nullptr, &initSd, &privSdEx, nullptr, 0, 0U, hImpTok, &gm).value_or(0) != 0 && privSdEx != nullptr)
         {
-            static_cast<void>(ADV::InvokeDestroyPrivateObjectSecurity(&privSdEx));
+            CbNt::Testing::ExpectBoolTrue(ADV::InvokeDestroyPrivateObjectSecurity(&privSdEx), "InvokeDestroyPrivateObjectSecurity");
         }
         void* privSdMi = nullptr;
         if (ADV::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(nullptr, &initSd, &privSdMi, nullptr, 0U, 0, 0U, hImpTok, &gm).value_or(0) != 0 && privSdMi != nullptr)
         {
-            static_cast<void>(ADV::InvokeDestroyPrivateObjectSecurity(&privSdMi));
+            CbNt::Testing::ExpectBoolTrue(ADV::InvokeDestroyPrivateObjectSecurity(&privSdMi), "InvokeDestroyPrivateObjectSecurity");
         }
 
         // Real AdjustTokenGroups / AdjustTokenPrivileges (no-op empty state) + SetTokenInformation + ImpersonateLoggedOnUser
         std::uint32_t retLen = 0U;
-        EXPECT_TRUE(ADV::InvokeAdjustTokenGroups(hImpTok, 0, nullptr, 0U, nullptr, &retLen).has_value());
-        EXPECT_TRUE(ADV::InvokeAdjustTokenPrivileges(hImpTok, 0, nullptr, 0U, nullptr, &retLen).has_value());
+        CbNt::Testing::ExpectValEq(ADV::InvokeAdjustTokenGroups(hImpTok, 0, nullptr, 0U, nullptr, &retLen), 0ULL, "InvokeAdjustTokenGroups");
+        CbNt::Testing::ExpectValEq(ADV::InvokeAdjustTokenPrivileges(hImpTok, 0, nullptr, 0U, nullptr, &retLen), 0ULL, "InvokeAdjustTokenPrivileges");
         EXPECT_EQ(ADV::InvokeSetTokenInformation(hImpTok, 0U, nullptr, 0U).value_or(1), 0);
         if (ADV::InvokeImpersonateLoggedOnUser(hImpTok).value_or(0) != 0)
         {
-            static_cast<void>(ADV::InvokeSetThreadToken(nullptr, nullptr));
+            CbNt::Testing::ExpectBoolTrue(ADV::InvokeSetThreadToken(nullptr, nullptr), "InvokeSetThreadToken");
         }
         ::CloseHandle(hImpTok);
     }
@@ -437,8 +439,8 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
     EXPECT_EQ(ADV::InvokeAddConditionalAce(aclBuf.data(), ACL_REVISION_DS, 0U, 9U, GENERIC_READ, nullptr, nullptr, &condRet).value_or(1), 0);
 
     std::uint32_t audSucc = 0U, audFail = 0U;
-    EXPECT_TRUE(ADV::InvokeGetAuditedPermissionsFromAclA(aclBuf.data(), nullptr, &audSucc, &audFail).has_value());
-    EXPECT_TRUE(ADV::InvokeGetAuditedPermissionsFromAclW(aclBuf.data(), nullptr, &audSucc, &audFail).has_value());
+    CbNt::Testing::ExpectValNe(ADV::InvokeGetAuditedPermissionsFromAclA(aclBuf.data(), nullptr, &audSucc, &audFail), 0ULL, "InvokeGetAuditedPermissionsFromAclA");
+    CbNt::Testing::ExpectValEq(ADV::InvokeGetAuditedPermissionsFromAclW(aclBuf.data(), nullptr, &audSucc, &audFail), 0ULL, "InvokeGetAuditedPermissionsFromAclW");
     EXPECT_EQ(ADV::InvokeFreeInheritedFromArray(nullptr, 0U, nullptr).value_or(1U), 0U);
     EXPECT_NE(ADV::InvokeGetInheritanceSourceA(nullptr, 1U, DACL_SECURITY_INFORMATION, 0, nullptr, 0U, nullptr, nullptr, &gm, nullptr).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeGetInheritanceSourceW(nullptr, 1U, DACL_SECURITY_INFORMATION, 0, nullptr, 0U, nullptr, nullptr, &gm, nullptr).value_or(0U), 0U);
@@ -507,7 +509,7 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
     void* lvlH = nullptr;
     if (ADV::InvokeCreateCodeAuthzLevel(1U /*SAFER_SCOPEID_MACHINE*/, 0x40000U /*UNRESTRICTED*/, 1U /*OPEN*/, &lvlH, nullptr).value_or(0) != 0 && lvlH != nullptr)
     {
-        static_cast<void>(ADV::InvokeSaferCloseLevel(lvlH));
+        CbNt::Testing::ExpectBoolTrue(ADV::InvokeSaferCloseLevel(lvlH), "InvokeSaferCloseLevel");
     }
     struct LocalSaferPropsV1
     {
@@ -526,17 +528,17 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
     };
     LocalSaferPropsV1 saferProps{};
     saferProps.cbSize = sizeof(saferProps);
-    EXPECT_TRUE(ADV::InvokeIdentifyCodeAuthzLevelW(1U, &saferProps, &lvlH, nullptr).has_value());
-    if (lvlH != nullptr) { static_cast<void>(ADV::InvokeSaferCloseLevel(lvlH)); lvlH = nullptr; }
-    EXPECT_TRUE(ADV::InvokeSaferIdentifyLevel(1U, &saferProps, &lvlH, nullptr).has_value());
-    if (lvlH != nullptr) { static_cast<void>(ADV::InvokeSaferCloseLevel(lvlH)); lvlH = nullptr; }
+    CbNt::Testing::ExpectBoolTrue(ADV::InvokeIdentifyCodeAuthzLevelW(1U, &saferProps, &lvlH, nullptr), "InvokeIdentifyCodeAuthzLevelW");
+    if (lvlH != nullptr) { CbNt::Testing::ExpectBoolTrue(ADV::InvokeSaferCloseLevel(lvlH), "InvokeSaferCloseLevel"); lvlH = nullptr; }
+    CbNt::Testing::ExpectBoolTrue(ADV::InvokeSaferIdentifyLevel(1U, &saferProps, &lvlH, nullptr), "InvokeSaferIdentifyLevel");
+    if (lvlH != nullptr) { CbNt::Testing::ExpectBoolTrue(ADV::InvokeSaferCloseLevel(lvlH), "InvokeSaferCloseLevel"); lvlH = nullptr; }
     std::int32_t cmpLvl = 0;
     EXPECT_EQ(ADV::InvokeSaferiCompareTokenLevels(nullptr, nullptr, &cmpLvl).value_or(1), 0);
     HANDLE hfRead = ::CreateFileW(fPathW.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     struct LocalDllUs { std::uint16_t length; std::uint16_t maxLength; wchar_t* buffer; };
     LocalDllUs dllUs{ static_cast<std::uint16_t>(fPathW.size() * sizeof(wchar_t)), static_cast<std::uint16_t>((fPathW.size() + 1U) * sizeof(wchar_t)), mutPathW.data() };
     void* dllAllowedOut = nullptr;
-    EXPECT_TRUE(ADV::InvokeSaferiIsDllAllowed(hfRead, std::bit_cast<void**>(&dllUs)).has_value());
+    CbNt::Testing::ExpectValEq(ADV::InvokeSaferiIsDllAllowed(hfRead, std::bit_cast<void**>(&dllUs)), 0ULL, "InvokeSaferiIsDllAllowed");
     static_cast<void>(dllAllowedOut);
     if (hfRead != INVALID_HANDLE_VALUE) ::CloseHandle(hfRead);
 
@@ -558,7 +560,7 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
     if (hEvSrc != nullptr) EXPECT_NE(ADV::InvokeDeregisterEventSource(hEvSrc).value_or(0), 0);
     else EXPECT_EQ(ADV::InvokeDeregisterEventSource(nullptr).value_or(1), 0);
     HANDLE hEvSrcA = ADV::InvokeRegisterEventSourceA(nullptr, "Application").value_or(nullptr);
-    if (hEvSrcA != nullptr) static_cast<void>(ADV::InvokeDeregisterEventSource(hEvSrcA));
+    if (hEvSrcA != nullptr) CbNt::Testing::ExpectBoolTrue(ADV::InvokeDeregisterEventSource(hEvSrcA), "InvokeDeregisterEventSource");
     EXPECT_EQ(ADV::InvokeOpenBackupEventLogA(nullptr, "Z:\\cbnt_none.evtx").value_or(INVALID_HANDLE_VALUE), nullptr);
     EXPECT_EQ(ADV::InvokeOpenBackupEventLogW(nullptr, L"Z:\\cbnt_none.evtx").value_or(INVALID_HANDLE_VALUE), nullptr);
     EXPECT_EQ(ADV::InvokeBackupEventLogA(nullptr, "Z:\\cbnt_none.evtx").value_or(1), 0);
@@ -573,10 +575,10 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
     EXPECT_NE(ADV::InvokeAddUsersToEncryptedFileEx(0U, 0U, 0U, 0U).value_or(0U), 0U);
     EXPECT_TRUE(ADV::InvokeCloseEncryptedFileRaw(nullptr).has_value());
     EXPECT_NE(ADV::InvokeEncryptedFileKeyInfo(0U, 0U, 0U).value_or(0U), 0U);
-    EXPECT_TRUE(ADV::InvokeFreeEncryptedFileKeyInfo(0U).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeFreeEncryptedFileKeyInfo(0U), "InvokeFreeEncryptedFileKeyInfo");
     EXPECT_TRUE(ADV::InvokeFreeEncryptedFileMetadata(nullptr).has_value());
     EXPECT_TRUE(ADV::InvokeFreeEncryptionCertificateHashList(nullptr).has_value());
-    EXPECT_TRUE(ADV::InvokeFlushEfsCache(nullptr).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeFlushEfsCache(nullptr), "InvokeFlushEfsCache");
     void* efsCtx = nullptr;
     EXPECT_NE(ADV::InvokeOpenEncryptedFileRawA("Z:\\cbnt_none_efs.bin", 0U, &efsCtx).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeOpenEncryptedFileRawW(L"Z:\\cbnt_none_efs.bin", 0U, &efsCtx).value_or(0U), 0U);
@@ -617,17 +619,17 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
         void* polInfo = nullptr;
         if (ADV::InvokeLsaQueryInformationPolicy(hPol, 5U /*PolicyAccountDomainInformation*/, &polInfo).value_or(-1) >= 0 && polInfo != nullptr)
         {
-            static_cast<void>(ADV::InvokeLsaFreeMemory(polInfo));
+            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(polInfo), "InvokeLsaFreeMemory");
         }
         void* domInfo = nullptr;
         if (ADV::InvokeLsaQueryDomainInformationPolicy(hPol, 2U /*PolicyDomainEfsInformation*/, &domInfo).value_or(-1) >= 0 && domInfo != nullptr)
         {
-            static_cast<void>(ADV::InvokeLsaFreeMemory(domInfo));
+            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(domInfo), "InvokeLsaFreeMemory");
         }
         void* polSd = nullptr;
         if (ADV::InvokeLsaQuerySecurityObject(hPol, OWNER_SECURITY_INFORMATION, &polSd).value_or(-1) >= 0 && polSd != nullptr)
         {
-            static_cast<void>(ADV::InvokeLsaFreeMemory(polSd));
+            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(polSd), "InvokeLsaFreeMemory");
         }
         wchar_t privStr[] = L"SeChangeNotifyPrivilege";
         LocalLsaUStr privU{ 46U, 48U, privStr };
@@ -637,38 +639,38 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
             void* pName = nullptr;
             if (ADV::InvokeLsaLookupPrivilegeName(hPol, &privLuid, &pName).value_or(-1) >= 0 && pName != nullptr)
             {
-                static_cast<void>(ADV::InvokeLsaFreeMemory(pName));
+                CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(pName), "InvokeLsaFreeMemory");
             }
             void* pDisp = nullptr;
             std::int16_t lang = 0;
             if (ADV::InvokeLsaLookupPrivilegeDisplayName(hPol, &privU, &pDisp, &lang).value_or(-1) >= 0 && pDisp != nullptr)
             {
-                static_cast<void>(ADV::InvokeLsaFreeMemory(pDisp));
+                CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(pDisp), "InvokeLsaFreeMemory");
             }
         }
         std::uint32_t enumCtx = 0U, cntRet = 0U;
         void* enumBuf = nullptr;
         if (ADV::InvokeLsaEnumeratePrivileges(hPol, &enumCtx, &enumBuf, 4096U, &cntRet).value_or(-1) >= 0 && enumBuf != nullptr)
         {
-            static_cast<void>(ADV::InvokeLsaFreeMemory(enumBuf));
+            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(enumBuf), "InvokeLsaFreeMemory");
         }
         enumCtx = 0U; cntRet = 0U; enumBuf = nullptr;
         if (ADV::InvokeLsaEnumerateAccounts(hPol, &enumCtx, &enumBuf, 4096U, &cntRet).value_or(-1) >= 0 && enumBuf != nullptr)
         {
-            static_cast<void>(ADV::InvokeLsaFreeMemory(enumBuf));
+            CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(enumBuf), "InvokeLsaFreeMemory");
         }
-        static_cast<void>(ADV::InvokeLsaClose(hPol));
+        CbNt::Testing::ExpectValEq(ADV::InvokeLsaClose(hPol), 0ULL, "InvokeLsaClose");
     }
 
     void* lsaUser = nullptr;
     void* lsaDom = nullptr;
     if (ADV::InvokeLsaGetUserName(&lsaUser, &lsaDom).value_or(-1) >= 0)
     {
-        if (lsaUser != nullptr) static_cast<void>(ADV::InvokeLsaFreeMemory(lsaUser));
-        if (lsaDom != nullptr) static_cast<void>(ADV::InvokeLsaFreeMemory(lsaDom));
+        if (lsaUser != nullptr) CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(lsaUser), "InvokeLsaFreeMemory");
+        if (lsaDom != nullptr) CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeLsaFreeMemory(lsaDom), "InvokeLsaFreeMemory");
     }
     LUID zeroLuid{};
-    EXPECT_TRUE(ADV::InvokeLsaValidateProcUniqueLuid(&zeroLuid).has_value());
+    CbNt::Testing::ExpectHrErr(ADV::InvokeLsaValidateProcUniqueLuid(&zeroLuid), "InvokeLsaValidateProcUniqueLuid");
 
     // All remaining LSA mutators/queries on null/invalid handles (zero LSA mutation!)
     void* dummyH = nullptr;
@@ -753,11 +755,11 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     EXPECT_EQ(ADV::InvokeSetServiceStatus(nullptr, nullptr).value_or(1), 0);
     EXPECT_EQ(ADV::InvokeStartServiceA(nullptr, 0U, nullptr).value_or(1), 0);
     EXPECT_EQ(ADV::InvokeStartServiceW(nullptr, 0U, nullptr).value_or(1), 0);
-    EXPECT_TRUE(ADV::InvokeWaitServiceState(nullptr, 0U, 0U, nullptr).has_value());
+    CbNt::Testing::ExpectValEq(ADV::InvokeWaitServiceState(nullptr, 0U, 0U, nullptr), 0ULL, "InvokeWaitServiceState");
 
     // C. Credentials (live Enumerate + GetSessionTypes + Protect/Unprotect + boundaries)
     std::array<std::uint32_t, 7> maxPersist{};
-    EXPECT_TRUE(ADV::InvokeCredGetSessionTypes(5U, maxPersist.data()).has_value());
+    CbNt::Testing::ExpectValEq(ADV::InvokeCredGetSessionTypes(5U, maxPersist.data()), 0ULL, "InvokeCredGetSessionTypes");
     std::uint32_t credCnt = 0U;
     void* creds = nullptr;
     if (ADV::InvokeCredEnumerateA("CBNT_NONEXISTENT_*", 0U, &credCnt, &creds).value_or(0) != 0 && creds != nullptr)
@@ -774,8 +776,8 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     std::uint32_t pLen = 0U, pType = 0U;
     char clrA[] = "CbntA";
     wchar_t clrW[] = L"CbntW";
-    static_cast<void>(ADV::InvokeCredProtectA(0, clrA, 5U, nullptr, &pLen, &pType));
-    static_cast<void>(ADV::InvokeCredProtectW(0, clrW, 5U, nullptr, &pLen, &pType));
+    CbNt::Testing::ExpectValEq(ADV::InvokeCredProtectA(0, clrA, 5U, nullptr, &pLen, &pType), 0ULL, "InvokeCredProtectA");
+    CbNt::Testing::ExpectValEq(ADV::InvokeCredProtectW(0, clrW, 5U, nullptr, &pLen, &pType), 0ULL, "InvokeCredProtectW");
     pLen = 0U;
     EXPECT_EQ(ADV::InvokeCredUnprotectA(0, nullptr, 0U, nullptr, &pLen).value_or(1), 0);
     EXPECT_EQ(ADV::InvokeCredUnprotectW(0, nullptr, 0U, nullptr, &pLen).value_or(1), 0);
@@ -825,15 +827,15 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     }
     if (ADV::InvokeRegisterTraceGuidsW(std::bit_cast<void*>(&LocalAdvEtwCbs::Ctrl), nullptr, &evGuid, 0U, nullptr, nullptr, nullptr, &regH2).value_or(1U) == 0U && regH2 != 0ULL)
     {
-        static_cast<void>(ADV::InvokeUnregisterTraceGuids(regH2));
+        CbNt::Testing::ExpectValEq(ADV::InvokeUnregisterTraceGuids(regH2), 0ULL, "InvokeUnregisterTraceGuids");
     }
     EXPECT_EQ(ADV::InvokeSetTraceCallback(&evGuid, std::bit_cast<void*>(&LocalAdvEtwCbs::Ev)).value_or(1U), 0U);
     EXPECT_EQ(ADV::InvokeRemoveTraceCallback(&evGuid).value_or(1U), 0U);
 
     std::uint32_t gCnt = 0U;
-    static_cast<void>(ADV::InvokeEnumerateTraceGuids(nullptr, 0U, &gCnt));
+    CbNt::Testing::ExpectWin32Err(ADV::InvokeEnumerateTraceGuids(nullptr, 0U, &gCnt), "InvokeEnumerateTraceGuids");
     std::uint32_t gExBytes = 0U;
-    static_cast<void>(ADV::InvokeEnumerateTraceGuidsEx(0U, nullptr, 0U, nullptr, 0U, &gExBytes));
+    CbNt::Testing::ExpectWin32Err(ADV::InvokeEnumerateTraceGuidsEx(0U, nullptr, 0U, nullptr, 0U, &gExBytes), "InvokeEnumerateTraceGuidsEx");
 
     constexpr std::uint64_t kBadTr = static_cast<std::uintptr_t>(~static_cast<std::uintptr_t>(0U));
     EXPECT_NE(ADV::InvokeCloseTrace(kBadTr).value_or(0U), 0U);
@@ -872,7 +874,7 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     EXPECT_EQ(ADV::InvokeWmiDevInstToInstanceNameA(wmiInstA.data(), 64U, "ROOT\\CBNT\\0000", 0U).value_or(0U), 17U);
     EXPECT_EQ(ADV::InvokeWmiDevInstToInstanceNameW(wmiInstW.data(), 64U, L"ROOT\\CBNT\\0000", 0U).value_or(0U), 17U);
     std::uint32_t wmiGuidCnt = 0U;
-    static_cast<void>(ADV::InvokeWmiEnumerateGuids(0U, &wmiGuidCnt));
+    CbNt::Testing::ExpectWin32Err(ADV::InvokeWmiEnumerateGuids(0U, &wmiGuidCnt), "InvokeWmiEnumerateGuids");
     std::uint32_t wmiOutSz = 0U;
     std::size_t wmiSize = 0U;
     std::uint64_t wmiQ = 0ULL;
@@ -880,8 +882,8 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     EXPECT_NE(ADV::InvokeWmiExecuteMethodW(0U, nullptr, 0U, 0U, nullptr, &wmiOutSz, nullptr).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeWmiFileHandleToInstanceNameA(0U, 0U, &wmiOutSz, nullptr).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeWmiFileHandleToInstanceNameW(0U, 0U, &wmiOutSz, nullptr).value_or(0U), 0U);
-    EXPECT_TRUE(ADV::InvokeWmiMofEnumerateResourcesA(0U, &wmiOutSz, &wmiQ).has_value());
-    EXPECT_TRUE(ADV::InvokeWmiMofEnumerateResourcesW(0U, &wmiOutSz, &wmiQ).has_value());
+    CbNt::Testing::ExpectValEq(ADV::InvokeWmiMofEnumerateResourcesA(0U, &wmiOutSz, &wmiQ), 0ULL, "InvokeWmiMofEnumerateResourcesA");
+    CbNt::Testing::ExpectValEq(ADV::InvokeWmiMofEnumerateResourcesW(0U, &wmiOutSz, &wmiQ), 0ULL, "InvokeWmiMofEnumerateResourcesW");
     EXPECT_NE(ADV::InvokeWmiQueryAllDataMultipleA(0U, 0U, &wmiSize, nullptr).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeWmiQueryAllDataMultipleW(0U, 0U, &wmiSize, nullptr).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeWmiQueryGuidInformation(0U, 0U).value_or(0U), 0U);

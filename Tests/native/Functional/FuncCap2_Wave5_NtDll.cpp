@@ -5,6 +5,7 @@
 ///        round-trips, and isolated --child-exec workers for global/process-terminating/breakpoint routines.
 
 #include <gtest/gtest.h>
+#include "../Common/OutcomeAssertions.h"
 
 #include "../Common/SubsystemFixtures.h"
 #include "../Common/TestFixtures.h"
@@ -168,7 +169,7 @@ __declspec(noinline) void CallNtDbgPrompt() noexcept
 
 __declspec(noinline) void CallNtLdrResolveDelayLoadedApi(void* desc) noexcept
 {
-    static_cast<void>(InvokeLdrResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, 0U, 0U, nullptr, nullptr));
+    CbNt::Testing::ExpectNtOk(InvokeLdrResolveDelayLoadedAPI(::GetModuleHandleW(nullptr), desc, 0U, 0U, nullptr, nullptr), "InvokeLdrResolveDelayLoadedAPI");
 }
 
 std::uint32_t TriggerNtDbgPromptSeh() noexcept
@@ -187,10 +188,10 @@ __declspec(noinline) void CallNtTpAlpcListOps(void* tpAlpc) noexcept
 
 __declspec(noinline) void CallNtTpCallbackMisc(void* fakeInst, void* alpcMsg, void* wobObj, std::uint64_t* wobT) noexcept
 {
-    static_cast<void>(InvokeTpCallbackSendAlpcMessageOnCompletion(fakeInst, 0U, std::bit_cast<ULongPtr>(alpcMsg), nullptr));
-    static_cast<void>(InvokeTpCallbackSendPendingAlpcMessage(fakeInst));
-    static_cast<void>(InvokeTpCaptureCaller(0U));
-    static_cast<void>(InvokeTpWorkOnBehalfSetTicket(wobObj, wobT));
+    CbNt::Testing::ExpectNtOk(InvokeTpCallbackSendAlpcMessageOnCompletion(fakeInst, 0U, std::bit_cast<ULongPtr>(alpcMsg), nullptr), "InvokeTpCallbackSendAlpcMessageOnCompletion");
+    CbNt::Testing::ExpectNtOk(InvokeTpCallbackSendPendingAlpcMessage(fakeInst), "InvokeTpCallbackSendPendingAlpcMessage");
+    CbNt::Testing::ExpectPtrNonNull(InvokeTpCaptureCaller(0U), "InvokeTpCaptureCaller");
+    CbNt::Testing::ExpectNtOk(InvokeTpWorkOnBehalfSetTicket(wobObj, wobT), "InvokeTpWorkOnBehalfSetTicket");
     static_cast<void>(InvokeTpWorkOnBehalfClearTicket(std::bit_cast<ULongPtr>(wobObj)));
 }
 
@@ -207,7 +208,7 @@ void RunNtTpCallbackMiscGuarded() noexcept
 __declspec(noinline) void CallNtWow64CpuAreaOps() noexcept
 {
     void* w1 = nullptr; void* w2 = nullptr; void* w3 = nullptr;
-    static_cast<void>(InvokeRtlWow64GetCurrentCpuArea(&w1, &w2, &w3));
+    CbNt::Testing::ExpectNtOk(InvokeRtlWow64GetCurrentCpuArea(&w1, &w2, &w3), "InvokeRtlWow64GetCurrentCpuArea");
 }
 
 void RunNtWow64CpuAreaGuarded() noexcept
@@ -250,6 +251,7 @@ std::uint32_t TriggerNtRtlRaiseStatusSeh(NtStatus st) noexcept
 // ============================================================================
 int ChildWave5NtGlobal()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
 
     // 1. Ldr global settings (DLL dirs, search path, manifest prober, redirection, MUI cache, flush, res, shim, hotpatch, init complete)
@@ -258,30 +260,30 @@ int ChildWave5NtGlobal()
     void* dllCookie = nullptr;
     if (InvokeLdrAddDllDirectory(&sysDirUs, &dllCookie).value_or(-1) >= 0 && dllCookie != nullptr)
     {
-        static_cast<void>(InvokeLdrRemoveDllDirectory(dllCookie));
+        childVerify.VerifyNtOk(InvokeLdrRemoveDllDirectory(dllCookie), "InvokeLdrRemoveDllDirectory");
     }
-    static_cast<void>(InvokeLdrSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS));
-    static_cast<void>(InvokeLdrSetDllDirectory(std::bit_cast<const wchar_t*>(&sysDirUs)));
-    static_cast<void>(InvokeLdrSetMUICacheType(0U));
-    static_cast<void>(InvokeLdrFlushAlternateResourceModules());
+    childVerify.VerifyNtOk(InvokeLdrSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS), "InvokeLdrSetDefaultDllDirectories");
+    childVerify.VerifyNtOk(InvokeLdrSetDllDirectory(std::bit_cast<const wchar_t*>(&sysDirUs)), "InvokeLdrSetDllDirectory");
+    childVerify.VerifyNtOk(InvokeLdrSetMUICacheType(0U), "InvokeLdrSetMUICacheType");
+    childVerify.VerifyNtOk(InvokeLdrFlushAlternateResourceModules(), "InvokeLdrFlushAlternateResourceModules");
     static_cast<void>(InvokeLdrControlFlowGuardEnforced());
     static_cast<void>(InvokeLdrProcessInitializationComplete());
-    static_cast<void>(InvokeLdrSetAppCompatDllRedirectionCallback(0U, nullptr, nullptr));
+    childVerify.VerifyNtOk(InvokeLdrSetAppCompatDllRedirectionCallback(0U, nullptr, nullptr), "InvokeLdrSetAppCompatDllRedirectionCallback");
     static_cast<void>(InvokeLdrSetDllManifestProber(nullptr, nullptr, nullptr));
-    static_cast<void>(InvokeLdrUpdatePackageSearchPath(nullptr));
-    static_cast<void>(InvokeLdrDisableThreadCalloutsForDll(nullptr));
-    static_cast<void>(InvokeLdrHotPatchNotify(nullptr));
-    static_cast<void>(InvokeLdrInitShimEngineDynamic(0U, 0U));
+    childVerify.VerifyNtIn(InvokeLdrUpdatePackageSearchPath(nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrUpdatePackageSearchPath");
+    childVerify.VerifyNtIn(InvokeLdrDisableThreadCalloutsForDll(nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrDisableThreadCalloutsForDll");
+    childVerify.VerifyNtIn(InvokeLdrHotPatchNotify(nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrHotPatchNotify");
+    childVerify.VerifyNtIn(InvokeLdrInitShimEngineDynamic(0U, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrInitShimEngineDynamic");
     void* notifCookie = nullptr;
     if (InvokeLdrRegisterDllNotification(0U, std::bit_cast<ULongPtr>(&NtCallbacks::DllNotifCb), 0U, &notifCookie).value_or(-1) >= 0 && notifCookie != nullptr)
     {
-        static_cast<void>(InvokeLdrUnregisterDllNotification(std::bit_cast<ULongPtr>(notifCookie)));
+        childVerify.VerifyNtIn(InvokeLdrUnregisterDllNotification(std::bit_cast<ULongPtr>(notifCookie)), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrUnregisterDllNotification");
     }
     std::uint32_t ldrLockState = 0U;
     ULongPtr ldrLockCookie = 0U;
     if (InvokeLdrLockLoaderLock(0U, &ldrLockState, &ldrLockCookie).value_or(-1) >= 0)
     {
-        static_cast<void>(InvokeLdrUnlockLoaderLock(0U, ldrLockCookie));
+        childVerify.VerifyNtIn(InvokeLdrUnlockLoaderLock(0U, ldrLockCookie), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrUnlockLoaderLock");
     }
 
     // 2. Rtl process/thread/env/CWD/exception/TP global settings (safe inside isolated child!)
@@ -290,61 +292,61 @@ int ChildWave5NtGlobal()
     if (cch > 0U && cch < MAX_PATH)
     {
         UnicodeString curUs{ static_cast<std::uint16_t>(cch * sizeof(wchar_t)), static_cast<std::uint16_t>(MAX_PATH * sizeof(wchar_t)), curDirW.data() };
-        static_cast<void>(InvokeRtlSetCurrentDirectory_U(&curUs));
+        childVerify.VerifyNtIn(InvokeRtlSetCurrentDirectory_U(&curUs), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetCurrentDirectory_U");
     }
     void* newEnv = nullptr;
     if (InvokeRtlCreateEnvironment(nullptr, &newEnv).has_value() && newEnv != nullptr)
     {
         void* oldEnv = nullptr;
-        static_cast<void>(InvokeRtlSetCurrentEnvironment(newEnv, &oldEnv));
-        if (oldEnv != nullptr) static_cast<void>(InvokeRtlDestroyEnvironment(oldEnv));
+        childVerify.VerifyNtIn(InvokeRtlSetCurrentEnvironment(newEnv, &oldEnv), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetCurrentEnvironment");
+        if (oldEnv != nullptr) childVerify.VerifyVoidAbiCall(InvokeRtlDestroyEnvironment(oldEnv), "InvokeRtlDestroyEnvironment");
     }
     wchar_t envStr[] = L"CBNT_NT=1\0";
-    static_cast<void>(InvokeRtlSetEnvironmentStrings(envStr, nullptr));
-    static_cast<void>(InvokeRtlSetSearchPathMode(1U));
-    static_cast<void>(InvokeRtlSetProcessPlaceholderCompatibilityMode(0U));
-    static_cast<void>(InvokeRtlSetThreadPlaceholderCompatibilityMode(0U));
+    childVerify.VerifyNtIn(InvokeRtlSetEnvironmentStrings(envStr, nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetEnvironmentStrings");
+    childVerify.VerifyNtIn(InvokeRtlSetSearchPathMode(1U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetSearchPathMode");
+    childVerify.VerifyLowByteFalse(InvokeRtlSetProcessPlaceholderCompatibilityMode(0U), "InvokeRtlSetProcessPlaceholderCompatibilityMode");
+    childVerify.VerifyLowByteFalse(InvokeRtlSetThreadPlaceholderCompatibilityMode(0U), "InvokeRtlSetThreadPlaceholderCompatibilityMode");
     std::uint32_t numL = 0U;
-    static_cast<void>(InvokeRtlSetProcessPreferredUILanguages(MUI_LANGUAGE_NAME, nullptr, &numL));
+    childVerify.VerifyBoolFlag(InvokeRtlSetProcessPreferredUILanguages(MUI_LANGUAGE_NAME, nullptr, &numL), "InvokeRtlSetProcessPreferredUILanguages");
     wchar_t emptyUiW[] = L"";
-    static_cast<void>(InvokeRtlSetThreadPreferredUILanguages(MUI_LANGUAGE_NAME, emptyUiW, &numL));
+    childVerify.VerifyBoolFlag(InvokeRtlSetThreadPreferredUILanguages(MUI_LANGUAGE_NAME, emptyUiW, &numL), "InvokeRtlSetThreadPreferredUILanguages");
     void* uiSnap = nullptr;
     if (InvokeRtlSetThreadPreferredUILanguages2(MUI_LANGUAGE_NAME, nullptr, &numL, &uiSnap).value_or(-1) >= 0 && uiSnap != nullptr)
     {
-        static_cast<void>(InvokeRtlRestoreThreadPreferredUILanguages(uiSnap));
+        childVerify.VerifyVoidAbiCall(InvokeRtlRestoreThreadPreferredUILanguages(uiSnap), "InvokeRtlRestoreThreadPreferredUILanguages");
     }
     else
     {
-        static_cast<void>(InvokeRtlRestoreThreadPreferredUILanguages(nullptr));
+        childVerify.VerifyVoidAbiCall(InvokeRtlRestoreThreadPreferredUILanguages(nullptr), "InvokeRtlRestoreThreadPreferredUILanguages");
     }
     std::uint32_t oldErrMode = 0U;
-    static_cast<void>(InvokeRtlSetThreadErrorMode(0U, &oldErrMode));
-    static_cast<void>(InvokeRtlSetThreadSubProcessTag(0U));
-    static_cast<void>(InvokeRtlSetProxiedProcessId(0U));
-    static_cast<void>(InvokeRtlClearThreadWorkOnBehalfTicket());
+    childVerify.VerifyNtIn(InvokeRtlSetThreadErrorMode(0U, &oldErrMode), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetThreadErrorMode");
+    childVerify.VerifyVoidAbiCall(InvokeRtlSetThreadSubProcessTag(0U), "InvokeRtlSetThreadSubProcessTag");
+    childVerify.VerifyVoidAbiCall(InvokeRtlSetProxiedProcessId(0U), "InvokeRtlSetProxiedProcessId");
+    childVerify.VerifyVoidAbiCall(InvokeRtlClearThreadWorkOnBehalfTicket(), "InvokeRtlClearThreadWorkOnBehalfTicket");
     std::uint64_t wobTkt = 0ULL;
-    static_cast<void>(InvokeRtlSetThreadWorkOnBehalfTicket(&wobTkt));
+    childVerify.VerifyNtIn(InvokeRtlSetThreadWorkOnBehalfTicket(&wobTkt), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetThreadWorkOnBehalfTicket");
     static_cast<void>(InvokeRtlSetCurrentTransaction(nullptr));
-    static_cast<void>(InvokeRtlEnableEarlyCriticalSectionEventCreation());
+    childVerify.VerifyVoidAbiCall(InvokeRtlEnableEarlyCriticalSectionEventCreation(), "InvokeRtlEnableEarlyCriticalSectionEventCreation");
     static_cast<void>(InvokeRtlFlushHeaps());
     static_cast<void>(InvokeRtlProtectHeap(::GetProcessHeap(), 0U));
     static_cast<void>(InvokeRtlWow64EnableFsRedirection(1U));
     void* wowOld = nullptr;
     static_cast<void>(InvokeRtlWow64EnableFsRedirectionEx(nullptr, &wowOld));
-    static_cast<void>(InvokeRtlRegisterThreadWithCsrss());
+    childVerify.VerifyNtIn(InvokeRtlRegisterThreadWithCsrss(), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlRegisterThreadWithCsrss");
     static_cast<void>(InvokeRtlSetThreadPoolStartFunc(0U, 0U));
     static_cast<void>(InvokeRtlSetUnhandledExceptionFilter(nullptr));
     EXCEPTION_RECORD excRec{}; excRec.ExceptionCode = 0xE0CB0011U;
     CONTEXT excCtx{};
     EXCEPTION_POINTERS excPtrs{ &excRec, &excCtx };
     static_cast<void>(InvokeRtlUnhandledExceptionFilter(&excPtrs));
-    static_cast<void>(InvokeRtlUnhandledExceptionFilter2(std::bit_cast<const std::uint32_t*>(&excPtrs), 0U));
+    childVerify.VerifyValIn(InvokeRtlUnhandledExceptionFilter2(std::bit_cast<const std::uint32_t*>(&excPtrs), 0U), { 0ULL, 1ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeRtlUnhandledExceptionFilter2");
     static_cast<void>(InvokeRtlKnownExceptionFilter(&excPtrs));
-    static_cast<void>(InvokeRtlReportException(&excRec, &excCtx, 0x80000000U));
-    static_cast<void>(InvokeRtlReportExceptionEx(&excRec, &excCtx, 0x80000000U, nullptr, nullptr));
-    static_cast<void>(InvokeRtlReportSilentProcessExit(nullptr, 0U));
+    childVerify.VerifyNtIn(InvokeRtlReportException(&excRec, &excCtx, 0x80000000U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlReportException");
+    childVerify.VerifyNtErr(InvokeRtlReportExceptionEx(&excRec, &excCtx, 0x80000000U, nullptr, nullptr), "InvokeRtlReportExceptionEx");
+    childVerify.VerifyNtIn(InvokeRtlReportSilentProcessExit(nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlReportSilentProcessExit");
     NtHandle crashVert = nullptr;
-    static_cast<void>(InvokeRtlWerpReportException(0U, nullptr, nullptr, 0U, 0U, &crashVert));
+    childVerify.VerifyNtIn(InvokeRtlWerpReportException(0U, nullptr, nullptr, 0U, 0U, &crashVert), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlWerpReportException");
     if (void* werMem = ::VirtualAlloc(nullptr, 4096U, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE); werMem != nullptr)
     {
         if (HANDLE hWerTh = ::CreateThread(nullptr, 0U, &NtCallbacks::WerExceptionWorkerThread, werMem, 0U, nullptr); hWerTh != nullptr)
@@ -353,34 +355,34 @@ int ChildWave5NtGlobal()
             ::CloseHandle(hWerTh);
         }
     }
-    static_cast<void>(InvokeWerReportSQMEvent(nullptr, 0U, 0U, 0U));
-    static_cast<void>(InvokeWinSqmEventWrite(0U, 0U, 0U));
+    childVerify.VerifyNtIn(InvokeWerReportSQMEvent(nullptr, 0U, 0U, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeWerReportSQMEvent");
+    childVerify.VerifyNtOk(InvokeWinSqmEventWrite(0U, 0U, 0U), "InvokeWinSqmEventWrite");
     static_cast<void>(InvokeWinSqmStartSqmOptinListener());
     static_cast<void>(InvokeRtlRemoveVectoredExceptionHandler(nullptr));
     static_cast<void>(InvokeRtlRemoveVectoredContinueHandler(nullptr));
-    static_cast<void>(InvokeRtlRegisterSecureMemoryCacheCallback(std::bit_cast<ULongPtr>(&NtCallbacks::SecureMemCb)));
-    static_cast<void>(InvokeRtlFlushSecureMemoryCache(nullptr, 0U));
-    static_cast<void>(InvokeRtlSetProcessIsCritical(0U, nullptr, 0U));
-    static_cast<void>(InvokeRtlSetThreadIsCritical(0U, nullptr, 0U));
-    if (InvokeRtlLockCurrentThread().value_or(-1) >= 0) static_cast<void>(InvokeRtlUnlockCurrentThread());
+    childVerify.VerifyBoolFlag(InvokeRtlRegisterSecureMemoryCacheCallback(std::bit_cast<ULongPtr>(&NtCallbacks::SecureMemCb)), "InvokeRtlRegisterSecureMemoryCacheCallback");
+    childVerify.VerifyLowByteFalse(InvokeRtlFlushSecureMemoryCache(nullptr, 0U), "InvokeRtlFlushSecureMemoryCache");
+    childVerify.VerifyNtIn(InvokeRtlSetProcessIsCritical(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetProcessIsCritical");
+    childVerify.VerifyNtIn(InvokeRtlSetThreadIsCritical(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetThreadIsCritical");
+    if (InvokeRtlLockCurrentThread().value_or(-1) >= 0) childVerify.VerifyNtIn(InvokeRtlUnlockCurrentThread(), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlUnlockCurrentThread");
     static_cast<void>(InvokeRtlFreeThreadActivationContextStack());
-    static_cast<void>(InvokeRtlResetNtUserPfn());
-    static_cast<void>(InvokeRtlpCleanupRegistryKeys());
+    childVerify.VerifyVoidAbiCall(InvokeRtlResetNtUserPfn(), "InvokeRtlResetNtUserPfn");
+    childVerify.VerifyVoidAbiCall(InvokeRtlpCleanupRegistryKeys(), "InvokeRtlpCleanupRegistryKeys");
     static_cast<void>(InvokeTpSetDefaultPoolMaxThreads(64U));
     TP_POOL_STACK_INFORMATION dsi{ 0U, 0U };
-    static_cast<void>(InvokeTpSetDefaultPoolStackInformation(&dsi));
+    childVerify.VerifyNtIn(InvokeTpSetDefaultPoolStackInformation(&dsi), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeTpSetDefaultPoolStackInformation");
     static_cast<void>(InvokeTpDbgSetLogRoutine(nullptr));
-    static_cast<void>(InvokeTpDisablePoolCallbackChecks(0U));
-    static_cast<void>(InvokeTpTrimPools());
-    static_cast<void>(InvokeDbgUiConnectToDbg());
+    childVerify.VerifyVoidAbiCall(InvokeTpDisablePoolCallbackChecks(0U), "InvokeTpDisablePoolCallbackChecks");
+    childVerify.VerifyVoidAbiCall(InvokeTpTrimPools(), "InvokeTpTrimPools");
+    childVerify.VerifyNtIn(InvokeDbgUiConnectToDbg(), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeDbgUiConnectToDbg");
     static_cast<void>(InvokeDbgUiGetThreadDebugObject());
     static_cast<void>(InvokeDbgUiSetThreadDebugObject(0U));
     static_cast<void>(InvokeCsrIdentifyAlertableThread());
-    static_cast<void>(InvokeEtwRegisterSecurityProvider());
+    childVerify.VerifyWin32Err(InvokeEtwRegisterSecurityProvider(), "InvokeEtwRegisterSecurityProvider");
     static_cast<void>(InvokeRtlProcessFlsData(nullptr, nullptr));
     static_cast<void>(InvokeLdrShutdownThread());
     static_cast<void>(InvokeLdrShutdownProcess());
-    ::TerminateProcess(::GetCurrentProcess(), 0U);
+    ::TerminateProcess(::GetCurrentProcess(), static_cast<UINT>(childVerify.ExitCode()));
     return 0;
 }
 
@@ -494,9 +496,9 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     std::atomic<std::uint32_t> apcHit{ 0U };
     EXPECT_TRUE(InvokeRtlDispatchAPC(std::bit_cast<void*>(&NtCallbacks::DispatchApcFn), &apcHit, nullptr).has_value());
     EXPECT_EQ(apcHit.load(std::memory_order_relaxed), 1U);
-    EXPECT_TRUE(InvokeNtGetTickCount().has_value());
-    EXPECT_TRUE(InvokeNtdllDialogWndProc_A(nullptr, WM_NULL, 0U, 0).has_value());
-    EXPECT_TRUE(InvokeNtdllDialogWndProc_W(nullptr, WM_NULL, 0U, 0).has_value());
+    CbNt::Testing::ExpectValNe(InvokeNtGetTickCount(), 0ULL, "InvokeNtGetTickCount");
+    CbNt::Testing::ExpectValEq(InvokeNtdllDialogWndProc_A(nullptr, WM_NULL, 0U, 0), 0ULL, "InvokeNtdllDialogWndProc_A");
+    CbNt::Testing::ExpectValEq(InvokeNtdllDialogWndProc_W(nullptr, WM_NULL, 0U, 0), 0ULL, "InvokeNtdllDialogWndProc_W");
 
     // C. Explicit destructive & non-C-ABI kernel-trampoline allowlist (41 exports verified resolved!)
     //    22 machine-halting/driver/hard-error/power/debug/freeze syscalls (Nt*/Zw* twins):
@@ -537,15 +539,15 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     HANDLE hW = ::CreateThread(nullptr, 0U, &NtCallbacks::SleepWorker, thEv.Get(), CREATE_SUSPENDED, nullptr);
     ASSERT_NE(hW, nullptr);
     std::uint32_t prevSusp = 0U;
-    EXPECT_TRUE(InvokeNtSuspendThread(hW, &prevSusp).has_value());
-    EXPECT_TRUE(InvokeZwSuspendThread(hW, &prevSusp).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeNtSuspendThread(hW, &prevSusp), "InvokeNtSuspendThread");
+    CbNt::Testing::ExpectNtOk(InvokeZwSuspendThread(hW, &prevSusp), "InvokeZwSuspendThread");
     alignas(16) CONTEXT wCtx{}; wCtx.ContextFlags = CONTEXT_CONTROL;
     if (::GetThreadContext(hW, &wCtx) != 0)
     {
-        EXPECT_TRUE(InvokeNtSetContextThread(hW, &wCtx).has_value());
-        EXPECT_TRUE(InvokeZwSetContextThread(hW, &wCtx).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeNtSetContextThread(hW, &wCtx), "InvokeNtSetContextThread");
+        CbNt::Testing::ExpectNtOk(InvokeZwSetContextThread(hW, &wCtx), "InvokeZwSetContextThread");
     }
-    EXPECT_TRUE(InvokeRtlWow64SuspendThread(hW, &prevSusp).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlWow64SuspendThread(hW, &prevSusp), "InvokeRtlWow64SuspendThread");
     EXPECT_TRUE(InvokeRtlWow64SetThreadContext(hW, nullptr).has_value());
     EXPECT_TRUE(InvokeRtlQueueApcWow64Thread(hW, nullptr, nullptr, nullptr, nullptr).has_value());
     ::TerminateThread(hW, 0U);
@@ -553,43 +555,43 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     ::CloseHandle(hW);
 
     // Safe negative-handle / no-callback / invalid-arg Nt* & Zw* syscalls
-    EXPECT_TRUE(InvokeNtSuspendProcess(nullptr).has_value());
-    EXPECT_TRUE(InvokeZwSuspendProcess(nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeNtSuspendProcess(nullptr), "InvokeNtSuspendProcess");
+    CbNt::Testing::ExpectNtErr(InvokeZwSuspendProcess(nullptr), "InvokeZwSuspendProcess");
     EXPECT_TRUE(InvokeRtlWow64SuspendProcess(nullptr).has_value());
     void* encRet = nullptr;
-    EXPECT_TRUE(InvokeNtCallEnclave(nullptr, nullptr, 0U, &encRet).has_value());
-    EXPECT_TRUE(InvokeZwCallEnclave(nullptr, nullptr, 0U, &encRet).has_value());
-    EXPECT_TRUE(InvokeNtCallbackReturn(nullptr, 0U, 0).has_value());
-    EXPECT_TRUE(InvokeZwCallbackReturn(nullptr, 0U, 0).has_value());
-    EXPECT_TRUE(InvokeNtContinue(nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeZwContinue(nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeNtContinueEx(nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeZwContinueEx(nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeNtAlpcImpersonateClientOfPort(nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeZwAlpcImpersonateClientOfPort(nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeNtAlpcImpersonateClientContainerOfPort(nullptr, nullptr, 0).has_value());
-    EXPECT_TRUE(InvokeZwAlpcImpersonateClientContainerOfPort(nullptr, nullptr, 0).has_value());
-    EXPECT_TRUE(InvokeNtImpersonateClientOfPort(nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeZwImpersonateClientOfPort(nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeNtImpersonateThread(nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeZwImpersonateThread(nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeNtImpersonateAnonymousToken(nullptr).has_value());
-    EXPECT_TRUE(InvokeZwImpersonateAnonymousToken(nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeNtCallEnclave(nullptr, nullptr, 0U, &encRet), "InvokeNtCallEnclave");
+    CbNt::Testing::ExpectNtErr(InvokeZwCallEnclave(nullptr, nullptr, 0U, &encRet), "InvokeZwCallEnclave");
+    CbNt::Testing::ExpectNtErr(InvokeNtCallbackReturn(nullptr, 0U, 0), "InvokeNtCallbackReturn");
+    CbNt::Testing::ExpectNtErr(InvokeZwCallbackReturn(nullptr, 0U, 0), "InvokeZwCallbackReturn");
+    CbNt::Testing::ExpectNtErr(InvokeNtContinue(nullptr, 0U), "InvokeNtContinue");
+    CbNt::Testing::ExpectNtErr(InvokeZwContinue(nullptr, 0U), "InvokeZwContinue");
+    CbNt::Testing::ExpectNtErr(InvokeNtContinueEx(nullptr, nullptr), "InvokeNtContinueEx");
+    CbNt::Testing::ExpectNtErr(InvokeZwContinueEx(nullptr, nullptr), "InvokeZwContinueEx");
+    CbNt::Testing::ExpectNtErr(InvokeNtAlpcImpersonateClientOfPort(nullptr, nullptr, nullptr), "InvokeNtAlpcImpersonateClientOfPort");
+    CbNt::Testing::ExpectNtErr(InvokeZwAlpcImpersonateClientOfPort(nullptr, nullptr, nullptr), "InvokeZwAlpcImpersonateClientOfPort");
+    CbNt::Testing::ExpectNtErr(InvokeNtAlpcImpersonateClientContainerOfPort(nullptr, nullptr, 0), "InvokeNtAlpcImpersonateClientContainerOfPort");
+    CbNt::Testing::ExpectNtErr(InvokeZwAlpcImpersonateClientContainerOfPort(nullptr, nullptr, 0), "InvokeZwAlpcImpersonateClientContainerOfPort");
+    CbNt::Testing::ExpectNtErr(InvokeNtImpersonateClientOfPort(nullptr, 0U), "InvokeNtImpersonateClientOfPort");
+    CbNt::Testing::ExpectNtErr(InvokeZwImpersonateClientOfPort(nullptr, 0U), "InvokeZwImpersonateClientOfPort");
+    CbNt::Testing::ExpectNtErr(InvokeNtImpersonateThread(nullptr, nullptr, nullptr), "InvokeNtImpersonateThread");
+    CbNt::Testing::ExpectNtErr(InvokeZwImpersonateThread(nullptr, nullptr, nullptr), "InvokeZwImpersonateThread");
+    CbNt::Testing::ExpectNtErr(InvokeNtImpersonateAnonymousToken(nullptr), "InvokeNtImpersonateAnonymousToken");
+    CbNt::Testing::ExpectNtErr(InvokeZwImpersonateAnonymousToken(nullptr), "InvokeZwImpersonateAnonymousToken");
     std::uint32_t wfRet = 0U;
-    EXPECT_TRUE(InvokeNtWaitForWorkViaWorkerFactory(nullptr, nullptr, 0U, &wfRet, nullptr).has_value());
-    EXPECT_TRUE(InvokeZwWaitForWorkViaWorkerFactory(nullptr, nullptr, 0U, &wfRet, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeNtWaitForWorkViaWorkerFactory(nullptr, nullptr, 0U, &wfRet, nullptr), "InvokeNtWaitForWorkViaWorkerFactory");
+    CbNt::Testing::ExpectNtErr(InvokeZwWaitForWorkViaWorkerFactory(nullptr, nullptr, 0U, &wfRet, nullptr), "InvokeZwWaitForWorkViaWorkerFactory");
     std::uint32_t esPrev = 0U;
-    EXPECT_TRUE(InvokeNtSetThreadExecutionState(ES_CONTINUOUS, &esPrev).has_value());
-    EXPECT_TRUE(InvokeZwSetThreadExecutionState(ES_CONTINUOUS, &esPrev).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeNtSetThreadExecutionState(ES_CONTINUOUS, &esPrev), "InvokeNtSetThreadExecutionState");
+    CbNt::Testing::ExpectNtOk(InvokeZwSetThreadExecutionState(ES_CONTINUOUS, &esPrev), "InvokeZwSetThreadExecutionState");
     std::uint32_t actRes = 0U;
-    EXPECT_TRUE(InvokeNtSetTimerResolution(156250U, 0U /*query only*/, &actRes).has_value());
-    EXPECT_TRUE(InvokeZwSetTimerResolution(156250U, 0U, &actRes).has_value());
-    EXPECT_TRUE(InvokeNtTraceEvent(nullptr, 0U, 0U, nullptr).has_value());
-    EXPECT_TRUE(InvokeZwTraceEvent(nullptr, 0U, 0U, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeNtSetTimerResolution(156250U, 0U /*query only*/, &actRes), "InvokeNtSetTimerResolution");
+    CbNt::Testing::ExpectNtErr(InvokeZwSetTimerResolution(156250U, 0U, &actRes), "InvokeZwSetTimerResolution");
+    CbNt::Testing::ExpectNtErr(InvokeNtTraceEvent(nullptr, 0U, 0U, nullptr), "InvokeNtTraceEvent");
+    CbNt::Testing::ExpectNtErr(InvokeZwTraceEvent(nullptr, 0U, 0U, nullptr), "InvokeZwTraceEvent");
     std::uint32_t tcRet = 0U;
-    EXPECT_TRUE(InvokeNtTraceControl(static_cast<TraceInformationClass>(0), nullptr, 0U, nullptr, 0U, &tcRet).has_value());
-    EXPECT_TRUE(InvokeZwTraceControl(static_cast<TraceInformationClass>(0), nullptr, 0U, nullptr, 0U, &tcRet).has_value());
-    EXPECT_TRUE(InvokeZwSetLdtEntries(0U, 0U, 0U, 0U, 0U, 0U).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeNtTraceControl(static_cast<TraceInformationClass>(0), nullptr, 0U, nullptr, 0U, &tcRet), "InvokeNtTraceControl");
+    CbNt::Testing::ExpectNtErr(InvokeZwTraceControl(static_cast<TraceInformationClass>(0), nullptr, 0U, nullptr, 0U, &tcRet), "InvokeZwTraceControl");
+    CbNt::Testing::ExpectNtErr(InvokeZwSetLdtEntries(0U, 0U, 0U, 0U, 0U, 0U), "InvokeZwSetLdtEntries");
 
     // Privileged boot/firmware/hive/time/locale/WNF/profile Nt* & Zw* syscalls under ScopedRestrictedThreadToken!
     bool restrOk = false;
@@ -608,52 +610,52 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
             NtHandle hOut = nullptr;
             std::uint64_t wnfZ = 0ULL;
 
-            static_cast<void>(InvokeNtAddBootEntry(nullptr, &uOut));             static_cast<void>(InvokeZwAddBootEntry(nullptr, &uOut));
-            static_cast<void>(InvokeNtAddDriverEntry(nullptr, nullptr));         static_cast<void>(InvokeZwAddDriverEntry(nullptr, nullptr));
-            static_cast<void>(InvokeNtDeleteBootEntry(0xFFFFFFFFU));            static_cast<void>(InvokeZwDeleteBootEntry(0xFFFFFFFFU));
-            static_cast<void>(InvokeNtDeleteDriverEntry(0xFFFFFFFFU));          static_cast<void>(InvokeZwDeleteDriverEntry(0xFFFFFFFFU));
-            static_cast<void>(InvokeNtModifyBootEntry(nullptr));                 static_cast<void>(InvokeZwModifyBootEntry(nullptr));
-            static_cast<void>(InvokeNtModifyDriverEntry(nullptr));               static_cast<void>(InvokeZwModifyDriverEntry(nullptr));
-            static_cast<void>(InvokeNtSetBootEntryOrder(nullptr, 0U));           static_cast<void>(InvokeZwSetBootEntryOrder(nullptr, 0U));
-            static_cast<void>(InvokeNtSetBootOptions(nullptr, 0U));              static_cast<void>(InvokeZwSetBootOptions(nullptr, 0U));
-            static_cast<void>(InvokeNtSetDriverEntryOrder(nullptr, 0U));         static_cast<void>(InvokeZwSetDriverEntryOrder(nullptr, 0U));
-            static_cast<void>(InvokeNtFilterBootOption(static_cast<FilterBootOptionOperation>(0), 0U, 0U, nullptr, 0U));
-            static_cast<void>(InvokeZwFilterBootOption(static_cast<FilterBootOptionOperation>(0), 0U, 0U, nullptr, 0U));
-            static_cast<void>(InvokeNtSetSystemEnvironmentValue(&usZ, &usZ));    static_cast<void>(InvokeZwSetSystemEnvironmentValue(&usZ, &usZ));
-            static_cast<void>(InvokeNtSetSystemEnvironmentValueEx(&usZ, &gZ, nullptr, 0U, 0U));
-            static_cast<void>(InvokeZwSetSystemEnvironmentValueEx(&usZ, &gZ, nullptr, 0U, 0U));
-            static_cast<void>(InvokeNtCreatePagingFile(&usZ, &liZ, &liZ, 0U));   static_cast<void>(InvokeZwCreatePagingFile(&usZ, &liZ, &liZ, 0U));
-            static_cast<void>(InvokeNtDisableLastKnownGood());                   static_cast<void>(InvokeZwDisableLastKnownGood());
-            static_cast<void>(InvokeNtEnableLastKnownGood());                    static_cast<void>(InvokeZwEnableLastKnownGood());
-            static_cast<void>(InvokeNtDrawText(nullptr));                        static_cast<void>(InvokeZwDrawText(nullptr));
-            static_cast<void>(InvokeNtLockProductActivationKeys(0U, &uOut));     static_cast<void>(InvokeZwLockProductActivationKeys(0U, &uOut));
-            static_cast<void>(InvokeNtSetDefaultHardErrorPort(nullptr));         static_cast<void>(InvokeZwSetDefaultHardErrorPort(nullptr));
-            static_cast<void>(InvokeNtSetDebugFilterState(0U, 0U, 0U));          static_cast<void>(InvokeZwSetDebugFilterState(0U, 0U, 0U));
-            static_cast<void>(InvokeNtSetIntervalProfile(0U, static_cast<KProfileSource>(0)));
-            static_cast<void>(InvokeZwSetIntervalProfile(0U, static_cast<KProfileSource>(0)));
-            static_cast<void>(InvokeNtSetSystemTime(nullptr, &bOut));            static_cast<void>(InvokeZwSetSystemTime(nullptr, &bOut));
-            static_cast<void>(InvokeNtSetUuidSeed(seedZ.data()));                static_cast<void>(InvokeZwSetUuidSeed(seedZ.data()));
-            static_cast<void>(InvokeNtSetDefaultLocale(1U, 0xFFFFFFFFU));        static_cast<void>(InvokeZwSetDefaultLocale(1U, 0xFFFFFFFFU));
-            static_cast<void>(InvokeNtSetDefaultUILanguage(0U));                 static_cast<void>(InvokeZwSetDefaultUILanguage(0U));
-            static_cast<void>(InvokeNtFlushInstallUILanguage(0U, 0U));           static_cast<void>(InvokeZwFlushInstallUILanguage(0U, 0U));
-            static_cast<void>(InvokeNtCompactKeys(0U, nullptr));                 static_cast<void>(InvokeZwCompactKeys(0U, nullptr));
-            static_cast<void>(InvokeNtLoadKey(&oaZ, &oaZ));                      static_cast<void>(InvokeZwLoadKey(&oaZ, &oaZ));
-            static_cast<void>(InvokeNtLoadKey2(&oaZ, &oaZ, 0U));                 static_cast<void>(InvokeZwLoadKey2(&oaZ, &oaZ, 0U));
-            static_cast<void>(InvokeNtLoadKey3(&oaZ, &oaZ, 0U, nullptr, 0U, 0U, &hOut, 0U));
-            static_cast<void>(InvokeZwLoadKey3(&oaZ, &oaZ, 0U, nullptr, 0U, 0U, &hOut, 0U));
-            static_cast<void>(InvokeNtLoadKeyEx(&oaZ, &oaZ, 0U, nullptr, nullptr, 0U, &hOut, 0U));
-            static_cast<void>(InvokeZwLoadKeyEx(&oaZ, &oaZ, 0U, nullptr, nullptr, 0U, &hOut, 0U));
-            static_cast<void>(InvokeNtReplaceKey(&oaZ, nullptr, &oaZ));          static_cast<void>(InvokeZwReplaceKey(&oaZ, nullptr, &oaZ));
-            static_cast<void>(InvokeNtRestoreKey(nullptr, nullptr, 0U));         static_cast<void>(InvokeZwRestoreKey(nullptr, nullptr, 0U));
-            static_cast<void>(InvokeNtSaveKey(nullptr, nullptr));                static_cast<void>(InvokeZwSaveKey(nullptr, nullptr));
-            static_cast<void>(InvokeNtSaveKeyEx(nullptr, nullptr, 0U));          static_cast<void>(InvokeZwSaveKeyEx(nullptr, nullptr, 0U));
-            static_cast<void>(InvokeNtUnloadKey(&oaZ));                          static_cast<void>(InvokeZwUnloadKey(&oaZ));
-            static_cast<void>(InvokeNtUnloadKey2(&oaZ, 0U));                     static_cast<void>(InvokeZwUnloadKey2(&oaZ, 0U));
-            static_cast<void>(InvokeNtUnloadKeyEx(&oaZ, nullptr));               static_cast<void>(InvokeZwUnloadKeyEx(&oaZ, nullptr));
-            static_cast<void>(InvokeNtDeleteWnfStateData(&wnfZ, nullptr));       static_cast<void>(InvokeZwDeleteWnfStateData(&wnfZ, nullptr));
-            static_cast<void>(InvokeNtDeleteWnfStateName(&wnfZ));                static_cast<void>(InvokeZwDeleteWnfStateName(&wnfZ));
-            static_cast<void>(InvokeNtUpdateWnfStateData(&wnfZ, nullptr, 0U, nullptr, nullptr, 0U, 0U));
-            static_cast<void>(InvokeZwUpdateWnfStateData(&wnfZ, nullptr, 0U, nullptr, nullptr, 0U, 0U));
+            CbNt::Testing::ExpectNtErr(InvokeNtAddBootEntry(nullptr, &uOut), "InvokeNtAddBootEntry");             CbNt::Testing::ExpectNtErr(InvokeZwAddBootEntry(nullptr, &uOut), "InvokeZwAddBootEntry");
+            CbNt::Testing::ExpectNtErr(InvokeNtAddDriverEntry(nullptr, nullptr), "InvokeNtAddDriverEntry");         CbNt::Testing::ExpectNtErr(InvokeZwAddDriverEntry(nullptr, nullptr), "InvokeZwAddDriverEntry");
+            CbNt::Testing::ExpectNtErr(InvokeNtDeleteBootEntry(0xFFFFFFFFU), "InvokeNtDeleteBootEntry");            CbNt::Testing::ExpectNtErr(InvokeZwDeleteBootEntry(0xFFFFFFFFU), "InvokeZwDeleteBootEntry");
+            CbNt::Testing::ExpectNtErr(InvokeNtDeleteDriverEntry(0xFFFFFFFFU), "InvokeNtDeleteDriverEntry");          CbNt::Testing::ExpectNtErr(InvokeZwDeleteDriverEntry(0xFFFFFFFFU), "InvokeZwDeleteDriverEntry");
+            CbNt::Testing::ExpectNtErr(InvokeNtModifyBootEntry(nullptr), "InvokeNtModifyBootEntry");                 CbNt::Testing::ExpectNtErr(InvokeZwModifyBootEntry(nullptr), "InvokeZwModifyBootEntry");
+            CbNt::Testing::ExpectNtErr(InvokeNtModifyDriverEntry(nullptr), "InvokeNtModifyDriverEntry");               CbNt::Testing::ExpectNtErr(InvokeZwModifyDriverEntry(nullptr), "InvokeZwModifyDriverEntry");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetBootEntryOrder(nullptr, 0U), "InvokeNtSetBootEntryOrder");           CbNt::Testing::ExpectNtErr(InvokeZwSetBootEntryOrder(nullptr, 0U), "InvokeZwSetBootEntryOrder");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetBootOptions(nullptr, 0U), "InvokeNtSetBootOptions");              CbNt::Testing::ExpectNtErr(InvokeZwSetBootOptions(nullptr, 0U), "InvokeZwSetBootOptions");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetDriverEntryOrder(nullptr, 0U), "InvokeNtSetDriverEntryOrder");         CbNt::Testing::ExpectNtErr(InvokeZwSetDriverEntryOrder(nullptr, 0U), "InvokeZwSetDriverEntryOrder");
+            CbNt::Testing::ExpectNtErr(InvokeNtFilterBootOption(static_cast<FilterBootOptionOperation>(0), 0U, 0U, nullptr, 0U), "InvokeNtFilterBootOption");
+            CbNt::Testing::ExpectNtErr(InvokeZwFilterBootOption(static_cast<FilterBootOptionOperation>(0), 0U, 0U, nullptr, 0U), "InvokeZwFilterBootOption");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetSystemEnvironmentValue(&usZ, &usZ), "InvokeNtSetSystemEnvironmentValue");    CbNt::Testing::ExpectNtErr(InvokeZwSetSystemEnvironmentValue(&usZ, &usZ), "InvokeZwSetSystemEnvironmentValue");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetSystemEnvironmentValueEx(&usZ, &gZ, nullptr, 0U, 0U), "InvokeNtSetSystemEnvironmentValueEx");
+            CbNt::Testing::ExpectNtErr(InvokeZwSetSystemEnvironmentValueEx(&usZ, &gZ, nullptr, 0U, 0U), "InvokeZwSetSystemEnvironmentValueEx");
+            CbNt::Testing::ExpectNtErr(InvokeNtCreatePagingFile(&usZ, &liZ, &liZ, 0U), "InvokeNtCreatePagingFile");   CbNt::Testing::ExpectNtErr(InvokeZwCreatePagingFile(&usZ, &liZ, &liZ, 0U), "InvokeZwCreatePagingFile");
+            CbNt::Testing::ExpectNtErr(InvokeNtDisableLastKnownGood(), "InvokeNtDisableLastKnownGood");                   CbNt::Testing::ExpectNtErr(InvokeZwDisableLastKnownGood(), "InvokeZwDisableLastKnownGood");
+            CbNt::Testing::ExpectNtErr(InvokeNtEnableLastKnownGood(), "InvokeNtEnableLastKnownGood");                    CbNt::Testing::ExpectNtErr(InvokeZwEnableLastKnownGood(), "InvokeZwEnableLastKnownGood");
+            CbNt::Testing::ExpectNtErr(InvokeNtDrawText(nullptr), "InvokeNtDrawText");                        CbNt::Testing::ExpectNtErr(InvokeZwDrawText(nullptr), "InvokeZwDrawText");
+            CbNt::Testing::ExpectNtOk(InvokeNtLockProductActivationKeys(0U, &uOut), "InvokeNtLockProductActivationKeys");     CbNt::Testing::ExpectNtOk(InvokeZwLockProductActivationKeys(0U, &uOut), "InvokeZwLockProductActivationKeys");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetDefaultHardErrorPort(nullptr), "InvokeNtSetDefaultHardErrorPort");         CbNt::Testing::ExpectNtErr(InvokeZwSetDefaultHardErrorPort(nullptr), "InvokeZwSetDefaultHardErrorPort");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetDebugFilterState(0U, 0U, 0U), "InvokeNtSetDebugFilterState");          CbNt::Testing::ExpectNtErr(InvokeZwSetDebugFilterState(0U, 0U, 0U), "InvokeZwSetDebugFilterState");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetIntervalProfile(0U, static_cast<KProfileSource>(0)), "InvokeNtSetIntervalProfile");
+            CbNt::Testing::ExpectNtErr(InvokeZwSetIntervalProfile(0U, static_cast<KProfileSource>(0)), "InvokeZwSetIntervalProfile");
+            CbNt::Testing::ExpectNtOk(InvokeNtSetSystemTime(nullptr, &bOut), "InvokeNtSetSystemTime");            CbNt::Testing::ExpectNtOk(InvokeZwSetSystemTime(nullptr, &bOut), "InvokeZwSetSystemTime");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetUuidSeed(seedZ.data()), "InvokeNtSetUuidSeed");                CbNt::Testing::ExpectNtErr(InvokeZwSetUuidSeed(seedZ.data()), "InvokeZwSetUuidSeed");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetDefaultLocale(1U, 0xFFFFFFFFU), "InvokeNtSetDefaultLocale");        CbNt::Testing::ExpectNtErr(InvokeZwSetDefaultLocale(1U, 0xFFFFFFFFU), "InvokeZwSetDefaultLocale");
+            CbNt::Testing::ExpectNtErr(InvokeNtSetDefaultUILanguage(0U), "InvokeNtSetDefaultUILanguage");                 CbNt::Testing::ExpectNtErr(InvokeZwSetDefaultUILanguage(0U), "InvokeZwSetDefaultUILanguage");
+            CbNt::Testing::ExpectNtErr(InvokeNtFlushInstallUILanguage(0U, 0U), "InvokeNtFlushInstallUILanguage");           CbNt::Testing::ExpectNtErr(InvokeZwFlushInstallUILanguage(0U, 0U), "InvokeZwFlushInstallUILanguage");
+            CbNt::Testing::ExpectNtErr(InvokeNtCompactKeys(0U, nullptr), "InvokeNtCompactKeys");                 CbNt::Testing::ExpectNtErr(InvokeZwCompactKeys(0U, nullptr), "InvokeZwCompactKeys");
+            CbNt::Testing::ExpectNtErr(InvokeNtLoadKey(&oaZ, &oaZ), "InvokeNtLoadKey");                      CbNt::Testing::ExpectNtErr(InvokeZwLoadKey(&oaZ, &oaZ), "InvokeZwLoadKey");
+            CbNt::Testing::ExpectNtErr(InvokeNtLoadKey2(&oaZ, &oaZ, 0U), "InvokeNtLoadKey2");                 CbNt::Testing::ExpectNtErr(InvokeZwLoadKey2(&oaZ, &oaZ, 0U), "InvokeZwLoadKey2");
+            CbNt::Testing::ExpectNtErr(InvokeNtLoadKey3(&oaZ, &oaZ, 0U, nullptr, 0U, 0U, &hOut, 0U), "InvokeNtLoadKey3");
+            CbNt::Testing::ExpectNtErr(InvokeZwLoadKey3(&oaZ, &oaZ, 0U, nullptr, 0U, 0U, &hOut, 0U), "InvokeZwLoadKey3");
+            CbNt::Testing::ExpectNtErr(InvokeNtLoadKeyEx(&oaZ, &oaZ, 0U, nullptr, nullptr, 0U, &hOut, 0U), "InvokeNtLoadKeyEx");
+            CbNt::Testing::ExpectNtErr(InvokeZwLoadKeyEx(&oaZ, &oaZ, 0U, nullptr, nullptr, 0U, &hOut, 0U), "InvokeZwLoadKeyEx");
+            CbNt::Testing::ExpectNtErr(InvokeNtReplaceKey(&oaZ, nullptr, &oaZ), "InvokeNtReplaceKey");          CbNt::Testing::ExpectNtErr(InvokeZwReplaceKey(&oaZ, nullptr, &oaZ), "InvokeZwReplaceKey");
+            CbNt::Testing::ExpectNtErr(InvokeNtRestoreKey(nullptr, nullptr, 0U), "InvokeNtRestoreKey");         CbNt::Testing::ExpectNtErr(InvokeZwRestoreKey(nullptr, nullptr, 0U), "InvokeZwRestoreKey");
+            CbNt::Testing::ExpectNtErr(InvokeNtSaveKey(nullptr, nullptr), "InvokeNtSaveKey");                CbNt::Testing::ExpectNtErr(InvokeZwSaveKey(nullptr, nullptr), "InvokeZwSaveKey");
+            CbNt::Testing::ExpectNtErr(InvokeNtSaveKeyEx(nullptr, nullptr, 0U), "InvokeNtSaveKeyEx");          CbNt::Testing::ExpectNtErr(InvokeZwSaveKeyEx(nullptr, nullptr, 0U), "InvokeZwSaveKeyEx");
+            CbNt::Testing::ExpectNtErr(InvokeNtUnloadKey(&oaZ), "InvokeNtUnloadKey");                          CbNt::Testing::ExpectNtErr(InvokeZwUnloadKey(&oaZ), "InvokeZwUnloadKey");
+            CbNt::Testing::ExpectNtErr(InvokeNtUnloadKey2(&oaZ, 0U), "InvokeNtUnloadKey2");                     CbNt::Testing::ExpectNtErr(InvokeZwUnloadKey2(&oaZ, 0U), "InvokeZwUnloadKey2");
+            CbNt::Testing::ExpectNtErr(InvokeNtUnloadKeyEx(&oaZ, nullptr), "InvokeNtUnloadKeyEx");               CbNt::Testing::ExpectNtErr(InvokeZwUnloadKeyEx(&oaZ, nullptr), "InvokeZwUnloadKeyEx");
+            CbNt::Testing::ExpectNtErr(InvokeNtDeleteWnfStateData(&wnfZ, nullptr), "InvokeNtDeleteWnfStateData");       CbNt::Testing::ExpectNtErr(InvokeZwDeleteWnfStateData(&wnfZ, nullptr), "InvokeZwDeleteWnfStateData");
+            CbNt::Testing::ExpectNtErr(InvokeNtDeleteWnfStateName(&wnfZ), "InvokeNtDeleteWnfStateName");                CbNt::Testing::ExpectNtErr(InvokeZwDeleteWnfStateName(&wnfZ), "InvokeZwDeleteWnfStateName");
+            CbNt::Testing::ExpectNtErr(InvokeNtUpdateWnfStateData(&wnfZ, nullptr, 0U, nullptr, nullptr, 0U, 0U), "InvokeNtUpdateWnfStateData");
+            CbNt::Testing::ExpectNtErr(InvokeZwUpdateWnfStateData(&wnfZ, nullptr, 0U, nullptr, nullptr, 0U, 0U), "InvokeZwUpdateWnfStateData");
         }
     }
     EXPECT_TRUE(restrOk);
@@ -664,12 +666,12 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     std::uint32_t alpcLastId = 0U, alpcLastCb = 0U;
     EXPECT_TRUE(InvokeAlpcFreeCompletionListMessage(std::bit_cast<ULongPtr>(alpcCl.data()), alpcCl.data() + 1).has_value());
     EXPECT_TRUE(InvokeAlpcGetCompletionListLastMessageInformation(std::bit_cast<ULongPtr>(alpcCl.data()), std::bit_cast<ULongPtr>(&alpcLastId), std::bit_cast<ULongPtr>(&alpcLastCb)).has_value());
-    EXPECT_TRUE(InvokeAlpcGetCompletionListMessageAttributes(std::bit_cast<ULongPtr>(alpcCl.data()), std::bit_cast<ULongPtr>(alpcBuf.data())).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeAlpcGetCompletionListMessageAttributes(std::bit_cast<ULongPtr>(alpcCl.data()), std::bit_cast<ULongPtr>(alpcBuf.data())), "InvokeAlpcGetCompletionListMessageAttributes");
     void* alpcOut = nullptr;
-    EXPECT_TRUE(InvokeAlpcGetMessageFromCompletionList(std::bit_cast<ULongPtr>(alpcCl.data()), &alpcOut).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeAlpcGetMessageFromCompletionList(std::bit_cast<ULongPtr>(alpcCl.data()), &alpcOut), "InvokeAlpcGetMessageFromCompletionList");
     EXPECT_TRUE(InvokeAlpcGetOutstandingCompletionListMessageCount(std::bit_cast<ULongPtr>(alpcCl.data())).has_value());
-    EXPECT_TRUE(InvokeAlpcRegisterCompletionListWorkerThread(std::bit_cast<ULongPtr>(alpcCl.data())).has_value());
-    EXPECT_TRUE(InvokeAlpcUnregisterCompletionListWorkerThread(std::bit_cast<ULongPtr>(alpcCl.data())).has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeAlpcRegisterCompletionListWorkerThread(std::bit_cast<ULongPtr>(alpcCl.data())), "InvokeAlpcRegisterCompletionListWorkerThread");
+    CbNt::Testing::ExpectNtOk(InvokeAlpcUnregisterCompletionListWorkerThread(std::bit_cast<ULongPtr>(alpcCl.data())), "InvokeAlpcUnregisterCompletionListWorkerThread");
 
     wchar_t apiNameBuf[] = L"api-ms-win-core-synch-l1-2-0";
     UnicodeString apiNameUs{ static_cast<std::uint16_t>(28U * sizeof(wchar_t)), static_cast<std::uint16_t>(29U * sizeof(wchar_t)), apiNameBuf };
@@ -689,13 +691,13 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     EXPECT_TRUE(InvokeCsrCaptureMessageBuffer(std::bit_cast<ULongPtr>(csrCap), csrData, 4U, std::bit_cast<ULongPtr>(&csrBufPtr)).has_value());
     AnsiString csrStr{};
     EXPECT_TRUE(InvokeCsrCaptureMessageString(csrCap, csrData, 4U, 5U, &csrStr).has_value());
-    EXPECT_TRUE(InvokeCsrCaptureMessageMultiUnicodeStringsInPlace(&csrCap, 0U, 0U).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeCsrCaptureMessageMultiUnicodeStringsInPlace(&csrCap, 0U, 0U), "InvokeCsrCaptureMessageMultiUnicodeStringsInPlace");
     EXPECT_TRUE(InvokeCsrFreeCaptureBuffer(csrCap).has_value());
     LARGE_INTEGER csrTo{};
     EXPECT_TRUE(InvokeCsrCaptureTimeout(10U, std::bit_cast<ULongPtr>(&csrTo)).has_value());
     std::uint32_t csrOut = 0U;
-    EXPECT_TRUE(InvokeCsrClientConnectToServer(L"\\Windows", 999U, nullptr, 0U, &csrOut).has_value());
-    EXPECT_TRUE(InvokeCsrSetPriorityClass(0U, 0U).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeCsrClientConnectToServer(L"\\Windows", 999U, nullptr, 0U, &csrOut), "InvokeCsrClientConnectToServer");
+    CbNt::Testing::ExpectNtErr(InvokeCsrSetPriorityClass(0U, 0U), "InvokeCsrSetPriorityClass");
 
     // Dbg helpers
     if (const auto fnDbgEx = ResolveDbgPrintEx(); fnDbgEx.has_value())
@@ -711,16 +713,16 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     static_cast<void>(TriggerNtDbgPromptSeh());
     EXPECT_TRUE(InvokeDbgSetDebugFilterState(0U, 0U, 0U).has_value());
     ClientId cidZ{};
-    EXPECT_TRUE(InvokeDbgUiContinue(&cidZ, 0).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeDbgUiContinue(&cidZ, 0), "InvokeDbgUiContinue");
     DEBUG_EVENT dbgEv{};
     std::array<std::uint8_t, 128> dbgState{};
     EXPECT_TRUE(InvokeDbgUiConvertStateChangeStructure(std::bit_cast<ULongPtr>(dbgState.data()), &dbgEv).has_value());
     EXPECT_TRUE(InvokeDbgUiConvertStateChangeStructureEx(std::bit_cast<ULongPtr>(dbgState.data()), &dbgEv).has_value());
-    EXPECT_TRUE(InvokeDbgUiDebugActiveProcess(nullptr).has_value());
-    EXPECT_TRUE(InvokeDbgUiIssueRemoteBreakin(nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeDbgUiDebugActiveProcess(nullptr), "InvokeDbgUiDebugActiveProcess");
+    CbNt::Testing::ExpectNtErr(InvokeDbgUiIssueRemoteBreakin(nullptr), "InvokeDbgUiIssueRemoteBreakin");
     EXPECT_TRUE(InvokeDbgUiStopDebugging(nullptr).has_value());
     LARGE_INTEGER zeroTo{};
-    EXPECT_TRUE(InvokeDbgUiWaitStateChange(dbgState.data(), &zeroTo).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeDbgUiWaitStateChange(dbgState.data(), &zeroTo), "InvokeDbgUiWaitStateChange");
     EXPECT_TRUE(InvokevDbgPrintEx(0U, 0U, "", nullptr).has_value());
     EXPECT_TRUE(InvokevDbgPrintExWithPrefix("", 0U, 0U, "", nullptr).has_value());
 
@@ -738,29 +740,29 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
         EXPECT_EQ(InvokeEtwUnregisterTraceGuids(etwReg).value_or(1U), 0U);
     }
     std::array<std::uint8_t, 64> etwDesc{};
-    EXPECT_TRUE(InvokeEtwEventWriteStartScenario(0ULL, etwDesc.data(), 0U, nullptr).has_value());
-    EXPECT_TRUE(InvokeEtwEventWriteEndScenario(0ULL, etwDesc.data(), 0U, nullptr).has_value());
-    EXPECT_TRUE(InvokeEtwEventWriteFull(0ULL, etwDesc.data(), 0U, nullptr, nullptr, 0U, nullptr).has_value());
-    EXPECT_TRUE(InvokeEtwLogTraceEvent(0ULL, etwDesc.data()).has_value());
-    EXPECT_TRUE(InvokeEtwTraceEventInstance(0ULL, etwDesc.data(), etwDesc.data(), nullptr).has_value());
+    CbNt::Testing::ExpectWin32Err(InvokeEtwEventWriteStartScenario(0ULL, etwDesc.data(), 0U, nullptr), "InvokeEtwEventWriteStartScenario");
+    CbNt::Testing::ExpectWin32Err(InvokeEtwEventWriteEndScenario(0ULL, etwDesc.data(), 0U, nullptr), "InvokeEtwEventWriteEndScenario");
+    CbNt::Testing::ExpectWin32Err(InvokeEtwEventWriteFull(0ULL, etwDesc.data(), 0U, nullptr, nullptr, 0U, nullptr), "InvokeEtwEventWriteFull");
+    CbNt::Testing::ExpectWin32Err(InvokeEtwLogTraceEvent(0ULL, etwDesc.data()), "InvokeEtwLogTraceEvent");
+    CbNt::Testing::ExpectWin32Err(InvokeEtwTraceEventInstance(0ULL, etwDesc.data(), etwDesc.data(), nullptr), "InvokeEtwTraceEventInstance");
     void* emptyEtwVa[2]{ nullptr, nullptr };
-    EXPECT_TRUE(InvokeEtwTraceMessageVa(0ULL, 0U, &etwG, 1U, emptyEtwVa).has_value());
+    CbNt::Testing::ExpectWin32Err(InvokeEtwTraceMessageVa(0ULL, 0U, &etwG, 1U, emptyEtwVa), "InvokeEtwTraceMessageVa");
     if (const auto fnEtwTm = ResolveEtwTraceMessage(); fnEtwTm.has_value())
     {
         static_cast<void>((*fnEtwTm)(0ULL, 0U, &etwG, 1U, nullptr));
     }
-    EXPECT_TRUE(InvokeEtwSetMark(0ULL, etwDesc.data(), 64U).has_value());
+    CbNt::Testing::ExpectWin32Err(InvokeEtwSetMark(0ULL, etwDesc.data(), 64U), "InvokeEtwSetMark");
     std::uint32_t etwOut = 0U;
     std::uint64_t etwIn64[4]{};
-    EXPECT_TRUE(InvokeEtwCheckCoverage(&etwOut).has_value());
-    EXPECT_TRUE(InvokeEtwNotificationRegister(etwIn64, 0U, 0U, 0U, &etwOut).has_value());
+    CbNt::Testing::ExpectLowByteFalse(InvokeEtwCheckCoverage(&etwOut), "InvokeEtwCheckCoverage");
+    CbNt::Testing::ExpectNtOk(InvokeEtwNotificationRegister(etwIn64, 0U, 0U, 0U, &etwOut), "InvokeEtwNotificationRegister");
     void* etwCtx = nullptr;
-    EXPECT_TRUE(InvokeEtwNotificationUnregister(0ULL, &etwCtx).has_value());
-    EXPECT_TRUE(InvokeEtwProcessPrivateLoggerRequest(&etwOut).has_value());
+    CbNt::Testing::ExpectWin32Err(InvokeEtwNotificationUnregister(0ULL, &etwCtx), "InvokeEtwNotificationUnregister");
+    CbNt::Testing::ExpectWin32Err(InvokeEtwProcessPrivateLoggerRequest(&etwOut), "InvokeEtwProcessPrivateLoggerRequest");
     std::array<std::uint32_t, 16> etwNotif{};
-    EXPECT_TRUE(InvokeEtwReplyNotification(std::bit_cast<ULongPtr>(etwNotif.data())).has_value());
-    EXPECT_TRUE(InvokeEtwSendNotification(&etwOut, 0U, &etwOut, &zeroTo, &etwOut).has_value());
-    EXPECT_TRUE(InvokeEtwWriteUMSecurityEvent(0U, 0U, 0U, 0U).has_value());
+    CbNt::Testing::ExpectWin32Err(InvokeEtwReplyNotification(std::bit_cast<ULongPtr>(etwNotif.data())), "InvokeEtwReplyNotification");
+    CbNt::Testing::ExpectWin32Err(InvokeEtwSendNotification(&etwOut, 0U, &etwOut, &zeroTo, &etwOut), "InvokeEtwSendNotification");
+    CbNt::Testing::ExpectWin32Err(InvokeEtwWriteUMSecurityEvent(0U, 0U, 0U, 0U), "InvokeEtwWriteUMSecurityEvent");
     std::uint32_t cpuSpd = 0U;
     EXPECT_TRUE(InvokeEtwpGetCpuSpeed(std::bit_cast<ULongPtr>(&cpuSpd)).has_value());
     std::atomic<std::uint32_t> etwThRan{ 0U };
@@ -773,13 +775,13 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     // Ldr (safe non-mutating queries & negative boundaries)
     HMODULE hK32 = ::GetModuleHandleW(L"kernel32.dll");
     std::uint32_t encErr = 0U;
-    EXPECT_TRUE(InvokeLdrCreateEnclave(::GetCurrentProcess(), nullptr, 0U, 0U, 0U, 0U, nullptr, 0U, &encErr).has_value());
-    EXPECT_TRUE(InvokeLdrInitializeEnclave(::GetCurrentProcess(), nullptr, nullptr, 0U, &encErr).has_value());
-    EXPECT_TRUE(InvokeLdrLoadEnclaveModule(nullptr, nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeLdrCreateEnclave(::GetCurrentProcess(), nullptr, 0U, 0U, 0U, 0U, nullptr, 0U, &encErr), "InvokeLdrCreateEnclave");
+    CbNt::Testing::ExpectNtErr(InvokeLdrInitializeEnclave(::GetCurrentProcess(), nullptr, nullptr, 0U, &encErr), "InvokeLdrInitializeEnclave");
+    CbNt::Testing::ExpectNtErr(InvokeLdrLoadEnclaveModule(nullptr, nullptr, nullptr), "InvokeLdrLoadEnclaveModule");
     EXPECT_TRUE(InvokeLdrCallEnclave(nullptr, 0U, nullptr).has_value());
-    EXPECT_TRUE(InvokeLdrDeleteEnclave(nullptr).has_value());
-    EXPECT_TRUE(InvokeLdrAddLoadAsDataTable(nullptr, nullptr, 0U, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeLdrRemoveLoadAsDataTable(nullptr, nullptr, nullptr, 0U).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeLdrDeleteEnclave(nullptr), "InvokeLdrDeleteEnclave");
+    CbNt::Testing::ExpectNtErr(InvokeLdrAddLoadAsDataTable(nullptr, nullptr, 0U, nullptr, nullptr), "InvokeLdrAddLoadAsDataTable");
+    CbNt::Testing::ExpectNtErr(InvokeLdrRemoveLoadAsDataTable(nullptr, nullptr, nullptr, 0U), "InvokeLdrRemoveLoadAsDataTable");
     const wchar_t* dllPathOut = nullptr;
     const wchar_t* searchPathOut = nullptr;
     wchar_t ldrEmptyW[] = L"";
@@ -796,39 +798,39 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     EXPECT_TRUE(InvokeLdrProcessRelocationBlockEx(0x8664U, 0U, 0U, std::bit_cast<ULongPtr>(relocZero), 0U).has_value());
     SizeT altRet = 0U;
     void* altOut = nullptr;
-    EXPECT_TRUE(InvokeLdrLoadAlternateResourceModule(hK32, &altOut, nullptr, &altRet).has_value());
-    EXPECT_TRUE(InvokeLdrLoadAlternateResourceModuleEx(hK32, 0U, &altOut, nullptr, &altRet).has_value());
+    CbNt::Testing::ExpectNtIn(InvokeLdrLoadAlternateResourceModule(hK32, &altOut, nullptr, &altRet), { 0, 1, static_cast<std::int32_t>(0xC0000089), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000034) }, "InvokeLdrLoadAlternateResourceModule");
+    CbNt::Testing::ExpectNtIn(InvokeLdrLoadAlternateResourceModuleEx(hK32, 0U, &altOut, nullptr, &altRet), { 0, 1, static_cast<std::int32_t>(0xC0000089), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000034) }, "InvokeLdrLoadAlternateResourceModuleEx");
     EXPECT_TRUE(InvokeLdrUnloadAlternateResourceModule(nullptr).has_value());
-    EXPECT_TRUE(InvokeLdrUnloadAlternateResourceModuleEx(nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeLdrResFindResource(nullptr, nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeLdrResFindResourceDirectory(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeLdrResGetRCConfig(nullptr, 0U, nullptr, 0U, 0U).has_value());
-    EXPECT_TRUE(InvokeLdrResRelease(nullptr, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeLdrResSearchResource(nullptr, nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeLdrpResGetMappingSize(nullptr, nullptr, 0U, 0U).has_value());
-    EXPECT_TRUE(InvokeLdrpResGetResourceDirectory(nullptr, 0U, 0U, nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectLowByteFalse(InvokeLdrUnloadAlternateResourceModuleEx(nullptr, 0U), "InvokeLdrUnloadAlternateResourceModuleEx");
+    CbNt::Testing::ExpectNtErr(InvokeLdrResFindResource(nullptr, nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr, 0U), "InvokeLdrResFindResource");
+    CbNt::Testing::ExpectNtErr(InvokeLdrResFindResourceDirectory(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, 0U), "InvokeLdrResFindResourceDirectory");
+    CbNt::Testing::ExpectNtErr(InvokeLdrResGetRCConfig(nullptr, 0U, nullptr, 0U, 0U), "InvokeLdrResGetRCConfig");
+    CbNt::Testing::ExpectNtErr(InvokeLdrResRelease(nullptr, nullptr, 0U), "InvokeLdrResRelease");
+    CbNt::Testing::ExpectNtErr(InvokeLdrResSearchResource(nullptr, nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr), "InvokeLdrResSearchResource");
+    CbNt::Testing::ExpectNtErr(InvokeLdrpResGetMappingSize(nullptr, nullptr, 0U, 0U), "InvokeLdrpResGetMappingSize");
+    CbNt::Testing::ExpectNtErr(InvokeLdrpResGetResourceDirectory(nullptr, 0U, 0U, nullptr, nullptr), "InvokeLdrpResGetResourceDirectory");
     static_cast<void>(TriggerNtLdrResolveDelaySeh());
-    EXPECT_TRUE(InvokeLdrResolveDelayLoadsFromDll(nullptr, "cbnt_none.dll", 0U).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeLdrResolveDelayLoadsFromDll(nullptr, "cbnt_none.dll", 0U), "InvokeLdrResolveDelayLoadsFromDll");
 
     // PssNt live snapshot + walk + free!
     void* pssH = nullptr;
     if (InvokePssNtCaptureSnapshot(&pssH, ::GetCurrentProcess(), std::bit_cast<void*>(static_cast<std::uintptr_t>(1U)), 0U).value_or(-1) >= 0 && pssH != nullptr)
     {
         std::array<std::uint8_t, 512> pssB{};
-        EXPECT_TRUE(InvokePssNtValidateDescriptor(pssH, 0U).has_value());
-        EXPECT_TRUE(InvokePssNtQuerySnapshot(pssH, 0U, pssB.data(), 512U).has_value());
+        CbNt::Testing::ExpectNtOk(InvokePssNtValidateDescriptor(pssH, 0U), "InvokePssNtValidateDescriptor");
+        CbNt::Testing::ExpectNtErr(InvokePssNtQuerySnapshot(pssH, 0U, pssB.data(), 512U), "InvokePssNtQuerySnapshot");
         void* walkPtr = nullptr; std::uint64_t walkQ = 0ULL;
-        EXPECT_TRUE(InvokePssNtWalkSnapshot(pssH, 0U, &walkPtr, &walkQ, 0U).has_value());
+        CbNt::Testing::ExpectNtErr(InvokePssNtWalkSnapshot(pssH, 0U, &walkPtr, &walkQ, 0U), "InvokePssNtWalkSnapshot");
         void* dupH = nullptr;
         if (InvokePssNtDuplicateSnapshot(::GetCurrentProcess(), pssH, ::GetCurrentProcess(), &dupH, nullptr).value_or(-1) >= 0 && dupH != nullptr)
         {
-            static_cast<void>(InvokePssNtFreeSnapshot(dupH));
+            CbNt::Testing::ExpectNtOk(InvokePssNtFreeSnapshot(dupH), "InvokePssNtFreeSnapshot");
         }
-        EXPECT_TRUE(InvokePssNtFreeSnapshot(pssH).has_value());
+        CbNt::Testing::ExpectNtOk(InvokePssNtFreeSnapshot(pssH), "InvokePssNtFreeSnapshot");
     }
-    EXPECT_TRUE(InvokePssNtFreeRemoteSnapshot(nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokePssNtFreeRemoteSnapshot(nullptr, nullptr), "InvokePssNtFreeRemoteSnapshot");
     std::array<std::uint64_t, 4> pssWm{ 0ULL, 1ULL, 0ULL, 0ULL };
-    EXPECT_TRUE(InvokePssNtFreeWalkMarker(pssWm.data()).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokePssNtFreeWalkMarker(pssWm.data()), "InvokePssNtFreeWalkMarker");
     EXPECT_EQ(pssWm[1], 0ULL);
 
     // Sb*, ShipAssert, TelemetryAssert
@@ -837,24 +839,24 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     std::array<std::uintptr_t, 16> sbCtx{};
     sbCtx[1] = std::bit_cast<std::uintptr_t>(sbGuid.data());
     sbCtx[3] = std::bit_cast<std::uintptr_t>(sbZeroTbl.data());
-    EXPECT_TRUE(InvokeSbSelectProcedure(0U, 0U, sbCtx.data(), nullptr).has_value());
-    EXPECT_TRUE(InvokeSbExecuteProcedure(0U, 0U, sbCtx.data(), nullptr, 0U).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeSbSelectProcedure(0U, 0U, sbCtx.data(), nullptr), "InvokeSbSelectProcedure");
+    CbNt::Testing::ExpectValEq(InvokeSbExecuteProcedure(0U, 0U, sbCtx.data(), nullptr, 0U), 0ULL, "InvokeSbExecuteProcedure");
     void* sa1 = nullptr; void* sa2 = nullptr;
-    EXPECT_TRUE(InvokeShipAssertGetBufferInfo(&sa1, &sa2).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokeShipAssertGetBufferInfo(&sa1, &sa2), "InvokeShipAssertGetBufferInfo");
     std::array<std::uint32_t, 8> taArgs{};
-    EXPECT_TRUE(InvokeMicrosoftTelemetryAssertTriggeredUM(taArgs.data()).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokeMicrosoftTelemetryAssertTriggeredUM(taArgs.data()), "InvokeMicrosoftTelemetryAssertTriggeredUM");
 
     // Tp* live pool / cleanup group / timer / wait / io / work / alpc / job!
     PTP_POOL tpPool = ::CreateThreadpool(nullptr);
     ASSERT_NE(tpPool, nullptr);
     TP_POOL_STACK_INFORMATION tpsi{ 0U, 0U };
-    EXPECT_TRUE(InvokeTpSetPoolStackInformation(tpPool, &tpsi).has_value());
-    EXPECT_TRUE(InvokeTpSetPoolMinThreads(tpPool, 1U).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeTpSetPoolStackInformation(tpPool, &tpsi), "InvokeTpSetPoolStackInformation");
+    CbNt::Testing::ExpectNtOk(InvokeTpSetPoolMinThreads(tpPool, 1U), "InvokeTpSetPoolMinThreads");
     EXPECT_TRUE(InvokeTpSetPoolMaxThreads(tpPool, std::bit_cast<void*>(static_cast<std::uintptr_t>(4U))).has_value());
     EXPECT_TRUE(InvokeTpSetPoolMaxThreadsSoftLimit(tpPool, std::bit_cast<void*>(static_cast<std::uintptr_t>(4U))).has_value());
-    EXPECT_TRUE(InvokeTpSetPoolThreadBasePriority(tpPool, nullptr).has_value());
-    EXPECT_TRUE(InvokeTpSetPoolThreadCpuSets(tpPool, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeTpSetPoolWorkerThreadIdleTimeout(tpPool, static_cast<std::uint64_t>(-100000000LL)).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeTpSetPoolThreadBasePriority(tpPool, nullptr), "InvokeTpSetPoolThreadBasePriority");
+    CbNt::Testing::ExpectNtErr(InvokeTpSetPoolThreadCpuSets(tpPool, nullptr, 0U), "InvokeTpSetPoolThreadCpuSets");
+    CbNt::Testing::ExpectNtOk(InvokeTpSetPoolWorkerThreadIdleTimeout(tpPool, static_cast<std::uint64_t>(-100000000LL)), "InvokeTpSetPoolWorkerThreadIdleTimeout");
     PTP_CLEANUP_GROUP tpCg = ::CreateThreadpoolCleanupGroup();
     ASSERT_NE(tpCg, nullptr);
     TP_CALLBACK_ENVIRON cbEnv{};
@@ -866,16 +868,16 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
     if (tpT != nullptr)
     {
         LARGE_INTEGER farT{}; farT.QuadPart = -1000000000LL;
-        EXPECT_TRUE(InvokeTpSetTimerEx(tpT, &farT, 0U, 0U).has_value());
-        EXPECT_TRUE(InvokeTpIsTimerSet(tpT).has_value());
-        EXPECT_TRUE(InvokeTpTimerOutstandingCallbackCount(tpT).has_value());
-        EXPECT_TRUE(InvokeTpSetTimerEx(tpT, nullptr, 0U, 0U).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeTpSetTimerEx(tpT, &farT, 0U, 0U), "InvokeTpSetTimerEx");
+        CbNt::Testing::ExpectBoolTrue(InvokeTpIsTimerSet(tpT), "InvokeTpIsTimerSet");
+        CbNt::Testing::ExpectValEq(InvokeTpTimerOutstandingCallbackCount(tpT), 0ULL, "InvokeTpTimerOutstandingCallbackCount");
+        CbNt::Testing::ExpectBoolTrue(InvokeTpSetTimerEx(tpT, nullptr, 0U, 0U), "InvokeTpSetTimerEx");
         ::CloseThreadpoolTimer(tpT);
     }
     PTP_WAIT tpW = ::CreateThreadpoolWait(&NtCallbacks::TpWaitNoop, nullptr, &cbEnv);
     if (tpW != nullptr)
     {
-        EXPECT_TRUE(InvokeTpSetWaitEx(tpW, nullptr, nullptr, nullptr).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeTpSetWaitEx(tpW, nullptr, nullptr, nullptr), "InvokeTpSetWaitEx");
         ::CloseThreadpoolWait(tpW);
     }
     Fix::ScopedTempDir tpDir;
@@ -954,8 +956,8 @@ TEST(Func_Cap2_Wave5, NtDllDataExportsSyscallsLdrTpAlpcCsrEtwDbgPssAndCrt)
         void* tpJob = nullptr;
         if (InvokeTpAllocJobNotification(&tpJob, hJob, std::bit_cast<ULongPtr>(&NtCallbacks::TpJobCb), 0U, nullptr).value_or(-1) >= 0 && tpJob != nullptr)
         {
-            EXPECT_TRUE(InvokeTpWaitForJobNotification(tpJob).has_value());
-            EXPECT_TRUE(InvokeTpReleaseJobNotification(tpJob).has_value());
+            CbNt::Testing::ExpectValEq(InvokeTpWaitForJobNotification(tpJob), 0ULL, "InvokeTpWaitForJobNotification");
+            CbNt::Testing::ExpectBoolTrue(InvokeTpReleaseJobNotification(tpJob), "InvokeTpReleaseJobNotification");
         }
         ::CloseHandle(hJob);
     }
@@ -1025,7 +1027,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     EXPECT_TRUE(InvokeRtlCopyMemory(mDst.data(), mSrc.data(), 64U).has_value());
     EXPECT_EQ(mDst[0], 0x5AU);
     EXPECT_TRUE(InvokeRtlMoveMemory(mDst.data() + 8, mDst.data(), 32U).has_value());
-    EXPECT_TRUE(InvokeRtlZeroMemory(std::bit_cast<ULongPtr>(mDst.data()), 64U).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlZeroMemory(std::bit_cast<ULongPtr>(mDst.data()), 64U), "InvokeRtlZeroMemory");
     EXPECT_EQ(mDst[0], 0U);
     EXPECT_TRUE(InvokeRtlFillMemoryNonTemporal(mDst.data(), 64U, 0x3CU).has_value());
     EXPECT_EQ(mDst[0], 0x3CU);
@@ -1038,7 +1040,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     alignas(16) SLIST_HEADER slHdr{};
     ::InitializeSListHead(&slHdr);
     alignas(16) SLIST_ENTRY slEnt{};
-    EXPECT_TRUE(InvokeRtlInterlockedPushEntrySList(&slHdr, std::bit_cast<ULongPtr>(&slEnt)).has_value());
+    CbNt::Testing::ExpectPtrNull(InvokeRtlInterlockedPushEntrySList(&slHdr, std::bit_cast<ULongPtr>(&slEnt)), "InvokeRtlInterlockedPushEntrySList");
     ::InterlockedPopEntrySList(&slHdr);
 
     // BitMapEx (64-bit RTL_BITMAP_EX: { ULONG64 SizeOfBitMap; PULONG64 Buffer; })
@@ -1048,20 +1050,20 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     EXPECT_TRUE(InvokeRtlSetBitEx(&bmEx, 5U).has_value());
     EXPECT_TRUE(InvokeRtlTestBitEx(std::bit_cast<ULongPtr>(&bmEx), 5U).has_value());
     EXPECT_TRUE(InvokeRtlClearBitEx(&bmEx, 5U).has_value());
-    EXPECT_TRUE(InvokeRtlLengthCurrentClearRunForwardEx(&bmEx, 0U, 64U).has_value());
-    EXPECT_TRUE(InvokeRtlLengthCurrentClearRunBackwardEx(&bmEx, 63U, 64U).has_value());
+    CbNt::Testing::ExpectValEq(InvokeRtlLengthCurrentClearRunForwardEx(&bmEx, 0U, 64U), 64U, "InvokeRtlLengthCurrentClearRunForwardEx");
+    CbNt::Testing::ExpectValEq(InvokeRtlLengthCurrentClearRunBackwardEx(&bmEx, 63U, 64U), 64U, "InvokeRtlLengthCurrentClearRunBackwardEx");
 
     // MemoryZone lifecycle
     void* memZone = nullptr;
     if (InvokeRtlCreateMemoryZone(&memZone, 4096U, 0U).value_or(-1) >= 0 && memZone != nullptr)
     {
         void* mzBlk = nullptr;
-        EXPECT_TRUE(InvokeRtlAllocateMemoryZone(std::bit_cast<ULongPtr>(memZone), 64U, &mzBlk).has_value());
-        EXPECT_TRUE(InvokeRtlExtendMemoryZone(memZone, 4096U).has_value());
-        EXPECT_TRUE(InvokeRtlLockMemoryZone(std::bit_cast<ULongPtr>(memZone)).has_value());
-        EXPECT_TRUE(InvokeRtlUnlockMemoryZone(std::bit_cast<ULongPtr>(memZone)).has_value());
-        EXPECT_TRUE(InvokeRtlResetMemoryZone(std::bit_cast<ULongPtr>(memZone)).has_value());
-        EXPECT_TRUE(InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(memZone)).has_value());
+        CbNt::Testing::ExpectPtrNull(InvokeRtlAllocateMemoryZone(std::bit_cast<ULongPtr>(memZone), 64U, &mzBlk), "InvokeRtlAllocateMemoryZone");
+        CbNt::Testing::ExpectNtOk(InvokeRtlExtendMemoryZone(memZone, 4096U), "InvokeRtlExtendMemoryZone");
+        CbNt::Testing::ExpectNtOk(InvokeRtlLockMemoryZone(std::bit_cast<ULongPtr>(memZone)), "InvokeRtlLockMemoryZone");
+        CbNt::Testing::ExpectNtOk(InvokeRtlUnlockMemoryZone(std::bit_cast<ULongPtr>(memZone)), "InvokeRtlUnlockMemoryZone");
+        CbNt::Testing::ExpectNtOk(InvokeRtlResetMemoryZone(std::bit_cast<ULongPtr>(memZone)), "InvokeRtlResetMemoryZone");
+        CbNt::Testing::ExpectNtOk(InvokeRtlDestroyMemoryZone(std::bit_cast<ULongPtr>(memZone)), "InvokeRtlDestroyMemoryZone");
     }
 
     // MemoryBlockLookaside lifecycle
@@ -1071,13 +1073,13 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         void* mblBlk = nullptr;
         if (InvokeRtlAllocateMemoryBlockLookaside(std::bit_cast<ULongPtr>(mbl), 64U, &mblBlk).has_value() && mblBlk != nullptr)
         {
-            EXPECT_TRUE(InvokeRtlFreeMemoryBlockLookaside(std::bit_cast<ULongPtr>(mbl), std::bit_cast<ULongPtr>(mblBlk)).has_value());
+            CbNt::Testing::ExpectNtOk(InvokeRtlFreeMemoryBlockLookaside(std::bit_cast<ULongPtr>(mbl), std::bit_cast<ULongPtr>(mblBlk)), "InvokeRtlFreeMemoryBlockLookaside");
         }
         EXPECT_TRUE(InvokeRtlExtendMemoryBlockLookaside(std::bit_cast<ULongPtr>(mbl), 4096U).has_value());
-        EXPECT_TRUE(InvokeRtlLockMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)).has_value());
-        EXPECT_TRUE(InvokeRtlUnlockMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)).has_value());
-        EXPECT_TRUE(InvokeRtlResetMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)).has_value());
-        EXPECT_TRUE(InvokeRtlDestroyMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)).has_value());
+        CbNt::Testing::ExpectNtErr(InvokeRtlLockMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)), "InvokeRtlLockMemoryBlockLookaside");
+        CbNt::Testing::ExpectNtErr(InvokeRtlUnlockMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)), "InvokeRtlUnlockMemoryBlockLookaside");
+        CbNt::Testing::ExpectNtOk(InvokeRtlResetMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)), "InvokeRtlResetMemoryBlockLookaside");
+        CbNt::Testing::ExpectNtOk(InvokeRtlDestroyMemoryBlockLookaside(static_cast<RtlSrwLock*>(mbl)), "InvokeRtlDestroyMemoryBlockLookaside");
     }
 
     // MemoryStream (RTL_MEMORY_STREAM)
@@ -1086,13 +1088,13 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     mstm.cur = mDst.data(); mstm.begin = mDst.data(); mstm.end = mDst.data() + mDst.size();
     EXPECT_EQ(InvokeRtlAddRefMemoryStream(&mstm).value_or(99U), 0U);
     std::uint32_t msWr = 0U;
-    EXPECT_TRUE(InvokeRtlWriteMemoryStream(&mstm, "HI", 2U, &msWr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlWriteMemoryStream(&mstm, "HI", 2U, &msWr), "InvokeRtlWriteMemoryStream");
     ULARGE_INTEGER uli0{}, uli4{}; uli4.QuadPart = 4ULL;
-    EXPECT_TRUE(InvokeRtlCommitMemoryStream(&mstm, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlLockMemoryStreamRegion(&mstm, uli0, uli4, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlUnlockMemoryStreamRegion(&mstm, uli0, uli4, 0U).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCommitMemoryStream(&mstm, 0U), "InvokeRtlCommitMemoryStream");
+    CbNt::Testing::ExpectNtErr(InvokeRtlLockMemoryStreamRegion(&mstm, uli0, uli4, 0U), "InvokeRtlLockMemoryStreamRegion");
+    CbNt::Testing::ExpectNtErr(InvokeRtlUnlockMemoryStreamRegion(&mstm, uli0, uli4, 0U), "InvokeRtlUnlockMemoryStreamRegion");
     ULARGE_INTEGER uliR{}, uliW{};
-    EXPECT_TRUE(InvokeRtlCopyMemoryStreamTo(&mstm, nullptr, uli0, &uliR, &uliW).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCopyMemoryStreamTo(&mstm, nullptr, uli0, &uliR, &uliW), "InvokeRtlCopyMemoryStreamTo");
     EXPECT_EQ(InvokeRtlReleaseMemoryStream(&mstm).value_or(99U), 0U);
 
     // RCU + HashTable + GenericTable + GenericTableAvl + Splay + RbTree!
@@ -1101,31 +1103,31 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     std::array<std::uintptr_t, 8> rcuCk{};
     EXPECT_TRUE(InvokeRtlRcuReadLock(rcu, rcuCk.data()).has_value());
     EXPECT_TRUE(InvokeRtlRcuReadUnlock(rcu, rcuCk.data()).has_value());
-    EXPECT_TRUE(InvokeRtlRcuFree(rcu).has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlRcuFree(rcu), "InvokeRtlRcuFree");
 
     void* ht1 = nullptr;
     if (InvokeRtlCreateHashTable(std::bit_cast<ULongPtr>(&ht1), 0U, nullptr).has_value() && ht1 != nullptr)
     {
         struct LocalHtEnt { LIST_ENTRY link; std::uintptr_t sig; } ent{};
         std::array<std::uintptr_t, 8> htCtx{};
-        EXPECT_TRUE(InvokeRtlInsertEntryHashTable(ht1, &ent, std::bit_cast<const wchar_t*>(static_cast<std::uintptr_t>(0x1234U)), htCtx.data()).has_value());
-        EXPECT_TRUE(InvokeRtlLookupEntryHashTable(ht1, std::bit_cast<const wchar_t*>(static_cast<std::uintptr_t>(0x1234U)), htCtx.data()).has_value());
-        EXPECT_TRUE(InvokeRtlGetNextEntryHashTable(ht1, htCtx.data()).has_value());
-        EXPECT_TRUE(InvokeRtlInitEnumerationHashTable(ht1, htCtx.data()).has_value());
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlInsertEntryHashTable(ht1, &ent, std::bit_cast<const wchar_t*>(static_cast<std::uintptr_t>(0x1234U)), htCtx.data()), "InvokeRtlInsertEntryHashTable");
+        CbNt::Testing::ExpectValNe(InvokeRtlLookupEntryHashTable(ht1, std::bit_cast<const wchar_t*>(static_cast<std::uintptr_t>(0x1234U)), htCtx.data()), 0ULL, "InvokeRtlLookupEntryHashTable");
+        CbNt::Testing::ExpectNtOk(InvokeRtlGetNextEntryHashTable(ht1, htCtx.data()), "InvokeRtlGetNextEntryHashTable");
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlInitEnumerationHashTable(ht1, htCtx.data()), "InvokeRtlInitEnumerationHashTable");
         EXPECT_TRUE(InvokeRtlEndEnumerationHashTable(ht1, htCtx.data()).has_value());
-        EXPECT_TRUE(InvokeRtlInitStrongEnumerationHashTable(ht1, htCtx.data()).has_value());
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlInitStrongEnumerationHashTable(ht1, htCtx.data()), "InvokeRtlInitStrongEnumerationHashTable");
         EXPECT_TRUE(InvokeRtlInitWeakEnumerationHashTable(std::bit_cast<ULongPtr>(ht1), std::bit_cast<ULongPtr>(htCtx.data())).has_value());
         EXPECT_TRUE(InvokeRtlWeaklyEnumerateEntryHashTable(std::bit_cast<ULongPtr>(ht1), std::bit_cast<ULongPtr>(htCtx.data())).has_value());
         EXPECT_TRUE(InvokeRtlEndWeakEnumerationHashTable(std::bit_cast<ULongPtr>(ht1), std::bit_cast<ULongPtr>(htCtx.data())).has_value());
-        EXPECT_TRUE(InvokeRtlExpandHashTable(ht1).has_value());
-        EXPECT_TRUE(InvokeRtlContractHashTable(ht1).has_value());
-        EXPECT_TRUE(InvokeRtlRemoveEntryHashTable(ht1, &ent, nullptr).has_value());
-        EXPECT_TRUE(InvokeRtlDeleteHashTable(ht1).has_value());
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlExpandHashTable(ht1), "InvokeRtlExpandHashTable");
+        CbNt::Testing::ExpectBoolTrue(InvokeRtlContractHashTable(ht1), "InvokeRtlContractHashTable");
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlRemoveEntryHashTable(ht1, &ent, nullptr), "InvokeRtlRemoveEntryHashTable");
+        CbNt::Testing::ExpectBoolTrue(InvokeRtlDeleteHashTable(ht1), "InvokeRtlDeleteHashTable");
     }
     void* ht2 = nullptr;
     if (InvokeRtlCreateHashTableEx(std::bit_cast<ULongPtr>(&ht2), 0U, nullptr, nullptr).has_value() && ht2 != nullptr)
     {
-        static_cast<void>(InvokeRtlDeleteHashTable(ht2));
+        CbNt::Testing::ExpectNtOk(InvokeRtlDeleteHashTable(ht2), "InvokeRtlDeleteHashTable");
     }
 
     // GenericTable (splay)
@@ -1133,66 +1135,66 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     EXPECT_TRUE(InvokeRtlInitializeGenericTable(std::bit_cast<ULongPtr>(gTbl.data()), std::bit_cast<ULongPtr>(&NtCallbacks::GenTblCompare), std::bit_cast<ULongPtr>(&NtCallbacks::GenTblAlloc), std::bit_cast<ULongPtr>(&NtCallbacks::GenTblFree), 0U).has_value());
     std::uint32_t k1 = 10U, k2 = 20U;
     std::uint8_t newElem = 0U;
-    EXPECT_TRUE(InvokeRtlInsertElementGenericTable(gTbl.data(), &k1, sizeof(k1), &newElem).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlInsertElementGenericTable(gTbl.data(), &k1, sizeof(k1), &newElem), 0ULL, "InvokeRtlInsertElementGenericTable");
     std::uint64_t nodeParent = 0ULL;
-    EXPECT_TRUE(InvokeRtlInsertElementGenericTableFull(gTbl.data(), &k2, sizeof(k2), &newElem, &nodeParent, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlGetElementGenericTable(std::bit_cast<ULongPtr>(gTbl.data()), 0U).has_value());
-    EXPECT_TRUE(InvokeRtlDeleteElementGenericTable(std::bit_cast<std::uint64_t*>(gTbl.data()), std::bit_cast<ULongPtr>(&k1)).has_value());
-    EXPECT_TRUE(InvokeRtlDeleteElementGenericTable(std::bit_cast<std::uint64_t*>(gTbl.data()), std::bit_cast<ULongPtr>(&k2)).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlInsertElementGenericTableFull(gTbl.data(), &k2, sizeof(k2), &newElem, &nodeParent, 0U), 0ULL, "InvokeRtlInsertElementGenericTableFull");
+    CbNt::Testing::ExpectValNe(InvokeRtlGetElementGenericTable(std::bit_cast<ULongPtr>(gTbl.data()), 0U), 0ULL, "InvokeRtlGetElementGenericTable");
+    CbNt::Testing::ExpectNtOk(InvokeRtlDeleteElementGenericTable(std::bit_cast<std::uint64_t*>(gTbl.data()), std::bit_cast<ULongPtr>(&k1)), "InvokeRtlDeleteElementGenericTable");
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlDeleteElementGenericTable(std::bit_cast<std::uint64_t*>(gTbl.data()), std::bit_cast<ULongPtr>(&k2)), "InvokeRtlDeleteElementGenericTable");
 
     // GenericTableAvl
     std::array<std::uintptr_t, 24> avlTbl{};
     EXPECT_TRUE(InvokeRtlInitializeGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), std::bit_cast<ULongPtr>(&NtCallbacks::GenTblCompare), std::bit_cast<ULongPtr>(&NtCallbacks::GenTblAlloc), std::bit_cast<ULongPtr>(&NtCallbacks::GenTblFree), nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlInsertElementGenericTableAvl(avlTbl.data(), &k1, sizeof(k1), &newElem).has_value());
-    EXPECT_TRUE(InvokeRtlInsertElementGenericTableFullAvl(avlTbl.data(), &k2, sizeof(k2), &newElem, &nodeParent, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlLookupElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k1).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlInsertElementGenericTableAvl(avlTbl.data(), &k1, sizeof(k1), &newElem), 0ULL, "InvokeRtlInsertElementGenericTableAvl");
+    CbNt::Testing::ExpectValNe(InvokeRtlInsertElementGenericTableFullAvl(avlTbl.data(), &k2, sizeof(k2), &newElem, &nodeParent, 0U), 0ULL, "InvokeRtlInsertElementGenericTableFullAvl");
+    CbNt::Testing::ExpectNtOk(InvokeRtlLookupElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k1), "InvokeRtlLookupElementGenericTableAvl");
     void* avlParent = nullptr; std::uint32_t avlRes = 0U;
-    EXPECT_TRUE(InvokeRtlLookupElementGenericTableFullAvl(std::bit_cast<ULongPtr>(avlTbl.data()), std::bit_cast<ULongPtr>(&k1), &avlParent, &avlRes).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlLookupElementGenericTableFullAvl(std::bit_cast<ULongPtr>(avlTbl.data()), std::bit_cast<ULongPtr>(&k1), &avlParent, &avlRes), "InvokeRtlLookupElementGenericTableFullAvl");
     void* avlMatchKey = nullptr;
-    EXPECT_TRUE(InvokeRtlLookupFirstMatchingElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k1, &avlMatchKey).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlLookupFirstMatchingElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k1, &avlMatchKey), "InvokeRtlLookupFirstMatchingElementGenericTableAvl");
     EXPECT_TRUE(InvokeRtlEnumerateGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), 1U).has_value());
     void* avlRestart = nullptr;
-    EXPECT_TRUE(InvokeRtlEnumerateGenericTableWithoutSplayingAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &avlRestart).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlEnumerateGenericTableWithoutSplayingAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &avlRestart), 0ULL, "InvokeRtlEnumerateGenericTableWithoutSplayingAvl");
     std::uint32_t delCnt = 0U;
-    EXPECT_TRUE(InvokeRtlEnumerateGenericTableLikeADirectory(std::bit_cast<ULongPtr>(avlTbl.data()), 0U, 0U, 0U, &avlRestart, &delCnt, &k1).has_value());
-    EXPECT_TRUE(InvokeRtlDeleteElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k1).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlEnumerateGenericTableLikeADirectory(std::bit_cast<ULongPtr>(avlTbl.data()), 0U, 0U, 0U, &avlRestart, &delCnt, &k1), 0ULL, "InvokeRtlEnumerateGenericTableLikeADirectory");
+    CbNt::Testing::ExpectNtOk(InvokeRtlDeleteElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k1), "InvokeRtlDeleteElementGenericTableAvl");
     void* avlNode2 = nullptr; std::uint32_t avlRes2 = 0U;
-    EXPECT_TRUE(InvokeRtlLookupElementGenericTableFullAvl(std::bit_cast<ULongPtr>(avlTbl.data()), std::bit_cast<ULongPtr>(&k2), &avlNode2, &avlRes2).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlLookupElementGenericTableFullAvl(std::bit_cast<ULongPtr>(avlTbl.data()), std::bit_cast<ULongPtr>(&k2), &avlNode2, &avlRes2), 0ULL, "InvokeRtlLookupElementGenericTableFullAvl");
     if (avlNode2 != nullptr && avlRes2 == 1U /*TableFoundNode*/)
     {
         EXPECT_TRUE(InvokeRtlDeleteElementGenericTableAvlEx(std::bit_cast<ULongPtr>(avlTbl.data()), avlNode2).has_value());
     }
     else
     {
-        EXPECT_TRUE(InvokeRtlDeleteElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k2).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlDeleteElementGenericTableAvl(std::bit_cast<ULongPtr>(avlTbl.data()), &k2), "InvokeRtlDeleteElementGenericTableAvl");
     }
 
     // Standalone Splay + RbTree + AvlRemoveNode!
     struct LocalSplayNode { LocalSplayNode* parent; LocalSplayNode* left; LocalSplayNode* right; } sn{};
     sn.parent = &sn;
-    EXPECT_TRUE(InvokeRtlSplay(std::bit_cast<std::uint64_t*>(&sn)).has_value());
-    EXPECT_TRUE(InvokeRtlRealPredecessor(std::bit_cast<ULongPtr>(&sn)).has_value());
-    EXPECT_TRUE(InvokeRtlRealSuccessor(std::bit_cast<ULongPtr>(&sn)).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlSplay(std::bit_cast<std::uint64_t*>(&sn)), 0ULL, "InvokeRtlSplay");
+    CbNt::Testing::ExpectNtOk(InvokeRtlRealPredecessor(std::bit_cast<ULongPtr>(&sn)), "InvokeRtlRealPredecessor");
+    CbNt::Testing::ExpectNtOk(InvokeRtlRealSuccessor(std::bit_cast<ULongPtr>(&sn)), "InvokeRtlRealSuccessor");
     LocalSplayNode* rootOut = &sn;
     EXPECT_TRUE(InvokeRtlDeleteNoSplay(&sn, &rootOut).has_value());
     sn.parent = &sn; sn.left = nullptr; sn.right = nullptr;
-    EXPECT_TRUE(InvokeRtlDelete(&sn).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlDelete(&sn), "InvokeRtlDelete");
     RtlRbTree rbTree{};
     RtlBalancedNode rbNode{};
     rbTree.root = &rbNode;
-    EXPECT_TRUE(InvokeRtlRbRemoveNode(&rbTree, &rbNode).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlRbRemoveNode(&rbTree, &rbNode), "InvokeRtlRbRemoveNode");
     RtlRbTree avlTree{};
     RtlBalancedNode avlNode{};
     avlTree.root = &avlNode;
-    EXPECT_TRUE(InvokeRtlAvlRemoveNode(&avlTree, &avlNode).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlAvlRemoveNode(&avlTree, &avlNode), "InvokeRtlAvlRemoveNode");
 
     // B. Sync: Resource, SRW, CS, WaitOnAddress, PEB lock, RunOnce, AtomTable, TimerQueue, Wait, WorkItem, DelayExecution, Barrier, HandleTable, TraceDatabase, Heap!
     std::array<std::uintptr_t, 16> resBuf{};
     EXPECT_TRUE(InvokeRtlInitializeResource(std::bit_cast<RtlCriticalSection*>(resBuf.data())).has_value());
-    EXPECT_TRUE(InvokeRtlAcquireResourceShared(resBuf.data(), 1U).has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlAcquireResourceShared(resBuf.data(), 1U), "InvokeRtlAcquireResourceShared");
     EXPECT_TRUE(InvokeRtlConvertSharedToExclusive(resBuf.data()).has_value());
     EXPECT_TRUE(InvokeRtlReleaseResource(resBuf.data()).has_value());
-    EXPECT_TRUE(InvokeRtlAcquireResourceExclusive(resBuf.data(), 1U).has_value());
+    CbNt::Testing::ExpectLowByteTrue(InvokeRtlAcquireResourceExclusive(resBuf.data(), 1U), "InvokeRtlAcquireResourceExclusive");
     EXPECT_TRUE(InvokeRtlDumpResource(std::bit_cast<ULongPtr>(resBuf.data())).has_value());
     EXPECT_TRUE(InvokeRtlReleaseResource(resBuf.data()).has_value());
     EXPECT_TRUE(InvokeRtlDeleteResource(std::bit_cast<RtlCriticalSection*>(resBuf.data())).has_value());
@@ -1200,18 +1202,18 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     RtlSrwLock srw{};
     EXPECT_TRUE(InvokeRtlAcquireReleaseSRWLockExclusive(&srw).has_value());
     ::AcquireSRWLockExclusive(std::bit_cast<PSRWLOCK>(&srw));
-    EXPECT_TRUE(InvokeRtlConvertSRWLockExclusiveToShared(&srw).has_value());
-    EXPECT_TRUE(InvokeRtlTryConvertSRWLockSharedToExclusiveOrRelease(&srw).has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlConvertSRWLockExclusiveToShared(&srw), "InvokeRtlConvertSRWLockExclusiveToShared");
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlTryConvertSRWLockSharedToExclusiveOrRelease(&srw), "InvokeRtlTryConvertSRWLockSharedToExclusiveOrRelease");
     ::ReleaseSRWLockExclusive(std::bit_cast<PSRWLOCK>(&srw));
     RtlConditionVariable rcv{};
     LARGE_INTEGER to0{}; to0.QuadPart = 0LL;
     ::AcquireSRWLockExclusive(std::bit_cast<PSRWLOCK>(&srw));
-    EXPECT_TRUE(InvokeRtlSleepConditionVariableSRW(&rcv, &srw, &to0, 0U).has_value());
+    CbNt::Testing::ExpectNtIn(InvokeRtlSleepConditionVariableSRW(&rcv, &srw, &to0, 0U), { static_cast<std::int32_t>(0x00000102), 0 }, "InvokeRtlSleepConditionVariableSRW");
     ::ReleaseSRWLockExclusive(std::bit_cast<PSRWLOCK>(&srw));
     CRITICAL_SECTION cs{};
     ::InitializeCriticalSection(&cs);
     ::EnterCriticalSection(&cs);
-    EXPECT_TRUE(InvokeRtlSleepConditionVariableCS(&rcv, &cs, &to0).has_value());
+    CbNt::Testing::ExpectNtIn(InvokeRtlSleepConditionVariableCS(&rcv, &cs, &to0), { static_cast<std::int32_t>(0x00000102), 0 }, "InvokeRtlSleepConditionVariableCS");
     EXPECT_NE(InvokeRtlIsCriticalSectionLocked(std::bit_cast<ULongPtr>(&cs)).value_or(0U), 0U);
     EXPECT_NE(InvokeRtlIsCriticalSectionLockedByThread(std::bit_cast<ULongPtr>(&cs)).value_or(0U), 0U);
     EXPECT_TRUE(InvokeRtlGetCriticalSectionRecursionCount(std::bit_cast<ULongPtr>(&cs)).has_value());
@@ -1222,25 +1224,25 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     // RtlpWaitForCriticalSection / RtlpUnWaitCriticalSection: safe on an unlocked/initialized CS? Test on dummy or uncontended CS!
     CRITICAL_SECTION csUnw{};
     ::InitializeCriticalSection(&csUnw);
-    EXPECT_TRUE(InvokeRtlpUnWaitCriticalSection(std::bit_cast<RtlCriticalSection*>(&csUnw)).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlpUnWaitCriticalSection(std::bit_cast<RtlCriticalSection*>(&csUnw)), "InvokeRtlpUnWaitCriticalSection");
     ::DeleteCriticalSection(&csUnw);
 
     std::uint32_t woaVal = 1U, woaCmp = 2U;
-    EXPECT_TRUE(InvokeRtlWaitOnAddress(&woaVal, &woaCmp, sizeof(woaVal), &to0).has_value());
-    EXPECT_TRUE(InvokeRtlDelayExecution(0U, &to0).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlWaitOnAddress(&woaVal, &woaCmp, sizeof(woaVal), &to0), "InvokeRtlWaitOnAddress");
+    CbNt::Testing::ExpectNtOk(InvokeRtlDelayExecution(0U, &to0), "InvokeRtlDelayExecution");
     EXPECT_TRUE(InvokeRtlAcquirePebLock().has_value());
     EXPECT_TRUE(InvokeRtlReleasePebLock().has_value());
     if (InvokeRtlTryAcquirePebLock().value_or(0U) != 0U) static_cast<void>(InvokeRtlReleasePebLock());
     SYNCHRONIZATION_BARRIER barr{};
-    if (::InitializeSynchronizationBarrier(&barr, 1, -1) != 0) EXPECT_TRUE(InvokeRtlDeleteBarrier(&barr).has_value());
+    if (::InitializeSynchronizationBarrier(&barr, 1, -1) != 0) CbNt::Testing::ExpectValNe(InvokeRtlDeleteBarrier(&barr), 0ULL, "InvokeRtlDeleteBarrier");
 
     std::uintptr_t ro1 = 0U, ro2 = 0U;
     EXPECT_TRUE(InvokeRtlRunOnceInitialize(std::bit_cast<ULongPtr>(&ro1)).has_value());
     void* roCtx = nullptr;
-    if (InvokeRtlRunOnceBeginInitialize(&ro1, 0U, &roCtx).value_or(-1) >= 0) EXPECT_TRUE(InvokeRtlRunOnceComplete(&ro1, 0U, nullptr).has_value());
+    if (InvokeRtlRunOnceBeginInitialize(&ro1, 0U, &roCtx).value_or(-1) >= 0) CbNt::Testing::ExpectNtOk(InvokeRtlRunOnceComplete(&ro1, 0U, nullptr), "InvokeRtlRunOnceComplete");
     EXPECT_TRUE(InvokeRtlRunOnceInitialize(std::bit_cast<ULongPtr>(&ro2)).has_value());
     std::atomic<std::uint32_t> roHits{ 0U };
-    EXPECT_TRUE(InvokeRtlRunOnceExecuteOnce(&ro2, std::bit_cast<ULongPtr>(&NtCallbacks::RunOnceCb), std::bit_cast<ULongPtr>(&roHits), &roCtx).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlRunOnceExecuteOnce(&ro2, std::bit_cast<ULongPtr>(&NtCallbacks::RunOnceCb), std::bit_cast<ULongPtr>(&roHits), &roCtx), "InvokeRtlRunOnceExecuteOnce");
     EXPECT_EQ(roHits.load(std::memory_order_relaxed), 1U);
 
     // AtomTable lifecycle
@@ -1250,9 +1252,9 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         std::uint16_t atId = 0U;
         wchar_t atName[] = L"CbntAtom";
         EXPECT_TRUE(InvokeRtlAddAtomToAtomTable(atomTbl, atName, std::bit_cast<const wchar_t*>(&atId)).has_value());
-        EXPECT_TRUE(InvokeRtlPinAtomInAtomTable(atomTbl, atId).has_value());
-        EXPECT_TRUE(InvokeRtlDeleteAtomFromAtomTable(atomTbl, atId).has_value());
-        EXPECT_TRUE(InvokeRtlDestroyAtomTable(static_cast<std::uint32_t*>(atomTbl)).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlPinAtomInAtomTable(atomTbl, atId), "InvokeRtlPinAtomInAtomTable");
+        CbNt::Testing::ExpectNtOk(InvokeRtlDeleteAtomFromAtomTable(atomTbl, atId), "InvokeRtlDeleteAtomFromAtomTable");
+        CbNt::Testing::ExpectNtOk(InvokeRtlDestroyAtomTable(static_cast<std::uint32_t*>(atomTbl)), "InvokeRtlDestroyAtomTable");
     }
 
     // TimerQueue + RegisterWait + QueueWorkItem
@@ -1263,17 +1265,17 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         NtHandle hTmr = nullptr;
         if (InvokeRtlCreateTimer(hTq, &hTmr, std::bit_cast<ULongPtr>(&NtCallbacks::TimerCb), tEv.Get(), 10000U, 0U, 0U).value_or(-1) >= 0 && hTmr != nullptr)
         {
-            EXPECT_TRUE(InvokeRtlUpdateTimer(hTq, hTmr, 1U, 0U).has_value());
+            CbNt::Testing::ExpectNtOk(InvokeRtlUpdateTimer(hTq, hTmr, 1U, 0U), "InvokeRtlUpdateTimer");
             ::WaitForSingleObject(tEv.Get(), 3000U);
-            EXPECT_TRUE(InvokeRtlDeleteTimer(hTq, static_cast<LARGE_INTEGER*>(hTmr), INVALID_HANDLE_VALUE).has_value());
+            CbNt::Testing::ExpectNtOk(InvokeRtlDeleteTimer(hTq, static_cast<LARGE_INTEGER*>(hTmr), INVALID_HANDLE_VALUE), "InvokeRtlDeleteTimer");
         }
         NtHandle hTmr2 = nullptr;
         EXPECT_TRUE(InvokeRtlSetTimer(std::bit_cast<ULongPtr>(hTq), std::bit_cast<ULongPtr>(&hTmr2), std::bit_cast<ULongPtr>(&NtCallbacks::TimerCb), std::bit_cast<ULongPtr>(tEv.Get()), 10000U, 0U, 0U).has_value());
         if (hTmr2 != nullptr)
         {
-            static_cast<void>(InvokeRtlDeleteTimer(hTq, static_cast<LARGE_INTEGER*>(hTmr2), INVALID_HANDLE_VALUE));
+            CbNt::Testing::ExpectNtOk(InvokeRtlDeleteTimer(hTq, static_cast<LARGE_INTEGER*>(hTmr2), INVALID_HANDLE_VALUE), "InvokeRtlDeleteTimer");
         }
-        EXPECT_TRUE(InvokeRtlDeleteTimerQueueEx(hTq, INVALID_HANDLE_VALUE).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlDeleteTimerQueueEx(hTq, INVALID_HANDLE_VALUE), "InvokeRtlDeleteTimerQueueEx");
     }
     NtHandle hTq2 = nullptr;
     if (InvokeRtlCreateTimerQueue(&hTq2).value_or(-1) >= 0 && hTq2 != nullptr) EXPECT_TRUE(InvokeRtlDeleteTimerQueue(hTq2).has_value());
@@ -1288,10 +1290,10 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     }
     if (InvokeRtlRegisterWait(&hRw2, rwSrc.Get(), std::bit_cast<ULongPtr>(&NtCallbacks::WaitCb), rwDst.Get(), 1000U, WT_EXECUTEONLYONCE).value_or(-1) >= 0 && hRw2 != nullptr)
     {
-        EXPECT_TRUE(InvokeRtlDeregisterWaitEx(hRw2, INVALID_HANDLE_VALUE).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlDeregisterWaitEx(hRw2, INVALID_HANDLE_VALUE), "InvokeRtlDeregisterWaitEx");
     }
     Fix::ScopedSyncEvent wiDone{ true, false };
-    EXPECT_TRUE(InvokeRtlQueueWorkItem(std::bit_cast<void*>(&NtCallbacks::WorkItemCb), wiDone.Get(), WT_EXECUTEDEFAULT).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlQueueWorkItem(std::bit_cast<void*>(&NtCallbacks::WorkItemCb), wiDone.Get(), WT_EXECUTEDEFAULT), "InvokeRtlQueueWorkItem");
     ::WaitForSingleObject(wiDone.Get(), 3000U);
 
     // HandleTable / TraceDatabase / Heap / TLS / FLS
@@ -1303,23 +1305,23 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     {
         EXPECT_TRUE(InvokeRtlFreeHandle(std::bit_cast<ULongPtr>(&hTbl), std::bit_cast<SizeT>(hEnt)).has_value());
     }
-    EXPECT_TRUE(InvokeRtlDestroyHandleTable(std::bit_cast<ULongPtr>(&hTbl)).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlDestroyHandleTable(std::bit_cast<ULongPtr>(&hTbl)), "InvokeRtlDestroyHandleTable");
 
     void* td = InvokeRtlTraceDatabaseCreate(16U, 0U, 0U, 0U, 0U).value_or(nullptr);
     ASSERT_NE(td, nullptr);
     EXPECT_TRUE(InvokeRtlTraceDatabaseValidate(std::bit_cast<ULongPtr>(td)).has_value());
-    EXPECT_TRUE(InvokeRtlTraceDatabaseLock(td).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlTraceDatabaseLock(td), "InvokeRtlTraceDatabaseLock");
     EXPECT_TRUE(InvokeRtlTraceDatabaseUnlock(std::bit_cast<ULongPtr>(td)).has_value());
     void* tdTrace[2]{ std::bit_cast<void*>(&NtCallbacks::TimerCb), std::bit_cast<void*>(&NtCallbacks::WaitCb) };
     void* tdBlk = nullptr;
-    EXPECT_TRUE(InvokeRtlTraceDatabaseAdd(td, 2U, tdTrace, &tdBlk).has_value());
-    EXPECT_TRUE(InvokeRtlTraceDatabaseFind(td, 2U, std::bit_cast<ULongPtr>(&tdTrace[0]), &tdBlk).has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlTraceDatabaseAdd(td, 2U, tdTrace, &tdBlk), "InvokeRtlTraceDatabaseAdd");
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlTraceDatabaseFind(td, 2U, std::bit_cast<ULongPtr>(&tdTrace[0]), &tdBlk), "InvokeRtlTraceDatabaseFind");
     std::array<std::uintptr_t, 8> tdEnum{};
-    EXPECT_TRUE(InvokeRtlTraceDatabaseEnumerate(td, tdEnum.data(), &tdBlk).has_value());
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlTraceDatabaseEnumerate(td, tdEnum.data(), &tdBlk), "InvokeRtlTraceDatabaseEnumerate");
     EXPECT_NE(InvokeRtlTraceDatabaseDestroy(td).value_or(0U), 0U);
 
     std::array<NtHandle, 16> heaps{};
-    EXPECT_TRUE(InvokeRtlGetProcessHeaps(16U, heaps.data()).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlGetProcessHeaps(16U, heaps.data()), 0ULL, "InvokeRtlGetProcessHeaps");
     EXPECT_TRUE(InvokeRtlEnumProcessHeaps(std::bit_cast<ULongPtr>(&NtCallbacks::EnumHeapCb), 0U).has_value());
     HANDLE privHeap = ::HeapCreate(0U, 4096U, 0U);
     if (privHeap != nullptr)
@@ -1328,28 +1330,28 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         if (hBlk != nullptr)
         {
             void* uVal = nullptr; std::uint32_t uFl = 0U;
-            EXPECT_TRUE(InvokeRtlSetUserValueHeap(privHeap, 0U, hBlk, std::bit_cast<NtHandle>(static_cast<std::uintptr_t>(0x1234U))).has_value());
-            EXPECT_TRUE(InvokeRtlSetUserFlagsHeap(privHeap, 0U, hBlk, nullptr, nullptr).has_value());
-            EXPECT_TRUE(InvokeRtlGetUserInfoHeap(privHeap, 0U, hBlk, &uVal, &uFl).has_value());
+            CbNt::Testing::ExpectNtOk(InvokeRtlSetUserValueHeap(privHeap, 0U, hBlk, std::bit_cast<NtHandle>(static_cast<std::uintptr_t>(0x1234U))), "InvokeRtlSetUserValueHeap");
+            CbNt::Testing::ExpectBoolTrue(InvokeRtlSetUserFlagsHeap(privHeap, 0U, hBlk, nullptr, nullptr), "InvokeRtlSetUserFlagsHeap");
+            CbNt::Testing::ExpectBoolTrue(InvokeRtlGetUserInfoHeap(privHeap, 0U, hBlk, &uVal, &uFl), "InvokeRtlGetUserInfoHeap");
             ::HeapFree(privHeap, 0U, hBlk);
         }
         std::array<std::uint64_t, 8> walkEnt{};
-        EXPECT_TRUE(InvokeRtlWalkHeap(static_cast<std::uint64_t*>(privHeap), walkEnt.data()).has_value());
-        EXPECT_TRUE(InvokeRtlCreateTagHeap(privHeap, 0U, 0U, nullptr).has_value());
+        CbNt::Testing::ExpectNtIn(InvokeRtlWalkHeap(static_cast<std::uint64_t*>(privHeap), walkEnt.data()), { 0, static_cast<std::int32_t>(0x8000001A), static_cast<std::int32_t>(0xC0000002) }, "InvokeRtlWalkHeap");
+        CbNt::Testing::ExpectNtOk(InvokeRtlCreateTagHeap(privHeap, 0U, 0U, nullptr), "InvokeRtlCreateTagHeap");
         ::HeapDestroy(privHeap);
     }
 
     std::uint32_t rTlsIdx = 0U;
     if (InvokeRtlTlsAlloc(&rTlsIdx).value_or(-1) >= 0)
     {
-        EXPECT_TRUE(InvokeRtlTlsSetValue(rTlsIdx, nullptr).has_value());
-        EXPECT_TRUE(InvokeRtlTlsFree(rTlsIdx).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlTlsSetValue(rTlsIdx, nullptr), "InvokeRtlTlsSetValue");
+        CbNt::Testing::ExpectNtOk(InvokeRtlTlsFree(rTlsIdx), "InvokeRtlTlsFree");
     }
     std::uint32_t rFlsIdx = 0U;
     EXPECT_TRUE(InvokeRtlFlsAlloc(std::bit_cast<void*>(&NtCallbacks::FlsDtor), std::bit_cast<ULongPtr>(&rFlsIdx)).has_value());
     if (rFlsIdx != 0U)
     {
-        EXPECT_TRUE(InvokeRtlFlsSetValue(rFlsIdx, nullptr).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlFlsSetValue(rFlsIdx, nullptr), "InvokeRtlFlsSetValue");
         EXPECT_TRUE(InvokeRtlFlsFree(rFlsIdx).has_value());
     }
     std::uint32_t rFlsIdx2 = 0U;
@@ -1366,40 +1368,40 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     EXPECT_NE(InvokeRtlCreateUnicodeStringFromAsciiz(&us2, "CBNT").value_or(0U), 0U);
     char chSrc[] = "A";
     char* chPtr = chSrc;
-    EXPECT_TRUE(InvokeRtlAnsiCharToUnicodeChar(std::bit_cast<char*>(&chPtr)).has_value());
+    CbNt::Testing::ExpectValEq(InvokeRtlAnsiCharToUnicodeChar(std::bit_cast<char*>(&chPtr)), static_cast<std::uint64_t>(L'A'), "InvokeRtlAnsiCharToUnicodeChar");
     std::array<wchar_t, 64> expDst{};
     std::size_t expRet = 0U;
     wchar_t expSrc[] = L"CBNT";
-    EXPECT_TRUE(InvokeRtlExpandEnvironmentStrings(nullptr, expSrc, std::bit_cast<void*>(static_cast<std::uintptr_t>(4U)), expDst.data(), 64U, &expRet).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlExpandEnvironmentStrings(nullptr, expSrc, std::bit_cast<void*>(static_cast<std::uintptr_t>(4U)), expDst.data(), 64U, &expRet), "InvokeRtlExpandEnvironmentStrings");
     UnicodeString usExpDst{ 0U, 128U, expDst.data() };
     UnicodeString usExpSrc{ 8U, 10U, expSrc };
     std::uint32_t expRetU = 0U;
-    EXPECT_TRUE(InvokeRtlExpandEnvironmentStrings_U(nullptr, &usExpSrc, &usExpDst, &expRetU).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlExpandEnvironmentStrings_U(nullptr, &usExpSrc, &usExpDst, &expRetU), "InvokeRtlExpandEnvironmentStrings_U");
     std::array<std::uint8_t, 32> gen83Ctx{};
     UnicodeString us83Out{ 0U, 128U, expDst.data() };
-    EXPECT_TRUE(InvokeRtlGenerate8dot3Name(&usExpSrc, 0U, gen83Ctx.data(), std::bit_cast<ULongPtr>(&us83Out)).has_value());
-    EXPECT_TRUE(InvokeRtlReplaceSystemDirectoryInPath(&usExpDst, 0U, 0U, nullptr).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlGenerate8dot3Name(&usExpSrc, 0U, gen83Ctx.data(), std::bit_cast<ULongPtr>(&us83Out)), "InvokeRtlGenerate8dot3Name");
+    CbNt::Testing::ExpectNtOk(InvokeRtlReplaceSystemDirectoryInPath(&usExpDst, 0U, 0U, nullptr), "InvokeRtlReplaceSystemDirectoryInPath");
     std::array<std::uintptr_t, 8> relName{};
     EXPECT_TRUE(InvokeRtlReleaseRelativeName(relName.data()).has_value());
-    EXPECT_TRUE(InvokeRtlLoadString(nullptr, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlLoadString(nullptr, 0U, nullptr, 0U, nullptr, nullptr, nullptr, nullptr), "InvokeRtlLoadString");
 
     void* envEx = nullptr;
     if (InvokeRtlCreateEnvironmentEx(nullptr, &envEx, nullptr).value_or(-1) >= 0 && envEx != nullptr)
     {
         std::size_t qLen = 0U;
-        EXPECT_TRUE(InvokeRtlQueryEnvironmentVariable(envEx, L"CBNT", std::bit_cast<void*>(static_cast<std::uintptr_t>(4U)), expDst.data(), 64U, &qLen).has_value());
+        CbNt::Testing::ExpectNtErr(InvokeRtlQueryEnvironmentVariable(envEx, L"CBNT", std::bit_cast<void*>(static_cast<std::uintptr_t>(4U)), expDst.data(), 64U, &qLen), "InvokeRtlQueryEnvironmentVariable");
         wchar_t varN[] = L"CBNT_K";
-        EXPECT_TRUE(InvokeRtlSetEnvironmentVar(&envEx, varN, std::bit_cast<void*>(static_cast<std::uintptr_t>(6U)), L"1", std::bit_cast<const wchar_t*>(static_cast<std::uintptr_t>(1U))).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlSetEnvironmentVar(&envEx, varN, std::bit_cast<void*>(static_cast<std::uintptr_t>(6U)), L"1", std::bit_cast<const wchar_t*>(static_cast<std::uintptr_t>(1U))), "InvokeRtlSetEnvironmentVar");
         UnicodeString un{ 12U, 14U, varN };
-        EXPECT_TRUE(InvokeRtlSetEnvironmentVariable(&envEx, &un, &usExpSrc).has_value());
-        EXPECT_TRUE(InvokeRtlDestroyEnvironment(envEx).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlSetEnvironmentVariable(&envEx, &un, &usExpSrc), "InvokeRtlSetEnvironmentVariable");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeRtlDestroyEnvironment(envEx), "InvokeRtlDestroyEnvironment");
     }
 
     RtlUserProcessParameters* pp1 = nullptr;
     if (InvokeRtlCreateProcessParameters(&pp1, &usExpSrc, nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, 0U).value_or(-1) >= 0 && pp1 != nullptr)
     {
-        EXPECT_TRUE(InvokeRtlDeNormalizeProcessParams(std::bit_cast<ULongPtr>(pp1)).has_value());
-        EXPECT_TRUE(InvokeRtlDestroyProcessParameters(pp1).has_value());
+        CbNt::Testing::ExpectValNe(InvokeRtlDeNormalizeProcessParams(std::bit_cast<ULongPtr>(pp1)), 0ULL, "InvokeRtlDeNormalizeProcessParams");
+        CbNt::Testing::ExpectNtOk(InvokeRtlDestroyProcessParameters(pp1), "InvokeRtlDestroyProcessParameters");
     }
     RtlUserProcessParameters* pp2 = nullptr;
     if (InvokeRtlCreateProcessParametersEx(&pp2, &usExpSrc, nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr, 0U, 1U).value_or(-1) >= 0 && pp2 != nullptr)
@@ -1407,9 +1409,9 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         RtlUserProcessParameters* ppTpl = nullptr;
         if (InvokeRtlCreateProcessParametersWithTemplate(&ppTpl, pp2, 1U).value_or(-1) >= 0 && ppTpl != nullptr)
         {
-            static_cast<void>(InvokeRtlDestroyProcessParameters(ppTpl));
+            CbNt::Testing::ExpectNtOk(InvokeRtlDestroyProcessParameters(ppTpl), "InvokeRtlDestroyProcessParameters");
         }
-        static_cast<void>(InvokeRtlDestroyProcessParameters(pp2));
+        CbNt::Testing::ExpectNtOk(InvokeRtlDestroyProcessParameters(pp2), "InvokeRtlDestroyProcessParameters");
     }
 
     // Security / ACL / ACE / SD / SID / BoundaryDescriptor / Privilege / Impersonate / RXact
@@ -1431,65 +1433,65 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     EXPECT_TRUE(InvokeRtlAddAccessAllowedObjectAce(aclB.data(), ACL_REVISION_DS, 0U, GENERIC_READ, &gObj, nullptr, sidB.data()).has_value());
     EXPECT_TRUE(InvokeRtlAddAccessDeniedAceEx(aclB.data(), ACL_REVISION_DS, 0U, GENERIC_WRITE, sidB.data()).has_value());
     EXPECT_TRUE(InvokeRtlAddAccessDeniedObjectAce(aclB.data(), ACL_REVISION_DS, 0U, GENERIC_WRITE, &gObj, nullptr, sidB.data()).has_value());
-    EXPECT_TRUE(InvokeRtlAddAuditAccessAce(aclB.data(), ACL_REVISION_DS, GENERIC_READ, sidB.data(), 1U, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlAddAuditAccessAceEx(aclB.data(), ACL_REVISION_DS, 0U, GENERIC_READ, sidB.data(), 1U, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlAddAuditAccessObjectAce(aclB.data(), ACL_REVISION_DS, 0U, GENERIC_READ, &gObj, nullptr, sidB.data(), 1U, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlAddAce(aclB.data(), ACL_REVISION_DS, 0U, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlAddMandatoryAce(aclB.data(), ACL_REVISION, 0U, sidB.data(), 0x11U /*SYSTEM_MANDATORY_LABEL_ACE_TYPE*/, 1U).has_value());
-    EXPECT_TRUE(InvokeRtlAddScopedPolicyIDAce(aclB.data(), ACL_REVISION, 0U, 0U, sidB.data()).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlAddAuditAccessAce(aclB.data(), ACL_REVISION_DS, GENERIC_READ, sidB.data(), 1U, 0U), "InvokeRtlAddAuditAccessAce");
+    CbNt::Testing::ExpectNtOk(InvokeRtlAddAuditAccessAceEx(aclB.data(), ACL_REVISION_DS, 0U, GENERIC_READ, sidB.data(), 1U, 0U), "InvokeRtlAddAuditAccessAceEx");
+    CbNt::Testing::ExpectNtOk(InvokeRtlAddAuditAccessObjectAce(aclB.data(), ACL_REVISION_DS, 0U, GENERIC_READ, &gObj, nullptr, sidB.data(), 1U, 0U), "InvokeRtlAddAuditAccessObjectAce");
+    CbNt::Testing::ExpectNtOk(InvokeRtlAddAce(aclB.data(), ACL_REVISION_DS, 0U, nullptr, 0U), "InvokeRtlAddAce");
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddMandatoryAce(aclB.data(), ACL_REVISION, 0U, sidB.data(), 0x11U /*SYSTEM_MANDATORY_LABEL_ACE_TYPE*/, 1U), "InvokeRtlAddMandatoryAce");
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddScopedPolicyIDAce(aclB.data(), ACL_REVISION, 0U, 0U, sidB.data()), "InvokeRtlAddScopedPolicyIDAce");
     std::uint32_t raRet = 0U;
-    EXPECT_TRUE(InvokeRtlAddResourceAttributeAce(aclB.data(), ACL_REVISION, 0U, 0U, sidB.data(), nullptr, &raRet).has_value());
-    EXPECT_TRUE(InvokeRtlAddAccessFilterAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), 0U, sidB.data(), 0U, 0U, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlAddCompoundAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), 0U, 0U, sidB.data(), sidB.data()).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddResourceAttributeAce(aclB.data(), ACL_REVISION, 0U, 0U, sidB.data(), nullptr, &raRet), "InvokeRtlAddResourceAttributeAce");
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddAccessFilterAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), 0U, sidB.data(), 0U, 0U, nullptr, 0U), "InvokeRtlAddAccessFilterAce");
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddCompoundAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), 0U, 0U, sidB.data(), sidB.data()), "InvokeRtlAddCompoundAce");
     {
         const auto rM1 = InvokeRtlAddMandatoryAccessAllowedAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), 0U, sidB.data(), 0U);
         EXPECT_TRUE(rM1.has_value() || rM1.error().code == NativeErrorCode::ExportNotFound);
         const auto rM2 = InvokeRtlAddMandatoryAppAccessAllowedAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), 0U, sidB.data(), sidB.data(), 0U);
         EXPECT_TRUE(rM2.has_value() || rM2.error().code == NativeErrorCode::ExportNotFound);
     }
-    EXPECT_TRUE(InvokeRtlAddProcessTrustLabelAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), nullptr, sidB.data(), nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddProcessTrustLabelAce(aclB.data(), std::bit_cast<void*>(static_cast<std::uintptr_t>(ACL_REVISION)), nullptr, sidB.data(), nullptr, nullptr), "InvokeRtlAddProcessTrustLabelAce");
 
     std::array<std::uint8_t, SECURITY_DESCRIPTOR_MIN_LENGTH> sdB{};
     ASSERT_NE(::InitializeSecurityDescriptor(sdB.data(), SECURITY_DESCRIPTOR_REVISION), 0);
     std::array<std::uint8_t, 128> srSd{};
     std::uint32_t srLen = 128U;
-    EXPECT_TRUE(InvokeRtlAbsoluteToSelfRelativeSD(sdB.data(), std::bit_cast<ULongPtr>(srSd.data()), std::bit_cast<ULongPtr>(&srLen)).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlAbsoluteToSelfRelativeSD(sdB.data(), std::bit_cast<ULongPtr>(srSd.data()), std::bit_cast<ULongPtr>(&srLen)), "InvokeRtlAbsoluteToSelfRelativeSD");
     std::uint32_t sdRevOut = 1U;
-    EXPECT_TRUE(InvokeRtlSetAttributesSecurityDescriptor(std::bit_cast<ULongPtr>(sdB.data()), 0U, std::bit_cast<ULongPtr>(&sdRevOut)).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlSetAttributesSecurityDescriptor(std::bit_cast<ULongPtr>(sdB.data()), 0U, std::bit_cast<ULongPtr>(&sdRevOut)), "InvokeRtlSetAttributesSecurityDescriptor");
     void* newSd = nullptr;
     GENERIC_MAPPING gm{ GENERIC_READ, GENERIC_WRITE, GENERIC_EXECUTE, GENERIC_ALL };
-    EXPECT_TRUE(InvokeRtlCreateAndSetSD(0U, 0U, 0U, 0U, &newSd).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlCreateAndSetSD(0U, 0U, 0U, 0U, &newSd), "InvokeRtlCreateAndSetSD");
     if (newSd != nullptr)
     {
-        static_cast<void>(InvokeRtlDeleteSecurityObject(&newSd));
+        CbNt::Testing::ExpectNtOk(InvokeRtlDeleteSecurityObject(&newSd), "InvokeRtlDeleteSecurityObject");
         newSd = nullptr;
     }
     if (InvokeRtlCreateUserSecurityObject(nullptr, 0U, sidB.data(), sidB.data(), 0U, &gm, &newSd).value_or(-1) >= 0 && newSd != nullptr)
     {
         EXPECT_TRUE(InvokeRtlSetSecurityObject(0U, sdB.data(), &newSd, &gm, nullptr).has_value());
         EXPECT_TRUE(InvokeRtlSetSecurityObjectEx(0U, sdB.data(), &newSd, 0U, &gm, nullptr).has_value());
-        EXPECT_TRUE(InvokeRtlDeleteSecurityObject(&newSd).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlDeleteSecurityObject(&newSd), "InvokeRtlDeleteSecurityObject");
     }
     EXPECT_TRUE(InvokeRtlNewSecurityObject(nullptr, nullptr, &newSd, 0U, nullptr, &gm).has_value());
-    EXPECT_TRUE(InvokeRtlNewSecurityObjectEx(nullptr, nullptr, &newSd, nullptr, 0U, 0U, nullptr, &gm).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlNewSecurityObjectEx(nullptr, nullptr, &newSd, nullptr, 0U, 0U, nullptr, &gm), "InvokeRtlNewSecurityObjectEx");
     EXPECT_TRUE(InvokeRtlNewSecurityObjectWithMultipleInheritance(nullptr, nullptr, &newSd, nullptr, 0U, 0U, 0U, nullptr, &gm).has_value());
     std::array<std::uint8_t, 64> privSetBuf{};
     std::uint32_t privSetLen = 64U;
     std::uint32_t remAcc = 0U;
-    EXPECT_TRUE(InvokeRtlNewSecurityGrantedAccess(nullptr, &privSetLen, privSetBuf.data(), nullptr, &gm, &remAcc).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlNewSecurityGrantedAccess(nullptr, &privSetLen, privSetBuf.data(), nullptr, &gm, &remAcc), "InvokeRtlNewSecurityGrantedAccess");
     std::uint32_t replOut = 0U;
-    EXPECT_TRUE(InvokeRtlReplaceSidInSd(srSd.data(), sidB.data(), std::bit_cast<ULongPtr>(sidB.data()), &replOut).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlReplaceSidInSd(srSd.data(), sidB.data(), std::bit_cast<ULongPtr>(sidB.data()), &replOut), "InvokeRtlReplaceSidInSd");
 
     void* sidExOut = nullptr;
     std::uint32_t subAuth = 0U;
-    EXPECT_TRUE(InvokeRtlAllocateAndInitializeSidEx(std::bit_cast<const std::uint32_t*>(&ntAuth), 1U, std::bit_cast<ULongPtr>(&subAuth), &sidExOut).has_value());
+    CbNt::Testing::ExpectPtrNull(InvokeRtlAllocateAndInitializeSidEx(std::bit_cast<const std::uint32_t*>(&ntAuth), 1U, std::bit_cast<ULongPtr>(&subAuth), &sidExOut), "InvokeRtlAllocateAndInitializeSidEx");
     if (sidExOut != nullptr) ::FreeSid(sidExOut);
     std::uint32_t svcSidLen = 64U;
-    EXPECT_TRUE(InvokeRtlCreateServiceSid(&bdUs, std::bit_cast<std::uint16_t*>(sidB.data()), &svcSidLen).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlCreateServiceSid(&bdUs, std::bit_cast<std::uint16_t*>(sidB.data()), &svcSidLen), "InvokeRtlCreateServiceSid");
     svcSidLen = 64U;
-    EXPECT_TRUE(InvokeRtlCreateVirtualAccountSid(&bdUs, 0U, std::bit_cast<std::uint16_t*>(sidB.data()), &svcSidLen).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateVirtualAccountSid(&bdUs, 0U, std::bit_cast<std::uint16_t*>(sidB.data()), &svcSidLen), "InvokeRtlCreateVirtualAccountSid");
     std::uint8_t capOut = 0U;
-    EXPECT_TRUE(InvokeRtlCapabilityCheck(nullptr, &bdUs, &capOut).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlCapabilityCheck(nullptr, &bdUs, &capOut), "InvokeRtlCapabilityCheck");
 
     std::uint32_t privArr[1]{ 19U /*SeShutdownPrivilege*/ };
     void* privState = nullptr;
@@ -1502,25 +1504,25 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         EXPECT_TRUE(InvokeRtlReleasePrivilege(nullptr).has_value());
     }
     NtBoolean wasEn = 0U;
-    EXPECT_TRUE(InvokeRtlAdjustPrivilege(19U, 0U, 0U, &wasEn).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlAdjustPrivilege(19U, 0U, 0U, &wasEn), "InvokeRtlAdjustPrivilege");
     EXPECT_TRUE(InvokeRtlImpersonateSelf(SecurityImpersonation).has_value());
     ::RevertToSelf();
-    EXPECT_TRUE(InvokeRtlImpersonateSelfEx(SecurityImpersonation, TOKEN_QUERY, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlImpersonateSelfEx(SecurityImpersonation, TOKEN_QUERY, nullptr), "InvokeRtlImpersonateSelfEx");
     ::RevertToSelf();
 
     // SecurityAttribute helpers + RXact boundaries
     std::uint32_t saLen = 0U;
-    EXPECT_TRUE(InvokeRtlpConvertAbsoluteToRelativeSecurityAttribute(nullptr, nullptr, &saLen).has_value());
-    EXPECT_TRUE(InvokeRtlpConvertRelativeToAbsoluteSecurityAttribute(nullptr, 0U, nullptr, &saLen).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlpConvertAbsoluteToRelativeSecurityAttribute(nullptr, nullptr, &saLen), "InvokeRtlpConvertAbsoluteToRelativeSecurityAttribute");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpConvertRelativeToAbsoluteSecurityAttribute(nullptr, 0U, nullptr, &saLen), "InvokeRtlpConvertRelativeToAbsoluteSecurityAttribute");
     void* mergedAttr = nullptr;
-    EXPECT_TRUE(InvokeRtlpMergeSecurityAttributeInformation(nullptr, ::GetProcessHeap(), &mergedAttr, 0U).has_value());
+    CbNt::Testing::ExpectNtIn(InvokeRtlpMergeSecurityAttributeInformation(nullptr, ::GetProcessHeap(), &mergedAttr, 0U), { 0, static_cast<std::int32_t>(0xC0000077), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000023), static_cast<std::int32_t>(0xC0000002) }, "InvokeRtlpMergeSecurityAttributeInformation");
     std::array<std::uintptr_t, 16> rxCtx{};
-    EXPECT_TRUE(InvokeRtlStartRXact(rxCtx.data()).has_value());
-    EXPECT_TRUE(InvokeRtlAddActionToRXact(rxCtx.data(), 0U, &bdUs, 0U, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlAddAttributeActionToRXact(rxCtx.data(), 0U, &bdUs, 0U, &bdUs, 0U, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlApplyRXact(rxCtx.data()).has_value());
-    EXPECT_TRUE(InvokeRtlApplyRXactNoFlush(rxCtx.data()).has_value());
-    EXPECT_TRUE(InvokeRtlAbortRXact(rxCtx.data()).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlStartRXact(rxCtx.data()), "InvokeRtlStartRXact");
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddActionToRXact(rxCtx.data(), 0U, &bdUs, 0U, nullptr, 0U), "InvokeRtlAddActionToRXact");
+    CbNt::Testing::ExpectNtErr(InvokeRtlAddAttributeActionToRXact(rxCtx.data(), 0U, &bdUs, 0U, &bdUs, 0U, nullptr, 0U), "InvokeRtlAddAttributeActionToRXact");
+    CbNt::Testing::ExpectNtErr(InvokeRtlApplyRXact(rxCtx.data()), "InvokeRtlApplyRXact");
+    CbNt::Testing::ExpectNtOk(InvokeRtlApplyRXactNoFlush(rxCtx.data()), "InvokeRtlApplyRXactNoFlush");
+    CbNt::Testing::ExpectNtErr(InvokeRtlAbortRXact(rxCtx.data()), "InvokeRtlAbortRXact");
 
     // D. ActCtx / Process / Thread / Stack / DebugBuffer / FunctionTable / SEH / WNF / Feature / MUI / Registry / Misc!
     void* actStk = nullptr;
@@ -1529,24 +1531,24 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         EXPECT_TRUE(InvokeRtlFreeActivationContextStack(actStk).has_value());
     }
     void* actCtx = nullptr;
-    EXPECT_TRUE(InvokeRtlCreateActivationContext(0U, nullptr, 0U, 0U, 0U, &actCtx).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateActivationContext(0U, nullptr, 0U, 0U, 0U, &actCtx), "InvokeRtlCreateActivationContext");
     EXPECT_TRUE(InvokeRtlAddRefActivationContext(nullptr).has_value());
     EXPECT_TRUE(InvokeRtlReleaseActivationContext(nullptr).has_value());
     ULongPtr actCk = 0U;
-    EXPECT_TRUE(InvokeRtlActivateActivationContext(0U, nullptr, &actCk).has_value());
-    EXPECT_TRUE(InvokeRtlActivateActivationContextEx(0U, nullptr, nullptr, &actCk).has_value());
-    EXPECT_TRUE(InvokeRtlDeactivateActivationContext(0U, nullptr).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlActivateActivationContext(0U, nullptr, &actCk), "InvokeRtlActivateActivationContext");
+    CbNt::Testing::ExpectNtErr(InvokeRtlActivateActivationContextEx(0U, nullptr, nullptr, &actCk), "InvokeRtlActivateActivationContextEx");
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlDeactivateActivationContext(0U, nullptr), "InvokeRtlDeactivateActivationContext");
     std::array<std::uintptr_t, 8> fastFrame{};
-    EXPECT_TRUE(InvokeRtlActivateActivationContextUnsafeFast(fastFrame.data(), nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlDeactivateActivationContextUnsafeFast(fastFrame.data()).has_value());
-    EXPECT_TRUE(InvokeRtlZombifyActivationContext(0U).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlActivateActivationContextUnsafeFast(fastFrame.data(), nullptr), "InvokeRtlActivateActivationContextUnsafeFast");
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlDeactivateActivationContextUnsafeFast(fastFrame.data()), "InvokeRtlDeactivateActivationContextUnsafeFast");
+    CbNt::Testing::ExpectNtErr(InvokeRtlZombifyActivationContext(0U), "InvokeRtlZombifyActivationContext");
 
     // Process / Thread / Stack / Context / SEH / FunctionTable
-    EXPECT_TRUE(InvokeRtlDllShutdownInProgress().has_value());
+    CbNt::Testing::ExpectValEq(InvokeRtlDllShutdownInProgress(), 0ULL, "InvokeRtlDllShutdownInProgress");
     EXPECT_TRUE(InvokeRtlCallEnclave(nullptr, nullptr, 0, nullptr).has_value());
     alignas(16) CONTEXT capCtx{};
     EXPECT_TRUE(InvokeRtlCaptureContext2(&capCtx).has_value());
-    EXPECT_TRUE(InvokeRtlInitializeContext(0U, std::bit_cast<ULongPtr>(&capCtx), 0U, 0U, 0U).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlInitializeContext(0U, std::bit_cast<ULongPtr>(&capCtx), 0U, 0U, 0U), "InvokeRtlInitializeContext");
     void* c1 = nullptr; void* c2 = nullptr;
     EXPECT_TRUE(InvokeRtlGetCallersAddress(&c1, &c2).has_value());
     EXPECT_TRUE(InvokeRtlLogStackBackTrace().has_value());
@@ -1568,38 +1570,38 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
         EXPECT_TRUE(InvokeRtlGrowFunctionTable(growTbl, 1U).has_value());
         EXPECT_TRUE(InvokeRtlDeleteGrowableFunctionTable(growTbl).has_value());
     }
-    EXPECT_TRUE(InvokeRtlInstallFunctionTableCallback(0x20000003ULL, 0x20000000ULL, 0x1000U, std::bit_cast<void*>(&NtCallbacks::DynFnCb), nullptr, nullptr).has_value());
-    static_cast<void>(InvokeRtlDeleteFunctionTable(std::bit_cast<void*>(static_cast<std::uintptr_t>(0x20000003ULL))));
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlInstallFunctionTableCallback(0x20000003ULL, 0x20000000ULL, 0x1000U, std::bit_cast<void*>(&NtCallbacks::DynFnCb), nullptr, nullptr), "InvokeRtlInstallFunctionTableCallback");
+    CbNt::Testing::ExpectBoolTrue(InvokeRtlDeleteFunctionTable(std::bit_cast<void*>(static_cast<std::uintptr_t>(0x20000003ULL))), "InvokeRtlDeleteFunctionTable");
     void* vuDat = nullptr; std::uint64_t vuEst = 0ULL; NtBoolean vuMach = 0U; std::uint64_t loL = 0ULL, hiL = 0ULL;
     DWORD64 ntImgBase = 0ULL;
     PRUNTIME_FUNCTION realNtRf = ::RtlLookupFunctionEntry(capCtx.Rip, &ntImgBase, nullptr);
     if (realNtRf != nullptr)
     {
         alignas(16) CONTEXT vuC1 = capCtx;
-        EXPECT_TRUE(InvokeRtlVirtualUnwind(0U, ntImgBase, vuC1.Rip, realNtRf, &vuC1, &vuDat, &vuEst, nullptr).has_value());
+        CbNt::Testing::ExpectVoidAbiCall(InvokeRtlVirtualUnwind(0U, ntImgBase, vuC1.Rip, realNtRf, &vuC1, &vuDat, &vuEst, nullptr), "InvokeRtlVirtualUnwind");
         alignas(16) CONTEXT vuC2 = capCtx;
-        EXPECT_TRUE(InvokeRtlVirtualUnwind2(0U, ntImgBase, vuC2.Rip, realNtRf, &vuC2, &vuMach, &vuDat, &vuEst, nullptr, &loL, &hiL, nullptr, 0U).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlVirtualUnwind2(0U, ntImgBase, vuC2.Rip, realNtRf, &vuC2, &vuMach, &vuDat, &vuEst, nullptr, &loL, &hiL, nullptr, 0U), "InvokeRtlVirtualUnwind2");
     }
     EXCEPTION_RECORD sehR{}; std::uint32_t zScope[2]{ 0U, 0U }; DISPATCHER_CONTEXT dispC{}; dispC.HandlerData = zScope;
-    EXPECT_TRUE(Invoke_C_specific_handler(&sehR, &dispC, &capCtx, &dispC).has_value());
+    CbNt::Testing::ExpectBoolTrue(Invoke_C_specific_handler(&sehR, &dispC, &capCtx, &dispC), "Invoke_C_specific_handler");
 
     std::uint64_t stkOut[4]{};
-    EXPECT_TRUE(InvokeRtlCreateUserStack(0U, 0U, 0U, nullptr, nullptr, stkOut).has_value());
-    EXPECT_TRUE(InvokeRtlFreeUserStack(nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateUserStack(0U, 0U, 0U, nullptr, nullptr, stkOut), "InvokeRtlCreateUserStack");
+    CbNt::Testing::ExpectNtErr(InvokeRtlFreeUserStack(nullptr), "InvokeRtlFreeUserStack");
     std::array<std::uintptr_t, 16> fiberCtx{};
     void* fssOut = nullptr;
-    EXPECT_TRUE(InvokeRtlCreateUserFiberShadowStack(fiberCtx.data(), 0U, &fssOut).has_value());
-    if (fssOut != nullptr) EXPECT_TRUE(InvokeRtlFreeUserFiberShadowStack(fssOut).has_value());
-    else EXPECT_TRUE(InvokeRtlFreeUserFiberShadowStack(nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateUserFiberShadowStack(fiberCtx.data(), 0U, &fssOut), "InvokeRtlCreateUserFiberShadowStack");
+    if (fssOut != nullptr) CbNt::Testing::ExpectNtOk(InvokeRtlFreeUserFiberShadowStack(fssOut), "InvokeRtlFreeUserFiberShadowStack");
+    else CbNt::Testing::ExpectNtErr(InvokeRtlFreeUserFiberShadowStack(nullptr), "InvokeRtlFreeUserFiberShadowStack");
     std::uint32_t procInfoOut[8]{};
-    EXPECT_TRUE(InvokeRtlCreateUserProcess(nullptr, 0U, 0U, 0U, 0U, 0U, nullptr, 0U, 0U, procInfoOut).has_value());
-    EXPECT_TRUE(InvokeRtlCreateUserProcessEx(0U, 0U, nullptr, nullptr, procInfoOut).has_value());
-    EXPECT_TRUE(InvokeRtlCreateUserThread(nullptr, 0U, 0U, 0U, 0U, 0U, nullptr, nullptr, nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateUserProcess(nullptr, 0U, 0U, 0U, 0U, 0U, nullptr, 0U, 0U, procInfoOut), "InvokeRtlCreateUserProcess");
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateUserProcessEx(0U, 0U, nullptr, nullptr, procInfoOut), "InvokeRtlCreateUserProcessEx");
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateUserThread(nullptr, 0U, 0U, 0U, 0U, 0U, nullptr, nullptr, nullptr, nullptr), "InvokeRtlCreateUserThread");
     NtHandle reflH = nullptr;
-    EXPECT_TRUE(InvokeRtlCreateProcessReflection(nullptr, 0U, 0U, 0U, nullptr, &reflH).has_value());
-    EXPECT_TRUE(InvokeRtlCloneUserProcess(nullptr, 0U, 0U, 0U, procInfoOut).has_value());
-    EXPECT_TRUE(InvokeRtlPrepareForProcessCloning().has_value());
-    EXPECT_TRUE(InvokeRtlCompleteProcessCloning(nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateProcessReflection(nullptr, 0U, 0U, 0U, nullptr, &reflH), "InvokeRtlCreateProcessReflection");
+    CbNt::Testing::ExpectNtOk(InvokeRtlCloneUserProcess(nullptr, 0U, 0U, 0U, procInfoOut), "InvokeRtlCloneUserProcess");
+    CbNt::Testing::ExpectNtOk(InvokeRtlPrepareForProcessCloning(), "InvokeRtlPrepareForProcessCloning");
+    CbNt::Testing::ExpectNtOk(InvokeRtlCompleteProcessCloning(nullptr), "InvokeRtlCompleteProcessCloning");
 
     // DebugBuffer / UMS / Wow64Ctx / AddressInSection / PointerMapping / PropertyStore / WNF / Feature / MUI / Registry!
     if (void* dbgBuf = InvokeRtlCreateQueryDebugBuffer(nullptr, 0U).value_or(nullptr); dbgBuf != nullptr)
@@ -1612,9 +1614,9 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
             dbgBuf).has_value());
         EXPECT_TRUE(InvokeRtlSetProcessDebugInformation(
             std::bit_cast<NtHandle>(static_cast<std::uintptr_t>(::GetCurrentProcessId())), 0U, dbgBuf).has_value());
-        EXPECT_TRUE(InvokeRtlpQueryProcessDebugInformationFromWow64(0U, 0U).has_value());
-        EXPECT_TRUE(InvokeRtlQueryProcessLockInformation(std::bit_cast<ULongPtr>(dbgBuf)).has_value());
-        EXPECT_TRUE(InvokeRtlDestroyQueryDebugBuffer(dbgBuf).has_value());
+        CbNt::Testing::ExpectNtErr(InvokeRtlpQueryProcessDebugInformationFromWow64(0U, 0U), "InvokeRtlpQueryProcessDebugInformationFromWow64");
+        CbNt::Testing::ExpectNtOk(InvokeRtlQueryProcessLockInformation(std::bit_cast<ULongPtr>(dbgBuf)), "InvokeRtlQueryProcessLockInformation");
+        CbNt::Testing::ExpectNtOk(InvokeRtlDestroyQueryDebugBuffer(dbgBuf), "InvokeRtlDestroyQueryDebugBuffer");
     }
     if (void* dbgBuf2 = InvokeRtlCreateQueryDebugBuffer(nullptr, 0U).value_or(nullptr); dbgBuf2 != nullptr)
     {
@@ -1628,77 +1630,77 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     }
     EXPECT_TRUE(InvokeRtlCreateUmsCompletionList().has_value());
     EXPECT_TRUE(InvokeRtlDeleteUmsCompletionList().has_value());
-    EXPECT_TRUE(InvokeRtlCreateUmsThreadContext().has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlCreateUmsThreadContext(), "InvokeRtlCreateUmsThreadContext");
     EXPECT_TRUE(InvokeRtlDeleteUmsThreadContext().has_value());
     EXPECT_TRUE(InvokeRtlEnterUmsSchedulingMode().has_value());
     EXPECT_TRUE(InvokeRtlExecuteUmsThread().has_value());
     EXPECT_TRUE(InvokeRtlSetUmsThreadInformation().has_value());
     std::uint32_t wowCpuFlags = 0U;
-    EXPECT_TRUE(InvokeRtlWow64GetCpuAreaEnabledFeatures(std::bit_cast<ULongPtr>(&wowCpuFlags)).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlWow64GetCpuAreaEnabledFeatures(std::bit_cast<ULongPtr>(&wowCpuFlags)), "InvokeRtlWow64GetCpuAreaEnabledFeatures");
     RunNtWow64CpuAreaGuarded();
     alignas(16) std::array<std::uint8_t, 1024> wow64Ctx{};
-    EXPECT_TRUE(InvokeRtlpWow64CtxFromAmd64(0U, &capCtx, wow64Ctx.data()).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlpWow64CtxFromAmd64(0U, &capCtx, wow64Ctx.data()), "InvokeRtlpWow64CtxFromAmd64");
     EXPECT_TRUE(InvokeRtlpWow64GetContextOnAmd64().has_value());
     EXPECT_TRUE(InvokeRtlpWow64SetContextOnAmd64().has_value());
     const auto selfBase = std::bit_cast<std::uintptr_t>(::GetModuleHandleW(nullptr));
     const auto* dosHdr = std::bit_cast<const IMAGE_DOS_HEADER*>(selfBase);
     void* ntHdrPtr = std::bit_cast<void*>(selfBase + static_cast<std::uintptr_t>(dosHdr->e_lfanew));
-    EXPECT_TRUE(InvokeRtlAddressInSectionTable(ntHdrPtr, selfBase, 0x1000U).has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlAddressInSectionTable(ntHdrPtr, selfBase, 0x1000U), 0ULL, "InvokeRtlAddressInSectionTable");
     void* pmOut = nullptr;
-    EXPECT_TRUE(InvokeRtlCompareExchangePointerMapping(&gObj, nullptr, nullptr, &pmOut).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlCompareExchangePointerMapping(&gObj, nullptr, nullptr, &pmOut), "InvokeRtlCompareExchangePointerMapping");
     std::uint64_t psOut = 0ULL;
-    EXPECT_TRUE(InvokeRtlCompareExchangePropertyStore(&gObj, 0U, &psOut, &psOut).has_value());
-    EXPECT_TRUE(InvokeRtlRemovePropertyStore(&gObj, &psOut).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlCompareExchangePropertyStore(&gObj, 0U, &psOut, &psOut), "InvokeRtlCompareExchangePropertyStore");
+    CbNt::Testing::ExpectNtOk(InvokeRtlRemovePropertyStore(&gObj, &psOut), "InvokeRtlRemovePropertyStore");
     EXPECT_TRUE(InvokeRtlRestoreLastWin32Error(ERROR_SUCCESS).has_value());
     EXPECT_TRUE(InvokeRtlSetLastWin32ErrorAndNtStatusFromNtStatus(0).has_value());
     ULongPtr pfn1 = 0U, pfn2 = 0U, pfn3 = 0U;
-    EXPECT_TRUE(InvokeRtlRetrieveNtUserPfn(std::bit_cast<ULongPtr>(&pfn1), std::bit_cast<ULongPtr>(&pfn2), std::bit_cast<ULongPtr>(&pfn3)).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlRetrieveNtUserPfn(std::bit_cast<ULongPtr>(&pfn1), std::bit_cast<ULongPtr>(&pfn2), std::bit_cast<ULongPtr>(&pfn3)), "InvokeRtlRetrieveNtUserPfn");
     std::uint64_t t1 = 0ULL, t2 = 0ULL, t3 = 0ULL;
-    EXPECT_TRUE(InvokeRtlGetSystemTimeAndBias(&t1, &t2, &t3).has_value());
-    EXPECT_TRUE(InvokeRtlRaiseCustomSystemEventTrigger(nullptr).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlGetSystemTimeAndBias(&t1, &t2, &t3), "InvokeRtlGetSystemTimeAndBias");
+    CbNt::Testing::ExpectNtErr(InvokeRtlRaiseCustomSystemEventTrigger(nullptr), "InvokeRtlRaiseCustomSystemEventTrigger");
 
     // WNF (real live subscribe + all 3 unsubscribe variants on WNF_SHEL_LOGON_COMPLETE!)
     WnfStateName wnfZero{};
     std::uint32_t wnfCs = 0U;
-    EXPECT_TRUE(InvokeRtlPublishWnfStateData(wnfZero, nullptr, nullptr, 0U, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlQueryWnfStateData(&wnfCs, wnfZero, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlQueryWnfStateDataWithExplicitScope(&wnfCs, wnfZero, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr, nullptr, nullptr).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlPublishWnfStateData(wnfZero, nullptr, nullptr, 0U, nullptr), "InvokeRtlPublishWnfStateData");
+    CbNt::Testing::ExpectNtErr(InvokeRtlQueryWnfStateData(&wnfCs, wnfZero, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr, nullptr), "InvokeRtlQueryWnfStateData");
+    CbNt::Testing::ExpectNtErr(InvokeRtlQueryWnfStateDataWithExplicitScope(&wnfCs, wnfZero, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr, nullptr, nullptr), "InvokeRtlQueryWnfStateDataWithExplicitScope");
     constexpr std::uint64_t kWnfLogonComplete = 0x41C64E6DA3BC0075ULL;
     void* wnfSub1 = nullptr;
     void* wnfSub2 = nullptr;
     void* wnfSub3 = nullptr;
     if (InvokeRtlSubscribeWnfStateChangeNotification(&wnfSub1, kWnfLogonComplete, 0U, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr, nullptr, 0U, 0U).value_or(-1) >= 0 && wnfSub1 != nullptr)
     {
-        EXPECT_TRUE(InvokeRtlUnsubscribeWnfStateChangeNotification(wnfSub1).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlUnsubscribeWnfStateChangeNotification(wnfSub1), "InvokeRtlUnsubscribeWnfStateChangeNotification");
     }
     if (InvokeRtlSubscribeWnfStateChangeNotification(&wnfSub2, kWnfLogonComplete, 0U, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr, nullptr, 0U, 0U).value_or(-1) >= 0 && wnfSub2 != nullptr)
     {
-        EXPECT_TRUE(InvokeRtlUnsubscribeWnfNotificationWaitForCompletion(wnfSub2).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlUnsubscribeWnfNotificationWaitForCompletion(wnfSub2), "InvokeRtlUnsubscribeWnfNotificationWaitForCompletion");
     }
     if (InvokeRtlSubscribeWnfStateChangeNotification(&wnfSub3, kWnfLogonComplete, 0U, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr, nullptr, 0U, 0U).value_or(-1) >= 0 && wnfSub3 != nullptr)
     {
-        EXPECT_TRUE(InvokeRtlUnsubscribeWnfNotificationWithCompletionCallback(wnfSub3, 0U, 0U).has_value());
+        CbNt::Testing::ExpectNtOk(InvokeRtlUnsubscribeWnfNotificationWithCompletionCallback(wnfSub3, 0U, 0U), "InvokeRtlUnsubscribeWnfNotificationWithCompletionCallback");
     }
     void* wnfMetaSub = nullptr;
     if (InvokeRtlRegisterForWnfMetaNotification(&wnfMetaSub, wnfZero, 0U, std::bit_cast<void*>(&NtCallbacks::WnfCb), nullptr).value_or(-1) >= 0 && wnfMetaSub != nullptr)
     {
-        static_cast<void>(InvokeRtlUnsubscribeWnfStateChangeNotification(wnfMetaSub));
+        CbNt::Testing::ExpectNtOk(InvokeRtlUnsubscribeWnfStateChangeNotification(wnfMetaSub), "InvokeRtlUnsubscribeWnfStateChangeNotification");
     }
-    EXPECT_TRUE(InvokeRtlWaitForWnfMetaNotification(wnfZero, 0U, &to0, 0U, &wnfCs).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlWaitForWnfMetaNotification(wnfZero, 0U, &to0, 0U, &wnfCs), "InvokeRtlWaitForWnfMetaNotification");
 
     // Feature Manager
-    EXPECT_TRUE(InvokeRtlQueryFeatureConfigurationChangeStamp().has_value());
+    CbNt::Testing::ExpectValNe(InvokeRtlQueryFeatureConfigurationChangeStamp(), 0ULL, "InvokeRtlQueryFeatureConfigurationChangeStamp");
     std::array<std::uint8_t, 64> featB{};
     std::uint64_t featCs = 0ULL;
     std::size_t featCnt = 0U;
-    EXPECT_TRUE(InvokeRtlQueryAllFeatureConfigurations(0U, &featCs, std::bit_cast<ULongPtr>(featB.data()), std::bit_cast<ULongPtr>(&featCnt)).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlQueryAllFeatureConfigurations(0U, &featCs, std::bit_cast<ULongPtr>(featB.data()), std::bit_cast<ULongPtr>(&featCnt)), "InvokeRtlQueryAllFeatureConfigurations");
     featCnt = 0U;
-    EXPECT_TRUE(InvokeRtlQueryAllInternalFeatureConfigurations(0U, &featCs, std::bit_cast<ULongPtr>(featB.data()), std::bit_cast<ULongPtr>(&featCnt)).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlQueryAllInternalFeatureConfigurations(0U, &featCs, std::bit_cast<ULongPtr>(featB.data()), std::bit_cast<ULongPtr>(&featCnt)), "InvokeRtlQueryAllInternalFeatureConfigurations");
     featCnt = 0U;
-    EXPECT_TRUE(InvokeRtlQueryAllInternalRuntimeFeatureConfigurations(std::bit_cast<ULongPtr>(&featCs), std::bit_cast<ULongPtr>(featB.data()), std::bit_cast<ULongPtr>(&featCnt), &featCnt, &featCnt).has_value());
-    EXPECT_TRUE(InvokeRtlQueryInternalFeatureConfiguration(0U, nullptr, &featCs, featB.data()).has_value());
-    EXPECT_TRUE(InvokeRtlNotifyFeatureToggleUsage(0U, 0ULL, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlNotifyFeatureUsage(featB.data()).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlQueryAllInternalRuntimeFeatureConfigurations(std::bit_cast<ULongPtr>(&featCs), std::bit_cast<ULongPtr>(featB.data()), std::bit_cast<ULongPtr>(&featCnt), &featCnt, &featCnt), "InvokeRtlQueryAllInternalRuntimeFeatureConfigurations");
+    CbNt::Testing::ExpectNtErr(InvokeRtlQueryInternalFeatureConfiguration(0U, nullptr, &featCs, featB.data()), "InvokeRtlQueryInternalFeatureConfiguration");
+    CbNt::Testing::ExpectValEq(InvokeRtlNotifyFeatureToggleUsage(0U, 0ULL, 0U), 0ULL, "InvokeRtlNotifyFeatureToggleUsage");
+    CbNt::Testing::ExpectNtErr(InvokeRtlNotifyFeatureUsage(featB.data()), "InvokeRtlNotifyFeatureUsage");
     void* fSub = nullptr; std::uint64_t fCs = 0ULL;
     if (InvokeRtlRegisterFeatureConfigurationChangeNotification(std::bit_cast<void*>(&NtCallbacks::FeatureCb), nullptr, &fCs, &fSub).value_or(-1) >= 0 && fSub != nullptr)
     {
@@ -1710,33 +1712,33 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     // MUI / NLS / Time / Rtlp* helpers
     std::uint16_t langOut = 0U;
     std::array<std::uint8_t, 64> muiB{};
-    EXPECT_TRUE(InvokeRtlpGetDeviceFamilyInfoEnum(muiB.data(), muiB.data() + 8, muiB.data() + 16).has_value());
-    EXPECT_TRUE(InvokeRtlpGetSystemDefaultUILanguage(&langOut, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpGetUserOrMachineUILanguage4NLS(nullptr, muiB.data(), &langOut).has_value());
-    EXPECT_TRUE(InvokeRtlpQueryDefaultUILanguage(&langOut, nullptr).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlpGetDeviceFamilyInfoEnum(muiB.data(), muiB.data() + 8, muiB.data() + 16), "InvokeRtlpGetDeviceFamilyInfoEnum");
+    CbNt::Testing::ExpectNtOk(InvokeRtlpGetSystemDefaultUILanguage(&langOut, nullptr), "InvokeRtlpGetSystemDefaultUILanguage");
+    CbNt::Testing::ExpectNtOk(InvokeRtlpGetUserOrMachineUILanguage4NLS(nullptr, muiB.data(), &langOut), "InvokeRtlpGetUserOrMachineUILanguage4NLS");
+    CbNt::Testing::ExpectNtOk(InvokeRtlpQueryDefaultUILanguage(&langOut, nullptr), "InvokeRtlpQueryDefaultUILanguage");
     DYNAMIC_TIME_ZONE_INFORMATION dtzi{};
     ::GetDynamicTimeZoneInformation(&dtzi);
-    EXPECT_TRUE(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U).has_value());
+    CbNt::Testing::ExpectNtErr(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U), "InvokeRtlpCheckDynamicTimeZoneInformation");
     std::array<std::uint8_t, 32> tfB{}; std::uint64_t t64 = 0ULL;
-    EXPECT_TRUE(InvokeRtlpTimeFieldsToTime(tfB.data(), &t64, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlpTimeToTimeFields(&t64, tfB.data(), 0U).has_value());
-    EXPECT_TRUE(InvokeRtlpApplyLengthFunction(0U, 0U, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlpEnsureBufferSize(0U, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlpConvertCultureNamesToLCIDs(nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpConvertLCIDsToCultureNames(nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpGetLCIDFromLangInfoNode(nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpGetNameFromLangInfoNode(nullptr, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpIsQualifiedLanguage(nullptr, nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlpLoadMachineUIByPolicy(0U, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpLoadUserUIByPolicy(0U, nullptr, nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpInitializeLangRegistryInfo(nullptr).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlpTimeFieldsToTime(tfB.data(), &t64, 0U), "InvokeRtlpTimeFieldsToTime");
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlpTimeToTimeFields(&t64, tfB.data(), 0U), "InvokeRtlpTimeToTimeFields");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpApplyLengthFunction(0U, 0U, nullptr, 0U), "InvokeRtlpApplyLengthFunction");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpEnsureBufferSize(0U, nullptr, 0U), "InvokeRtlpEnsureBufferSize");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpConvertCultureNamesToLCIDs(nullptr, nullptr), "InvokeRtlpConvertCultureNamesToLCIDs");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpConvertLCIDsToCultureNames(nullptr, nullptr), "InvokeRtlpConvertLCIDsToCultureNames");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpGetLCIDFromLangInfoNode(nullptr, nullptr, nullptr), "InvokeRtlpGetLCIDFromLangInfoNode");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpGetNameFromLangInfoNode(nullptr, nullptr, nullptr), "InvokeRtlpGetNameFromLangInfoNode");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpIsQualifiedLanguage(nullptr, nullptr, 0U), "InvokeRtlpIsQualifiedLanguage");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpLoadMachineUIByPolicy(0U, nullptr, nullptr), "InvokeRtlpLoadMachineUIByPolicy");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpLoadUserUIByPolicy(0U, nullptr, nullptr), "InvokeRtlpLoadUserUIByPolicy");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpInitializeLangRegistryInfo(nullptr), "InvokeRtlpInitializeLangRegistryInfo");
     void* procRegInfo = nullptr;
-    EXPECT_TRUE(InvokeRtlpCreateProcessRegistryInfo(&procRegInfo).has_value());
-    EXPECT_TRUE(InvokeRtlpMuiFreeLangRegistryInfo(nullptr).has_value());
-    EXPECT_TRUE(InvokeRtlpMuiRegCreateRegistryInfo().has_value());
-    EXPECT_TRUE(InvokeRtlpMuiRegLoadRegistryInfo(nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlpMuiRegFreeRegistryInfo(nullptr, 0U).has_value());
-    EXPECT_TRUE(InvokeRtlpRefreshCachedUILanguage(nullptr, 0U).has_value());
+    CbNt::Testing::ExpectNtOk(InvokeRtlpCreateProcessRegistryInfo(&procRegInfo), "InvokeRtlpCreateProcessRegistryInfo");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpMuiFreeLangRegistryInfo(nullptr), "InvokeRtlpMuiFreeLangRegistryInfo");
+    CbNt::Testing::ExpectValNe(InvokeRtlpMuiRegCreateRegistryInfo(), 0ULL, "InvokeRtlpMuiRegCreateRegistryInfo");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpMuiRegLoadRegistryInfo(nullptr, 0U), "InvokeRtlpMuiRegLoadRegistryInfo");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpMuiRegFreeRegistryInfo(nullptr, 0U), "InvokeRtlpMuiRegFreeRegistryInfo");
+    CbNt::Testing::ExpectNtErr(InvokeRtlpRefreshCachedUILanguage(nullptr, 0U), "InvokeRtlpRefreshCachedUILanguage");
     alignas(16) std::array<std::uint16_t, 64> cpTblOut{};
     EXPECT_TRUE(InvokeRtlInitCodePageTable(nullptr, cpTblOut.data()).has_value());
     EXPECT_EQ(cpTblOut[0], 65001U);
@@ -1746,50 +1748,62 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     // Registry + Boot/System mutator boundaries under ScopedRestrictedThreadToken!
     {
         Fix::ScopedRestrictedThreadToken restricted;
-        static_cast<void>(InvokeRtlQueryRegistryValues(0U, L"CbntNone", nullptr, nullptr, nullptr));
+        CbNt::Testing::ExpectNtErr(InvokeRtlQueryRegistryValues(0U, L"CbntNone", nullptr, nullptr, nullptr), "InvokeRtlQueryRegistryValues");
         static_cast<void>(InvokeRtlQueryRegistryValuesEx(nullptr, L"CbntNone", nullptr, nullptr, nullptr));
-        static_cast<void>(InvokeRtlCreateRegistryKey(0xFFFFFFFFU, L"CbntNone"));
-        static_cast<void>(InvokeRtlWriteRegistryValue(0xFFFFFFFFU, L"CbntNone", L"V", REG_DWORD, nullptr, nullptr));
-        static_cast<void>(InvokeRtlDeleteRegistryValue(0xFFFFFFFFU, L"CbntNone", L"V"));
+        CbNt::Testing::ExpectNtOk(InvokeRtlCreateRegistryKey(0xFFFFFFFFU, L"CbntNone"), "InvokeRtlCreateRegistryKey");
+        CbNt::Testing::ExpectNtErr(InvokeRtlWriteRegistryValue(0xFFFFFFFFU, L"CbntNone", L"V", REG_DWORD, nullptr, nullptr), "InvokeRtlWriteRegistryValue");
+        CbNt::Testing::ExpectNtErr(InvokeRtlDeleteRegistryValue(0xFFFFFFFFU, L"CbntNone", L"V"), "InvokeRtlDeleteRegistryValue");
         static_cast<void>(InvokeRtlpNtCreateKey(0U, 0U, 0U, 0U, 0U, 0U));
         static_cast<void>(InvokeRtlpNtOpenKey(nullptr, 0U, nullptr, 0U));
         std::array<wchar_t, 64> subKeyBuf{};
         UnicodeString subKeyUs{ 0U, static_cast<std::uint16_t>(subKeyBuf.size() * sizeof(wchar_t)), subKeyBuf.data() };
-        static_cast<void>(InvokeRtlpNtEnumerateSubKey(nullptr, &subKeyUs, 0U, 0U));
+        CbNt::Testing::ExpectNtErr(InvokeRtlpNtEnumerateSubKey(nullptr, &subKeyUs, 0U, 0U), "InvokeRtlpNtEnumerateSubKey");
         std::uint32_t regType = 0U, regLen = 16U;
         std::array<std::uint8_t, 16> regValBuf{};
-        static_cast<void>(InvokeRtlpNtQueryValueKey(nullptr, &regType, regValBuf.data(), &regLen, 0U));
-        static_cast<void>(InvokeRtlpNtSetValueKey(nullptr, REG_DWORD, regValBuf.data(), std::bit_cast<const void*>(static_cast<std::uintptr_t>(4U))));
+        CbNt::Testing::ExpectNtErr(InvokeRtlpNtQueryValueKey(nullptr, &regType, regValBuf.data(), &regLen, 0U), "InvokeRtlpNtQueryValueKey");
+        CbNt::Testing::ExpectNtErr(InvokeRtlpNtSetValueKey(nullptr, REG_DWORD, regValBuf.data(), std::bit_cast<const void*>(static_cast<std::uintptr_t>(4U))), "InvokeRtlpNtSetValueKey");
         static_cast<void>(InvokeRtlpNtMakeTemporaryKey(nullptr));
-        static_cast<void>(InvokeRtlCreateBootStatusDataFile(L"\\??\\Z:\\cbnt_none.dat"));
+        CbNt::Testing::ExpectNtErr(InvokeRtlCreateBootStatusDataFile(L"\\??\\Z:\\cbnt_none.dat"), "InvokeRtlCreateBootStatusDataFile");
         NtHandle bootH = nullptr;
-        static_cast<void>(InvokeRtlLockBootStatusData(std::bit_cast<ULongPtr>(&bootH)));
-        static_cast<void>(InvokeRtlUnlockBootStatusData(bootH));
-        static_cast<void>(InvokeRtlRestoreBootStatusDefaults(nullptr));
-        static_cast<void>(InvokeRtlRestoreSystemBootStatusDefaults());
+        CbNt::Testing::ExpectNtErr(InvokeRtlLockBootStatusData(std::bit_cast<ULongPtr>(&bootH)), "InvokeRtlLockBootStatusData");
+        CbNt::Testing::ExpectNtOk(InvokeRtlUnlockBootStatusData(bootH), "InvokeRtlUnlockBootStatusData");
+        CbNt::Testing::ExpectNtErr(InvokeRtlRestoreBootStatusDefaults(nullptr), "InvokeRtlRestoreBootStatusDefaults");
+        CbNt::Testing::ExpectNtErr(InvokeRtlRestoreSystemBootStatusDefaults(), "InvokeRtlRestoreSystemBootStatusDefaults");
         std::uint32_t bsRet = 0U;
         std::array<std::uint8_t, 16> bootBuf{};
-        static_cast<void>(InvokeRtlSetSystemBootStatus(0U, bootBuf.data(), 4U, &bsRet));
+        CbNt::Testing::ExpectNtErr(InvokeRtlSetSystemBootStatus(0U, bootBuf.data(), 4U, &bsRet), "InvokeRtlSetSystemBootStatus");
         static_cast<void>(InvokeRtlSetSystemBootStatusEx(0U, 4U, bootBuf.data()));
         wchar_t sviPath[] = L"\\??\\Z:\\cbnt_none\\";
         UnicodeString sviUs{ static_cast<std::uint16_t>(sizeof(sviPath) - sizeof(wchar_t)), sizeof(sviPath), sviPath };
-        static_cast<void>(InvokeRtlCreateSystemVolumeInformationFolder(&sviUs));
+        CbNt::Testing::ExpectNtErr(InvokeRtlCreateSystemVolumeInformationFolder(&sviUs), "InvokeRtlCreateSystemVolumeInformationFolder");
         std::uint8_t portOs = 0U;
-        static_cast<void>(InvokeRtlSetPortableOperatingSystem(&portOs));
+        CbNt::Testing::ExpectNtErr(InvokeRtlSetPortableOperatingSystem(&portOs), "InvokeRtlSetPortableOperatingSystem");
         static_cast<void>(InvokeRtlSetDynamicTimeZoneInformation(&dtzi));
         static_cast<void>(InvokeRtlSetTimeZoneInformation(&dtzi));
-        static_cast<void>(InvokeRtlSetImageMitigationPolicy(L"Z:\\cbnt_none.exe", 0U, 0U, regValBuf.data(), 4U));
-        static_cast<void>(InvokeRtlSetIoCompletionCallback(nullptr, nullptr, 0U));
+        CbNt::Testing::ExpectNtErr(InvokeRtlSetImageMitigationPolicy(L"Z:\\cbnt_none.exe", 0U, 0U, regValBuf.data(), 4U), "InvokeRtlSetImageMitigationPolicy");
+        CbNt::Testing::ExpectNtErr(InvokeRtlSetIoCompletionCallback(nullptr, nullptr, 0U), "InvokeRtlSetIoCompletionCallback");
         ULongPtr oldPol = 0U;
-        static_cast<void>(InvokeRtlSetProtectedPolicy(&gObj, 0U, &oldPol));
-        static_cast<void>(InvokeRtlOverwriteFeatureConfigurationBuffer(&featCs, 0U, featB.data(), 0U));
-        static_cast<void>(InvokeRtlSetFeatureConfigurations(std::bit_cast<ULongPtr>(&featCs), 0U, featB.data(), 0U));
-        static_cast<void>(InvokeRtlpSetInstallLanguage(0U, L"en-US"));
+        CbNt::Testing::ExpectNtOk(InvokeRtlSetProtectedPolicy(&gObj, 0U, &oldPol), "InvokeRtlSetProtectedPolicy");
+        CbNt::Testing::ExpectNtErr(InvokeRtlOverwriteFeatureConfigurationBuffer(&featCs, 0U, featB.data(), 0U), "InvokeRtlOverwriteFeatureConfigurationBuffer");
+        CbNt::Testing::ExpectNtErr(InvokeRtlSetFeatureConfigurations(std::bit_cast<ULongPtr>(&featCs), 0U, featB.data(), 0U), "InvokeRtlSetFeatureConfigurations");
+        CbNt::Testing::ExpectNtErr(InvokeRtlpSetInstallLanguage(0U, L"en-US"), "InvokeRtlpSetInstallLanguage");
         NtHandle uiH1 = nullptr, uiH2 = nullptr;
-        static_cast<void>(InvokeRtlpSetPreferredUILanguages(nullptr, &uiH1, &uiH2));
-        static_cast<void>(InvokeRtlpSetUserPreferredUILanguages(nullptr, std::bit_cast<NtHandle>(&uiH1), std::bit_cast<NtHandle>(&uiH2)));
-        static_cast<void>(InvokeRtlpVerifyAndCommitUILanguageSettings(0U));
-        static_cast<void>(InvokeRtlpWaitForCriticalSection(nullptr));
+        CbNt::Testing::ExpectNtErr(InvokeRtlpSetPreferredUILanguages(nullptr, &uiH1, &uiH2), "InvokeRtlpSetPreferredUILanguages");
+        CbNt::Testing::ExpectNtErr(InvokeRtlpSetUserPreferredUILanguages(nullptr, std::bit_cast<NtHandle>(&uiH1), std::bit_cast<NtHandle>(&uiH2)), "InvokeRtlpSetUserPreferredUILanguages");
+        CbNt::Testing::ExpectNtErr(InvokeRtlpVerifyAndCommitUILanguageSettings(0U), "InvokeRtlpVerifyAndCommitUILanguageSettings");
+        CbNt::Testing::ExpectVoidAbiCall(InvokeRtlpWaitForCriticalSection(nullptr), "InvokeRtlpWaitForCriticalSection");
+    }
+
+    // D2. Explicit live verification for all 7 remaining present-on-26100 Nt/Zw/Rtl exports:
+    {
+        CbNt::Testing::ExpectNtErr(InvokeNtReplacePartitionUnit(nullptr, nullptr, 0U), "InvokeNtReplacePartitionUnit");
+        CbNt::Testing::ExpectNtErr(InvokeZwReplacePartitionUnit(nullptr, nullptr, 0U), "InvokeZwReplacePartitionUnit");
+        CbNt::Testing::ExpectLowByteTrue(InvokeRtlIsActivationContextActive(0U), "InvokeRtlIsActivationContextActive_Default");
+        CbNt::Testing::ExpectLowByteFalse(InvokeRtlIsActivationContextActive(0x1234U), "InvokeRtlIsActivationContextActive_Invalid");
+        CbNt::Testing::ExpectNtErr(InvokeZwManagePartition(nullptr, nullptr, static_cast<PartitionInformationClass>(0), nullptr, 0U), "InvokeZwManagePartition");
+        CbNt::Testing::ExpectNtErr(InvokeZwPowerInformation(0U, nullptr, 0U, nullptr, 0U), "InvokeZwPowerInformation");
+        CbNt::Testing::ExpectNtErr(InvokeZwSetSystemInformation(static_cast<SystemInformationClass>(0), nullptr, 0U), "InvokeZwSetSystemInformation");
+        CbNt::Testing::ExpectNtErr(InvokeZwVdmControl(0U, nullptr), "InvokeZwVdmControl");
     }
 
     // E. Launch ALL 8 isolated --child-exec workers verifying exact outcomes!

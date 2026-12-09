@@ -7,6 +7,7 @@
 ///        read-only EventLog & PerfCounters v2, and ETW EventWrite* / QueryAllTraces*.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/AdvApi32Exports.h>
 #include <Layers/SecHostExports.h>
@@ -243,21 +244,21 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
     if (hSvc != nullptr)
     {
         std::uint32_t needed = 0U;
-        static_cast<void>(SH::InvokeQueryServiceConfigA(hSvc, nullptr, 0U, &needed));
+        CbNt::Testing::ExpectValEq(SH::InvokeQueryServiceConfigA(hSvc, nullptr, 0U, &needed), 0ULL, "InvokeQueryServiceConfigA");
         if (needed > 0U)
         {
             std::vector<std::uint8_t> cfgBuf(needed);
             EXPECT_NE(SH::InvokeQueryServiceConfigA(hSvc, cfgBuf.data(), needed, &needed).value_or(0), 0);
         }
         needed = 0U;
-        static_cast<void>(SH::InvokeQueryServiceConfig2A(hSvc, 1U /*SERVICE_CONFIG_DESCRIPTION*/, nullptr, 0U, &needed));
+        CbNt::Testing::ExpectValEq(SH::InvokeQueryServiceConfig2A(hSvc, 1U /*SERVICE_CONFIG_DESCRIPTION*/, nullptr, 0U, &needed), 0ULL, "InvokeQueryServiceConfig2A");
         if (needed > 0U)
         {
             std::vector<std::uint8_t> cfg2Buf(needed);
             EXPECT_NE(SH::InvokeQueryServiceConfig2A(hSvc, 1U, cfg2Buf.data(), needed, &needed).value_or(0), 0);
         }
         needed = 0U;
-        static_cast<void>(SH::InvokeQueryServiceObjectSecurity(hSvc, DACL_SECURITY_INFORMATION, nullptr, 0U, &needed));
+        CbNt::Testing::ExpectValEq(SH::InvokeQueryServiceObjectSecurity(hSvc, DACL_SECURITY_INFORMATION, nullptr, 0U, &needed), 0ULL, "InvokeQueryServiceObjectSecurity");
         if (needed > 0U)
         {
             std::vector<std::uint8_t> secBuf(needed);
@@ -265,8 +266,8 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
         }
         std::uint32_t depNeed = 0U;
         std::uint32_t depCnt = 0U;
-        static_cast<void>(SH::InvokeEnumDependentServicesW(hSvc, 3U /*SERVICE_STATE_ALL*/, nullptr, 0U, &depNeed, &depCnt));
-        static_cast<void>(SH::InvokeCloseServiceHandle(hSvc));
+        CbNt::Testing::ExpectValEq(SH::InvokeEnumDependentServicesW(hSvc, 3U /*SERVICE_STATE_ALL*/, nullptr, 0U, &depNeed, &depCnt), 0ULL, "InvokeEnumDependentServicesW");
+        CbNt::Testing::ExpectBoolTrue(SH::InvokeCloseServiceHandle(hSvc), "InvokeCloseServiceHandle");
     }
     std::array<wchar_t, 128> dispW{};
     std::uint32_t dispLenW = 128U;
@@ -276,7 +277,7 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
         std::uint32_t keyLenW = 128U;
         EXPECT_NE(SH::InvokeGetServiceKeyNameW(hScm, dispW.data(), keyW.data(), &keyLenW).value_or(0), 0);
     }
-    static_cast<void>(SH::InvokeCloseServiceHandle(hScm));
+    CbNt::Testing::ExpectBoolTrue(SH::InvokeCloseServiceHandle(hScm), "InvokeCloseServiceHandle");
 
     // E. Credential Manager pure marshal/unmarshal round-trip & read-only queries
     std::array<std::uint32_t, 7> maxPersists{};
@@ -350,8 +351,8 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
     void* transNames = nullptr;
     if (SH::InvokeLsaLookupSids(hPol, 1U, sidList, &refDoms, &transNames).value_or(-1) >= 0)
     {
-        if (refDoms != nullptr) static_cast<void>(SH::InvokeLsaFreeMemory(refDoms));
-        if (transNames != nullptr) static_cast<void>(SH::InvokeLsaFreeMemory(transNames));
+        if (refDoms != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(refDoms), "InvokeLsaFreeMemory");
+        if (transNames != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(transNames), "InvokeLsaFreeMemory");
     }
     wchar_t evName[] = L"Everyone";
     LocalLsaUnicodeString luName{ static_cast<std::uint16_t>(8U * sizeof(wchar_t)), static_cast<std::uint16_t>(9U * sizeof(wchar_t)), evName };
@@ -359,18 +360,18 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
     void* transSids = nullptr;
     if (SH::InvokeLsaLookupNames2(hPol, 0U, 1U, &luName, &refDoms, &transSids).value_or(-1) >= 0)
     {
-        if (refDoms != nullptr) static_cast<void>(SH::InvokeLsaFreeMemory(refDoms));
-        if (transSids != nullptr) static_cast<void>(SH::InvokeLsaFreeMemory(transSids));
+        if (refDoms != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(refDoms), "InvokeLsaFreeMemory");
+        if (transSids != nullptr) CbNt::Testing::ExpectVoidAbiCall(SH::InvokeLsaFreeMemory(transSids), "InvokeLsaFreeMemory");
     }
     EXPECT_EQ(SH::InvokeLsaClose(hPol).value_or(-1), 0);
 
     // G. Read-only ETW queries
     std::uint32_t loggerCnt = 0U;
-    static_cast<void>(SH::InvokeQueryAllTracesA(nullptr, 0U, &loggerCnt));
-    static_cast<void>(SH::InvokeQueryAllTracesW(nullptr, 0U, &loggerCnt));
+    CbNt::Testing::ExpectWin32Err(SH::InvokeQueryAllTracesA(nullptr, 0U, &loggerCnt), "InvokeQueryAllTracesA");
+    CbNt::Testing::ExpectWin32Err(SH::InvokeQueryAllTracesW(nullptr, 0U, &loggerCnt), "InvokeQueryAllTracesW");
     GUID testProvGuid = { 0x11223344U, 0x5566U, 0x7788U, { 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0xEEU, 0xFFU, 0x01U } };
     std::uint32_t sdSz = 0U;
-    static_cast<void>(SH::InvokeEventAccessQuery(&testProvGuid, nullptr, &sdSz));
+    CbNt::Testing::ExpectWin32Err(SH::InvokeEventAccessQuery(&testProvGuid, nullptr, &sdSz), "InvokeEventAccessQuery");
 }
 
 // ============================================================================
@@ -552,7 +553,7 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     EXPECT_EQ(rmGot, 0x15U);
 
     std::uint32_t relSz = 0U;
-    static_cast<void>(A32::InvokeMakeSelfRelativeSD(sdBuf.data(), nullptr, &relSz));
+    CbNt::Testing::ExpectValEq(A32::InvokeMakeSelfRelativeSD(sdBuf.data(), nullptr, &relSz), 0ULL, "InvokeMakeSelfRelativeSD");
     ASSERT_GT(relSz, 0U);
     std::vector<std::uint8_t> relSd(relSz + 64U);
     ASSERT_NE(A32::InvokeMakeSelfRelativeSD(sdBuf.data(), relSd.data(), &relSz).value_or(0), 0);
@@ -596,7 +597,7 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     EXPECT_EQ(expCntA, 1U);
     if (expListA != nullptr) ::LocalFree(expListA);
     std::uint32_t effRightsA = 0U;
-    static_cast<void>(A32::InvokeGetEffectiveRightsFromAclA(newAclA, &trSidA, &effRightsA));
+    CbNt::Testing::ExpectValEq(A32::InvokeGetEffectiveRightsFromAclA(newAclA, &trSidA, &effRightsA), 0ULL, "InvokeGetEffectiveRightsFromAclA");
     ::LocalFree(newAclA);
 
     LocalExplicitAccessW eaW{};
@@ -610,7 +611,7 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     EXPECT_EQ(expCntW, 1U);
     if (expListW != nullptr) ::LocalFree(expListW);
     std::uint32_t effRightsW = 0U;
-    static_cast<void>(A32::InvokeGetEffectiveRightsFromAclW(newAclW, &trSidW, &effRightsW));
+    CbNt::Testing::ExpectValEq(A32::InvokeGetEffectiveRightsFromAclW(newAclW, &trSidW, &effRightsW), 0ULL, "InvokeGetEffectiveRightsFromAclW");
     ::LocalFree(newAclW);
 
     // E. LookupAccountName/Sid A/W + LookupPrivilege*A
@@ -762,7 +763,7 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
     EXPECT_EQ(A32::InvokeRegCopyTreeA(root.Get(), "SubA", hkCopyA).value_or(1), 0);
 
     std::uint32_t ksdSz = 0U;
-    static_cast<void>(A32::InvokeRegGetKeySecurity(hkCopyA, DACL_SECURITY_INFORMATION, nullptr, &ksdSz));
+    CbNt::Testing::ExpectWin32Err(A32::InvokeRegGetKeySecurity(hkCopyA, DACL_SECURITY_INFORMATION, nullptr, &ksdSz), "InvokeRegGetKeySecurity");
     if (ksdSz > 0U)
     {
         std::vector<std::uint8_t> ksd(ksdSz);
@@ -777,9 +778,9 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
     EXPECT_EQ(A32::InvokeRegNotifyChangeKeyValue(hkCopyA, 0, REG_NOTIFY_CHANGE_LAST_SET, hRegEvt, 1).value_or(1), 0);
     ::CloseHandle(hRegEvt);
 
-    static_cast<void>(A32::InvokeRegCloseKey(hkOpenA));
-    static_cast<void>(A32::InvokeRegCloseKey(hkSubA));
-    static_cast<void>(A32::InvokeRegCloseKey(hkCopyA));
+    CbNt::Testing::ExpectValEq(A32::InvokeRegCloseKey(hkOpenA), 0ULL, "InvokeRegCloseKey");
+    CbNt::Testing::ExpectValEq(A32::InvokeRegCloseKey(hkSubA), 0ULL, "InvokeRegCloseKey");
+    CbNt::Testing::ExpectValEq(A32::InvokeRegCloseKey(hkCopyA), 0ULL, "InvokeRegCloseKey");
     EXPECT_EQ(A32::InvokeRegDeleteTreeA(root.Get(), "CopyA").value_or(1), 0);
     EXPECT_EQ(A32::InvokeRegDeleteKeyExA(root.Get(), "SubA", 0U, 0U).value_or(1), 0);
 
@@ -801,20 +802,20 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
     std::array<wchar_t, 64> mvBufW{};
     std::uint32_t mvSzW = 128U;
     EXPECT_EQ(A32::InvokeRegQueryMultipleValuesW(hkOpenW, &veW, 1U, mvBufW.data(), &mvSzW).value_or(1), 0);
-    static_cast<void>(A32::InvokeRegCloseKey(hkOpenW));
-    static_cast<void>(A32::InvokeRegCloseKey(hkSubW));
+    CbNt::Testing::ExpectValEq(A32::InvokeRegCloseKey(hkOpenW), 0ULL, "InvokeRegCloseKey");
+    CbNt::Testing::ExpectValEq(A32::InvokeRegCloseKey(hkSubW), 0ULL, "InvokeRegCloseKey");
     EXPECT_EQ(A32::InvokeRegDeleteKeyA(root.Get(), "SubW").value_or(1), 0);
 
     // Local RegConnectRegistryA / W (nullptr = local HKCU, read-only open + close)
     HKEY hConnA = nullptr;
     if (A32::InvokeRegConnectRegistryA(nullptr, HKEY_CURRENT_USER, &hConnA).value_or(1) == 0 && hConnA != nullptr)
     {
-        static_cast<void>(A32::InvokeRegCloseKey(hConnA));
+        CbNt::Testing::ExpectValEq(A32::InvokeRegCloseKey(hConnA), 0ULL, "InvokeRegCloseKey");
     }
     HKEY hConnW = nullptr;
     if (A32::InvokeRegConnectRegistryW(nullptr, HKEY_CURRENT_USER, &hConnW).value_or(1) == 0 && hConnW != nullptr)
     {
-        static_cast<void>(A32::InvokeRegCloseKey(hConnW));
+        CbNt::Testing::ExpectValEq(A32::InvokeRegCloseKey(hConnW), 0ULL, "InvokeRegCloseKey");
     }
 
     // B. Read-only EventLog queries on "Application"
@@ -827,7 +828,7 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
         std::array<std::uint8_t, 4096> evBuf{};
         std::uint32_t bytesRead = 0U;
         std::uint32_t minNeed = 0U;
-        static_cast<void>(A32::InvokeReadEventLogA(hEvA, 0x0001U /*SEQUENTIAL*/ | 0x0008U /*BACKWARDS*/, 0U, evBuf.data(), 4096U, &bytesRead, &minNeed));
+        CbNt::Testing::ExpectBoolTrue(A32::InvokeReadEventLogA(hEvA, 0x0001U /*SEQUENTIAL*/ | 0x0008U /*BACKWARDS*/, 0U, evBuf.data(), 4096U, &bytesRead, &minNeed), "InvokeReadEventLogA");
         EXPECT_NE(A32::InvokeCloseEventLog(hEvA).value_or(0), 0);
     }
     if (HANDLE hEvW = A32::InvokeOpenEventLogW(nullptr, L"Application").value_or(nullptr); hEvW != nullptr)
@@ -835,13 +836,13 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
         std::array<std::uint8_t, 4096> evBuf{};
         std::uint32_t bytesRead = 0U;
         std::uint32_t minNeed = 0U;
-        static_cast<void>(A32::InvokeReadEventLogW(hEvW, 0x0001U | 0x0008U, 0U, evBuf.data(), 4096U, &bytesRead, &minNeed));
+        CbNt::Testing::ExpectBoolTrue(A32::InvokeReadEventLogW(hEvW, 0x0001U | 0x0008U, 0U, evBuf.data(), 4096U, &bytesRead, &minNeed), "InvokeReadEventLogW");
         EXPECT_NE(A32::InvokeCloseEventLog(hEvW).value_or(0), 0);
     }
 
     // C. Read-only Performance Counters v2 (PerfEnumerateCounterSet + PerfOpenQueryHandle + PerfCloseQueryHandle)
     std::uint32_t csCnt = 0U;
-    static_cast<void>(A32::InvokePerfEnumerateCounterSet(nullptr, nullptr, 0U, &csCnt));
+    CbNt::Testing::ExpectWin32Err(A32::InvokePerfEnumerateCounterSet(nullptr, nullptr, 0U, &csCnt), "InvokePerfEnumerateCounterSet");
     EXPECT_GT(csCnt, 0U);
     HANDLE hPerfQ = nullptr;
     ASSERT_EQ(A32::InvokePerfOpenQueryHandle(nullptr, &hPerfQ).value_or(1U), 0U);
@@ -853,22 +854,22 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
     std::uint64_t regHnd = 0ULL;
     ASSERT_EQ(A32::InvokeEventRegister(&etwProv, nullptr, nullptr, &regHnd).value_or(1U), 0U);
     ASSERT_NE(regHnd, 0ULL);
-    static_cast<void>(A32::InvokeEventWriteString(regHnd, 4U /*INFO*/, 0ULL, L"cbnt_etw_probe"));
+    CbNt::Testing::ExpectValEq(A32::InvokeEventWriteString(regHnd, 4U /*INFO*/, 0ULL, L"cbnt_etw_probe"), 0ULL, "InvokeEventWriteString");
     LocalEventDescriptor ed{};
     ed.id = 1U;
     ed.level = 4U;
     std::uint32_t payload = 42U;
     LocalEventDataDescriptor edd{ static_cast<std::uint64_t>(std::bit_cast<std::uintptr_t>(&payload)), sizeof(payload), 0U };
-    static_cast<void>(A32::InvokeEventWriteTransfer(regHnd, &ed, nullptr, nullptr, 1U, &edd));
-    static_cast<void>(A32::InvokeEventWriteEx(regHnd, &ed, 0ULL, 0U, nullptr, nullptr, 1U, &edd));
-    static_cast<void>(A32::InvokeEventSetInformation(regHnd, 0U, nullptr, 0U));
+    CbNt::Testing::ExpectValEq(A32::InvokeEventWriteTransfer(regHnd, &ed, nullptr, nullptr, 1U, &edd), 0ULL, "InvokeEventWriteTransfer");
+    CbNt::Testing::ExpectValEq(A32::InvokeEventWriteEx(regHnd, &ed, 0ULL, 0U, nullptr, nullptr, 1U, &edd), 0ULL, "InvokeEventWriteEx");
+    CbNt::Testing::ExpectValEq(A32::InvokeEventSetInformation(regHnd, 0U, nullptr, 0U), 0ULL, "InvokeEventSetInformation");
     std::uint32_t etwSdSz = 0U;
-    static_cast<void>(A32::InvokeEventAccessQuery(&etwProv, nullptr, &etwSdSz));
+    CbNt::Testing::ExpectWin32Err(A32::InvokeEventAccessQuery(&etwProv, nullptr, &etwSdSz), "InvokeEventAccessQuery");
     EXPECT_EQ(A32::InvokeEventUnregister(regHnd).value_or(1U), 0U);
 
     std::uint32_t logCnt = 0U;
-    static_cast<void>(A32::InvokeQueryAllTracesA(nullptr, 0U, &logCnt));
-    static_cast<void>(A32::InvokeQueryAllTracesW(nullptr, 0U, &logCnt));
+    CbNt::Testing::ExpectWin32Err(A32::InvokeQueryAllTracesA(nullptr, 0U, &logCnt), "InvokeQueryAllTracesA");
+    CbNt::Testing::ExpectWin32Err(A32::InvokeQueryAllTracesW(nullptr, 0U, &logCnt), "InvokeQueryAllTracesW");
 
     // E. AdvApi32 forwarder parity for SCM, Audit, Cred, LSA
     EXPECT_EQ(A32::InvokeLsaNtStatusToWinError(0).value_or(1U), 0U);
@@ -881,9 +882,9 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
     std::uint32_t esNeed = 0U;
     std::uint32_t esRet = 0U;
     std::uint32_t esRes = 0U;
-    static_cast<void>(A32::InvokeEnumServicesStatusA(hScm2, 0x00000030U /*SERVICE_WIN32*/, 3U, nullptr, 0U, &esNeed, &esRet, &esRes));
-    static_cast<void>(A32::InvokeEnumServicesStatusW(hScm2, 0x00000030U, 3U, nullptr, 0U, &esNeed, &esRet, &esRes));
-    static_cast<void>(A32::InvokeEnumServicesStatusExA(hScm2, 0U /*SC_ENUM_PROCESS_INFO*/, 0x00000030U, 3U, nullptr, 0U, &esNeed, &esRet, &esRes, nullptr));
+    CbNt::Testing::ExpectValEq(A32::InvokeEnumServicesStatusA(hScm2, 0x00000030U /*SERVICE_WIN32*/, 3U, nullptr, 0U, &esNeed, &esRet, &esRes), 0ULL, "InvokeEnumServicesStatusA");
+    CbNt::Testing::ExpectValEq(A32::InvokeEnumServicesStatusW(hScm2, 0x00000030U, 3U, nullptr, 0U, &esNeed, &esRet, &esRes), 0ULL, "InvokeEnumServicesStatusW");
+    CbNt::Testing::ExpectValEq(A32::InvokeEnumServicesStatusExA(hScm2, 0U /*SC_ENUM_PROCESS_INFO*/, 0x00000030U, 3U, nullptr, 0U, &esNeed, &esRet, &esRes, nullptr), 0ULL, "InvokeEnumServicesStatusExA");
     std::array<char, 128> dNameA{};
     std::uint32_t dLenA = 128U;
     if (A32::InvokeGetServiceDisplayNameA(hScm2, "EventLog", dNameA.data(), &dLenA).value_or(0) != 0)
@@ -892,5 +893,5 @@ TEST(Func_CapAdvApi32, VolatileRegistryEventLogPerfEtwAndForwarderParity)
         std::uint32_t kLenA = 128U;
         EXPECT_NE(A32::InvokeGetServiceKeyNameA(hScm2, dNameA.data(), kNameA.data(), &kLenA).value_or(0), 0);
     }
-    static_cast<void>(A32::InvokeCloseServiceHandle(hScm2));
+    CbNt::Testing::ExpectBoolTrue(A32::InvokeCloseServiceHandle(hScm2), "InvokeCloseServiceHandle");
 }

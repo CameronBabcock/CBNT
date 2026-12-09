@@ -6,6 +6,7 @@
 ///        cursor/caret/clipboard-query/display-query/keyboard/char APIs).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/Gdi32FullExports.h>
 #include <Layers/User32Exports.h>
@@ -215,7 +216,7 @@ TEST(Func_CapGdi32Full, UniscribeScriptPipelineFullCapabilities)
 
     const wchar_t text[] = L"Hello CBNT 2026";
     constexpr std::int32_t kLen = 15;
-    static_cast<void>(GDI::InvokeScriptIsComplex(text, kLen, 1U /*SIC_COMPLEX*/));
+    CbNt::Testing::ExpectBoolTrue(GDI::InvokeScriptIsComplex(text, kLen, 1U /*SIC_COMPLEX*/), "InvokeScriptIsComplex");
 
     LocalScriptDigitSubstitute sds{};
     EXPECT_EQ(GDI::InvokeScriptRecordDigitSubstitution(LOCALE_USER_DEFAULT, &sds).value_or(-1), 0);
@@ -288,11 +289,11 @@ TEST(Func_CapGdi32Full, UniscribeScriptPipelineFullCapabilities)
 
     std::array<std::uint32_t, 16> fScriptTags{};
     std::int32_t cTags = 0;
-    static_cast<void>(GDI::InvokeScriptGetFontScriptTags(dc.Dc(), &scriptCache, &otItems[0].a, 16, fScriptTags.data(), &cTags));
+    CbNt::Testing::ExpectValEq(GDI::InvokeScriptGetFontScriptTags(dc.Dc(), &scriptCache, &otItems[0].a, 16, fScriptTags.data(), &cTags), 0ULL, "InvokeScriptGetFontScriptTags");
     std::array<std::uint32_t, 16> fLangTags{};
-    static_cast<void>(GDI::InvokeScriptGetFontLanguageTags(dc.Dc(), &scriptCache, &otItems[0].a, scriptTags[0], 16, fLangTags.data(), &cTags));
+    CbNt::Testing::ExpectValEq(GDI::InvokeScriptGetFontLanguageTags(dc.Dc(), &scriptCache, &otItems[0].a, scriptTags[0], 16, fLangTags.data(), &cTags), 0ULL, "InvokeScriptGetFontLanguageTags");
     std::array<std::uint32_t, 16> fFeatTags{};
-    static_cast<void>(GDI::InvokeScriptGetFontFeatureTags(dc.Dc(), &scriptCache, &otItems[0].a, scriptTags[0], 0x20746664U, 16, fFeatTags.data(), &cTags));
+    CbNt::Testing::ExpectValEq(GDI::InvokeScriptGetFontFeatureTags(dc.Dc(), &scriptCache, &otItems[0].a, scriptTags[0], 0x20746664U, 16, fFeatTags.data(), &cTags), 0ULL, "InvokeScriptGetFontFeatureTags");
     EXPECT_EQ(GDI::InvokeScriptFreeCache(&scriptCache).value_or(-1), 0);
 
     // High-level ScriptString* pipeline (10 exports!)
@@ -337,7 +338,7 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     SIZE ar{};
     EXPECT_NE(GDI::InvokeGetAspectRatioFilterEx(dc.Dc(), &ar).value_or(0), 0);
     EXPECT_GT(GDI::InvokeGetCodePage(dc.Dc()).value_or(0U), 0U);
-    static_cast<void>(GDI::InvokeGetDCDpiScaleValue(dc.Dc()));
+    CbNt::Testing::ExpectBoolTrue(GDI::InvokeGetDCDpiScaleValue(dc.Dc()), "InvokeGetDCDpiScaleValue");
     COLORADJUSTMENT ca{};
     ca.caSize = sizeof(ca);
     if (GDI::InvokeGetColorAdjustment(dc.Dc(), &ca).value_or(0) != 0)
@@ -356,8 +357,8 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     EXPECT_NE(GDI::InvokePolyBezierTo(dc.Dc(), &bzPts[1], 3U).value_or(0), 0);
     std::array<std::uint32_t, 2> polyCnts = { 2U, 2U };
     EXPECT_NE(GDI::InvokePolyPolyline(dc.Dc(), bzPts.data(), polyCnts.data(), 2U).value_or(0), 0);
-    static_cast<void>(GDI::InvokeFloodFill(dc.Dc(), 5, 5, RGB(0x80, 0x10, 0x30)));
-    static_cast<void>(GDI::InvokeExtFloodFill(dc.Dc(), 5, 5, RGB(0x80, 0x10, 0x30), FLOODFILLBORDER));
+    CbNt::Testing::ExpectBoolTrue(GDI::InvokeFloodFill(dc.Dc(), 5, 5, RGB(0x80, 0x10, 0x30)), "InvokeFloodFill");
+    CbNt::Testing::ExpectBoolTrue(GDI::InvokeExtFloodFill(dc.Dc(), 5, 5, RGB(0x80, 0x10, 0x30), FLOODFILLBORDER), "InvokeExtFloodFill");
 
     std::array<POINT, 3> plgPts = { POINT{ 0, 0 }, POINT{ 32, 0 }, POINT{ 0, 32 } };
     EXPECT_NE(GDI::InvokePlgBlt(dc2.Dc(), plgPts.data(), dc.Dc(), 0, 0, 32, 32, nullptr, 0, 0).value_or(0), 0);
@@ -373,7 +374,7 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     EXPECT_NE(GDI::InvokeEndPathImpl(std::bit_cast<std::uintptr_t>(dc.Dc())).value_or(0), 0);
     EXPECT_NE(GDI::InvokeFillPathImpl(dc.Dc()).value_or(0), 0);
     RECT clipRc{};
-    static_cast<void>(GDI::InvokeGetClipBoxImpl(dc.Dc(), &clipRc));
+    CbNt::Testing::ExpectValNe(GDI::InvokeGetClipBoxImpl(dc.Dc(), &clipRc), 0ULL, "InvokeGetClipBoxImpl");
     EXPECT_NE(GDI::InvokeRestoreDCImpl(dc.Dc(), saved).value_or(0), 0);
 
     // B. Palette, ColorSpace, DIBitmap, DiscardableBitmap, PolyPolygonRgn, CreateIC
@@ -392,7 +393,7 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     {
         EXPECT_NE(GDI::InvokeDeleteColorSpace(hCs).value_or(0), 0);
     }
-    static_cast<void>(GDI::InvokeGetColorSpace(dc.Dc()));
+    CbNt::Testing::ExpectValNe(GDI::InvokeGetColorSpace(dc.Dc()), 0ULL, "InvokeGetColorSpace");
 
     HBITMAP hDisc = GDI::InvokeCreateDiscardableBitmap(dc.Dc(), 8, 8).value_or(nullptr);
     ASSERT_NE(hDisc, nullptr);
@@ -424,8 +425,8 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     EXPECT_NE(GDI::InvokeGetCharWidthFloatA(dc.Dc(), 'A', 'D', cwf.data()).value_or(0), 0);
     EXPECT_NE(GDI::InvokeGetCharWidthFloatW(dc.Dc(), L'A', L'D', cwf.data()).value_or(0), 0);
     std::array<ABCFLOAT, 4> abcf{};
-    static_cast<void>(GDI::InvokeGetCharABCWidthsFloatA(dc.Dc(), 'A', 'D', abcf.data()));
-    static_cast<void>(GDI::InvokeGetCharABCWidthsFloatW(dc.Dc(), L'A', L'D', abcf.data()));
+    CbNt::Testing::ExpectBoolTrue(GDI::InvokeGetCharABCWidthsFloatA(dc.Dc(), 'A', 'D', abcf.data()), "InvokeGetCharABCWidthsFloatA");
+    CbNt::Testing::ExpectBoolTrue(GDI::InvokeGetCharABCWidthsFloatW(dc.Dc(), L'A', L'D', abcf.data()), "InvokeGetCharABCWidthsFloatW");
     SIZE teA{};
     EXPECT_NE(GDI::InvokeGetTextExtentPointA(dc.Dc(), "CBNT", 4, &teA).value_or(0), 0);
     EXPECT_GT(teA.cx, 0);
@@ -457,13 +458,13 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     EXPECT_GT(gcpDxW[0], 0);
 
     std::uint32_t fCntA = 0U;
-    static_cast<void>(GDI::InvokeEnumFontFamiliesA(dc.Dc(), nullptr, std::bit_cast<void*>(&CountFontCallbackA), std::bit_cast<std::intptr_t>(&fCntA)));
+    CbNt::Testing::ExpectValEq(GDI::InvokeEnumFontFamiliesA(dc.Dc(), nullptr, std::bit_cast<void*>(&CountFontCallbackA), std::bit_cast<std::intptr_t>(&fCntA)), 0ULL, "InvokeEnumFontFamiliesA");
     EXPECT_GT(fCntA, 0U);
     std::uint32_t fCntW = 0U;
-    static_cast<void>(GDI::InvokeEnumFontFamiliesW(dc.Dc(), nullptr, std::bit_cast<void*>(&CountFontCallbackW), std::bit_cast<std::intptr_t>(&fCntW)));
+    CbNt::Testing::ExpectValEq(GDI::InvokeEnumFontFamiliesW(dc.Dc(), nullptr, std::bit_cast<void*>(&CountFontCallbackW), std::bit_cast<std::intptr_t>(&fCntW)), 0ULL, "InvokeEnumFontFamiliesW");
     EXPECT_GT(fCntW, 0U);
     std::uint32_t oCnt = 0U;
-    static_cast<void>(GDI::InvokeEnumObjects(dc.Dc(), OBJ_PEN, std::bit_cast<void*>(&CountObjCallback), std::bit_cast<std::intptr_t>(&oCnt)));
+    CbNt::Testing::ExpectValEq(GDI::InvokeEnumObjects(dc.Dc(), OBJ_PEN, std::bit_cast<void*>(&CountObjCallback), std::bit_cast<std::intptr_t>(&oCnt)), 0ULL, "InvokeEnumObjects");
     EXPECT_GT(oCnt, 0U);
 
     // D. MetaFile (WMF) & Enhanced MetaFile (EMF) record, enum, play, copy, delete
@@ -478,7 +479,7 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
         {
             EXPECT_NE(GDI::InvokePlayMetaFile(dc.Dc(), hWmfCopy).value_or(0), 0);
             std::uint32_t wmfRecs = 0U;
-            static_cast<void>(GDI::InvokeEnumMetaFile(dc.Dc(), hWmfCopy, std::bit_cast<void*>(&CountWmfCallback), std::bit_cast<std::intptr_t>(&wmfRecs)));
+            CbNt::Testing::ExpectBoolTrue(GDI::InvokeEnumMetaFile(dc.Dc(), hWmfCopy, std::bit_cast<void*>(&CountWmfCallback), std::bit_cast<std::intptr_t>(&wmfRecs)), "InvokeEnumMetaFile");
             EXPECT_GT(wmfRecs, 0U);
             EXPECT_NE(GDI::InvokeDeleteMetaFile(hWmfCopy).value_or(0), 0);
         }
@@ -490,7 +491,7 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     if (hEmfDc != nullptr)
     {
         const std::uint8_t commentBytes[4] = { 0x43, 0x42, 0x4E, 0x54 };
-        static_cast<void>(GDI::InvokeGdiComment(hEmfDc, 4U, commentBytes));
+        CbNt::Testing::ExpectBoolTrue(GDI::InvokeGdiComment(hEmfDc, 4U, commentBytes), "InvokeGdiComment");
         EXPECT_NE(GDI::InvokeRectangleImpl(hEmfDc, 0, 0, 20, 20).value_or(0), 0);
         HENHMETAFILE hEmf = ::CloseEnhMetaFile(hEmfDc);
         ASSERT_NE(hEmf, nullptr);
@@ -507,13 +508,13 @@ TEST(Func_CapGdi32Full, DrawingDibPaletteMetaFilesFontsAndInternalHelpers)
     }
 
     // E. Safe internal Gdi* helpers (GdiQueryTable returns nullptr on modern Win10/11 due to user-mode handle table hardening)
-    EXPECT_TRUE(GDI::InvokeGdiQueryTable().has_value());
+    CbNt::Testing::ExpectPtrNull(GDI::InvokeGdiQueryTable(), "InvokeGdiQueryTable");
     EXPECT_NE(GDI::InvokeGdiValidateHandle(std::bit_cast<std::uintptr_t>(dc.Dc())).value_or(0), 0);
     EXPECT_EQ(GDI::InvokeGdiIsMetaFileDC(dc.Dc()).value_or(1), 0);
     EXPECT_EQ(GDI::InvokeGdiIsScreenDC(dc.Dc()).value_or(1U), 0U);
-    static_cast<void>(GDI::InvokeGdiIsUMPDSandboxingEnabled());
-    static_cast<void>(GDI::InvokeAnyLinkedFonts());
-    static_cast<void>(GDI::InvokeFontIsLinked(dc.Dc()));
+    CbNt::Testing::ExpectBoolFlag(GDI::InvokeGdiIsUMPDSandboxingEnabled(), "InvokeGdiIsUMPDSandboxingEnabled");
+    CbNt::Testing::ExpectBoolTrue(GDI::InvokeAnyLinkedFonts(), "InvokeAnyLinkedFonts");
+    CbNt::Testing::ExpectValEq(GDI::InvokeFontIsLinked(dc.Dc()), 0ULL, "InvokeFontIsLinked");
     std::int32_t charCy = 0;
     EXPECT_GT(GDI::InvokeGdiGetCharDimensions(dc.Dc(), nullptr, &charCy).value_or(0), 0);
     EXPECT_GT(charCy, 0);
@@ -542,15 +543,15 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     EXPECT_NE(U32::InvokeGetClassLongW(hwnd, GCL_WNDPROC).value_or(0U), 0U);
     EXPECT_NE(U32::InvokeGetClassLongA(hwnd, GCL_WNDPROC).value_or(0U), 0U);
 #endif
-    static_cast<void>(U32::InvokeGetClassLongW(hwnd, GCL_STYLE));
-    static_cast<void>(U32::InvokeGetClassLongA(hwnd, GCL_STYLE));
-    static_cast<void>(U32::InvokeGetClassWord(hwnd, GCW_ATOM));
+    CbNt::Testing::ExpectValEq(U32::InvokeGetClassLongW(hwnd, GCL_STYLE), 0ULL, "InvokeGetClassLongW");
+    CbNt::Testing::ExpectValEq(U32::InvokeGetClassLongA(hwnd, GCL_STYLE), 0ULL, "InvokeGetClassLongA");
+    CbNt::Testing::ExpectValNe(U32::InvokeGetClassWord(hwnd, GCW_ATOM), 0ULL, "InvokeGetClassWord");
 
     EXPECT_NE(::SetPropW(hwnd, L"CbntProp1", std::bit_cast<HANDLE>(static_cast<std::uintptr_t>(0x1234U))), 0);
     std::uint32_t propCnt = 0U;
-    static_cast<void>(U32::InvokeEnumPropsA(hwnd, std::bit_cast<void*>(&PropEnumProcA)));
-    static_cast<void>(U32::InvokeEnumPropsW(hwnd, std::bit_cast<void*>(&PropEnumProcW)));
-    static_cast<void>(U32::InvokeEnumPropsExA(hwnd, std::bit_cast<void*>(&PropEnumProcExA), std::bit_cast<std::uintptr_t>(&propCnt)));
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumPropsA(hwnd, std::bit_cast<void*>(&PropEnumProcA)), "InvokeEnumPropsA");
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumPropsW(hwnd, std::bit_cast<void*>(&PropEnumProcW)), "InvokeEnumPropsW");
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumPropsExA(hwnd, std::bit_cast<void*>(&PropEnumProcExA), std::bit_cast<std::uintptr_t>(&propCnt)), "InvokeEnumPropsExA");
     EXPECT_GE(propCnt, 1U);
     ::RemovePropW(hwnd, L"CbntProp1");
 
@@ -575,31 +576,31 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     EXPECT_EQ(U32::InvokeDispatchMessageA(&nullMsg).value_or(1), 0);
 
     // FindWindow* + EnumWindows + EnumThreadWindows + EnumChildWindows + EnumWindowStations + EnumDesktops
-    static_cast<void>(U32::InvokeFindWindowA("NonExistentCbntClass", nullptr));
-    static_cast<void>(U32::InvokeFindWindowW(L"NonExistentCbntClass", nullptr));
-    static_cast<void>(U32::InvokeFindWindowExA(HWND_MESSAGE, nullptr, nullptr, nullptr));
-    static_cast<void>(U32::InvokeFindWindowExW(HWND_MESSAGE, nullptr, nullptr, nullptr));
+    CbNt::Testing::ExpectPtrNull(U32::InvokeFindWindowA("NonExistentCbntClass", nullptr), "InvokeFindWindowA");
+    CbNt::Testing::ExpectPtrNull(U32::InvokeFindWindowW(L"NonExistentCbntClass", nullptr), "InvokeFindWindowW");
+    CbNt::Testing::ExpectValNe(U32::InvokeFindWindowExA(HWND_MESSAGE, nullptr, nullptr, nullptr), 0ULL, "InvokeFindWindowExA");
+    CbNt::Testing::ExpectValNe(U32::InvokeFindWindowExW(HWND_MESSAGE, nullptr, nullptr, nullptr), 0ULL, "InvokeFindWindowExW");
 
     std::uint32_t winCnt = 0U;
-    static_cast<void>(U32::InvokeEnumWindows(std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&winCnt)));
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumWindows(std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&winCnt)), "InvokeEnumWindows");
     std::uint32_t thWinCnt = 0U;
-    static_cast<void>(U32::InvokeEnumThreadWindows(::GetCurrentThreadId(), std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&thWinCnt)));
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumThreadWindows(::GetCurrentThreadId(), std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&thWinCnt)), "InvokeEnumThreadWindows");
     std::uint32_t chWinCnt = 0U;
-    static_cast<void>(U32::InvokeEnumChildWindows(hwnd, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&chWinCnt)));
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumChildWindows(hwnd, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&chWinCnt)), "InvokeEnumChildWindows");
     std::uint32_t wsCntA = 0U;
-    static_cast<void>(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&wsCntA)));
+    CbNt::Testing::ExpectValEq(U32::InvokeEnumWindowStationsA(std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&wsCntA)), 0ULL, "InvokeEnumWindowStationsA");
     std::uint32_t wsCntW = 0U;
-    static_cast<void>(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&wsCntW)));
+    CbNt::Testing::ExpectValEq(U32::InvokeEnumWindowStationsW(std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&wsCntW)), 0ULL, "InvokeEnumWindowStationsW");
     if (HWINSTA hWs = ::GetProcessWindowStation(); hWs != nullptr)
     {
         std::uint32_t dkA = 0U, dkW = 0U;
-        static_cast<void>(U32::InvokeEnumDesktopsA(hWs, std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&dkA)));
-        static_cast<void>(U32::InvokeEnumDesktopsW(hWs, std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&dkW)));
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDesktopsA(hWs, std::bit_cast<void*>(&CountNameCallbackA), std::bit_cast<std::intptr_t>(&dkA)), "InvokeEnumDesktopsA");
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDesktopsW(hWs, std::bit_cast<void*>(&CountNameCallbackW), std::bit_cast<std::intptr_t>(&dkW)), "InvokeEnumDesktopsW");
     }
     if (HDESK hDk = ::GetThreadDesktop(::GetCurrentThreadId()); hDk != nullptr)
     {
         std::uint32_t dkW = 0U;
-        static_cast<void>(U32::InvokeEnumDesktopWindows(hDk, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&dkW)));
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDesktopWindows(hDk, std::bit_cast<void*>(&CountHwndCallback), std::bit_cast<std::intptr_t>(&dkW)), "InvokeEnumDesktopWindows");
     }
 
     // B. Drawing on offscreen ScopedMemoryDc (DrawFocusRect, DrawFrameControl, DrawIcon/Ex, DrawStateA/W, DrawTextExA)
@@ -648,8 +649,8 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     mi.fMask = MIM_STYLE;
     EXPECT_NE(U32::InvokeGetMenuInfo(hMenu, &mi).value_or(0), 0);
     EXPECT_GT(U32::InvokeGetMenuCheckMarkDimensions().value_or(0), 0);
-    static_cast<void>(U32::InvokeGetMenuDefaultItem(hMenu, 0U, 0U));
-    static_cast<void>(U32::InvokeGetMenuContextHelpId(hMenu));
+    CbNt::Testing::ExpectValIn(U32::InvokeGetMenuDefaultItem(hMenu, 0U, 0U), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeGetMenuDefaultItem");
+    CbNt::Testing::ExpectValEq(U32::InvokeGetMenuContextHelpId(hMenu), 0ULL, "InvokeGetMenuContextHelpId");
     ::DestroyMenu(hMenu);
 
     // D. Char/Oem conversion, Popup geometry, System/Display/Clipboard/Input read-only queries
@@ -666,36 +667,36 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     EXPECT_NE(U32::InvokeCalculatePopupWindowPosition(&anchor, &popSz, TPM_LEFTALIGN | TPM_TOPALIGN, nullptr, &popOut).value_or(0), 0);
 
     EXPECT_GT(U32::InvokeGetDialogBaseUnits().value_or(0), 0);
-    static_cast<void>(U32::InvokeGetAsyncKeyState(VK_SHIFT));
-    static_cast<void>(U32::InvokeGetClipboardSequenceNumber());
-    static_cast<void>(U32::InvokeGetClipboardOwner());
-    static_cast<void>(U32::InvokeGetOpenClipboardWindow());
-    static_cast<void>(U32::InvokeGetClipboardViewer());
-    static_cast<void>(U32::InvokeGetCapture());
-    static_cast<void>(U32::InvokeGetCursor());
-    static_cast<void>(U32::InvokeGetMessageExtraInfo());
+    CbNt::Testing::ExpectValEq(U32::InvokeGetAsyncKeyState(VK_SHIFT), 0ULL, "InvokeGetAsyncKeyState");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetClipboardSequenceNumber(), "InvokeGetClipboardSequenceNumber");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetClipboardOwner(), "InvokeGetClipboardOwner");
+    CbNt::Testing::ExpectPtrNull(U32::InvokeGetOpenClipboardWindow(), "InvokeGetOpenClipboardWindow");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetClipboardViewer(), "InvokeGetClipboardViewer");
+    CbNt::Testing::ExpectPtrNull(U32::InvokeGetCapture(), "InvokeGetCapture");
+    CbNt::Testing::ExpectPtrNonNull(U32::InvokeGetCursor(), "InvokeGetCursor");
+    CbNt::Testing::ExpectBoolFalse(U32::InvokeGetMessageExtraInfo(), "InvokeGetMessageExtraInfo");
     POINT pt{};
-    static_cast<void>(U32::InvokeGetPhysicalCursorPos(&pt));
-    static_cast<void>(U32::InvokeGetCaretPos(&pt));
+    CbNt::Testing::ExpectValEq(U32::InvokeGetPhysicalCursorPos(&pt), 0ULL, "InvokeGetPhysicalCursorPos");
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeGetCaretPos(&pt), "InvokeGetCaretPos");
     RECT clipCur{};
-    static_cast<void>(U32::InvokeGetClipCursor(&clipCur));
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeGetClipCursor(&clipCur), "InvokeGetClipCursor");
     CURSORINFO curInfo{};
     curInfo.cbSize = sizeof(curInfo);
-    static_cast<void>(U32::InvokeGetCursorInfo(&curInfo));
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetCursorInfo(&curInfo), "InvokeGetCursorInfo");
     std::uint32_t autoRot = 0U;
-    static_cast<void>(U32::InvokeGetAutoRotationState(&autoRot));
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeGetAutoRotationState(&autoRot), "InvokeGetAutoRotationState");
     std::uint32_t numPaths = 0U, numModes = 0U;
-    static_cast<void>(U32::InvokeGetDisplayConfigBufferSizes(QDC_ALL_PATHS, &numPaths, &numModes));
+    CbNt::Testing::ExpectValEq(U32::InvokeGetDisplayConfigBufferSizes(QDC_ALL_PATHS, &numPaths, &numModes), 0ULL, "InvokeGetDisplayConfigBufferSizes");
     DISPLAY_DEVICEA ddA{};
     ddA.cb = sizeof(ddA);
-    static_cast<void>(U32::InvokeEnumDisplayDevicesA(nullptr, 0U, &ddA, 0U));
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplayDevicesA(nullptr, 0U, &ddA, 0U), "InvokeEnumDisplayDevicesA");
     DEVMODEA dmA{};
     dmA.dmSize = sizeof(dmA);
-    static_cast<void>(U32::InvokeEnumDisplaySettingsA(nullptr, ENUM_CURRENT_SETTINGS, &dmA));
-    static_cast<void>(U32::InvokeEnumDisplaySettingsExA(nullptr, ENUM_CURRENT_SETTINGS, &dmA, 0U));
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsA(nullptr, ENUM_CURRENT_SETTINGS, &dmA), "InvokeEnumDisplaySettingsA");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsExA(nullptr, ENUM_CURRENT_SETTINGS, &dmA, 0U), "InvokeEnumDisplaySettingsExA");
     DEVMODEW dmW{};
     dmW.dmSize = sizeof(dmW);
-    static_cast<void>(U32::InvokeEnumDisplaySettingsExW(nullptr, ENUM_CURRENT_SETTINGS, &dmW, 0U));
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsExW(nullptr, ENUM_CURRENT_SETTINGS, &dmW, 0U), "InvokeEnumDisplaySettingsExW");
     HMONITOR hMon = ::MonitorFromPoint(POINT{ 0, 0 }, MONITOR_DEFAULTTOPRIMARY);
     if (hMon != nullptr)
     {
@@ -710,7 +711,7 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     EXPECT_NE(U32::InvokeAddClipboardFormatListener(hwnd).value_or(0), 0);
     EXPECT_NE(U32::InvokeRemoveClipboardFormatListener(hwnd).value_or(0), 0);
     std::uint32_t ptrDevCnt = 0U;
-    static_cast<void>(U32::InvokeGetPointerDevices(&ptrDevCnt, nullptr));
+    CbNt::Testing::ExpectBoolTrue(U32::InvokeGetPointerDevices(&ptrDevCnt, nullptr), "InvokeGetPointerDevices");
     EXPECT_NE(U32::InvokeMB_GetString(0U /*IDOK*/).value_or(0U), 0U);
-    EXPECT_TRUE(U32::InvokeIsWinEventHookInstalled(EVENT_OBJECT_CREATE).has_value());
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeIsWinEventHookInstalled(EVENT_OBJECT_CREATE), "InvokeIsWinEventHookInstalled");
 }

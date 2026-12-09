@@ -7,6 +7,7 @@
 ///        full WinRT HSTRING APIs, and Ro* WinRT runtime & RestrictedErrorInfo APIs.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/ComBaseExports.h>
 #include <Layers/Ole32Exports.h>
@@ -113,7 +114,7 @@ TEST(Func_CapOle32, GuidProgIdMarshalingErrorInfoMonikersStorageAndOleUtils)
     EXPECT_TRUE(ftBack.dwHighDateTime != 0U || ftBack.dwLowDateTime != 0U);
 
     EXPECT_GE(OLE::InvokeCoAddRefServerProcess().value_or(0U), 1U);
-    static_cast<void>(OLE::InvokeCoReleaseServerProcess());
+    CbNt::Testing::ExpectValEq(OLE::InvokeCoReleaseServerProcess(), 0ULL, "InvokeCoReleaseServerProcess");
 
     void* mtaCookie = nullptr;
     ASSERT_EQ(OLE::InvokeCoIncrementMTAUsage(&mtaCookie).value_or(-1), 0);
@@ -139,13 +140,13 @@ TEST(Func_CapOle32, GuidProgIdMarshalingErrorInfoMonikersStorageAndOleUtils)
         ReleaseCom(defCtx);
     }
     std::uint32_t aptId = 0U;
-    static_cast<void>(OLE::InvokeCoGetApartmentID(0, &aptId));
+    CbNt::Testing::ExpectHrErr(OLE::InvokeCoGetApartmentID(0, &aptId), "InvokeCoGetApartmentID");
     GUID procId{};
-    static_cast<void>(OLE::InvokeCoGetProcessIdentifier(&procId));
+    CbNt::Testing::ExpectValEq(OLE::InvokeCoGetProcessIdentifier(&procId), 0ULL, "InvokeCoGetProcessIdentifier");
     std::uint32_t callerTid = 0U;
-    static_cast<void>(OLE::InvokeCoGetCallerTID(&callerTid));
+    CbNt::Testing::ExpectValEq(OLE::InvokeCoGetCallerTID(&callerTid), 0ULL, "InvokeCoGetCallerTID");
     std::int32_t elev = -1;
-    static_cast<void>(OLE::InvokeCoCheckElevationEnabled(&elev));
+    CbNt::Testing::ExpectValEq(OLE::InvokeCoCheckElevationEnabled(&elev), 0ULL, "InvokeCoCheckElevationEnabled");
 
     // B. CLSID/ProgID/IID/String conversions
     GUID clsidXml{};
@@ -160,8 +161,8 @@ TEST(Func_CapOle32, GuidProgIdMarshalingErrorInfoMonikersStorageAndOleUtils)
             static_cast<void>(OLE::InvokeCoTaskMemFree(progBack));
         }
         GUID treatAs{};
-        static_cast<void>(OLE::InvokeCoGetTreatAsClass(&clsidXml, &treatAs));
-        static_cast<void>(OLE::InvokeCoIsOle1Class(&clsidXml));
+        CbNt::Testing::ExpectHrOk(OLE::InvokeCoGetTreatAsClass(&clsidXml, &treatAs), "InvokeCoGetTreatAsClass");
+        CbNt::Testing::ExpectValEq(OLE::InvokeCoIsOle1Class(&clsidXml), 0ULL, "InvokeCoIsOle1Class");
     }
     wchar_t* iidStr = nullptr;
     ASSERT_EQ(OLE::InvokeStringFromIID(&IID_IUnknown, &iidStr).value_or(-1), 0);
@@ -182,7 +183,7 @@ TEST(Func_CapOle32, GuidProgIdMarshalingErrorInfoMonikersStorageAndOleUtils)
     std::array<wchar_t, 64> g2Buf{};
     EXPECT_GT(OLE::InvokeStringFromGUID2(&IID_IUnknown, g2Buf.data(), 64).value_or(0), 30);
     GUID psClsid{};
-    static_cast<void>(OLE::InvokeCoGetPSClsid(&IID_IStream, &psClsid));
+    CbNt::Testing::ExpectValEq(OLE::InvokeCoGetPSClsid(&IID_IStream, &psClsid), 0ULL, "InvokeCoGetPSClsid");
 
     // C. ErrorInfo, CallCancellation, CoWaitForMultipleHandles / Objects, CoFreeUnusedLibraries*
     void* pCreateErr = nullptr;
@@ -201,7 +202,7 @@ TEST(Func_CapOle32, GuidProgIdMarshalingErrorInfoMonikersStorageAndOleUtils)
     ReleaseCom(pCreateErr);
 
     EXPECT_EQ(OLE::InvokeCoEnableCallCancellation(nullptr).value_or(-1), 0);
-    static_cast<void>(OLE::InvokeCoTestCancel());
+    CbNt::Testing::ExpectHrErr(OLE::InvokeCoTestCancel(), "InvokeCoTestCancel");
     EXPECT_EQ(OLE::InvokeCoDisableCallCancellation(nullptr).value_or(-1), 0);
     EXPECT_TRUE(OLE::InvokeCoFreeUnusedLibraries().has_value());
     EXPECT_TRUE(OLE::InvokeCoFreeUnusedLibrariesEx(0U, 0U).has_value());
@@ -256,7 +257,7 @@ TEST(Func_CapOle32, GuidProgIdMarshalingErrorInfoMonikersStorageAndOleUtils)
     }
     EXPECT_EQ(OLE::InvokeCoLockObjectExternal(pStmRaw, 1, 0).value_or(-1), 0);
     EXPECT_EQ(OLE::InvokeCoLockObjectExternal(pStmRaw, 0, 0).value_or(-1), 0);
-    static_cast<void>(OLE::InvokeCoIsHandlerConnected(pStmRaw));
+    CbNt::Testing::ExpectHrOk(OLE::InvokeCoIsHandlerConnected(pStmRaw), "InvokeCoIsHandlerConnected");
     EXPECT_EQ(OLE::InvokeCoDisconnectObject(pStmRaw, 0U).value_or(-1), 0);
 
     // E. Monikers & BindCtx & ROT
@@ -342,9 +343,9 @@ TEST(Func_CapOle32, GuidProgIdMarshalingErrorInfoMonikersStorageAndOleUtils)
     void* pCache = nullptr;
     if (OLE::InvokeCreateDataCache(nullptr, &CLSID_NULL, &IID_IUnknown, &pCache).value_or(-1) == 0 && pCache != nullptr)
     {
-        static_cast<void>(OLE::InvokeOleIsRunning(pCache));
-        static_cast<void>(OLE::InvokeOleRun(pCache));
-        static_cast<void>(OLE::InvokeOleNoteObjectVisible(pCache, 0));
+        CbNt::Testing::ExpectHrOk(OLE::InvokeOleIsRunning(pCache), "InvokeOleIsRunning");
+        CbNt::Testing::ExpectValEq(OLE::InvokeOleRun(pCache), 0ULL, "InvokeOleRun");
+        CbNt::Testing::ExpectValEq(OLE::InvokeOleNoteObjectVisible(pCache, 0), 0ULL, "InvokeOleNoteObjectVisible");
         ReleaseCom(pCache);
     }
     HMENU hMenu = ::CreateMenu();
@@ -446,12 +447,12 @@ TEST(Func_CapComBase, HStringWinRtRuntimeRestrictedErrorAndComBaseParity)
     // B. Ro* Error Origination, Transform, RestrictedErrorInfo, Flags, Clear
     std::uint32_t errFlags = 0U;
     EXPECT_EQ(CB::InvokeRoGetErrorReportingFlags(&errFlags).value_or(-1), 0);
-    static_cast<void>(CB::InvokeRoSetErrorReportingFlags(errFlags));
+    CbNt::Testing::ExpectValEq(CB::InvokeRoSetErrorReportingFlags(errFlags), 0ULL, "InvokeRoSetErrorReportingFlags");
 
     EXPECT_NE(CB::InvokeRoOriginateError(E_INVALIDARG, hsCbnt).value_or(0U), 0U);
     EXPECT_NE(CB::InvokeRoOriginateErrorW(E_FAIL, 4U, L"CBNT").value_or(0), 0);
-    static_cast<void>(CB::InvokeRoTransformError(E_FAIL, static_cast<std::uint32_t>(E_ABORT), hsCbnt));
-    static_cast<void>(CB::InvokeRoCaptureErrorContext(static_cast<std::uint32_t>(E_ABORT)));
+    CbNt::Testing::ExpectBoolTrue(CB::InvokeRoTransformError(E_FAIL, static_cast<std::uint32_t>(E_ABORT), hsCbnt), "InvokeRoTransformError");
+    CbNt::Testing::ExpectValEq(CB::InvokeRoCaptureErrorContext(static_cast<std::uint32_t>(E_ABORT)), 0ULL, "InvokeRoCaptureErrorContext");
     void* pRei = nullptr;
     if (CB::InvokeGetRestrictedErrorInfo(&pRei).value_or(-1) == 0 && pRei != nullptr)
     {
@@ -488,7 +489,7 @@ TEST(Func_CapComBase, HStringWinRtRuntimeRestrictedErrorAndComBaseParity)
     pv.vt = 3U;
     pv.lVal = 77;
     EXPECT_EQ(CB::InvokePropVariantClear(&pv).value_or(-1), 0);
-    EXPECT_TRUE(CB::InvokeIsErrorPropagationEnabled().has_value());
+    CbNt::Testing::ExpectValEq(CB::InvokeIsErrorPropagationEnabled(), 0ULL, "InvokeIsErrorPropagationEnabled");
 
     // Cleanup HSTRINGs & RoUninitialize
     EXPECT_EQ(CB::InvokeWindowsDeleteString(hsRep).value_or(-1), 0);

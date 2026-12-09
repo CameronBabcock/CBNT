@@ -8,6 +8,7 @@
 ///        RpcRt4 (UUID lifecycle, string bindings A/W, binding handles/options/objects, protseq/stats/error queries).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/DnsApiExports.h>
 #include <Layers/RpcRt4Exports.h>
@@ -340,25 +341,25 @@ TEST(Func_NetworkRpc, Ws2_32LoopbackTcpUdpEventsResolutionAndOptions)
     }
 
     std::uint32_t protoBufLen = 0U;
-    static_cast<void>(WS::InvokeWSAEnumProtocolsW(nullptr, nullptr, &protoBufLen));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSAEnumProtocolsW(nullptr, nullptr, &protoBufLen), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSAEnumProtocolsW");
     ASSERT_GT(protoBufLen, 0U);
     std::vector<std::uint8_t> protoBufW(protoBufLen);
     EXPECT_GT(WS::InvokeWSAEnumProtocolsW(nullptr, protoBufW.data(), &protoBufLen).value(), 0);
 
     std::uint32_t protoBufLenA = 0U;
-    static_cast<void>(WS::InvokeWSAEnumProtocolsA(nullptr, nullptr, &protoBufLenA));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSAEnumProtocolsA(nullptr, nullptr, &protoBufLenA), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSAEnumProtocolsA");
     ASSERT_GT(protoBufLenA, 0U);
     std::vector<std::uint8_t> protoBufA(protoBufLenA);
     EXPECT_GT(WS::InvokeWSAEnumProtocolsA(nullptr, protoBufA.data(), &protoBufLenA).value(), 0);
 
     std::uint32_t nspLenW = 0U;
-    static_cast<void>(WS::InvokeWSAEnumNameSpaceProvidersW(&nspLenW, nullptr));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSAEnumNameSpaceProvidersW(&nspLenW, nullptr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSAEnumNameSpaceProvidersW");
     ASSERT_GT(nspLenW, 0U);
     std::vector<std::uint8_t> nspBufW(nspLenW);
     EXPECT_GT(WS::InvokeWSAEnumNameSpaceProvidersW(&nspLenW, nspBufW.data()).value(), 0);
 
     std::uint32_t nspLenA = 0U;
-    static_cast<void>(WS::InvokeWSAEnumNameSpaceProvidersA(&nspLenA, nullptr));
+    CbNt::Testing::ExpectValIn(WS::InvokeWSAEnumNameSpaceProvidersA(&nspLenA, nullptr), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeWSAEnumNameSpaceProvidersA");
     ASSERT_GT(nspLenA, 0U);
     std::vector<std::uint8_t> nspBufA(nspLenA);
     EXPECT_GT(WS::InvokeWSAEnumNameSpaceProvidersA(&nspLenA, nspBufA.data()).value(), 0);
@@ -462,7 +463,7 @@ TEST(Func_NetworkRpc, Ws2_32LoopbackTcpUdpEventsResolutionAndOptions)
         const std::uintptr_t sListen = WS::InvokeWSASocketW(kAfInet, kSockStream, kIpProtoTcp, nullptr, 0U, 0U).value();
         ASSERT_NE(sListen, kInvalidSocket);
         std::int32_t one = 1;
-        static_cast<void>(WS::Invokesetsockopt(sListen, kSolSocket, kSoReuseAddr, std::bit_cast<const char*>(&one), sizeof(one)));
+        CbNt::Testing::ExpectValEq(WS::Invokesetsockopt(sListen, kSolSocket, kSoReuseAddr, std::bit_cast<const char*>(&one), sizeof(one)), 0ULL, "Invokesetsockopt");
         LocalSockAddrIn bindAddr{};
         bindAddr.sinFamily = static_cast<std::uint16_t>(kAfInet);
         bindAddr.sinAddr = loNet;
@@ -601,7 +602,7 @@ TEST(Func_NetworkRpc, DnsApiOfflineValidationRecordsWireFormatAndConfig)
 
     // Read-only local DNS config query (DnsConfigHostName_W = 1)
     std::uint32_t hostCfgBytes = 0U;
-    static_cast<void>(DNS::InvokeDnsQueryConfig(1U, 0U, nullptr, nullptr, nullptr, &hostCfgBytes));
+    CbNt::Testing::ExpectValEq(DNS::InvokeDnsQueryConfig(1U, 0U, nullptr, nullptr, nullptr, &hostCfgBytes), 0ULL, "InvokeDnsQueryConfig");
     if (hostCfgBytes > 0U && hostCfgBytes < 4096U)
     {
         std::vector<std::uint8_t> cfgBuf(hostCfgBytes);
@@ -849,7 +850,7 @@ TEST(Func_NetworkRpc, RpcRt4UuidBindingsProtseqsAndDiagnostics)
     EXPECT_EQ(RPC::InvokeUuidEqual(&u1, &uNil, &st).value(), 0);
     EXPECT_EQ(RPC::InvokeUuidCompare(&u1, &u1, &st).value(), 0);
     EXPECT_NE(RPC::InvokeUuidCompare(&u1, &uNil, &st).value(), 0);
-    static_cast<void>(RPC::InvokeUuidHash(&u1, &st));
+    CbNt::Testing::ExpectValNe(RPC::InvokeUuidHash(&u1, &st), 0ULL, "InvokeUuidHash");
     EXPECT_EQ(st, kRpcSOk);
 
     std::uint8_t* strA = nullptr;
@@ -962,7 +963,7 @@ TEST(Func_NetworkRpc, RpcRt4UuidBindingsProtseqsAndDiagnostics)
     std::array<std::uint16_t, 256U> dceW{};
     EXPECT_EQ(RPC::InvokeDceErrorInqTextA(0, dceA.data()).value(), kRpcSOk);
     EXPECT_EQ(RPC::InvokeDceErrorInqTextW(0, dceW.data()).value(), kRpcSOk);
-    static_cast<void>(RPC::InvokeRpcExceptionFilter(0xC0000005U));
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcExceptionFilter(0xC0000005U), 0ULL, "InvokeRpcExceptionFilter");
     static_cast<void>(RPC::InvokeRpcErrorClearInformation());
     EXPECT_LE(leakGuard.DeltaHandles(), 64);
 }

@@ -7,6 +7,7 @@
 ///        and --child-exec isolated mutators/terminators.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/Kernel32Exports.h>
 #include <TestFixtures.h>
@@ -108,6 +109,7 @@ int ChildK32FailFast()
 
 int ChildK32Mutators()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     std::array<wchar_t, MAX_PATH> tmpW{};
     if (::GetTempPathW(MAX_PATH, tmpW.data()) == 0U) return 10;
     if (K32::InvokeSetCurrentDirectoryW(tmpW.data()).value_or(0) == 0) return 11;
@@ -123,12 +125,12 @@ int ChildK32Mutators()
     const std::uint32_t prevErr = K32::InvokeSetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX).value_or(0U);
     const std::uint32_t curErr = K32::InvokeGetErrorMode().value_or(0U);
     if ((curErr & SEM_FAILCRITICALERRORS) == 0U) return 18;
-    static_cast<void>(K32::InvokeSetErrorMode(prevErr));
+    childVerify.VerifyWin32Err(K32::InvokeSetErrorMode(prevErr), "InvokeSetErrorMode");
 
     HANDLE hJob = K32::InvokeCreateJobObjectW(nullptr, nullptr).value_or(nullptr);
     if (hJob != nullptr)
     {
-        static_cast<void>(K32::InvokeAssignProcessToJobObject(hJob, ::GetCurrentProcess()));
+        childVerify.VerifyBoolTrue(K32::InvokeAssignProcessToJobObject(hJob, ::GetCurrentProcess()), "InvokeAssignProcessToJobObject");
         ::CloseHandle(hJob);
     }
     return 84;
@@ -202,7 +204,7 @@ TEST(Func_CapKernel32, MailslotsNamedPipesAtomsLstrIniLegacyFileIoAndBackup)
                 ::WriteFile(hPa, buf.data(), n, &w, nullptr);
             }
             ::FlushFileBuffers(hPa);
-            static_cast<void>(K32::InvokeDisconnectNamedPipe(hPa));
+            CbNt::Testing::ExpectBoolTrue(K32::InvokeDisconnectNamedPipe(hPa), "InvokeDisconnectNamedPipe");
         }
     });
     char callInA[8] = "CALL_A!";
@@ -230,7 +232,7 @@ TEST(Func_CapKernel32, MailslotsNamedPipesAtomsLstrIniLegacyFileIoAndBackup)
                 ::WriteFile(hPw, buf.data(), n, &w, nullptr);
             }
             ::FlushFileBuffers(hPw);
-            static_cast<void>(K32::InvokeDisconnectNamedPipe(hPw));
+            CbNt::Testing::ExpectBoolTrue(K32::InvokeDisconnectNamedPipe(hPw), "InvokeDisconnectNamedPipe");
         }
     });
     char callInW[8] = "CALL_W!";
@@ -353,7 +355,7 @@ TEST(Func_CapKernel32, MailslotsNamedPipesAtomsLstrIniLegacyFileIoAndBackup)
     void* bkCtx = nullptr;
     EXPECT_NE(K32::InvokeBackupRead(hBkSrc, bkBuf.data(), static_cast<std::uint32_t>(bkBuf.size()), &bkRead, 0, 0, &bkCtx).value_or(0), 0);
     std::uint32_t sLo = 0U, sHi = 0U;
-    static_cast<void>(K32::InvokeBackupSeek(hBkSrc, 0U, 0U, &sLo, &sHi, &bkCtx));
+    CbNt::Testing::ExpectValEq(K32::InvokeBackupSeek(hBkSrc, 0U, 0U, &sLo, &sHi, &bkCtx), 0ULL, "InvokeBackupSeek");
     EXPECT_NE(K32::InvokeBackupRead(hBkSrc, nullptr, 0U, &bkRead, 1 /*bAbort*/, 0, &bkCtx).value_or(0), 0);
     ::CloseHandle(hBkSrc);
 
@@ -363,8 +365,8 @@ TEST(Func_CapKernel32, MailslotsNamedPipesAtomsLstrIniLegacyFileIoAndBackup)
     {
         std::uint32_t bkWr = 0U;
         void* wCtx = nullptr;
-        static_cast<void>(K32::InvokeBackupWrite(hBkDst, bkBuf.data(), bkRead, &bkWr, 0, 0, &wCtx));
-        static_cast<void>(K32::InvokeBackupWrite(hBkDst, nullptr, 0U, &bkWr, 1, 0, &wCtx));
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeBackupWrite(hBkDst, bkBuf.data(), bkRead, &bkWr, 0, 0, &wCtx), "InvokeBackupWrite");
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeBackupWrite(hBkDst, nullptr, 0U, &bkWr, 1, 0, &wCtx), "InvokeBackupWrite");
         ::CloseHandle(hBkDst);
     }
 }
@@ -449,8 +451,8 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
 
     CRITICAL_SECTION cs{};
     ASSERT_NE(K32::InvokeInitializeCriticalSectionAndSpinCount(&cs, 200U).value_or(0), 0);
-    EXPECT_TRUE(K32::InvokeEnterCriticalSection(&cs).has_value());
-    EXPECT_TRUE(K32::InvokeLeaveCriticalSection(&cs).has_value());
+    CbNt::Testing::ExpectVoidAbiCall(K32::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
+    CbNt::Testing::ExpectVoidAbiCall(K32::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
     ::DeleteCriticalSection(&cs);
 
     SYNCHRONIZATION_BARRIER bar{};
@@ -461,10 +463,10 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     SLIST_HEADER sl{};
     EXPECT_TRUE(K32::InvokeInitializeSListHead(&sl).has_value());
     K32SListItem e1{ {}, 1U };
-    static_cast<void>(K32::InvokeInterlockedPushEntrySList(&sl, &e1.entry));
+    CbNt::Testing::ExpectPtrNull(K32::InvokeInterlockedPushEntrySList(&sl, &e1.entry), "InvokeInterlockedPushEntrySList");
     EXPECT_EQ(K32::InvokeQueryDepthSList(&sl).value_or(std::uint16_t{ 0 }), 1U);
     EXPECT_EQ(K32::InvokeInterlockedPopEntrySList(&sl).value_or(nullptr), &e1.entry);
-    static_cast<void>(K32::InvokeInterlockedFlushSList(&sl));
+    CbNt::Testing::ExpectPtrNull(K32::InvokeInterlockedFlushSList(&sl), "InvokeInterlockedFlushSList");
 
     K32FiberCtx fctx{ nullptr, 0U };
     void* mf = K32::InvokeConvertThreadToFiberEx(&fctx, FIBER_FLAG_FLOAT_SWITCH).value_or(nullptr);
@@ -522,7 +524,7 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     HGLOBAL hg2 = K32::InvokeGlobalReAlloc(hg, 32U, GMEM_MOVEABLE).value_or(nullptr);
     ASSERT_NE(hg2, nullptr);
     EXPECT_GE(K32::InvokeGlobalSize(hg2).value_or(0U), 32U);
-    EXPECT_TRUE(K32::InvokeGlobalFlags(hg2).has_value());
+    CbNt::Testing::ExpectValEq(K32::InvokeGlobalFlags(hg2), 0ULL, "InvokeGlobalFlags");
     void* gp = ::GlobalLock(hg2);
     ASSERT_NE(gp, nullptr);
     EXPECT_EQ(K32::InvokeGlobalHandle(gp).value_or(nullptr), hg2);
@@ -534,7 +536,7 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     HLOCAL hl2 = K32::InvokeLocalReAlloc(hl, 32U, LMEM_MOVEABLE).value_or(nullptr);
     ASSERT_NE(hl2, nullptr);
     EXPECT_GE(K32::InvokeLocalSize(hl2).value_or(0U), 32U);
-    EXPECT_TRUE(K32::InvokeLocalFlags(hl2).has_value());
+    CbNt::Testing::ExpectValEq(K32::InvokeLocalFlags(hl2), 0ULL, "InvokeLocalFlags");
     void* lp = ::LocalLock(hl2);
     ASSERT_NE(lp, nullptr);
     EXPECT_EQ(K32::InvokeLocalHandle(lp).value_or(nullptr), hl2);
@@ -544,9 +546,9 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     HANDLE ph = ::HeapCreate(0U, 4096U, 0U);
     ASSERT_NE(ph, nullptr);
     EXPECT_NE(K32::InvokeHeapValidate(ph, 0U, nullptr).value_or(0), 0);
-    EXPECT_TRUE(K32::InvokeHeapCompact(ph, 0U).has_value());
+    CbNt::Testing::ExpectValNe(K32::InvokeHeapCompact(ph, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
     PROCESS_HEAP_ENTRY phe{};
-    static_cast<void>(K32::InvokeHeapWalk(ph, &phe));
+    CbNt::Testing::ExpectBoolFlag(K32::InvokeHeapWalk(ph, &phe), "InvokeHeapWalk");
     EXPECT_NE(K32::InvokeHeapDestroy(ph).value_or(0), 0);
 
     // ActCtx A & W + BoundaryDescriptor A & W + PrivateNamespace A & W
@@ -597,18 +599,18 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
             {
                 if (HANDLE hO = K32::InvokeOpenPrivateNamespaceA(hBdW, nsA.c_str()).value_or(nullptr); hO != nullptr)
                 {
-                    static_cast<void>(K32::InvokeClosePrivateNamespace(hO, 0U));
+                    CbNt::Testing::ExpectBoolFlag(K32::InvokeClosePrivateNamespace(hO, 0U), "InvokeClosePrivateNamespace");
                 }
-                static_cast<void>(K32::InvokeClosePrivateNamespace(hNsA, PRIVATE_NAMESPACE_FLAG_DESTROY));
+                CbNt::Testing::ExpectBoolTrue(K32::InvokeClosePrivateNamespace(hNsA, PRIVATE_NAMESPACE_FLAG_DESTROY), "InvokeClosePrivateNamespace");
             }
             const std::wstring nsW = L"CbntK32NsW_" + std::to_wstring(::GetCurrentProcessId());
             if (HANDLE hNsW = K32::InvokeCreatePrivateNamespaceW(nullptr, hBdW, nsW.c_str()).value_or(nullptr); hNsW != nullptr)
             {
                 if (HANDLE hO = K32::InvokeOpenPrivateNamespaceW(hBdW, nsW.c_str()).value_or(nullptr); hO != nullptr)
                 {
-                    static_cast<void>(K32::InvokeClosePrivateNamespace(hO, 0U));
+                    CbNt::Testing::ExpectBoolFlag(K32::InvokeClosePrivateNamespace(hO, 0U), "InvokeClosePrivateNamespace");
                 }
-                static_cast<void>(K32::InvokeClosePrivateNamespace(hNsW, PRIVATE_NAMESPACE_FLAG_DESTROY));
+                CbNt::Testing::ExpectBoolTrue(K32::InvokeClosePrivateNamespace(hNsW, PRIVATE_NAMESPACE_FLAG_DESTROY), "InvokeClosePrivateNamespace");
             }
         }
         ::FreeSid(wSid);
@@ -643,12 +645,12 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
     GROUP_AFFINITY ga{};
     EXPECT_NE(K32::InvokeGetNumaNodeProcessorMaskEx(0U, &ga).value_or(0), 0);
     std::uint64_t availNode = 0ULL;
-    static_cast<void>(K32::InvokeGetNumaAvailableMemoryNodeEx(0U, &availNode));
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeGetNumaAvailableMemoryNodeEx(0U, &availNode), "InvokeGetNumaAvailableMemoryNodeEx");
     std::uint16_t prox = 0U;
-    static_cast<void>(K32::InvokeGetNumaProximityNodeEx(0U, &prox));
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeGetNumaProximityNodeEx(0U, &prox), "InvokeGetNumaProximityNodeEx");
     EXPECT_GT(K32::InvokeGetEnabledXStateFeatures().value_or(0ULL), 0ULL);
     std::uint32_t cLen = 0U;
-    static_cast<void>(K32::InvokeInitializeContext(nullptr, CONTEXT_ALL, nullptr, &cLen));
+    CbNt::Testing::ExpectValEq(K32::InvokeInitializeContext(nullptr, CONTEXT_ALL, nullptr, &cLen), 0ULL, "InvokeInitializeContext");
     if (cLen > 0U)
     {
         std::vector<std::uint8_t> cb(cLen + 64U);
@@ -656,13 +658,13 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
         if (K32::InvokeInitializeContext(cb.data(), CONTEXT_ALL, &pc, &cLen).value_or(0) != 0 && pc != nullptr)
         {
             std::uint64_t fm = 0ULL;
-            static_cast<void>(K32::InvokeGetXStateFeaturesMask(pc, &fm));
+            CbNt::Testing::ExpectBoolTrue(K32::InvokeGetXStateFeaturesMask(pc, &fm), "InvokeGetXStateFeaturesMask");
             std::uint32_t fl = 0U;
-            static_cast<void>(K32::InvokeLocateXStateFeature(pc, 0U, &fl));
+            CbNt::Testing::ExpectValNe(K32::InvokeLocateXStateFeature(pc, 0U, &fl), 0ULL, "InvokeLocateXStateFeature");
         }
         std::uint32_t cLen2 = static_cast<std::uint32_t>(cb.size());
         PCONTEXT pc2 = nullptr;
-        static_cast<void>(K32::InvokeInitializeContext2(cb.data(), CONTEXT_ALL, &pc2, &cLen2, 0ULL));
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeInitializeContext2(cb.data(), CONTEXT_ALL, &pc2, &cLen2, 0ULL), "InvokeInitializeContext2");
     }
 
     HANDLE hMr = K32::InvokeCreateMemoryResourceNotification(LowMemoryResourceNotification).value_or(nullptr);
@@ -679,7 +681,7 @@ TEST(Func_CapKernel32, SyncFibersTimerQueueJobsMemIsBadActCtxPrivateNsWerAppPoli
         EXPECT_GT(K32::InvokeGetSystemFirmwareTable(0x52534D42U, ids[0], nullptr, 0U).value_or(0U), 0U);
     }
     std::uint64_t physKb = 0ULL;
-    static_cast<void>(K32::InvokeGetPhysicallyInstalledSystemMemory(&physKb));
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeGetPhysicallyInstalledSystemMemory(&physKb), "InvokeGetPhysicallyInstalledSystemMemory");
     std::int32_t dbgP = -1;
     EXPECT_NE(K32::InvokeCheckRemoteDebuggerPresent(::GetCurrentProcess(), &dbgP).value_or(0), 0);
     static_cast<void>(K32::ResolveGetSystemPowerStatus2());
@@ -728,7 +730,7 @@ TEST(Func_CapKernel32, FilesVolumesPathsNlsFormatsTimeAndChildIsolatedMutators)
     WIN32_FIND_STREAM_DATA fsd{};
     if (HANDLE hFs = K32::InvokeFindFirstStreamW(f1W.c_str(), FindStreamInfoStandard, &fsd, 0U).value_or(INVALID_HANDLE_VALUE); hFs != INVALID_HANDLE_VALUE)
     {
-        static_cast<void>(K32::InvokeFindNextStreamW(hFs, &fsd));
+        CbNt::Testing::ExpectValEq(K32::InvokeFindNextStreamW(hFs, &fsd), 0ULL, "InvokeFindNextStreamW");
         ::FindClose(hFs);
     }
     std::uint32_t lnLen = MAX_PATH;
@@ -736,7 +738,7 @@ TEST(Func_CapKernel32, FilesVolumesPathsNlsFormatsTimeAndChildIsolatedMutators)
     if (HANDLE hFn = K32::InvokeFindFirstFileNameW(f1W.c_str(), 0U, &lnLen, lnBuf.data()).value_or(INVALID_HANDLE_VALUE); hFn != INVALID_HANDLE_VALUE)
     {
         lnLen = MAX_PATH;
-        static_cast<void>(K32::InvokeFindNextFileNameW(hFn, &lnLen, lnBuf.data()));
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeFindNextFileNameW(hFn, &lnLen, lnBuf.data()), "InvokeFindNextFileNameW");
         ::FindClose(hFn);
     }
     HANDLE hChA = K32::InvokeFindFirstChangeNotificationA(dirA.c_str(), 0, FILE_NOTIFY_CHANGE_FILE_NAME).value_or(INVALID_HANDLE_VALUE);
@@ -767,13 +769,13 @@ TEST(Func_CapKernel32, FilesVolumesPathsNlsFormatsTimeAndChildIsolatedMutators)
     std::array<char, MAX_PATH> evA{};
     if (HANDLE hFvA = K32::InvokeFindFirstVolumeA(evA.data(), MAX_PATH).value_or(INVALID_HANDLE_VALUE); hFvA != INVALID_HANDLE_VALUE)
     {
-        static_cast<void>(K32::InvokeFindNextVolumeA(hFvA, evA.data(), MAX_PATH));
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeFindNextVolumeA(hFvA, evA.data(), MAX_PATH), "InvokeFindNextVolumeA");
         EXPECT_NE(K32::InvokeFindVolumeClose(hFvA).value_or(0), 0);
     }
     std::array<wchar_t, MAX_PATH> evW{};
     if (HANDLE hFvW = K32::InvokeFindFirstVolumeW(evW.data(), MAX_PATH).value_or(INVALID_HANDLE_VALUE); hFvW != INVALID_HANDLE_VALUE)
     {
-        static_cast<void>(K32::InvokeFindNextVolumeW(hFvW, evW.data(), MAX_PATH));
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeFindNextVolumeW(hFvW, evW.data(), MAX_PATH), "InvokeFindNextVolumeW");
         EXPECT_NE(K32::InvokeFindVolumeClose(hFvW).value_or(0), 0);
     }
 
@@ -840,30 +842,30 @@ TEST(Func_CapKernel32, FilesVolumesPathsNlsFormatsTimeAndChildIsolatedMutators)
     EXPECT_GT(K32::InvokeGetDurationFormatEx(L"en-US", 0U, nullptr, 36000000000ULL, L"hh:mm:ss", pBufW.data(), MAX_PATH).value_or(0), 0);
 
     std::uint32_t exCnt = 0U;
-    static_cast<void>(K32::InvokeEnumSystemLocalesA(std::bit_cast<void*>(&K32EnumStopA), LCID_INSTALLED));
-    static_cast<void>(K32::InvokeEnumSystemLocalesW(std::bit_cast<void*>(&K32EnumStopW), LCID_INSTALLED));
-    static_cast<void>(K32::InvokeEnumSystemLocalesEx(std::bit_cast<void*>(&K32EnumExStopW), LOCALE_ALL, std::bit_cast<std::intptr_t>(&exCnt), nullptr));
-    static_cast<void>(K32::InvokeEnumSystemCodePagesA(std::bit_cast<void*>(&K32EnumStopA), CP_INSTALLED));
-    static_cast<void>(K32::InvokeEnumSystemCodePagesW(std::bit_cast<void*>(&K32EnumStopW), CP_INSTALLED));
-    static_cast<void>(K32::InvokeEnumSystemLanguageGroupsA(std::bit_cast<void*>(&K32EnumLangGrpA), LGRPID_INSTALLED, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(K32::InvokeEnumSystemLanguageGroupsW(std::bit_cast<void*>(&K32EnumLangGrpW), LGRPID_INSTALLED, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(K32::InvokeEnumUILanguagesA(std::bit_cast<void*>(&K32EnumUiLangA), 0U, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(K32::InvokeEnumUILanguagesW(std::bit_cast<void*>(&K32EnumUiLangW), 0U, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(K32::InvokeEnumDateFormatsA(std::bit_cast<void*>(&K32EnumStopA), LOCALE_USER_DEFAULT, DATE_SHORTDATE));
-    static_cast<void>(K32::InvokeEnumDateFormatsW(std::bit_cast<void*>(&K32EnumStopW), LOCALE_USER_DEFAULT, DATE_SHORTDATE));
-    static_cast<void>(K32::InvokeEnumDateFormatsExA(std::bit_cast<void*>(&K32EnumDateExA), LOCALE_USER_DEFAULT, DATE_SHORTDATE));
-    static_cast<void>(K32::InvokeEnumDateFormatsExW(std::bit_cast<void*>(&K32EnumDateExW), LOCALE_USER_DEFAULT, DATE_SHORTDATE));
-    static_cast<void>(K32::InvokeEnumDateFormatsExEx(std::bit_cast<void*>(&K32EnumDateExExW), L"en-US", DATE_SHORTDATE, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(K32::InvokeEnumTimeFormatsA(std::bit_cast<void*>(&K32EnumStopA), LOCALE_USER_DEFAULT, 0U));
-    static_cast<void>(K32::InvokeEnumTimeFormatsW(std::bit_cast<void*>(&K32EnumStopW), LOCALE_USER_DEFAULT, 0U));
-    static_cast<void>(K32::InvokeEnumTimeFormatsEx(std::bit_cast<void*>(&K32EnumTimeExW), L"en-US", 0U, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(K32::InvokeEnumCalendarInfoA(std::bit_cast<void*>(&K32EnumStopA), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME));
-    static_cast<void>(K32::InvokeEnumCalendarInfoW(std::bit_cast<void*>(&K32EnumStopW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME));
-    static_cast<void>(K32::InvokeEnumCalendarInfoExA(std::bit_cast<void*>(&K32EnumCalExA), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME));
-    static_cast<void>(K32::InvokeEnumCalendarInfoExW(std::bit_cast<void*>(&K32EnumCalExW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME));
-    static_cast<void>(K32::InvokeEnumCalendarInfoExEx(std::bit_cast<void*>(&K32EnumCalExExW), L"en-US", ENUM_ALL_CALENDARS, nullptr, CAL_SCALNAME, std::bit_cast<std::intptr_t>(&exCnt)));
-    static_cast<void>(K32::InvokeEnumSystemGeoID(GEOCLASS_NATION, 0, std::bit_cast<void*>(&K32EnumGeoId)));
-    static_cast<void>(K32::InvokeEnumSystemGeoNames(GEOCLASS_NATION, std::bit_cast<void*>(&K32EnumGeoName), std::bit_cast<std::intptr_t>(&exCnt)));
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemLocalesA(std::bit_cast<void*>(&K32EnumStopA), LCID_INSTALLED), "InvokeEnumSystemLocalesA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemLocalesW(std::bit_cast<void*>(&K32EnumStopW), LCID_INSTALLED), "InvokeEnumSystemLocalesW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemLocalesEx(std::bit_cast<void*>(&K32EnumExStopW), LOCALE_ALL, std::bit_cast<std::intptr_t>(&exCnt), nullptr), "InvokeEnumSystemLocalesEx");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemCodePagesA(std::bit_cast<void*>(&K32EnumStopA), CP_INSTALLED), "InvokeEnumSystemCodePagesA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemCodePagesW(std::bit_cast<void*>(&K32EnumStopW), CP_INSTALLED), "InvokeEnumSystemCodePagesW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemLanguageGroupsA(std::bit_cast<void*>(&K32EnumLangGrpA), LGRPID_INSTALLED, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumSystemLanguageGroupsA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemLanguageGroupsW(std::bit_cast<void*>(&K32EnumLangGrpW), LGRPID_INSTALLED, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumSystemLanguageGroupsW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumUILanguagesA(std::bit_cast<void*>(&K32EnumUiLangA), 0U, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumUILanguagesA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumUILanguagesW(std::bit_cast<void*>(&K32EnumUiLangW), 0U, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumUILanguagesW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumDateFormatsA(std::bit_cast<void*>(&K32EnumStopA), LOCALE_USER_DEFAULT, DATE_SHORTDATE), "InvokeEnumDateFormatsA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumDateFormatsW(std::bit_cast<void*>(&K32EnumStopW), LOCALE_USER_DEFAULT, DATE_SHORTDATE), "InvokeEnumDateFormatsW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumDateFormatsExA(std::bit_cast<void*>(&K32EnumDateExA), LOCALE_USER_DEFAULT, DATE_SHORTDATE), "InvokeEnumDateFormatsExA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumDateFormatsExW(std::bit_cast<void*>(&K32EnumDateExW), LOCALE_USER_DEFAULT, DATE_SHORTDATE), "InvokeEnumDateFormatsExW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumDateFormatsExEx(std::bit_cast<void*>(&K32EnumDateExExW), L"en-US", DATE_SHORTDATE, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumDateFormatsExEx");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumTimeFormatsA(std::bit_cast<void*>(&K32EnumStopA), LOCALE_USER_DEFAULT, 0U), "InvokeEnumTimeFormatsA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumTimeFormatsW(std::bit_cast<void*>(&K32EnumStopW), LOCALE_USER_DEFAULT, 0U), "InvokeEnumTimeFormatsW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumTimeFormatsEx(std::bit_cast<void*>(&K32EnumTimeExW), L"en-US", 0U, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumTimeFormatsEx");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumCalendarInfoA(std::bit_cast<void*>(&K32EnumStopA), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME), "InvokeEnumCalendarInfoA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumCalendarInfoW(std::bit_cast<void*>(&K32EnumStopW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME), "InvokeEnumCalendarInfoW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumCalendarInfoExA(std::bit_cast<void*>(&K32EnumCalExA), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME), "InvokeEnumCalendarInfoExA");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumCalendarInfoExW(std::bit_cast<void*>(&K32EnumCalExW), LOCALE_USER_DEFAULT, ENUM_ALL_CALENDARS, CAL_SCALNAME), "InvokeEnumCalendarInfoExW");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumCalendarInfoExEx(std::bit_cast<void*>(&K32EnumCalExExW), L"en-US", ENUM_ALL_CALENDARS, nullptr, CAL_SCALNAME, std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumCalendarInfoExEx");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemGeoID(GEOCLASS_NATION, 0, std::bit_cast<void*>(&K32EnumGeoId)), "InvokeEnumSystemGeoID");
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeEnumSystemGeoNames(GEOCLASS_NATION, std::bit_cast<void*>(&K32EnumGeoName), std::bit_cast<std::intptr_t>(&exCnt)), "InvokeEnumSystemGeoNames");
     EXPECT_GT(exCnt, 0U);
 
     OSVERSIONINFOEXA viA{};
@@ -890,7 +892,7 @@ TEST(Func_CapKernel32, FilesVolumesPathsNlsFormatsTimeAndChildIsolatedMutators)
     EXPECT_NE(K32::InvokeTzSpecificLocalTimeToSystemTime(nullptr, &stLoc, &stUtc).value_or(0), 0);
 
     // Additional pure local Kernel32 queries (ProcessorFeature, IsWow64Process2, timeGetTime/Period, uaw_wcs*)
-    EXPECT_TRUE(K32::InvokeIsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE).has_value());
+    CbNt::Testing::ExpectBoolTrue(K32::InvokeIsProcessorFeaturePresent(PF_XMMI64_INSTRUCTIONS_AVAILABLE), "InvokeIsProcessorFeaturePresent");
     std::uint16_t procMach = 0U, natMach = 0U;
     EXPECT_NE(K32::InvokeIsWow64Process2(::GetCurrentProcess(), &procMach, &natMach).value_or(0), 0);
     EXPECT_NE(natMach, 0U);

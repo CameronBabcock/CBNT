@@ -10,6 +10,7 @@
 ///        modal dialogs, RunDLL entrypoints, and shell/registry/icon-cache boundaries.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/ComBaseExports.h>
 #include <Layers/Ole32Exports.h>
@@ -107,6 +108,7 @@ constexpr GUID kShBogusClsid{ 0x53321122U, 0x3344U, 0x5566U, { 0x77U, 0x88U, 0x9
 // ============================================================================
 int ChildWave3Shell32Isolated()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
 
     std::atomic<int> stage{ 0 };
@@ -202,12 +204,12 @@ int ChildWave3Shell32Isolated()
     {
 
         stage.store(10, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA", "Cbnt", MB_OK));
-        static_cast<void>(SH32::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW", L"Cbnt", MB_OK));
-        static_cast<void>(SH32::InvokeOrdinal_2000(msgWin.Get(), L"CbntTH", L"Cbnt", MB_OK));
+        childVerify.VerifyValIn(SH32::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA", "Cbnt", MB_OK), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxA");
+        childVerify.VerifyValIn(SH32::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW", L"Cbnt", MB_OK), { 0ULL, 1ULL, 2ULL, 3ULL, 4ULL, 5ULL, 6ULL, 7ULL, 8ULL, 10ULL, 11ULL, 32000ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeShellMessageBoxW");
+        childVerify.VerifyEq(SH32::InvokeOrdinal_2000(msgWin.Get(), L"CbntTH", L"Cbnt", MB_OK), 0ULL, "InvokeOrdinal_2000");
         static_cast<void>(SH32::InvokeSHExecuteErrorMessageBox(0, msgWin.Get(), ERROR_FILE_NOT_FOUND, nullptr, nullptr));
-        static_cast<void>(SH32::InvokeShellAboutA(msgWin.Get(), "CbntA", "Test", nullptr));
-        static_cast<void>(SH32::InvokeShellAboutW(msgWin.Get(), L"CbntW", L"Test", nullptr));
+        childVerify.VerifyEq(SH32::InvokeShellAboutA(msgWin.Get(), "CbntA", "Test", nullptr), 0ULL, "InvokeShellAboutA");
+        childVerify.VerifyEq(SH32::InvokeShellAboutW(msgWin.Get(), L"CbntW", L"Test", nullptr), 0ULL, "InvokeShellAboutW");
 
         stage.store(20, std::memory_order_relaxed);
         // Real BROWSEINFOA/W with auto-close BFFCALLBACK + ScopedAutoCloseModalHook!
@@ -243,10 +245,10 @@ int ChildWave3Shell32Isolated()
         if (void* p = SH32::InvokeSHBrowseForFolderW(&biW).value_or(nullptr); p != nullptr) static_cast<void>(SH32::InvokeSHFree(p));
         stage.store(30, std::memory_order_relaxed);
         std::int32_t iconIdx = 0;
-        static_cast<void>(SH32::InvokePickIconDlg(msgWin.Get(), nullptr, 0U, &iconIdx));
-        static_cast<void>(SH32::InvokeGetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr));
-        static_cast<void>(SH32::InvokeSHELL32_GetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr));
-        static_cast<void>(SH32::InvokeOrdinal_782(msgWin.Get(), dispW.data(), MAX_PATH, L"", nullptr, nullptr, nullptr, 0));
+        childVerify.VerifyEq(SH32::InvokePickIconDlg(msgWin.Get(), nullptr, 0U, &iconIdx), 0ULL, "InvokePickIconDlg");
+        childVerify.VerifyEq(SH32::InvokeGetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr), 0ULL, "InvokeGetFileNameFromBrowse");
+        childVerify.VerifyEq(SH32::InvokeSHELL32_GetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr), 0ULL, "InvokeSHELL32_GetFileNameFromBrowse");
+        childVerify.VerifyHrErr(SH32::InvokeOrdinal_782(msgWin.Get(), dispW.data(), MAX_PATH, L"", nullptr, nullptr, nullptr, 0), "InvokeOrdinal_782");
         stage.store(40, std::memory_order_relaxed);
         struct LocalOpenAsInfo
         {
@@ -254,32 +256,32 @@ int ChildWave3Shell32Isolated()
             const wchar_t* pcszClass;
             std::uint32_t oaifInFlags;
         } emptyOpenAs{ nullptr, nullptr, 0U };
-        static_cast<void>(SH32::InvokeSHOpenWithDialog(msgWin.Get(), &emptyOpenAs));
-        static_cast<void>(SH32::InvokeSHELL32_SHOpenWithDialog(msgWin.Get(), &emptyOpenAs));
+        childVerify.VerifyEq(SH32::InvokeSHOpenWithDialog(msgWin.Get(), &emptyOpenAs), 0ULL, "InvokeSHOpenWithDialog");
+        childVerify.VerifyEq(SH32::InvokeSHELL32_SHOpenWithDialog(msgWin.Get(), &emptyOpenAs), 0ULL, "InvokeSHELL32_SHOpenWithDialog");
 #if defined(_M_X64)
-        static_cast<void>(SH32::InvokeSHShowManageLibraryUI(&childFailObj.pVtbl, msgWin.Get(), L"Cbnt", L"Cbnt", 0U));
-        static_cast<void>(SH32::InvokeSHMultiFileProperties(&childFailObj.pVtbl, 0U));
+        childVerify.VerifyHrErr(SH32::InvokeSHShowManageLibraryUI(&childFailObj.pVtbl, msgWin.Get(), L"Cbnt", L"Cbnt", 0U), "InvokeSHShowManageLibraryUI");
+        childVerify.VerifyHrErr(SH32::InvokeSHMultiFileProperties(&childFailObj.pVtbl, 0U), "InvokeSHMultiFileProperties");
 #endif
-        static_cast<void>(SH32::InvokeSHObjectProperties(msgWin.Get(), 0xFFFFFFFFU, L"Z:\\cbnt_none", nullptr));
+        childVerify.VerifyEq(SH32::InvokeSHObjectProperties(msgWin.Get(), 0xFFFFFFFFU, L"Z:\\cbnt_none", nullptr), 0ULL, "InvokeSHObjectProperties");
 #if defined(_M_X64)
-        static_cast<void>(SH32::InvokeSHOpenPropSheetW(L"Cbnt", nullptr, 0U, &kShBogusClsid, &childFailObj.pVtbl, nullptr, nullptr));
-        static_cast<void>(SH32::InvokeSHELL32_SHLaunchPropSheet(&childFailObj.pVtbl, nullptr, nullptr));
-        static_cast<void>(SH32::InvokeSHELL32_HandleUnrecognizedFileSystem(msgWin.Get(), &childFailObj.pVtbl, 0, &childMountObj.pVtbl));
+        childVerify.VerifyEq(SH32::InvokeSHOpenPropSheetW(L"Cbnt", nullptr, 0U, &kShBogusClsid, &childFailObj.pVtbl, nullptr, nullptr), 0ULL, "InvokeSHOpenPropSheetW");
+        childVerify.VerifyHrErr(SH32::InvokeSHELL32_SHLaunchPropSheet(&childFailObj.pVtbl, nullptr, nullptr), "InvokeSHELL32_SHLaunchPropSheet");
+        childVerify.VerifyHrErr(SH32::InvokeSHELL32_HandleUnrecognizedFileSystem(msgWin.Get(), &childFailObj.pVtbl, 0, &childMountObj.pVtbl), "InvokeSHELL32_HandleUnrecognizedFileSystem");
 #endif
         stage.store(50, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeOrdinal_12(msgWin.Get(), "", 0U));    // SHStartNetConnectionDialogA
-        static_cast<void>(SH32::InvokeOrdinal_160(msgWin.Get(), 0U, 0));    // SHNetConnectionDialog
-        static_cast<void>(SH32::InvokeOrdinal_215(msgWin.Get(), L"", 0U));  // SHStartNetConnectionDialogW
-        static_cast<void>(SH32::InvokeOrdinal_271(msgWin.Get(), 0U));       // SHStartNetDisconnectionDialog
-        static_cast<void>(SH32::InvokeSHStartNetConnectionDialogW(msgWin.Get(), L"", 0U));
-        static_cast<void>(SH32::InvokeSHELL32_SHStartNetConnectionDialogW(msgWin.Get(), L"", 0U));
+        childVerify.VerifyEq(SH32::InvokeOrdinal_12(msgWin.Get(), "", 0U), 0ULL, "InvokeOrdinal_12");    // SHStartNetConnectionDialogA
+        childVerify.VerifyNe(SH32::InvokeOrdinal_160(msgWin.Get(), 0U, 0), 0ULL, "InvokeOrdinal_160");    // SHNetConnectionDialog
+        childVerify.VerifyEq(SH32::InvokeOrdinal_215(msgWin.Get(), L"", 0U), 0ULL, "InvokeOrdinal_215");  // SHStartNetConnectionDialogW
+        childVerify.VerifyEq(SH32::InvokeOrdinal_271(msgWin.Get(), 0U), 0ULL, "InvokeOrdinal_271");       // SHStartNetDisconnectionDialog
+        childVerify.VerifyEq(SH32::InvokeSHStartNetConnectionDialogW(msgWin.Get(), L"", 0U), 0ULL, "InvokeSHStartNetConnectionDialogW");
+        childVerify.VerifyEq(SH32::InvokeSHELL32_SHStartNetConnectionDialogW(msgWin.Get(), L"", 0U), 0ULL, "InvokeSHELL32_SHStartNetConnectionDialogW");
         stage.store(60, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeOrdinal_61(msgWin.Get(), 0U, 0U, 0U, 0U, 0)); // RunFileDlg
+        childVerify.VerifyEq(SH32::InvokeOrdinal_61(msgWin.Get(), 0U, 0U, 0U, 0U, 0), 0ULL, "InvokeOrdinal_61"); // RunFileDlg
         std::array<std::uintptr_t, 16> confirmOp{};
         std::uint32_t confirmOut = 0U;
-        static_cast<void>(SH32::InvokeOrdinal_760(std::bit_cast<std::uintptr_t>(confirmOp.data()), std::bit_cast<std::uintptr_t>(&confirmOut), 0U)); // SHConfirmOperation
+        childVerify.VerifyHrErr(SH32::InvokeOrdinal_760(std::bit_cast<std::uintptr_t>(confirmOp.data()), std::bit_cast<std::uintptr_t>(&confirmOut), 0U), "InvokeOrdinal_760"); // SHConfirmOperation
 #if defined(_M_X64)
-        static_cast<void>(SH32::InvokeOrdinal_945(&childFailObj.pVtbl, msgWin.Get())); // ReportNavigationRestriction
+        childVerify.VerifyHrErr(SH32::InvokeOrdinal_945(&childFailObj.pVtbl, msgWin.Get()), "InvokeOrdinal_945"); // ReportNavigationRestriction
 #endif
 
         stage.store(70, std::memory_order_relaxed);
@@ -292,8 +294,8 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeControl_RunDLL(msgWin.Get(), nullptr, "Z:\\cbnt_none_999.cpl", SW_HIDE));
         static_cast<void>(SH32::InvokeControl_RunDLLA(msgWin.Get(), nullptr, "Z:\\cbnt_none_999.cpl", SW_HIDE));
         static_cast<void>(SH32::InvokeControl_RunDLLW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
-        static_cast<void>(SH32::InvokeControl_RunDLLAsUserW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
-        static_cast<void>(SH32::InvokeOrdinal_44(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
+        childVerify.VerifyEq(SH32::InvokeControl_RunDLLAsUserW(msgWin.Get(), nullptr, badCplU16, SW_HIDE), 0ULL, "InvokeControl_RunDLLAsUserW");
+        childVerify.VerifyEq(SH32::InvokeOrdinal_44(msgWin.Get(), nullptr, badCplU16, SW_HIDE), 0ULL, "InvokeOrdinal_44");
         stage.store(72, std::memory_order_relaxed);
         // OpenAs_RunDLLW calls SHCoInitialize (which falls back to MTA) -> _OpenWithDialogImmersive ->
         // SHExtCoCreateLocalServerFromRegKey (SHRegGetUSValueW -> SHExtCoCreateInstance(CLSCTX_LOCAL_SERVER))
@@ -329,7 +331,7 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokePrintersGetCommand_RunDLLA(nullptr, nullptr, "", 0));
         static_cast<void>(SH32::InvokePrintersGetCommand_RunDLLW(nullptr, nullptr, emptyU16, 0));
         stage.store(76, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeRunAsNewUser_RunDLLW(0U, 0U, L"", 0));
+        childVerify.VerifyHrErr(SH32::InvokeRunAsNewUser_RunDLLW(0U, 0U, L"", 0), "InvokeRunAsNewUser_RunDLLW");
         static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLL(nullptr, nullptr, "", 0));
         static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLLA(nullptr, nullptr, "", 0));
         static_cast<void>(SH32::InvokeSHHelpShortcuts_RunDLLW(nullptr, nullptr, emptyU16, 0));
@@ -340,35 +342,35 @@ int ChildWave3Shell32Isolated()
 
         stage.store(80, std::memory_order_relaxed);
         std::array<std::uint8_t, 128> zeroStruct{};
-        static_cast<void>(SH32::InvokeShellExecuteA(msgWin.Get(), "open", "Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE));
-        static_cast<void>(SH32::InvokeShellExecuteW(msgWin.Get(), L"open", L"Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE));
-        static_cast<void>(SH32::InvokeShellExecuteEx(zeroStruct.data()));
-        static_cast<void>(SH32::InvokeShellExecuteExA(zeroStruct.data()));
-        static_cast<void>(SH32::InvokeShellExecuteExW(zeroStruct.data()));
+        childVerify.VerifyNe(SH32::InvokeShellExecuteA(msgWin.Get(), "open", "Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE), 0ULL, "InvokeShellExecuteA");
+        childVerify.VerifyNe(SH32::InvokeShellExecuteW(msgWin.Get(), L"open", L"Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE), 0ULL, "InvokeShellExecuteW");
+        childVerify.VerifyEq(SH32::InvokeShellExecuteEx(zeroStruct.data()), 0ULL, "InvokeShellExecuteEx");
+        childVerify.VerifyEq(SH32::InvokeShellExecuteExA(zeroStruct.data()), 0ULL, "InvokeShellExecuteExA");
+        childVerify.VerifyEq(SH32::InvokeShellExecuteExW(zeroStruct.data()), 0ULL, "InvokeShellExecuteExW");
         void* realExecOut = nullptr;
-        static_cast<void>(SH32::InvokeRealShellExecuteA(nullptr, nullptr, "Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut));
-        static_cast<void>(SH32::InvokeRealShellExecuteExA(nullptr, nullptr, "Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut, 0U));
-        static_cast<void>(SH32::InvokeRealShellExecuteW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut));
-        static_cast<void>(SH32::InvokeRealShellExecuteExW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut, 0U));
-        static_cast<void>(SH32::InvokeWOWShellExecute(msgWin.Get(), "open", "Z:\\cbnt_none.exe", nullptr, nullptr, SW_HIDE, nullptr));
-        static_cast<void>(SH32::InvokeSHCreateProcessAsUserW(zeroStruct.data()));
-        static_cast<void>(SH32::InvokeSHFileOperation(zeroStruct.data()));
-        static_cast<void>(SH32::InvokeSHFileOperationA(zeroStruct.data()));
-        static_cast<void>(SH32::InvokeSHFileOperationW(zeroStruct.data()));
+        childVerify.VerifyNe(SH32::InvokeRealShellExecuteA(nullptr, nullptr, "Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut), 0ULL, "InvokeRealShellExecuteA");
+        childVerify.VerifyNe(SH32::InvokeRealShellExecuteExA(nullptr, nullptr, "Z:\\cbnt_none.exe", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut, 0U), 0ULL, "InvokeRealShellExecuteExA");
+        childVerify.VerifyNe(SH32::InvokeRealShellExecuteW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut), 0ULL, "InvokeRealShellExecuteW");
+        childVerify.VerifyNe(SH32::InvokeRealShellExecuteExW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &realExecOut, 0U), 0ULL, "InvokeRealShellExecuteExW");
+        childVerify.VerifyNe(SH32::InvokeWOWShellExecute(msgWin.Get(), "open", "Z:\\cbnt_none.exe", nullptr, nullptr, SW_HIDE, nullptr), 0ULL, "InvokeWOWShellExecute");
+        childVerify.VerifyEq(SH32::InvokeSHCreateProcessAsUserW(zeroStruct.data()), 0ULL, "InvokeSHCreateProcessAsUserW");
+        childVerify.VerifyNe(SH32::InvokeSHFileOperation(zeroStruct.data()), 0ULL, "InvokeSHFileOperation");
+        childVerify.VerifyNe(SH32::InvokeSHFileOperationA(zeroStruct.data()), 0ULL, "InvokeSHFileOperationA");
+        childVerify.VerifyNe(SH32::InvokeSHFileOperationW(zeroStruct.data()), 0ULL, "InvokeSHFileOperationW");
         stage.store(81, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeSHFindFiles(nullptr, nullptr));
-        static_cast<void>(SH32::InvokeOrdinal_91(nullptr, nullptr)); // SHFindComputer
-        static_cast<void>(SH32::InvokeSHInvokePrinterCommandA(msgWin.Get(), 0xFFFFU, "Z:\\cbnt_none", nullptr, 0));
-        static_cast<void>(SH32::InvokeSHInvokePrinterCommandW(msgWin.Get(), 0xFFFFU, L"Z:\\cbnt_none", nullptr, 0));
+        childVerify.VerifyHrOk(SH32::InvokeSHFindFiles(nullptr, nullptr), "InvokeSHFindFiles");
+        childVerify.VerifyBoolTrue(SH32::InvokeOrdinal_91(nullptr, nullptr), "InvokeOrdinal_91"); // SHFindComputer
+        childVerify.VerifyHrOk(SH32::InvokeSHInvokePrinterCommandA(msgWin.Get(), 0xFFFFU, "Z:\\cbnt_none", nullptr, 0), "InvokeSHInvokePrinterCommandA");
+        childVerify.VerifyHrOk(SH32::InvokeSHInvokePrinterCommandW(msgWin.Get(), 0xFFFFU, L"Z:\\cbnt_none", nullptr, 0), "InvokeSHInvokePrinterCommandW");
         stage.store(82, std::memory_order_relaxed);
         // SHOpenFolderAndSelectItems, SHOpenOrGetFolderView, Ordinal_944 (SHOpenOrGetWebBrowserApp),
         // and Ordinal_886 (SHLaunchSearch) execute in dedicated --child-exec=wave3_shell32_nocom
         // where no thread has ever initialized COM or an implicit MTA, guaranteeing immediate
         // CO_E_NOTINITIALIZED / E_INVALIDARG return without activating out-of-proc explorer.exe.
         stage.store(83, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/)); // ShellExecCmdLine
+        childVerify.VerifyHrErr(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/), "InvokeOrdinal_265"); // ShellExecCmdLine
         std::uint16_t emptyExecPidl = 0U;
-        static_cast<void>(SH32::InvokeOrdinal_266(msgWin.Get(), &emptyExecPidl, nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/)); // ShellExecPidl
+        childVerify.VerifyHrErr(SH32::InvokeOrdinal_266(msgWin.Get(), &emptyExecPidl, nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/), "InvokeOrdinal_266"); // ShellExecPidl
     }
 
     std::uint16_t emptyU16[] = { 0U };
@@ -376,76 +378,76 @@ int ChildWave3Shell32Isolated()
 
     stage.store(90, std::memory_order_relaxed);
     // 3. Process-global state (CWD, AppUserModelID, InstanceExplorer, IconCache, DDE, NotifyIcon, Desktop, CDBurn, Autorun)
-    static_cast<void>(SH32::InvokeSetCurrentProcessExplicitAppUserModelID(L"CBNT.Test.Wave3.Shell32"));
+    childVerify.VerifyEq(SH32::InvokeSetCurrentProcessExplicitAppUserModelID(L"CBNT.Test.Wave3.Shell32"), 0ULL, "InvokeSetCurrentProcessExplicitAppUserModelID");
     std::array<char, MAX_PATH> curDirA{};
-    static_cast<void>(SH32::InvokeSheGetDirA(0, curDirA.data()));
-    static_cast<void>(SH32::InvokeSheChangeDirExW(L"Z:\\cbnt_nonexistent_dir_999"));
-    static_cast<void>(SH32::InvokeSheSetCurDrive(99));
+    childVerify.VerifyEq(SH32::InvokeSheGetDirA(0, curDirA.data()), 0ULL, "InvokeSheGetDirA");
+    childVerify.VerifyNe(SH32::InvokeSheChangeDirExW(L"Z:\\cbnt_nonexistent_dir_999"), 0ULL, "InvokeSheChangeDirExW");
+    childVerify.VerifyNe(SH32::InvokeSheSetCurDrive(99), 0ULL, "InvokeSheSetCurDrive");
     static_cast<void>(SH32::InvokeSHSetInstanceExplorer(nullptr));
     void* instExp = nullptr;
-    static_cast<void>(SH32::InvokeSHGetInstanceExplorer(&instExp));
+    childVerify.VerifyHrErr(SH32::InvokeSHGetInstanceExplorer(&instExp), "InvokeSHGetInstanceExplorer");
     if (instExp != nullptr) Sh32Release(instExp);
 
-    static_cast<void>(SH32::InvokeOrdinal_181(msgWin.Get(), 0)); // RegisterShellHook
+    childVerify.VerifyBoolTrue(SH32::InvokeOrdinal_181(msgWin.Get(), 0), "InvokeOrdinal_181"); // RegisterShellHook
     static_cast<void>(SH32::InvokeOrdinal_188(0));               // ShellDDEInit
 #if defined(_M_X64)
     void* hDesk = SH32::InvokeOrdinal_200(&childFailObj.pVtbl).value_or(nullptr); // SHCreateDesktop
-    static_cast<void>(SH32::InvokeOrdinal_201(nullptr));         // SHDesktopMessageLoop(null)
-    if (hDesk != nullptr) static_cast<void>(SH32::InvokeOrdinal_206(hDesk));      // SHCloseDesktopHandle
+    childVerify.VerifyEq(SH32::InvokeOrdinal_201(nullptr), 0ULL, "InvokeOrdinal_201");         // SHDesktopMessageLoop(null)
+    if (hDesk != nullptr) childVerify.VerifyNe(SH32::InvokeOrdinal_206(hDesk), 0ULL, "InvokeOrdinal_206");      // SHCloseDesktopHandle
 #else
-    static_cast<void>(SH32::InvokeOrdinal_201(nullptr));         // SHDesktopMessageLoop(null)
+    childVerify.VerifyEq(SH32::InvokeOrdinal_201(nullptr), 0ULL, "InvokeOrdinal_201");         // SHDesktopMessageLoop(null)
 #endif
     static_cast<void>(SH32::InvokeOrdinal_244(0U, nullptr));     // SHSettingsChanged
-    static_cast<void>(SH32::InvokeOrdinal_660(0U));              // FileIconInit
-    static_cast<void>(SH32::InvokeOrdinal_711());                // CheckWinIniForAssocs
+    childVerify.VerifyBoolTrue(SH32::InvokeOrdinal_660(0U), "InvokeOrdinal_660");              // FileIconInit
+    childVerify.VerifyEq(SH32::InvokeOrdinal_711(), 0ULL, "InvokeOrdinal_711");                // CheckWinIniForAssocs
     static_cast<void>(SH32::InvokeOrdinal_733());                // CheckDiskSpace
     static_cast<void>(SH32::InvokeOrdinal_753());                // CheckStagingArea
-    static_cast<void>(SH32::InvokeOrdinal_899(0));               // SetExplorerServerMode
-    static_cast<void>(SH32::InvokeOrdinal_906());                // FreeThreadIconCache
-    static_cast<void>(SH32::InvokeOrdinal_938());                // SCNSystemInitializeStub
+    childVerify.VerifyEq(SH32::InvokeOrdinal_899(0), 0ULL, "InvokeOrdinal_899");               // SetExplorerServerMode
+    childVerify.VerifyBoolTrue(SH32::InvokeOrdinal_906(), "InvokeOrdinal_906");                // FreeThreadIconCache
+    childVerify.VerifyBoolFlag(SH32::InvokeOrdinal_938(), "InvokeOrdinal_938");                // SCNSystemInitializeStub
     static_cast<void>(SH32::InvokeOrdinal_2002());               // IconOverlayManagerTerminate
     static_cast<void>(SH32::InvokeSHELL32_IconCache_AboutToExtractIcons());
-    static_cast<void>(SH32::InvokeSHELL32_IconCacheCreate());
-    static_cast<void>(SH32::InvokeSHELL32_IconCacheRestore(0U));
-    static_cast<void>(SH32::InvokeSHELL32_IconCacheDestroy(nullptr));
-    static_cast<void>(SH32::InvokeSHELL32_IconOverlayManagerInit());
+    childVerify.VerifyBoolTrue(SH32::InvokeSHELL32_IconCacheCreate(), "InvokeSHELL32_IconCacheCreate");
+    childVerify.VerifyEq(SH32::InvokeSHELL32_IconCacheRestore(0U), 0ULL, "InvokeSHELL32_IconCacheRestore");
+    childVerify.VerifyEq(SH32::InvokeSHELL32_IconCacheDestroy(nullptr), 0ULL, "InvokeSHELL32_IconCacheDestroy");
+    childVerify.VerifyNe(SH32::InvokeSHELL32_IconOverlayManagerInit(), 0ULL, "InvokeSHELL32_IconOverlayManagerInit");
     static_cast<void>(SH32::InvokeSHELL32_PurgeSystemIcon(0U));
-    static_cast<void>(SH32::InvokeSHELL32_RefreshOverlayImages());
+    childVerify.VerifyBoolTrue(SH32::InvokeSHELL32_RefreshOverlayImages(), "InvokeSHELL32_RefreshOverlayImages");
     static_cast<void>(SH32::InvokeSHUpdateImageA("cbnt_none", 0, 0U, 0));
     static_cast<void>(SH32::InvokeSHUpdateImageW(L"cbnt_none", 0, 0U, 0));
-    static_cast<void>(SH32::InvokeShell_NotifyIcon(0xFFFFU, zeroStruct.data()));
-    static_cast<void>(SH32::InvokeShell_NotifyIconA(0xFFFFU, zeroStruct.data()));
-    static_cast<void>(SH32::InvokeShell_NotifyIconW(0xFFFFU, zeroStruct.data()));
+    childVerify.VerifyBoolFlag(SH32::InvokeShell_NotifyIcon(0xFFFFU, zeroStruct.data()), "InvokeShell_NotifyIcon");
+    childVerify.VerifyBoolFlag(SH32::InvokeShell_NotifyIconA(0xFFFFU, zeroStruct.data()), "InvokeShell_NotifyIconA");
+    childVerify.VerifyBoolFlag(SH32::InvokeShell_NotifyIconW(0xFFFFU, zeroStruct.data()), "InvokeShell_NotifyIconW");
     std::uint16_t emptyChildPidl = 0U;
-    static_cast<void>(SH32::InvokeSignalFileOpen(&emptyChildPidl));
+    childVerify.VerifyBoolFlag(SH32::InvokeSignalFileOpen(&emptyChildPidl), "InvokeSignalFileOpen");
     static_cast<void>(SH32::InvokeSHELL32_CloseAutoplayPrompt(L"Z:\\"));
 #if defined(_M_X64)
     static_cast<void>(SH32::InvokeSHELL32_CMountPoint_DoAutorun(std::bit_cast<wchar_t*>(&childMountObj.pVtbl), 0));
-    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_DoAutorunPrompt(&childMountObj.pVtbl));
-    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_IsAutoRunDriveAndEnabledByPolicy(std::bit_cast<const wchar_t*>(&childMountObj.pVtbl)));
-    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_ProcessAutoRunFile(&childMountObj.pVtbl));
+    childVerify.VerifyHrOk(SH32::InvokeSHELL32_CMountPoint_DoAutorunPrompt(&childMountObj.pVtbl), "InvokeSHELL32_CMountPoint_DoAutorunPrompt");
+    childVerify.VerifyEq(SH32::InvokeSHELL32_CMountPoint_IsAutoRunDriveAndEnabledByPolicy(std::bit_cast<const wchar_t*>(&childMountObj.pVtbl)), 0ULL, "InvokeSHELL32_CMountPoint_IsAutoRunDriveAndEnabledByPolicy");
+    childVerify.VerifyBoolTrue(SH32::InvokeSHELL32_CMountPoint_ProcessAutoRunFile(&childMountObj.pVtbl), "InvokeSHELL32_CMountPoint_ProcessAutoRunFile");
     static_cast<void>(SH32::InvokeSHELL32_CMountPoint_WantAutorunUI(std::bit_cast<const std::uint16_t*>(&childMountObj.pVtbl)));
 #endif
-    static_cast<void>(SH32::InvokeSHELL32_CMountPoint_WantAutorunUIGetReady(0));
+    childVerify.VerifyNe(SH32::InvokeSHELL32_CMountPoint_WantAutorunUIGetReady(0), 0ULL, "InvokeSHELL32_CMountPoint_WantAutorunUIGetReady");
     static_cast<void>(SH32::InvokeSHELL32_CDBurn_CloseSession(0));
     std::uint32_t cd1 = 0U, cd2 = 0U;
     std::int32_t cdi1 = 0, cdi2 = 0, cdi3 = 0, cdi4 = 0;
-    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetCDInfo(emptyU16, &cd1, &cd2));
-    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetLiveFSDiscInfo(0U, &cdi1, &cdi2));
+    childVerify.VerifyHrErr(SH32::InvokeSHELL32_CDBurn_GetCDInfo(emptyU16, &cd1, &cd2), "InvokeSHELL32_CDBurn_GetCDInfo");
+    childVerify.VerifyHrErr(SH32::InvokeSHELL32_CDBurn_GetLiveFSDiscInfo(0U, &cdi1, &cdi2), "InvokeSHELL32_CDBurn_GetLiveFSDiscInfo");
 #if defined(_M_X64)
     std::uint64_t cdOut = 0ULL;
-    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetStagingPathOrNormalPath(std::bit_cast<std::int64_t*>(&childFailObj.pVtbl), &cdOut));
+    childVerify.VerifyHrErr(SH32::InvokeSHELL32_CDBurn_GetStagingPathOrNormalPath(std::bit_cast<std::int64_t*>(&childFailObj.pVtbl), &cdOut), "InvokeSHELL32_CDBurn_GetStagingPathOrNormalPath");
     if (cdOut != 0ULL) static_cast<void>(CB::InvokeCoTaskMemFree(std::bit_cast<void*>(static_cast<std::uintptr_t>(cdOut))));
 #endif
-    static_cast<void>(SH32::InvokeSHELL32_CDBurn_GetTaskInfo(0U, &cdi1, &cdi2, &cdi3, &cdi4));
-    static_cast<void>(SH32::InvokeSHELL32_CDBurn_IsBlankDisc2(0U));
+    childVerify.VerifyHrErr(SH32::InvokeSHELL32_CDBurn_GetTaskInfo(0U, &cdi1, &cdi2, &cdi3, &cdi4), "InvokeSHELL32_CDBurn_GetTaskInfo");
+    childVerify.VerifyEq(SH32::InvokeSHELL32_CDBurn_IsBlankDisc2(0U), 0ULL, "InvokeSHELL32_CDBurn_IsBlankDisc2");
     static_cast<void>(SH32::InvokeSHELL32_CDBurn_IsLiveFS(0U, &cdi1));
-    static_cast<void>(SH32::InvokeSHELL32_CDBurn_OnDeviceChange(0, emptyU16));
-    static_cast<void>(SH32::InvokeSHELL32_CDBurn_OnEject(0U, 0U));
-    static_cast<void>(SH32::InvokeStateRepoNewMenuCache_EnsureCacheAsync());
-    static_cast<void>(SH32::InvokeStateRepoNewMenuCache_RebuildCacheAsync());
+    childVerify.VerifyEq(SH32::InvokeSHELL32_CDBurn_OnDeviceChange(0, emptyU16), 0ULL, "InvokeSHELL32_CDBurn_OnDeviceChange");
+    childVerify.VerifyHrErr(SH32::InvokeSHELL32_CDBurn_OnEject(0U, 0U), "InvokeSHELL32_CDBurn_OnEject");
+    childVerify.VerifyEq(SH32::InvokeStateRepoNewMenuCache_EnsureCacheAsync(), 0ULL, "InvokeStateRepoNewMenuCache_EnsureCacheAsync");
+    childVerify.VerifyEq(SH32::InvokeStateRepoNewMenuCache_RebuildCacheAsync(), 0ULL, "InvokeStateRepoNewMenuCache_RebuildCacheAsync");
     void* prevEnv = nullptr;
-    static_cast<void>(SH32::InvokeRegenerateUserEnvironment(&prevEnv, 0));
+    childVerify.VerifyBoolTrue(SH32::InvokeRegenerateUserEnvironment(&prevEnv, 0), "InvokeRegenerateUserEnvironment");
 
     stage.store(100, std::memory_order_relaxed);
     // Pre-open an empty volatile HKCU key before dropping to Low-IL restricted token so Ordinal_885
@@ -459,35 +461,35 @@ int ChildWave3Shell32Isolated()
         if (!restr.Active()) return 13;
 
         constexpr std::uint32_t kSilentEmpty = 0x00000007U; // SHERB_NOCONFIRMATION | NOPROGRESSUI | NOSOUND
-        static_cast<void>(SH32::InvokeSHEmptyRecycleBinA(msgWin.Get(), "Z:\\cbnt_nonexistent_drive\\", kSilentEmpty));
-        static_cast<void>(SH32::InvokeSHEmptyRecycleBinW(msgWin.Get(), L"Z:\\cbnt_nonexistent_drive\\", kSilentEmpty));
-        static_cast<void>(SH32::InvokeSHELL32_CDBurn_Erase(0U));
-        static_cast<void>(SH32::InvokeSHELL32_EncryptDirectory(emptyU16));
-        static_cast<void>(SH32::InvokeSHELL32_SHEncryptFile(L"Z:\\cbnt_none.bin", 0, 0, msgWin.Get()));
-        static_cast<void>(SH32::InvokeDllInstall(0, L""));
-        static_cast<void>(SH32::InvokeDllRegisterServer());
-        static_cast<void>(SH32::InvokeDllUnregisterServer());
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHEmptyRecycleBinA(msgWin.Get(), "Z:\\cbnt_nonexistent_drive\\", kSilentEmpty), "InvokeSHEmptyRecycleBinA");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHEmptyRecycleBinW(msgWin.Get(), L"Z:\\cbnt_nonexistent_drive\\", kSilentEmpty), "InvokeSHEmptyRecycleBinW");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHELL32_CDBurn_Erase(0U), "InvokeSHELL32_CDBurn_Erase");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHELL32_EncryptDirectory(emptyU16), "InvokeSHELL32_EncryptDirectory");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHELL32_SHEncryptFile(L"Z:\\cbnt_none.bin", 0, 0, msgWin.Get()), "InvokeSHELL32_SHEncryptFile");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeDllInstall(0, L""), "InvokeDllInstall");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeDllRegisterServer(), "InvokeDllRegisterServer");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeDllUnregisterServer(), "InvokeDllUnregisterServer");
         std::array<std::uint8_t, 64> cabState{};
         cabState[0] = 12U;
-        static_cast<void>(SH32::InvokeWriteCabinetState(cabState.data()));
-        static_cast<void>(SH32::InvokeSHSetUnreadMailCountW(L"cbnt@invalid.local", 0U, L""));
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeWriteCabinetState(cabState.data()), "InvokeWriteCabinetState");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHSetUnreadMailCountW(L"cbnt@invalid.local", 0U, L""), "InvokeSHSetUnreadMailCountW");
         static_cast<void>(SH32::InvokeSHAddToRecentDocs(0x00000003U /*SHARD_PATHW*/, L"Z:\\cbnt_nonexistent_999.tmp"));
-        static_cast<void>(SH32::InvokeOrdinal_903(emptyU16, L"Z:\\cbnt_none.tmp", nullptr, nullptr, 0, 0, 0, 0));
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeOrdinal_903(emptyU16, L"Z:\\cbnt_none.tmp", nullptr, nullptr, 0, 0, 0, 0), "InvokeOrdinal_903");
         static_cast<void>(SH32::InvokeOrdinal_940(emptyU16, nullptr, 0));
         stage.store(102, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeOrdinal_882(0U, nullptr, 0U, nullptr, 0, 0, nullptr));
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeOrdinal_882(0U, nullptr, 0U, nullptr, 0, 0, nullptr), "InvokeOrdinal_882");
         const bool ovLm = (hEmptyStub != nullptr && ::RegOverridePredefKey(HKEY_LOCAL_MACHINE, hEmptyStub) == ERROR_SUCCESS);
         const bool ovCu = (hEmptyStub != nullptr && ::RegOverridePredefKey(HKEY_CURRENT_USER, hEmptyStub) == ERROR_SUCCESS);
         static_cast<void>(SH32::InvokeOrdinal_885(nullptr));
         if (ovCu) ::RegOverridePredefKey(HKEY_CURRENT_USER, nullptr);
         if (ovLm) ::RegOverridePredefKey(HKEY_LOCAL_MACHINE, nullptr);
         stage.store(103, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeOrdinal_901(0U, 0));
-        static_cast<void>(SH32::InvokeOrdinal_950(nullptr));
-        static_cast<void>(SH32::InvokeOrdinal_952(nullptr));
+        childVerify.VerifyHrIn(SH32::InvokeOrdinal_901(0U, 0), { 0, 1, static_cast<std::int32_t>(0x80070057), static_cast<std::int32_t>(0x80004005), static_cast<std::int32_t>(0x80004001) }, "InvokeOrdinal_901");
+        childVerify.VerifyHrIn(SH32::InvokeOrdinal_950(nullptr), { 0, 1, static_cast<std::int32_t>(0x80070057), static_cast<std::int32_t>(0x80004005), static_cast<std::int32_t>(0x80004001) }, "InvokeOrdinal_950");
+        childVerify.VerifyHrIn(SH32::InvokeOrdinal_952(nullptr), { 0, 1, static_cast<std::int32_t>(0x80070057), static_cast<std::int32_t>(0x80004005), static_cast<std::int32_t>(0x80004001) }, "InvokeOrdinal_952");
         GUID childClsid = kShBogusClsid;
-        static_cast<void>(SH32::InvokeSHEnableServiceObject(&childClsid, 0));
-        static_cast<void>(SH32::InvokeSHELL32_ShowHideIconOnlyOnDesktop(&childClsid));
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHEnableServiceObject(&childClsid, 0), "InvokeSHEnableServiceObject");
+        childVerify.VerifyNonZeroOrLastError(SH32::InvokeSHELL32_ShowHideIconOnlyOnDesktop(&childClsid), "InvokeSHELL32_ShowHideIconOnlyOnDesktop");
     }
     if (hEmptyStub != nullptr)
     {
@@ -495,7 +497,7 @@ int ChildWave3Shell32Isolated()
         ::RegDeleteTreeW(HKEY_CURRENT_USER, ovStubPath.c_str());
     }
 
-    return 0;
+    return childVerify.ExitCode();
 }
 
 const Fix::ChildSpecRegistrar g_regWave3Shell32("wave3_shell32_isolated", &ChildWave3Shell32Isolated);
@@ -570,11 +572,11 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     EXPECT_NE(SH32::InvokeOrdinal_159(dirW.c_str()).value_or(0), 0); // PathIsDirectoryW
     const wchar_t* rootStrW = L"C:\\";
     EXPECT_NE(SH32::InvokeOrdinal_29(std::bit_cast<const char*>(rootStrW)).value_or(0), 0);        // PathIsRoot (wide in shell32!)
-    EXPECT_TRUE(SH32::InvokeOrdinal_713(dirA.c_str()).has_value());  // PathIsTemporaryA
-    EXPECT_TRUE(SH32::InvokeOrdinal_714(dirW.c_str()).has_value());  // PathIsTemporaryW
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_713(dirA.c_str()), "InvokeOrdinal_713");  // PathIsTemporaryA
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_714(dirW.c_str()), "InvokeOrdinal_714");  // PathIsTemporaryW
     std::vector<wchar_t> mutDirW(dirW.begin(), dirW.end());
     mutDirW.push_back(L'\0');
-    EXPECT_TRUE(SH32::InvokeOrdinal_850(mutDirW.data(), std::bit_cast<std::uintptr_t>(dirW.c_str())).has_value()); // PathComparePaths
+    CbNt::Testing::ExpectValNe(SH32::InvokeOrdinal_850(mutDirW.data(), std::bit_cast<std::uintptr_t>(dirW.c_str())), 0ULL, "InvokeOrdinal_850"); // PathComparePaths
     EXPECT_NE(SH32::InvokeOrdinal_930(dirW.c_str()).value_or(0U), 0U); // PathFileExistsForUniqueName
 
     // Disk free space (real C:\)
@@ -592,15 +594,15 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     std::array<char, MAX_PATH> pidlPathA{};
     EXPECT_NE(SH32::InvokeSHGetPathFromIDList(clonedPidl, pidlPathA.data()).value_or(0), 0);
     std::array<wchar_t, MAX_PATH> dispW{};
-    EXPECT_TRUE(SH32::InvokeOrdinal_15(clonedPidl, dispW.data()).has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_186(nullptr, clonedPidl, dispW.data(), 0).has_value());
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_15(clonedPidl, dispW.data()), "InvokeOrdinal_15");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_186(nullptr, clonedPidl, dispW.data(), 0), "InvokeOrdinal_186");
     wchar_t* allocPath = nullptr;
     if (SH32::InvokeOrdinal_853(clonedPidl, &allocPath, 0).value_or(E_FAIL) == S_OK && allocPath != nullptr)
     {
         static_cast<void>(CB::InvokeCoTaskMemFree(allocPath));
     }
-    EXPECT_TRUE(SH32::InvokeOrdinal_95(std::bit_cast<std::uintptr_t>(clonedPidl)).has_value()); // SHLogILFromFSIL
-    EXPECT_TRUE(SH32::InvokeSHELL32_SHLogILFromFSIL(std::bit_cast<std::uintptr_t>(clonedPidl)).has_value());
+    CbNt::Testing::ExpectValNe(SH32::InvokeOrdinal_95(std::bit_cast<std::uintptr_t>(clonedPidl)), 0ULL, "InvokeOrdinal_95"); // SHLogILFromFSIL
+    CbNt::Testing::ExpectValNe(SH32::InvokeSHELL32_SHLogILFromFSIL(std::bit_cast<std::uintptr_t>(clonedPidl)), 0ULL, "InvokeSHELL32_SHLogILFromFSIL");
     std::array<std::uint16_t, 2> termItem{ 0U, 0U };
     void* appPidl = SH32::InvokeILAppendID(clonedPidl, termItem.data(), 1).value_or(nullptr);
     if (appPidl != nullptr) EXPECT_TRUE(SH32::InvokeOrdinal_156(appPidl).has_value());
@@ -616,17 +618,17 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     // Real temp file for LocalizedName Set/Get/Remove, PathPrepareForWrite, NewLinkInfo, FileInfo, PropertyStore
     const std::wstring locDirW = tempDir.ChildPath(L"locdir");
     ASSERT_NE(::CreateDirectoryW(locDirW.c_str(), nullptr), 0);
-    EXPECT_TRUE(SH32::InvokeSHSetLocalizedName(locDirW.c_str(), L"%SystemRoot%\\System32\\shell32.dll", 4161).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHSetLocalizedName(locDirW.c_str(), L"%SystemRoot%\\System32\\shell32.dll", 4161), 0ULL, "InvokeSHSetLocalizedName");
     std::array<wchar_t, MAX_PATH> resMod{};
     std::int32_t resId = 0;
-    EXPECT_TRUE(SH32::InvokeSHGetLocalizedName(locDirW.c_str(), resMod.data(), MAX_PATH, &resId).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHGetLocalizedName(locDirW.c_str(), resMod.data(), MAX_PATH, &resId), 0ULL, "InvokeSHGetLocalizedName");
     std::uint64_t locAlloc = 0ULL;
     std::uint32_t locAllocId = 0U;
     if (SH32::InvokeOrdinal_946(locDirW.c_str(), &locAlloc, &locAllocId).value_or(E_FAIL) == S_OK && locAlloc != 0ULL)
     {
         static_cast<void>(CB::InvokeCoTaskMemFree(std::bit_cast<void*>(static_cast<std::uintptr_t>(locAlloc))));
     }
-    EXPECT_TRUE(SH32::InvokeSHRemoveLocalizedName(locDirW.c_str()).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHRemoveLocalizedName(locDirW.c_str()), 0ULL, "InvokeSHRemoveLocalizedName");
 
     EXPECT_EQ(SH32::InvokeSHPathPrepareForWriteW(nullptr, nullptr, dirW.c_str(), 0U).value_or(E_FAIL), S_OK);
     EXPECT_EQ(SH32::InvokeSHPathPrepareForWriteA(nullptr, nullptr, dirA.c_str(), 0U).value_or(E_FAIL), S_OK);
@@ -634,14 +636,14 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     std::array<char, MAX_PATH> lnkA{};
     std::array<wchar_t, MAX_PATH> lnkW{};
     std::int32_t mustCopy = 0;
-    EXPECT_TRUE(SH32::InvokeSHGetNewLinkInfo("C:\\Windows\\notepad.exe", dirA.c_str(), lnkA.data(), &mustCopy, 0U).has_value());
-    EXPECT_TRUE(SH32::InvokeSHGetNewLinkInfoA("C:\\Windows\\notepad.exe", dirA.c_str(), lnkA.data(), &mustCopy, 0U).has_value());
-    EXPECT_TRUE(SH32::InvokeSHGetNewLinkInfoW(L"C:\\Windows\\notepad.exe", dirW.c_str(), lnkW.data(), &mustCopy, 0U).has_value());
+    CbNt::Testing::ExpectHrOk(SH32::InvokeSHGetNewLinkInfo("C:\\Windows\\notepad.exe", dirA.c_str(), lnkA.data(), &mustCopy, 0U), "InvokeSHGetNewLinkInfo");
+    CbNt::Testing::ExpectHrOk(SH32::InvokeSHGetNewLinkInfoA("C:\\Windows\\notepad.exe", dirA.c_str(), lnkA.data(), &mustCopy, 0U), "InvokeSHGetNewLinkInfoA");
+    CbNt::Testing::ExpectHrOk(SH32::InvokeSHGetNewLinkInfoW(L"C:\\Windows\\notepad.exe", dirW.c_str(), lnkW.data(), &mustCopy, 0U), "InvokeSHGetNewLinkInfoW");
 
     std::array<std::uint8_t, 512> sfiBuf{};
     EXPECT_NE(SH32::InvokeSHGetFileInfo("C:\\Windows\\System32\\kernel32.dll", 0U, sfiBuf.data(), 352U, 0x00000400U /*SHGFI_TYPENAME*/).value_or(0U), 0U);
-    EXPECT_TRUE(SH32::InvokeSHGetFolderPathAndSubDirA(nullptr, 0x0024 /*CSIDL_WINDOWS*/, nullptr, 0U, nullptr, lnkA.data()).has_value());
-    EXPECT_TRUE(SH32::InvokeSHGetFolderPathAndSubDirW(nullptr, 0x0024 /*CSIDL_WINDOWS*/, nullptr, 0U, nullptr, lnkW.data()).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHGetFolderPathAndSubDirA(nullptr, 0x0024 /*CSIDL_WINDOWS*/, nullptr, 0U, nullptr, lnkA.data()), 0ULL, "InvokeSHGetFolderPathAndSubDirA");
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHGetFolderPathAndSubDirW(nullptr, 0x0024 /*CSIDL_WINDOWS*/, nullptr, 0U, nullptr, lnkW.data()), 0ULL, "InvokeSHGetFolderPathAndSubDirW");
     GUID fldWin{ 0xF38BF404U, 0x1D43U, 0x42F2U, { 0x93U, 0x05U, 0x67U, 0xDEU, 0x0BU, 0x28U, 0xFCU, 0x23U } };
     std::array<std::uint16_t, MAX_PATH> fldExW{};
     EXPECT_EQ(SH32::InvokeSHGetFolderPathEx(&fldWin, 0, nullptr, fldExW.data(), MAX_PATH).value_or(E_FAIL), S_OK);
@@ -669,9 +671,9 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     std::uint16_t assocIdx = 0U;
     HICON hAssocIc = SH32::InvokeExtractAssociatedIconW(nullptr, assocIcW.data(), &assocIdx).value_or(nullptr);
     if (hAssocIc != nullptr) ::DestroyIcon(hAssocIc);
-    EXPECT_TRUE(SH32::InvokeSHDefExtractIconA("C:\\Windows\\System32\\shell32.dll", 0, 0U, nullptr, nullptr, 0U).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHDefExtractIconA("C:\\Windows\\System32\\shell32.dll", 0, 0U, nullptr, nullptr, 0U), 0ULL, "InvokeSHDefExtractIconA");
     std::uint32_t extId = 0U;
-    EXPECT_TRUE(SH32::InvokeSHExtractIconsW(assocIcW.data(), 0U, 16, 16, nullptr, &extId, 0U, 0U).has_value());
+    CbNt::Testing::ExpectValNe(SH32::InvokeSHExtractIconsW(assocIcW.data(), 0U, 16, 16, nullptr, &extId, 0U, 0U), 0ULL, "InvokeSHExtractIconsW");
     std::int32_t ilCnt = 0;
     void* icListA = SH32::InvokeInternalExtractIconListA(nullptr, "C:\\Windows\\System32\\shell32.dll", &ilCnt).value_or(nullptr);
     if (icListA != nullptr) EXPECT_TRUE(SH32::InvokeFreeIconList(icListA, ilCnt).has_value());
@@ -682,46 +684,46 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     void* pIml = nullptr;
     if (SH32::InvokeSHGetImageList(0, &kShIidIImageList, &pIml).value_or(E_FAIL) == S_OK && pIml != nullptr) Sh32Release(pIml);
     void* imlLg = nullptr; void* imlSm = nullptr;
-    EXPECT_TRUE(SH32::InvokeShell_GetImageLists(&imlLg, &imlSm).has_value());
-    EXPECT_TRUE(SH32::InvokeShell_GetCachedImageIndex(L"C:\\Windows\\System32\\shell32.dll", 0, 0U).has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_848().has_value()); // SHGetNoAssocIconIndex
-    EXPECT_TRUE(SH32::InvokeFindExecutableA("C:\\Windows\\notepad.exe", nullptr, lnkA.data()).has_value());
-    EXPECT_TRUE(SH32::InvokeFindExecutableW(L"C:\\Windows\\notepad.exe", nullptr, lnkW.data()).has_value());
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeShell_GetImageLists(&imlLg, &imlSm), "InvokeShell_GetImageLists");
+    CbNt::Testing::ExpectValEq(SH32::InvokeShell_GetCachedImageIndex(L"C:\\Windows\\System32\\shell32.dll", 0, 0U), 0ULL, "InvokeShell_GetCachedImageIndex");
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_848(), 0ULL, "InvokeOrdinal_848"); // SHGetNoAssocIconIndex
+    CbNt::Testing::ExpectValNe(SH32::InvokeFindExecutableA("C:\\Windows\\notepad.exe", nullptr, lnkA.data()), 0ULL, "InvokeFindExecutableA");
+    CbNt::Testing::ExpectValNe(SH32::InvokeFindExecutableW(L"C:\\Windows\\notepad.exe", nullptr, lnkW.data()), 0ULL, "InvokeFindExecutableW");
 
     std::array<char, 64> commaBuf{};
-    EXPECT_TRUE(SH32::InvokeOrdinal_203(12345U, commaBuf.data()).has_value());
+    CbNt::Testing::ExpectValNe(SH32::InvokeOrdinal_203(12345U, commaBuf.data()), 0ULL, "InvokeOrdinal_203");
     std::array<wchar_t, 64> sizeBufW{};
     EXPECT_NE(SH32::InvokeOrdinal_204(4096U, sizeBufW.data()).value_or(nullptr), nullptr);
     std::array<std::uint8_t, 64> cabBuf{};
-    EXPECT_TRUE(SH32::InvokeOrdinal_651(cabBuf.data(), 64).has_value());
-    EXPECT_TRUE(SH32::InvokeInitNetworkAddressControl().has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_258().has_value()); // LinkWindow_RegisterClass
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_651(cabBuf.data(), 64), "InvokeOrdinal_651");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeInitNetworkAddressControl(), "InvokeInitNetworkAddressControl");
+    CbNt::Testing::ExpectValNe(SH32::InvokeOrdinal_258(), 0ULL, "InvokeOrdinal_258"); // LinkWindow_RegisterClass
     EXPECT_TRUE(SH32::InvokeOrdinal_870().has_value()); // DUI_Shell32_StartDeferUninitialization
     EXPECT_TRUE(SH32::InvokeOrdinal_871().has_value()); // DUI_Shell32_EndDeferUninitialization
-    EXPECT_TRUE(SH32::InvokeOrdinal_904(0, 0).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_904(0, 0), 0ULL, "InvokeOrdinal_904");
     std::uint32_t thFlags = 0U;
-    EXPECT_TRUE(SH32::InvokeOrdinal_905(0, &thFlags).has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_943().has_value()); // DoesDesktopHaveWatermarkText
-    EXPECT_TRUE(SH32::InvokeOrdinal_947().has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_948().has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_949().has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_951().has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_953().has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_905(0, &thFlags), 0ULL, "InvokeOrdinal_905");
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_943(), 0ULL, "InvokeOrdinal_943"); // DoesDesktopHaveWatermarkText
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_947(), 0ULL, "InvokeOrdinal_947");
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_948(), 0ULL, "InvokeOrdinal_948");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_949(), "InvokeOrdinal_949");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_951(), "InvokeOrdinal_951");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeOrdinal_953(), "InvokeOrdinal_953");
     void* outObj = nullptr;
     std::uint16_t msUriU16[] = { L'm', L's', 0U };
-    EXPECT_TRUE(SH32::InvokeOrdinal_932(msUriU16).has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_933(msUriU16, msUriU16, &outObj).has_value());
-    EXPECT_TRUE(SH32::InvokeOrdinal_2001().has_value());
-    EXPECT_TRUE(SH32::InvokeSHELL32_CanDisplayWin8CopyDialog().has_value());
+    CbNt::Testing::ExpectHrErr(SH32::InvokeOrdinal_932(msUriU16), "InvokeOrdinal_932");
+    CbNt::Testing::ExpectHrErr(SH32::InvokeOrdinal_933(msUriU16, msUriU16, &outObj), "InvokeOrdinal_933");
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_2001(), 0ULL, "InvokeOrdinal_2001");
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHELL32_CanDisplayWin8CopyDialog(), 0ULL, "InvokeSHELL32_CanDisplayWin8CopyDialog");
     std::array<wchar_t, MAX_PATH> expIcW{};
-    EXPECT_TRUE(SH32::InvokeSHELL32_IconCache_ExpandEnvAndSearchPath(L"%SystemRoot%\\System32\\shell32.dll", expIcW.data(), MAX_PATH).has_value());
+    CbNt::Testing::ExpectValNe(SH32::InvokeSHELL32_IconCache_ExpandEnvAndSearchPath(L"%SystemRoot%\\System32\\shell32.dll", expIcW.data(), MAX_PATH), 0ULL, "InvokeSHELL32_IconCache_ExpandEnvAndSearchPath");
     std::array<std::uint16_t, 128> unBuf{};
     std::uint32_t unLen = 128U;
-    EXPECT_TRUE(SH32::InvokeSHELL32_SHGetUserNameW(unBuf.data(), &unLen).has_value());
-    EXPECT_TRUE(SH32::InvokeSHELL32_SHIsVirtualDevice(INVALID_HANDLE_VALUE).has_value());
-    EXPECT_TRUE(SH32::InvokeSHELL32_IsValidLinkInfo(nullptr).has_value());
-    EXPECT_TRUE(SH32::InvokeSHELL32_SuspendUndo(0).has_value());
-    EXPECT_TRUE(SH32::InvokeShellHookProc(0U, 0U, 0U).has_value());
+    CbNt::Testing::ExpectHrOk(SH32::InvokeSHELL32_SHGetUserNameW(unBuf.data(), &unLen), "InvokeSHELL32_SHGetUserNameW");
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHELL32_SHIsVirtualDevice(INVALID_HANDLE_VALUE), 0ULL, "InvokeSHELL32_SHIsVirtualDevice");
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHELL32_IsValidLinkInfo(nullptr), 0ULL, "InvokeSHELL32_IsValidLinkInfo");
+    CbNt::Testing::ExpectValIn(SH32::InvokeSHELL32_SuspendUndo(0), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeSHELL32_SuspendUndo");
+    CbNt::Testing::ExpectValEq(SH32::InvokeShellHookProc(0U, 0U, 0U), 0ULL, "InvokeShellHookProc");
 
     // Real SHGetPropertyStoreFromParsingName on tempDir + SHCreateConditionFactory(Ord849) + OverlayManager!
     void* pPropStore = nullptr;
@@ -744,26 +746,26 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     Fix::ScopedMessageWindow msgWin;
     ASSERT_TRUE(msgWin.Valid());
     POINT pt0{ 0, 0 };
-    EXPECT_TRUE(SH32::InvokeDAD_DragEnterEx2(msgWin.Get(), pt0, nullptr).has_value());
-    EXPECT_TRUE(SH32::InvokeDAD_DragMove(pt0).has_value());
-    EXPECT_TRUE(SH32::InvokeDAD_ShowDragImage(0).has_value());
-    EXPECT_TRUE(SH32::InvokeDAD_DragLeave().has_value());
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeDAD_DragEnterEx2(msgWin.Get(), pt0, nullptr), "InvokeDAD_DragEnterEx2");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeDAD_DragMove(pt0), "InvokeDAD_DragMove");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeDAD_ShowDragImage(0), "InvokeDAD_ShowDragImage");
+    CbNt::Testing::ExpectBoolTrue(SH32::InvokeDAD_DragLeave(), "InvokeDAD_DragLeave");
     std::uint32_t ddEff = 0U;
     EXPECT_LT(SH32::InvokeSHDoDragDrop(msgWin.Get(), nullptr, nullptr, 0U, &ddEff).value_or(0), 0);
     EXPECT_LT(SH32::InvokeOrdinal_884(msgWin.Get(), nullptr, nullptr, 0, &ddEff).value_or(0), 0);
     EXPECT_TRUE(SH32::InvokeSHChangeNotify(0, 0U, nullptr, nullptr).has_value());
     EXPECT_EQ(SH32::InvokeSHChangeNotifyRegister(msgWin.Get(), 0, 0, WM_USER + 20U, 0, nullptr).value_or(1U), 0U);
-    EXPECT_TRUE(SH32::InvokeSHChangeNotifyDeregister(0U).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHChangeNotifyDeregister(0U), 0ULL, "InvokeSHChangeNotifyDeregister");
     EXPECT_TRUE(SH32::InvokeSHChangeNotifyRegisterThread(1U /*SCNRT_ENABLE*/).has_value());
     EXPECT_TRUE(SH32::InvokeSHChangeNotifyRegisterThread(0U /*SCNRT_DISABLE*/).has_value());
-    EXPECT_TRUE(SH32::InvokeSHChangeNotifySuspendResume(0, nullptr, 0, 0U).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeSHChangeNotifySuspendResume(0, nullptr, 0, 0U), 0ULL, "InvokeSHChangeNotifySuspendResume");
     void* lockPidl = nullptr; std::int32_t lockEv = 0;
     EXPECT_EQ(SH32::InvokeSHChangeNotification_Lock(nullptr, 0U, &lockPidl, &lockEv).value_or(INVALID_HANDLE_VALUE), nullptr);
-    EXPECT_TRUE(SH32::InvokeSHChangeNotification_Unlock(nullptr).has_value());
+    CbNt::Testing::ExpectHrOk(SH32::InvokeSHChangeNotification_Unlock(nullptr), "InvokeSHChangeNotification_Unlock");
     std::array<std::uint8_t, 64> appBar{};
     std::uint32_t abSz = 48U;
     std::memcpy(appBar.data(), &abSz, sizeof(abSz));
-    EXPECT_TRUE(SH32::InvokeSHAppBarMessage(4U /*ABM_GETSTATE*/, appBar.data()).has_value());
+    CbNt::Testing::ExpectBoolFlag(SH32::InvokeSHAppBarMessage(4U /*ABM_GETSTATE*/, appBar.data()), "InvokeSHAppBarMessage");
     HMENU hFindMenu = ::CreatePopupMenu();
     ASSERT_NE(hFindMenu, nullptr);
     void* findCm = SH32::InvokeSHFind_InitMenuPopup(hFindMenu, msgWin.Get(), 1U, 10U).value_or(nullptr);
@@ -779,7 +781,7 @@ TEST(Func_Cap2_Wave3, Shell32PathsPidlsIconsStorageAndOrdinals)
     const LocalLimitUnkVtbl limVtbl{ &LocalLimitFns::QI, &LocalLimitFns::Ref, &LocalLimitFns::Ref };
     LocalLimitUnk limFolder{ &limVtbl };
     EXPECT_EQ(SH32::InvokeSHLimitInputEdit(msgWin.Get(), &limFolder).value_or(S_OK), E_NOINTERFACE);
-    EXPECT_TRUE(SH32::InvokeOrdinal_888(msgWin.Get()).has_value());
+    CbNt::Testing::ExpectValEq(SH32::InvokeOrdinal_888(msgWin.Get()), 0ULL, "InvokeOrdinal_888");
     EXPECT_TRUE(SH32::InvokeSHFreeNameMappings(nullptr).has_value());
 }
 
@@ -984,8 +986,8 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
                     std::uint32_t cpOut = 0U;
                     if (SH32::InvokeSHPropStgCreate(pPropSetStg, &kShBogusClsid, nullptr, 0U, 0x00000012U /*STGM_READWRITE|STGM_SHARE_EXCLUSIVE*/, 0U, &pPropStg, &cpOut).value_or(E_FAIL) == S_OK && pPropStg != nullptr)
                     {
-                        EXPECT_TRUE(SH32::InvokeSHPropStgWriteMultiple(pPropStg, &cpOut, 0U, nullptr, nullptr, 2U).has_value());
-                        EXPECT_TRUE(SH32::InvokeSHPropStgReadMultiple(pPropStg, cpOut, 0U, nullptr, nullptr).has_value());
+                        CbNt::Testing::ExpectValEq(SH32::InvokeSHPropStgWriteMultiple(pPropStg, &cpOut, 0U, nullptr, nullptr, 2U), 0ULL, "InvokeSHPropStgWriteMultiple");
+                        CbNt::Testing::ExpectHrErr(SH32::InvokeSHPropStgReadMultiple(pPropStg, cpOut, 0U, nullptr, nullptr), "InvokeSHPropStgReadMultiple");
                         Sh32Release(pPropStg);
                     }
                     else

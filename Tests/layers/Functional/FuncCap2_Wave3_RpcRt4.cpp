@@ -9,6 +9,7 @@
 ///            I_RpcInit*Imports table population, and ScopedRestrictedThreadToken for DllRegisterServer.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/RpcRt4Exports.h>
 #include <SubsystemFixtures.h>
@@ -121,28 +122,29 @@ RPC_SERVER_INTERFACE MakeCbntServerIf() noexcept
 // ============================================================================
 int ChildWave3RpcServerAndGlobals()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     // 1. Initialize RPCRT4 runtime heap before internal globals/firewall helper!
-    static_cast<void>(RPC::InvokeRpcMgmtSetCancelTimeout(0));
+    childVerify.VerifyEq(RPC::InvokeRpcMgmtSetCancelTimeout(0), 0ULL, "InvokeRpcMgmtSetCancelTimeout");
     static_cast<void>(RPC::InvokeOrdinal_1000());
     static_cast<void>(RPC::InvokeI_RpcFwThisIsTheManager());
-    static_cast<void>(RPC::InvokeI_RpcMgmtEnableDedicatedThreadPool());
-    static_cast<void>(RPC::InvokeI_RpcMgmtQueryDedicatedThreadPool());
-    static_cast<void>(RPC::InvokeI_RpcServerDisableExceptionFilter());
+    childVerify.VerifyEq(RPC::InvokeI_RpcMgmtEnableDedicatedThreadPool(), 0ULL, "InvokeI_RpcMgmtEnableDedicatedThreadPool");
+    childVerify.VerifyBoolTrue(RPC::InvokeI_RpcMgmtQueryDedicatedThreadPool(), "InvokeI_RpcMgmtQueryDedicatedThreadPool");
+    childVerify.VerifyEq(RPC::InvokeI_RpcServerDisableExceptionFilter(), 0ULL, "InvokeI_RpcServerDisableExceptionFilter");
     static_cast<void>(RPC::InvokeI_RpcSessionStrictContextHandle());
     static_cast<void>(RPC::InvokeI_RpcSsDontSerializeContext());
     static_cast<void>(RPC::InvokeRpcSsDontSerializeContext());
     GUID appId = kCbntRpcIfUuid;
     static_cast<void>(RPC::InvokeI_RpcSetDCOMAppId(&appId));
-    static_cast<void>(RPC::InvokeI_RpcTurnOnEEInfoPropagation());
-    static_cast<void>(RPC::InvokeRpcMgmtEnableIdleCleanup());
-    static_cast<void>(RPC::InvokeRpcMgmtSetServerStackSize(0x20000U));
-    static_cast<void>(RPC::InvokeRpcMgmtSetAuthorizationFn(nullptr));
-    static_cast<void>(RPC::InvokeRpcObjectSetInqFn(nullptr));
+    childVerify.VerifyEq(RPC::InvokeI_RpcTurnOnEEInfoPropagation(), 0ULL, "InvokeI_RpcTurnOnEEInfoPropagation");
+    childVerify.VerifyEq(RPC::InvokeRpcMgmtEnableIdleCleanup(), 0ULL, "InvokeRpcMgmtEnableIdleCleanup");
+    childVerify.VerifyEq(RPC::InvokeRpcMgmtSetServerStackSize(0x20000U), 0ULL, "InvokeRpcMgmtSetServerStackSize");
+    childVerify.VerifyEq(RPC::InvokeRpcMgmtSetAuthorizationFn(nullptr), 0ULL, "InvokeRpcMgmtSetAuthorizationFn");
+    childVerify.VerifyEq(RPC::InvokeRpcObjectSetInqFn(nullptr), 0ULL, "InvokeRpcObjectSetInqFn");
     GUID objUuid = kCbntRpcIfUuid;
-    static_cast<void>(RPC::InvokeRpcObjectSetType(&objUuid, nullptr));
-    static_cast<void>(RPC::InvokeI_RpcServerRegisterForwardFunction(nullptr));
-    static_cast<void>(RPC::InvokeI_RpcServerSetAddressChangeFn(nullptr));
-    static_cast<void>(RPC::InvokeI_RpcServerInqAddressChangeFn());
+    childVerify.VerifyEq(RPC::InvokeRpcObjectSetType(&objUuid, nullptr), 0ULL, "InvokeRpcObjectSetType");
+    childVerify.VerifyEq(RPC::InvokeI_RpcServerRegisterForwardFunction(nullptr), 0ULL, "InvokeI_RpcServerRegisterForwardFunction");
+    childVerify.VerifyEq(RPC::InvokeI_RpcServerSetAddressChangeFn(nullptr), 0ULL, "InvokeI_RpcServerSetAddressChangeFn");
+    childVerify.VerifyNull(RPC::InvokeI_RpcServerInqAddressChangeFn(), "InvokeI_RpcServerInqAddressChangeFn");
 
     // 2. Real loopback ncalrpc server: UseProtseq* -> RegisterIf* -> Listen -> Stop -> Wait -> Unregister!
     std::wstring epW = L"cbnt_rpc_ep_" + std::to_wstring(::GetCurrentProcessId());
@@ -155,68 +157,68 @@ int ChildWave3RpcServerAndGlobals()
     auto u8 = [](std::string& s) noexcept { return std::bit_cast<std::uint8_t*>(s.data()); };
 
     if (RPC::InvokeRpcServerUseProtseqW(u16(psW), 10U, nullptr).value_or(-1) != 0) return 11;
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqA(u8(psA), 10U, nullptr));
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqExW(u16(psW), 10U, nullptr, &pol));
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqExA(u8(psA), 10U, nullptr, &pol));
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqEpW(u16(psW), 10U, u16(epW), nullptr));
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseProtseqA(u8(psA), 10U, nullptr), 0ULL, "InvokeRpcServerUseProtseqA");
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseProtseqExW(u16(psW), 10U, nullptr, &pol), 0ULL, "InvokeRpcServerUseProtseqExW");
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseProtseqExA(u8(psA), 10U, nullptr, &pol), 0ULL, "InvokeRpcServerUseProtseqExA");
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseProtseqEpW(u16(psW), 10U, u16(epW), nullptr), 0ULL, "InvokeRpcServerUseProtseqEpW");
     std::string epA2 = epA + "_a";
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqEpA(u8(psA), 10U, u8(epA2), nullptr));
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseProtseqEpA(u8(psA), 10U, u8(epA2), nullptr), 0ULL, "InvokeRpcServerUseProtseqEpA");
     std::wstring epW3 = epW + L"_ex";
     std::string epA3 = epA + "_ex";
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqEpExW(u16(psW), 10U, u16(epW3), nullptr, &pol));
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqEpExA(u8(psA), 10U, u8(epA3), nullptr, &pol));
-    static_cast<void>(RPC::InvokeI_RpcServerUseProtseq2A(nullptr, u8(psA), 10U, nullptr, &pol));
-    static_cast<void>(RPC::InvokeI_RpcServerUseProtseq2W(nullptr, u16(psW), 10U, nullptr, &pol));
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseProtseqEpExW(u16(psW), 10U, u16(epW3), nullptr, &pol), 0ULL, "InvokeRpcServerUseProtseqEpExW");
+    childVerify.VerifyWin32Err(RPC::InvokeRpcServerUseProtseqEpExA(u8(psA), 10U, u8(epA3), nullptr, &pol), "InvokeRpcServerUseProtseqEpExA");
+    childVerify.VerifyEq(RPC::InvokeI_RpcServerUseProtseq2A(nullptr, u8(psA), 10U, nullptr, &pol), 0ULL, "InvokeI_RpcServerUseProtseq2A");
+    childVerify.VerifyEq(RPC::InvokeI_RpcServerUseProtseq2W(nullptr, u16(psW), 10U, nullptr, &pol), 0ULL, "InvokeI_RpcServerUseProtseq2W");
     std::string epA4 = epA + "_i2";
     std::wstring epW4 = epW + L"_i2";
-    static_cast<void>(RPC::InvokeI_RpcServerUseProtseqEp2A(nullptr, u8(psA), 10U, u8(epA4), nullptr, &pol));
-    static_cast<void>(RPC::InvokeI_RpcServerUseProtseqEp2W(nullptr, u16(psW), 10U, u16(epW4), nullptr, &pol));
+    childVerify.VerifyEq(RPC::InvokeI_RpcServerUseProtseqEp2A(nullptr, u8(psA), 10U, u8(epA4), nullptr, &pol), 0ULL, "InvokeI_RpcServerUseProtseqEp2A");
+    childVerify.VerifyNe(RPC::InvokeI_RpcServerUseProtseqEp2W(nullptr, u16(psW), 10U, u16(epW4), nullptr, &pol), 0ULL, "InvokeI_RpcServerUseProtseqEp2W");
 
     RPC_SERVER_INTERFACE ifSpec = MakeCbntServerIf();
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqIfA(u8(psA), 10U, &ifSpec, nullptr));
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqIfW(u16(psW), 10U, &ifSpec, nullptr));
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqIfExA(u8(psA), 10U, &ifSpec, nullptr, &pol));
-    static_cast<void>(RPC::InvokeRpcServerUseProtseqIfExW(u16(psW), 10U, &ifSpec, nullptr, &pol));
-    static_cast<void>(RPC::InvokeRpcServerUseAllProtseqs(10U, nullptr));
-    static_cast<void>(RPC::InvokeRpcServerUseAllProtseqsEx(10U, nullptr, &pol));
-    static_cast<void>(RPC::InvokeRpcServerUseAllProtseqsIf(10U, &ifSpec, nullptr));
-    static_cast<void>(RPC::InvokeRpcServerUseAllProtseqsIfEx(10U, &ifSpec, nullptr, &pol));
+    childVerify.VerifyWin32Err(RPC::InvokeRpcServerUseProtseqIfA(u8(psA), 10U, &ifSpec, nullptr), "InvokeRpcServerUseProtseqIfA");
+    childVerify.VerifyWin32Err(RPC::InvokeRpcServerUseProtseqIfW(u16(psW), 10U, &ifSpec, nullptr), "InvokeRpcServerUseProtseqIfW");
+    childVerify.VerifyWin32Err(RPC::InvokeRpcServerUseProtseqIfExA(u8(psA), 10U, &ifSpec, nullptr, &pol), "InvokeRpcServerUseProtseqIfExA");
+    childVerify.VerifyWin32Err(RPC::InvokeRpcServerUseProtseqIfExW(u16(psW), 10U, &ifSpec, nullptr, &pol), "InvokeRpcServerUseProtseqIfExW");
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseAllProtseqs(10U, nullptr), 0ULL, "InvokeRpcServerUseAllProtseqs");
+    childVerify.VerifyEq(RPC::InvokeRpcServerUseAllProtseqsEx(10U, nullptr, &pol), 0ULL, "InvokeRpcServerUseAllProtseqsEx");
+    childVerify.VerifyWin32Err(RPC::InvokeRpcServerUseAllProtseqsIf(10U, &ifSpec, nullptr), "InvokeRpcServerUseAllProtseqsIf");
+    childVerify.VerifyWin32Err(RPC::InvokeRpcServerUseAllProtseqsIfEx(10U, &ifSpec, nullptr, &pol), "InvokeRpcServerUseAllProtseqsIfEx");
 
     // Register -> InqIf -> InqBindings -> Listen -> Stop -> Wait -> Unregister!
     if (RPC::InvokeRpcServerRegisterIf(&ifSpec, nullptr, nullptr).value_or(-1) != 0) return 12;
     void* epvOut = nullptr;
-    static_cast<void>(RPC::InvokeRpcServerInqIf(&ifSpec, nullptr, &epvOut));
+    childVerify.VerifyEq(RPC::InvokeRpcServerInqIf(&ifSpec, nullptr, &epvOut), 0ULL, "InvokeRpcServerInqIf");
     RPC_IF_ID ifId{};
     if (RPC::InvokeRpcIfInqId(&ifSpec, &ifId).value_or(-1) != 0) return 13;
 
     void* bindVec = nullptr;
     if (RPC::InvokeRpcServerInqBindings(&bindVec).value_or(-1) == 0 && bindVec != nullptr)
     {
-        static_cast<void>(RPC::InvokeRpcBindingVectorFree(&bindVec));
+        childVerify.VerifyEq(RPC::InvokeRpcBindingVectorFree(&bindVec), 0ULL, "InvokeRpcBindingVectorFree");
     }
     void* bindVecEx = nullptr;
     if (RPC::InvokeRpcServerInqBindingsEx(nullptr, &bindVecEx).value_or(-1) == 0 && bindVecEx != nullptr)
     {
-        static_cast<void>(RPC::InvokeRpcBindingVectorFree(&bindVecEx));
+        childVerify.VerifyEq(RPC::InvokeRpcBindingVectorFree(&bindVecEx), 0ULL, "InvokeRpcBindingVectorFree");
     }
 
-    static_cast<void>(RPC::InvokeRpcServerListen(1U, 20U, 1U /*dontWait*/));
-    static_cast<void>(RPC::InvokeRpcMgmtStopServerListening(nullptr));
-    static_cast<void>(RPC::InvokeRpcMgmtWaitServerListen());
-    static_cast<void>(RPC::InvokeRpcServerUnregisterIf(&ifSpec, nullptr, 1U));
+    childVerify.VerifyEq(RPC::InvokeRpcServerListen(1U, 20U, 1U /*dontWait*/), 0ULL, "InvokeRpcServerListen");
+    childVerify.VerifyEq(RPC::InvokeRpcMgmtStopServerListening(nullptr), 0ULL, "InvokeRpcMgmtStopServerListening");
+    childVerify.VerifyEq(RPC::InvokeRpcMgmtWaitServerListen(), 0ULL, "InvokeRpcMgmtWaitServerListen");
+    childVerify.VerifyEq(RPC::InvokeRpcServerUnregisterIf(&ifSpec, nullptr, 1U), 0ULL, "InvokeRpcServerUnregisterIf");
 
     // RegisterIf2 / RegisterIf3 / RegisterIfEx + UnregisterIfEx
     if (RPC::InvokeRpcServerRegisterIfEx(&ifSpec, nullptr, nullptr, 0U, 10U, nullptr).value_or(-1) == 0)
     {
-        static_cast<void>(RPC::InvokeRpcServerUnregisterIfEx(&ifSpec, nullptr, 0));
+        childVerify.VerifyEq(RPC::InvokeRpcServerUnregisterIfEx(&ifSpec, nullptr, 0), 0ULL, "InvokeRpcServerUnregisterIfEx");
     }
     if (RPC::InvokeRpcServerRegisterIf2(&ifSpec, nullptr, nullptr, 0U, 10U, 0x1000U, nullptr).value_or(-1) == 0)
     {
-        static_cast<void>(RPC::InvokeRpcServerUnregisterIf(&ifSpec, nullptr, 1U));
+        childVerify.VerifyEq(RPC::InvokeRpcServerUnregisterIf(&ifSpec, nullptr, 1U), 0ULL, "InvokeRpcServerUnregisterIf");
     }
     if (RPC::InvokeRpcServerRegisterIf3(&ifSpec, nullptr, nullptr, 0U, 10U, 0x1000U, nullptr, nullptr).value_or(-1) == 0)
     {
-        static_cast<void>(RPC::InvokeRpcServerUnregisterIf(&ifSpec, nullptr, 1U));
+        childVerify.VerifyEq(RPC::InvokeRpcServerUnregisterIf(&ifSpec, nullptr, 1U), 0ULL, "InvokeRpcServerUnregisterIf");
     }
 
     // Real RpcServerInterfaceGroup lifecycle (CreateW/A -> Activate -> InqBindings -> Deactivate -> Close)
@@ -229,14 +231,14 @@ int ChildWave3RpcServerAndGlobals()
     void* hGroupW = nullptr;
     if (RPC::InvokeRpcServerInterfaceGroupCreateW(&ifTmplW, 1U, &epTmplW, 1U, 0U, nullptr, nullptr, &hGroupW).value_or(-1) == 0 && hGroupW != nullptr)
     {
-        static_cast<void>(RPC::InvokeRpcServerInterfaceGroupActivate(hGroupW));
+        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupActivate(hGroupW), "InvokeRpcServerInterfaceGroupActivate");
         void* grpBv = nullptr;
         if (RPC::InvokeRpcServerInterfaceGroupInqBindings(hGroupW, &grpBv).value_or(-1) == 0 && grpBv != nullptr)
         {
-            static_cast<void>(RPC::InvokeRpcBindingVectorFree(&grpBv));
+            childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcBindingVectorFree(&grpBv), "InvokeRpcBindingVectorFree");
         }
-        static_cast<void>(RPC::InvokeRpcServerInterfaceGroupDeactivate(hGroupW, 1U));
-        static_cast<void>(RPC::InvokeRpcServerInterfaceGroupClose(hGroupW));
+        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupDeactivate(hGroupW, 1U), "InvokeRpcServerInterfaceGroupDeactivate");
+        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupClose(hGroupW), "InvokeRpcServerInterfaceGroupClose");
     }
     RPC_INTERFACE_TEMPLATEA ifTmplA{};
     ifTmplA.IfSpec = &ifSpec;
@@ -247,24 +249,24 @@ int ChildWave3RpcServerAndGlobals()
     void* hGroupA = nullptr;
     if (RPC::InvokeRpcServerInterfaceGroupCreateA(&ifTmplA, 1U, &epTmplA, 1U, 0U, nullptr, nullptr, &hGroupA).value_or(-1) == 0 && hGroupA != nullptr)
     {
-        static_cast<void>(RPC::InvokeRpcServerInterfaceGroupClose(hGroupA));
+        childVerify.VerifyNonZeroOrLastError(RPC::InvokeRpcServerInterfaceGroupClose(hGroupA), "InvokeRpcServerInterfaceGroupClose");
     }
 
     // AuthInfo registration + ServerStartService (fails cleanly with invalid protseq/non-service)
-    static_cast<void>(RPC::InvokeRpcServerRegisterAuthInfoA(nullptr, 10U /*RPC_C_AUTHN_WINNT*/, nullptr, nullptr));
-    static_cast<void>(RPC::InvokeRpcServerRegisterAuthInfoW(nullptr, 10U, nullptr, nullptr));
-    static_cast<void>(RPC::InvokeI_RpcServerStartService(u16(psW), u16(epW), &ifSpec));
+    childVerify.VerifyEq(RPC::InvokeRpcServerRegisterAuthInfoA(nullptr, 10U /*RPC_C_AUTHN_WINNT*/, nullptr, nullptr), 0ULL, "InvokeRpcServerRegisterAuthInfoA");
+    childVerify.VerifyEq(RPC::InvokeRpcServerRegisterAuthInfoW(nullptr, 10U, nullptr, nullptr), 0ULL, "InvokeRpcServerRegisterAuthInfoW");
+    childVerify.VerifyEq(RPC::InvokeI_RpcServerStartService(u16(psW), u16(epW), &ifSpec), 0ULL, "InvokeI_RpcServerStartService");
 
     // Restricted-token DllRegisterServer (must fail with access denied / zero registry mutation)
     {
         Fix::ScopedRestrictedThreadToken restr;
         if (restr.Active())
         {
-            static_cast<void>(RPC::InvokeDllRegisterServer());
+            childVerify.VerifyNonZeroOrLastError(RPC::InvokeDllRegisterServer(), "InvokeDllRegisterServer");
         }
     }
 
-    return 0;
+    return childVerify.ExitCode();
 }
 
 const Fix::ChildSpecRegistrar g_regWave3Rpc("wave3_rpcrt4_server_globals", &ChildWave3RpcServerAndGlobals);
@@ -278,7 +280,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     EXPECT_EQ(RPC::InvokeNdrGetSimpleTypeBufferAlignment(0x08U /*FC_LONG*/).value_or(static_cast<std::uint8_t>(0U)), 3U);
     EXPECT_EQ(RPC::InvokeNdrGetSimpleTypeBufferSize(0x08U /*FC_LONG*/).value_or(static_cast<std::uint8_t>(0U)), 4U);
     EXPECT_EQ(RPC::InvokeNdrGetSimpleTypeMemorySize(0x08U /*FC_LONG*/).value_or(static_cast<std::uint8_t>(0U)), 4U);
-    EXPECT_TRUE(RPC::InvokeNdrGetTypeFlags(0x08U).has_value());
+    CbNt::Testing::ExpectBoolTrue(RPC::InvokeNdrGetTypeFlags(0x08U), "InvokeNdrGetTypeFlags");
     EXPECT_EQ(RPC::InvokeNdrProxyErrorHandler(0x80070005U).value_or(0), static_cast<std::int32_t>(0x80070005U));
 
     void* oleMem = RPC::InvokeNdrOleAllocate(64U).value_or(nullptr);
@@ -299,7 +301,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     void* smMem = RPC::InvokeNdrRpcSmClientAllocate(64U).value_or(nullptr);
     ASSERT_NE(smMem, nullptr);
     EXPECT_TRUE(RPC::InvokeNdrRpcSmClientFree(smMem).has_value());
-    EXPECT_TRUE(RPC::InvokeRpcSmClientFree(nullptr).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcSmClientFree(nullptr), 0ULL, "InvokeRpcSmClientFree");
 
     // B. Real MIDL_STUB_MESSAGE fixture + Correlation + FullPointerXlat + NdrAllocate
     RPC_MESSAGE rpcMsg{};
@@ -328,9 +330,9 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     std::uint8_t dummyTarget = 0x5AU;
     void* queriedPtr = nullptr;
     void* queriedPtr2 = nullptr;
-    EXPECT_TRUE(RPC::InvokeNdrFullPointerQueryRefId(xlat, 1U, 1U, &queriedPtr, &queriedPtr2).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeNdrFullPointerQueryRefId(xlat, 1U, 1U, &queriedPtr, &queriedPtr2), 0ULL, "InvokeNdrFullPointerQueryRefId");
     EXPECT_TRUE(RPC::InvokeNdrFullPointerInsertRefId(xlat, 1U, &dummyTarget, &dummyTarget).has_value());
-    EXPECT_TRUE(RPC::InvokeNdrFullPointerFree(xlat, &dummyTarget).has_value());
+    CbNt::Testing::ExpectBoolTrue(RPC::InvokeNdrFullPointerFree(xlat, &dummyTarget), "InvokeNdrFullPointerFree");
     EXPECT_TRUE(RPC::InvokeNdrFullPointerXlatFree(xlat).has_value());
 
     std::array<std::uint8_t, 512> corrMem{};
@@ -343,7 +345,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     CbntMidlFree(ndrAllocPtr);
 
     RPC_VERSION dcomVer{};
-    EXPECT_TRUE(RPC::InvokeNdrGetDcomProtocolVersion(&stubMsg, &dcomVer).has_value());
+    CbNt::Testing::ExpectHrErr(RPC::InvokeNdrGetDcomProtocolVersion(&stubMsg, &dcomVer), "InvokeNdrGetDcomProtocolVersion");
 
     // C. Real NDR SimpleType + SimpleStruct + FixedArray + ConformantString + NonConformantString + Pointer + OutInit round-trips!
     auto resetWire = [&](bool clear = false) noexcept {
@@ -668,8 +670,8 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
             EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeDecode2(hDec, &pickInfo, &stubDesc, kFmtSimpleStruct, &decOut); }));
             RPC_SYNTAX_IDENTIFIER procIf{};
             std::uint32_t procNum = 0U;
-            EXPECT_TRUE(RPC::InvokeMesInqProcEncodingId(hDec, &procIf, &procNum).has_value());
-            static_cast<void>(RPC::InvokeMesHandleFree(hDec));
+            CbNt::Testing::ExpectValNe(RPC::InvokeMesInqProcEncodingId(hDec, &procIf, &procNum), 0ULL, "InvokeMesInqProcEncodingId");
+            CbNt::Testing::ExpectValEq(RPC::InvokeMesHandleFree(hDec), 0ULL, "InvokeMesHandleFree");
         }
         // NOTE: dynBuf stays owned by hMes until after MesHandleFree(hMes)!
     }
@@ -700,8 +702,8 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode2(nullptr, &stubDesc, kFmtEnd); }));
     EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode3(nullptr, &mesProxyInfo, 0U, nullptr); }));
     // Call MesIncrementalHandleReset AFTER *All/*3 so hMes keeps its valid allocator while pickling!
-    EXPECT_TRUE(RPC::InvokeMesIncrementalHandleReset(hMes, nullptr, nullptr, nullptr, nullptr, 0U /*MES_ENCODE*/).has_value());
-    static_cast<void>(RPC::InvokeMesHandleFree(hMes));
+    CbNt::Testing::ExpectValNe(RPC::InvokeMesIncrementalHandleReset(hMes, nullptr, nullptr, nullptr, nullptr, 0U /*MES_ENCODE*/), 0ULL, "InvokeMesIncrementalHandleReset");
+    CbNt::Testing::ExpectValEq(RPC::InvokeMesHandleFree(hMes), 0ULL, "InvokeMesHandleFree");
     if (dynBuf != nullptr) CbntMidlFree(dynBuf);
 
     // E. Context Handle marshaling/unmarshaling, ServerInitialize*, ClientCall/ServerCall/StubCall SEH boundaries
@@ -721,7 +723,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     void* savedRpcHandle = rpcMsg.Handle;
     rpcMsg.Handle = &mockCtxCall.pVtbl;
     // Ensure TEB->ReservedForNtRpc (RPCRT4 THREAD*) is initialized for NDRCContextMarshall!
-    static_cast<void>(RPC::InvokeRpcMgmtSetCancelTimeout(0));
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcMgmtSetCancelTimeout(0), 0ULL, "InvokeRpcMgmtSetCancelTimeout");
     const bool ctxAllocEnabled = (RPC::InvokeRpcSmEnableAllocate().value_or(-1) == 0);
     std::array<std::uint8_t, 256> ctxNdrBuf{};
     stubMsg.Buffer = ctxNdrBuf.data();
@@ -775,8 +777,8 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
         EXPECT_EQ(readWireMagic, kWireMagic);
     }
     rpcMsg.Handle = savedRpcHandle;
-    if (ctxAllocEnabled) static_cast<void>(RPC::InvokeRpcSmDisableAllocate());
-    static_cast<void>(RPC::InvokeRpcMgmtSetCancelTimeout(-1));
+    if (ctxAllocEnabled) CbNt::Testing::ExpectValEq(RPC::InvokeRpcSmDisableAllocate(), 0ULL, "InvokeRpcSmDisableAllocate");
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcMgmtSetCancelTimeout(-1), 0ULL, "InvokeRpcMgmtSetCancelTimeout");
 
 #if defined(_M_X64)
     // Server/Stub/Proxy Initialize + GetBuffer/FreeBuffer/SendReceive + Call engines under SEH guard (x64 mock-vtable ABI)
@@ -883,7 +885,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrClientCall3(&mesProxyInfo, 0U, nullptr); }));
     // Variadic Ndr*AsyncClientCall* engines require a valid PRPC_ASYNC_STATE / This as their first variadic arg!
     RPC_ASYNC_STATE ndrAsyncSt{};
-    static_cast<void>(RPC::InvokeRpcAsyncInitializeHandle(&ndrAsyncSt, sizeof(ndrAsyncSt)));
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcAsyncInitializeHandle(&ndrAsyncSt, sizeof(ndrAsyncSt)), 0ULL, "InvokeRpcAsyncInitializeHandle");
     if (const auto fn = RPC::ResolveNdrAsyncClientCall(); fn.has_value() && *fn != nullptr)
     {
         using TFnVar2 = std::uintptr_t(__cdecl*)(const void*, const void*, void*);
@@ -987,22 +989,22 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
 
     void* hBindCopy = nullptr;
     EXPECT_EQ(RPC::InvokeI_RpcBindingCopy(hBind, &hBindCopy).value_or(-1), 0);
-    if (hBindCopy != nullptr) static_cast<void>(RPC::InvokeRpcBindingFree(&hBindCopy));
+    if (hBindCopy != nullptr) CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&hBindCopy), 0ULL, "InvokeRpcBindingFree");
 
     std::uint32_t transType = 0U;
     EXPECT_EQ(RPC::InvokeI_RpcBindingInqTransportType(hBind, &transType).value_or(-1), 0);
     EXPECT_EQ(transType, 4U /*TRANSPORT_TYPE_LPC*/);
     std::uint32_t isSrvLocal = 0U;
-    EXPECT_TRUE(RPC::InvokeI_RpcBindingIsServerLocal(hBind, &isSrvLocal).has_value());
-    EXPECT_TRUE(RPC::InvokeI_RpcBindingSetPrivateOption(hBind, 1U, 0U).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcBindingIsServerLocal(hBind, &isSrvLocal), 0ULL, "InvokeI_RpcBindingIsServerLocal");
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcBindingSetPrivateOption(hBind, 1U, 0U), 0ULL, "InvokeI_RpcBindingSetPrivateOption");
     void* staticStr = nullptr;
     if (RPC::InvokeI_RpcBindingToStaticStringBindingW(hBind, &staticStr).value_or(-1) == 0 && staticStr != nullptr)
     {
         auto* pWStr = static_cast<std::uint16_t*>(staticStr);
-        static_cast<void>(RPC::InvokeRpcStringFreeW(&pWStr));
+        CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&pWStr), "InvokeRpcStringFreeW");
     }
     EXPECT_EQ(RPC::InvokeRpcBindingUnbind(hBind).value_or(-1), 0);
-    static_cast<void>(RPC::InvokeRpcBindingFree(&hBind));
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&hBind), 0ULL, "InvokeRpcBindingFree");
 
     RPC_BINDING_HANDLE_TEMPLATE_V1_A tmplA{};
     tmplA.Version = 1U;
@@ -1010,7 +1012,7 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     void* hBindA = nullptr;
     if (RPC::InvokeRpcBindingCreateA(&tmplA, nullptr, nullptr, &hBindA).value_or(-1) == 0 && hBindA != nullptr)
     {
-        static_cast<void>(RPC::InvokeRpcBindingFree(&hBindA));
+        CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&hBindA), 0ULL, "InvokeRpcBindingFree");
     }
 
     // Real local Endpoint Mapper inquiry begin -> done!
@@ -1035,7 +1037,7 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     EXPECT_NE(RPC::InvokeRpcAsyncCompleteCall(&asyncSt, &replyVal).value_or(0), 0);
     EXPECT_EQ(RPC::InvokeRpcAsyncRegisterInfo(&asyncSt).value_or(-1), 0);
     RPC_MESSAGE emptyRpcMsg{};
-    EXPECT_TRUE(RPC::InvokeI_RpcAsyncSetHandle(&emptyRpcMsg, &asyncSt).has_value());
+    CbNt::Testing::ExpectValNe(RPC::InvokeI_RpcAsyncSetHandle(&emptyRpcMsg, &asyncSt), 0ULL, "InvokeI_RpcAsyncSetHandle");
 
     // D. Positive I_RpcInit*Imports table population + I_RpcEnableWmiTrace + I_RpcGetCurrentCallHandle + Mutex + ThreadEvent!
     std::array<void*, 64> impTable{};
@@ -1055,9 +1057,9 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     EXPECT_EQ(RPC::InvokeI_RpcEnableWmiTrace(0U, &wmiTraceOut).value_or(1U), 0U);
     EXPECT_NE(wmiTraceOut, 0ULL);
     EXPECT_EQ(RPC::InvokeI_RpcGetCurrentCallHandle().value_or(std::bit_cast<void*>(static_cast<std::uintptr_t>(1U))), nullptr);
-    EXPECT_TRUE(RPC::InvokeI_RpcTransGetThreadEvent().has_value());
-    EXPECT_TRUE(RPC::InvokeI_RpcTransGetThreadEventThreadOptional().has_value());
-    EXPECT_TRUE(RPC::InvokeI_RpcTransDatagramFree(0U, 0U).has_value());
+    CbNt::Testing::ExpectValNe(RPC::InvokeI_RpcTransGetThreadEvent(), 0ULL, "InvokeI_RpcTransGetThreadEvent");
+    CbNt::Testing::ExpectValNe(RPC::InvokeI_RpcTransGetThreadEventThreadOptional(), 0ULL, "InvokeI_RpcTransGetThreadEventThreadOptional");
+    CbNt::Testing::ExpectValNe(RPC::InvokeI_RpcTransDatagramFree(0U, 0U), 0ULL, "InvokeI_RpcTransDatagramFree");
 
     // Real I_RpcRequestMutex -> I_RpcClearMutex on a null-initialized mutex slot!
     void* rpcMtx = nullptr;
@@ -1072,10 +1074,10 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     wchar_t npSrv[] = L"\\\\.";
     wchar_t npSvc[] = L"\\PIPE\\CbntNonExistentRpcPipe";
     wchar_t npOpt[] = L"";
-    EXPECT_TRUE(RPC::InvokeI_RpcBindingCreateNP(std::bit_cast<std::uint16_t*>(&npSrv[0]), std::bit_cast<std::uint16_t*>(&npSvc[0]), std::bit_cast<std::uint16_t*>(&npOpt[0]), &npBind).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcBindingCreateNP(std::bit_cast<std::uint16_t*>(&npSrv[0]), std::bit_cast<std::uint16_t*>(&npSvc[0]), std::bit_cast<std::uint16_t*>(&npOpt[0]), &npBind), 0ULL, "InvokeI_RpcBindingCreateNP");
     if (npBind != nullptr)
     {
-        static_cast<void>(RPC::InvokeRpcBindingFree(&npBind));
+        CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&npBind), 0ULL, "InvokeRpcBindingFree");
     }
     void* ahOut = nullptr;
     EXPECT_NE(RPC::InvokeI_RpcBindingHandleToAsyncHandle(nullptr, &ahOut).value_or(0), 0);
@@ -1098,7 +1100,7 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     std::uint32_t clLocal = 0U;
     EXPECT_NE(RPC::InvokeI_RpcBindingIsClientLocal(nullptr, &clLocal).value_or(0), 0);
     std::uint64_t certProvOut = 0ULL;
-    EXPECT_TRUE(RPC::InvokeI_RpcCertProcessAndProvision(0U, 0U, 0U, &certProvOut).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcCertProcessAndProvision(0U, 0U, 0U, &certProvOut), 0ULL, "InvokeI_RpcCertProcessAndProvision");
     // Explicit hard-barrier allowlist: I_RpcCompleteAndFree unconditionally dereferences internal LRPC_FAST_CCALL* and calls HeapFree(lpMem)
     EXPECT_TRUE(RPC::ResolveI_RpcCompleteAndFree().has_value());
     std::int32_t filtOut = 0;
@@ -1177,13 +1179,13 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     std::array<std::uint8_t, 64> calloutSt{};
     std::uint16_t emptyDllW[] = { 0U };
     EXPECT_TRUE(RPC::InvokeI_RpcRecordCalloutFailure(0, calloutSt.data(), emptyDllW).has_value());
-    EXPECT_TRUE(RPC::InvokeI_RpcSNCHOption(2, nullptr).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcSNCHOption(2, nullptr), 0ULL, "InvokeI_RpcSNCHOption");
     EXPECT_NE(RPC::InvokeI_RpcSend(&mockRpcMsg).value_or(0), 0);
     EXPECT_NE(RPC::InvokeI_RpcSendReceive(&mockRpcMsg).value_or(0), 0);
     EXPECT_GE(mockMsgObj.calls.load(std::memory_order_relaxed), 6U);
     std::uint16_t allocPort = 0U;
-    EXPECT_TRUE(RPC::InvokeI_RpcServerAllocateIpPort(0, &allocPort).has_value());
-    EXPECT_TRUE(RPC::InvokeI_RpcServerCheckClientRestriction(nullptr).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcServerAllocateIpPort(0, &allocPort), 0ULL, "InvokeI_RpcServerAllocateIpPort");
+    CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcServerCheckClientRestriction(nullptr), 0ULL, "InvokeI_RpcServerCheckClientRestriction");
     std::uint32_t assocId = 0U;
     EXPECT_NE(RPC::InvokeI_RpcServerGetAssociationID(nullptr, &assocId).value_or(0), 0);
     std::array<std::uint8_t, 64> addrBuf{};
@@ -1205,14 +1207,14 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     void* sf1P = nullptr;
     EXPECT_NE(RPC::InvokeI_RpcSystemFunction001(99, &sf1Q, &sf1P).value_or(0U), 0U);
     std::uint32_t ioBytes = 0U;
-    EXPECT_TRUE(RPC::InvokeI_RpcTransIoCancelled(nullptr, &ioBytes).has_value());
+    CbNt::Testing::ExpectValNe(RPC::InvokeI_RpcTransIoCancelled(nullptr, &ioBytes), 0ULL, "InvokeI_RpcTransIoCancelled");
 
     // AllocatePacket / ReallocPacket (use real RpcAllocateBuffer/I_RpcBCacheFree-backed BCACHE via nullptr or SEH guard)
     EXPECT_TRUE(RunRpcSeh([&] {
         void* pkt = RPC::InvokeI_RpcTransConnectionAllocatePacket(nullptr, 32U).value_or(nullptr);
         if (pkt != nullptr)
         {
-            static_cast<void>(RPC::InvokeI_RpcTransConnectionReallocPacket(nullptr, &pkt, 16U, 64U));
+            CbNt::Testing::ExpectValEq(RPC::InvokeI_RpcTransConnectionReallocPacket(nullptr, &pkt, 16U, 64U), 0ULL, "InvokeI_RpcTransConnectionReallocPacket");
             static_cast<void>(RPC::InvokeI_RpcBCacheFree(pkt));
         }
         return 0;
@@ -1235,9 +1237,9 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     EXPECT_NE(RPC::InvokeRpcEpRegisterNoReplaceW(nullptr, nullptr, nullptr, nullptr).value_or(0), 0);
     EXPECT_NE(RPC::InvokeRpcEpResolveBinding(nullptr, nullptr).value_or(0), 0);
     void* authzCtx = nullptr;
-    EXPECT_TRUE(RPC::InvokeRpcFreeAuthorizationContext(&authzCtx).has_value());
+    CbNt::Testing::ExpectWin32Err(RPC::InvokeRpcFreeAuthorizationContext(&authzCtx), "InvokeRpcFreeAuthorizationContext");
     void* ifVec = nullptr;
-    EXPECT_TRUE(RPC::InvokeRpcIfIdVectorFree(&ifVec).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeRpcIfIdVectorFree(&ifVec), 0ULL, "InvokeRpcIfIdVectorFree");
     EXPECT_NE(RPC::InvokeRpcImpersonateClient(nullptr).value_or(0), 0);
     EXPECT_NE(RPC::InvokeRpcImpersonateClient2(nullptr).value_or(0), 0);
     EXPECT_NE(RPC::InvokeRpcImpersonateClientContainer(nullptr).value_or(0), 0);
@@ -1246,7 +1248,7 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     EXPECT_TRUE(mgmtIfRes.has_value());
     if (mgmtIfRes.value_or(-1) == 0 && ifVec != nullptr)
     {
-        static_cast<void>(RPC::InvokeRpcIfIdVectorFree(&ifVec));
+        CbNt::Testing::ExpectValEq(RPC::InvokeRpcIfIdVectorFree(&ifVec), 0ULL, "InvokeRpcIfIdVectorFree");
     }
     EXPECT_NE(RPC::InvokeRpcMgmtInqServerPrincNameA(nullptr, 10U, &princBuf).value_or(0), 0);
     EXPECT_NE(RPC::InvokeRpcMgmtInqServerPrincNameW(nullptr, 10U, &princBuf).value_or(0), 0);
@@ -1263,13 +1265,13 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     if (RPC::InvokeRpcServerInqDefaultPrincNameA(10U, &defPrincA).value_or(-1) == 0 && defPrincA != nullptr)
     {
         auto* pA = static_cast<std::uint8_t*>(defPrincA);
-        static_cast<void>(RPC::InvokeRpcStringFreeA(&pA));
+        CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeA(&pA), "InvokeRpcStringFreeA");
     }
     void* defPrincW = nullptr;
     if (RPC::InvokeRpcServerInqDefaultPrincNameW(10U, &defPrincW).value_or(-1) == 0 && defPrincW != nullptr)
     {
         auto* pW = static_cast<std::uint16_t*>(defPrincW);
-        static_cast<void>(RPC::InvokeRpcStringFreeW(&pW));
+        CbNt::Testing::ExpectVoidAbiCall(RPC::InvokeRpcStringFreeW(&pW), "InvokeRpcStringFreeW");
     }
     EXPECT_NE(RPC::InvokeRpcServerSubscribeForNotification(nullptr, 0U, 0U, nullptr).value_or(0), 0);
     EXPECT_NE(RPC::InvokeRpcServerTestCancel(nullptr).value_or(0), 0);
@@ -1342,11 +1344,11 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     }
     else
     {
-        EXPECT_TRUE(RPC::InvokeNdrpReleaseTypeGenCookie(0U).has_value());
+        CbNt::Testing::ExpectNonZeroOrLastError(RPC::InvokeNdrpReleaseTypeGenCookie(0U), "InvokeNdrpReleaseTypeGenCookie");
     }
-    EXPECT_TRUE(RPC::InvokeNdrpReleaseTypeFormatString(0U).has_value());
-    EXPECT_TRUE(RPC::InvokeNdrpVarVtOfTypeDesc(rpcTiAddr, std::bit_cast<std::uintptr_t>(fakeFuncDesc.data()), std::bit_cast<std::uintptr_t>(&fakeVarVt)).has_value());
-    EXPECT_TRUE(RPC::InvokeNdrGetBaseInterfaceFromStub(rpcTiAddr, std::bit_cast<std::uintptr_t>(&tiProxyOut), std::bit_cast<std::uintptr_t>(&tiUnkOut)).has_value());
+    CbNt::Testing::ExpectValEq(RPC::InvokeNdrpReleaseTypeFormatString(0U), 0ULL, "InvokeNdrpReleaseTypeFormatString");
+    CbNt::Testing::ExpectHrErr(RPC::InvokeNdrpVarVtOfTypeDesc(rpcTiAddr, std::bit_cast<std::uintptr_t>(fakeFuncDesc.data()), std::bit_cast<std::uintptr_t>(&fakeVarVt)), "InvokeNdrpVarVtOfTypeDesc");
+    CbNt::Testing::ExpectBoolTrue(RPC::InvokeNdrGetBaseInterfaceFromStub(rpcTiAddr, std::bit_cast<std::uintptr_t>(&tiProxyOut), std::bit_cast<std::uintptr_t>(&tiUnkOut)), "InvokeNdrGetBaseInterfaceFromStub");
 
     // Real minimal CStdStubBuffer + CStdPSFactoryBuffer in-memory objects for CStdStubBuffer_* & NdrDll*!
     struct LocalStubBuf
@@ -1403,13 +1405,13 @@ TEST(Func_Cap2_Wave3, RpcRt4BindingsAsyncInternalStubAndChildServer)
     EXPECT_LT(RPC::InvokeNdrDllGetClassObject(&kCbntRpcIfUuid, &kCbntRpcIfUuid, &qiOut, emptyProxyList, nullptr, &psf).value_or(0), 0);
     EXPECT_EQ(RPC::InvokeCStdStubBuffer_AddRef(&stubBuf).value_or(0U), 2U);
     EXPECT_EQ(RPC::InvokeCStdStubBuffer_CountRefs(&stubBuf).value_or(99U), 0U);
-    EXPECT_TRUE(RPC::InvokeCStdStubBuffer_Connect(&stubBuf, &rpcTi).has_value());
+    CbNt::Testing::ExpectHrErr(RPC::InvokeCStdStubBuffer_Connect(&stubBuf, &rpcTi), "InvokeCStdStubBuffer_Connect");
     EXPECT_TRUE(RPC::InvokeCStdStubBuffer_Disconnect(&stubBuf).has_value());
     void* dbgUnk = nullptr;
     EXPECT_EQ(RPC::InvokeCStdStubBuffer_DebugServerQueryInterface(&stubBuf, &dbgUnk).value_or(0), static_cast<std::int32_t>(0x800401FDU /*CO_E_OBJNOTCONNECTED*/));
     EXPECT_TRUE(RPC::InvokeCStdStubBuffer_DebugServerRelease(&stubBuf, dbgUnk).has_value());
     EXPECT_LT(RPC::InvokeCStdStubBuffer_QueryInterface(&stubBuf, &kCbntRpcIfUuid, &qiOut).value_or(0), 0);
-    EXPECT_TRUE(RPC::InvokeCStdStubBuffer_IsIIDSupported(&stubBuf, &kCbntRpcIfUuid).has_value());
+    CbNt::Testing::ExpectPtrNull(RPC::InvokeCStdStubBuffer_IsIIDSupported(&stubBuf, &kCbntRpcIfUuid), "InvokeCStdStubBuffer_IsIIDSupported");
     emptyRpcMsg.ProcNum = 3U;
     EXPECT_EQ(RPC::InvokeCStdStubBuffer_Invoke(&stubBuf, &emptyRpcMsg, nullptr).value_or(-1), 0);
     EXPECT_EQ(LocalRpcStubFn::Counter().load(std::memory_order_relaxed), 1U);

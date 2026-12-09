@@ -5,6 +5,7 @@
 ///        and ScopedRestrictedThreadToken security-boundary checks for all privileged mutators.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/AdvApi32Exports.h>
 #include <Layers/RpcRt4Exports.h>
@@ -39,28 +40,29 @@ namespace Fix = CbNt::Testing;
 // ============================================================================
 int ChildWave2SecHostIsolated()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     // 1. Process-global callbacks & RPC security helpers
-    static_cast<void>(SH::InvokeI_RegisterSvchostNotificationCallback(nullptr));
-    static_cast<void>(SH::InvokeSetLocalRpcServerProtseqSecurity());
-    static_cast<void>(SH::InvokeSetLocalRpcServerInterfaceSecurity(nullptr, nullptr, nullptr));
+    childVerify.VerifyEq(SH::InvokeI_RegisterSvchostNotificationCallback(nullptr), 0ULL, "InvokeI_RegisterSvchostNotificationCallback");
+    childVerify.VerifyEq(SH::InvokeSetLocalRpcServerProtseqSecurity(), 0ULL, "InvokeSetLocalRpcServerProtseqSecurity");
+    childVerify.VerifyHrErr(SH::InvokeSetLocalRpcServerInterfaceSecurity(nullptr, nullptr, nullptr), "InvokeSetLocalRpcServerInterfaceSecurity");
 
     // 2. Credential profile notifications & internal Credp* encoding/conversion boundaries
-    static_cast<void>(SH::InvokeCredProfileLoadedEx(0U));
-    static_cast<void>(SH::InvokeCredProfileUnloaded());
+    childVerify.VerifyBoolTrue(SH::InvokeCredProfileLoadedEx(0U), "InvokeCredProfileLoadedEx");
+    childVerify.VerifyBoolTrue(SH::InvokeCredProfileUnloaded(), "InvokeCredProfileUnloaded");
     std::array<std::uint64_t, 16> emptyCred{};
-    static_cast<void>(SH::InvokeCredpConvertOneCredentialSize(0, emptyCred.data()));
+    childVerify.VerifyNe(SH::InvokeCredpConvertOneCredentialSize(0, emptyCred.data()), 0ULL, "InvokeCredpConvertOneCredentialSize");
     void* convCredOut = nullptr;
-    static_cast<void>(SH::InvokeCredpConvertCredential(0, 0, nullptr, &convCredOut));
+    childVerify.VerifyWin32Err(SH::InvokeCredpConvertCredential(0, 0, nullptr, &convCredOut), "InvokeCredpConvertCredential");
     if (convCredOut != nullptr) ::LocalFree(convCredOut);
     void* convTiOut = nullptr;
     std::uint32_t tiOut = 0U;
-    static_cast<void>(SH::InvokeCredpConvertTargetInfo(0, nullptr, &convTiOut, &tiOut));
+    childVerify.VerifyWin32Err(SH::InvokeCredpConvertTargetInfo(0, nullptr, &convTiOut, &tiOut), "InvokeCredpConvertTargetInfo");
     if (convTiOut != nullptr) ::LocalFree(convTiOut);
-    static_cast<void>(SH::InvokeCredpDecodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())));
-    static_cast<void>(SH::InvokeCredpEncodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())));
+    childVerify.VerifyBoolTrue(SH::InvokeCredpDecodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())), "InvokeCredpDecodeCredential");
+    childVerify.VerifyBoolTrue(SH::InvokeCredpEncodeCredential(std::bit_cast<std::uintptr_t>(emptyCred.data())), "InvokeCredpEncodeCredential");
     void* encSecretOut = nullptr;
     std::uint32_t encOut = 0U;
-    static_cast<void>(SH::InvokeCredpEncodeSecret(0, nullptr, 0U, &encSecretOut, &encOut));
+    childVerify.VerifyEq(SH::InvokeCredpEncodeSecret(0, nullptr, 0U, &encSecretOut, &encOut), 0ULL, "InvokeCredpEncodeSecret");
     if (encSecretOut != nullptr) ::LocalFree(encSecretOut);
 
     // 3. Restricted-token mutators (SCM, Audit, LSA, Isolation, Cred, ETW) — zero host mutation!
@@ -92,7 +94,7 @@ int ChildWave2SecHostIsolated()
     if (SH::InvokeStartServiceCtrlDispatcherA(emptyTblA).value_or(1) != 0) return 21;
     if (SH::InvokeStartServiceCtrlDispatcherW(emptyTblW).value_or(1) != 0) return 22;
 
-    return 0;
+    return childVerify.ExitCode();
 }
 
 const Fix::ChildSpecRegistrar g_regWave2SecHost("wave2_sechost_isolated", &ChildWave2SecHostIsolated);
@@ -130,8 +132,8 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         ASSERT_EQ(*rSub, 0U);
         ASSERT_NE(pSub, nullptr);
         EXPECT_TRUE(SH::InvokeUnsubscribeServiceChangeNotifications(pSub).has_value());
-        static_cast<void>(SH::InvokeCloseServiceHandle(hSvc));
-        static_cast<void>(SH::InvokeCloseServiceHandle(hScm));
+        CbNt::Testing::ExpectBoolTrue(SH::InvokeCloseServiceHandle(hSvc), "InvokeCloseServiceHandle");
+        CbNt::Testing::ExpectBoolTrue(SH::InvokeCloseServiceHandle(hScm), "InvokeCloseServiceHandle");
 
         // SCM mutators with null/invalid handles -> FALSE / error (zero service mutation)
         EXPECT_EQ(SH::InvokeChangeServiceConfig2A(nullptr, 0U, nullptr).value_or(1), 0);
@@ -159,7 +161,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         EXPECT_EQ(SH::InvokeStartServiceW(nullptr, 0U, nullptr).value_or(1), 0);
         EXPECT_NE(SH::InvokeReparseServiceConfig(0U, 0U, 0U).value_or(0), 0);
         std::uint32_t pwrOut = 0U;
-        EXPECT_TRUE(SH::InvokeScSendSynchronousPowerMessage(0ULL, 0U, nullptr, &pwrOut).has_value());
+        CbNt::Testing::ExpectValEq(SH::InvokeScSendSynchronousPowerMessage(0ULL, 0U, nullptr, &pwrOut), 0ULL, "InvokeScSendSynchronousPowerMessage");
     }
 
     // C. Internal SCM I_Sc* & I_QueryTagInformation
@@ -168,12 +170,12 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         EXPECT_TRUE(SH::InvokeI_ScIsSecurityProcess().has_value());
         EXPECT_NE(SH::InvokeI_ScPnPGetServiceName(nullptr, nullptr, 0U).value_or(0U), 0U);
         EXPECT_EQ(SH::InvokeI_ScRegisterDeviceNotification(nullptr, 0U, 0).value_or(std::bit_cast<std::uint32_t*>(static_cast<std::uintptr_t>(1U))), nullptr);
-        EXPECT_TRUE(SH::InvokeI_ScUnregisterDeviceNotification(0U).has_value());
+        CbNt::Testing::ExpectValEq(SH::InvokeI_ScUnregisterDeviceNotification(0U), 0ULL, "InvokeI_ScUnregisterDeviceNotification");
         EXPECT_NE(SH::InvokeI_ScRegisterPreshutdownRestart(0U, 0).value_or(0U), 0U);
         void* bindA = SH::InvokeI_ScRpcBindA(0U).value_or(nullptr);
-        if (bindA != nullptr) static_cast<void>(RPC::InvokeRpcBindingFree(&bindA));
+        if (bindA != nullptr) CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&bindA), 0ULL, "InvokeRpcBindingFree");
         void* bindW = SH::InvokeI_ScRpcBindW(0U).value_or(nullptr);
-        if (bindW != nullptr) static_cast<void>(RPC::InvokeRpcBindingFree(&bindW));
+        if (bindW != nullptr) CbNt::Testing::ExpectValEq(RPC::InvokeRpcBindingFree(&bindW), 0ULL, "InvokeRpcBindingFree");
         std::uint32_t pnpRes = 0U;
         EXPECT_NE(SH::InvokeI_ScSendPnPMessage(0ULL, nullptr, 0U, 0U, nullptr, &pnpRes).value_or(0U), 0U);
         EXPECT_EQ(SH::InvokeI_ScSetServiceBitsA(nullptr, 0U, 0, 0, nullptr).value_or(1), 0);
@@ -187,7 +189,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         wchar_t clearW[] = L"CbntSecret1234";
         std::uint32_t protCharsW = 0U;
         std::uint32_t protType = 0U;
-        static_cast<void>(SH::InvokeCredProtectW(0, clearW, 14U, nullptr, &protCharsW, &protType));
+        CbNt::Testing::ExpectValEq(SH::InvokeCredProtectW(0, clearW, 14U, nullptr, &protCharsW, &protType), 0ULL, "InvokeCredProtectW");
         if (protCharsW > 0U && protCharsW < 4096U)
         {
             std::vector<wchar_t> protBuf(protCharsW + 1U, L'\0');
@@ -206,12 +208,12 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
 
         char clearA[] = "CbntSecretA";
         std::uint32_t protCharsA = 0U;
-        static_cast<void>(SH::InvokeCredProtectA(0, clearA, 11U, nullptr, &protCharsA, &protType));
+        CbNt::Testing::ExpectValEq(SH::InvokeCredProtectA(0, clearA, 11U, nullptr, &protCharsA, &protType), 0ULL, "InvokeCredProtectA");
         std::uint32_t zeroLenA = 0U;
         EXPECT_EQ(SH::InvokeCredUnprotectA(0, nullptr, 0U, nullptr, &zeroLenA).value_or(1), 0);
 
         std::uint32_t protCharsEx = 0U;
-        static_cast<void>(SH::InvokeCredProtectEx(0U, clearW, 14U, nullptr, &protCharsEx, &protType));
+        CbNt::Testing::ExpectValEq(SH::InvokeCredProtectEx(0U, clearW, 14U, nullptr, &protCharsEx, &protType), 0ULL, "InvokeCredProtectEx");
         EXPECT_EQ(SH::InvokeCredUnprotectEx(0U, nullptr, 0U, nullptr, &zeroLenA).value_or(1), 0);
 
         EXPECT_EQ(SH::InvokeCredBackupCredentials(0U, nullptr, nullptr, 0U, 0).value_or(1), 0);
@@ -265,7 +267,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         ASSERT_TRUE(rReg.has_value());
         if (*rReg == 0U && regH != 0ULL)
         {
-            static_cast<void>(ADV::InvokeUnregisterTraceGuids(regH));
+            CbNt::Testing::ExpectValEq(ADV::InvokeUnregisterTraceGuids(regH), 0ULL, "InvokeUnregisterTraceGuids");
         }
 
         EXPECT_EQ(SH::InvokeSetTraceCallback(&traceGuid, std::bit_cast<void*>(&LocalSecHostEtwCbs::Ev)).value_or(1U), 0U);
@@ -307,7 +309,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         ASSERT_TRUE(rPol.has_value());
         if (*rPol >= 0 && hPol != nullptr)
         {
-            static_cast<void>(SH::InvokeLsaLookupClose(hPol));
+            CbNt::Testing::ExpectValEq(SH::InvokeLsaLookupClose(hPol), 0ULL, "InvokeLsaLookupClose");
         }
 
         EXPECT_LT(SH::InvokeLsaAddAccountRights(nullptr, nullptr, nullptr, 0U).value_or(0), 0);
@@ -326,7 +328,7 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         ASSERT_TRUE(rCredPol.has_value());
         if (*rCredPol >= 0 && credPol != nullptr)
         {
-            static_cast<void>(SH::InvokeLsaLookupClose(credPol));
+            CbNt::Testing::ExpectNonZeroOrLastError(SH::InvokeLsaLookupClose(credPol), "InvokeLsaLookupClose");
         }
         EXPECT_LT(SH::InvokeLsaLookupManageSidNameMapping(0U, 0U, &credPol).value_or(0), 0);
         EXPECT_LT(SH::InvokeLsaOpenSecret(nullptr, nullptr, 0U, &hSec).value_or(0), 0);
@@ -347,8 +349,8 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         EXPECT_TRUE(SH::InvokeReleaseIdentityProviderEnumContext(static_cast<std::uintptr_t>(idpCtx)).has_value());
         std::array<std::uint64_t, 8> emptyContainer{};
         EXPECT_EQ(SH::InvokeFreeContainer(emptyContainer.data()).value_or(1U), 0U);
-        EXPECT_TRUE(SH::InvokeFreeOperandValue(nullptr).has_value());
-        EXPECT_TRUE(SH::InvokeFreeTransientObjectSecurityDescriptor(nullptr).has_value());
+        CbNt::Testing::ExpectValNe(SH::InvokeFreeOperandValue(nullptr), 0ULL, "InvokeFreeOperandValue");
+        CbNt::Testing::ExpectValNe(SH::InvokeFreeTransientObjectSecurityDescriptor(nullptr), 0ULL, "InvokeFreeTransientObjectSecurityDescriptor");
     }
 
     // H. Child-isolated sechost suite

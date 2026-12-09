@@ -6,6 +6,7 @@
 ///        file mappings, and core string/math helpers (exercising both KernelBase and Kernel32 twins).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/Kernel32Exports.h>
 #include <Layers/KernelBaseExports.h>
@@ -250,10 +251,10 @@ TEST(Func_KernelBase32_FileMemAndIpc, FileIoSyncOverlappedApcLockingAndMetadataT
         EXPECT_EQ(std::memcmp(apcBuf, "APC!", 4U), 0);
 
         // CancelIo / CancelIoEx on idle handle (returns success or ERROR_NOT_FOUND)
-        static_cast<void>(KB::InvokeCancelIo(hOv));
-        static_cast<void>(K32::InvokeCancelIo(hOv));
-        static_cast<void>(KB::InvokeCancelIoEx(hOv, nullptr));
-        static_cast<void>(K32::InvokeCancelIoEx(hOv, nullptr));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeCancelIo(hOv), "InvokeCancelIo");
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeCancelIo(hOv), "InvokeCancelIo");
+        CbNt::Testing::ExpectValEq(KB::InvokeCancelIoEx(hOv, nullptr), 0ULL, "InvokeCancelIoEx");
+        CbNt::Testing::ExpectValEq(K32::InvokeCancelIoEx(hOv, nullptr), 0ULL, "InvokeCancelIoEx");
     }
 
     // 3. Attributes, Copy, Move, Replace, HardLink, Delete, CreateDirectory/RemoveDirectory, FindFirst/Next/Close (KB + K32)
@@ -318,23 +319,23 @@ TEST(Func_KernelBase32_FileMemAndIpc, FileIoSyncOverlappedApcLockingAndMetadataT
         WIN32_FIND_DATAW fdw{};
         HANDLE hfw = KB::InvokeFindFirstFileW(patW.c_str(), &fdw).value();
         ASSERT_NE(hfw, INVALID_HANDLE_VALUE);
-        static_cast<void>(KB::InvokeFindNextFileW(hfw, &fdw));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeFindNextFileW(hfw, &fdw), "InvokeFindNextFileW");
         EXPECT_NE(KB::InvokeFindClose(hfw).value(), 0);
 
         hfw = K32::InvokeFindFirstFileExW(patW.c_str(), FindExInfoBasic, &fdw, FindExSearchNameMatch, nullptr, 0U).value();
         ASSERT_NE(hfw, INVALID_HANDLE_VALUE);
-        static_cast<void>(K32::InvokeFindNextFileW(hfw, &fdw));
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeFindNextFileW(hfw, &fdw), "InvokeFindNextFileW");
         EXPECT_NE(K32::InvokeFindClose(hfw).value(), 0);
 
         WIN32_FIND_DATAA fda{};
         HANDLE hfa = KB::InvokeFindFirstFileA(patA.c_str(), &fda).value();
         ASSERT_NE(hfa, INVALID_HANDLE_VALUE);
-        static_cast<void>(KB::InvokeFindNextFileA(hfa, &fda));
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeFindNextFileA(hfa, &fda), "InvokeFindNextFileA");
         EXPECT_NE(KB::InvokeFindClose(hfa).value(), 0);
 
         hfa = K32::InvokeFindFirstFileExA(patA.c_str(), FindExInfoBasic, &fda, FindExSearchNameMatch, nullptr, 0U).value();
         ASSERT_NE(hfa, INVALID_HANDLE_VALUE);
-        static_cast<void>(K32::InvokeFindNextFileA(hfa, &fda));
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeFindNextFileA(hfa, &fda), "InvokeFindNextFileA");
         EXPECT_NE(K32::InvokeFindClose(hfa).value(), 0);
     }
 
@@ -453,8 +454,8 @@ TEST(Func_KernelBase32_FileMemAndIpc, PathCchDiskVolumeVersionAndPipeMailslotRou
         {
             std::uint32_t retLen = 0U;
             wchar_t pathNames[MAX_PATH]{};
-            static_cast<void>(KB::InvokeGetVolumePathNamesForVolumeNameW(volGuid, pathNames, MAX_PATH, &retLen));
-            static_cast<void>(K32::InvokeGetVolumePathNamesForVolumeNameW(volGuid, pathNames, MAX_PATH, &retLen));
+            CbNt::Testing::ExpectBoolTrue(KB::InvokeGetVolumePathNamesForVolumeNameW(volGuid, pathNames, MAX_PATH, &retLen), "InvokeGetVolumePathNamesForVolumeNameW");
+            CbNt::Testing::ExpectBoolTrue(K32::InvokeGetVolumePathNamesForVolumeNameW(volGuid, pathNames, MAX_PATH, &retLen), "InvokeGetVolumePathNamesForVolumeNameW");
         }
         // Version info on ntdll.dll
         std::uint32_t vh = 0U;
@@ -598,8 +599,8 @@ TEST(Func_KernelBase32_FileMemAndIpc, VirtualMemoryHeapsGlobalLocalFileMappingAn
         EXPECT_NE(K32::InvokeHeapWalk(hh, &phe).value(), 0);
         EXPECT_NE(K32::InvokeHeapUnlock(hh).value(), 0);
         EXPECT_NE(KB::InvokeHeapFree(hh, 0U, b).value(), 0);
-        static_cast<void>(KB::InvokeHeapCompact(hh, 0U));
-        static_cast<void>(K32::InvokeHeapCompact(hh, 0U));
+        CbNt::Testing::ExpectValNe(KB::InvokeHeapCompact(hh, 0U), 0ULL, "InvokeHeapCompact");
+        CbNt::Testing::ExpectValNe(K32::InvokeHeapCompact(hh, 0U), 0ULL, "InvokeHeapCompact");
         std::uint32_t compat = 0U;
         std::size_t retLen = 0U;
         EXPECT_NE(KB::InvokeHeapQueryInformation(hh, HeapCompatibilityInformation, &compat, sizeof(compat), &retLen).value(), 0);
@@ -626,7 +627,7 @@ TEST(Func_KernelBase32_FileMemAndIpc, VirtualMemoryHeapsGlobalLocalFileMappingAn
         EXPECT_EQ(K32::InvokeGlobalHandle(gp).value(), hg);
         EXPECT_EQ(KB::InvokeGlobalFlags(hg).value() & GMEM_LOCKCOUNT, 1U);
         EXPECT_EQ(K32::InvokeGlobalFlags(hg).value() & GMEM_LOCKCOUNT, 1U);
-        static_cast<void>(K32::InvokeGlobalUnlock(hg));
+        CbNt::Testing::ExpectValEq(K32::InvokeGlobalUnlock(hg), 0ULL, "InvokeGlobalUnlock");
         hg = K32::InvokeGlobalReAlloc(hg, 128U, GMEM_MOVEABLE | GMEM_ZEROINIT).value();
         ASSERT_NE(hg, nullptr);
         EXPECT_EQ(KB::InvokeGlobalFree(hg).value(), nullptr);
@@ -639,7 +640,7 @@ TEST(Func_KernelBase32_FileMemAndIpc, VirtualMemoryHeapsGlobalLocalFileMappingAn
         ASSERT_NE(lp, nullptr);
         EXPECT_EQ(K32::InvokeLocalHandle(lp).value(), hl);
         EXPECT_EQ(KB::InvokeLocalFlags(hl).value() & LMEM_LOCKCOUNT, 1U);
-        static_cast<void>(K32::InvokeLocalUnlock(hl));
+        CbNt::Testing::ExpectValEq(K32::InvokeLocalUnlock(hl), 0ULL, "InvokeLocalUnlock");
         hl = K32::InvokeLocalReAlloc(hl, 128U, LMEM_MOVEABLE | LMEM_ZEROINIT).value();
         ASSERT_NE(hl, nullptr);
         EXPECT_EQ(K32::InvokeLocalFree(hl).value(), nullptr);

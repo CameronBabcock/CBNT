@@ -5,6 +5,7 @@
 ///        volatile registry & SID/ACL/SD/Token security, and child-isolated process state/env/CWD/error-mode/DLL-dir/exit.
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/Kernel32Exports.h>
 #include <Layers/KernelBaseExports.h>
@@ -91,6 +92,7 @@ BOOL CALLBACK KbInitOnceCb(PINIT_ONCE, PVOID param, PVOID* outCtx) noexcept
 // Child-isolated workers for process-global state mutations & ExitProcess
 int ChildK32GlobalState()
 {
+    CbNt::Testing::ChildOutcomeTracker childVerify;
     ScopedTempDir tmp(L"cbnt_k32c");
     if (!tmp.Valid()) return 10;
 
@@ -119,12 +121,12 @@ int ChildK32GlobalState()
 
     // Error mode, thread error mode, DLL directory, File APIs ANSI/OEM, LastError (KB + K32)
     const std::uint32_t prevEm = KB::InvokeSetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX).value();
-    static_cast<void>(K32::InvokeGetErrorMode().value());
-    static_cast<void>(KB::InvokeGetErrorMode().value());
+    childVerify.VerifyNe(K32::InvokeGetErrorMode(), 0ULL, "InvokeGetErrorMode");
+    childVerify.VerifyNe(KB::InvokeGetErrorMode(), 0ULL, "InvokeGetErrorMode");
     std::uint32_t oldTem = 0U;
     if (KB::InvokeSetThreadErrorMode(SEM_FAILCRITICALERRORS, &oldTem).value() == 0) return 25;
     if (K32::InvokeSetThreadErrorMode(oldTem, &oldTem).value() == 0) return 26;
-    static_cast<void>(K32::InvokeSetErrorMode(prevEm));
+    childVerify.VerifyWin32Err(K32::InvokeSetErrorMode(prevEm), "InvokeSetErrorMode");
 
     if (K32::InvokeSetDllDirectoryW(tmp.Path().c_str()).value() == 0) return 27;
     wchar_t ddBuf[MAX_PATH]{};
@@ -144,7 +146,7 @@ int ChildK32GlobalState()
     static_cast<void>(K32::InvokeSetLastError(0U));
     if (KB::InvokeGetLastError().value() != 0U) return 35;
 
-    return 0;
+    return childVerify.ExitCode();
 }
 
 int ChildK32Exit51()
@@ -242,7 +244,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         ::CloseHandle(tmEx);
 
         static_cast<void>(KB::InvokeSleep(1U));
-        static_cast<void>(K32::InvokeSleepEx(1U, TRUE));
+        CbNt::Testing::ExpectValEq(K32::InvokeSleepEx(1U, TRUE), 0ULL, "InvokeSleepEx");
     }
 
     // 2. SRWLock, CriticalSection, ConditionVariable, InitOnce, TLS & FLS (KB + K32)
@@ -258,25 +260,25 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         static_cast<void>(KB::InvokeReleaseSRWLockShared(&srw));
 
         CRITICAL_SECTION cs{};
-        static_cast<void>(KB::InvokeInitializeCriticalSection(&cs));
+        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeInitializeCriticalSection(&cs), "InvokeInitializeCriticalSection");
         EXPECT_NE(KB::InvokeTryEnterCriticalSection(&cs).value(), 0);
-        static_cast<void>(K32::InvokeLeaveCriticalSection(&cs));
-        static_cast<void>(K32::InvokeSetCriticalSectionSpinCount(&cs, 400U));
-        static_cast<void>(K32::InvokeEnterCriticalSection(&cs));
+        CbNt::Testing::ExpectVoidAbiCall(K32::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
+        CbNt::Testing::ExpectWin32Err(K32::InvokeSetCriticalSectionSpinCount(&cs, 400U), "InvokeSetCriticalSectionSpinCount");
+        CbNt::Testing::ExpectVoidAbiCall(K32::InvokeEnterCriticalSection(&cs), "InvokeEnterCriticalSection");
         CONDITION_VARIABLE cv{};
         static_cast<void>(KB::InvokeInitializeConditionVariable(&cv));
         static_cast<void>(KB::InvokeWakeConditionVariable(&cv));
         static_cast<void>(K32::InvokeWakeAllConditionVariable(&cv));
         EXPECT_EQ(KB::InvokeSleepConditionVariableCS(&cv, &cs, 0U).value(), 0);
-        static_cast<void>(KB::InvokeLeaveCriticalSection(&cs));
-        static_cast<void>(KB::InvokeDeleteCriticalSection(&cs));
+        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeLeaveCriticalSection(&cs), "InvokeLeaveCriticalSection");
+        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeDeleteCriticalSection(&cs), "InvokeDeleteCriticalSection");
 
         CRITICAL_SECTION cs2{};
         EXPECT_NE(K32::InvokeInitializeCriticalSectionAndSpinCount(&cs2, 200U).value(), 0);
-        static_cast<void>(K32::InvokeDeleteCriticalSection(&cs2));
+        CbNt::Testing::ExpectVoidAbiCall(K32::InvokeDeleteCriticalSection(&cs2), "InvokeDeleteCriticalSection");
         CRITICAL_SECTION cs3{};
         EXPECT_NE(KB::InvokeInitializeCriticalSectionEx(&cs3, 100U, 0U).value(), 0);
-        static_cast<void>(KB::InvokeDeleteCriticalSection(&cs3));
+        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeDeleteCriticalSection(&cs3), "InvokeDeleteCriticalSection");
 
         static_cast<void>(KB::InvokeAcquireSRWLockExclusive(&srw));
         EXPECT_EQ(K32::InvokeSleepConditionVariableSRW(&cv, &srw, 0U, 0U).value(), 0);
@@ -492,13 +494,13 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, NlsTimeSystemModuleAtomIniRegistrySe
         EXPECT_STREQ(wout, L"en-US");
         EXPECT_GT(KB::InvokeGetLocaleInfoW(0x0409U, LOCALE_SISO639LANGNAME, wout, 64).value(), 0);
         EXPECT_GT(K32::InvokeGetLocaleInfoEx(L"en-US", LOCALE_SISO639LANGNAME, wout, 64).value(), 0);
-        static_cast<void>(KB::InvokeGetUserDefaultLCID().value());
-        static_cast<void>(K32::InvokeGetUserDefaultLangID().value());
-        static_cast<void>(KB::InvokeGetUserDefaultUILanguage().value());
+        CbNt::Testing::ExpectValNe(KB::InvokeGetUserDefaultLCID(), 0ULL, "InvokeGetUserDefaultLCID");
+        CbNt::Testing::ExpectValNe(K32::InvokeGetUserDefaultLangID(), 0ULL, "InvokeGetUserDefaultLangID");
+        CbNt::Testing::ExpectValNe(KB::InvokeGetUserDefaultUILanguage(), 0ULL, "InvokeGetUserDefaultUILanguage");
         EXPECT_GT(K32::InvokeGetUserDefaultLocaleName(wout, 64).value(), 0);
-        static_cast<void>(KB::InvokeGetSystemDefaultLCID().value());
-        static_cast<void>(K32::InvokeGetSystemDefaultLangID().value());
-        static_cast<void>(KB::InvokeGetSystemDefaultUILanguage().value());
+        CbNt::Testing::ExpectValNe(KB::InvokeGetSystemDefaultLCID(), 0ULL, "InvokeGetSystemDefaultLCID");
+        CbNt::Testing::ExpectValNe(K32::InvokeGetSystemDefaultLangID(), 0ULL, "InvokeGetSystemDefaultLangID");
+        CbNt::Testing::ExpectValNe(KB::InvokeGetSystemDefaultUILanguage(), 0ULL, "InvokeGetSystemDefaultUILanguage");
         EXPECT_GT(K32::InvokeGetSystemDefaultLocaleName(wout, 64).value(), 0);
 
         SYSTEMTIME stFixed{ 2026, 1, 4, 1, 12, 30, 0, 0 };
@@ -649,7 +651,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, NlsTimeSystemModuleAtomIniRegistrySe
         ASSERT_NE(KB::InvokeOpenProcessToken(::GetCurrentProcess(), TOKEN_QUERY, &hTok).value(), 0);
         ScopedWinHandle gTok(hTok);
         std::uint32_t tokLen = 0U;
-        static_cast<void>(KB::InvokeGetTokenInformation(hTok, TokenStatistics, nullptr, 0U, &tokLen));
+        CbNt::Testing::ExpectValEq(KB::InvokeGetTokenInformation(hTok, TokenStatistics, nullptr, 0U, &tokLen), 0ULL, "InvokeGetTokenInformation");
         ASSERT_GT(tokLen, 0U);
         std::vector<std::uint8_t> tokBuf(tokLen);
         EXPECT_NE(KB::InvokeGetTokenInformation(hTok, TokenStatistics, tokBuf.data(), tokLen, &tokLen).value(), 0);
@@ -677,7 +679,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, NlsTimeSystemModuleAtomIniRegistrySe
         EXPECT_NE(KB::InvokeSetSecurityDescriptorDacl(&sd, TRUE, aclBuf.data(), FALSE).value(), 0);
         EXPECT_NE(KB::InvokeIsValidSecurityDescriptor(&sd).value(), 0);
         EXPECT_GT(KB::InvokeGetSecurityDescriptorLength(&sd).value(), 0U);
-        static_cast<void>(KB::InvokeFreeSid(worldSid));
+        CbNt::Testing::ExpectVoidAbiCall(KB::InvokeFreeSid(worldSid), "InvokeFreeSid");
     }
 
     // 4. Child-isolated global state & ExitProcess probes (KB + K32)

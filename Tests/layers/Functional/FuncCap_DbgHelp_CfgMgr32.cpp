@@ -6,6 +6,7 @@
 ///        CM_Register_Notification, CMP_* queries, and DevQuery read-only APIs).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/CfgMgr32Exports.h>
 #include <Layers/DbgHelpExports.h>
@@ -470,7 +471,7 @@ TEST(Func_CapDbgHelp, RangeMapStringMatchDiaStringAndOptions)
 
     // SymGetExtendedOption / SymSetExtendedOption
     const auto origOpt = DBG::InvokeSymGetExtendedOption(0U /*SYMOPT_EX_DISABLEACCESSTIMEUPDATE*/).value_or(0);
-    static_cast<void>(DBG::InvokeSymSetExtendedOption(0U, origOpt));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSetExtendedOption(0U, origOpt), 0ULL, "InvokeSymSetExtendedOption");
 
     // SymAllocDiaString / SymFreeDiaString
     const std::u16string diaSrc = u"CBNT_DIA_STRING";
@@ -498,9 +499,9 @@ TEST(Func_CapDbgHelp, RangeMapStringMatchDiaStringAndOptions)
 
     // SymGetHomeDirectory / W + SymSetHomeDirectory / W (restore!)
     std::array<char, MAX_PATH> homeA{};
-    static_cast<void>(DBG::InvokeSymGetHomeDirectory(0U /*hdBase*/, homeA.data(), homeA.size()));
+    CbNt::Testing::ExpectValNe(DBG::InvokeSymGetHomeDirectory(0U /*hdBase*/, homeA.data(), homeA.size()), 0ULL, "InvokeSymGetHomeDirectory");
     std::array<wchar_t, MAX_PATH> homeW{};
-    static_cast<void>(DBG::InvokeSymGetHomeDirectoryW(0U, homeW.data(), homeW.size()));
+    CbNt::Testing::ExpectValNe(DBG::InvokeSymGetHomeDirectoryW(0U, homeW.data(), homeW.size()), 0ULL, "InvokeSymGetHomeDirectoryW");
     Fix::ScopedTempDir td(L"cbnt_dbg_home");
     ASSERT_TRUE(td.Valid());
     const std::wstring tmpHomeW = td.Path();
@@ -509,23 +510,23 @@ TEST(Func_CapDbgHelp, RangeMapStringMatchDiaStringAndOptions)
     {
         tmpHomeA[i] = static_cast<char>(tmpHomeW[i]);
     }
-    static_cast<void>(DBG::InvokeSymSetHomeDirectory(nullptr, tmpHomeA.c_str()));
-    static_cast<void>(DBG::InvokeSymSetHomeDirectoryW(nullptr, tmpHomeW.c_str()));
+    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymSetHomeDirectory(nullptr, tmpHomeA.c_str()), "InvokeSymSetHomeDirectory");
+    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymSetHomeDirectoryW(nullptr, tmpHomeW.c_str()), "InvokeSymSetHomeDirectoryW");
     if (homeW[0] != L'\0')
     {
-        static_cast<void>(DBG::InvokeSymSetHomeDirectoryW(nullptr, homeW.data()));
+        CbNt::Testing::ExpectPtrNull(DBG::InvokeSymSetHomeDirectoryW(nullptr, homeW.data()), "InvokeSymSetHomeDirectoryW");
     }
 
     // SymGetParentWindow / SymSetParentWindow with HWND_MESSAGE
     HWND origHwnd = nullptr;
-    static_cast<void>(DBG::InvokeSymGetParentWindow(&origHwnd));
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymGetParentWindow(&origHwnd), "InvokeSymGetParentWindow");
     Fix::ScopedMessageWindow msgWin;
     if (msgWin.Valid())
     {
-        static_cast<void>(DBG::InvokeSymSetParentWindow(msgWin.Get()));
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymSetParentWindow(msgWin.Get()), "InvokeSymSetParentWindow");
         HWND curHwnd = nullptr;
-        static_cast<void>(DBG::InvokeSymGetParentWindow(&curHwnd));
-        static_cast<void>(DBG::InvokeSymSetParentWindow(origHwnd));
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymGetParentWindow(&curHwnd), "InvokeSymGetParentWindow");
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymSetParentWindow(origHwnd), "InvokeSymSetParentWindow");
     }
 
     // RangeMap full lifecycle over current executable PE image
@@ -554,7 +555,7 @@ TEST(Func_CapDbgHelp, RangeMapStringMatchDiaStringAndOptions)
             EXPECT_EQ(readBuf[1], static_cast<std::uint8_t>('Z'));
         }
         std::uint32_t writtenBytes = 0U;
-        static_cast<void>(DBG::InvokeRangeMapWrite(rmap, baseAddr + imgSize + 0x10000ULL, readBuf.data(), 4U, 0U, &writtenBytes));
+        CbNt::Testing::ExpectValEq(DBG::InvokeRangeMapWrite(rmap, baseAddr + imgSize + 0x10000ULL, readBuf.data(), 4U, 0U, &writtenBytes), 0ULL, "InvokeRangeMapWrite");
         EXPECT_NE(DBG::InvokeRangeMapRemove(rmap, 0xABCDULL).value_or(0), 0);
     }
     EXPECT_TRUE(DBG::InvokeRangeMapFree(rmap).has_value());
@@ -590,8 +591,8 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
     EXPECT_NE(DBG::InvokeSymRegisterCallback64(hProc, std::bit_cast<void*>(&SymEventCallback64), 0ULL).value_or(0), 0);
     EXPECT_NE(DBG::InvokeSymRegisterCallbackW64(hProc, std::bit_cast<void*>(&SymEventCallback64), 0ULL).value_or(0), 0);
     EXPECT_NE(DBG::InvokeSymRegisterFunctionEntryCallback64(hProc, std::bit_cast<void*>(&SymFuncEntryCallback64), 0ULL).value_or(0), 0);
-    static_cast<void>(DBG::InvokeSymRegisterCallback64(hProc, nullptr, 0ULL));
-    static_cast<void>(DBG::InvokeSymRegisterFunctionEntryCallback64(hProc, nullptr, 0ULL));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymRegisterCallback64(hProc, nullptr, 0ULL), 0ULL, "InvokeSymRegisterCallback64");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymRegisterFunctionEntryCallback64(hProc, nullptr, 0ULL), 0ULL, "InvokeSymRegisterFunctionEntryCallback64");
 
     // Module enumeration (all variants)
     std::uint32_t cnt1 = 0U;
@@ -611,7 +612,7 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
     EXPECT_NE(DBG::InvokeEnumerateLoadedModules(hProc, std::bit_cast<void*>(&CountModCallbackA), &cnt32).value_or(0), 0);
     EXPECT_GT(cnt32, 0U);
     std::uint32_t cntSymMod32 = 0U;
-    static_cast<void>(DBG::InvokeSymEnumerateModules(hProc, std::bit_cast<void*>(&CountSymModCallback32), &cntSymMod32));
+    CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymEnumerateModules(hProc, std::bit_cast<void*>(&CountSymModCallback32), &cntSymMod32), "InvokeSymEnumerateModules");
 #else
     static_cast<void>(&CountSymModCallback32);
     static_cast<void>(&CountModCallbackA);
@@ -669,8 +670,8 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
         EXPECT_EQ(legSym.address, kVirtBase + 0x100ULL);
         std::array<char, 128> undec{};
         EXPECT_NE(DBG::InvokeSymUnDName64(&legSym, undec.data(), static_cast<std::uint32_t>(undec.size())).value_or(0), 0);
-        static_cast<void>(DBG::InvokeSymGetSymNext64(hProc, &legSym));
-        static_cast<void>(DBG::InvokeSymGetSymPrev64(hProc, &legSym));
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymGetSymNext64(hProc, &legSym), "InvokeSymGetSymNext64");
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymGetSymPrev64(hProc, &legSym), "InvokeSymGetSymPrev64");
     }
     std::uint64_t disp64 = 0ULL;
     LocalImagehlpSymbol64 legSymAddr{};
@@ -687,56 +688,56 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
     siA.maxNameLen = 127U;
     if (DBG::InvokeSymFromName(hProc, "CbntTestSymA", &siA).value_or(0) != 0)
     {
-        static_cast<void>(DBG::InvokeSymNext(hProc, &siA));
-        static_cast<void>(DBG::InvokeSymPrev(hProc, &siA));
+        CbNt::Testing::ExpectValEq(DBG::InvokeSymNext(hProc, &siA), 0ULL, "InvokeSymNext");
+        CbNt::Testing::ExpectValEq(DBG::InvokeSymPrev(hProc, &siA), 0ULL, "InvokeSymPrev");
         LocalSymbolInfoA siIdx{};
         siIdx.sizeOfStruct = sizeof(LocalSymbolInfoA) - 128U + 1U;
         siIdx.maxNameLen = 127U;
-        static_cast<void>(DBG::InvokeSymFromIndex(hProc, kVirtBase, siA.index, &siIdx));
+        CbNt::Testing::ExpectValEq(DBG::InvokeSymFromIndex(hProc, kVirtBase, siA.index, &siIdx), 0ULL, "InvokeSymFromIndex");
     }
     LocalSymbolInfoW siW{};
     siW.sizeOfStruct = sizeof(LocalSymbolInfoW) - (128U * sizeof(wchar_t)) + sizeof(wchar_t);
     siW.maxNameLen = 127U;
     if (DBG::InvokeSymFromNameW(hProc, L"CbntTestSymW", &siW).value_or(0) != 0)
     {
-        static_cast<void>(DBG::InvokeSymNextW(hProc, &siW));
-        static_cast<void>(DBG::InvokeSymPrevW(hProc, &siW));
+        CbNt::Testing::ExpectValEq(DBG::InvokeSymNextW(hProc, &siW), 0ULL, "InvokeSymNextW");
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymPrevW(hProc, &siW), "InvokeSymPrevW");
         LocalSymbolInfoW siIdxW{};
         siIdxW.sizeOfStruct = sizeof(LocalSymbolInfoW) - (128U * sizeof(wchar_t)) + sizeof(wchar_t);
         siIdxW.maxNameLen = 127U;
-        static_cast<void>(DBG::InvokeSymFromIndexW(hProc, kVirtBase, siW.index, &siIdxW));
+        CbNt::Testing::ExpectBoolTrue(DBG::InvokeSymFromIndexW(hProc, kVirtBase, siW.index, &siIdxW), "InvokeSymFromIndexW");
     }
 
     // Types / Lines / Source / Omap negative-or-empty queries on virtual module
     std::uint32_t tCnt = 0U;
-    static_cast<void>(DBG::InvokeSymEnumTypes(hProc, kVirtBase, std::bit_cast<void*>(&CountSymInfoCallback), &tCnt));
-    static_cast<void>(DBG::InvokeSymEnumTypesW(hProc, kVirtBase, std::bit_cast<void*>(&CountSymInfoCallback), &tCnt));
-    static_cast<void>(DBG::InvokeSymEnumTypesByName(hProc, kVirtBase, "*", std::bit_cast<void*>(&CountSymInfoCallback), &tCnt));
-    static_cast<void>(DBG::InvokeSymEnumTypesByNameW(hProc, kVirtBase, L"*", std::bit_cast<void*>(&CountSymInfoCallback), &tCnt));
-    static_cast<void>(DBG::InvokeSymGetTypeFromName(hProc, kVirtBase, "int", &siA));
-    static_cast<void>(DBG::InvokeSymGetTypeFromNameW(hProc, kVirtBase, L"int", &siW));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumTypes(hProc, kVirtBase, std::bit_cast<void*>(&CountSymInfoCallback), &tCnt), 0ULL, "InvokeSymEnumTypes");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumTypesW(hProc, kVirtBase, std::bit_cast<void*>(&CountSymInfoCallback), &tCnt), 0ULL, "InvokeSymEnumTypesW");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumTypesByName(hProc, kVirtBase, "*", std::bit_cast<void*>(&CountSymInfoCallback), &tCnt), 0ULL, "InvokeSymEnumTypesByName");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumTypesByNameW(hProc, kVirtBase, L"*", std::bit_cast<void*>(&CountSymInfoCallback), &tCnt), 0ULL, "InvokeSymEnumTypesByNameW");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetTypeFromName(hProc, kVirtBase, "int", &siA), 0ULL, "InvokeSymGetTypeFromName");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetTypeFromNameW(hProc, kVirtBase, L"int", &siW), 0ULL, "InvokeSymGetTypeFromNameW");
     std::uint32_t sCnt = 0U;
-    static_cast<void>(DBG::InvokeSymEnumSourceFiles(hProc, kVirtBase, "*", std::bit_cast<void*>(&CountSrcFileCallback), &sCnt));
-    static_cast<void>(DBG::InvokeSymEnumSourceFilesW(hProc, kVirtBase, L"*", std::bit_cast<void*>(&CountSrcFileCallback), &sCnt));
-    static_cast<void>(DBG::InvokeSymEnumLines(hProc, kVirtBase, nullptr, nullptr, std::bit_cast<void*>(&CountLineCallback), &sCnt));
-    static_cast<void>(DBG::InvokeSymEnumLinesW(hProc, kVirtBase, nullptr, nullptr, std::bit_cast<void*>(&CountLineCallback), &sCnt));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumSourceFiles(hProc, kVirtBase, "*", std::bit_cast<void*>(&CountSrcFileCallback), &sCnt), 0ULL, "InvokeSymEnumSourceFiles");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumSourceFilesW(hProc, kVirtBase, L"*", std::bit_cast<void*>(&CountSrcFileCallback), &sCnt), 0ULL, "InvokeSymEnumSourceFilesW");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumLines(hProc, kVirtBase, nullptr, nullptr, std::bit_cast<void*>(&CountLineCallback), &sCnt), 0ULL, "InvokeSymEnumLines");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymEnumLinesW(hProc, kVirtBase, nullptr, nullptr, std::bit_cast<void*>(&CountLineCallback), &sCnt), 0ULL, "InvokeSymEnumLinesW");
     LocalImagehlpLine64 l64{};
     l64.sizeOfStruct = sizeof(l64);
     std::uint32_t lDisp = 0U;
-    static_cast<void>(DBG::InvokeSymGetLineFromAddr64(hProc, kVirtBase + 0x100ULL, &lDisp, &l64));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromAddr64(hProc, kVirtBase + 0x100ULL, &lDisp, &l64), 0ULL, "InvokeSymGetLineFromAddr64");
     LocalImagehlpLineW64 lw64{};
     lw64.sizeOfStruct = sizeof(lw64);
-    static_cast<void>(DBG::InvokeSymGetLineFromAddrW64(hProc, kVirtBase + 0x100ULL, &lDisp, &lw64));
-    static_cast<void>(DBG::InvokeSymGetLineNext64(hProc, &l64));
-    static_cast<void>(DBG::InvokeSymGetLinePrev64(hProc, &l64));
-    static_cast<void>(DBG::InvokeSymGetLineNextW64(hProc, &lw64));
-    static_cast<void>(DBG::InvokeSymGetLinePrevW64(hProc, &lw64));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineFromAddrW64(hProc, kVirtBase + 0x100ULL, &lDisp, &lw64), 0ULL, "InvokeSymGetLineFromAddrW64");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineNext64(hProc, &l64), 0ULL, "InvokeSymGetLineNext64");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLinePrev64(hProc, &l64), 0ULL, "InvokeSymGetLinePrev64");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLineNextW64(hProc, &lw64), 0ULL, "InvokeSymGetLineNextW64");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetLinePrevW64(hProc, &lw64), 0ULL, "InvokeSymGetLinePrevW64");
     void* omapTo = nullptr;
     void* omapFrom = nullptr;
     std::uint64_t cTo = 0ULL;
     std::uint64_t cFrom = 0ULL;
-    static_cast<void>(DBG::InvokeSymGetOmaps(hProc, kVirtBase, &omapTo, &cTo, &omapFrom, &cFrom));
-    static_cast<void>(DBG::InvokeSymSetScopeFromAddr(hProc, kVirtBase + 0x100ULL));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymGetOmaps(hProc, kVirtBase, &omapTo, &cTo, &omapFrom, &cFrom), 0ULL, "InvokeSymGetOmaps");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSetScopeFromAddr(hProc, kVirtBase + 0x100ULL), 0ULL, "InvokeSymSetScopeFromAddr");
 
     EXPECT_NE(DBG::InvokeSymDeleteSymbol(hProc, kVirtBase, "CbntTestSymA", kVirtBase + 0x100ULL, 0U).value_or(0), 0);
     EXPECT_NE(DBG::InvokeSymDeleteSymbolW(hProc, kVirtBase, L"CbntTestSymW", kVirtBase + 0x200ULL, 0U).value_or(0), 0);
@@ -768,10 +769,10 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
     sf.addrFrame.mode = 3U;
     sf.addrStack.mode = 3U;
 
-    static_cast<void>(DBG::InvokeSymFunctionTableAccess64(hProc, sf.addrPC.offset));
-    static_cast<void>(DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, sf.addrPC.offset, nullptr, std::bit_cast<void*>(&DummyGetModBase64)));
+    CbNt::Testing::ExpectValNe(DBG::InvokeSymFunctionTableAccess64(hProc, sf.addrPC.offset), 0ULL, "InvokeSymFunctionTableAccess64");
+    CbNt::Testing::ExpectValNe(DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, sf.addrPC.offset, nullptr, std::bit_cast<void*>(&DummyGetModBase64)), 0ULL, "InvokeSymFunctionTableAccess64AccessRoutines");
     std::uint32_t unwindSz = 0U;
-    static_cast<void>(DBG::InvokeSymGetUnwindInfo(hProc, sf.addrPC.offset, nullptr, &unwindSz));
+    CbNt::Testing::ExpectBoolFlag(DBG::InvokeSymGetUnwindInfo(hProc, sf.addrPC.offset, nullptr, &unwindSz), "InvokeSymGetUnwindInfo");
 
     CONTEXT ctxWalk1 = ctx;
     std::uint32_t frames64 = 0U;
@@ -869,26 +870,26 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
         EXPECT_GT(v1, 0U);
     }
     const auto sfiW = DBG::InvokeSymSrvGetFileIndexesW(selfW.data(), &idxGuid, &v1, &v2, 0U);
-    EXPECT_TRUE(sfiW.has_value());
+    CbNt::Testing::ExpectBoolFlag(sfiW, "InvokeSymSrvGetFileIndexesW");
 
     LocalSymSrvIndexInfoA iiA{};
     iiA.sizeofstruct = sizeof(iiA);
     const auto iiResA = DBG::InvokeSymSrvGetFileIndexInfo(selfA.data(), &iiA, 0U);
-    EXPECT_TRUE(iiResA.has_value());
+    CbNt::Testing::ExpectBoolFlag(iiResA, "InvokeSymSrvGetFileIndexInfo");
     LocalSymSrvIndexInfoW iiW{};
     iiW.sizeofstruct = sizeof(iiW);
     const auto iiResW = DBG::InvokeSymSrvGetFileIndexInfoW(selfW.data(), &iiW, 0U);
-    EXPECT_TRUE(iiResW.has_value());
+    CbNt::Testing::ExpectBoolFlag(iiResW, "InvokeSymSrvGetFileIndexInfoW");
 
     std::array<char, 128> idxStrA{};
     const auto isResA = DBG::InvokeSymSrvGetFileIndexString(hProc, nullptr, selfA.data(), idxStrA.data(), idxStrA.size(), 0U);
-    EXPECT_TRUE(isResA.has_value());
+    CbNt::Testing::ExpectBoolFlag(isResA, "InvokeSymSrvGetFileIndexString");
     std::array<wchar_t, 128> idxStrW{};
     const auto isResW = DBG::InvokeSymSrvGetFileIndexStringW(hProc, nullptr, selfW.data(), idxStrW.data(), idxStrW.size(), 0U);
-    EXPECT_TRUE(isResW.has_value());
+    CbNt::Testing::ExpectBoolFlag(isResW, "InvokeSymSrvGetFileIndexStringW");
 
-    static_cast<void>(DBG::InvokeSymSrvIsStore(hProc, dirA.c_str()));
-    static_cast<void>(DBG::InvokeSymSrvIsStoreW(hProc, dirW.c_str()));
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSrvIsStore(hProc, dirA.c_str()), 0ULL, "InvokeSymSrvIsStore");
+    CbNt::Testing::ExpectValEq(DBG::InvokeSymSrvIsStoreW(hProc, dirW.c_str()), 0ULL, "InvokeSymSrvIsStoreW");
 
     // MiniDumpWriteDump -> map file -> MiniDumpReadDumpStream
     const std::wstring dmpPath = td.ChildPath(L"cbnt_mini.dmp");
@@ -999,7 +1000,7 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     EXPECT_EQ(CM::InvokeCM_Get_Parent_Ex(&parentDev, childDev, 0U, nullptr).value_or(1U), kCrSuccess);
     EXPECT_EQ(parentDev, rootDev);
     std::uint32_t sibDev = 0U;
-    static_cast<void>(CM::InvokeCM_Get_Sibling_Ex(&sibDev, childDev, 0U, nullptr));
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Sibling_Ex(&sibDev, childDev, 0U, nullptr), 0ULL, "InvokeCM_Get_Sibling_Ex");
     std::uint32_t depth = 0U;
     EXPECT_EQ(CM::InvokeCM_Get_Depth_Ex(&depth, childDev, 0U, nullptr).value_or(1U), kCrSuccess);
     EXPECT_EQ(depth, 1U);
@@ -1029,12 +1030,12 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
 
     std::uint32_t regType = 0U;
     std::uint32_t propLen = 0U;
-    static_cast<void>(CM::InvokeCM_Get_DevNode_Registry_Property_ExA(childDev, 1U /*CM_DRP_DEVICEDESC*/, &regType, nullptr, &propLen, 0U, nullptr));
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Registry_Property_ExA(childDev, 1U /*CM_DRP_DEVICEDESC*/, &regType, nullptr, &propLen, 0U, nullptr), "InvokeCM_Get_DevNode_Registry_Property_ExA");
     propLen = 0U;
-    static_cast<void>(CM::InvokeCM_Get_DevNode_Registry_Property_ExW(childDev, 1U, &regType, nullptr, &propLen, 0U, nullptr));
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Registry_Property_ExW(childDev, 1U, &regType, nullptr, &propLen, 0U, nullptr), "InvokeCM_Get_DevNode_Registry_Property_ExW");
 
     std::uint32_t pkCnt = 0U;
-    static_cast<void>(CM::InvokeCM_Get_DevNode_Property_Keys_Ex(childDev, nullptr, &pkCnt, 0U, nullptr));
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Property_Keys_Ex(childDev, nullptr, &pkCnt, 0U, nullptr), "InvokeCM_Get_DevNode_Property_Keys_Ex");
     if (pkCnt > 0U)
     {
         std::vector<LocalDevPropKey> keys(pkCnt);
@@ -1042,14 +1043,14 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         {
             std::uint32_t pt = 0U;
             std::uint32_t ps = 0U;
-            static_cast<void>(CM::InvokeCM_Get_DevNode_Property_ExW(childDev, &keys[0], &pt, nullptr, &ps, 0U, nullptr));
+            CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Property_ExW(childDev, &keys[0], &pt, nullptr, &ps, 0U, nullptr), "InvokeCM_Get_DevNode_Property_ExW");
         }
     }
     propLen = 0U;
-    static_cast<void>(CM::InvokeCM_Get_DevNode_Custom_PropertyA(childDev, "CBNT_NONE", &regType, nullptr, &propLen, 0U));
-    static_cast<void>(CM::InvokeCM_Get_DevNode_Custom_PropertyW(childDev, L"CBNT_NONE", &regType, nullptr, &propLen, 0U));
-    static_cast<void>(CM::InvokeCM_Get_DevNode_Custom_Property_ExA(childDev, "CBNT_NONE", &regType, nullptr, &propLen, 0U, nullptr));
-    static_cast<void>(CM::InvokeCM_Get_DevNode_Custom_Property_ExW(childDev, L"CBNT_NONE", &regType, nullptr, &propLen, 0U, nullptr));
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Custom_PropertyA(childDev, "CBNT_NONE", &regType, nullptr, &propLen, 0U), "InvokeCM_Get_DevNode_Custom_PropertyA");
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Custom_PropertyW(childDev, L"CBNT_NONE", &regType, nullptr, &propLen, 0U), "InvokeCM_Get_DevNode_Custom_PropertyW");
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Custom_Property_ExA(childDev, "CBNT_NONE", &regType, nullptr, &propLen, 0U, nullptr), "InvokeCM_Get_DevNode_Custom_Property_ExA");
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_DevNode_Custom_Property_ExW(childDev, L"CBNT_NONE", &regType, nullptr, &propLen, 0U, nullptr), "InvokeCM_Get_DevNode_Custom_Property_ExW");
 
     // Enumerators, Classes, Keys (KEY_READ only!)
     std::array<char, 128> enumA{};
@@ -1082,7 +1083,7 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     EXPECT_EQ(CM::InvokeCM_Get_Class_Key_Name_ExW(&clsGuid, clsNameW.data(), &clsLenW, 0U, nullptr).value_or(1U), kCrSuccess);
 
     std::uint32_t cpkCnt = 0U;
-    static_cast<void>(CM::InvokeCM_Get_Class_Property_Keys_Ex(&clsGuid, nullptr, &cpkCnt, 0U, nullptr));
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Class_Property_Keys_Ex(&clsGuid, nullptr, &cpkCnt, 0U, nullptr), "InvokeCM_Get_Class_Property_Keys_Ex");
     if (cpkCnt > 0U)
     {
         std::vector<LocalDevPropKey> ckeys(cpkCnt);
@@ -1090,15 +1091,15 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         {
             std::uint32_t pt = 0U;
             std::uint32_t ps = 0U;
-            static_cast<void>(CM::InvokeCM_Get_Class_PropertyW(&clsGuid, &ckeys[0], &pt, nullptr, &ps, 0U));
+            CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Class_PropertyW(&clsGuid, &ckeys[0], &pt, nullptr, &ps, 0U), "InvokeCM_Get_Class_PropertyW");
             ps = 0U;
-            static_cast<void>(CM::InvokeCM_Get_Class_Property_ExW(&clsGuid, &ckeys[0], &pt, nullptr, &ps, 0U, nullptr));
+            CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Class_Property_ExW(&clsGuid, &ckeys[0], &pt, nullptr, &ps, 0U, nullptr), "InvokeCM_Get_Class_Property_ExW");
         }
     }
     propLen = 0U;
-    static_cast<void>(CM::InvokeCM_Get_Class_Registry_PropertyA(&clsGuid, 1U, &regType, nullptr, &propLen, 0U, nullptr));
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Class_Registry_PropertyA(&clsGuid, 1U, &regType, nullptr, &propLen, 0U, nullptr), "InvokeCM_Get_Class_Registry_PropertyA");
     propLen = 0U;
-    static_cast<void>(CM::InvokeCM_Get_Class_Registry_PropertyW(&clsGuid, 1U, &regType, nullptr, &propLen, 0U, nullptr));
+    CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Class_Registry_PropertyW(&clsGuid, 1U, &regType, nullptr, &propLen, 0U, nullptr), "InvokeCM_Get_Class_Registry_PropertyW");
 
     HKEY hkCls = nullptr;
     if (CM::InvokeCM_Open_Class_KeyA(&clsGuid, nullptr, KEY_READ, 1U /*RegDisposition_OpenExisting*/, &hkCls, 0U).value_or(1U) == kCrSuccess && hkCls != nullptr)
@@ -1151,8 +1152,8 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         }
         std::array<char, 260> aliasA{};
         std::uint32_t aliasLenA = 260U;
-        static_cast<void>(CM::InvokeCM_Get_Device_Interface_AliasA(ifBufA.data(), &volIfGuid, aliasA.data(), &aliasLenA, 0U));
-        static_cast<void>(CM::InvokeCM_Get_Device_Interface_Alias_ExA(ifBufA.data(), &volIfGuid, aliasA.data(), &aliasLenA, 0U, nullptr));
+        CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Device_Interface_AliasA(ifBufA.data(), &volIfGuid, aliasA.data(), &aliasLenA, 0U), 0ULL, "InvokeCM_Get_Device_Interface_AliasA");
+        CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Device_Interface_Alias_ExA(ifBufA.data(), &volIfGuid, aliasA.data(), &aliasLenA, 0U, nullptr), 0ULL, "InvokeCM_Get_Device_Interface_Alias_ExA");
     }
     std::uint32_t ifLenW = 0U;
     if (CM::InvokeCM_Get_Device_Interface_List_Size_ExW(&ifLenW, &volIfGuid, nullptr, 0U, nullptr).value_or(1U) == kCrSuccess && ifLenW > 1U)
@@ -1160,8 +1161,8 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         std::vector<wchar_t> ifBufW(ifLenW + 2U, L'\0');
         EXPECT_EQ(CM::InvokeCM_Get_Device_Interface_List_ExW(&volIfGuid, nullptr, ifBufW.data(), ifLenW, 0U, nullptr).value_or(1U), kCrSuccess);
         std::uint32_t ipkCnt = 0U;
-        static_cast<void>(CM::InvokeCM_Get_Device_Interface_Property_KeysW(ifBufW.data(), nullptr, &ipkCnt, 0U));
-        static_cast<void>(CM::InvokeCM_Get_Device_Interface_Property_Keys_ExW(ifBufW.data(), nullptr, &ipkCnt, 0U, nullptr));
+        CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Device_Interface_Property_KeysW(ifBufW.data(), nullptr, &ipkCnt, 0U), "InvokeCM_Get_Device_Interface_Property_KeysW");
+        CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Device_Interface_Property_Keys_ExW(ifBufW.data(), nullptr, &ipkCnt, 0U, nullptr), "InvokeCM_Get_Device_Interface_Property_Keys_ExW");
         if (ipkCnt > 0U)
         {
             std::vector<LocalDevPropKey> ikeys(ipkCnt);
@@ -1169,9 +1170,9 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
             {
                 std::uint32_t pt = 0U;
                 std::uint32_t ps = 0U;
-                static_cast<void>(CM::InvokeCM_Get_Device_Interface_PropertyW(ifBufW.data(), &ikeys[0], &pt, nullptr, &ps, 0U));
+                CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Device_Interface_PropertyW(ifBufW.data(), &ikeys[0], &pt, nullptr, &ps, 0U), "InvokeCM_Get_Device_Interface_PropertyW");
                 ps = 0U;
-                static_cast<void>(CM::InvokeCM_Get_Device_Interface_Property_ExW(ifBufW.data(), &ikeys[0], &pt, nullptr, &ps, 0U, nullptr));
+                CbNt::Testing::ExpectWin32Err(CM::InvokeCM_Get_Device_Interface_Property_ExW(ifBufW.data(), &ikeys[0], &pt, nullptr, &ps, 0U, nullptr), "InvokeCM_Get_Device_Interface_Property_ExW");
             }
         }
         HKEY hkIfW = nullptr;
@@ -1186,8 +1187,8 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         }
         std::array<wchar_t, 260> aliasW{};
         std::uint32_t aliasLenW = 260U;
-        static_cast<void>(CM::InvokeCM_Get_Device_Interface_AliasW(ifBufW.data(), &volIfGuid, aliasW.data(), &aliasLenW, 0U));
-        static_cast<void>(CM::InvokeCM_Get_Device_Interface_Alias_ExW(ifBufW.data(), &volIfGuid, aliasW.data(), &aliasLenW, 0U, nullptr));
+        CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Device_Interface_AliasW(ifBufW.data(), &volIfGuid, aliasW.data(), &aliasLenW, 0U), 0ULL, "InvokeCM_Get_Device_Interface_AliasW");
+        CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Device_Interface_Alias_ExW(ifBufW.data(), &volIfGuid, aliasW.data(), &aliasLenW, 0U, nullptr), 0ULL, "InvokeCM_Get_Device_Interface_Alias_ExW");
     }
 
     // Global state, HW profile, dock station, version, LogConf/ResDes, PnP notification, CMP queries
@@ -1200,44 +1201,44 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     EXPECT_NE(CM::InvokeCM_Is_Version_Available_Ex(0x0400U, nullptr).value_or(0), 0);
 
     std::uint32_t hwFlags = 0U;
-    static_cast<void>(CM::InvokeCM_Get_HW_Prof_FlagsA(devIdA.data(), 0U, &hwFlags, 0U));
-    static_cast<void>(CM::InvokeCM_Get_HW_Prof_Flags_ExA(devIdA.data(), 0U, &hwFlags, 0U, nullptr));
-    static_cast<void>(CM::InvokeCM_Get_HW_Prof_FlagsW(listW.data(), 0U, &hwFlags, 0U));
-    static_cast<void>(CM::InvokeCM_Get_HW_Prof_Flags_ExW(listW.data(), 0U, &hwFlags, 0U, nullptr));
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_HW_Prof_FlagsA(devIdA.data(), 0U, &hwFlags, 0U), 0ULL, "InvokeCM_Get_HW_Prof_FlagsA");
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_HW_Prof_Flags_ExA(devIdA.data(), 0U, &hwFlags, 0U, nullptr), 0ULL, "InvokeCM_Get_HW_Prof_Flags_ExA");
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_HW_Prof_FlagsW(listW.data(), 0U, &hwFlags, 0U), 0ULL, "InvokeCM_Get_HW_Prof_FlagsW");
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_HW_Prof_Flags_ExW(listW.data(), 0U, &hwFlags, 0U, nullptr), 0ULL, "InvokeCM_Get_HW_Prof_Flags_ExW");
 
     std::array<std::uint8_t, 256> hwProfBuf{};
-    static_cast<void>(CM::InvokeCM_Get_Hardware_Profile_InfoA(0U, hwProfBuf.data(), 0U));
-    static_cast<void>(CM::InvokeCM_Get_Hardware_Profile_InfoW(0U, hwProfBuf.data(), 0U));
-    static_cast<void>(CM::InvokeCM_Get_Hardware_Profile_Info_ExA(0U, hwProfBuf.data(), 0U, nullptr));
-    static_cast<void>(CM::InvokeCM_Get_Hardware_Profile_Info_ExW(0U, hwProfBuf.data(), 0U, nullptr));
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Hardware_Profile_InfoA(0U, hwProfBuf.data(), 0U), 0ULL, "InvokeCM_Get_Hardware_Profile_InfoA");
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Hardware_Profile_InfoW(0U, hwProfBuf.data(), 0U), 0ULL, "InvokeCM_Get_Hardware_Profile_InfoW");
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Hardware_Profile_Info_ExA(0U, hwProfBuf.data(), 0U, nullptr), 0ULL, "InvokeCM_Get_Hardware_Profile_Info_ExA");
+    CbNt::Testing::ExpectValEq(CM::InvokeCM_Get_Hardware_Profile_Info_ExW(0U, hwProfBuf.data(), 0U, nullptr), 0ULL, "InvokeCM_Get_Hardware_Profile_Info_ExW");
 
     std::uintptr_t hLogConf = 0U;
     if (CM::InvokeCM_Get_First_Log_Conf(&hLogConf, childDev, 2U /*ALLOC_LOG_CONF*/).value_or(1U) == kCrSuccess && hLogConf != 0U)
     {
         std::uint32_t prio = 0U;
-        static_cast<void>(CM::InvokeCM_Get_Log_Conf_Priority(hLogConf, &prio, 0U));
-        static_cast<void>(CM::InvokeCM_Get_Log_Conf_Priority_Ex(hLogConf, &prio, 0U, nullptr));
+        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Log_Conf_Priority(hLogConf, &prio, 0U), "InvokeCM_Get_Log_Conf_Priority");
+        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Log_Conf_Priority_Ex(hLogConf, &prio, 0U, nullptr), "InvokeCM_Get_Log_Conf_Priority_Ex");
         std::uintptr_t hNextLc = 0U;
         if (CM::InvokeCM_Get_Next_Log_Conf(&hNextLc, hLogConf, 0U).value_or(1U) == kCrSuccess && hNextLc != 0U)
         {
-            static_cast<void>(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc));
+            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");
         }
         std::uintptr_t hRd = 0U;
         std::uint32_t resId = 0U;
         if (CM::InvokeCM_Get_Next_Res_Des(&hRd, hLogConf, 0U /*ResType_All*/, &resId, 0U).value_or(1U) == kCrSuccess && hRd != 0U)
         {
             std::uint32_t rdSz = 0U;
-            static_cast<void>(CM::InvokeCM_Get_Res_Des_Data_Size(&rdSz, hRd, 0U));
-            static_cast<void>(CM::InvokeCM_Get_Res_Des_Data_Size_Ex(&rdSz, hRd, 0U, nullptr));
+            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data_Size(&rdSz, hRd, 0U), "InvokeCM_Get_Res_Des_Data_Size");
+            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data_Size_Ex(&rdSz, hRd, 0U, nullptr), "InvokeCM_Get_Res_Des_Data_Size_Ex");
             if (rdSz > 0U && rdSz <= 4096U)
             {
                 std::vector<std::uint8_t> rdBuf(rdSz);
-                static_cast<void>(CM::InvokeCM_Get_Res_Des_Data(hRd, rdBuf.data(), rdSz, 0U));
-                static_cast<void>(CM::InvokeCM_Get_Res_Des_Data_Ex(hRd, rdBuf.data(), rdSz, 0U, nullptr));
+                CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data(hRd, rdBuf.data(), rdSz, 0U), "InvokeCM_Get_Res_Des_Data");
+                CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Get_Res_Des_Data_Ex(hRd, rdBuf.data(), rdSz, 0U, nullptr), "InvokeCM_Get_Res_Des_Data_Ex");
             }
-            static_cast<void>(CM::InvokeCM_Free_Res_Des_Handle(hRd));
+            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Res_Des_Handle(hRd), "InvokeCM_Free_Res_Des_Handle");
         }
-        static_cast<void>(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf));
+        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf), "InvokeCM_Free_Log_Conf_Handle");
     }
     hLogConf = 0U;
     if (CM::InvokeCM_Get_First_Log_Conf_Ex(&hLogConf, childDev, 2U, nullptr).value_or(1U) == kCrSuccess && hLogConf != 0U)
@@ -1245,9 +1246,9 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         std::uintptr_t hNextLc = 0U;
         if (CM::InvokeCM_Get_Next_Log_Conf_Ex(&hNextLc, hLogConf, 0U, nullptr).value_or(1U) == kCrSuccess && hNextLc != 0U)
         {
-            static_cast<void>(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc));
+            CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hNextLc), "InvokeCM_Free_Log_Conf_Handle");
         }
-        static_cast<void>(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf));
+        CbNt::Testing::ExpectNonZeroOrLastError(CM::InvokeCM_Free_Log_Conf_Handle(hLogConf), "InvokeCM_Free_Log_Conf_Handle");
     }
 
     // CM_Register_Notification + CM_Unregister_Notification
@@ -1261,7 +1262,7 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
     EXPECT_EQ(CM::InvokeCM_Unregister_Notification(hNotif).value_or(1U), kCrSuccess);
 
     // CMP_* read-only queries
-    static_cast<void>(CM::InvokeCMP_WaitNoPendingInstallEvents(0U));
+    CbNt::Testing::ExpectValEq(CM::InvokeCMP_WaitNoPendingInstallEvents(0U), 0ULL, "InvokeCMP_WaitNoPendingInstallEvents");
     std::uint32_t cmpSz = 0U;
     if (CM::InvokeCMP_Get_Device_ID_List_Size(&cmpSz, nullptr, 0).value_or(1U) == kCrSuccess && cmpSz > 0U)
     {
@@ -1269,9 +1270,9 @@ TEST(Func_CapCfgMgr32, RangeListAlgebraAndReadOnlyPnpQueries)
         EXPECT_EQ(CM::InvokeCMP_Get_Device_ID_List(nullptr, cmpBuf.data(), cmpSz, 0).value_or(1U), kCrSuccess);
     }
     std::uint32_t blkLen = 0U;
-    static_cast<void>(CM::InvokeCMP_GetBlockedDriverInfo(nullptr, &blkLen, 0U, nullptr));
+    CbNt::Testing::ExpectValNe(CM::InvokeCMP_GetBlockedDriverInfo(nullptr, &blkLen, 0U, nullptr), 0ULL, "InvokeCMP_GetBlockedDriverInfo");
     std::uint32_t srvFlags = 0U;
-    static_cast<void>(CM::InvokeCMP_GetServerSideDeviceInstallFlags(&srvFlags, 0, 0U));
+    CbNt::Testing::ExpectValEq(CM::InvokeCMP_GetServerSideDeviceInstallFlags(&srvFlags, 0, 0U), 0ULL, "InvokeCMP_GetServerSideDeviceInstallFlags");
 }
 
 // ============================================================================

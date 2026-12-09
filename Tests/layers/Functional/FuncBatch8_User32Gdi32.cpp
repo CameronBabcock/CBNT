@@ -8,6 +8,7 @@
 ///        World transforms & coordinate mapping, Paths, and in-memory EnhMetaFile round-trips).
 
 #include <gtest/gtest.h>
+#include <OutcomeAssertions.h>
 
 #include <Layers/Gdi32FullExports.h>
 #include <Layers/User32Exports.h>
@@ -76,8 +77,8 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         std::uint32_t ownerPid = 0U;
         EXPECT_EQ(U32::InvokeGetWindowThreadProcessId(hwnd, &ownerPid).value(), ::GetCurrentThreadId());
         EXPECT_EQ(ownerPid, ::GetCurrentProcessId());
-        static_cast<void>(U32::InvokeGetParent(hwnd));
-        static_cast<void>(U32::InvokeGetAncestor(hwnd, GA_ROOT));
+        CbNt::Testing::ExpectPtrNull(U32::InvokeGetParent(hwnd), "InvokeGetParent");
+        CbNt::Testing::ExpectValNe(U32::InvokeGetAncestor(hwnd, GA_ROOT), 0ULL, "InvokeGetAncestor");
 
         // Window text W & A
         EXPECT_NE(U32::InvokeSetWindowTextW(hwnd, L"CbNtWideTitle").value(), 0);
@@ -105,11 +106,11 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         // GetWindowLongW / SetWindowLongW & x64 Ptr variants
         const std::int32_t oldData = U32::InvokeSetWindowLongW(hwnd, GWLP_USERDATA, 0x1234).value();
         EXPECT_EQ(U32::InvokeGetWindowLongW(hwnd, GWLP_USERDATA).value(), 0x1234);
-        static_cast<void>(U32::InvokeSetWindowLongW(hwnd, GWLP_USERDATA, oldData));
+        CbNt::Testing::ExpectWin32Err(U32::InvokeSetWindowLongW(hwnd, GWLP_USERDATA, oldData), "InvokeSetWindowLongW");
         if (auto ptrRes = U32::InvokeSetWindowLongPtrW(hwnd, GWLP_USERDATA, 0x5678); ptrRes.has_value())
         {
             EXPECT_EQ(U32::InvokeGetWindowLongPtrW(hwnd, GWLP_USERDATA).value(), 0x5678);
-            static_cast<void>(U32::InvokeSetWindowLongPtrW(hwnd, GWLP_USERDATA, ptrRes.value()));
+            CbNt::Testing::ExpectWin32Err(U32::InvokeSetWindowLongPtrW(hwnd, GWLP_USERDATA, ptrRes.value()), "InvokeSetWindowLongPtrW");
         }
 
         // Window properties W & A + EnumPropsExW
@@ -121,7 +122,7 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_EQ(U32::InvokeGetPropA(hwnd, "CbNtPropA").value(), marker2);
 
         std::int32_t propCount = 0;
-        static_cast<void>(U32::InvokeEnumPropsExW(hwnd, std::bit_cast<void*>(&CountPropsCb), std::bit_cast<std::intptr_t>(&propCount)));
+        CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumPropsExW(hwnd, std::bit_cast<void*>(&CountPropsCb), std::bit_cast<std::intptr_t>(&propCount)), "InvokeEnumPropsExW");
         EXPECT_GE(propCount, 2);
 
         EXPECT_EQ(U32::InvokeRemovePropW(hwnd, L"CbNtPropW").value(), marker1);
@@ -138,8 +139,8 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_EQ(msg.message, msgIdW);
         EXPECT_EQ(msg.wParam, 42U);
         EXPECT_EQ(msg.lParam, 99);
-        static_cast<void>(U32::InvokeTranslateMessage(&msg));
-        static_cast<void>(U32::InvokeDispatchMessageW(&msg));
+        CbNt::Testing::ExpectValEq(U32::InvokeTranslateMessage(&msg), 0ULL, "InvokeTranslateMessage");
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeDispatchMessageW(&msg), "InvokeDispatchMessageW");
 
         ASSERT_NE(U32::InvokePostMessageA(hwnd, msgIdA, 7U, 8).value(), 0);
         MSG msgA{};
@@ -160,7 +161,7 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_NE(U32::InvokeScreenToClient(hwnd, &pt).value(), 0);
         EXPECT_EQ(pt.x, 5);
         EXPECT_EQ(pt.y, 10);
-        static_cast<void>(U32::InvokeMapWindowPoints(hwnd, hwnd, &pt, 1U));
+        CbNt::Testing::ExpectValEq(U32::InvokeMapWindowPoints(hwnd, hwnd, &pt, 1U), 0ULL, "InvokeMapWindowPoints");
         EXPECT_GT(U32::InvokeGetDpiForWindow(hwnd).value(), 0U);
     }
 
@@ -181,7 +182,7 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         const HWND hw = U32::InvokeCreateWindowExW(
             0U, clsName, L"DirectMsgOnly", 0U, 0, 0, 0, 0, HWND_MESSAGE, nullptr, hInst, nullptr).value();
         ASSERT_NE(hw, nullptr);
-        static_cast<void>(U32::InvokeDefWindowProcW(hw, WM_NULL, 0U, 0));
+        CbNt::Testing::ExpectBoolFalse(U32::InvokeDefWindowProcW(hw, WM_NULL, 0U, 0), "InvokeDefWindowProcW");
         EXPECT_NE(U32::InvokeDestroyWindow(hw).value(), 0);
         EXPECT_NE(U32::InvokeUnregisterClassW(clsName, hInst).value(), 0);
     }
@@ -349,9 +350,9 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
     // 6. Character case/classification/OEM conversions A & W
     {
         wchar_t sW[] = L"CbNt123";
-        static_cast<void>(U32::InvokeCharUpperW(sW));
+        CbNt::Testing::ExpectValNe(U32::InvokeCharUpperW(sW), 0ULL, "InvokeCharUpperW");
         EXPECT_STREQ(sW, L"CBNT123");
-        static_cast<void>(U32::InvokeCharLowerW(sW));
+        CbNt::Testing::ExpectValNe(U32::InvokeCharLowerW(sW), 0ULL, "InvokeCharLowerW");
         EXPECT_STREQ(sW, L"cbnt123");
         EXPECT_EQ(U32::InvokeCharUpperBuffW(sW, 4U).value(), 4U);
         EXPECT_STREQ(sW, L"CBNT123");
@@ -361,9 +362,9 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_EQ(U32::InvokeCharPrevW(sW, &sW[1]).value(), &sW[0]);
 
         char sA[] = "CbNt123";
-        static_cast<void>(U32::InvokeCharUpperA(sA));
+        CbNt::Testing::ExpectValNe(U32::InvokeCharUpperA(sA), 0ULL, "InvokeCharUpperA");
         EXPECT_STREQ(sA, "CBNT123");
-        static_cast<void>(U32::InvokeCharLowerA(sA));
+        CbNt::Testing::ExpectValNe(U32::InvokeCharLowerA(sA), 0ULL, "InvokeCharLowerA");
         EXPECT_STREQ(sA, "cbnt123");
         EXPECT_EQ(U32::InvokeCharUpperBuffA(sA, 4U).value(), 4U);
         EXPECT_STREQ(sA, "CBNT123");
@@ -403,14 +404,14 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_EQ(U32::InvokeVkKeyScanA('a').value() & 0xFF, 'A');
         EXPECT_EQ(U32::InvokeVkKeyScanExW(L'a', hkl).value() & 0xFF, 'A');
         wchar_t keyName[32]{};
-        static_cast<void>(U32::InvokeGetKeyNameTextW(static_cast<std::int32_t>(scanA << 16U), keyName, 32));
+        CbNt::Testing::ExpectBoolTrue(U32::InvokeGetKeyNameTextW(static_cast<std::int32_t>(scanA << 16U), keyName, 32), "InvokeGetKeyNameTextW");
         wchar_t klid[16]{};
         EXPECT_NE(U32::InvokeGetKeyboardLayoutNameW(klid).value(), 0);
-        static_cast<void>(U32::InvokeGetKeyboardType(0));
+        CbNt::Testing::ExpectValNe(U32::InvokeGetKeyboardType(0), 0ULL, "InvokeGetKeyboardType");
 
         EXPECT_GT(U32::InvokeGetSystemMetrics(SM_CXSCREEN).value(), 0);
         EXPECT_GT(U32::InvokeGetSystemMetricsForDpi(SM_CXICON, 96U).value(), 0);
-        static_cast<void>(U32::InvokeGetSysColor(COLOR_WINDOW));
+        CbNt::Testing::ExpectValNe(U32::InvokeGetSysColor(COLOR_WINDOW), 0ULL, "InvokeGetSysColor");
         EXPECT_NE(U32::InvokeGetSysColorBrush(COLOR_WINDOW).value(), nullptr);
 
         std::uint32_t beepEnabled = 0U;
@@ -423,16 +424,16 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
 
         EXPECT_GT(U32::InvokeGetDoubleClickTime().value(), 0U);
         EXPECT_GT(U32::InvokeGetCaretBlinkTime().value(), 0U);
-        static_cast<void>(U32::InvokeGetQueueStatus(QS_ALLINPUT));
-        static_cast<void>(U32::InvokeGetMessagePos());
-        static_cast<void>(U32::InvokeGetMessageTime());
+        CbNt::Testing::ExpectValNe(U32::InvokeGetQueueStatus(QS_ALLINPUT), 0xFFFFFFFFFFFFFFFFULL, "InvokeGetQueueStatus");
+        CbNt::Testing::ExpectValNe(U32::InvokeGetMessagePos(), 0ULL, "InvokeGetMessagePos");
+        CbNt::Testing::ExpectValNe(U32::InvokeGetMessageTime(), 0ULL, "InvokeGetMessageTime");
         EXPECT_NE(U32::InvokeGetDesktopWindow().value(), nullptr);
-        static_cast<void>(U32::InvokeGetShellWindow());
-        static_cast<void>(U32::InvokeGetActiveWindow());
-        static_cast<void>(U32::InvokeGetFocus());
-        static_cast<void>(U32::InvokeGetForegroundWindow());
+        CbNt::Testing::ExpectPtrNull(U32::InvokeGetShellWindow(), "InvokeGetShellWindow");
+        CbNt::Testing::ExpectPtrNull(U32::InvokeGetActiveWindow(), "InvokeGetActiveWindow");
+        CbNt::Testing::ExpectPtrNull(U32::InvokeGetFocus(), "InvokeGetFocus");
+        CbNt::Testing::ExpectPtrNull(U32::InvokeGetForegroundWindow(), "InvokeGetForegroundWindow");
         POINT cur{};
-        static_cast<void>(U32::InvokeGetCursorPos(&cur));
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeGetCursorPos(&cur), "InvokeGetCursorPos");
 
         const std::uint32_t cfW = U32::InvokeRegisterClipboardFormatW(L"CBNT_TEST_CF_W").value();
         const std::uint32_t cfA = U32::InvokeRegisterClipboardFormatA("CBNT_TEST_CF_A").value();
@@ -443,18 +444,18 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_STREQ(cfName, L"CBNT_TEST_CF_W");
         EXPECT_GE(U32::InvokeCountClipboardFormats().value(), 0);
 
-        static_cast<void>(U32::InvokeGetGuiResources(::GetCurrentProcess(), GR_GDIOBJECTS));
+        CbNt::Testing::ExpectValNe(U32::InvokeGetGuiResources(::GetCurrentProcess(), GR_GDIOBJECTS), 0ULL, "InvokeGetGuiResources");
         std::uint32_t defLayout = 0U;
         EXPECT_NE(U32::InvokeGetProcessDefaultLayout(&defLayout).value(), 0);
 
         std::int32_t monCount = 0;
-        static_cast<void>(U32::InvokeEnumDisplayMonitors(nullptr, nullptr, std::bit_cast<void*>(&CountMonitorsCb), std::bit_cast<std::intptr_t>(&monCount)));
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplayMonitors(nullptr, nullptr, std::bit_cast<void*>(&CountMonitorsCb), std::bit_cast<std::intptr_t>(&monCount)), "InvokeEnumDisplayMonitors");
         DISPLAY_DEVICEW dd{};
         dd.cb = sizeof(dd);
-        static_cast<void>(U32::InvokeEnumDisplayDevicesW(nullptr, 0U, &dd, 0U));
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplayDevicesW(nullptr, 0U, &dd, 0U), "InvokeEnumDisplayDevicesW");
         DEVMODEW dm{};
         dm.dmSize = sizeof(dm);
-        static_cast<void>(U32::InvokeEnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &dm));
+        CbNt::Testing::ExpectBoolFlag(U32::InvokeEnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &dm), "InvokeEnumDisplaySettingsW");
     }
 
     // 8. User32 off-screen DC painting helpers (FillRect, FrameRect, InvertRect, DrawEdge, DrawTextW/A/ExW, TabbedTextOutW)
@@ -672,8 +673,8 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         EXPECT_NE(G32::InvokeFrameRgn(hMemDc, rgnRect, hBr2, 1, 1).value(), 0);
         EXPECT_NE(G32::InvokeInvertRgn(hMemDc, rgnRect).value(), 0);
         EXPECT_NE(G32::InvokePaintRgn(hMemDc, rgnRect).value(), 0);
-        static_cast<void>(G32::InvokeGetRandomRgn(hMemDc, outClip, SYSRGN));
-        static_cast<void>(G32::InvokeSelectClipRgn(hMemDc, nullptr));
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeGetRandomRgn(hMemDc, outClip, SYSRGN), "InvokeGetRandomRgn");
+        CbNt::Testing::ExpectValNe(G32::InvokeSelectClipRgn(hMemDc, nullptr), 0ULL, "InvokeSelectClipRgn");
 
         // Palette
         struct LocalLogPal
@@ -689,11 +690,11 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         EXPECT_EQ(gotPe[1].peGreen, 255U);
         EXPECT_EQ(G32::InvokeSetPaletteEntries(hPal, 0U, 4U, gotPe).value(), 4U);
         EXPECT_EQ(G32::InvokeGetNearestPaletteIndex(hPal, RGB(0, 255, 0)).value(), 1U);
-        static_cast<void>(G32::InvokeGetNearestColor(hMemDc, RGB(12, 34, 56)));
+        CbNt::Testing::ExpectValNe(G32::InvokeGetNearestColor(hMemDc, RGB(12, 34, 56)), 0ULL, "InvokeGetNearestColor");
         HPALETTE oldPal = G32::InvokeSelectPalette(hMemDc, hPal, TRUE).value();
-        static_cast<void>(G32::InvokeRealizePalette(hMemDc));
+        CbNt::Testing::ExpectValEq(G32::InvokeRealizePalette(hMemDc), 0ULL, "InvokeRealizePalette");
         EXPECT_NE(G32::InvokeResizePalette(hPal, 2U).value(), 0);
-        static_cast<void>(G32::InvokeSelectPalette(hMemDc, oldPal, TRUE));
+        CbNt::Testing::ExpectValNe(G32::InvokeSelectPalette(hMemDc, oldPal, TRUE), 0ULL, "InvokeSelectPalette");
 
         // DC state attributes
         EXPECT_NE(G32::InvokeSetTextColor(hMemDc, RGB(1, 2, 3)).value(), CLR_INVALID);
@@ -749,9 +750,9 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         EXPECT_NE(G32::InvokeGetCharWidth32W(hMemDc, 'A', 'D', widths).value(), 0);
         EXPECT_GT(widths[0], 0);
         ABC abc[2]{};
-        static_cast<void>(G32::InvokeGetCharABCWidthsW(hMemDc, 'A', 'B', abc));
-        static_cast<void>(G32::InvokeGetOutlineTextMetricsW(hMemDc, 0U, nullptr));
-        static_cast<void>(G32::InvokeGetFontData(hMemDc, 0U, 0U, nullptr, 0U));
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeGetCharABCWidthsW(hMemDc, 'A', 'B', abc), "InvokeGetCharABCWidthsW");
+        CbNt::Testing::ExpectValNe(G32::InvokeGetOutlineTextMetricsW(hMemDc, 0U, nullptr), 0ULL, "InvokeGetOutlineTextMetricsW");
+        CbNt::Testing::ExpectValNe(G32::InvokeGetFontData(hMemDc, 0U, 0U, nullptr, 0U), 0ULL, "InvokeGetFontData");
 
         EXPECT_NE(G32::InvokeTextOutW(hMemDc, 0, 0, L"OK", 2).value(), 0);
         EXPECT_NE(G32::InvokeTextOutA(hMemDc, 0, 12, "OK", 2).value(), 0);
@@ -761,7 +762,7 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         LOGFONTW enumLf{};
         enumLf.lfCharSet = DEFAULT_CHARSET;
         std::int32_t fontCount = 0;
-        static_cast<void>(G32::InvokeEnumFontFamiliesExW(hMemDc, &enumLf, std::bit_cast<void*>(&CountFontsCb), std::bit_cast<std::intptr_t>(&fontCount), 0U));
+        CbNt::Testing::ExpectValEq(G32::InvokeEnumFontFamiliesExW(hMemDc, &enumLf, std::bit_cast<void*>(&CountFontsCb), std::bit_cast<std::intptr_t>(&fontCount), 0U), 0ULL, "InvokeEnumFontFamiliesExW");
         EXPECT_GT(fontCount, 0);
 
         // World Transforms & Coordinate Mapping
@@ -805,9 +806,9 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
 
         // Paths (BeginPath / MoveToEx / LineTo / CloseFigure / EndPath / FlattenPath / WidenPath / GetPath / PathToRegion / AbortPath)
         ASSERT_NE(G32::InvokeBeginPath(hMemDc).value(), 0);
-        static_cast<void>(G32::InvokeMoveToEx(hMemDc, 2, 2, nullptr));
-        static_cast<void>(G32::InvokeLineTo(hMemDc, 12, 2));
-        static_cast<void>(G32::InvokeLineTo(hMemDc, 12, 12));
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeMoveToEx(hMemDc, 2, 2, nullptr), "InvokeMoveToEx");
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeLineTo(hMemDc, 12, 2), "InvokeLineTo");
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeLineTo(hMemDc, 12, 12), "InvokeLineTo");
         EXPECT_NE(G32::InvokeCloseFigure(hMemDc).value(), 0);
         ASSERT_NE(G32::InvokeEndPath(hMemDc).value(), 0);
         EXPECT_NE(G32::InvokeFlattenPath(hMemDc).value(), 0);
@@ -818,18 +819,18 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         ::DeleteObject(pathRgn);
 
         ASSERT_NE(G32::InvokeBeginPath(hMemDc).value(), 0);
-        static_cast<void>(G32::InvokeRectangle(hMemDc, 1, 1, 10, 10));
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeRectangle(hMemDc, 1, 1, 10, 10), "InvokeRectangle");
         ASSERT_NE(G32::InvokeEndPath(hMemDc).value(), 0);
         EXPECT_NE(G32::InvokeWidenPath(hMemDc).value(), 0);
         EXPECT_NE(G32::InvokeFillPath(hMemDc).value(), 0);
 
         ASSERT_NE(G32::InvokeBeginPath(hMemDc).value(), 0);
-        static_cast<void>(G32::InvokeRectangle(hMemDc, 1, 1, 10, 10));
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeRectangle(hMemDc, 1, 1, 10, 10), "InvokeRectangle");
         ASSERT_NE(G32::InvokeEndPath(hMemDc).value(), 0);
         EXPECT_NE(G32::InvokeStrokeAndFillPath(hMemDc).value(), 0);
 
         ASSERT_NE(G32::InvokeBeginPath(hMemDc).value(), 0);
-        static_cast<void>(G32::InvokeRectangle(hMemDc, 1, 1, 10, 10));
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeRectangle(hMemDc, 1, 1, 10, 10), "InvokeRectangle");
         ASSERT_NE(G32::InvokeEndPath(hMemDc).value(), 0);
         EXPECT_NE(G32::InvokeSelectClipPath(hMemDc, RGN_COPY).value(), 0);
 
@@ -838,10 +839,10 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
 
         // Bounds, Layout, Batch limit, Flush
         RECT bnd{};
-        static_cast<void>(G32::InvokeSetBoundsRect(hMemDc, nullptr, DCB_ENABLE | DCB_RESET));
-        static_cast<void>(G32::InvokeGetBoundsRect(hMemDc, &bnd, 0U));
+        CbNt::Testing::ExpectWin32Err(G32::InvokeSetBoundsRect(hMemDc, nullptr, DCB_ENABLE | DCB_RESET), "InvokeSetBoundsRect");
+        CbNt::Testing::ExpectBoolTrue(G32::InvokeGetBoundsRect(hMemDc, &bnd, 0U), "InvokeGetBoundsRect");
         const std::uint32_t oldLayout = G32::InvokeGetLayout(hMemDc).value();
-        static_cast<void>(G32::InvokeSetLayout(hMemDc, oldLayout));
+        CbNt::Testing::ExpectValEq(G32::InvokeSetLayout(hMemDc, oldLayout), 0ULL, "InvokeSetLayout");
         const std::uint32_t oldBatch = G32::InvokeGdiGetBatchLimit().value();
         EXPECT_GT(G32::InvokeGdiSetBatchLimit(oldBatch > 0U ? oldBatch : 20U).value(), 0U);
         EXPECT_NE(G32::InvokeGdiFlush().value(), 0);
@@ -878,10 +879,10 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
 
         // Restore DC & clean up ALL GDI handles cleanly
         EXPECT_NE(G32::InvokeRestoreDC(hMemDc, saved).value(), 0);
-        static_cast<void>(G32::InvokeSelectObject(hMemDc, oldFont));
-        static_cast<void>(G32::InvokeSelectObject(hMemDc, oldBr));
-        static_cast<void>(G32::InvokeSelectObject(hMemDc, oldPen));
-        static_cast<void>(G32::InvokeSelectObject(hMemDc, oldBmp));
+        CbNt::Testing::ExpectValNe(G32::InvokeSelectObject(hMemDc, oldFont), 0ULL, "InvokeSelectObject");
+        CbNt::Testing::ExpectValNe(G32::InvokeSelectObject(hMemDc, oldBr), 0ULL, "InvokeSelectObject");
+        CbNt::Testing::ExpectValNe(G32::InvokeSelectObject(hMemDc, oldPen), 0ULL, "InvokeSelectObject");
+        CbNt::Testing::ExpectValNe(G32::InvokeSelectObject(hMemDc, oldBmp), 0ULL, "InvokeSelectObject");
 
         ::DeleteObject(hFontIA);
         ::DeleteObject(hFontIW);
