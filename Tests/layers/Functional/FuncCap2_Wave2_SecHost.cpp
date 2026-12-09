@@ -119,10 +119,13 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         ASSERT_NE(hScm, nullptr);
         SC_HANDLE hSvc = SH::InvokeOpenServiceW(hScm, L"EventLog", SERVICE_QUERY_STATUS).value_or(nullptr);
         ASSERT_NE(hSvc, nullptr);
-        auto dummyCb = +[](std::uint32_t, void*) noexcept {};
+        struct LocalSecHostSvcCb
+        {
+            static void __stdcall Notify(std::uint32_t, void*) noexcept {}
+        };
         void* pSub = nullptr;
         const auto rSub = SH::InvokeSubscribeServiceChangeNotifications(
-            hSvc, 2U /*SC_EVENT_STATUS_CHANGE*/, std::bit_cast<void*>(dummyCb), nullptr, &pSub);
+            hSvc, 2U /*SC_EVENT_STATUS_CHANGE*/, std::bit_cast<void*>(&LocalSecHostSvcCb::Notify), nullptr, &pSub);
         ASSERT_TRUE(rSub.has_value());
         ASSERT_EQ(*rSub, 0U);
         ASSERT_NE(pSub, nullptr);
@@ -251,18 +254,21 @@ TEST(Func_Cap2_Wave2, SecHostCompleteRemaining)
         }
 
         GUID traceGuid{ 0x5A112233U, 0x4455U, 0x6677U, { 0x88U, 0x99U, 0x01U, 0x02U, 0x03U, 0x04U, 0x05U, 0x06U } };
-        auto dummyCtrlCb = +[](std::uint32_t, void*, std::uint32_t*, void*) noexcept -> std::uint32_t { return 0U; };
-        auto dummyEvCb = +[](void*) noexcept {};
+        struct LocalSecHostEtwCbs
+        {
+            static std::uint32_t __stdcall Ctrl(std::uint32_t, void*, std::uint32_t*, void*) noexcept { return 0U; }
+            static void __stdcall Ev(void*) noexcept {}
+        };
         std::uint64_t regH = 0ULL;
         const auto rReg = SH::InvokeRegisterTraceGuidsA(
-            std::bit_cast<void*>(dummyCtrlCb), nullptr, &traceGuid, 0U, nullptr, nullptr, nullptr, &regH);
+            std::bit_cast<void*>(&LocalSecHostEtwCbs::Ctrl), nullptr, &traceGuid, 0U, nullptr, nullptr, nullptr, &regH);
         ASSERT_TRUE(rReg.has_value());
         if (*rReg == 0U && regH != 0ULL)
         {
             static_cast<void>(ADV::InvokeUnregisterTraceGuids(regH));
         }
 
-        EXPECT_EQ(SH::InvokeSetTraceCallback(&traceGuid, std::bit_cast<void*>(dummyEvCb)).value_or(1U), 0U);
+        EXPECT_EQ(SH::InvokeSetTraceCallback(&traceGuid, std::bit_cast<void*>(&LocalSecHostEtwCbs::Ev)).value_or(1U), 0U);
         EXPECT_EQ(SH::InvokeRemoveTraceCallback(&traceGuid).value_or(1U), 0U);
 
         constexpr std::uint64_t kInvalidTrace = static_cast<std::uintptr_t>(~static_cast<std::uintptr_t>(0U));

@@ -510,9 +510,14 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     EXPECT_EQ(DBG::Invokedbghelp(0U, nullptr).value_or(1), 0);
 
     // B. Ordinals 1101..1120 (real live Sym session + valid IMAGEHLP_LINE64 SizeOfStruct=40 for 1104/1108/1115/1116)
-    auto dummyEnumCb = +[](void*, void*) noexcept -> std::int32_t { return 0; };
-    EXPECT_TRUE(DBG::InvokeOrdinal_1101(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1102(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
+    struct LocalDbgEnumCb
+    {
+        static std::int32_t __stdcall Enum2(void*, void*) noexcept { return 0; }
+        static std::int32_t __stdcall Enum3(void*, std::uint32_t, void*) noexcept { return 0; }
+        static std::int32_t __stdcall Enum4(const void*, std::uint32_t, std::uint32_t, void*) noexcept { return 0; }
+    };
+    EXPECT_TRUE(DBG::InvokeOrdinal_1101(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeOrdinal_1102(hProc, selfBase, nullptr, nullptr, 0U, nullptr, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
     std::array<std::uint8_t, 64> ordLineBuf{};
     const std::uint32_t ordLineSz = 40U;
     std::memcpy(ordLineBuf.data(), &ordLineSz, sizeof(ordLineSz));
@@ -522,11 +527,11 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     std::uint32_t ordU32 = 0U;
     EXPECT_TRUE(DBG::InvokeOrdinal_1115(hProc, selfBase, 0U, nullptr, 0ULL, &ordU32, ordLineBuf.data()).has_value());
     EXPECT_TRUE(DBG::InvokeOrdinal_1116(hProc, selfBase, 0U, nullptr, 0ULL, &ordU32, ordLineBuf.data()).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1117(hProc, selfBase, "*", nullptr, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1118(hProc, selfBase, L"*", nullptr, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeOrdinal_1117(hProc, selfBase, "*", nullptr, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeOrdinal_1118(hProc, selfBase, L"*", nullptr, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr).has_value());
     std::int32_t hasMore = 0;
     EXPECT_TRUE(DBG::InvokeOrdinal_1119(hProc, selfBase, 0U, &hasMore).has_value());
-    EXPECT_TRUE(DBG::InvokeOrdinal_1120(hProc, selfBase, 0ULL, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeOrdinal_1120(hProc, selfBase, 0ULL, std::bit_cast<void*>(&LocalDbgEnumCb::Enum3), nullptr).has_value());
 
     // C. UserDump (invalid null path -> FALSE cleanly), FindDebugInfoFileEx/W, FindFileInPath/SearchPath, RemoveInvalidModuleList, ReportSymbolLoadSummary
     EXPECT_EQ(DBG::InvokeDbgHelpCreateUserDump(nullptr, nullptr, nullptr).value_or(1), 0);
@@ -560,11 +565,11 @@ TEST(Func_Cap2_Wave2, DbgHelpCompleteRemaining)
     std::uint32_t curFrame = 0U;
     EXPECT_TRUE(DBG::InvokeSymQueryInlineTrace(hProc, selfBase, 0U, 0ULL, selfBase, &curCtx, &curFrame).has_value());
 
-    EXPECT_TRUE(DBG::InvokeSymEnumSourceFileTokens(hProc, selfBase, std::bit_cast<void*>(dummyEnumCb)).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumSourceLines(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumSourceLinesW(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumerateSymbols(hProc, selfBase32, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
-    EXPECT_TRUE(DBG::InvokeSymEnumerateSymbolsW(hProc, selfBase32, std::bit_cast<void*>(dummyEnumCb), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeSymEnumSourceFileTokens(hProc, selfBase, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2)).has_value());
+    EXPECT_TRUE(DBG::InvokeSymEnumSourceLines(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeSymEnumSourceLinesW(hProc, selfBase, nullptr, nullptr, 0U, 0U, std::bit_cast<void*>(&LocalDbgEnumCb::Enum2), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeSymEnumerateSymbols(hProc, selfBase32, std::bit_cast<void*>(&LocalDbgEnumCb::Enum4), nullptr).has_value());
+    EXPECT_TRUE(DBG::InvokeSymEnumerateSymbolsW(hProc, selfBase32, std::bit_cast<void*>(&LocalDbgEnumCb::Enum4), nullptr).has_value());
 
     HANDLE hFind1 = DBG::InvokeSymFindDebugInfoFile(hProc, "cbnt_missing_999.dbg", pathBufA.data(), nullptr, nullptr).value_or(nullptr);
     if (hFind1 != nullptr && hFind1 != INVALID_HANDLE_VALUE) ::CloseHandle(hFind1);

@@ -809,10 +809,13 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
 
     // D. ETW / Trace / EventWrite (29 exports)
     GUID evGuid{ 0x7C112233U, 0x4455U, 0x6677U, { 0x88U, 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0xEEU, 0x02U } };
-    auto dummyCtrlCb = +[](std::uint32_t, void*, std::uint32_t*, void*) noexcept -> std::uint32_t { return 0U; };
-    auto dummyEvCb = +[](void*) noexcept {};
+    struct LocalAdvEtwCbs
+    {
+        static std::uint32_t __stdcall Ctrl(std::uint32_t, void*, std::uint32_t*, void*) noexcept { return 0U; }
+        static void __stdcall Ev(void*) noexcept {}
+    };
     std::uint64_t regH1 = 0ULL, regH2 = 0ULL;
-    if (ADV::InvokeRegisterTraceGuidsA(std::bit_cast<void*>(dummyCtrlCb), nullptr, &evGuid, 0U, nullptr, nullptr, nullptr, &regH1).value_or(1U) == 0U && regH1 != 0ULL)
+    if (ADV::InvokeRegisterTraceGuidsA(std::bit_cast<void*>(&LocalAdvEtwCbs::Ctrl), nullptr, &evGuid, 0U, nullptr, nullptr, nullptr, &regH1).value_or(1U) == 0U && regH1 != 0ULL)
     {
         EXPECT_EQ(ADV::InvokeUnregisterTraceGuids(regH1).value_or(1U), 0U);
     }
@@ -820,11 +823,11 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     {
         EXPECT_NE(ADV::InvokeUnregisterTraceGuids(0ULL).value_or(0U), 0U);
     }
-    if (ADV::InvokeRegisterTraceGuidsW(std::bit_cast<void*>(dummyCtrlCb), nullptr, &evGuid, 0U, nullptr, nullptr, nullptr, &regH2).value_or(1U) == 0U && regH2 != 0ULL)
+    if (ADV::InvokeRegisterTraceGuidsW(std::bit_cast<void*>(&LocalAdvEtwCbs::Ctrl), nullptr, &evGuid, 0U, nullptr, nullptr, nullptr, &regH2).value_or(1U) == 0U && regH2 != 0ULL)
     {
         static_cast<void>(ADV::InvokeUnregisterTraceGuids(regH2));
     }
-    EXPECT_EQ(ADV::InvokeSetTraceCallback(&evGuid, std::bit_cast<void*>(dummyEvCb)).value_or(1U), 0U);
+    EXPECT_EQ(ADV::InvokeSetTraceCallback(&evGuid, std::bit_cast<void*>(&LocalAdvEtwCbs::Ev)).value_or(1U), 0U);
     EXPECT_EQ(ADV::InvokeRemoveTraceCallback(&evGuid).value_or(1U), 0U);
 
     std::uint32_t gCnt = 0U;

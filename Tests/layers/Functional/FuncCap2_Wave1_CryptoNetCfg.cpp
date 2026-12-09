@@ -162,8 +162,11 @@ int ChildWave1RestrictedSecurityBoundaries()
     std::array<std::uint8_t, 512> wsaData{};
     if (WS::InvokeWSAStartup(0x0101U, wsaData.data()).value_or(-1) == 0)
     {
-        auto dummyHook = +[]() noexcept -> std::int32_t { return 0; };
-        const auto prevHook = WS::InvokeWSASetBlockingHook(std::bit_cast<void*>(dummyHook));
+        struct LocalWsBlockingHook
+        {
+            static std::int32_t __stdcall Hook() noexcept { return 0; }
+        };
+        const auto prevHook = WS::InvokeWSASetBlockingHook(std::bit_cast<void*>(&LocalWsBlockingHook::Hook));
         const auto unh = WS::InvokeWSAUnhookBlockingHook();
         static_cast<void>(WS::InvokeWSACleanup());
         if (!prevHook.has_value() || !unh.has_value())

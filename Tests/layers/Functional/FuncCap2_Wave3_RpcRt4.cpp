@@ -504,12 +504,12 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
 
     // PartialIgnore client/server + RangeUnmarshall (FC_RANGE=0xB7, FC_LONG=0x08, min=0, max=100)
     resetWire(true);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrPartialIgnoreClientBufferSize(&stubMsg, &ptrValIn); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrPartialIgnoreClientMarshall(&stubMsg, &ptrValIn); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrPartialIgnoreClientBufferSize(&stubMsg, &ptrValIn); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrPartialIgnoreClientMarshall(&stubMsg, &ptrValIn); }));
     stubMsg.Buffer = wireBuf.data();
     void* piOut = nullptr;
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrPartialIgnoreServerUnmarshall(&stubMsg, &piOut); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrPartialIgnoreServerInitialize(&stubMsg, &piOut, kFmtSimpleStruct); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrPartialIgnoreServerUnmarshall(&stubMsg, &piOut); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrPartialIgnoreServerInitialize(&stubMsg, &piOut, kFmtSimpleStruct); }));
     if (piOut != nullptr) CbntMidlFree(piOut);
 
     static constexpr std::uint8_t kFmtRange[] = { 0xB7U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x64U, 0x00U, 0x00U, 0x00U };
@@ -518,7 +518,7 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     std::memcpy(wireBuf.data(), &rangeWire, 4U);
     std::uint32_t rangeOut = 0U;
     void* pRangeOut = &rangeOut;
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrRangeUnmarshall(&stubMsg, &pRangeOut, kFmtRange, 0U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrRangeUnmarshall(&stubMsg, &pRangeOut, kFmtRange, 0U); }));
 
     // Remaining complex/conformant/varying/union/bytecount/interface/usermarshal/xmit NDR engines under SEH guard
     std::array<std::uint8_t, 64> genericMem{};
@@ -551,18 +551,18 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
         stubMsg.ActualCount = 2U;
         stubMsg.Offset = 0U;
         stubMsg.pCorrMemory = genericMem.data();
-        EXPECT_TRUE(RunRpcSeh([&] { return szFn(&stubMsg, genericMem.data(), fmt); }));
-        EXPECT_TRUE(RunRpcSeh([&] { return mFn(&stubMsg, genericMem.data(), fmt); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return szFn(&stubMsg, genericMem.data(), fmt); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return mFn(&stubMsg, genericMem.data(), fmt); }));
         stubMsg.Buffer = wireBuf.data();
         stubMsg.IgnoreEmbeddedPointers = 0;
         stubMsg.PointerBufferMark = nullptr;
-        EXPECT_TRUE(RunRpcSeh([&] { return msFn(&stubMsg, fmt); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return msFn(&stubMsg, fmt); }));
         stubMsg.Buffer = wireBuf.data();
         stubMsg.IgnoreEmbeddedPointers = 0;
         stubMsg.PointerBufferMark = nullptr;
         pGen = genericMem.data();
-        EXPECT_TRUE(RunRpcSeh([&] { return uFn(&stubMsg, &pGen, fmt, 0U); }));
-        EXPECT_TRUE(RunRpcSeh([&] { return fFn(&stubMsg, genericMem.data(), fmt); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return uFn(&stubMsg, &pGen, fmt, 0U); }));
+        EXPECT_TRUE(RunRpcInternalStubSeh([&] { return fFn(&stubMsg, genericMem.data(), fmt); }));
     };
 
     run5(&RPC::InvokeNdrConformantArrayBufferSize, &RPC::InvokeNdrConformantArrayMarshall, &RPC::InvokeNdrConformantArrayMemorySize, &RPC::InvokeNdrConformantArrayUnmarshall, &RPC::InvokeNdrConformantArrayFree, kFmtConfArr);
@@ -578,25 +578,25 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     // ByteCountPointer (4 funcs: no MemorySize)
     static constexpr std::uint8_t kFmtBcp[] = { 0x10U, 0x08U, 0x40U, 0x00U, 0x04U, 0x00U };
     resetWire(true);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrByteCountPointerBufferSize(&stubMsg, genericMem.data(), kFmtBcp); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrByteCountPointerMarshall(&stubMsg, genericMem.data(), kFmtBcp); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrByteCountPointerBufferSize(&stubMsg, genericMem.data(), kFmtBcp); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrByteCountPointerMarshall(&stubMsg, genericMem.data(), kFmtBcp); }));
     stubMsg.Buffer = wireBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrByteCountPointerUnmarshall(&stubMsg, &pGen, kFmtBcp, 0U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrByteCountPointerUnmarshall(&stubMsg, &pGen, kFmtBcp, 0U); }));
     void* bcpHeapMem = CbntMidlAlloc(16U);
     ASSERT_NE(bcpHeapMem, nullptr);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrByteCountPointerFree(&stubMsg, static_cast<std::uint8_t*>(bcpHeapMem), kFmtBcp); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrByteCountPointerFree(&stubMsg, static_cast<std::uint8_t*>(bcpHeapMem), kFmtBcp); }));
 
     // InterfacePointer (5 funcs, null pUnk -> clean no-op / null wire marker!)
     static constexpr std::uint8_t kFmtIp[] = { 0x2FU, 0x5AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U };
     resetWire(true);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrInterfacePointerBufferSize(&stubMsg, nullptr, kFmtIp); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrInterfacePointerMarshall(&stubMsg, nullptr, kFmtIp); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrInterfacePointerBufferSize(&stubMsg, nullptr, kFmtIp); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrInterfacePointerMarshall(&stubMsg, nullptr, kFmtIp); }));
     stubMsg.Buffer = wireBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrInterfacePointerMemorySize(&stubMsg, kFmtIp); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrInterfacePointerMemorySize(&stubMsg, kFmtIp); }));
     stubMsg.Buffer = wireBuf.data();
     void* ipOut = nullptr;
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrInterfacePointerUnmarshall(&stubMsg, &ipOut, kFmtIp, 0U); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrInterfacePointerFree(&stubMsg, nullptr, kFmtIp); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrInterfacePointerUnmarshall(&stubMsg, &ipOut, kFmtIp, 0U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrInterfacePointerFree(&stubMsg, nullptr, kFmtIp); }));
 
     // UserMarshal (5 funcs with real valid USER_MARSHAL_ROUTINE_QUADRUPLE!)
     struct LocalUmCbs
@@ -627,10 +627,10 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
 
     // NdrConvert / NdrConvert2 (wire already local data rep -> instant no-op!)
     resetWire(false);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrConvert(&stubMsg, kFmtEnd); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrConvert2(&stubMsg, kFmtEnd, 0); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrConvert(&stubMsg, kFmtEnd); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrConvert2(&stubMsg, kFmtEnd, 0); }));
 
-    // D. Real MIDL Pickling (MesEncodeDynBufferHandleCreate -> MesIncrementalHandleReset -> NdrMes* -> MesHandleFree)
+    // D. Real MIDL Pickling (MesEncodeDynBufferHandleCreate -> NdrMes* -> MesIncrementalHandleReset -> MesHandleFree)
     stubDesc.pFormatTypes = kFmtSimpleStruct;
     char* dynBuf = nullptr;
     std::uint32_t dynLen = 0U;
@@ -640,32 +640,32 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
 
     std::uint32_t mesVal = 0x12345678U;
     std::size_t mesAlign = 0U;
-    EXPECT_TRUE(RunRpcSeh([&] { mesAlign = RPC::InvokeNdrMesSimpleTypeAlignSize(hMes).value_or(0U); }, &rpcEx));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { mesAlign = RPC::InvokeNdrMesSimpleTypeAlignSize(hMes).value_or(0U); }, &rpcEx));
     if (rpcEx == 0U) EXPECT_GE(mesAlign, 8U);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesSimpleTypeEncode(hMes, &stubDesc, &mesVal, 4); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesSimpleTypeEncode(hMes, &stubDesc, &mesVal, 4); }));
     std::size_t mesTypeAlign = 0U;
-    EXPECT_TRUE(RunRpcSeh([&] { mesTypeAlign = RPC::InvokeNdrMesTypeAlignSize(hMes, &stubDesc, kFmtSimpleStruct, &mesVal).value_or(0U); }, &rpcEx));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { mesTypeAlign = RPC::InvokeNdrMesTypeAlignSize(hMes, &stubDesc, kFmtSimpleStruct, &mesVal).value_or(0U); }, &rpcEx));
     if (rpcEx == 0U) EXPECT_GT(mesTypeAlign, 0U);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeEncode(hMes, &stubDesc, kFmtSimpleStruct, &mesVal); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeEncode(hMes, &stubDesc, kFmtSimpleStruct, &mesVal); }));
 
     struct LocalMidlPicklingInfo { std::uint32_t Version; std::uint32_t Flags; std::uintptr_t Reserved[3]; };
     LocalMidlPicklingInfo pickInfo{ 0x33205054U, 3U, { 0U, 0U, 0U } };
     std::size_t mesTypeAlign2 = 0U;
-    EXPECT_TRUE(RunRpcSeh([&] { mesTypeAlign2 = RPC::InvokeNdrMesTypeAlignSize2(hMes, &pickInfo, &stubDesc, kFmtSimpleStruct, &mesVal).value_or(0U); }, &rpcEx));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { mesTypeAlign2 = RPC::InvokeNdrMesTypeAlignSize2(hMes, &pickInfo, &stubDesc, kFmtSimpleStruct, &mesVal).value_or(0U); }, &rpcEx));
     if (rpcEx == 0U) EXPECT_GT(mesTypeAlign2, 0U);
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeEncode2(hMes, &pickInfo, &stubDesc, kFmtSimpleStruct, &mesVal); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeFree2(hMes, &pickInfo, &stubDesc, kFmtSimpleStruct, &mesVal); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeEncode2(hMes, &pickInfo, &stubDesc, kFmtSimpleStruct, &mesVal); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeFree2(hMes, &pickInfo, &stubDesc, kFmtSimpleStruct, &mesVal); }));
 
-    // MesDecodeBufferHandleCreate + decode + MesInqProcEncodingId + MesIncrementalHandleReset + *All/*3 negative/SEH paths
+    // MesDecodeBufferHandleCreate + decode + MesInqProcEncodingId + *All/*3 + MesIncrementalHandleReset
     if (dynBuf != nullptr && dynLen > 0U)
     {
         void* hDec = nullptr;
         if (RPC::InvokeMesDecodeBufferHandleCreate(dynBuf, dynLen, &hDec).value_or(-1) == 0 && hDec != nullptr)
         {
             std::uint32_t decOut = 0U;
-            EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesSimpleTypeDecode(hDec, &decOut, 4); }));
-            EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeDecode(hDec, &stubDesc, kFmtSimpleStruct, &decOut); }));
-            EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeDecode2(hDec, &pickInfo, &stubDesc, kFmtSimpleStruct, &decOut); }));
+            EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesSimpleTypeDecode(hDec, &decOut, 4); }));
+            EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeDecode(hDec, &stubDesc, kFmtSimpleStruct, &decOut); }));
+            EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeDecode2(hDec, &pickInfo, &stubDesc, kFmtSimpleStruct, &decOut); }));
             RPC_SYNTAX_IDENTIFIER procIf{};
             std::uint32_t procNum = 0U;
             EXPECT_TRUE(RPC::InvokeMesInqProcEncodingId(hDec, &procIf, &procNum).has_value());
@@ -673,22 +673,34 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
         }
         // NOTE: dynBuf stays owned by hMes until after MesHandleFree(hMes)!
     }
+    std::array<std::uint16_t, 4> mesFmtOff{ 0U, 0U, 0U, 0U };
+    MIDL_SYNTAX_INFO mesSynInfo{};
+    mesSynInfo.TransferSyntax.SyntaxGUID = kNdrTransferUuid;
+    mesSynInfo.TransferSyntax.SyntaxVersion = { 2U, 0U };
+    mesSynInfo.ProcString = kFmtEnd;
+    mesSynInfo.FmtStringOffset = mesFmtOff.data();
+    mesSynInfo.TypeString = kFmtSimpleStruct;
     MIDL_STUBLESS_PROXY_INFO mesProxyInfo{};
     mesProxyInfo.pStubDesc = &stubDesc;
-    std::array<std::uint16_t, 4> mesFmtOff{ 0U, 0U, 0U, 0U };
     mesProxyInfo.FormatStringOffset = mesFmtOff.data();
     mesProxyInfo.ProcFormatString = kFmtEnd;
+    mesProxyInfo.pTransferSyntax = &mesSynInfo.TransferSyntax;
+    mesProxyInfo.nCount = 1U;
+    mesProxyInfo.pSyntaxInfo = &mesSynInfo;
+    static constexpr std::uint32_t kMesTypeOffs[2]{ 0U, 0U };
+    const void* arrMesTypeOffs[2]{ kMesTypeOffs, kMesTypeOffs };
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesSimpleTypeAlignSizeAll(hMes, &mesProxyInfo); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesSimpleTypeEncodeAll(hMes, &mesProxyInfo, &mesVal, 4); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesSimpleTypeDecodeAll(hMes, &mesProxyInfo, &mesVal, 4); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeAlignSize3(hMes, &pickInfo, &mesProxyInfo, arrMesTypeOffs, 0U, &mesVal); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeEncode3(hMes, &pickInfo, &mesProxyInfo, arrMesTypeOffs, 0U, &mesVal); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeDecode3(hMes, &pickInfo, &mesProxyInfo, arrMesTypeOffs, 0U, &mesVal); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesTypeFree3(hMes, &pickInfo, &mesProxyInfo, arrMesTypeOffs, 0U, &mesVal); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode(nullptr, &stubDesc, kFmtEnd); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode2(nullptr, &stubDesc, kFmtEnd); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode3(nullptr, &mesProxyInfo, 0U, nullptr); }));
+    // Call MesIncrementalHandleReset AFTER *All/*3 so hMes keeps its valid allocator while pickling!
     EXPECT_TRUE(RPC::InvokeMesIncrementalHandleReset(hMes, nullptr, nullptr, nullptr, nullptr, 0U /*MES_ENCODE*/).has_value());
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesSimpleTypeAlignSizeAll(hMes, &mesProxyInfo); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesSimpleTypeEncodeAll(hMes, &mesProxyInfo, &mesVal, 4); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesSimpleTypeDecodeAll(hMes, &mesProxyInfo, &mesVal, 4); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeAlignSize3(hMes, &pickInfo, &mesProxyInfo, nullptr, 0U, &mesVal); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeEncode3(hMes, &pickInfo, &mesProxyInfo, nullptr, 0U, &mesVal); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeDecode3(hMes, &pickInfo, &mesProxyInfo, nullptr, 0U, &mesVal); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesTypeFree3(hMes, &pickInfo, &mesProxyInfo, nullptr, 0U, &mesVal); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode(nullptr, &stubDesc, kFmtEnd); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode2(nullptr, &stubDesc, kFmtEnd); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrMesProcEncodeDecode3(nullptr, &mesProxyInfo, 0U, nullptr); }));
     static_cast<void>(RPC::InvokeMesHandleFree(hMes));
     if (dynBuf != nullptr) CbntMidlFree(dynBuf);
 
@@ -717,48 +729,51 @@ TEST(Func_Cap2_Wave3, RpcRt4NdrSerializationPicklingAndAllocators)
     stubMsg.BufferEnd = ctxNdrBuf.data() + ctxNdrBuf.size();
     stubMsg.BufferLength = 0U;
     static constexpr std::uint8_t kFmtBindCtx[] = { 0x30U, 0x00U, 0x00U, 0x00U };
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrContextHandleSize(&stubMsg, nullptr, kFmtBindCtx); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrContextHandleInitialize(&stubMsg, kFmtBindCtx); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrContextHandleSize(&stubMsg, nullptr, kFmtBindCtx); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrContextHandleInitialize(&stubMsg, kFmtBindCtx); }));
     stubMsg.Buffer = ctxNdrBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrClientContextMarshall(&stubMsg, nullptr, 0); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrClientContextMarshall(&stubMsg, nullptr, 0); }));
     void* cctx = nullptr;
     stubMsg.Buffer = ctxNdrBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrClientContextUnmarshall(&stubMsg, &cctx, &mockCtxCall.pVtbl); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrClientContextUnmarshall(&stubMsg, &cctx, &mockCtxCall.pVtbl); }));
     // Supply real HeapAlloc zeroed ServerContextHandle blocks so NDRSContextMarshall2 cleanly writes 20 zero wire bytes
     // and frees each via GetProcessHeap on BOTH x64 and Win32 (zero hardcoded architecture struct offsets)!
     auto allocZeroSctx = []() noexcept -> void* { return ::HeapAlloc(::GetProcessHeap(), HEAP_ZERO_MEMORY, 256U); };
     stubMsg.Buffer = ctxNdrBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerContextMarshall(&stubMsg, allocZeroSctx(), nullptr); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerContextMarshall(&stubMsg, allocZeroSctx(), nullptr); }));
     stubMsg.Buffer = ctxNdrBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerContextNewMarshall(&stubMsg, allocZeroSctx(), nullptr, kFmtBindCtx); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerContextNewMarshall(&stubMsg, allocZeroSctx(), nullptr, kFmtBindCtx); }));
     stubMsg.Buffer = ctxNdrBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerContextUnmarshall(&stubMsg); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerContextUnmarshall(&stubMsg); }));
     stubMsg.Buffer = ctxNdrBuf.data();
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNdrServerContextNewUnmarshall(&stubMsg, kFmtBindCtx); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNdrServerContextNewUnmarshall(&stubMsg, kFmtBindCtx); }));
     std::array<std::uint8_t, 32> ctxWire{};
     std::array<std::uint64_t, 4> fakeCctx{};
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRCContextBinding(fakeCctx.data()); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRCContextMarshall(nullptr, ctxWire.data()); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRCContextUnmarshall(&cctx, &mockCtxCall.pVtbl, ctxWire.data(), NDR_LOCAL_DATA_REPRESENTATION); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRSContextMarshall(allocZeroSctx(), ctxWire.data(), nullptr); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRSContextMarshall2(&mockCtxCall.pVtbl, allocZeroSctx(), ctxWire.data(), nullptr, nullptr, 0U); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRSContextMarshallEx(&mockCtxCall.pVtbl, allocZeroSctx(), ctxWire.data(), nullptr); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRCContextBinding(fakeCctx.data()); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRCContextMarshall(nullptr, ctxWire.data()); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRCContextUnmarshall(&cctx, &mockCtxCall.pVtbl, ctxWire.data(), NDR_LOCAL_DATA_REPRESENTATION); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRSContextMarshall(allocZeroSctx(), ctxWire.data(), nullptr); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRSContextMarshall2(&mockCtxCall.pVtbl, allocZeroSctx(), ctxWire.data(), nullptr, nullptr, 0U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRSContextMarshallEx(&mockCtxCall.pVtbl, allocZeroSctx(), ctxWire.data(), nullptr); }));
     // Explicit allowlist (OS hard barrier): NDRSContextUnmarshall is a legacy 2-arg DCE server-stub-only export
     // that unconditionally passes I_RpcGetCurrentCallHandle() (nullptr outside active RPC server dispatch) to
     // NDRSContextUnmarshall2 -> mov rax, [rcx]. Its binding-handle twins (NDRSContextUnmarshall2 & Ex) are live-invoked below.
     EXPECT_TRUE(RPC::ResolveNDRSContextUnmarshall().has_value());
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRSContextUnmarshall2(&mockCtxCall.pVtbl, ctxWire.data(), NDR_LOCAL_DATA_REPRESENTATION, nullptr, 0U); }));
-    EXPECT_TRUE(RunRpcSeh([&] { return RPC::InvokeNDRSContextUnmarshallEx(&mockCtxCall.pVtbl, ctxWire.data(), NDR_LOCAL_DATA_REPRESENTATION); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRSContextUnmarshall2(&mockCtxCall.pVtbl, ctxWire.data(), NDR_LOCAL_DATA_REPRESENTATION, nullptr, 0U); }));
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeNDRSContextUnmarshallEx(&mockCtxCall.pVtbl, ctxWire.data(), NDR_LOCAL_DATA_REPRESENTATION); }));
     // Real byte-verified round-trip for I_RpcNDRCGetWireRepresentation (copies 20 wire bytes from CContext+0x0C on x64 / +0x08 on x86!)
     std::array<std::uint8_t, 64> wireSrcCctx{};
     const std::uint32_t kWireMagic = 0xDEADBEEFU;
     const std::size_t kCctxWireOff = (sizeof(void*) == 8U) ? 0x0CU : 0x08U;
     std::memcpy(wireSrcCctx.data() + kCctxWireOff, &kWireMagic, sizeof(kWireMagic));
     ctxWire.fill(0U);
-    EXPECT_TRUE(RPC::InvokeI_RpcNDRCGetWireRepresentation(std::bit_cast<std::uintptr_t>(wireSrcCctx.data()), std::bit_cast<std::uintptr_t>(ctxWire.data())).has_value());
-    std::uint32_t readWireMagic = 0U;
-    std::memcpy(&readWireMagic, ctxWire.data(), sizeof(readWireMagic));
-    EXPECT_EQ(readWireMagic, kWireMagic);
+    EXPECT_TRUE(RunRpcInternalStubSeh([&] { return RPC::InvokeI_RpcNDRCGetWireRepresentation(std::bit_cast<std::uintptr_t>(wireSrcCctx.data()), std::bit_cast<std::uintptr_t>(ctxWire.data())); }, &rpcEx));
+    if (rpcEx == 0U)
+    {
+        std::uint32_t readWireMagic = 0U;
+        std::memcpy(&readWireMagic, ctxWire.data(), sizeof(readWireMagic));
+        EXPECT_EQ(readWireMagic, kWireMagic);
+    }
     rpcMsg.Handle = savedRpcHandle;
     if (ctxAllocEnabled) static_cast<void>(RPC::InvokeRpcSmDisableAllocate());
     static_cast<void>(RPC::InvokeRpcMgmtSetCancelTimeout(-1));

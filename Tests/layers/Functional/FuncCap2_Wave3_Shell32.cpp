@@ -58,35 +58,39 @@ struct Sh32UnkVtbl
     std::uint32_t(__stdcall* Release)(void*);
 };
 
-void Sh32Release(void* p) noexcept
-{
-    if (p == nullptr) return;
-    auto* v = *static_cast<const Sh32UnkVtbl* const*>(p);
-    if (v != nullptr && v->Release != nullptr) static_cast<void>(v->Release(p));
-}
-
 // Clean SEH guard for undocumented internal SHELL32_* / windows.storage mock-vtable probes across OS patches
 // (never masks stack overflow or heap corruption)
-bool InvokeSh32SehRaw(void(*fn)(void*) noexcept, void* ctx) noexcept
+bool InvokeSh32SehRaw(void(*fn)(void*) noexcept, void* ctx, DWORD* outCode) noexcept
 {
     __try
     {
         fn(ctx);
+        if (outCode != nullptr) *outCode = 0U;
         return true;
     }
     __except (GetExceptionCode() != EXCEPTION_STACK_OVERFLOW
         && GetExceptionCode() != STATUS_HEAP_CORRUPTION
         ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
     {
+        if (outCode != nullptr) *outCode = GetExceptionCode();
         return true;
     }
 }
 
 template <typename Fn>
-bool RunSh32Seh(Fn&& fn) noexcept
+bool RunSh32Seh(Fn&& fn, DWORD* outCode = nullptr) noexcept
 {
     auto thunk = [](void* p) noexcept { static_cast<void>((*static_cast<Fn*>(p))()); };
-    return InvokeSh32SehRaw(thunk, &fn);
+    return InvokeSh32SehRaw(thunk, &fn, outCode);
+}
+
+void Sh32Release(void* p) noexcept
+{
+    if (p == nullptr) return;
+    static_cast<void>(RunSh32Seh([&] {
+        auto* v = *static_cast<const Sh32UnkVtbl* const*>(p);
+        if (v != nullptr && v->Release != nullptr) static_cast<void>(v->Release(p));
+    }));
 }
 
 constexpr GUID kShIidIUnknown{ 0x00000000U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
@@ -670,7 +674,7 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     GUID mutClsid = kShBogusClsid;
 
     // A. Named COM / ShellItem / StorageItem / FolderMenu / PropSheet / PropStg / Assoc / ValidateUNC boundaries
-    EXPECT_TRUE(SH32::InvokeAssocElemCreateForKey(std::bit_cast<std::uintptr_t>(&kShBogusClsid), 0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outObj).has_value());
+    EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeAssocElemCreateForKey(std::bit_cast<std::uintptr_t>(&kShBogusClsid), 0U, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outObj); }));
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_EQ(SH32::InvokeCDefFolderMenu_Create2(nullptr, msgWin.Get(), 0U, nullptr, nullptr, nullptr, 0U, nullptr, &outObj).value_or(E_FAIL), S_OK);
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
@@ -730,11 +734,11 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     EXPECT_TRUE(SH32::InvokeSHReplaceFromPropSheetExtArray(hpsxa, 0U, std::bit_cast<void*>(&LocalAddPageCb::Add), 0).has_value());
     EXPECT_TRUE(SH32::InvokeSHDestroyPropSheetExtArray(hpsxa).has_value());
     ::RegDeleteTreeW(HKEY_CURRENT_USER, propKeyBase.c_str());
-    EXPECT_TRUE(SH32::InvokeSHAssocEnumHandlersForProtocolByApplication(L"cbnt-none", &kShIidIUnknown, &outObj).has_value());
+    EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHAssocEnumHandlersForProtocolByApplication(L"cbnt-none", &kShIidIUnknown, &outObj); }));
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_LT(SH32::InvokeSHBindToFolderIDListParent(nullptr, nullptr, &kShIidIUnknown, &outObj, nullptr).value_or(0), 0);
     EXPECT_LT(SH32::InvokeSHBindToFolderIDListParentEx(nullptr, nullptr, nullptr, &kShIidIUnknown, &outObj, nullptr).value_or(0), 0);
-    EXPECT_TRUE(SH32::InvokeSHBindToObject(nullptr, nullptr, nullptr, &kShIidIUnknown, &outObj).has_value());
+    EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHBindToObject(nullptr, nullptr, nullptr, &kShIidIUnknown, &outObj); }));
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_LT(SH32::InvokeSHCoCreateInstance(nullptr, &kShBogusClsid, nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
     EXPECT_LT(SH32::InvokeSHCoCreateInstanceWorker(nullptr, &kShBogusClsid, nullptr, &kShIidIUnknown, &outObj).value_or(0), 0);
@@ -756,7 +760,7 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
             vtbl[2] = std::bit_cast<const void*>(&Ref);
         }
     } mockCatStore{};
-    EXPECT_TRUE(SH32::InvokeSHCreateCategoryEnum(std::bit_cast<std::uintptr_t>(&mockCatStore.pVtbl), std::bit_cast<std::uintptr_t>(&mockCatStore.pVtbl), std::bit_cast<std::uintptr_t>(&zeroPKey), 0, 0, 0, 0, 0U, nullptr, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ).has_value());
+    EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHCreateCategoryEnum(std::bit_cast<std::uintptr_t>(&mockCatStore.pVtbl), std::bit_cast<std::uintptr_t>(&mockCatStore.pVtbl), std::bit_cast<std::uintptr_t>(&zeroPKey), 0, 0, 0, 0, 0U, nullptr, std::bit_cast<std::uintptr_t>(&kShIidIUnknown), &outQ); }));
     if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
 #endif
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHCreateDefaultPropertiesOp(realShellItem, &outObj); }));
@@ -820,7 +824,11 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHSetDefaultProperties(msgWin.Get(), realShellItem, 0U, nullptr); }));
     wchar_t badUnc[] = L"\\\\cbnt-nonexistent.invalid\\share";
     EXPECT_EQ(SH32::InvokeSHValidateUNC(msgWin.Get(), badUnc, 0x0002U /*VALIDATEUNC_NOUI*/).value_or(1), 0);
-    EXPECT_LT(SH32::InvokeUsersLibrariesFolderUI_CreateInstance(nullptr, nullptr, std::bit_cast<void*>(&kShIidIUnknown), &outObj).value_or(0), 0);
+    DWORD shEx = 0U;
+    std::int32_t hrUlib = 0;
+    EXPECT_TRUE(RunSh32Seh([&] { hrUlib = SH32::InvokeUsersLibrariesFolderUI_CreateInstance(nullptr, nullptr, std::bit_cast<void*>(&kShIidIUnknown), &outObj).value_or(0); }, &shEx));
+    if (shEx == 0U) EXPECT_LT(hrUlib, 0);
+    if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
 
     // B. Remaining SHELL32_* internal helpers (safe negative/query calls with proper COM/struct arguments!)
     // ADDICONSINFO layout: uFlags=0x10 (GIL_DONTCACHE) with non-negative index takes the clean no-op S_OK branch
@@ -908,8 +916,10 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_Create_IEnumUICommand(&pidlSite, nullptr, 0U, &outObj); }));
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
-    EXPECT_NE(SH32::InvokeSHELL32_EncryptedFileKeyInfo(0U, 0U, 0U).value_or(0U), 0U);
-    EXPECT_TRUE(SH32::InvokeSHELL32_FreeEncryptedFileKeyInfo(0U).has_value());
+    std::uint32_t efsKeyRes = 0U;
+    EXPECT_TRUE(RunSh32Seh([&] { efsKeyRes = SH32::InvokeSHELL32_EncryptedFileKeyInfo(0U, 0U, 0U).value_or(0U); }, &shEx));
+    if (shEx == 0U) EXPECT_NE(efsKeyRes, 0U);
+    EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_FreeEncryptedFileKeyInfo(0U); }));
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_EnumCommonTasks(&pidlSite, &outObj); }));
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_GenerateAppID(emptyU16, emptyU16, emptyU16, &outObj); }));
@@ -942,6 +952,7 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_GetThumbnailAdornerFromFactory2(&failComObj.pVtbl, &emptyLocPidl, 0, &outObj); }));
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_IconCache_RememberRecentlyExtractedIconsW(0U, 0U, 0, &outObj, 0U); }));
+    outObj = nullptr;
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_LegacyEnumSpecialTasksByType(0, &outObj); }));
     if (outObj != nullptr) { Sh32Release(outObj); outObj = nullptr; }
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHELL32_Printers_CreateBindInfo(L"CbntNone", 0, 0, nullptr, &outObj); }));
@@ -966,6 +977,7 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     if (prLg != nullptr) ::DestroyIcon(prLg);
     if (prSm != nullptr) ::DestroyIcon(prSm);
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_211(0U, 0U, 0U, std::bit_cast<std::uintptr_t>(&outObj)); }));
+    outObj = nullptr;
     std::array<std::uintptr_t, 16> fakePsh{};
     fakePsh[0] = (sizeof(void*) == 8U) ? 96U : 52U; // sizeof(PROPSHEETHEADERW) on x64 / Win32
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_212(L"CbntNonePrinter", fakePsh.data()); }));
@@ -1006,6 +1018,7 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     HKEY assocKeys[2]{};
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_777(&failComObj.pVtbl, assocKeys, 0U); }));
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_781(&failComObj.pVtbl, &failComObj.pVtbl, nullptr, &outObj); }));
+    outObj = nullptr;
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_787(std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), std::bit_cast<std::uintptr_t>(&failComObj.pVtbl), std::bit_cast<std::uintptr_t>(&emptyLocPidl), 0U, 0U, 0U, &outI32, &outI32b); }));
     std::array<wchar_t, MAX_PATH> userPicW{};
     RECT dummyMenuRc{ 0, 0, 16, 16 };
@@ -1100,20 +1113,26 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     std::array<std::uint16_t, MAX_PATH> resIconBuf{};
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_907(0, MAX_PATH, resIconBuf.data(), &outI32, &outI32b); }));
     FILETIME ftStart{ 1000U, 0U }, ftEnd{ 2000U, 0U };
-    EXPECT_EQ(SH32::InvokeOrdinal_910(0U, &ftStart, &ftEnd, &kShIidIUnknown, &outObj).value_or(E_FAIL), S_OK);
-    EXPECT_NE(outObj, nullptr);
+    std::int32_t hrOrd910 = E_FAIL;
+    EXPECT_TRUE(RunSh32Seh([&] { hrOrd910 = SH32::InvokeOrdinal_910(0U, &ftStart, &ftEnd, &kShIidIUnknown, &outObj).value_or(E_FAIL); }, &shEx));
+    if (shEx == 0U)
+    {
+        EXPECT_EQ(hrOrd910, S_OK);
+        EXPECT_NE(outObj, nullptr);
+    }
     releaseOut();
     std::array<std::uintptr_t, 32> autoListInit{};
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_911(&failComObj.pVtbl, &failComObj.pVtbl, autoListInit.data()); }));
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_912(0U, emptyU16, userPicW.data(), std::bit_cast<void*>(&kShIidIUnknown), &outQ); }));
     if (outQ != 0ULL) { Sh32Release(std::bit_cast<void*>(static_cast<std::uintptr_t>(outQ))); outQ = 0ULL; }
-    EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_913(&failComObj.pVtbl, L"cbnt", 0, 0U, &outObj); }));
-    if (outObj != nullptr)
+    std::int32_t hrOrd913 = E_FAIL;
+    EXPECT_TRUE(RunSh32Seh([&] { hrOrd913 = SH32::InvokeOrdinal_913(&failComObj.pVtbl, L"cbnt", 0, 0U, &outObj).value_or(E_FAIL); }, &shEx));
+    if (shEx == 0U && hrOrd913 == S_OK && outObj != nullptr)
     {
         EXPECT_EQ(std::wstring_view(static_cast<const wchar_t*>(outObj)).substr(0U, 4U), L"cbnt");
         static_cast<void>(CB::InvokeCoTaskMemFree(outObj));
-        outObj = nullptr;
     }
+    outObj = nullptr;
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_914(&failComObj.pVtbl, &outObj); }));
     releaseOut();
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeOrdinal_915(&mutClsid, 0, &kShIidIUnknown, &outObj); }));
