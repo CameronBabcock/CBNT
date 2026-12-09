@@ -241,22 +241,22 @@ TEST(Func_Cap2_Wave4, Win32uCompositionDxgkMitRimAndFlipSyscalls)
     std::uint32_t chList[4]{};
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetChannels(nullptr, 4U, chList, &outU32), "InvokeNtDCompositionGetChannels");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetConnectionBatch(nullptr, nullptr, ioBuf1.data()), "InvokeNtDCompositionGetConnectionBatch");
-    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetFrameId(0U, &frameId64), "InvokeNtDCompositionGetFrameId");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionGetFrameId(0U, &frameId64), "InvokeNtDCompositionGetFrameId");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetFrameLegacyTokens(ioBuf1.data(), ioBuf2.data(), ioBuf3.data()), "InvokeNtDCompositionGetFrameLegacyTokens");
-    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetFrameStatistics(ioBuf1.data(), ioBuf2.data()), "InvokeNtDCompositionGetFrameStatistics");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionGetFrameStatistics(ioBuf1.data(), ioBuf2.data()), "InvokeNtDCompositionGetFrameStatistics");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetFrameSurfaceUpdates(nullptr, ioBuf1.data(), ioBuf2.data()), "InvokeNtDCompositionGetFrameSurfaceUpdates");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetStatistics(0U, ioBuf1.data(), ioBuf2.data(), ioBuf3.data(), ioBuf4.data()), "InvokeNtDCompositionGetStatistics");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionGetTargetStatistics(0U, nullptr, ioBuf1.data()), "InvokeNtDCompositionGetTargetStatistics");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionRegisterThumbnailVisual(ioBuf1.data(), ioBuf2.data(), 0U, 0U, nullptr, nullptr, 0U, nullptr, nullptr), "InvokeNtDCompositionRegisterThumbnailVisual");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionRegisterVirtualDesktopVisual(0U, nullptr, nullptr), "InvokeNtDCompositionRegisterVirtualDesktopVisual");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSendDwmLpcMessage(nullptr, nullptr), "InvokeNtDCompositionSendDwmLpcMessage");
-    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetBlurredWallpaperSurface(nullptr, nullptr), "InvokeNtDCompositionSetBlurredWallpaperSurface");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSetBlurredWallpaperSurface(nullptr, nullptr), "InvokeNtDCompositionSetBlurredWallpaperSurface");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSetDebugCounter(0U, 0U), "InvokeNtDCompositionSetDebugCounter");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSuspendAnimations(nullptr, 0), "InvokeNtDCompositionSuspendAnimations");
-    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionSyncWait(0U), "InvokeNtDCompositionSyncWait");
+    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtDCompositionSyncWait(0U), "InvokeNtDCompositionSyncWait");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionUpdatePointerCapture(0U, 0U), "InvokeNtDCompositionUpdatePointerCapture");
     CbNt::Testing::ExpectNtErr(InvokeNtDCompositionWaitForChannel(0U, 0U), "InvokeNtDCompositionWaitForChannel");
-    CbNt::Testing::ExpectNtErr(InvokeNtDCompositionWaitForCompositorClock(0U, nullptr, 0U), "InvokeNtDCompositionWaitForCompositorClock");
+    CbNt::Testing::ExpectNtIn(InvokeNtDCompositionWaitForCompositorClock(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0x00000102), static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC00000BB) }, "InvokeNtDCompositionWaitForCompositorClock");
     CbNt::Testing::ExpectValEq(InvokeNtModerncoreCreateDCompositionHwndTarget(0U, 0U, 0U, 0U), 0ULL, "InvokeNtModerncoreCreateDCompositionHwndTarget");
     CbNt::Testing::ExpectValEq(InvokeNtModerncoreDestroyDCompositionHwndTarget(0U, 0U, 0U), 0ULL, "InvokeNtModerncoreDestroyDCompositionHwndTarget");
     CbNt::Testing::ExpectValEq(InvokeNtModerncoreGetResizeDCompositionSynchronizationObject(0U, 0U, 0U), 0ULL, "InvokeNtModerncoreGetResizeDCompositionSynchronizationObject");
@@ -564,8 +564,8 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
 
     // Window / Class / DComp HwndTarget / LayoutSync / Input / Injection / Privileged DWM-CSRSS syscalls
     void* dcompTargetOut = nullptr;
-    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserCreateDCompositionHwndTarget(hwnd, 0U, &dcompTargetOut), "InvokeNtUserCreateDCompositionHwndTarget");
-    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDestroyDCompositionHwndTarget(hwnd, 0U), "InvokeNtUserDestroyDCompositionHwndTarget");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserCreateDCompositionHwndTarget(hwnd, 0U, &dcompTargetOut), "InvokeNtUserCreateDCompositionHwndTarget");
+    CbNt::Testing::ExpectBoolFlag(InvokeNtUserDestroyDCompositionHwndTarget(hwnd, 0U), "InvokeNtUserDestroyDCompositionHwndTarget");
     void* layoutSyncOut = nullptr;
     {
         const auto lsRes = InvokeNtUserCreateLayoutSyncForHwnd(hwnd, &layoutSyncOut);

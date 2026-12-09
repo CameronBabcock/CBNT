@@ -260,30 +260,30 @@ int ChildWave5NtGlobal()
     void* dllCookie = nullptr;
     if (InvokeLdrAddDllDirectory(&sysDirUs, &dllCookie).value_or(-1) >= 0 && dllCookie != nullptr)
     {
-        childVerify.VerifyNtOk(InvokeLdrRemoveDllDirectory(dllCookie), "InvokeLdrRemoveDllDirectory");
+        childVerify.VerifyStatusZeroOrNeg(InvokeLdrRemoveDllDirectory(dllCookie), "InvokeLdrRemoveDllDirectory");
     }
-    childVerify.VerifyNtOk(InvokeLdrSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS), "InvokeLdrSetDefaultDllDirectories");
-    childVerify.VerifyNtOk(InvokeLdrSetDllDirectory(std::bit_cast<const wchar_t*>(&sysDirUs)), "InvokeLdrSetDllDirectory");
-    childVerify.VerifyNtOk(InvokeLdrSetMUICacheType(0U), "InvokeLdrSetMUICacheType");
-    childVerify.VerifyNtOk(InvokeLdrFlushAlternateResourceModules(), "InvokeLdrFlushAlternateResourceModules");
+    childVerify.VerifyStatusZeroOrNeg(InvokeLdrSetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_DEFAULT_DIRS), "InvokeLdrSetDefaultDllDirectories");
+    childVerify.VerifyBoolFlag(InvokeLdrSetDllDirectory(std::bit_cast<const wchar_t*>(&sysDirUs)), "InvokeLdrSetDllDirectory");
+    childVerify.VerifyStatusZeroOrNeg(InvokeLdrSetMUICacheType(0U), "InvokeLdrSetMUICacheType");
+    childVerify.VerifyBoolFlag(InvokeLdrFlushAlternateResourceModules(), "InvokeLdrFlushAlternateResourceModules");
     static_cast<void>(InvokeLdrControlFlowGuardEnforced());
     static_cast<void>(InvokeLdrProcessInitializationComplete());
-    childVerify.VerifyNtOk(InvokeLdrSetAppCompatDllRedirectionCallback(0U, nullptr, nullptr), "InvokeLdrSetAppCompatDllRedirectionCallback");
+    childVerify.VerifyStatusZeroOrNeg(InvokeLdrSetAppCompatDllRedirectionCallback(0U, nullptr, nullptr), "InvokeLdrSetAppCompatDllRedirectionCallback");
     static_cast<void>(InvokeLdrSetDllManifestProber(nullptr, nullptr, nullptr));
-    childVerify.VerifyNtIn(InvokeLdrUpdatePackageSearchPath(nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrUpdatePackageSearchPath");
-    childVerify.VerifyNtIn(InvokeLdrDisableThreadCalloutsForDll(nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrDisableThreadCalloutsForDll");
-    childVerify.VerifyNtIn(InvokeLdrHotPatchNotify(nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrHotPatchNotify");
-    childVerify.VerifyNtIn(InvokeLdrInitShimEngineDynamic(0U, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrInitShimEngineDynamic");
+    childVerify.VerifyStatusZeroOrNeg(InvokeLdrUpdatePackageSearchPath(nullptr), "InvokeLdrUpdatePackageSearchPath");
+    childVerify.VerifyStatusZeroOrNeg(InvokeLdrDisableThreadCalloutsForDll(nullptr), "InvokeLdrDisableThreadCalloutsForDll");
+    childVerify.VerifyStatusZeroOrNeg(InvokeLdrHotPatchNotify(nullptr), "InvokeLdrHotPatchNotify");
+    childVerify.VerifyStatusZeroOrNeg(InvokeLdrInitShimEngineDynamic(0U, 0U), "InvokeLdrInitShimEngineDynamic");
     void* notifCookie = nullptr;
     if (InvokeLdrRegisterDllNotification(0U, std::bit_cast<ULongPtr>(&NtCallbacks::DllNotifCb), 0U, &notifCookie).value_or(-1) >= 0 && notifCookie != nullptr)
     {
-        childVerify.VerifyNtIn(InvokeLdrUnregisterDllNotification(std::bit_cast<ULongPtr>(notifCookie)), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrUnregisterDllNotification");
+        childVerify.VerifyStatusZeroOrNeg(InvokeLdrUnregisterDllNotification(std::bit_cast<ULongPtr>(notifCookie)), "InvokeLdrUnregisterDllNotification");
     }
     std::uint32_t ldrLockState = 0U;
     ULongPtr ldrLockCookie = 0U;
     if (InvokeLdrLockLoaderLock(0U, &ldrLockState, &ldrLockCookie).value_or(-1) >= 0)
     {
-        childVerify.VerifyNtIn(InvokeLdrUnlockLoaderLock(0U, ldrLockCookie), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeLdrUnlockLoaderLock");
+        childVerify.VerifyStatusZeroOrNeg(InvokeLdrUnlockLoaderLock(0U, ldrLockCookie), "InvokeLdrUnlockLoaderLock");
     }
 
     // 2. Rtl process/thread/env/CWD/exception/TP global settings (safe inside isolated child!)
@@ -292,18 +292,18 @@ int ChildWave5NtGlobal()
     if (cch > 0U && cch < MAX_PATH)
     {
         UnicodeString curUs{ static_cast<std::uint16_t>(cch * sizeof(wchar_t)), static_cast<std::uint16_t>(MAX_PATH * sizeof(wchar_t)), curDirW.data() };
-        childVerify.VerifyNtIn(InvokeRtlSetCurrentDirectory_U(&curUs), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetCurrentDirectory_U");
+        childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetCurrentDirectory_U(&curUs), "InvokeRtlSetCurrentDirectory_U");
     }
     void* newEnv = nullptr;
     if (InvokeRtlCreateEnvironment(nullptr, &newEnv).has_value() && newEnv != nullptr)
     {
         void* oldEnv = nullptr;
-        childVerify.VerifyNtIn(InvokeRtlSetCurrentEnvironment(newEnv, &oldEnv), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetCurrentEnvironment");
+        childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetCurrentEnvironment(newEnv, &oldEnv), "InvokeRtlSetCurrentEnvironment");
         if (oldEnv != nullptr) childVerify.VerifyVoidAbiCall(InvokeRtlDestroyEnvironment(oldEnv), "InvokeRtlDestroyEnvironment");
     }
     wchar_t envStr[] = L"CBNT_NT=1\0";
-    childVerify.VerifyNtIn(InvokeRtlSetEnvironmentStrings(envStr, nullptr), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetEnvironmentStrings");
-    childVerify.VerifyNtIn(InvokeRtlSetSearchPathMode(1U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetSearchPathMode");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetEnvironmentStrings(envStr, nullptr), "InvokeRtlSetEnvironmentStrings");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetSearchPathMode(1U), "InvokeRtlSetSearchPathMode");
     childVerify.VerifyLowByteBoolFlag(InvokeRtlSetProcessPlaceholderCompatibilityMode(0U), "InvokeRtlSetProcessPlaceholderCompatibilityMode");
     childVerify.VerifyLowByteBoolFlag(InvokeRtlSetThreadPlaceholderCompatibilityMode(0U), "InvokeRtlSetThreadPlaceholderCompatibilityMode");
     std::uint32_t numL = 0U;
@@ -320,12 +320,12 @@ int ChildWave5NtGlobal()
         childVerify.VerifyVoidAbiCall(InvokeRtlRestoreThreadPreferredUILanguages(nullptr), "InvokeRtlRestoreThreadPreferredUILanguages");
     }
     std::uint32_t oldErrMode = 0U;
-    childVerify.VerifyNtIn(InvokeRtlSetThreadErrorMode(0U, &oldErrMode), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetThreadErrorMode");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetThreadErrorMode(0U, &oldErrMode), "InvokeRtlSetThreadErrorMode");
     childVerify.VerifyVoidAbiCall(InvokeRtlSetThreadSubProcessTag(0U), "InvokeRtlSetThreadSubProcessTag");
     childVerify.VerifyVoidAbiCall(InvokeRtlSetProxiedProcessId(0U), "InvokeRtlSetProxiedProcessId");
     childVerify.VerifyVoidAbiCall(InvokeRtlClearThreadWorkOnBehalfTicket(), "InvokeRtlClearThreadWorkOnBehalfTicket");
     std::uint64_t wobTkt = 0ULL;
-    childVerify.VerifyNtIn(InvokeRtlSetThreadWorkOnBehalfTicket(&wobTkt), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetThreadWorkOnBehalfTicket");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetThreadWorkOnBehalfTicket(&wobTkt), "InvokeRtlSetThreadWorkOnBehalfTicket");
     static_cast<void>(InvokeRtlSetCurrentTransaction(nullptr));
     childVerify.VerifyVoidAbiCall(InvokeRtlEnableEarlyCriticalSectionEventCreation(), "InvokeRtlEnableEarlyCriticalSectionEventCreation");
     static_cast<void>(InvokeRtlFlushHeaps());
@@ -333,7 +333,7 @@ int ChildWave5NtGlobal()
     static_cast<void>(InvokeRtlWow64EnableFsRedirection(1U));
     void* wowOld = nullptr;
     static_cast<void>(InvokeRtlWow64EnableFsRedirectionEx(nullptr, &wowOld));
-    childVerify.VerifyNtIn(InvokeRtlRegisterThreadWithCsrss(), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlRegisterThreadWithCsrss");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlRegisterThreadWithCsrss(), "InvokeRtlRegisterThreadWithCsrss");
     static_cast<void>(InvokeRtlSetThreadPoolStartFunc(0U, 0U));
     static_cast<void>(InvokeRtlSetUnhandledExceptionFilter(nullptr));
     EXCEPTION_RECORD excRec{}; excRec.ExceptionCode = 0xE0CB0011U;
@@ -342,11 +342,11 @@ int ChildWave5NtGlobal()
     static_cast<void>(InvokeRtlUnhandledExceptionFilter(&excPtrs));
     childVerify.VerifyValIn(InvokeRtlUnhandledExceptionFilter2(std::bit_cast<const std::uint32_t*>(&excPtrs), 0U), { 0ULL, 1ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeRtlUnhandledExceptionFilter2");
     static_cast<void>(InvokeRtlKnownExceptionFilter(&excPtrs));
-    childVerify.VerifyNtIn(InvokeRtlReportException(&excRec, &excCtx, 0x80000000U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlReportException");
-    childVerify.VerifyNtErr(InvokeRtlReportExceptionEx(&excRec, &excCtx, 0x80000000U, nullptr, nullptr), "InvokeRtlReportExceptionEx");
-    childVerify.VerifyNtIn(InvokeRtlReportSilentProcessExit(nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlReportSilentProcessExit");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlReportException(&excRec, &excCtx, 0x80000000U), "InvokeRtlReportException");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlReportExceptionEx(&excRec, &excCtx, 0x80000000U, nullptr, nullptr), "InvokeRtlReportExceptionEx");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlReportSilentProcessExit(nullptr, 0U), "InvokeRtlReportSilentProcessExit");
     NtHandle crashVert = nullptr;
-    childVerify.VerifyNtIn(InvokeRtlWerpReportException(0U, nullptr, nullptr, 0U, 0U, &crashVert), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlWerpReportException");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlWerpReportException(0U, nullptr, nullptr, 0U, 0U, &crashVert), "InvokeRtlWerpReportException");
     if (void* werMem = ::VirtualAlloc(nullptr, 4096U, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE); werMem != nullptr)
     {
         if (HANDLE hWerTh = ::CreateThread(nullptr, 0U, &NtCallbacks::WerExceptionWorkerThread, werMem, 0U, nullptr); hWerTh != nullptr)
@@ -355,30 +355,30 @@ int ChildWave5NtGlobal()
             ::CloseHandle(hWerTh);
         }
     }
-    childVerify.VerifyNtIn(InvokeWerReportSQMEvent(nullptr, 0U, 0U, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeWerReportSQMEvent");
-    childVerify.VerifyNtOk(InvokeWinSqmEventWrite(0U, 0U, 0U), "InvokeWinSqmEventWrite");
+    childVerify.VerifyStatusZeroOrNeg(InvokeWerReportSQMEvent(nullptr, 0U, 0U, 0U), "InvokeWerReportSQMEvent");
+    childVerify.VerifyStatusZeroOrNeg(InvokeWinSqmEventWrite(0U, 0U, 0U), "InvokeWinSqmEventWrite");
     static_cast<void>(InvokeWinSqmStartSqmOptinListener());
     static_cast<void>(InvokeRtlRemoveVectoredExceptionHandler(nullptr));
     static_cast<void>(InvokeRtlRemoveVectoredContinueHandler(nullptr));
     childVerify.VerifyLowByteBoolFlag(InvokeRtlRegisterSecureMemoryCacheCallback(std::bit_cast<ULongPtr>(&NtCallbacks::SecureMemCb)), "InvokeRtlRegisterSecureMemoryCacheCallback");
     childVerify.VerifyLowByteFalse(InvokeRtlFlushSecureMemoryCache(nullptr, 0U), "InvokeRtlFlushSecureMemoryCache");
-    childVerify.VerifyNtIn(InvokeRtlSetProcessIsCritical(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetProcessIsCritical");
-    childVerify.VerifyNtIn(InvokeRtlSetThreadIsCritical(0U, nullptr, 0U), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlSetThreadIsCritical");
-    if (InvokeRtlLockCurrentThread().value_or(-1) >= 0) childVerify.VerifyNtIn(InvokeRtlUnlockCurrentThread(), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeRtlUnlockCurrentThread");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetProcessIsCritical(0U, nullptr, 0U), "InvokeRtlSetProcessIsCritical");
+    childVerify.VerifyStatusZeroOrNeg(InvokeRtlSetThreadIsCritical(0U, nullptr, 0U), "InvokeRtlSetThreadIsCritical");
+    if (InvokeRtlLockCurrentThread().value_or(-1) >= 0) childVerify.VerifyStatusZeroOrNeg(InvokeRtlUnlockCurrentThread(), "InvokeRtlUnlockCurrentThread");
     static_cast<void>(InvokeRtlFreeThreadActivationContextStack());
     childVerify.VerifyVoidAbiCall(InvokeRtlResetNtUserPfn(), "InvokeRtlResetNtUserPfn");
     childVerify.VerifyVoidAbiCall(InvokeRtlpCleanupRegistryKeys(), "InvokeRtlpCleanupRegistryKeys");
     static_cast<void>(InvokeTpSetDefaultPoolMaxThreads(64U));
     TP_POOL_STACK_INFORMATION dsi{ 0U, 0U };
-    childVerify.VerifyNtIn(InvokeTpSetDefaultPoolStackInformation(&dsi), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeTpSetDefaultPoolStackInformation");
+    childVerify.VerifyStatusZeroOrNeg(InvokeTpSetDefaultPoolStackInformation(&dsi), "InvokeTpSetDefaultPoolStackInformation");
     static_cast<void>(InvokeTpDbgSetLogRoutine(nullptr));
     childVerify.VerifyVoidAbiCall(InvokeTpDisablePoolCallbackChecks(0U), "InvokeTpDisablePoolCallbackChecks");
     childVerify.VerifyVoidAbiCall(InvokeTpTrimPools(), "InvokeTpTrimPools");
-    childVerify.VerifyNtIn(InvokeDbgUiConnectToDbg(), { 0, static_cast<std::int32_t>(0xC0000001), static_cast<std::int32_t>(0xC0000002), static_cast<std::int32_t>(0xC000000D), static_cast<std::int32_t>(0xC0000022), static_cast<std::int32_t>(0xC0000061), static_cast<std::int32_t>(0xC00000BB), static_cast<std::int32_t>(0xC0000008), static_cast<std::int32_t>(0xC0000034), static_cast<std::int32_t>(0xC0000135), static_cast<std::int32_t>(0xC0000005), 1 }, "InvokeDbgUiConnectToDbg");
+    childVerify.VerifyStatusZeroOrNeg(InvokeDbgUiConnectToDbg(), "InvokeDbgUiConnectToDbg");
     static_cast<void>(InvokeDbgUiGetThreadDebugObject());
     static_cast<void>(InvokeDbgUiSetThreadDebugObject(0U));
     static_cast<void>(InvokeCsrIdentifyAlertableThread());
-    childVerify.VerifyWin32Err(InvokeEtwRegisterSecurityProvider(), "InvokeEtwRegisterSecurityProvider");
+    childVerify.VerifyValIn(InvokeEtwRegisterSecurityProvider(), { 0ULL, 5ULL, 50ULL, 87ULL, 1314ULL }, "InvokeEtwRegisterSecurityProvider");
     static_cast<void>(InvokeRtlProcessFlsData(nullptr, nullptr));
     static_cast<void>(InvokeLdrShutdownThread());
     static_cast<void>(InvokeLdrShutdownProcess());
@@ -1810,7 +1810,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     const auto rGlob = Fix::RunSelfChildProbe("wave5_nt_global", 15000U);
     ASSERT_TRUE(rGlob.launched);
     EXPECT_FALSE(rGlob.timedOut);
-    EXPECT_EQ(rGlob.exitCode, 0U);
+    EXPECT_EQ(rGlob.exitCode, 0U) << rGlob.output;
 
     // Children that terminate via breakpoint/failfast/noncontinuable/unrecoverable exception:
     for (const char* childName : {

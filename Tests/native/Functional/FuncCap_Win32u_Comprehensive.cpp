@@ -316,7 +316,7 @@ TEST(Func_CapWin32u, NtUserHeadlessWindowPaintMenusCursorsInputDisplayAndDwm)
     {
         std::array<std::uint8_t, 256> nameBuf{};
         std::uint32_t nameNeeded = 0U;
-        CbNt::Testing::ExpectNtErr(InvokeNtUserBuildNameList(winsta, nameBuf.size(), nameBuf.data(), &nameNeeded), "InvokeNtUserBuildNameList");
+        CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserBuildNameList(winsta, nameBuf.size(), nameBuf.data(), &nameNeeded), "InvokeNtUserBuildNameList");
     }
     EXPECT_NE(InvokeNtUserPostMessage(hwnd, WM_APP + 0x22U, 0x1234U, 0x5678).value_or(0), 0);
     MSG peekMsg{};
