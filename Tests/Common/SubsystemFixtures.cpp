@@ -808,12 +808,103 @@ ScopedRestrictedThreadToken::~ScopedRestrictedThreadToken() noexcept
 
 namespace
 {
+bool IsSystemHelperWindowClass(const wchar_t* const cls) noexcept
+{
+    if (cls == nullptr || cls[0] == L'\0')
+    {
+        return false;
+    }
+    const std::wstring_view sv{ cls };
+    return sv.starts_with(L"OleMainThread")
+        || sv.starts_with(L"IME")
+        || sv.starts_with(L"Default IME")
+        || sv.starts_with(L"MSCTF")
+        || sv.starts_with(L"CicMarshal")
+        || sv.starts_with(L"GDI+ Hook")
+        || sv.starts_with(L"CBNT_");
+}
+
+BOOL CALLBACK ClickModalButtonProc(const HWND child, const LPARAM) noexcept
+{
+    wchar_t cls[32]{};
+    static_cast<void>(::GetClassNameW(child, cls, static_cast<int>(std::size(cls))));
+    if (std::wstring_view{ cls } == L"Button" && ::IsWindowEnabled(child) != 0)
+    {
+        const int id = ::GetDlgCtrlID(child);
+        if (id == IDCANCEL || id == IDOK || id == IDCLOSE || id == IDNO)
+        {
+            static_cast<void>(::PostMessageW(child, BM_CLICK, 0U, 0));
+        }
+    }
+    return TRUE;
+}
+
+void DismissModalWindow(const HWND hwnd) noexcept
+{
+    if (hwnd == nullptr || ::IsWindow(hwnd) == 0)
+    {
+        return;
+    }
+    wchar_t cls[64]{};
+    static_cast<void>(::GetClassNameW(hwnd, cls, static_cast<int>(std::size(cls))));
+    if (IsSystemHelperWindowClass(cls))
+    {
+        return;
+    }
+    if (std::wstring_view{ cls } == L"#32770")
+    {
+        static_cast<void>(::PostMessageW(hwnd, WM_USER + 113U /*PSM_PRESSBUTTON*/, 4U /*PSBTN_CANCEL*/, 0));
+        static_cast<void>(::EnumChildWindows(hwnd, &ClickModalButtonProc, 0));
+    }
+    static_cast<void>(::PostMessageW(hwnd, WM_COMMAND, static_cast<WPARAM>(IDCANCEL), 0));
+    static_cast<void>(::PostMessageW(hwnd, WM_COMMAND, static_cast<WPARAM>(IDOK), 0));
+    static_cast<void>(::PostMessageW(hwnd, WM_CLOSE, 0U, 0));
+    static_cast<void>(::PostMessageW(hwnd, WM_KEYDOWN, static_cast<WPARAM>(VK_ESCAPE), 0));
+    static_cast<void>(::PostMessageW(hwnd, WM_KEYDOWN, static_cast<WPARAM>(VK_RETURN), 0));
+    static_cast<void>(::PostMessageW(hwnd, WM_KEYUP, static_cast<WPARAM>(VK_RETURN), 0));
+}
+
+BOOL CALLBACK AutoCloseEnumProc(const HWND hwnd, const LPARAM lParam) noexcept
+{
+    const auto selfPid = static_cast<DWORD>(lParam);
+    DWORD wndPid = 0U;
+    static_cast<void>(::GetWindowThreadProcessId(hwnd, &wndPid));
+    if (wndPid != selfPid)
+    {
+        return TRUE;
+    }
+    wchar_t cls[64]{};
+    static_cast<void>(::GetClassNameW(hwnd, cls, static_cast<int>(std::size(cls))));
+    if (IsSystemHelperWindowClass(cls))
+    {
+        return TRUE;
+    }
+    const bool isDialog = (std::wstring_view{ cls } == L"#32770");
+    if (isDialog || ::IsWindowVisible(hwnd) != 0)
+    {
+        DismissModalWindow(hwnd);
+    }
+    return TRUE;
+}
+
 LRESULT CALLBACK AutoCloseCbtProc(const int nCode, const WPARAM wParam, const LPARAM lParam) noexcept
 {
-    if (nCode == HCBT_ACTIVATE && wParam != 0U)
+    if (wParam != 0U)
     {
-        const HWND hwnd = std::bit_cast<HWND>(wParam);
-        static_cast<void>(::PostMessageW(hwnd, WM_CLOSE, 0U, 0));
+        if (nCode == HCBT_ACTIVATE)
+        {
+            DismissModalWindow(std::bit_cast<HWND>(wParam));
+        }
+        else if (nCode == HCBT_CREATEWND && lParam != 0)
+        {
+            const auto* const cw = std::bit_cast<const CBT_CREATEWNDW*>(lParam);
+            if (cw->lpcs != nullptr
+                && cw->lpcs->hwndParent != HWND_MESSAGE
+                && (cw->lpcs->style & WS_CHILD) == 0)
+            {
+                DismissModalWindow(std::bit_cast<HWND>(wParam));
+            }
+        }
     }
     return ::CallNextHookEx(nullptr, nCode, wParam, lParam);
 }
@@ -822,10 +913,30 @@ LRESULT CALLBACK AutoCloseCbtProc(const int nCode, const WPARAM wParam, const LP
 ScopedAutoCloseModalHook::ScopedAutoCloseModalHook() noexcept
 {
     m_hook = ::SetWindowsHookExW(WH_CBT, &AutoCloseCbtProc, nullptr, ::GetCurrentThreadId());
+    const DWORD selfPid = ::GetCurrentProcessId();
+    try
+    {
+        m_watcher = std::thread([this, selfPid]() noexcept
+        {
+            while (!m_stop.load(std::memory_order_relaxed))
+            {
+                static_cast<void>(::EnumWindows(&AutoCloseEnumProc, static_cast<LPARAM>(selfPid)));
+                ::Sleep(20U);
+            }
+        });
+    }
+    catch (...)
+    {
+    }
 }
 
 ScopedAutoCloseModalHook::~ScopedAutoCloseModalHook() noexcept
 {
+    m_stop.store(true, std::memory_order_relaxed);
+    if (m_watcher.joinable())
+    {
+        m_watcher.join();
+    }
     if (m_hook != nullptr)
     {
         static_cast<void>(::UnhookWindowsHookEx(m_hook));

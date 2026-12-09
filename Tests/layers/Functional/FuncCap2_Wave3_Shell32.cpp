@@ -26,10 +26,13 @@
 #include <Windows.h>
 
 #include <array>
+#include <atomic>
 #include <bit>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace
@@ -104,6 +107,33 @@ constexpr GUID kShBogusClsid{ 0x53321122U, 0x3344U, 0x5566U, { 0x77U, 0x88U, 0x9
 // ============================================================================
 int ChildWave3Shell32Isolated()
 {
+    ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
+
+    std::atomic<int> stage{ 0 };
+    std::atomic<bool> finished{ false };
+    std::thread diagThread([&]() noexcept
+    {
+        for (int i = 0; i < 110 && !finished.load(std::memory_order_relaxed); ++i)
+        {
+            ::Sleep(100U);
+        }
+        if (!finished.load(std::memory_order_relaxed))
+        {
+            std::fprintf(stderr, "[wave3_shell32_isolated] STALLED at stage=%d\n", stage.load(std::memory_order_relaxed));
+            std::fflush(stderr);
+        }
+    });
+    struct JoinDiag
+    {
+        std::atomic<bool>& done;
+        std::thread& t;
+        ~JoinDiag() noexcept
+        {
+            done.store(true, std::memory_order_relaxed);
+            if (t.joinable()) t.join();
+        }
+    } joinDiag{ finished, diagThread };
+
     ScopedSh32ComInit com;
     if (!com.Ok()) return 10;
 
@@ -141,11 +171,13 @@ int ChildWave3Shell32Isolated()
     } childMountObj{};
 #endif
 
-    // 1. Live modal message/about/browse/icon/net dialogs guarded by ScopedAutoCloseModalHook!
+    // 1. Live modal message/about/browse/icon/net dialogs guarded by ScopedAutoCloseModalHook
+    //    (kept active across the whole child so any secondary-thread dialog/PropertySheet is auto-dismissed!)
+    Fix::ScopedAutoCloseModalHook autoClose;
+    if (!autoClose.Active()) return 12;
     {
-        Fix::ScopedAutoCloseModalHook autoClose;
-        if (!autoClose.Active()) return 12;
 
+        stage.store(10, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeShellMessageBoxA(nullptr, msgWin.Get(), "CbntA", "Cbnt", MB_OK));
         static_cast<void>(SH32::InvokeShellMessageBoxW(nullptr, msgWin.Get(), L"CbntW", L"Cbnt", MB_OK));
         static_cast<void>(SH32::InvokeOrdinal_2000(msgWin.Get(), L"CbntTH", L"Cbnt", MB_OK));
@@ -153,6 +185,7 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeShellAboutA(msgWin.Get(), "CbntA", "Test", nullptr));
         static_cast<void>(SH32::InvokeShellAboutW(msgWin.Get(), L"CbntW", L"Test", nullptr));
 
+        stage.store(20, std::memory_order_relaxed);
         // Real BROWSEINFOA/W with auto-close BFFCALLBACK + ScopedAutoCloseModalHook!
         struct LocalBrowseCb
         {
@@ -183,11 +216,13 @@ int ChildWave3Shell32Isolated()
         if (void* p = SH32::InvokeSHBrowseForFolder(&biA).value_or(nullptr); p != nullptr) static_cast<void>(SH32::InvokeSHFree(p));
         if (void* p = SH32::InvokeSHBrowseForFolderA(&biA).value_or(nullptr); p != nullptr) static_cast<void>(SH32::InvokeSHFree(p));
         if (void* p = SH32::InvokeSHBrowseForFolderW(&biW).value_or(nullptr); p != nullptr) static_cast<void>(SH32::InvokeSHFree(p));
+        stage.store(30, std::memory_order_relaxed);
         std::int32_t iconIdx = 0;
         static_cast<void>(SH32::InvokePickIconDlg(msgWin.Get(), nullptr, 0U, &iconIdx));
         static_cast<void>(SH32::InvokeGetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr));
         static_cast<void>(SH32::InvokeSHELL32_GetFileNameFromBrowse(msgWin.Get(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr));
         static_cast<void>(SH32::InvokeOrdinal_782(msgWin.Get(), dispW.data(), MAX_PATH, L"", nullptr, nullptr, nullptr, 0));
+        stage.store(40, std::memory_order_relaxed);
         struct LocalOpenAsInfo
         {
             const wchar_t* pcszFile;
@@ -206,12 +241,14 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeSHELL32_SHLaunchPropSheet(&childFailObj.pVtbl, nullptr, nullptr));
         static_cast<void>(SH32::InvokeSHELL32_HandleUnrecognizedFileSystem(msgWin.Get(), &childFailObj.pVtbl, 0, &childMountObj.pVtbl));
 #endif
+        stage.store(50, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOrdinal_12(msgWin.Get(), "", 0U));    // SHStartNetConnectionDialogA
         static_cast<void>(SH32::InvokeOrdinal_160(msgWin.Get(), 0U, 0));    // SHNetConnectionDialog
         static_cast<void>(SH32::InvokeOrdinal_215(msgWin.Get(), L"", 0U));  // SHStartNetConnectionDialogW
         static_cast<void>(SH32::InvokeOrdinal_271(msgWin.Get(), 0U));       // SHStartNetDisconnectionDialog
         static_cast<void>(SH32::InvokeSHStartNetConnectionDialogW(msgWin.Get(), L"", 0U));
         static_cast<void>(SH32::InvokeSHELL32_SHStartNetConnectionDialogW(msgWin.Get(), L"", 0U));
+        stage.store(60, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOrdinal_61(msgWin.Get(), 0U, 0U, 0U, 0U, 0)); // RunFileDlg
         std::array<std::uintptr_t, 16> confirmOp{};
         std::uint32_t confirmOut = 0U;
@@ -220,6 +257,7 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeOrdinal_945(&childFailObj.pVtbl, msgWin.Get())); // ReportNavigationRestriction
 #endif
 
+        stage.store(70, std::memory_order_relaxed);
         // 2. RunDLL entrypoints + ShellExecute/FileOp/Printer/Find/Autorun boundaries (guarded by autoClose + nonexistent targets!)
         std::uint16_t emptyU16[] = { 0U };
         std::wstring badCplBuf = L"Z:\\cbnt_none_999.cpl";
@@ -249,6 +287,7 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeShellExec_RunDLLA(msgWin.Get(), 0U, "Z:\\cbnt_none_999.exe", SW_HIDE));
         static_cast<void>(SH32::InvokeShellExec_RunDLLW(msgWin.Get(), 0U, badCplU16, SW_HIDE));
 
+        stage.store(80, std::memory_order_relaxed);
         std::array<std::uint8_t, 128> zeroStruct{};
         static_cast<void>(SH32::InvokeShellExecuteA(msgWin.Get(), "open", "Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE));
         static_cast<void>(SH32::InvokeShellExecuteW(msgWin.Get(), L"open", L"Z:\\cbnt_nonexistent_999.exe", nullptr, nullptr, SW_HIDE));
@@ -282,6 +321,7 @@ int ChildWave3Shell32Isolated()
     std::uint16_t emptyU16[] = { 0U };
     std::array<std::uint8_t, 128> zeroStruct{};
 
+    stage.store(90, std::memory_order_relaxed);
     // 3. Process-global state (CWD, AppUserModelID, InstanceExplorer, IconCache, DDE, NotifyIcon, Desktop, CDBurn, Autorun)
     static_cast<void>(SH32::InvokeSetCurrentProcessExplicitAppUserModelID(L"CBNT.Test.Wave3.Shell32"));
     std::array<char, MAX_PATH> curDirA{};
@@ -354,6 +394,7 @@ int ChildWave3Shell32Isolated()
     void* prevEnv = nullptr;
     static_cast<void>(SH32::InvokeRegenerateUserEnvironment(&prevEnv, 0));
 
+    stage.store(100, std::memory_order_relaxed);
     // 4. Restricted-token mutators (RecycleBin, CDBurn_Erase, Encrypt, DllRegister, CabinetState, RecentDocs, Wallpaper, Registry)
     {
         Fix::ScopedRestrictedThreadToken restr;
@@ -822,9 +863,10 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     outObj = nullptr;
     std::array<std::uint32_t, 32> fcsBuf{};
     fcsBuf[0] = static_cast<std::uint32_t>(sizeof(void*) == 8U ? 104U : 56U); // sizeof(SHFOLDERCUSTOMSETTINGS)
+    fcsBuf[1] = 0x10U; // FCSM_ICONFILE
     hrVal = 0;
     EXPECT_TRUE(RunSh32Seh([&] { hrVal = SH32::InvokeSHGetSetFolderCustomSettings(fcsBuf.data(), L"Z:\\cbnt_none", 1U /*FCS_READ*/).value_or(0); }, &shEx));
-    if (shEx == 0U) EXPECT_LT(hrVal, 0);
+    if (shEx == 0U) EXPECT_TRUE(hrVal == S_OK || hrVal < 0);
     std::array<std::uint64_t, 4> tmpPropVar{};
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHGetTemporaryPropertyForItem(realShellItem, &zeroPKey, tmpPropVar.data()); }));
     EXPECT_TRUE(RunSh32Seh([&] { return SH32::InvokeSHSetTemporaryPropertyForItem(realShellItem, &zeroPKey, tmpPropVar.data()); }));

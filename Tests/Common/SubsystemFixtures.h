@@ -339,9 +339,11 @@ private:
     bool m_active{ false };
 };
 
-/// Installs a thread-local WH_CBT hook that immediately posts WM_CLOSE to any
-/// newly activated top-level/modal dialog window on the calling thread so modal
-/// UI APIs execute live inside --child-exec subprocesses without blocking.
+/// Installs a thread-local WH_CBT hook plus a process-scoped top-level dialog
+/// watchdog thread that immediately dismisses any modal dialog / MessageBox /
+/// PropertySheet created on any thread of the current child process so modal
+/// UI APIs execute live inside --child-exec subprocesses without blocking on
+/// either headless or interactive CI desktops.
 class ScopedAutoCloseModalHook final
 {
 public:
@@ -354,6 +356,8 @@ public:
 
 private:
     HHOOK m_hook{ nullptr };
+    std::atomic<bool> m_stop{ false };
+    std::thread m_watcher;
 };
 
 } // namespace CbNt::Testing
