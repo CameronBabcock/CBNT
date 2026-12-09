@@ -361,11 +361,23 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeSHInvokePrinterCommandA(msgWin.Get(), 0xFFFFU, "Z:\\cbnt_none", nullptr, 0));
         static_cast<void>(SH32::InvokeSHInvokePrinterCommandW(msgWin.Get(), 0xFFFFU, L"Z:\\cbnt_none", nullptr, 0));
         stage.store(82, std::memory_order_relaxed);
-        static_cast<void>(SH32::InvokeSHOpenFolderAndSelectItems(nullptr, 0U, nullptr, 0U));
-        void* fvOut = nullptr;
-        static_cast<void>(SH32::InvokeSHOpenOrGetFolderView(0U, nullptr, &kShIidIUnknown, &fvOut));
-        static_cast<void>(SH32::InvokeOrdinal_944(0U, nullptr, &fvOut)); // SHOpenOrGetWebBrowserApp
-        static_cast<void>(SH32::InvokeOrdinal_886(msgWin.Get(), nullptr, nullptr)); // SHLaunchSearch
+        // SHOpenOrGetFolderView / SHOpenOrGetWebBrowserApp (Ord 944) / SHLaunchSearch (Ord 886) call
+        // CoCreateInstance(CLSID_ShellWindows/Search) directly without CoInitialize and block waiting on
+        // interactive explorer.exe windows. Running them on a fresh non-COM thread cleanly exercises their
+        // CO_E_NOTINITIALIZED early-return path without spawning/waiting on explorer.exe!
+        {
+            std::thread noComShell([&]() noexcept
+            {
+                static_cast<void>(SH32::InvokeSHOpenFolderAndSelectItems(nullptr, 0U, nullptr, 0U));
+                void* fvOut = nullptr;
+                static_cast<void>(SH32::InvokeSHOpenOrGetFolderView(0U, nullptr, &kShIidIUnknown, &fvOut));
+                if (fvOut != nullptr) { Sh32Release(fvOut); fvOut = nullptr; }
+                static_cast<void>(SH32::InvokeOrdinal_944(0U, nullptr, &fvOut)); // SHOpenOrGetWebBrowserApp
+                if (fvOut != nullptr) { Sh32Release(fvOut); fvOut = nullptr; }
+                static_cast<void>(SH32::InvokeOrdinal_886(msgWin.Get(), nullptr, nullptr)); // SHLaunchSearch
+            });
+            noComShell.join();
+        }
         stage.store(83, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOrdinal_265(msgWin.Get(), badCplBuf.data(), nullptr, SW_HIDE, 0U, 0x00000002U /*SECL_NO_UI*/)); // ShellExecCmdLine
         std::uint16_t emptyExecPidl = 0U;
@@ -449,6 +461,11 @@ int ChildWave3Shell32Isolated()
     static_cast<void>(SH32::InvokeRegenerateUserEnvironment(&prevEnv, 0));
 
     stage.store(100, std::memory_order_relaxed);
+    // Pre-open an empty volatile HKCU key before dropping to Low-IL restricted token so Ordinal_885
+    // (RunInstallUninstallStubs) always executes live with zero Active Setup stubs launched!
+    const std::wstring ovStubPath = L"Software\\CBNT_W3_StubOv_" + std::to_wstring(::GetCurrentProcessId());
+    HKEY hEmptyStub = nullptr;
+    static_cast<void>(::RegCreateKeyExW(HKEY_CURRENT_USER, ovStubPath.c_str(), 0U, nullptr, REG_OPTION_VOLATILE, KEY_READ, nullptr, &hEmptyStub, nullptr));
     // 4. Restricted-token mutators (RecycleBin, CDBurn_Erase, Encrypt, DllRegister, CabinetState, RecentDocs, Wallpaper, Registry)
     {
         Fix::ScopedRestrictedThreadToken restr;
@@ -470,14 +487,25 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeSHAddToRecentDocs(0x00000003U /*SHARD_PATHW*/, L"Z:\\cbnt_nonexistent_999.tmp"));
         static_cast<void>(SH32::InvokeOrdinal_903(emptyU16, L"Z:\\cbnt_none.tmp", nullptr, nullptr, 0, 0, 0, 0));
         static_cast<void>(SH32::InvokeOrdinal_940(emptyU16, nullptr, 0));
+        stage.store(102, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOrdinal_882(0U, nullptr, 0U, nullptr, 0, 0, nullptr));
+        const bool ovLm = (hEmptyStub != nullptr && ::RegOverridePredefKey(HKEY_LOCAL_MACHINE, hEmptyStub) == ERROR_SUCCESS);
+        const bool ovCu = (hEmptyStub != nullptr && ::RegOverridePredefKey(HKEY_CURRENT_USER, hEmptyStub) == ERROR_SUCCESS);
         static_cast<void>(SH32::InvokeOrdinal_885(nullptr));
+        if (ovCu) ::RegOverridePredefKey(HKEY_CURRENT_USER, nullptr);
+        if (ovLm) ::RegOverridePredefKey(HKEY_LOCAL_MACHINE, nullptr);
+        stage.store(103, std::memory_order_relaxed);
         static_cast<void>(SH32::InvokeOrdinal_901(0U, 0));
         static_cast<void>(SH32::InvokeOrdinal_950(nullptr));
         static_cast<void>(SH32::InvokeOrdinal_952(nullptr));
         GUID childClsid = kShBogusClsid;
         static_cast<void>(SH32::InvokeSHEnableServiceObject(&childClsid, 0));
         static_cast<void>(SH32::InvokeSHELL32_ShowHideIconOnlyOnDesktop(&childClsid));
+    }
+    if (hEmptyStub != nullptr)
+    {
+        ::RegCloseKey(hEmptyStub);
+        ::RegDeleteTreeW(HKEY_CURRENT_USER, ovStubPath.c_str());
     }
 
     return 0;
