@@ -93,11 +93,22 @@ struct K32Callbacks
         auto* st = static_cast<std::array<void*, 4>*>(ctx);
         if (st == nullptr) return;
         static_cast<void>(K32::InvokeCallbackMayRunLong(inst));
-        if ((*st)[0] != nullptr) static_cast<void>(K32::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[0]));
-        if ((*st)[1] != nullptr) static_cast<void>(K32::InvokeReleaseMutexWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[1])));
+        if ((*st)[0] != nullptr)
+        {
+            ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
+            static_cast<void>(K32::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[0]));
+        }
+        if ((*st)[1] != nullptr && ::WaitForSingleObject(static_cast<HANDLE>((*st)[1]), 5000U) == WAIT_OBJECT_0)
+        {
+            static_cast<void>(K32::InvokeReleaseMutexWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[1])));
+        }
         if ((*st)[2] != nullptr) static_cast<void>(K32::InvokeReleaseSemaphoreWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[2]), 1U));
         if ((*st)[3] != nullptr) static_cast<void>(K32::InvokeSetEventWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[3])));
+    }
+    static void __stdcall TpDisassocCb(PTP_CALLBACK_INSTANCE inst, void* ctx) noexcept
+    {
         static_cast<void>(K32::InvokeDisassociateCurrentThreadFromCallback(inst));
+        if (ctx != nullptr) static_cast<void>(::SetEvent(static_cast<HANDLE>(ctx)));
     }
     static void __stdcall TpFreeLibCb(PTP_CALLBACK_INSTANCE inst, void* mod) noexcept
     {
@@ -1032,10 +1043,18 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
         EXPECT_NE(K32::InvokeBindIoCompletionCallback(hBindFile, std::bit_cast<void*>(&K32Callbacks::IoCompRoutine), 0U).value_or(0), 0);
         ::CloseHandle(hBindFile);
     }
+    CRITICAL_SECTION tpCs{};
+    ::InitializeCriticalSection(&tpCs);
+    HANDLE tpMut = ::CreateMutexW(nullptr, FALSE, nullptr);
+    HANDLE tpSem = ::CreateSemaphoreW(nullptr, 0, 4, nullptr);
     Fix::ScopedSyncEvent tpDoneEv{ true, false };
-    std::array<void*, 4> tpSt{ nullptr, nullptr, hSemA, tpDoneEv.Get() };
+    std::array<void*, 4> tpSt{ &tpCs, tpMut, tpSem, tpDoneEv.Get() };
     EXPECT_NE(K32::InvokeTrySubmitThreadpoolCallback(std::bit_cast<void*>(&K32Callbacks::TpSimpleCb), &tpSt, &cbEnv).value_or(0), 0);
-    ::WaitForSingleObject(tpDoneEv.Get(), 3000U);
+    EXPECT_EQ(::WaitForSingleObject(tpDoneEv.Get(), 5000U), WAIT_OBJECT_0);
+    if (tpSem != nullptr) EXPECT_EQ(::WaitForSingleObject(tpSem, 5000U), WAIT_OBJECT_0);
+    Fix::ScopedSyncEvent tpDisEv{ true, false };
+    EXPECT_NE(K32::InvokeTrySubmitThreadpoolCallback(std::bit_cast<void*>(&K32Callbacks::TpDisassocCb), tpDisEv.Get(), &cbEnv).value_or(0), 0);
+    EXPECT_EQ(::WaitForSingleObject(tpDisEv.Get(), 5000U), WAIT_OBJECT_0);
     if (HMODULE tpMod = ::LoadLibraryW(L"version.dll"); tpMod != nullptr)
     {
         EXPECT_NE(K32::InvokeTrySubmitThreadpoolCallback(std::bit_cast<void*>(&K32Callbacks::TpFreeLibCb), tpMod, &cbEnv).value_or(0), 0);
@@ -1044,6 +1063,9 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
     ::CloseThreadpoolCleanupGroup(static_cast<PTP_CLEANUP_GROUP>(hCg));
     ::DestroyThreadpoolEnvironment(&cbEnv);
     EXPECT_TRUE(K32::InvokeCloseThreadpool(hPool).has_value());
+    if (tpMut != nullptr) ::CloseHandle(tpMut);
+    if (tpSem != nullptr) ::CloseHandle(tpSem);
+    ::DeleteCriticalSection(&tpCs);
     ::CloseHandle(hMutW); ::CloseHandle(hSemA);
 
     // UMS boundaries (64-bit-only OS subsystem: live on x64, ExportNotFound on SysWOW64 x86)

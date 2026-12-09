@@ -92,12 +92,24 @@ struct KbCallbacks
         auto* st = static_cast<std::array<void*, 5>*>(ctx);
         if (st == nullptr) return;
         static_cast<void>(KB::InvokeCallbackMayRunLong(inst));
-        if ((*st)[0] != nullptr) static_cast<void>(KB::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[0]));
-        if ((*st)[1] != nullptr) static_cast<void>(KB::InvokeReleaseMutexWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[1])));
+        if ((*st)[0] != nullptr)
+        {
+            ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
+            static_cast<void>(KB::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[0]));
+        }
+        if ((*st)[1] != nullptr && ::WaitForSingleObject(static_cast<HANDLE>((*st)[1]), 5000U) == WAIT_OBJECT_0)
+        {
+            static_cast<void>(KB::InvokeReleaseMutexWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[1])));
+        }
         if ((*st)[2] != nullptr) static_cast<void>(KB::InvokeReleaseSemaphoreWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[2]), 1U));
         if ((*st)[3] != nullptr) static_cast<void>(KB::InvokeFreeLibraryWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[3]));
         if ((*st)[4] != nullptr) static_cast<void>(KB::InvokeSetEventWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[4])));
+    }
+
+    static void __stdcall TpDisassocCb(PTP_CALLBACK_INSTANCE inst, void* ctx, PTP_WORK) noexcept
+    {
         static_cast<void>(KB::InvokeDisassociateCurrentThreadFromCallback(inst));
+        if (ctx != nullptr) static_cast<void>(::SetEvent(static_cast<HANDLE>(ctx)));
     }
 
     static void __stdcall TpTimerCb(PTP_CALLBACK_INSTANCE, void*, PTP_TIMER) noexcept {}
@@ -1201,23 +1213,29 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
         EXPECT_TRUE(KB::InvokeWaitForThreadpoolWaitCallbacks(tpWait, 1U).has_value());
         ::CloseThreadpoolWait(tpWait);
     }
-    HANDLE tpMut = ::CreateMutexW(nullptr, TRUE, nullptr);
-    HANDLE tpSem = ::CreateSemaphoreW(nullptr, 0, 2, nullptr);
+    HANDLE tpMut = ::CreateMutexW(nullptr, FALSE, nullptr);
+    HANDLE tpSem = ::CreateSemaphoreW(nullptr, 0, 4, nullptr);
     HMODULE tpMod = ::LoadLibraryW(L"version.dll");
     Fix::ScopedSyncEvent tpDone{ true, false };
-    ::EnterCriticalSection(&cs);
-    // Transfer locks cleanly inside TpWorkCb -> WaitForThreadpoolWorkCallbacks!
-    std::array<void*, 5> tpCtx{ &cs, nullptr, tpSem, tpMod, tpDone.Get() };
-    ::LeaveCriticalSection(&cs);
-    if (tpMut != nullptr) ::ReleaseMutex(tpMut);
-    // Note: mutex ownership belongs to calling thread, so test ReleaseMutexWhenCallbackReturns with null safely or acquire inside cb!
-    tpCtx[0] = nullptr;
+    // Acquire cs & tpMut inside TpWorkCb so *WhenCallbackReturns runs post-return WITHOUT Disassociate racing handle close!
+    std::array<void*, 5> tpCtx{ &cs, tpMut, tpSem, tpMod, tpDone.Get() };
     PTP_WORK tpWork = ::CreateThreadpoolWork(&KbCallbacks::TpWorkCb, &tpCtx, &cbEnv);
     if (tpWork != nullptr)
     {
         ::SubmitThreadpoolWork(tpWork);
         EXPECT_TRUE(KB::InvokeWaitForThreadpoolWorkCallbacks(tpWork, 0U).has_value());
+        EXPECT_EQ(::WaitForSingleObject(tpDone.Get(), 5000U), WAIT_OBJECT_0);
+        if (tpSem != nullptr) EXPECT_EQ(::WaitForSingleObject(tpSem, 5000U), WAIT_OBJECT_0);
         ::CloseThreadpoolWork(tpWork);
+    }
+    Fix::ScopedSyncEvent disassocDone{ true, false };
+    PTP_WORK tpDisWork = ::CreateThreadpoolWork(&KbCallbacks::TpDisassocCb, disassocDone.Get(), &cbEnv);
+    if (tpDisWork != nullptr)
+    {
+        ::SubmitThreadpoolWork(tpDisWork);
+        EXPECT_TRUE(KB::InvokeWaitForThreadpoolWorkCallbacks(tpDisWork, 0U).has_value());
+        EXPECT_EQ(::WaitForSingleObject(disassocDone.Get(), 5000U), WAIT_OBJECT_0);
+        ::CloseThreadpoolWork(tpDisWork);
     }
     if (tpMut != nullptr) ::CloseHandle(tpMut);
     if (tpSem != nullptr) ::CloseHandle(tpSem);
