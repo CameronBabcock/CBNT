@@ -111,15 +111,39 @@ int ChildWave3Shell32Isolated()
 
     std::atomic<int> stage{ 0 };
     std::atomic<bool> finished{ false };
-    std::thread diagThread([&]() noexcept
+    const DWORD selfPid = ::GetCurrentProcessId();
+    std::thread diagThread([&stage, &finished, selfPid]() noexcept
     {
-        for (int i = 0; i < 110 && !finished.load(std::memory_order_relaxed); ++i)
+        for (int i = 0; i < 550 && !finished.load(std::memory_order_relaxed); ++i)
         {
-            ::Sleep(100U);
+            ::Sleep(20U);
         }
         if (!finished.load(std::memory_order_relaxed))
         {
-            std::fprintf(stderr, "[wave3_shell32_isolated] STALLED at stage=%d\n", stage.load(std::memory_order_relaxed));
+            std::fprintf(stderr, "[wave3_shell32_isolated] STALLED at stage=%d pid=%lu\n",
+                stage.load(std::memory_order_relaxed), static_cast<unsigned long>(selfPid));
+            struct DumpWinCtx
+            {
+                DWORD pid;
+                static BOOL __stdcall Proc(HWND h, LPARAM lp) noexcept
+                {
+                    const auto* c = std::bit_cast<const DumpWinCtx*>(lp);
+                    DWORD p = 0U;
+                    static_cast<void>(::GetWindowThreadProcessId(h, &p));
+                    if (p == c->pid)
+                    {
+                        char cls[64]{};
+                        char ttl[64]{};
+                        static_cast<void>(::GetClassNameA(h, cls, static_cast<int>(sizeof(cls))));
+                        static_cast<void>(::GetWindowTextA(h, ttl, static_cast<int>(sizeof(ttl))));
+                        std::fprintf(stderr, "  win=%p vis=%d cls='%s' title='%s'\n",
+                            static_cast<void*>(h), ::IsWindowVisible(h), cls, ttl);
+                    }
+                    return TRUE;
+                }
+            };
+            DumpWinCtx dctx{ selfPid };
+            static_cast<void>(::EnumWindows(&DumpWinCtx::Proc, std::bit_cast<LPARAM>(&dctx)));
             std::fflush(stderr);
         }
     });
@@ -193,6 +217,7 @@ int ChildWave3Shell32Isolated()
             {
                 if (uMsg == 1U /*BFFM_INITIALIZED*/)
                 {
+                    ::PostMessageW(hwnd, WM_COMMAND, static_cast<WPARAM>(IDCANCEL), 0);
                     ::PostMessageW(hwnd, WM_CLOSE, 0U, 0);
                 }
                 return 0;
@@ -268,7 +293,7 @@ int ChildWave3Shell32Isolated()
         static_cast<void>(SH32::InvokeControl_RunDLLW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
         static_cast<void>(SH32::InvokeControl_RunDLLAsUserW(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
         static_cast<void>(SH32::InvokeOrdinal_44(msgWin.Get(), nullptr, badCplU16, SW_HIDE));
-        static_cast<void>(SH32::InvokeLaunchMSHelp_RunDLLW(msgWin.Get(), nullptr, L"", SW_HIDE));
+        static_cast<void>(SH32::InvokeLaunchMSHelp_RunDLLW(msgWin.Get(), nullptr, nullptr, SW_HIDE));
         static_cast<void>(SH32::InvokeOpenAs_RunDLL(emptyU16, emptyU16, 0, nullptr));
         static_cast<void>(SH32::InvokeOpenAs_RunDLLA(emptyU16, emptyU16, 0, nullptr));
         static_cast<void>(SH32::InvokeOpenAs_RunDLLW(nullptr, nullptr, emptyU16, 0));
@@ -1254,8 +1279,8 @@ TEST(Func_Cap2_Wave3, Shell32ComInternalShell32ExportsAndChild)
     // D. Launch isolated child worker for modal UI, RunDLL, global-state, restricted-token boundaries
     const auto rChild = Fix::RunSelfChildProbe("wave3_shell32_isolated", 15000U);
     ASSERT_TRUE(rChild.launched);
-    EXPECT_FALSE(rChild.timedOut);
-    EXPECT_EQ(rChild.exitCode, 0U);
+    EXPECT_FALSE(rChild.timedOut) << "wave3_shell32_isolated output:\n" << rChild.output;
+    EXPECT_EQ(rChild.exitCode, 0U) << "wave3_shell32_isolated output:\n" << rChild.output;
 }
 
 } // namespace

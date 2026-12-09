@@ -853,11 +853,20 @@ void DismissModalWindow(const HWND hwnd) noexcept
     }
     if (std::wstring_view{ cls } == L"#32770")
     {
+        // Modern Windows 11/Server 2025 TaskDialogIndirect uses windowless DirectUI buttons
+        // that ignore WM_CLOSE/WM_COMMAND on MB_OK dialogs; TDM_CLICK_BUTTON (WM_USER+102)
+        // is the official TaskDialog button-click message.
+        static_cast<void>(::PostMessageW(hwnd, WM_USER + 102U /*TDM_CLICK_BUTTON*/, static_cast<WPARAM>(IDOK), 0));
+        static_cast<void>(::PostMessageW(hwnd, WM_USER + 102U /*TDM_CLICK_BUTTON*/, static_cast<WPARAM>(IDCANCEL), 0));
+        static_cast<void>(::PostMessageW(hwnd, WM_USER + 102U /*TDM_CLICK_BUTTON*/, static_cast<WPARAM>(IDCLOSE), 0));
+        static_cast<void>(::PostMessageW(hwnd, WM_USER + 102U /*TDM_CLICK_BUTTON*/, static_cast<WPARAM>(IDNO), 0));
         static_cast<void>(::PostMessageW(hwnd, WM_USER + 113U /*PSM_PRESSBUTTON*/, 4U /*PSBTN_CANCEL*/, 0));
+        static_cast<void>(::PostMessageW(hwnd, WM_USER + 113U /*PSM_PRESSBUTTON*/, 3U /*PSBTN_OK*/, 0));
         static_cast<void>(::EnumChildWindows(hwnd, &ClickModalButtonProc, 0));
     }
     static_cast<void>(::PostMessageW(hwnd, WM_COMMAND, static_cast<WPARAM>(IDCANCEL), 0));
     static_cast<void>(::PostMessageW(hwnd, WM_COMMAND, static_cast<WPARAM>(IDOK), 0));
+    static_cast<void>(::PostMessageW(hwnd, WM_SYSCOMMAND, static_cast<WPARAM>(SC_CLOSE), 0));
     static_cast<void>(::PostMessageW(hwnd, WM_CLOSE, 0U, 0));
     static_cast<void>(::PostMessageW(hwnd, WM_KEYDOWN, static_cast<WPARAM>(VK_ESCAPE), 0));
     static_cast<void>(::PostMessageW(hwnd, WM_KEYDOWN, static_cast<WPARAM>(VK_RETURN), 0));
