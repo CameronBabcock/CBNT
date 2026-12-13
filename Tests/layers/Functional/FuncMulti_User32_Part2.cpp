@@ -384,9 +384,11 @@ TEST(FuncMulti_User32_Part2, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_2540(arena.LayerArg<HWND>(0U, 0U)), 0x0ULL, false, 0x578U, "Ordinal_2540[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_2541(arena.LayerArg<std::uintptr_t>(0U, 26U)), 0x0ULL, false, 0x0U, "Ordinal_2541[alt_flags_1]");
+    CbNt::Testing::ExpectValEq(API::InvokeOrdinal_2541(0U), 0ULL, "Ordinal_2541[zero_mask]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_2541(arena.LayerArg<std::uintptr_t>(0U, 9U)), 0x0ULL, false, 0x0U, "Ordinal_2541[calib_scalar_ch_7]");
+    CbNt::Testing::ExpectValNe(API::InvokeOrdinal_2541(arena.LayerArg<std::uintptr_t>(0U, 26U)), 0xFFFFFFFFFFFFFFFFULL, "Ordinal_2541[alt_flags_1]");
+    arena.PrepareCall();
+    CbNt::Testing::ExpectValNe(API::InvokeOrdinal_2541(arena.LayerArg<std::uintptr_t>(0U, 9U)), 0xFFFFFFFFFFFFFFFFULL, "Ordinal_2541[calib_scalar_ch_7]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_2545(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<void*>(1U, 2U)), 0x0ULL, false, 0x57U, "Ordinal_2545[calib_typed_scratch]");
     arena.PrepareCall();

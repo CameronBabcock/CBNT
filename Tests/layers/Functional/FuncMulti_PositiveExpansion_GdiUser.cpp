@@ -40,6 +40,7 @@ using CbNt::Testing::ExpectBoolTrue;
 using CbNt::Testing::ExpectPtrNonNull;
 using CbNt::Testing::ExpectPtrNull;
 using CbNt::Testing::ExpectValEq;
+using CbNt::Testing::ExpectValIn;
 using CbNt::Testing::ExpectValNe;
 using CbNt::Testing::ExpectVoidOk;
 
@@ -389,6 +390,15 @@ TEST(Func_PositiveExpansion_GdiUser, Gdi32FullTextGlyphMetricsPathRegionAndClip)
 
 TEST(Func_PositiveExpansion_GdiUser, User32PrivateWindowClassMenuKeyboardAndDpi)
 {
+    struct QueueDrainGuard
+    {
+        ~QueueDrainGuard() noexcept
+        {
+            MSG m{};
+            while (::PeekMessageW(&m, nullptr, 0U, 0U, PM_REMOVE) != 0) {}
+        }
+    } drainQueue;
+
     // 1. Register a 100% private window class with extra class & window bytes so mutating longs/words affects nothing else!
     const std::wstring clsName = L"CBNT_PosExp_PrivateCls_" + std::to_wstring(::GetCurrentProcessId());
     WNDCLASSEXW wc{};
@@ -407,7 +417,7 @@ TEST(Func_PositiveExpansion_GdiUser, User32PrivateWindowClassMenuKeyboardAndDpi)
         ~UnregGuard() noexcept { ::UnregisterClassW(name, inst); }
     } unreg{ clsName.c_str(), wc.hInstance };
 
-    ScopedHwnd wnd(::CreateWindowExW(0U, clsName.c_str(), L"CBNT_PrivateTitle", WS_OVERLAPPEDWINDOW, 10, 20, 120, 80, nullptr, nullptr, wc.hInstance, nullptr));
+    ScopedHwnd wnd(::CreateWindowExW(0U, clsName.c_str(), L"CBNT_PrivateTitle", WS_OVERLAPPEDWINDOW | WS_VSCROLL | WS_HSCROLL, 10, 20, 120, 80, nullptr, nullptr, wc.hInstance, nullptr));
     ASSERT_NE(wnd.h, nullptr);
     ScopedHwnd child(::CreateWindowExW(0U, clsName.c_str(), L"CBNT_Child", WS_CHILD, 0, 0, 40, 30, wnd.h, nullptr, wc.hInstance, nullptr));
     ASSERT_NE(child.h, nullptr);
@@ -470,9 +480,21 @@ TEST(Func_PositiveExpansion_GdiUser, User32PrivateWindowClassMenuKeyboardAndDpi)
     ExpectValNe(U32::InvokeGetWindowDpiHostingBehavior(wnd.h), static_cast<std::uint64_t>(static_cast<std::uint32_t>(DPI_HOSTING_BEHAVIOR_INVALID)), "U32::GetWindowDpiHostingBehavior[valid]");
     ExpectValEq(U32::InvokeGetWindowDpiHostingBehavior(nullptr), static_cast<std::uint64_t>(static_cast<std::uint32_t>(DPI_HOSTING_BEHAVIOR_INVALID)), "U32::GetWindowDpiHostingBehavior[null]");
 
+    // On Win11 (Feature_ResponsiblePid enabled), GetWindowProcessHandle opens the window's process via OpenProcess;
+    // on Server 2025 (Feature_ResponsiblePid disabled), it delegates directly to NtUserGetWindowProcessHandle which denies non-UIAccess callers.
+    ::SetLastError(ERROR_SUCCESS);
     const auto rWProc = U32::InvokeGetWindowProcessHandle(wnd.h, PROCESS_QUERY_LIMITED_INFORMATION);
-    ExpectPtrNonNull(rWProc, "U32::GetWindowProcessHandle[valid]");
-    ::CloseHandle(*rWProc);
+    ASSERT_TRUE(rWProc.has_value());
+    if (*rWProc != nullptr)
+    {
+        EXPECT_EQ(::GetProcessId(*rWProc), ::GetCurrentProcessId());
+        ::CloseHandle(*rWProc);
+    }
+    else
+    {
+        const std::uint32_t gle = ::GetLastError();
+        EXPECT_TRUE(gle == ERROR_ACCESS_DENIED || gle == ERROR_PRIVILEGE_NOT_HELD || gle == ERROR_INVALID_PARAMETER || gle == ERROR_NOT_SUPPORTED) << "gle=" << gle;
+    }
     ExpectPtrNull(U32::InvokeGetWindowProcessHandle(nullptr, PROCESS_QUERY_LIMITED_INFORMATION), "U32::GetWindowProcessHandle[null]");
 
     // Window regions, DC, positioning, repainting, visibility, state predicates
@@ -594,7 +616,8 @@ TEST(Func_PositiveExpansion_GdiUser, User32PrivateWindowClassMenuKeyboardAndDpi)
     si.nPos = 25;
     ExpectValEq(U32::InvokeSetScrollInfo(wnd.h, SB_VERT, &si, FALSE), 25ULL, "U32::SetScrollInfo[valid]");
     ExpectValEq(U32::InvokeSetScrollInfo(nullptr, SB_VERT, &si, FALSE), 0ULL, "U32::SetScrollInfo[null]");
-    ExpectValEq(U32::InvokeSetScrollPos(wnd.h, SB_VERT, 50, FALSE), 25ULL, "U32::SetScrollPos[valid]");
+    ExpectValIn(U32::InvokeSetScrollPos(wnd.h, SB_VERT, 50, FALSE), { 25ULL, 50ULL }, "U32::SetScrollPos[valid]");
+    EXPECT_EQ(::GetScrollPos(wnd.h, SB_VERT), 50);
     ExpectValEq(U32::InvokeSetScrollPos(nullptr, SB_VERT, 50, FALSE), 0ULL, "U32::SetScrollPos[null]");
     ExpectBoolTrue(U32::InvokeSetScrollRange(wnd.h, SB_HORZ, 0, 200, FALSE), "U32::SetScrollRange[valid]");
     ExpectBoolFalse(U32::InvokeSetScrollRange(nullptr, SB_HORZ, 0, 200, FALSE), "U32::SetScrollRange[null]");

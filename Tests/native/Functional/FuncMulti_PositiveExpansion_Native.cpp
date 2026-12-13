@@ -543,9 +543,9 @@ TEST(Func_PositiveExpansion_Native, Win32uGdiAndUserDirectSyscalls)
     EXPECT_TRUE(*rPl == 0 || *rPl == 1);
     ExpectBoolFalse(N::InvokeNtUserPhysicalToLogicalPoint(nullptr, &pt), "NtUserPhysicalToLogicalPoint[null]");
 
-    std::uint32_t cbFmts[8]{};
+    std::uint32_t cbFmts[32]{};
     std::uint32_t cbCount = 0U;
-    ExpectBoolTrue(N::InvokeNtUserGetUpdatedClipboardFormats(cbFmts, 8U, &cbCount), "NtUserGetUpdatedClipboardFormats[valid]");
+    ExpectBoolTrue(N::InvokeNtUserGetUpdatedClipboardFormats(cbFmts, 32U, &cbCount), "NtUserGetUpdatedClipboardFormats[valid]");
     ExpectBoolFalse(N::InvokeNtUserGetUpdatedClipboardFormats(nullptr, 0U, nullptr), "NtUserGetUpdatedClipboardFormats[null]");
     std::uint32_t prioList[2]{ CF_TEXT, CF_UNICODETEXT };
     const auto rPrio = N::InvokeNtUserGetPriorityClipboardFormat(prioList, 2);
@@ -578,5 +578,7 @@ TEST(Func_PositiveExpansion_Native, Win32uGdiAndUserDirectSyscalls)
     ExpectBoolFalse(N::InvokeNtUserDeleteMenu(nullptr, 2002U, MF_BYCOMMAND), "NtUserDeleteMenu[null]");
     ::DestroyMenu(hMenu);
     ::DestroyWindow(hWnd);
+    MSG drainMsg{};
+    while (::PeekMessageW(&drainMsg, nullptr, 0U, 0U, PM_REMOVE) != 0) {}
 }
 } // namespace
