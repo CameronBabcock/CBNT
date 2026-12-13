@@ -87,7 +87,7 @@ The AccessCheckByType function determines whether a security descriptor grants a
 - **Direct Callees:** `ntdll!NtAccessCheckByType`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAccessCheckByType`
 - **Callers (23 across corpus):** `advapi32!AccessCheckByTypeStub`, `capabilityaccessmanager.desktop.storage!Windows::Internal::CapabilityAccess::Desktop::Storag`, `capabilityaccessmanager!Windows::Internal::CapabilityAccess::WinRT::CallerVa`, `capabilityaccessmanager!Windows::Internal::CapabilityAccess::Private::COMAcc`, `capabilityaccessmanager!Windows::Internal::CapabilityAccess::Private::IsToke`, `capabilityaccessmanagerclient!Windows::Internal::CapabilityAccess::Private::IsToke`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByType(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, void* objectTypeList, std::uint32_t objectTypeListLength, void* genericMapping, void* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccess, std::int32_t* accessStatus)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByType(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccess, std::int32_t* accessStatus)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -109,7 +109,7 @@ The AccessCheckByType function determines whether a security descriptor grants a
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByType(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &privilegeSetLengthVal, &grantedAccessVal, &accessStatusVal);
+const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByType(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccess, std::int32_t* accessStatus);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -123,7 +123,7 @@ Checks access for check by type and audit alarm w within the Win32 Base subsyste
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeAndAuditAlarm`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAccessCheckByTypeAndAuditAlarm`
 - **Callers (2 across corpus):** `advapi32!AccessCheckByTypeAndAuditAlarmA`, `advapi32!AccessCheckByTypeAndAuditAlarmWStub`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -150,7 +150,7 @@ Checks access for check by type and audit alarm w within the Win32 Base subsyste
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeAndAuditAlarmW(L"", nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -164,7 +164,7 @@ The AccessCheckByTypeResultList function determines whether a security descripto
 - **Direct Callees:** `ntdll!NtAccessCheckByTypeResultList`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAccessCheckByTypeResultList`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (1 across corpus):** `advapi32!AccessCheckByTypeResultListStub`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultList(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, void* objectTypeList, std::uint32_t objectTypeListLength, void* genericMapping, void* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultList(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -186,7 +186,7 @@ The AccessCheckByTypeResultList function determines whether a security descripto
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeResultList(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &privilegeSetLengthVal, &grantedAccessListVal, &accessStatusListVal);
+const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeResultList(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -200,7 +200,7 @@ Checks access for check by type result list and audit alarm by handle w within t
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (2 across corpus):** `advapi32!AccessCheckByTypeResultListAndAuditAlarmByHandleA`, `advapi32!AccessCheckByTypeResultListAndAuditAlarmByHandleWStu`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmByHandleW(const wchar_t* subsystemName, void* handleId, HANDLE clientToken, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmByHandleW(const wchar_t* subsystemName, void* handleId, HANDLE clientToken, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -228,7 +228,7 @@ Checks access for check by type result list and audit alarm by handle w within t
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(L"", nullptr, nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessListVal, &accessStatusListVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(const wchar_t* subsystemName, void* handleId, HANDLE clientToken, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -242,7 +242,7 @@ Checks access for check by type result list and audit alarm w within the Win32 B
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtAccessCheckByTypeResultListAndAuditAlarm`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAccessCheckByTypeResultListAndAuditAlarm`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (2 across corpus):** `advapi32!AccessCheckByTypeResultListAndAuditAlarmA`, `advapi32!AccessCheckByTypeResultListAndAuditAlarmWStub`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -269,7 +269,7 @@ Checks access for check by type result list and audit alarm w within the Win32 B
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeResultListAndAuditAlarmW(L"", nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessListVal, &accessStatusListVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::KernelBase::InvokeAccessCheckByTypeResultListAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -805,7 +805,7 @@ Adds package dependency within the Win32 Base subsystem; delegates to `kernelbas
 - **Direct Callees:** `kernelbase!AddPackageDependency2`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel.appcore!AddPackageDependency`
-- **Signature:** `std::int32_t CBNT_WINAPI AddPackageDependency(const char* packageDependencyId, std::int32_t rank, char options, std::uint64_t* packageDependencyContext, void* packageFullName)`
+- **Signature:** `std::int32_t CBNT_WINAPI AddPackageDependency(const char* packageDependencyId, std::int32_t rank, char options, std::uint64_t* packageDependencyContext, wchar_t** packageFullName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -819,7 +819,7 @@ Adds package dependency within the Win32 Base subsystem; delegates to `kernelbas
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint64_t packageDependencyContextVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeAddPackageDependency("", 0, char{}, &packageDependencyContextVal, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeAddPackageDependency(const char* packageDependencyId, std::int32_t rank, char options, std::uint64_t* packageDependencyContext, wchar_t** packageFullName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -834,7 +834,7 @@ Adds package dependency2 within the Win32 Base subsystem; delegates to `kernelba
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRAddPackageDependency`, `kernelbase!wil::details::out_param_t<wistd::unique_ptr<...> >::~out`, `kernelbase!FreeEnvironmentStringsW`, `kernelbase!wil::AcquireSRWLockExclusive`, `kernelbase!ARI::DependencyMiniRepository::BuildFilenameForPackage`, `kernelbase!AutoPtrRtlHeapDeallocate<tag_STATE_ENUM_ITEM>`, `windows.staterepositoryclient!SRRemovePackageDependency`, `kernelbase!wil::details::in1diag3::_Log_Hr`, `kernelbase!wil::details::unique_storage<wil::details::resource_poli`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `kernel.appcore!AddPackageDependency2`, `kernelbase!AddPackageDependency`
-- **Signature:** `std::int32_t CBNT_WINAPI AddPackageDependency2(const char* packageDependencyId, std::int32_t rank, std::uint32_t options, std::uint64_t* packageDependencyContext, void* packageFullName)`
+- **Signature:** `std::int32_t CBNT_WINAPI AddPackageDependency2(const char* packageDependencyId, std::int32_t rank, std::uint32_t options, std::uint64_t* packageDependencyContext, wchar_t** packageFullName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -848,7 +848,7 @@ Adds package dependency2 within the Win32 Base subsystem; delegates to `kernelba
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint64_t packageDependencyContextVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeAddPackageDependency2("", 0, 0U, &packageDependencyContextVal, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeAddPackageDependency2(const char* packageDependencyId, std::int32_t rank, std::uint32_t options, std::uint64_t* packageDependencyContext, wchar_t** packageFullName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -1138,7 +1138,7 @@ Allocates console with options within the Win32 Base subsystem; delegates to `nt
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `kernelbase!ConsoleAllocate`, `kernelbase!ConsoleCommitState`, `ntdll!RtlLeaveCriticalSection`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (2 across corpus):** `kernel32!AllocConsoleWithOptions`, `kernelbase!AllocConsole`
-- **Signature:** `std::int32_t CBNT_WINAPI AllocConsoleWithOptions(void* options, void* result)`
+- **Signature:** `std::int32_t CBNT_WINAPI AllocConsoleWithOptions(ALLOC_CONSOLE_OPTIONS* options, ALLOC_CONSOLE_RESULT* result)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1148,7 +1148,7 @@ Allocates console with options within the Win32 Base subsystem; delegates to `nt
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeAllocConsoleWithOptions(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeAllocConsoleWithOptions(ALLOC_CONSOLE_OPTIONS* options, ALLOC_CONSOLE_RESULT* result);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -2993,7 +2993,7 @@ Indicates that the callback may not return quickly. In `kernelbase.dll`, it acce
 - **Direct Callees:** `ntdll!TpCallbackMayRunLong`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtSetInformationWorkerFactory`, `NtAlpcSetInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (143 across corpus):** `bdesvc!BdeSvcPersistentRequestThreadpoolTimerHandler`, `btagservice!<lambda_30630ebc248c891a96e8e26b2d3af469>::operator(`, `certprop!I_ReaderMonitorStatusChangeWorker`, `cfgmgr32!ProcessPlugPlayEventCallback`, `computecore!HcsClient::NotificationWorker::Worker`, `coremessaging!Microsoft::CoreUI::Messaging::MessageSession_Adapter`
-- **Signature:** `std::int32_t CBNT_WINAPI CallbackMayRunLong(void* pci)`
+- **Signature:** `std::int32_t CBNT_WINAPI CallbackMayRunLong(PTP_CALLBACK_INSTANCE pci)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3002,7 +3002,7 @@ Indicates that the callback may not return quickly. In `kernelbase.dll`, it acce
 - **Returns:** The function returns TRUE if another thread in the thread pool is available for processing callbacks or the thread pool was able to create a new thread.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ABANDONED`, `STATUS_TOO_MANY_THREADS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_INFO_CLASS`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeCallbackMayRunLong(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeCallbackMayRunLong(PTP_CALLBACK_INSTANCE pci);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3085,7 +3085,7 @@ Cancels the notification from the StartThreadpoolIo function. (Forwarded directl
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpCancelAsyncIoOperation`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpCancelAsyncIoOperation`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI CancelThreadpoolIo(void* objectPointer)`
+- **Signature:** `void CBNT_WINAPI CancelThreadpoolIo(PTP_IO objectPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3094,7 +3094,7 @@ Cancels the notification from the StartThreadpoolIo function. (Forwarded directl
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCancelThreadpoolIo(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCancelThreadpoolIo(PTP_IO objectPointer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CancelWaitableTimer`
@@ -3785,7 +3785,7 @@ Retrieves information about a communications error and reports the current statu
 - **Direct Callees:** `kernelbase!CreateEventExA`, `ntdll!NtDeviceIoControlFile`, `kernelbase!CloseHandle`, `ntdll!NtWaitForSingleObject`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (1 across corpus):** `kernel32!ClearCommError`
-- **Signature:** `std::int32_t CBNT_WINAPI ClearCommError(HANDLE hFile, std::uint32_t* errors, const void* stat)`
+- **Signature:** `std::int32_t CBNT_WINAPI ClearCommError(HANDLE hFile, std::uint32_t* errors, COMSTAT* stat)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3797,7 +3797,7 @@ Retrieves information about a communications error and reports the current statu
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_ACCESS_DENIED`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`
 ```cpp
 std::uint32_t errorsVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeClearCommError(nullptr, &errorsVal, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeClearCommError(HANDLE hFile, std::uint32_t* errors, COMSTAT* stat);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3901,7 +3901,7 @@ Closes pseudo console within the Win32 Base subsystem; delegates to `kernelbase!
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CloseHandle`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceControl`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`
-- **Signature:** `void CBNT_WINAPI ClosePseudoConsole(void* hPC)`
+- **Signature:** `void CBNT_WINAPI ClosePseudoConsole(HPCON hPC)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3910,7 +3910,7 @@ Closes pseudo console within the Win32 Base subsystem; delegates to `kernelbase!
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeClosePseudoConsole(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeClosePseudoConsole(HPCON hPC); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CloseState`
@@ -4037,7 +4037,7 @@ Closes the specified thread pool. (Forwarded directly from `kernelbase!CloseThre
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpReleasePool`; Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Direct Callees:** `ntdll!TpReleasePool`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI CloseThreadpool(void* baseAddress)`
+- **Signature:** `void CBNT_WINAPI CloseThreadpool(PTP_POOL baseAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4046,7 +4046,7 @@ Closes the specified thread pool. (Forwarded directly from `kernelbase!CloseThre
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpool(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpool(PTP_POOL baseAddress); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CloseThreadpoolCleanupGroup`
@@ -4058,7 +4058,7 @@ Closes the specified cleanup group. (Forwarded directly from `kernelbase!CloseTh
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpReleaseCleanupGroup`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpReleaseCleanupGroup`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`
-- **Signature:** `void CBNT_WINAPI CloseThreadpoolCleanupGroup(void* baseAddress)`
+- **Signature:** `void CBNT_WINAPI CloseThreadpoolCleanupGroup(PTP_CLEANUP_GROUP baseAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4067,7 +4067,7 @@ Closes the specified cleanup group. (Forwarded directly from `kernelbase!CloseTh
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolCleanupGroup(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolCleanupGroup(PTP_CLEANUP_GROUP baseAddress); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CloseThreadpoolCleanupGroupMembers`
@@ -4079,7 +4079,7 @@ Releases the members of the specified cleanup group, waits for all callback func
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpReleaseCleanupGroupMembers`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `First & 0x30000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Direct Callees:** `ntdll!TpReleaseCleanupGroupMembers`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtRaiseException`, `NtAlertThreadByThreadId`, `NtAllocateVirtualMemory`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI CloseThreadpoolCleanupGroupMembers(void* objectPointer, std::uintptr_t enabled, std::uintptr_t parameter)`
+- **Signature:** `void CBNT_WINAPI CloseThreadpoolCleanupGroupMembers(PTP_CLEANUP_GROUP objectPointer, std::uintptr_t enabled, std::uintptr_t parameter)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4090,7 +4090,7 @@ Releases the members of the specified cleanup group, waits for all callback func
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolCleanupGroupMembers(nullptr, 0ULL, 0ULL); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolCleanupGroupMembers(PTP_CLEANUP_GROUP objectPointer, std::uintptr_t enabled, std::uintptr_t parameter); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CloseThreadpoolIo`
@@ -4102,7 +4102,7 @@ Releases the specified I/O completion object. (Forwarded directly from `kernelba
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpReleaseIoCompletion`; Executes 6 conditional branch(es) and 0 loop(s) across ~36 decompiled lines.
 - **Direct Callees:** `ntdll!TpReleaseIoCompletion`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI CloseThreadpoolIo(void* objectPointer)`
+- **Signature:** `void CBNT_WINAPI CloseThreadpoolIo(PTP_IO objectPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4111,7 +4111,7 @@ Releases the specified I/O completion object. (Forwarded directly from `kernelba
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolIo(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolIo(PTP_IO objectPointer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CloseThreadpoolTimer`
@@ -4123,7 +4123,7 @@ Releases the specified timer object. (Forwarded directly from `kernelbase!CloseT
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpReleaseTimer`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Direct Callees:** `ntdll!TpReleaseTimer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI CloseThreadpoolTimer(void* tpTimer)`
+- **Signature:** `void CBNT_WINAPI CloseThreadpoolTimer(PTP_TIMER tpTimer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4132,7 +4132,7 @@ Releases the specified timer object. (Forwarded directly from `kernelbase!CloseT
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolTimer(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolTimer(PTP_TIMER tpTimer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CloseThreadpoolWait`
@@ -4144,7 +4144,7 @@ Releases the specified wait object. (Forwarded directly from `kernelbase!CloseTh
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpReleaseWait`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Handles asynchronous pending completion (`STATUS_PENDING`).
 - **Direct Callees:** `ntdll!TpReleaseWait`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtCancelWaitCompletionPacket`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI CloseThreadpoolWait(void* objectPointer)`
+- **Signature:** `void CBNT_WINAPI CloseThreadpoolWait(PTP_WAIT objectPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4153,7 +4153,7 @@ Releases the specified wait object. (Forwarded directly from `kernelbase!CloseTh
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_CANCELLED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolWait(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolWait(PTP_WAIT objectPointer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CloseThreadpoolWork`
@@ -4165,7 +4165,7 @@ Releases the specified work object. (Forwarded directly from `kernelbase!CloseTh
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpReleaseWork`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `prevValue & 0x10000`, `prevValue & 0x30000`.
 - **Direct Callees:** `ntdll!TpReleaseWork`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI CloseThreadpoolWork(void* work)`
+- **Signature:** `void CBNT_WINAPI CloseThreadpoolWork(PTP_WORK work)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4174,7 +4174,7 @@ Releases the specified work object. (Forwarded directly from `kernelbase!CloseTh
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolWork(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeCloseThreadpoolWork(PTP_WORK work); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!CommandLineToArgvW`
@@ -5276,7 +5276,7 @@ Creates or opens a file or I/O device. The most commonly used I/O devices are as
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `kernelbase!CreateFileInternal`, `kernelbase!IsBrokeredCreateDirectoryWPresent`
 - **Callers (99 across corpus):** `aadtb!AadSettingsContainer::ReadAllText`, `aadtb!AadSettingsContainer::WriteAllText`, `agentactivationruntime!pal_fopen`, `archiveint!__archive_mktempx`, `archiveint!archive_read_disk_entry_from_file`, `archiveint!close_and_restore_time`
-- **Signature:** `HANDLE CBNT_WINAPI CreateFile2(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t dwCreationDisposition, const void* pCreateExParams)`
+- **Signature:** `HANDLE CBNT_WINAPI CreateFile2(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t dwCreationDisposition, const CREATEFILE2_EXTENDED_PARAMETERS* pCreateExParams)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5289,7 +5289,7 @@ Creates or opens a file or I/O device. The most commonly used I/O devices are as
 - **Returns:** If the function succeeds, the return value is an open handle to the specified file, device, named pipe, or mail slot. If the function fails, the return value is INVALID_HANDLE_VALUE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `INVALID_HANDLE_VALUE`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeCreateFile2(L"", 0U, 0U, 0U, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeCreateFile2(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t dwCreationDisposition, const CREATEFILE2_EXTENDED_PARAMETERS* pCreateExParams);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -5926,7 +5926,7 @@ The CreatePrivateObjectSecurityWithMultipleInheritance function allocates and in
 - **Direct Callees:** `ntdll!RtlNewSecurityObjectWithMultipleInheritance`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtWaitForAlertByThreadId`
 - **Callers (10 across corpus):** `advapi32!CreatePrivateObjectSecurityWithMultipleInheritanceSt`, `computestorage!ORCreateKey`, `container!ORCreateKey`, `daxexec!ORCreateKey`, `ntmarta!AccGetInheritanceSource`, `offreg!ORCreateKey`
-- **Signature:** `std::int32_t CBNT_WINAPI CreatePrivateObjectSecurityWithMultipleInheritance(void* parentDescriptor, void* creatorDescriptor, void** newDescriptor, void** objectTypes, std::uint32_t guidCount, std::int32_t isContainerObject, std::uint32_t autoInheritFlags, HANDLE token, GENERIC_MAPPING* genericMapping)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreatePrivateObjectSecurityWithMultipleInheritance(void* parentDescriptor, void* creatorDescriptor, void** newDescriptor, GUID** objectTypes, std::uint32_t guidCount, std::int32_t isContainerObject, std::uint32_t autoInheritFlags, HANDLE token, GENERIC_MAPPING* genericMapping)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5945,7 +5945,7 @@ The CreatePrivateObjectSecurityWithMultipleInheritance function allocates and in
 ```cpp
 void* newDescriptorOut = nullptr;
 void* objectTypesOut = nullptr;
-const auto res = CbNt::Layers::KernelBase::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(nullptr, nullptr, &newDescriptorOut, &objectTypesOut, 0U, 0, 0U, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(void* parentDescriptor, void* creatorDescriptor, void** newDescriptor, GUID** objectTypes, std::uint32_t guidCount, std::int32_t isContainerObject, std::uint32_t autoInheritFlags, HANDLE token, GENERIC_MAPPING* genericMapping);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6281,7 +6281,7 @@ The CreateRestrictedToken function creates a new access token that is a restrict
 - **Direct Callees:** `kernelbase!LocalFree`, `kernelbase!BaseSetLastNTError`, `kernelbase!LocalAlloc`, `ntdll!memmove`, `ntdll!NtFilterToken`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (20 across corpus):** `advapi32!CreateRestrictedTokenStub`, `advapi32!__CodeAuthzpComputeAccessTokenFromCodeAuthzObject`, `appinfo!sub_180019E60`, `appxdeploymentserver!sub_18030B828`, `bdesvc!CNgscbToken::GetRestrictedToken`, `dwminit!LogonDwmAccountAndSetTokenIntegrityLevel`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateRestrictedToken(HANDLE existingTokenHandle, std::uint32_t flags, std::uint32_t disableSidCount, void* sidsToDisable, std::uint32_t deletePrivilegeCount, void* privilegesToDelete, std::uint32_t restrictedSidCount, void* sidsToRestrict, HANDLE* newTokenHandle)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateRestrictedToken(HANDLE existingTokenHandle, std::uint32_t flags, std::uint32_t disableSidCount, SID_AND_ATTRIBUTES* sidsToDisable, std::uint32_t deletePrivilegeCount, LUID_AND_ATTRIBUTES* privilegesToDelete, std::uint32_t restrictedSidCount, SID_AND_ATTRIBUTES* sidsToRestrict, HANDLE* newTokenHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6299,7 +6299,7 @@ The CreateRestrictedToken function creates a new access token that is a restrict
 - **Possible Error / Status Codes:** `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOACCESS`, `ERROR_INVALID_HANDLE`
 ```cpp
 HANDLE newTokenHandleVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeCreateRestrictedToken(nullptr, 0U, 0U, nullptr, 0U, nullptr, 0U, nullptr, &newTokenHandleVal);
+const auto res = CbNt::Layers::KernelBase::InvokeCreateRestrictedToken(HANDLE existingTokenHandle, std::uint32_t flags, std::uint32_t disableSidCount, SID_AND_ATTRIBUTES* sidsToDisable, std::uint32_t deletePrivilegeCount, LUID_AND_ATTRIBUTES* privilegesToDelete, std::uint32_t restrictedSidCount, SID_AND_ATTRIBUTES* sidsToRestrict, HANDLE* newTokenHandle);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6578,7 +6578,7 @@ Creates a new I/O completion object. In `kernelbase.dll`, it accepts 4 parameter
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlAllocateHeap`, `ntdll!TpAllocIoCompletion`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`, `ntdll!RtlSetLastWin32Error`, `kernelbase!RaiseException`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (72 across corpus):** `appcontracts!std::_Construct_in_place<...>`, `bthavctpsvc!Microsoft::Bluetooth::Foundation::Details::Threadpoo`, `bthtelemetry!Microsoft::Bluetooth::Foundation::Details::Threadpoo`, `cfgmgr32!TIoctlQuery::Create`, `cfgmgr32!SwDeviceCreate`, `dafpos!pos::DirectoryWatcher::Initialize`
-- **Signature:** `void* CBNT_WINAPI CreateThreadpoolIo(HANDLE fl, void* pfnio, void* pv, void* pcbe)`
+- **Signature:** `void* CBNT_WINAPI CreateThreadpoolIo(HANDLE fl, void* pfnio, void* pv, PTP_CALLBACK_ENVIRON pcbe)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6590,7 +6590,7 @@ Creates a new I/O completion object. In `kernelbase.dll`, it accepts 4 parameter
 - **Returns:** If the function succeeds, it returns a pointer to a TP_IO structure that defines the I/O object. Applications do not modify the members of this structure. If the function fails, it returns NULL. To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolIo(nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolIo(HANDLE fl, void* pfnio, void* pv, PTP_CALLBACK_ENVIRON pcbe);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6604,7 +6604,7 @@ Creates a new timer object. In `kernelbase.dll`, it accepts 3 parameter(s) (`pfn
 - **Direct Callees:** `ntdll!TpAllocTimer`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`, `NtShutdownWorkerFactory`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (4,625 across corpus):** `aadauthhelper!wil::details::EnsureCoalescedTimer<...>`, `aadauthhelper!wil::details::EnsureCoalescedTimerSRUM<...>`, `aadauthhelper!wil::details::EnabledStateManager::QueueBackgroundUs`, `aadcloudap!wil::details::EnsureCoalescedTimer<...>`, `aadcloudap!wil::details::EnsureCoalescedTimerSRUM<...>`, `aadcloudap!wil::details::EnabledStateManager::QueueBackgroundUs`
-- **Signature:** `void* CBNT_WINAPI CreateThreadpoolTimer(void* pfnti, void* pv, void* pcbe)`
+- **Signature:** `void* CBNT_WINAPI CreateThreadpoolTimer(void* pfnti, void* pv, PTP_CALLBACK_ENVIRON pcbe)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6615,7 +6615,7 @@ Creates a new timer object. In `kernelbase.dll`, it accepts 3 parameter(s) (`pfn
 - **Returns:** If the function succeeds, it returns a pointer to a TP_TIMER structure that defines the timer object. Applications do not modify the members of this structure. If the function fails, it returns NULL. To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolTimer(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolTimer(void* pfnti, void* pv, PTP_CALLBACK_ENVIRON pcbe);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6629,7 +6629,7 @@ Creates a new wait object. In `kernelbase.dll`, it accepts 3 parameter(s) (`pfnw
 - **Direct Callees:** `ntdll!TpAllocWait`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateWaitCompletionPacket`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`, `NtShutdownWorkerFactory`, `NtTerminateProcess`
 - **Callers (502 across corpus):** `aboutsettingshandlers!sub_1800837F0`, `accountaccessor!sub_18002EFE4`, `accountsrt!sub_180039860`, `acpbackgroundmanagerpolicy!Execution::BackgroundPolicies::AppContractPolicy::Ev`, `acpbackgroundmanagerpolicy!wil::event_watcher_t<wil::details::unique_storage<wi`, `activationmanager!CRPCTimeoutAndWaitOnAppLaunchGrace::_InitialTimerExp`
-- **Signature:** `void* CBNT_WINAPI CreateThreadpoolWait(void* pfnwa, void* pv, void* pcbe)`
+- **Signature:** `void* CBNT_WINAPI CreateThreadpoolWait(void* pfnwa, void* pv, PTP_CALLBACK_ENVIRON pcbe)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6640,7 +6640,7 @@ Creates a new wait object. In `kernelbase.dll`, it accepts 3 parameter(s) (`pfnw
 - **Returns:** If the function succeeds, it returns a pointer to a TP_WAIT structure that defines the wait object. Applications do not modify the members of this structure. If the function fails, it returns NULL. To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolWait(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolWait(void* pfnwa, void* pv, PTP_CALLBACK_ENVIRON pcbe);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6654,7 +6654,7 @@ Creates a new work object. In `kernelbase.dll`, it accepts 3 parameter(s) (`pfnw
 - **Direct Callees:** `ntdll!TpAllocWork`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`, `NtShutdownWorkerFactory`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (884 across corpus):** `accountsrt!sub_1800130AC`, `actioncenter!CNotificationManager::CNotificationManager`, `aphostservice!JobScheduler::PostMessageW`, `apmon!APMon::PnPWorker::CreateWorkItem`, `appidsvc!sub_180008D6C`, `appinfo!sub_18001EB94`
-- **Signature:** `void* CBNT_WINAPI CreateThreadpoolWork(void* pfnwk, void* pv, void* pcbe)`
+- **Signature:** `void* CBNT_WINAPI CreateThreadpoolWork(void* pfnwk, void* pv, PTP_CALLBACK_ENVIRON pcbe)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6665,7 +6665,7 @@ Creates a new work object. In `kernelbase.dll`, it accepts 3 parameter(s) (`pfnw
 - **Returns:** If the function succeeds, it returns a pointer to a TP_WORK structure that defines the work object. Applications do not modify the members of this structure. If the function fails, it returns NULL. To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolWork(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeCreateThreadpoolWork(void* pfnwk, void* pv, PTP_CALLBACK_ENVIRON pcbe);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -7350,7 +7350,7 @@ Deletes the specified list of attributes for process and thread creation.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Callers (57 across corpus):** `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_180035FF0`, `authbroker!_CreateAuthHostProcess`, `d3d10warp!WARPJITOOPServerGetConnectionUUID2`, `desktopshellext!wil::details::lambda_call<<...> >::~lambda_call<<...`, `desktopshellext!ShellHostHelpers::CreateShellHostProcess`
-- **Signature:** `void CBNT_WINAPI DeleteProcThreadAttributeList(void* attributeList)`
+- **Signature:** `void CBNT_WINAPI DeleteProcThreadAttributeList(LPPROC_THREAD_ATTRIBUTE_LIST attributeList)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7359,7 +7359,7 @@ Deletes the specified list of attributes for process and thread creation.
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeDeleteProcThreadAttributeList(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeDeleteProcThreadAttributeList(LPPROC_THREAD_ATTRIBUTE_LIST attributeList); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!DeleteStateAtomValue`
@@ -7444,7 +7444,7 @@ Deletes a synchronization barrier. In `kernelbase.dll`, it accepts 1 parameter(s
 - **Direct Callees:** `ntdll!RtlDeleteBarrier`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (1 across corpus):** `kernel32!DeleteSynchronizationBarrierStub`
-- **Signature:** `std::int32_t CBNT_WINAPI DeleteSynchronizationBarrier(void* barrier)`
+- **Signature:** `std::int32_t CBNT_WINAPI DeleteSynchronizationBarrier(SYNCHRONIZATION_BARRIER* barrier)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7453,7 +7453,7 @@ Deletes a synchronization barrier. In `kernelbase.dll`, it accepts 1 parameter(s
 - **Returns:** The DeleteSynchronizationBarrier function always returns TRUE.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeDeleteSynchronizationBarrier(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeDeleteSynchronizationBarrier(SYNCHRONIZATION_BARRIER* barrier);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -7694,7 +7694,7 @@ Removes the association between the currently executing callback function and th
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpDisassociateCallback`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpDisassociateCallback`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`, `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtTerminateProcess`, `NtQueryVirtualMemory`, `NtContinue`
-- **Signature:** `void CBNT_WINAPI DisassociateCurrentThreadFromCallback(void* objectPointer)`
+- **Signature:** `void CBNT_WINAPI DisassociateCurrentThreadFromCallback(PTP_CALLBACK_INSTANCE objectPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7703,7 +7703,7 @@ Removes the association between the currently executing callback function and th
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeDisassociateCurrentThreadFromCallback(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeDisassociateCurrentThreadFromCallback(PTP_CALLBACK_INSTANCE objectPointer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!DiscardVirtualMemory`
@@ -8326,7 +8326,7 @@ Causes the calling thread to wait at a synchronization barrier until the maximum
 - **Direct Callees:** `ntdll!RtlRaiseStatus`, `ntdll!RtlBarrier`
 - **Syscall Reach:** `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (1 across corpus):** `kernel32!EnterSynchronizationBarrierStub`
-- **Signature:** `std::int32_t CBNT_WINAPI EnterSynchronizationBarrier(void* barrier, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnterSynchronizationBarrier(SYNCHRONIZATION_BARRIER* barrier, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8336,7 +8336,7 @@ Causes the calling thread to wait at a synchronization barrier until the maximum
 - **Returns:** TRUE for the last thread to signal the barrier. Threads that signal the barrier before the last thread signals it receive a return value of FALSE.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeEnterSynchronizationBarrier(nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeEnterSynchronizationBarrier(SYNCHRONIZATION_BARRIER* barrier, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10456,7 +10456,7 @@ Continues enumerating the hard links to a file using the handle returned by a su
 - **Direct Callees:** `kernelbase!FindParent`, `ntdll!memmove`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (19 across corpus):** `appventsubsystems64!shared::get_file_hardlinks`, `appxdeploymentextensions.desktop!sub_180016780`, `appxdeploymentextensions.desktop!sub_1800B220C`, `appxdeploymentserver!sub_18002138C`, `appxdeploymentserver!sub_18024C9F4`, `bootmenuux!DeleteFileEx2`
-- **Signature:** `std::int32_t CBNT_WINAPI FindNextFileNameW(HANDLE hFindStream, std::uint32_t* stringLength, void* linkName)`
+- **Signature:** `std::int32_t CBNT_WINAPI FindNextFileNameW(HANDLE hFindStream, std::uint32_t* stringLength, wchar_t* linkName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10468,7 +10468,7 @@ Continues enumerating the hard links to a file using the handle returned by a su
 - **Possible Error / Status Codes:** `ERROR_HANDLE_EOF`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`
 ```cpp
 std::uint32_t stringLengthVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeFindNextFileNameW(nullptr, &stringLengthVal, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeFindNextFileNameW(HANDLE hFindStream, std::uint32_t* stringLength, wchar_t* linkName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11259,7 +11259,7 @@ Specifies the DLL that the thread pool will unload when the current callback com
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpCallbackUnloadDllOnCompletion`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpCallbackUnloadDllOnCompletion`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI FreeLibraryWhenCallbackReturns(std::uintptr_t instance, void* mod)`
+- **Signature:** `void CBNT_WINAPI FreeLibraryWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, HMODULE mod)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11269,7 +11269,7 @@ Specifies the DLL that the thread pool will unload when the current callback com
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeFreeLibraryWhenCallbackReturns(0ULL, nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeFreeLibraryWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, HMODULE mod); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!FreeResource`
@@ -12176,7 +12176,7 @@ Retrieves information about the communications properties for a specified commun
 - **Direct Callees:** `ntdll!memset`, `kernelbase!CreateEventExA`, `ntdll!NtDeviceIoControlFile`, `kernelbase!CloseHandle`, `kernelbase!BaseSetLastNTError`, `ntdll!NtWaitForSingleObject`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (1 across corpus):** `kernel32!GetCommProperties`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCommProperties(HANDLE hFile, const void* commProp)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCommProperties(HANDLE hFile, COMMPROP* commProp)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12186,7 +12186,7 @@ Retrieves information about the communications properties for a specified commun
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_ACCESS_DENIED`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetCommProperties(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetCommProperties(HANDLE hFile, COMMPROP* commProp);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12201,7 +12201,7 @@ Retrieves the current control settings for a specified communications device.
 - **Direct Callees:** `kernelbase!CreateEventExA`, `ntdll!NtDeviceIoControlFile`, `kernelbase!CloseHandle`, `kernelbase!BaseSetLastNTError`, `ntdll!NtWaitForSingleObject`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (7 across corpus):** `kernel32!GetCommState`, `kernelbase!GetCommConfig`, `kernelbase!SetCommState`, `rastapi!FillInUnimodemParams`, `rastapi!PortConnect`, `rastapi!SetCommSettings`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCommState(HANDLE hFile, void* dcb)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCommState(HANDLE hFile, DCB* dcb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12211,7 +12211,7 @@ Retrieves the current control settings for a specified communications device.
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_ACCESS_DENIED`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetCommState(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetCommState(HANDLE hFile, DCB* dcb);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12226,7 +12226,7 @@ Retrieves the time-out parameters for all read and write operations on a specifi
 - **Direct Callees:** `kernelbase!CreateEventA`, `ntdll!NtDeviceIoControlFile`, `ntdll!NtWaitForSingleObject`, `kernelbase!BaseSetLastNTError`, `kernelbase!CloseHandle`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (3 across corpus):** `kernel32!GetCommTimeouts`, `ulib!COMM_DEVICE::QueryTimeOut`, `ulib!COMM_DEVICE::SetTimeOut`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCommTimeouts(HANDLE hFile, const void* commTimeouts)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCommTimeouts(HANDLE hFile, COMMTIMEOUTS* commTimeouts)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12236,7 +12236,7 @@ Retrieves the time-out parameters for all read and write operations on a specifi
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_ACCESS_DENIED`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_STACK_BUFFER_OVERRUN`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetCommTimeouts(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetCommTimeouts(HANDLE hFile, COMMTIMEOUTS* commTimeouts);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12744,7 +12744,7 @@ Retrieves console cursor info within the Win32 Base subsystem; delegates to `ker
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!GetConsoleCursorInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleCursorInfo(HANDLE hConsoleOutput, const void* consoleCursorInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleCursorInfo(HANDLE hConsoleOutput, CONSOLE_CURSOR_INFO* consoleCursorInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12754,7 +12754,7 @@ Retrieves console cursor info within the Win32 Base subsystem; delegates to `ker
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleCursorInfo(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleCursorInfo(HANDLE hConsoleOutput, CONSOLE_CURSOR_INFO* consoleCursorInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12816,7 +12816,7 @@ Retrieves console history info within the Win32 Base subsystem; delegates to `ke
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!GetConsoleHistoryInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleHistoryInfo(const void* consoleHistoryInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleHistoryInfo(CONSOLE_HISTORY_INFO* consoleHistoryInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12825,7 +12825,7 @@ Retrieves console history info within the Win32 Base subsystem; delegates to `ke
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleHistoryInfo(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleHistoryInfo(CONSOLE_HISTORY_INFO* consoleHistoryInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13006,7 +13006,7 @@ Retrieves console screen buffer info within the Win32 Base subsystem; delegates 
 - **Direct Callees:** `ntdll!memset`, `kernelbase!GetConsoleScreenBufferInfoEx`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (32 across corpus):** `chakra!Output::DirectPrint`, `clipsvc!sub_1800537B8`, `consolelogon!ConsoleUIView::GetColorAttributes`, `consolelogon!ConsoleUIView::GetConsoleWidth`, `consolelogon!ConsoleUIView::MeasureContent`, `consolelogon!ConsoleUIView::RemoveAll`
-- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleScreenBufferInfo(HANDLE hConsoleOutput, const void* consoleScreenBufferInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleScreenBufferInfo(HANDLE hConsoleOutput, CONSOLE_SCREEN_BUFFER_INFO* consoleScreenBufferInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13016,7 +13016,7 @@ Retrieves console screen buffer info within the Win32 Base subsystem; delegates 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleScreenBufferInfo(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleScreenBufferInfo(HANDLE hConsoleOutput, CONSOLE_SCREEN_BUFFER_INFO* consoleScreenBufferInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13030,7 +13030,7 @@ Retrieves console screen buffer info ex within the Win32 Base subsystem; delegat
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `kernel32!GetConsoleScreenBufferInfoEx`, `kernelbase!GetConsoleScreenBufferInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleScreenBufferInfoEx(HANDLE hConsoleOutput, const void* consoleScreenBufferInfoEx)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleScreenBufferInfoEx(HANDLE hConsoleOutput, CONSOLE_SCREEN_BUFFER_INFOEX* consoleScreenBufferInfoEx)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13040,7 +13040,7 @@ Retrieves console screen buffer info ex within the Win32 Base subsystem; delegat
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleScreenBufferInfoEx(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleScreenBufferInfoEx(HANDLE hConsoleOutput, CONSOLE_SCREEN_BUFFER_INFOEX* consoleScreenBufferInfoEx);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13054,7 +13054,7 @@ Retrieves console selection info within the Win32 Base subsystem; delegates to `
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!GetConsoleSelectionInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleSelectionInfo(const void* consoleSelectionInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetConsoleSelectionInfo(CONSOLE_SELECTION_INFO* consoleSelectionInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13063,7 +13063,7 @@ Retrieves console selection info within the Win32 Base subsystem; delegates to `
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleSelectionInfo(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetConsoleSelectionInfo(CONSOLE_SELECTION_INFO* consoleSelectionInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13144,7 +13144,7 @@ Formats a number string as a currency string for a locale specified by name. Not
 - **Direct Callees:** `kernelbase!GetNamedLocaleHashNode`, `kernelbase!GetCurrencyFormatWorker`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (6 across corpus):** `icu!icu_internal::Win32NumberFormat::format`, `kernel32!GetCurrencyFormatExStub`, `kernel32!GetCurrencyFormatW`, `settingshandlers_region!sub_180035420`, `windows.applicationmodel.store!sub_180142F30`, `windows.applicationmodel.store.testingframework!CWSSharedUtils::GetFormattedPrice`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCurrencyFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const wchar_t* value, const void* format, wchar_t* currencyStr, std::int32_t cchCurrency)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCurrencyFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const wchar_t* value, const CURRENCYFMTW* format, wchar_t* currencyStr, std::int32_t cchCurrency)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13159,7 +13159,7 @@ Formats a number string as a currency string for a locale specified by name. Not
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t currencyStrBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetCurrencyFormatEx(L"", 0U, L"", nullptr, currencyStrBuf, 0);
+const auto res = CbNt::Layers::KernelBase::InvokeGetCurrencyFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const wchar_t* value, const CURRENCYFMTW* format, wchar_t* currencyStr, std::int32_t cchCurrency);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13173,7 +13173,7 @@ Formats a number string as a currency string for a locale specified by identifie
 - **Direct Callees:** `kernelbase!NlsValidateLocale`, `kernelbase!GetCurrencyFormatWorker`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (3 across corpus):** `oleaut32!VarBstrFromCy`, `walletservice!Wallet::ServerUtils::FormatCurrency`, `walletservice!FormatNumber`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCurrencyFormatW(std::uint32_t locale, std::uint32_t dwFlags, const wchar_t* value, const void* format, wchar_t* currencyStr, std::int32_t cchCurrency)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCurrencyFormatW(std::uint32_t locale, std::uint32_t dwFlags, const wchar_t* value, const CURRENCYFMTW* format, wchar_t* currencyStr, std::int32_t cchCurrency)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13188,7 +13188,7 @@ Formats a number string as a currency string for a locale specified by identifie
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 wchar_t currencyStrBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetCurrencyFormatW(0U, 0U, L"", nullptr, currencyStrBuf, 0);
+const auto res = CbNt::Layers::KernelBase::InvokeGetCurrencyFormatW(std::uint32_t locale, std::uint32_t dwFlags, const wchar_t* value, const CURRENCYFMTW* format, wchar_t* currencyStr, std::int32_t cchCurrency);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13250,7 +13250,7 @@ Retrieves current console font within the Win32 Base subsystem; delegates to `ke
 - **Direct Callees:** `ntdll!memset`, `kernelbase!GetCurrentConsoleFontEx`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!GetCurrentConsoleFont`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCurrentConsoleFont(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, const void* consoleCurrentFont)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCurrentConsoleFont(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, CONSOLE_FONT_INFO* consoleCurrentFont)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13261,7 +13261,7 @@ Retrieves current console font within the Win32 Base subsystem; delegates to `ke
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetCurrentConsoleFont(nullptr, 0, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetCurrentConsoleFont(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, CONSOLE_FONT_INFO* consoleCurrentFont);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13275,7 +13275,7 @@ Retrieves current console font ex within the Win32 Base subsystem; delegates to 
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!RtlStringCchCopyW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `kernel32!GetCurrentConsoleFontEx`, `kernelbase!GetCurrentConsoleFont`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCurrentConsoleFontEx(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, const void* consoleCurrentFontEx)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCurrentConsoleFontEx(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, CONSOLE_FONT_INFOEX* consoleCurrentFontEx)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13286,7 +13286,7 @@ Retrieves current console font ex within the Win32 Base subsystem; delegates to 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetCurrentConsoleFontEx(nullptr, 0, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetCurrentConsoleFontEx(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, CONSOLE_FONT_INFOEX* consoleCurrentFontEx);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13808,7 +13808,7 @@ Retrieves the processor group and number of the logical processor in which the c
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlGetCurrentProcessorNumberEx`; Dispatches `switch (RtlpGetCurrentProcessorNumberHow)` across 3 case(s) (incl. `1`, `2`, `3`).
 - **Direct Callees:** `ntdll!RtlGetCurrentProcessorNumberEx`
 - **Syscall Reach:** `NtGetCurrentProcessorNumberEx`
-- **Signature:** `void CBNT_WINAPI GetCurrentProcessorNumberEx(void* processorNumber)`
+- **Signature:** `void CBNT_WINAPI GetCurrentProcessorNumberEx(PROCESSOR_NUMBER* processorNumber)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13817,7 +13817,7 @@ Retrieves the processor group and number of the logical processor in which the c
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeGetCurrentProcessorNumberEx(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeGetCurrentProcessorNumberEx(PROCESSOR_NUMBER* processorNumber); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!GetCurrentTargetPlatformContext`
@@ -14233,7 +14233,7 @@ Gets disk space information for a volume at a given root path. In `kernelbase.dl
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation.
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!GetDiskSpaceInformationW`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI GetDiskSpaceInformationA(const char* rootPath, void* diskSpaceInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetDiskSpaceInformationA(const char* rootPath, DISK_SPACE_INFORMATION* diskSpaceInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14243,7 +14243,7 @@ Gets disk space information for a volume at a given root path. In `kernelbase.dl
 - **Returns:** Returns S_OK if the function succeeds, or a value from Common HRESULT Values if it fails. You can call GetLastError for extended error information.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_PATH_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetDiskSpaceInformationA("", nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetDiskSpaceInformationA(const char* rootPath, DISK_SPACE_INFORMATION* diskSpaceInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14257,7 +14257,7 @@ Gets disk space information for a volume at a given root path. In `kernelbase.dl
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlSetLastWin32Error`, `ntdll!NtOpenFile`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlFreeHeap`, `ntdll!NtQueryVolumeInformationFile`, `ntdll!NtClose`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (2 across corpus):** `kernelbase!GetDiskSpaceInformationA`, `kernelbase!GetDiskSpaceInformationWCOS`
-- **Signature:** `std::int32_t CBNT_WINAPI GetDiskSpaceInformationW(const wchar_t* rootPath, void* diskSpaceInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetDiskSpaceInformationW(const wchar_t* rootPath, DISK_SPACE_INFORMATION* diskSpaceInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14267,7 +14267,7 @@ Gets disk space information for a volume at a given root path. In `kernelbase.dl
 - **Returns:** Returns S_OK if the function succeeds, or a value from Common HRESULT Values if it fails. You can call GetLastError for extended error information.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_PATH_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetDiskSpaceInformationW(L"", nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetDiskSpaceInformationW(const wchar_t* rootPath, DISK_SPACE_INFORMATION* diskSpaceInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -15838,7 +15838,7 @@ Retrieves id for package dependency context within the Win32 Base subsystem; del
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetIdForPackageDependencyContext`
 - **Callers (1 across corpus):** `kernel.appcore!GetIdForPackageDependencyContext`
-- **Signature:** `std::int32_t CBNT_WINAPI GetIdForPackageDependencyContext(void* packageDependencyContext, void* packageDependencyId)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetIdForPackageDependencyContext(void* packageDependencyContext, wchar_t** packageDependencyId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15848,7 +15848,7 @@ Retrieves id for package dependency context within the Win32 Base subsystem; del
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetIdForPackageDependencyContext(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetIdForPackageDependencyContext(void* packageDependencyContext, wchar_t** packageDependencyId);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16786,7 +16786,7 @@ Retrieves information about the current version of a specified NLS capability fo
 - **Direct Callees:** `kernelbase!GetCurrentNlsCache`, `kernelbase!GetNLSVersionHelper`, `kernelbase!GetNamedLocaleHashNode`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (13 across corpus):** `esent!ErrCATAddTableIndex`, `esent!ErrCATCheckForOutOfDateLocales`, `esent!ErrNORMCheckLocaleName`, `esent!ErrNORMGetSortVersion`, `esent!ErrIndexUnicodeState`, `esent!ErrIsamSystemInit`
-- **Signature:** `std::int32_t CBNT_WINAPI GetNLSVersionEx(std::uint32_t function, const wchar_t* localeName, void* versionInformation)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetNLSVersionEx(std::uint32_t function, const wchar_t* localeName, NLSVERSIONINFOEX* versionInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16797,7 +16797,7 @@ Retrieves information about the current version of a specified NLS capability fo
 - **Returns:** Returns TRUE if and only if the application has supplied valid values in lpVersionInformation , or FALSE otherwise.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetNLSVersionEx(0U, L"", nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetNLSVersionEx(std::uint32_t function, const wchar_t* localeName, NLSVERSIONINFOEX* versionInformation);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -17129,7 +17129,7 @@ Formats a number string as a number string customized for a locale specified by 
 - **Direct Callees:** `kernelbase!NlsValidateLocale`, `kernelbase!GetNumberFormatWorker`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
 - **Callers (19 across corpus):** `coreuicomponents!System::Double::_ApplyNumberFormat`, `coreuicomponents!System::Int32::_ToStringFormatter`, `cscui!CscCpl_FormatPctAsText`, `cscui!CCplAppletPage_Net::_FormatWaitValueAsText`, `cscui!CPinProgressDialog::_IntegerToCommaSepString`, `edgehtml!CMediaElement::FormatPlayRate`
-- **Signature:** `std::int32_t CBNT_WINAPI GetNumberFormatW(std::uint32_t locale, std::uint32_t dwFlags, const wchar_t* value, const void* format, wchar_t* numberStr, std::int32_t cchNumber)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetNumberFormatW(std::uint32_t locale, std::uint32_t dwFlags, const wchar_t* value, const NUMBERFMTW* format, wchar_t* numberStr, std::int32_t cchNumber)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17144,7 +17144,7 @@ Formats a number string as a number string customized for a locale specified by 
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 wchar_t numberStrBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetNumberFormatW(0U, 0U, L"", nullptr, numberStrBuf, 0);
+const auto res = CbNt::Layers::KernelBase::InvokeGetNumberFormatW(std::uint32_t locale, std::uint32_t dwFlags, const wchar_t* value, const NUMBERFMTW* format, wchar_t* numberStr, std::int32_t cchNumber);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -17482,7 +17482,7 @@ Retrieves package dependency information within the Win32 Base subsystem; delega
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetPackageDependencyInformation`
 - **Callers (1 across corpus):** `kernel.appcore!GetPackageDependencyInformation`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPackageDependencyInformation(const wchar_t* packageDependencyId, void* user, void* packageFamilyName, std::uint64_t* minVersion, void* packageDependencyProcessorArchitectures, void* lifetimeKind, void* lifetimeArtifact, void* options, FILETIME* lifetimeExpiration)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPackageDependencyInformation(const wchar_t* packageDependencyId, void* user, wchar_t** packageFamilyName, std::uint64_t* minVersion, void* packageDependencyProcessorArchitectures, void* lifetimeKind, wchar_t** lifetimeArtifact, void* options, FILETIME* lifetimeExpiration)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17500,7 +17500,7 @@ Retrieves package dependency information within the Win32 Base subsystem; delega
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
 ```cpp
 std::uint64_t minVersionVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetPackageDependencyInformation(L"", nullptr, nullptr, &minVersionVal, nullptr, nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetPackageDependencyInformation(const wchar_t* packageDependencyId, void* user, wchar_t** packageFamilyName, std::uint64_t* minVersion, void* packageDependencyProcessorArchitectures, void* lifetimeKind, wchar_t** lifetimeArtifact, void* options, FILETIME* lifetimeExpiration);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19105,7 +19105,7 @@ Retrieves processes using package dependency within the Win32 Base subsystem; de
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetProcessesUsingPackageDependency`
 - **Callers (1 across corpus):** `kernel.appcore!GetProcessesUsingPackageDependency`
-- **Signature:** `std::int32_t CBNT_WINAPI GetProcessesUsingPackageDependency(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uint32_t* outValue, std::uint64_t* outQword)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetProcessesUsingPackageDependency(const wchar_t* contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uint32_t* outValue, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19120,7 +19120,7 @@ Retrieves processes using package dependency within the Win32 Base subsystem; de
 ```cpp
 std::uint32_t outValueVal{};
 std::uint64_t outQwordVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetProcessesUsingPackageDependency(0ULL, 0ULL, 0, &outValueVal, &outQwordVal);
+const auto res = CbNt::Layers::KernelBase::InvokeGetProcessesUsingPackageDependency(const wchar_t* contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uint32_t* outValue, std::uint64_t* outQword);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19343,7 +19343,7 @@ Attempts to dequeue an I/O completion packet from the specified I/O completion p
 - **Direct Callees:** `ntdll!NtRemoveIoCompletion`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtRemoveIoCompletion`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (1 across corpus):** `kernel32!GetQueuedCompletionStatusStub`
-- **Signature:** `std::int32_t CBNT_WINAPI GetQueuedCompletionStatus(HANDLE completionPort, std::uint32_t* numberOfBytesTransferred, std::uintptr_t* completionKey, void* overlapped, std::uint32_t dwMilliseconds)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetQueuedCompletionStatus(HANDLE completionPort, std::uint32_t* numberOfBytesTransferred, std::uintptr_t* completionKey, OVERLAPPED** overlapped, std::uint32_t dwMilliseconds)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19358,7 +19358,7 @@ Attempts to dequeue an I/O completion packet from the specified I/O completion p
 ```cpp
 std::uint32_t numberOfBytesTransferredVal{};
 std::uintptr_t completionKeyVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetQueuedCompletionStatus(nullptr, &numberOfBytesTransferredVal, &completionKeyVal, nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeGetQueuedCompletionStatus(HANDLE completionPort, std::uint32_t* numberOfBytesTransferred, std::uintptr_t* completionKey, OVERLAPPED** overlapped, std::uint32_t dwMilliseconds);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19372,7 +19372,7 @@ Retrieves multiple completion port entries simultaneously. It waits for pending 
 - **Direct Callees:** `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!NtRemoveIoCompletionEx`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlDeactivateActivationContextUnsafeFast`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `kernel32!GetQueuedCompletionStatusExStub`
-- **Signature:** `std::int32_t CBNT_WINAPI GetQueuedCompletionStatusEx(HANDLE completionPort, void* completionPortEntries, std::uint32_t ulCount, std::uint32_t* ulNumEntriesRemoved, std::uint32_t dwMilliseconds, std::int32_t fAlertable)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetQueuedCompletionStatusEx(HANDLE completionPort, OVERLAPPED_ENTRY* completionPortEntries, std::uint32_t ulCount, std::uint32_t* ulNumEntriesRemoved, std::uint32_t dwMilliseconds, std::int32_t fAlertable)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19387,7 +19387,7 @@ Retrieves multiple completion port entries simultaneously. It waits for pending 
 - **Possible Error / Status Codes:** `ERROR_ABANDONED_WAIT_0`, `ERROR_EXE_MARKED_INVALID`, `ERROR_INVALID_PARAMETER`, `WAIT_TIMEOUT`, `ERROR_ALERTED`, `ERROR_WAIT_NO_CHILDREN`, `ERROR_USER_APC`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_OPERATION_ABORTED`, `ERROR_NOT_SUPPORTED`
 ```cpp
 std::uint32_t ulNumEntriesRemovedVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetQueuedCompletionStatusEx(nullptr, nullptr, 0U, &ulNumEntriesRemovedVal, 0U, 0);
+const auto res = CbNt::Layers::KernelBase::InvokeGetQueuedCompletionStatusEx(HANDLE completionPort, OVERLAPPED_ENTRY* completionPortEntries, std::uint32_t ulCount, std::uint32_t* ulNumEntriesRemoved, std::uint32_t dwMilliseconds, std::int32_t fAlertable);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19457,7 +19457,7 @@ Retrieves resolved package full name for package dependency within the Win32 Bas
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetResolvedPackageFullNameForPackageDependency`
 - **Callers (1 across corpus):** `kernel.appcore!GetResolvedPackageFullNameForPackageDependency`
-- **Signature:** `std::int32_t CBNT_WINAPI GetResolvedPackageFullNameForPackageDependency(const wchar_t* packageDependencyId, void* packageFullName)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetResolvedPackageFullNameForPackageDependency(const wchar_t* packageDependencyId, wchar_t** packageFullName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19467,7 +19467,7 @@ Retrieves resolved package full name for package dependency within the Win32 Bas
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetResolvedPackageFullNameForPackageDependency(L"", nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetResolvedPackageFullNameForPackageDependency(const wchar_t* packageDependencyId, wchar_t** packageFullName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19480,7 +19480,7 @@ Retrieves resolved package full name for package dependency2 within the Win32 Ba
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!wil::details::in1diag3::Return_Hr`, `windows.staterepositoryclient!SRGetResolvedPackageFullNameForPackageDependency2`
 - **Callers (1 across corpus):** `kernel.appcore!GetResolvedPackageFullNameForPackageDependency2`
-- **Signature:** `std::int32_t CBNT_WINAPI GetResolvedPackageFullNameForPackageDependency2(const wchar_t* packageDependencyId, void* packageFullName)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetResolvedPackageFullNameForPackageDependency2(const wchar_t* packageDependencyId, wchar_t** packageFullName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19490,7 +19490,7 @@ Retrieves resolved package full name for package dependency2 within the Win32 Ba
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetResolvedPackageFullNameForPackageDependency2(L"", nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetResolvedPackageFullNameForPackageDependency2(const wchar_t* packageDependencyId, wchar_t** packageFullName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19604,7 +19604,7 @@ The GetSecurityDescriptorDacl function retrieves a pointer to the discretionary 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlGetDaclSecurityDescriptor`, `kernelbase!BaseSetLastNTError`
 - **Callers (288 across corpus):** `aadcloudap!P2PCertificatesHelper::AclCertificateForNetworkServi`, `aclayers!NS_WRPRegDeleteKey::IsWrpKeyDescriptor`, `activeds!SetRawSDToFile`, `activeds!ConvertSecDescriptorToVariant`, `adsldp!sub_180020044`, `advapi32!GetSecurityDescriptorDaclStub`
-- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorDacl(void* pSecurityDescriptor, std::int32_t* daclPresent, void* pDacl, std::int32_t* daclDefaulted)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorDacl(void* pSecurityDescriptor, std::int32_t* daclPresent, ACL** pDacl, std::int32_t* daclDefaulted)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19618,7 +19618,7 @@ The GetSecurityDescriptorDacl function retrieves a pointer to the discretionary 
 ```cpp
 std::int32_t daclPresentVal{};
 std::int32_t daclDefaultedVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSecurityDescriptorDacl(nullptr, &daclPresentVal, nullptr, &daclDefaultedVal);
+const auto res = CbNt::Layers::KernelBase::InvokeGetSecurityDescriptorDacl(void* pSecurityDescriptor, std::int32_t* daclPresent, ACL** pDacl, std::int32_t* daclDefaulted);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19726,7 +19726,7 @@ The GetSecurityDescriptorSacl function retrieves a pointer to the system access 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlGetSaclSecurityDescriptor`, `kernelbase!BaseSetLastNTError`
 - **Callers (107 across corpus):** `activeds!SetRawSDToFile`, `activeds!ConvertSecDescriptorToVariant`, `adsldp!sub_180020044`, `advapi32!GetSecurityDescriptorSaclStub`, `advapi32!LookupSecurityDescriptorPartsA`, `advapi32!LookupSecurityDescriptorPartsW`
-- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorSacl(void* pSecurityDescriptor, std::int32_t* saclPresent, void* pSacl, std::int32_t* saclDefaulted)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorSacl(void* pSecurityDescriptor, std::int32_t* saclPresent, ACL** pSacl, std::int32_t* saclDefaulted)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19740,7 +19740,7 @@ The GetSecurityDescriptorSacl function retrieves a pointer to the system access 
 ```cpp
 std::int32_t saclPresentVal{};
 std::int32_t saclDefaultedVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSecurityDescriptorSacl(nullptr, &saclPresentVal, nullptr, &saclDefaultedVal);
+const auto res = CbNt::Layers::KernelBase::InvokeGetSecurityDescriptorSacl(void* pSecurityDescriptor, std::int32_t* saclPresent, ACL** pSacl, std::int32_t* saclDefaulted);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -21287,7 +21287,7 @@ Retrieves the description that was assigned to a thread by calling SetThreadDesc
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryInformationThread`, `ntdll!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (6 across corpus):** `explorerframe!ThreadDiscipline::DiagnosticCapture::CaptureThreadNa`, `frameserver!FSSourceWatchdog::WatchdogAction`, `uxframe!ThreadDiscipline::MessagePumpMonitoring::MessagePump`, `windiag!`anonymous namespace'::lua_gbl_thread_name`, `windiag!`anonymous namespace'::lua_vm_entry_t::lua_vm_entry_`, `windiag!`anonymous namespace'::vscode_debugger_interactive_l`
-- **Signature:** `std::int32_t CBNT_WINAPI GetThreadDescription(HANDLE hThread, void* ppszThreadDescription)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetThreadDescription(HANDLE hThread, wchar_t** ppszThreadDescription)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21297,7 +21297,7 @@ Retrieves the description that was assigned to a thread by calling SetThreadDesc
 - **Returns:** If the function succeeds, the return value is the HRESULT that denotes a successful operation. If the function fails, the return value is an HRESULT that denotes the error.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetThreadDescription(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetThreadDescription(HANDLE hThread, wchar_t** ppszThreadDescription);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -21419,7 +21419,7 @@ Retrieves the processor number of the ideal processor for the specified thread.
 - **Direct Callees:** `ntdll!NtQueryInformationThread`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtQueryInformationThread`
 - **Callers (1 across corpus):** `kernel32!GetThreadIdealProcessorExStub`
-- **Signature:** `std::int32_t CBNT_WINAPI GetThreadIdealProcessorEx(HANDLE hThread, void* idealProcessor)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetThreadIdealProcessorEx(HANDLE hThread, PROCESSOR_NUMBER* idealProcessor)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21429,7 +21429,7 @@ Retrieves the processor number of the ideal processor for the specified thread.
 - **Returns:** If the function succeeds, it returns a nonzero value. If the function fails, it returns zero. To get extended error information, use GetLastError .
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetThreadIdealProcessorEx(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeGetThreadIdealProcessorEx(HANDLE hThread, PROCESSOR_NUMBER* idealProcessor);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -23183,7 +23183,7 @@ Retrieves the size of a memory block allocated from a heap by the HeapAlloc or H
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlSizeHeap`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Direct Callees:** `ntdll!RtlSizeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtRaiseException`
-- **Signature:** `std::size_t CBNT_WINAPI HeapSize(void* heapHandle, std::uint32_t flags, const void* baseAddress)`
+- **Signature:** `std::size_t CBNT_WINAPI HeapSize(HANDLE heapHandle, std::uint32_t flags, const void* baseAddress)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23194,7 +23194,7 @@ Retrieves the size of a memory block allocated from a heap by the HeapAlloc or H
 - **Returns:** If the function succeeds, the return value is the requested size of the allocated memory block, in bytes.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeHeapSize(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeHeapSize(HANDLE heapHandle, std::uint32_t flags, const void* baseAddress);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -23502,7 +23502,7 @@ Begins one-time initialization. In `kernelbase.dll`, it accepts 4 parameter(s) (
 - **Direct Callees:** `ntdll!RtlRunOnceBeginInitialize`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtWaitForAlertByThreadId`
 - **Callers (7,546 across corpus):** `aadjcsp!sub_180006810`, `aadjcsp!sub_180008F8C`, `aarsvc!<...>::<...>`, `aarsvc!Microsoft::VoiceAgentServices::AgentActivationRuntim`, `aboutsettingshandlers!sub_180005D10`, `aboutsettingshandlers!sub_180009BFC`
-- **Signature:** `std::int32_t CBNT_WINAPI InitOnceBeginInitialize(void* initOnce, std::uint32_t dwFlags, std::int32_t* fPending, void** context)`
+- **Signature:** `std::int32_t CBNT_WINAPI InitOnceBeginInitialize(INIT_ONCE* initOnce, std::uint32_t dwFlags, std::int32_t* fPending, void** context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23516,7 +23516,7 @@ Begins one-time initialization. In `kernelbase.dll`, it accepts 4 parameter(s) (
 ```cpp
 std::int32_t fPendingVal{};
 void* contextOut = nullptr;
-const auto res = CbNt::Layers::KernelBase::InvokeInitOnceBeginInitialize(nullptr, 0U, &fPendingVal, &contextOut);
+const auto res = CbNt::Layers::KernelBase::InvokeInitOnceBeginInitialize(INIT_ONCE* initOnce, std::uint32_t dwFlags, std::int32_t* fPending, void** context);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -23530,7 +23530,7 @@ Completes one-time initialization started with the InitOnceBeginInitialize funct
 - **Direct Callees:** `ntdll!RtlRunOnceComplete`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadId`
 - **Callers (3,009 across corpus):** `aadjcsp!sub_18000774C`, `aarsvc!wil::details::static_lazy<...>::Completer::~Complete`, `aboutsettingshandlers!sub_180009BFC`, `aboutsettingshandlers!sub_180019E48`, `aboutsettingshandlers!sub_18003D164`, `aboutsettingshandlers!sub_18004B1CC`
-- **Signature:** `std::int32_t CBNT_WINAPI InitOnceComplete(void* initOnce, std::uint32_t dwFlags, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI InitOnceComplete(INIT_ONCE* initOnce, std::uint32_t dwFlags, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23541,7 +23541,7 @@ Completes one-time initialization started with the InitOnceBeginInitialize funct
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_OWNER`, `ERROR_GEN_FAILURE`, `ERROR_ALREADY_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeInitOnceComplete(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeInitOnceComplete(INIT_ONCE* initOnce, std::uint32_t dwFlags, void* context);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -23581,7 +23581,7 @@ Initializes a one-time initialization structure. (Forwarded directly from `kerne
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlRunOnceInitialize`; Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlRunOnceInitialize`
-- **Signature:** `void CBNT_WINAPI InitOnceInitialize(std::uintptr_t outputBuffer)`
+- **Signature:** `void CBNT_WINAPI InitOnceInitialize(INIT_ONCE* outputBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23590,7 +23590,7 @@ Initializes a one-time initialization structure. (Forwarded directly from `kerne
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeInitOnceInitialize(0ULL); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeInitOnceInitialize(INIT_ONCE* outputBuffer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!InitializeAcl`
@@ -23913,7 +23913,7 @@ The InitializeSid function initializes a security identifier (SID). In `kernelba
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitializeSid`, `kernelbase!BaseSetLastNTError`
 - **Callers (73 across corpus):** `advapi32!InitializeSidStub`, `appinfo!sub_180011910`, `appinfo!sub_1800480A8`, `appventsubsystems64!ATL::CSid::CSid`, `audiosrv!ATL::CSid::CSid`, `audiosrvpolicymanager!ATL::CSid::CSid`
-- **Signature:** `std::int32_t CBNT_WINAPI InitializeSid(void* sid, void* pIdentifierAuthority, std::uint8_t nSubAuthorityCount)`
+- **Signature:** `std::int32_t CBNT_WINAPI InitializeSid(void* sid, SID_IDENTIFIER_AUTHORITY* pIdentifierAuthority, std::uint8_t nSubAuthorityCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23924,7 +23924,7 @@ The InitializeSid function initializes a security identifier (SID). In `kernelba
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeInitializeSid(nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeInitializeSid(void* sid, SID_IDENTIFIER_AUTHORITY* pIdentifierAuthority, std::uint8_t nSubAuthorityCount);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -23937,7 +23937,7 @@ Initializes a new synchronization barrier. In `kernelbase.dll`, it accepts 3 par
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitBarrier`, `kernelbase!BaseSetLastNTError`
 - **Callers (1 across corpus):** `kernel32!InitializeSynchronizationBarrierStub`
-- **Signature:** `std::int32_t CBNT_WINAPI InitializeSynchronizationBarrier(void* barrier, std::int32_t lTotalThreads, std::int32_t lSpinCount)`
+- **Signature:** `std::int32_t CBNT_WINAPI InitializeSynchronizationBarrier(SYNCHRONIZATION_BARRIER* barrier, std::int32_t lTotalThreads, std::int32_t lSpinCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23948,7 +23948,7 @@ Initializes a new synchronization barrier. In `kernelbase.dll`, it accepts 3 par
 - **Returns:** TRUE if the barrier was successfully initialized. If the barrier was not successfully initialized, this function returns FALSE. Use GetLastError to get extended error information.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeInitializeSynchronizationBarrier(nullptr, 0, 0);
+const auto res = CbNt::Layers::KernelBase::InvokeInitializeSynchronizationBarrier(SYNCHRONIZATION_BARRIER* barrier, std::int32_t lTotalThreads, std::int32_t lSpinCount);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -24024,7 +24024,7 @@ Inserts an item at the front of a singly linked list. Access to the list is sync
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlInterlockedPushEntrySList`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlInterlockedPushEntrySList`
-- **Signature:** `void* CBNT_WINAPI InterlockedPushEntrySList(SLIST_HEADER* listHead, void* listEntry)`
+- **Signature:** `void* CBNT_WINAPI InterlockedPushEntrySList(SLIST_HEADER* listHead, SLIST_ENTRY* listEntry)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24034,7 +24034,7 @@ Inserts an item at the front of a singly linked list. Access to the list is sync
 - **Returns:** The return value is the previous first item in the list. If the list was previously empty, the return value is NULL .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeInterlockedPushEntrySList(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeInterlockedPushEntrySList(SLIST_HEADER* listHead, SLIST_ENTRY* listEntry);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -24070,7 +24070,7 @@ Inserts a singly-linked list at the front of another singly linked list. Access 
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!RtlInterlockedPushListSListEx`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlInterlockedPushListSListEx`
-- **Signature:** `void* CBNT_WINAPI InterlockedPushListSListEx(SLIST_HEADER* listHead, void* list, void* listEnd, std::uint32_t count)`
+- **Signature:** `void* CBNT_WINAPI InterlockedPushListSListEx(SLIST_HEADER* listHead, SLIST_ENTRY* list, SLIST_ENTRY* listEnd, std::uint32_t count)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24082,7 +24082,7 @@ Inserts a singly-linked list at the front of another singly linked list. Access 
 - **Returns:** The return value is the previous first item in the list specified by the *ListHead* parameter. If the list was previously empty, the return value is NULL.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeInterlockedPushListSListEx(nullptr, nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeInterlockedPushListSListEx(SLIST_HEADER* listHead, SLIST_ENTRY* list, SLIST_ENTRY* listEnd, std::uint32_t count);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -24371,7 +24371,7 @@ Formats a date and time according to the HTTP version 1.0 specification.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `kernelbase!InternetTimeFromSystemTimeA`, `kernelbase!MultiByteToWideChar`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `mfnetcore!sub_18007370C`, `urlmon!CVersionManagerServer::_DownloadVersionList`, `wininet!InternetTimeFromSystemTimeW`
-- **Signature:** `std::int32_t CBNT_WINAPI InternetTimeFromSystemTimeW(const void* pst, std::uint32_t dwRFC, wchar_t* time, std::uint32_t cbTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI InternetTimeFromSystemTimeW(const SYSTEMTIME* pst, std::uint32_t dwRFC, wchar_t* time, std::uint32_t cbTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24384,7 +24384,7 @@ Formats a date and time according to the HTTP version 1.0 specification.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 wchar_t timeBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeInternetTimeFromSystemTimeW(nullptr, 0U, timeBuf, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeInternetTimeFromSystemTimeW(const SYSTEMTIME* pst, std::uint32_t dwRFC, wchar_t* time, std::uint32_t cbTime);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -25268,7 +25268,7 @@ Determines whether the specified timer object is currently set. (Forwarded direc
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpIsTimerSet`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpIsTimerSet`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI IsThreadpoolTimerSet(void* objectPointer)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI IsThreadpoolTimerSet(PTP_TIMER objectPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -25277,7 +25277,7 @@ Determines whether the specified timer object is currently set. (Forwarded direc
 - **Returns:** The return value is TRUE if the timer is set; otherwise, the return value is FALSE.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeIsThreadpoolTimerSet(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeIsThreadpoolTimerSet(PTP_TIMER objectPointer);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -25469,7 +25469,7 @@ Determines if the NLS version is valid for a given NLS function. In `kernelbase.
 - **Direct Callees:** `kernelbase!GetNamedLocaleHashNode`, `kernelbase!GetSortNode`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtQueryVirtualMemory`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `kernel32!IsValidNLSVersionStub`
-- **Signature:** `std::uint32_t CBNT_WINAPI IsValidNLSVersion(std::uint32_t function, const wchar_t* localeName, void* versionInformation)`
+- **Signature:** `std::uint32_t CBNT_WINAPI IsValidNLSVersion(std::uint32_t function, const wchar_t* localeName, NLSVERSIONINFOEX* versionInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -25480,7 +25480,7 @@ Determines if the NLS version is valid for a given NLS function. In `kernelbase.
 - **Returns:** Returns a nonzero value if the NLS version is valid, or zero if the version is invalid.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeIsValidNLSVersion(0U, L"", nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeIsValidNLSVersion(std::uint32_t function, const wchar_t* localeName, NLSVERSIONINFOEX* versionInformation);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -26549,7 +26549,7 @@ Specifies the critical section that the thread pool will release when the curren
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpCallbackLeaveCriticalSectionOnCompletion`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpCallbackLeaveCriticalSectionOnCompletion`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI LeaveCriticalSectionWhenCallbackReturns(std::uintptr_t instance, CRITICAL_SECTION* pcs)`
+- **Signature:** `void CBNT_WINAPI LeaveCriticalSectionWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, CRITICAL_SECTION* pcs)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -26559,7 +26559,7 @@ Specifies the critical section that the thread pool will release when the curren
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeLeaveCriticalSectionWhenCallbackReturns(0ULL, nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeLeaveCriticalSectionWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, CRITICAL_SECTION* pcs); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!LoadAppInitDlls`
@@ -29788,7 +29788,7 @@ Converts a path string into a canonical form. This function differs from PathCch
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x20`, `dwFlags & 0x11`, `dwFlags & 0x10`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `kernelbase!LocalAlloc`, `kernelbase!PathCchCanonicalizeEx`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI PathAllocCanonicalize(const wchar_t* pszPathIn, std::uint32_t dwFlags, void* ppszPathOut)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathAllocCanonicalize(const wchar_t* pszPathIn, std::uint32_t dwFlags, wchar_t** ppszPathOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -29799,7 +29799,7 @@ Converts a path string into a canonical form. This function differs from PathCch
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokePathAllocCanonicalize(L"", 0U, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokePathAllocCanonicalize(const wchar_t* pszPathIn, std::uint32_t dwFlags, wchar_t** ppszPathOut);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -29813,7 +29813,7 @@ Concatenates two path fragments into a single path. This function also canonical
 - **Direct Callees:** `kernelbase!GetModuleHandleW`, `kernelbase!GetProcAddress`, `kernelbase!LocalAlloc`, `kernelbase!PathCchCombineEx`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (205 across corpus):** `activationmanager!LaunchDebugger`, `aepic!File::SearchForPeFiles`, `appresolver!sub_180004B40`, `appresolver!sub_1800514A4`, `appxdeploymentextensions.desktop!sub_18014A0D4`, `appxdeploymentextensions.desktop!sub_18014B678`
-- **Signature:** `std::int32_t CBNT_WINAPI PathAllocCombine(const wchar_t* pszPathIn, const wchar_t* pszMore, std::uint32_t dwFlags, void* ppszPathOut)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathAllocCombine(const wchar_t* pszPathIn, const wchar_t* pszMore, std::uint32_t dwFlags, wchar_t** ppszPathOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -29825,7 +29825,7 @@ Concatenates two path fragments into a single path. This function also canonical
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_MOD_NOT_FOUND`, `ERROR_DLL_INIT_FAILED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokePathAllocCombine(L"", L"", 0U, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokePathAllocCombine(const wchar_t* pszPathIn, const wchar_t* pszMore, std::uint32_t dwFlags, wchar_t** ppszPathOut);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -29960,7 +29960,7 @@ Adds a backslash to the end of a string to create the correct syntax for a path.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (7 across corpus):** `profsvc!_ChangeOwnerRecursively`, `shcore!_CreateDirectoryHelper`, `userenv!_Delnode_Recurse`, `windows.cloudstore!Windows::Internal::Storage::Cloud::Core::DefaultLoca`, `windows.storage!CNetFolder::ParseDisplayName`, `windows.storage!PathMakeUniqueNameEx`
-- **Signature:** `std::int32_t CBNT_WINAPI PathCchAddBackslashEx(wchar_t* pszPath, std::size_t cchPath, void* ppszEnd, std::size_t* pcchRemaining)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathCchAddBackslashEx(wchar_t* pszPath, std::size_t cchPath, wchar_t** ppszEnd, std::size_t* pcchRemaining)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -29974,7 +29974,7 @@ Adds a backslash to the end of a string to create the correct syntax for a path.
 ```cpp
 wchar_t pszPathBuf[64]{};
 std::size_t pcchRemainingVal{};
-const auto res = CbNt::Layers::KernelBase::InvokePathCchAddBackslashEx(pszPathBuf, 0ULL, nullptr, &pcchRemainingVal);
+const auto res = CbNt::Layers::KernelBase::InvokePathCchAddBackslashEx(wchar_t* pszPath, std::size_t cchPath, wchar_t** ppszEnd, std::size_t* pcchRemaining);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -30169,7 +30169,7 @@ Searches a path to find its file name extension, such as ".exe" or ".ini". This 
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (43 across corpus):** `appresolver!sub_180048768`, `appxsip!sub_180027628`, `appxsip!sub_18002785C`, `appxsip!sub_180027A74`, `appxsip!sub_180027CA8`, `appxsip!sub_180027ECC`
-- **Signature:** `std::int32_t CBNT_WINAPI PathCchFindExtension(const wchar_t* pszPath, std::size_t cchPath, void* ppszExt)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathCchFindExtension(const wchar_t* pszPath, std::size_t cchPath, const wchar_t** ppszExt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30180,7 +30180,7 @@ Searches a path to find its file name extension, such as ".exe" or ".ini". This 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokePathCchFindExtension(L"", 0ULL, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokePathCchFindExtension(const wchar_t* pszPath, std::size_t cchPath, const wchar_t** ppszExt);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -30238,7 +30238,7 @@ Removes the trailing backslash from the end of a path string. This function diff
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PathCchIsRoot`
-- **Signature:** `std::int32_t CBNT_WINAPI PathCchRemoveBackslashEx(wchar_t* pszPath, std::size_t cchPath, void* ppszEnd, std::size_t* pcchRemaining)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathCchRemoveBackslashEx(wchar_t* pszPath, std::size_t cchPath, wchar_t** ppszEnd, std::size_t* pcchRemaining)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30252,7 +30252,7 @@ Removes the trailing backslash from the end of a path string. This function diff
 ```cpp
 wchar_t pszPathBuf[64]{};
 std::size_t pcchRemainingVal{};
-const auto res = CbNt::Layers::KernelBase::InvokePathCchRemoveBackslashEx(pszPathBuf, 0ULL, nullptr, &pcchRemainingVal);
+const auto res = CbNt::Layers::KernelBase::InvokePathCchRemoveBackslashEx(wchar_t* pszPath, std::size_t cchPath, wchar_t** ppszEnd, std::size_t* pcchRemaining);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -30338,7 +30338,7 @@ Retrieves a pointer to the first character in a path following the drive letter 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!IsBackslash`, `kernelbase!PathIsVolumeGUIDWorker`, `ntdll!wcsncmp`, `ntdll!iswalpha`, `ntdll!wcschr`, `kernelbase!StringIsGUIDWorker`
 - **Callers (63 across corpus):** `appxdeploymentclient!Common::Deployment::RecursiveCreateDirectory`, `appxdeploymentextensions.desktop!sub_1800560F8`, `appxdeploymentextensions.desktop!sub_180059524`, `appxdeploymentextensions.onecore!Common::Deployment::RecursiveCreateDirectory`, `appxdeploymentextensions.onecore!CreateDirectoryTree`, `appxdeploymentserver!sub_1800ED4C8`
-- **Signature:** `std::int32_t CBNT_WINAPI PathCchSkipRoot(const wchar_t* pszPath, void* ppszRootEnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathCchSkipRoot(const wchar_t* pszPath, const wchar_t** ppszRootEnd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30348,7 +30348,7 @@ Retrieves a pointer to the first character in a path following the drive letter 
 - **Returns:** If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokePathCchSkipRoot(L"", nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokePathCchSkipRoot(const wchar_t* pszPath, const wchar_t** ppszRootEnd);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -30540,7 +30540,7 @@ Creates a path from a file URL. In `kernelbase.dll`, it accepts 3 parameter(s) (
 - **Direct Callees:** `kernelbase!SHPathCreateFromUrl`, `kernelbase!LocalFree`, `kernelbase!StrDupW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (4 across corpus):** `ieframe!IEParseDisplayNameWithBCW`, `shell32!CShellUrl::_IsFilePidl`, `shlwapi!PathCreateFromUrlAllocStub`, `windows.storage.search!CBulkParser::BindToParent`
-- **Signature:** `std::int32_t CBNT_WINAPI PathCreateFromUrlAlloc(const wchar_t* pszIn, void* ppszOut, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathCreateFromUrlAlloc(const wchar_t* pszIn, wchar_t** ppszOut, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -30551,7 +30551,7 @@ Creates a path from a file URL. In `kernelbase.dll`, it accepts 3 parameter(s) (
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokePathCreateFromUrlAlloc(L"", nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokePathCreateFromUrlAlloc(const wchar_t* pszIn, wchar_t** ppszOut, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -32608,7 +32608,7 @@ Inspects console input a within the Win32 Base subsystem (ANSI narrow-character 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetConsoleInput`
 - **Callers (5 across corpus):** `kernel32!PeekConsoleInputA`, `msvcrt!_kbhit_nolock`, `ucrtbase!__dcrt_peek_console_input_a`, `ucrtbased!<lambda_560b05754d65e4eba1f4dc954e842d87>::operator(`, `ulib!KEYBOARD::IsKeyAvailable`
-- **Signature:** `std::int32_t CBNT_WINAPI PeekConsoleInputA(HANDLE hConsoleInput, void* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsRead)`
+- **Signature:** `std::int32_t CBNT_WINAPI PeekConsoleInputA(HANDLE hConsoleInput, INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsRead)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -32621,7 +32621,7 @@ Inspects console input a within the Win32 Base subsystem (ANSI narrow-character 
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t numberOfEventsReadVal{};
-const auto res = CbNt::Layers::KernelBase::InvokePeekConsoleInputA(nullptr, nullptr, 0U, &numberOfEventsReadVal);
+const auto res = CbNt::Layers::KernelBase::InvokePeekConsoleInputA(HANDLE hConsoleInput, INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsRead);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -32634,7 +32634,7 @@ Inspects console input w within the Win32 Base subsystem (UTF-16 wide-character 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!GetConsoleInput`
 - **Callers (3 across corpus):** `consolelogon!ConsoleUIManager::UIThreadHostThreadProc`, `kernel32!PeekConsoleInputW`, `wincredui!GetString`
-- **Signature:** `std::int32_t CBNT_WINAPI PeekConsoleInputW(HANDLE hConsoleInput, void* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsRead)`
+- **Signature:** `std::int32_t CBNT_WINAPI PeekConsoleInputW(HANDLE hConsoleInput, INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsRead)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -32647,7 +32647,7 @@ Inspects console input w within the Win32 Base subsystem (UTF-16 wide-character 
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t numberOfEventsReadVal{};
-const auto res = CbNt::Layers::KernelBase::InvokePeekConsoleInputW(nullptr, nullptr, 0U, &numberOfEventsReadVal);
+const auto res = CbNt::Layers::KernelBase::InvokePeekConsoleInputW(HANDLE hConsoleInput, INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsRead);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -33107,7 +33107,7 @@ Provides an efficient mechanism to bring into memory potentially discontiguous v
 - **Direct Callees:** `ntdll!NtSetInformationVirtualMemory`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtSetInformationVirtualMemory`
 - **Callers (12 across corpus):** `advancedemojids!sub_18001CAE4`, `appresolver!sub_1800525FC`, `audioses!CMemoryPrefetcher::Prefetch`, `chxdecoder!CFilePrefetcher::PrefetchFile`, `dui70!DirectUI::DUIXmlParser::_SetXMLFromResource`, `inputservice!FileMapping::OpenFile`
-- **Signature:** `std::int32_t CBNT_WINAPI PrefetchVirtualMemory(HANDLE hProcess, std::uintptr_t numberOfEntries, void* virtualAddresses, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI PrefetchVirtualMemory(HANDLE hProcess, std::uintptr_t numberOfEntries, WIN32_MEMORY_RANGE_ENTRY* virtualAddresses, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -33119,7 +33119,7 @@ Provides an efficient mechanism to bring into memory potentially discontiguous v
 - **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is 0 (zero). To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `ERROR_NO_SYSTEM_RESOURCES`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokePrefetchVirtualMemory(nullptr, 0ULL, nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokePrefetchVirtualMemory(HANDLE hProcess, std::uintptr_t numberOfEntries, WIN32_MEMORY_RANGE_ENTRY* virtualAddresses, std::uint32_t flags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -34604,7 +34604,7 @@ Retrieves the stack reserve and commit sizes for threads in the specified thread
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!TpQueryPoolStackInformation`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtQueryInformationWorkerFactory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI QueryThreadpoolStackInformation(void* ptpp, void* ptpsi)`
+- **Signature:** `std::int32_t CBNT_WINAPI QueryThreadpoolStackInformation(PTP_POOL ptpp, PTP_POOL_STACK_INFORMATION ptpsi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -34614,7 +34614,7 @@ Retrieves the stack reserve and commit sizes for threads in the specified thread
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_STACK_BUFFER_OVERRUN`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeQueryThreadpoolStackInformation(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeQueryThreadpoolStackInformation(PTP_POOL ptpp, PTP_POOL_STACK_INFORMATION ptpsi);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -35305,7 +35305,7 @@ Reads console output a within the Win32 Base subsystem (ANSI narrow-character va
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!ReadConsoleOutputInternal`
 - **Callers (2 across corpus):** `consolelogon!ConsoleUIView::MeasureContent`, `kernel32!ReadConsoleOutputA`
-- **Signature:** `std::int32_t CBNT_WINAPI ReadConsoleOutputA(HANDLE hConsoleOutput, const void* buffer, COORD dwBufferSize, COORD dwBufferCoord, void* readRegion)`
+- **Signature:** `std::int32_t CBNT_WINAPI ReadConsoleOutputA(HANDLE hConsoleOutput, CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* readRegion)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35318,7 +35318,7 @@ Reads console output a within the Win32 Base subsystem (ANSI narrow-character va
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeReadConsoleOutputA(nullptr, nullptr, COORD{}, COORD{}, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeReadConsoleOutputA(HANDLE hConsoleOutput, CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* readRegion);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -35414,7 +35414,7 @@ Reads console output w within the Win32 Base subsystem (UTF-16 wide-character va
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!ReadConsoleOutputInternal`
 - **Callers (2 across corpus):** `kernel32!ReadConsoleOutputW`, `srh!NativeHooks::HandleConsoleRegionUpdate`
-- **Signature:** `std::int32_t CBNT_WINAPI ReadConsoleOutputW(HANDLE hConsoleOutput, const void* buffer, COORD dwBufferSize, COORD dwBufferCoord, void* readRegion)`
+- **Signature:** `std::int32_t CBNT_WINAPI ReadConsoleOutputW(HANDLE hConsoleOutput, CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* readRegion)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -35427,7 +35427,7 @@ Reads console output w within the Win32 Base subsystem (UTF-16 wide-character va
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeReadConsoleOutputW(nullptr, nullptr, COORD{}, COORD{}, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeReadConsoleOutputW(HANDLE hConsoleOutput, CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* readRegion);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -36273,7 +36273,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 - **Direct Callees:** `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlAllocateHeap`, `kernelbase!BaseRegEnumKeyOld`, `ntdll!RtlUnicodeStringToAnsiString`, `ntdll!RtlFreeHeap`, `kernelbase!BaseRegCloseKeyInternal`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `kernelbase!RegCloseKey`, `kernelbase!FreeEnvironmentStringsW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (40 across corpus):** `advapi32!RegEnumKeyA`, `advapi32!RegEnumKeyExAStub`, `cdp!cdp::RegistryHelpers::EnumerateSubKeys`, `crypt32!CryptEnumOIDFunction`, `cryptsp!CryptEnumProviderTypesA`, `cryptsp!CryptEnumProvidersA`
-- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExA(HKEY hKey, std::uint32_t dwIndex, char* name, std::uint32_t* name2, std::uint32_t* reserved, char* buffer, std::uint32_t* outValue, void* lastWriteTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExA(HKEY hKey, std::uint32_t dwIndex, char* name, std::uint32_t* name2, std::uint32_t* reserved, char* buffer, std::uint32_t* outValue, FILETIME* lastWriteTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36294,7 +36294,7 @@ std::uint32_t name2Val{};
 std::uint32_t reservedVal{};
 char bufferBuf[64]{};
 std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeRegEnumKeyExA(nullptr, 0U, nameBuf, &name2Val, &reservedVal, bufferBuf, &outValueVal, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeRegEnumKeyExA(HKEY hKey, std::uint32_t dwIndex, char* name, std::uint32_t* name2, std::uint32_t* reserved, char* buffer, std::uint32_t* outValue, FILETIME* lastWriteTime);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -36309,7 +36309,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 - **Direct Callees:** `kernelbase!MapPredefinedHandleInternal`, `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!NtClose`, `kernelbase!EnumStateClear`, `ntdll!RtlFreeHeap`, `kernelbase!BaseRegEnumKeyOld`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (1,746 across corpus):** `aadauthhelper!NgcStatusStorage::Load`, `aadcloudap!NgcStatusStorage::Load`, `aadtb!RegistryKey::EnumKeys`, `accountsrt!sub_1800083C4`, `acgenral!NS_RedirectShortCut::GetRedirectedPath`, `acgenral!NS_CopyHKCUSettingsFromOtherUsers::CopyHKCUKeysIfNot`
-- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExW(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, void* lastWriteTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExW(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, FILETIME* lastWriteTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -36330,7 +36330,7 @@ std::uint32_t name2Val{};
 std::uint32_t reservedVal{};
 wchar_t wideBufferBuf[64]{};
 std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeRegEnumKeyExW(nullptr, 0U, nameBuf, &name2Val, &reservedVal, wideBufferBuf, &outValueVal, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeRegEnumKeyExW(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, FILETIME* lastWriteTime);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -37071,7 +37071,7 @@ Retrieves information about the specified registry key. In `kernelbase.dll`, it 
 - **Direct Callees:** `kernelbase!MapPredefinedHandleInternal`, `kernelbase!BaseRegQueryInfoKeyOldInternal`, `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!NtClose`, `kernelbase!EnumStateClear`, `ntdll!RtlFreeHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (1,583 across corpus):** `aadauthhelper!NgcStatusStorage::Load`, `aadcloudap!NgcStatusStorage::Load`, `aboutsettingshandlers!sub_1800A96E0`, `abovelockapphost!sub_18000C608`, `accountsrt!sub_180007344`, `acgenral!NS_RedirectShortCut::GetRedirectedPath`
-- **Signature:** `std::int32_t CBNT_WINAPI RegQueryInfoKeyW(HKEY hKey, wchar_t* wideBuffer, std::uint32_t* outValue, std::uint32_t* reserved, std::uint32_t* cSubKeys, std::uint32_t* maxSubKeyLen, std::uint32_t* maxClassLen, std::uint32_t* cValues, std::uint32_t* maxValueNameLen, std::uint32_t* maxValueLen, std::uint32_t* securityDescriptor, void* lastWriteTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegQueryInfoKeyW(HKEY hKey, wchar_t* wideBuffer, std::uint32_t* outValue, std::uint32_t* reserved, std::uint32_t* cSubKeys, std::uint32_t* maxSubKeyLen, std::uint32_t* maxClassLen, std::uint32_t* cValues, std::uint32_t* maxValueNameLen, std::uint32_t* maxValueLen, std::uint32_t* securityDescriptor, FILETIME* lastWriteTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37101,7 +37101,7 @@ std::uint32_t cValuesVal{};
 std::uint32_t maxValueNameLenVal{};
 std::uint32_t maxValueLenVal{};
 std::uint32_t securityDescriptorVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeRegQueryInfoKeyW(nullptr, wideBufferBuf, &outValueVal, &reservedVal, &cSubKeysVal, &maxSubKeyLenVal, &maxClassLenVal, &cValuesVal, &maxValueNameLenVal, &maxValueLenVal, &securityDescriptorVal, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeRegQueryInfoKeyW(HKEY hKey, wchar_t* wideBuffer, std::uint32_t* outValue, std::uint32_t* reserved, std::uint32_t* cSubKeys, std::uint32_t* maxSubKeyLen, std::uint32_t* maxClassLen, std::uint32_t* cValues, std::uint32_t* maxValueNameLen, std::uint32_t* maxValueLen, std::uint32_t* securityDescriptor, FILETIME* lastWriteTime);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -37743,7 +37743,7 @@ Specifies the mutex that the thread pool will release when the current callback 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpCallbackReleaseMutexOnCompletion`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpCallbackReleaseMutexOnCompletion`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI ReleaseMutexWhenCallbackReturns(std::uintptr_t instance, HANDLE mut)`
+- **Signature:** `void CBNT_WINAPI ReleaseMutexWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, HANDLE mut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37753,7 +37753,7 @@ Specifies the mutex that the thread pool will release when the current callback 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeReleaseMutexWhenCallbackReturns(0ULL, nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeReleaseMutexWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, HANDLE mut); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!ReleasePackagedDataForFile`
@@ -37787,7 +37787,7 @@ Releases pseudo console within the Win32 Base subsystem; delegates to `kernelbas
 - **Direct Callees:** `kernelbase!CloseHandle`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetEvent`, `NtTraceControl`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`
 - **Callers (1 across corpus):** `kernel32!ReleasePseudoConsole`
-- **Signature:** `std::int32_t CBNT_WINAPI ReleasePseudoConsole(void* hPC)`
+- **Signature:** `std::int32_t CBNT_WINAPI ReleasePseudoConsole(HPCON hPC)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37796,7 +37796,7 @@ Releases pseudo console within the Win32 Base subsystem; delegates to `kernelbas
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeReleasePseudoConsole(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeReleasePseudoConsole(HPCON hPC);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -37877,7 +37877,7 @@ Specifies the semaphore that the thread pool will release when the current callb
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpCallbackReleaseSemaphoreOnCompletion`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpCallbackReleaseSemaphoreOnCompletion`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI ReleaseSemaphoreWhenCallbackReturns(std::uintptr_t instance, HANDLE sem, std::uint32_t crel)`
+- **Signature:** `void CBNT_WINAPI ReleaseSemaphoreWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, HANDLE sem, std::uint32_t crel)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -37888,7 +37888,7 @@ Specifies the semaphore that the thread pool will release when the current callb
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeReleaseSemaphoreWhenCallbackReturns(0ULL, nullptr, 0U); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeReleaseSemaphoreWhenCallbackReturns(PTP_CALLBACK_INSTANCE instance, HANDLE sem, std::uint32_t crel); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!ReleaseStateLock`
@@ -38061,7 +38061,7 @@ Removes a directory that was added to the process DLL search path by using AddDl
 - **Direct Callees:** `ntdll!LdrRemoveDllDirectory`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`
 - **Callers (5 across corpus):** `netsetupshim!DriverInstallUninstall::InstallDriver`, `securityhealthcore!ShieldProvider::PathAdder::~PathAdder`, `windowsudk.shellcommon!wil::details::unique_storage<wil::details::resource_`, `winipcfile!Microsoft::InformationProtection::CProtectorFactory:`, `winipcfile!Microsoft::InformationProtection::`anonymous namespa`
-- **Signature:** `std::int32_t CBNT_WINAPI RemoveDllDirectory(void* cookie)`
+- **Signature:** `std::int32_t CBNT_WINAPI RemoveDllDirectory(DLL_DIRECTORY_COOKIE cookie)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -38070,7 +38070,7 @@ Removes a directory that was added to the process DLL search path by using AddDl
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_ALERTED`, `WAIT_TIMEOUT`, `ERROR_KERNEL_APC`, `ERROR_USER_APC`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeRemoveDllDirectory(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeRemoveDllDirectory(DLL_DIRECTORY_COOKIE cookie);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -38373,7 +38373,7 @@ Resizes pseudo console within the Win32 Base subsystem; delegates to `kernelbase
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!_ResizePseudoConsole`
 - **Callers (2 across corpus):** `isosessionserver!Windows::AI::IsolationSession::Internal::implementat`, `kernel32!ResizePseudoConsole`
-- **Signature:** `std::int32_t CBNT_WINAPI ResizePseudoConsole(void* hPC, COORD size)`
+- **Signature:** `std::int32_t CBNT_WINAPI ResizePseudoConsole(HPCON hPC, COORD size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -38383,7 +38383,7 @@ Resizes pseudo console within the Win32 Base subsystem; delegates to `kernelbase
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeResizePseudoConsole(nullptr, COORD{});
+const auto res = CbNt::Layers::KernelBase::InvokeResizePseudoConsole(HPCON hPC, COORD size);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -39496,7 +39496,7 @@ Executes Service Control Manager `roll console screen buffer a` operation in `ke
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!ScrollConsoleScreenBufferInternal`
 - **Callers (1 across corpus):** `kernel32!ScrollConsoleScreenBufferA`
-- **Signature:** `std::int32_t CBNT_WINAPI ScrollConsoleScreenBufferA(HANDLE hConsoleOutput, const void* scrollRectangle, const void* clipRectangle, COORD dwDestinationOrigin, const void* fill)`
+- **Signature:** `std::int32_t CBNT_WINAPI ScrollConsoleScreenBufferA(HANDLE hConsoleOutput, const SMALL_RECT* scrollRectangle, const SMALL_RECT* clipRectangle, COORD dwDestinationOrigin, const CHAR_INFO* fill)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -39509,7 +39509,7 @@ Executes Service Control Manager `roll console screen buffer a` operation in `ke
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeScrollConsoleScreenBufferA(nullptr, nullptr, nullptr, COORD{}, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeScrollConsoleScreenBufferA(HANDLE hConsoleOutput, const SMALL_RECT* scrollRectangle, const SMALL_RECT* clipRectangle, COORD dwDestinationOrigin, const CHAR_INFO* fill);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -39522,7 +39522,7 @@ Executes Service Control Manager `roll console screen buffer w` operation in `ke
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!ScrollConsoleScreenBufferInternal`
 - **Callers (2 across corpus):** `consolelogon!ConsoleUIView::ShiftVisuals`, `kernel32!ScrollConsoleScreenBufferW`
-- **Signature:** `std::int32_t CBNT_WINAPI ScrollConsoleScreenBufferW(HANDLE hConsoleOutput, const void* scrollRectangle, const void* clipRectangle, COORD dwDestinationOrigin, const void* fill)`
+- **Signature:** `std::int32_t CBNT_WINAPI ScrollConsoleScreenBufferW(HANDLE hConsoleOutput, const SMALL_RECT* scrollRectangle, const SMALL_RECT* clipRectangle, COORD dwDestinationOrigin, const CHAR_INFO* fill)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -39535,7 +39535,7 @@ Executes Service Control Manager `roll console screen buffer w` operation in `ke
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeScrollConsoleScreenBufferW(nullptr, nullptr, nullptr, COORD{}, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeScrollConsoleScreenBufferW(HANDLE hConsoleOutput, const SMALL_RECT* scrollRectangle, const SMALL_RECT* clipRectangle, COORD dwDestinationOrigin, const CHAR_INFO* fill);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -39549,7 +39549,7 @@ Searches for a specified file in a specified path. In `kernelbase.dll`, it accep
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlAllocateHeap`, `kernelbase!BaseSetLastNTError`, `kernelbase!SearchPathW`, `ntdll!RtlFreeHeap`, `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!RtlUnicodeToMultiByteN`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (11 across corpus):** `archiveint!__archive_create_child`, `edgehtml!LoadProcedure`, `kernel32!LoadModule`, `kernel32!OpenFile`, `kernel32!SearchPathAStub`, `kernelbase!PathSearchAndQualifyA`
-- **Signature:** `std::uint32_t CBNT_WINAPI SearchPathA(const char* path, const char* fileName, const char* extension, std::uint32_t nBufferLength, char* buffer, void* filePart)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SearchPathA(const char* path, const char* fileName, const char* extension, std::uint32_t nBufferLength, char* buffer, char** filePart)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -39564,7 +39564,7 @@ Searches for a specified file in a specified path. In `kernelbase.dll`, it accep
 - **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_FILE_NOT_FOUND`, `ERROR_INTERNAL_ERROR`, `ERROR_SXS_KEY_NOT_FOUND`, `ERROR_SHARING_VIOLATION`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
 char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeSearchPathA("", "", "", 0U, bufferBuf, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSearchPathA(const char* path, const char* fileName, const char* extension, std::uint32_t nBufferLength, char* buffer, char** filePart);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -39754,7 +39754,7 @@ Sets the current configuration of a communications device. In `kernelbase.dll`, 
 - **Direct Callees:** `kernelbase!CreateEventA`, `ntdll!NtDeviceIoControlFile`, `ntdll!NtWaitForSingleObject`, `kernelbase!CloseHandle`, `kernelbase!BaseSetLastNTError`, `kernelbase!SetCommState`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (1 across corpus):** `kernel32!SetCommConfig`
-- **Signature:** `std::int32_t CBNT_WINAPI SetCommConfig(HANDLE hCommDev, const void* cc, std::uint32_t dwSize)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetCommConfig(HANDLE hCommDev, const COMMCONFIG* cc, std::uint32_t dwSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -39765,7 +39765,7 @@ Sets the current configuration of a communications device. In `kernelbase.dll`, 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_ACCESS_DENIED`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_STACK_BUFFER_OVERRUN`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetCommConfig(nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeSetCommConfig(HANDLE hCommDev, const COMMCONFIG* cc, std::uint32_t dwSize);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -39805,7 +39805,7 @@ Configures a communications device according to the specifications in a device-c
 - **Direct Callees:** `kernelbase!GetCommState`, `kernelbase!CreateEventA`, `ntdll!NtDeviceIoControlFile`, `ntdll!NtWaitForSingleObject`, `kernelbase!CloseHandle`, `kernelbase!BaseSetLastNTError`, `kernelbase!SetCommState`, `kernelbase!EscapeCommFunction`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (7 across corpus):** `kernel32!SetCommState`, `kernelbase!SetCommConfig`, `kernelbase!SetCommState`, `rastapi!FillInUnimodemParams`, `rastapi!PortConnect`, `rastapi!SetCommSettings`
-- **Signature:** `std::int32_t CBNT_WINAPI SetCommState(HANDLE hFile, void* dcb)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetCommState(HANDLE hFile, DCB* dcb)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -39815,7 +39815,7 @@ Configures a communications device according to the specifications in a device-c
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_INVALID_NAME`, `ERROR_ACCESS_DENIED`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetCommState(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetCommState(HANDLE hFile, DCB* dcb);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -39830,7 +39830,7 @@ Sets the time-out parameters for all read and write operations on a specified co
 - **Direct Callees:** `kernelbase!CreateEventExA`, `ntdll!NtDeviceIoControlFile`, `ntdll!NtWaitForSingleObject`, `kernelbase!CloseHandle`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (3 across corpus):** `kernel32!SetCommTimeouts`, `rastapi!PortReceive`, `ulib!COMM_DEVICE::SetTimeOut`
-- **Signature:** `std::int32_t CBNT_WINAPI SetCommTimeouts(HANDLE hFile, const void* commTimeouts)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetCommTimeouts(HANDLE hFile, const COMMTIMEOUTS* commTimeouts)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -39840,7 +39840,7 @@ Sets the time-out parameters for all read and write operations on a specified co
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_IMPERSONATION_LEVEL`, `ERROR_ACCESS_DENIED`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `WAIT_TIMEOUT`, `ERROR_ALREADY_EXISTS`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_STACK_BUFFER_OVERRUN`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetCommTimeouts(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetCommTimeouts(HANDLE hFile, const COMMTIMEOUTS* commTimeouts);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40044,7 +40044,7 @@ Executes Security Reference Monitor `t console cursor info` operation in `kernel
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (5 across corpus):** `consolelogon!ConsoleUIView::InitializeFocus`, `consolelogon!ConsoleUIView::MoveFocusToNext`, `consolelogon!ConsoleUIView::MoveFocusToPrevious`, `consolelogon!ConsoleUIView::SetCursorPos`, `kernel32!SetConsoleCursorInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleCursorInfo(HANDLE hConsoleOutput, const void* consoleCursorInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleCursorInfo(HANDLE hConsoleOutput, const CONSOLE_CURSOR_INFO* consoleCursorInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40054,7 +40054,7 @@ Executes Security Reference Monitor `t console cursor info` operation in `kernel
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleCursorInfo(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleCursorInfo(HANDLE hConsoleOutput, const CONSOLE_CURSOR_INFO* consoleCursorInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40092,7 +40092,7 @@ Executes Security Reference Monitor `t console display mode` operation in `kerne
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!SetConsoleDisplayMode`
-- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleDisplayMode(HANDLE hConsoleOutput, std::uint32_t dwFlags, const void* newScreenBufferDimensions)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleDisplayMode(HANDLE hConsoleOutput, std::uint32_t dwFlags, COORD* newScreenBufferDimensions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40103,7 +40103,7 @@ Executes Security Reference Monitor `t console display mode` operation in `kerne
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleDisplayMode(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleDisplayMode(HANDLE hConsoleOutput, std::uint32_t dwFlags, COORD* newScreenBufferDimensions);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40117,7 +40117,7 @@ Executes Security Reference Monitor `t console history info` operation in `kerne
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!SetConsoleHistoryInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleHistoryInfo(const void* consoleHistoryInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleHistoryInfo(const CONSOLE_HISTORY_INFO* consoleHistoryInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40126,7 +40126,7 @@ Executes Security Reference Monitor `t console history info` operation in `kerne
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleHistoryInfo(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleHistoryInfo(const CONSOLE_HISTORY_INFO* consoleHistoryInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40281,7 +40281,7 @@ Executes Security Reference Monitor `t console screen buffer info ex` operation 
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!ConsoleCallServer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!SetConsoleScreenBufferInfoEx`
-- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleScreenBufferInfoEx(HANDLE hConsoleOutput, const void* consoleScreenBufferInfoEx)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleScreenBufferInfoEx(HANDLE hConsoleOutput, const CONSOLE_SCREEN_BUFFER_INFOEX* consoleScreenBufferInfoEx)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40291,7 +40291,7 @@ Executes Security Reference Monitor `t console screen buffer info ex` operation 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleScreenBufferInfoEx(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleScreenBufferInfoEx(HANDLE hConsoleOutput, const CONSOLE_SCREEN_BUFFER_INFOEX* consoleScreenBufferInfoEx);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40399,7 +40399,7 @@ Executes Security Reference Monitor `t console window info` operation in `kernel
 - **Direct Callees:** `ntdll!memset`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `kernel32!SetConsoleWindowInfo`, `rtutils!TraceShiftConsoleWindow`, `ulib!SCREEN::ChangeScreenSize`
-- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleWindowInfo(HANDLE hConsoleOutput, std::int32_t bAbsolute, const void* consoleWindow)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetConsoleWindowInfo(HANDLE hConsoleOutput, std::int32_t bAbsolute, const SMALL_RECT* consoleWindow)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40410,7 +40410,7 @@ Executes Security Reference Monitor `t console window info` operation in `kernel
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleWindowInfo(nullptr, 0, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetConsoleWindowInfo(HANDLE hConsoleOutput, std::int32_t bAbsolute, const SMALL_RECT* consoleWindow);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40446,7 +40446,7 @@ Executes Security Reference Monitor `t current console font ex` operation in `ke
 - **Direct Callees:** `ntdll!memset`, `kernelbase!RtlStringCchCopyW`, `kernelbase!ConsoleCallServer`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `kernel32!SetCurrentConsoleFontEx`
-- **Signature:** `std::int32_t CBNT_WINAPI SetCurrentConsoleFontEx(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, const void* consoleCurrentFontEx)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetCurrentConsoleFontEx(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, const CONSOLE_FONT_INFOEX* consoleCurrentFontEx)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40457,7 +40457,7 @@ Executes Security Reference Monitor `t current console font ex` operation in `ke
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetCurrentConsoleFontEx(nullptr, 0, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetCurrentConsoleFontEx(HANDLE hConsoleOutput, std::int32_t bMaximumWindow, const CONSOLE_FONT_INFOEX* consoleCurrentFontEx);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40539,7 +40539,7 @@ Sets the current time zone and dynamic daylight saving time settings. These sett
 - **Direct Callees:** `ntdll!memset`, `kernelbase!DTZItoRTL_DTZI`, `kernelbase!RtlSetClientDynamicTimeZoneInformation`, `ntdll!NtSetSystemInformation`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlPublishWnfStateData`
 - **Syscall Reach:** `NtSetSystemInformation`, `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (6 across corpus):** `kernel32!SetDynamicTimeZoneInformationStub`, `policymanagerprecheck!sub_18003FA44`, `rdxtaskfactory!RetailDemoUserAgent::SetDesiredTimeZone`, `shsetup!ProcessTimeZone`, `tzautoupdate!SystemTimezoneSetter`, `windows.system.systemmanagement!Windows::System::TimeZoneSettingsImpl::ChangeTimeZon`
-- **Signature:** `std::int32_t CBNT_WINAPI SetDynamicTimeZoneInformation(const void* timeZoneInformation)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetDynamicTimeZoneInformation(const DYNAMIC_TIME_ZONE_INFORMATION* timeZoneInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40548,7 +40548,7 @@ Sets the current time zone and dynamic daylight saving time settings. These sett
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_NOT_OWNER`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetDynamicTimeZoneInformation(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetDynamicTimeZoneInformation(const DYNAMIC_TIME_ZONE_INFORMATION* timeZoneInformation);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -40703,7 +40703,7 @@ Specifies the event that the thread pool will set when the current callback comp
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpCallbackSetEventOnCompletion`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpCallbackSetEventOnCompletion`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI SetEventWhenCallbackReturns(void* tpCallbackInstance, HANDLE evt)`
+- **Signature:** `void CBNT_WINAPI SetEventWhenCallbackReturns(PTP_CALLBACK_INSTANCE tpCallbackInstance, HANDLE evt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -40713,7 +40713,7 @@ Specifies the event that the thread pool will set when the current callback comp
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeSetEventWhenCallbackReturns(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeSetEventWhenCallbackReturns(PTP_CALLBACK_INSTANCE tpCallbackInstance, HANDLE evt); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!SetExtensionProperty`
@@ -41751,7 +41751,7 @@ Provides Control Flow Guard (CFG) with a list of valid indirect call targets and
 - **Direct Callees:** `ntdll!NtSetInformationVirtualMemory`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtSetInformationVirtualMemory`
 - **Callers (7 across corpus):** `chakra!ThreadContextInfo::SetValidCallTargetInternal<0>`, `d3d10warp!JITServerContext::Build`, `d3d10warp!WarpPlatform::ProtectCodePages`, `user32!DispatchHookA`, `user32!DispatchHookW`, `user32!fnHkINLPCWPRETSTRUCTW`
-- **Signature:** `std::int32_t CBNT_WINAPI SetProcessValidCallTargets(HANDLE hProcess, void* virtualAddress, std::size_t regionSize, std::uint32_t numberOfOffsets, const void* offsetInformation)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetProcessValidCallTargets(HANDLE hProcess, void* virtualAddress, std::size_t regionSize, std::uint32_t numberOfOffsets, CFG_CALL_TARGET_INFO* offsetInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -41764,7 +41764,7 @@ Provides Control Flow Guard (CFG) with a list of valid indirect call targets and
 - **Returns:** TRUE if the operation was successful; otherwise, FALSE . To retrieve error values for this function, call GetLastError.
 - **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `ERROR_NO_SYSTEM_RESOURCES`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetProcessValidCallTargets(nullptr, nullptr, 0ULL, 0U, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetProcessValidCallTargets(HANDLE hProcess, void* virtualAddress, std::size_t regionSize, std::uint32_t numberOfOffsets, CFG_CALL_TARGET_INFO* offsetInformation);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -41776,7 +41776,7 @@ Executes Security Reference Monitor `t process valid call targets for mapped vie
 
 - **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!BaseSetLastNTError`, `kernelbase!SetProcessValidCallTargetsSection`
-- **Signature:** `std::int32_t CBNT_WINAPI SetProcessValidCallTargetsForMappedView(HANDLE process, void* virtualAddress, std::size_t regionSize, std::uint32_t numberOfOffsets, const void* offsetInformation, HANDLE section, std::uint64_t expectedFileOffset)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetProcessValidCallTargetsForMappedView(HANDLE process, void* virtualAddress, std::size_t regionSize, std::uint32_t numberOfOffsets, CFG_CALL_TARGET_INFO* offsetInformation, HANDLE section, std::uint64_t expectedFileOffset)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -41791,7 +41791,7 @@ Executes Security Reference Monitor `t process valid call targets for mapped vie
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetProcessValidCallTargetsForMappedView(nullptr, nullptr, 0ULL, 0U, nullptr, nullptr, 0ULL);
+const auto res = CbNt::Layers::KernelBase::InvokeSetProcessValidCallTargetsForMappedView(HANDLE process, void* virtualAddress, std::size_t regionSize, std::uint32_t numberOfOffsets, CFG_CALL_TARGET_INFO* offsetInformation, HANDLE section, std::uint64_t expectedFileOffset);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -42339,7 +42339,7 @@ Sets the processor group affinity for the specified thread. In `kernelbase.dll`,
 - **Direct Callees:** `ntdll!NtQueryInformationThread`, `ntdll!NtSetInformationThread`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtQueryInformationThread`, `NtSetInformationThread`
 - **Callers (4 across corpus):** `iphlpsvc!TeredoRioCreateWorkerThreads`, `kernel32!SetThreadGroupAffinityStub`, `kernelbase!AllocateUserPhysicalPagesNuma`, `onnxruntime!onnxruntime::WindowsThread::ThreadMain`
-- **Signature:** `std::int32_t CBNT_WINAPI SetThreadGroupAffinity(HANDLE hThread, const void* groupAffinity, GROUP_AFFINITY* previousGroupAffinity)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetThreadGroupAffinity(HANDLE hThread, const GROUP_AFFINITY* groupAffinity, GROUP_AFFINITY* previousGroupAffinity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42350,7 +42350,7 @@ Sets the processor group affinity for the specified thread. In `kernelbase.dll`,
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use GetLastError .
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_BAD_TOKEN_TYPE`, `ERROR_CALL_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetThreadGroupAffinity(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetThreadGroupAffinity(HANDLE hThread, const GROUP_AFFINITY* groupAffinity, GROUP_AFFINITY* previousGroupAffinity);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -42685,7 +42685,7 @@ Sets the stack reserve and commit sizes for new threads in the specified thread 
 - **Direct Callees:** `ntdll!TpSetPoolStackInformation`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtSetInformationWorkerFactory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`, `NtTraceEvent`
 - **Callers (14 across corpus):** `dusmsvc!WcmCommon::details::TPEnvironment::SetExceptionSafeS`, `mbaeapi!WcmCommon::ThreadPoolWorkQueue::ThreadPoolWorkQueue`, `ncsi!WcmCommon::details::TPEnvironment::SetExceptionSafeS`, `nduprov!sub_180027DE8`, `netprofmsvc!WcmCommon::details::TPEnvironment::SetExceptionSafeS`, `networkmobilesettings!WcmCommon::details::TPEnvironment::TPEnvironment`
-- **Signature:** `std::int32_t CBNT_WINAPI SetThreadpoolStackInformation(void* ptpp, void* ptpsi)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetThreadpoolStackInformation(PTP_POOL ptpp, PTP_POOL_STACK_INFORMATION ptpsi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42695,7 +42695,7 @@ Sets the stack reserve and commit sizes for new threads in the specified thread 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ABANDONED`, `STATUS_TOO_MANY_THREADS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_INFO_CLASS`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolStackInformation(nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolStackInformation(PTP_POOL ptpp, PTP_POOL_STACK_INFORMATION ptpsi);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -42708,7 +42708,7 @@ Sets the maximum number of threads that the specified thread pool can allocate t
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpSetPoolMaxThreads`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `MaxThreads & 0x80000000`.
 - **Direct Callees:** `ntdll!TpSetPoolMaxThreads`
 - **Syscall Reach:** `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
-- **Signature:** `void CBNT_WINAPI SetThreadpoolThreadMaximum(void* objectPointer, void* workerFactoryInformation)`
+- **Signature:** `void CBNT_WINAPI SetThreadpoolThreadMaximum(PTP_POOL objectPointer, void* workerFactoryInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42718,7 +42718,7 @@ Sets the maximum number of threads that the specified thread pool can allocate t
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ABANDONED`, `STATUS_TOO_MANY_THREADS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_INFO_CLASS`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolThreadMaximum(nullptr, nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolThreadMaximum(PTP_POOL objectPointer, void* workerFactoryInformation); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!SetThreadpoolThreadMinimum`
@@ -42731,7 +42731,7 @@ Sets the minimum number of threads that the specified thread pool must make avai
 - **Direct Callees:** `ntdll!TpSetPoolMinThreads`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (81 across corpus):** `appinfo!sub_1800235B0`, `appxdeploymentserver!sub_18019F178`, `audioeng!AsyncFileWriter::_InitializeThreadpool`, `audioses!CSerialWorkQueue::Initialize`, `audiosrv!CSerialWorkQueue::Initialize`, `audiosrv!CWorkFifo::InitializeTheadpool`
-- **Signature:** `std::int32_t CBNT_WINAPI SetThreadpoolThreadMinimum(void* ptpp, std::uint32_t cthrdMic)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetThreadpoolThreadMinimum(PTP_POOL ptpp, std::uint32_t cthrdMic)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42741,7 +42741,7 @@ Sets the minimum number of threads that the specified thread pool must make avai
 - **Returns:** If the function succeeds, it returns TRUE. If the function fails, it returns FALSE. To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_ABANDONED`, `STATUS_TOO_MANY_THREADS`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_INFO_CLASS`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolThreadMinimum(nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolThreadMinimum(PTP_POOL ptpp, std::uint32_t cthrdMic);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -42754,7 +42754,7 @@ Sets the timer object, replacing the previous timer, if any. A worker thread cal
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpSetTimer`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!TpSetTimer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtQueryPerformanceCounter`, `NtSetInformationWorkerFactory`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`
-- **Signature:** `void CBNT_WINAPI SetThreadpoolTimer(void* tpTimer, FILETIME* largeInteger, std::uint32_t unsignedlong, std::uint32_t unsignedlong2)`
+- **Signature:** `void CBNT_WINAPI SetThreadpoolTimer(PTP_TIMER tpTimer, FILETIME* largeInteger, std::uint32_t unsignedlong, std::uint32_t unsignedlong2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42766,7 +42766,7 @@ Sets the timer object, replacing the previous timer, if any. A worker thread cal
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolTimer(nullptr, nullptr, 0U, 0U); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolTimer(PTP_TIMER tpTimer, FILETIME* largeInteger, std::uint32_t unsignedlong, std::uint32_t unsignedlong2); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!SetThreadpoolTimerEx`
@@ -42803,7 +42803,7 @@ Sets the wait object, replacing the previous wait object, if any. A worker threa
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpSetWait`; Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!TpSetWait`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtClose`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
-- **Signature:** `void CBNT_WINAPI SetThreadpoolWait(void* apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer)`
+- **Signature:** `void CBNT_WINAPI SetThreadpoolWait(PTP_WAIT apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42814,7 +42814,7 @@ Sets the wait object, replacing the previous wait object, if any. A worker threa
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolWait(nullptr, nullptr, nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolWait(PTP_WAIT apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!SetThreadpoolWaitEx`
@@ -42826,7 +42826,7 @@ Sets the wait object, replacing the previous wait object, if any. A worker threa
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpSetWaitEx`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Handles asynchronous pending completion (`STATUS_PENDING`).
 - **Direct Callees:** `ntdll!TpSetWaitEx`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtCancelWaitCompletionPacket`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI SetThreadpoolWaitEx(void* apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer, HANDLE targetObjectHandle2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetThreadpoolWaitEx(PTP_WAIT apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer, HANDLE targetObjectHandle2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42838,7 +42838,7 @@ Sets the wait object, replacing the previous wait object, if any. A worker threa
 - **Returns:** Returns TRUE if the wait was previously set and was canceled. Otherwise returns FALSE. If the wait's previous state was "set", and the function returns FALSE, then a callback is in progress or about to commence. See the remarks for further discussion.
 - **Possible Error / Status Codes:** `STATUS_PENDING`, `STATUS_CANCELLED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`, `STATUS_INVALID_STATE_TRANSITION`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolWaitEx(nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetThreadpoolWaitEx(PTP_WAIT apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer, HANDLE targetObjectHandle2);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -42852,7 +42852,7 @@ Sets the current time zone settings. These settings control translations from Co
 - **Direct Callees:** `ntdll!memset`, `kernelbase!SetClientTimeZoneInformation`, `ntdll!NtSetSystemInformation`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlPublishWnfStateData`
 - **Syscall Reach:** `NtSetSystemInformation`, `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (1 across corpus):** `kernel32!SetTimeZoneInformationStub`
-- **Signature:** `std::int32_t CBNT_WINAPI SetTimeZoneInformation(const void* timeZoneInformation)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetTimeZoneInformation(const TIME_ZONE_INFORMATION* timeZoneInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -42861,7 +42861,7 @@ Sets the current time zone settings. These settings control translations from Co
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NOT_SUPPORTED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_FILE_NOT_FOUND`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_NOT_OWNER`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetTimeZoneInformation(nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeSetTimeZoneInformation(const TIME_ZONE_INFORMATION* timeZoneInformation);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -42999,7 +42999,7 @@ Activates the specified waitable timer and provides context information for the 
 - **Direct Callees:** `ntdll!NtSetTimerEx`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlFreeHeap`, `kernelbase!BasePrepareReasonContext`
 - **Syscall Reach:** `NtSetTimerEx`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (28 across corpus):** `combase!ApplicationSTACreateApartmentState`, `combase!BridgeSTACreateApartmentState`, `combase!WaitCoalesced`, `combase!CROIDTable::WorkerThreadLoop`, `comsvcs!PingThread`, `dab!DabUtilsSetWakeupTimer`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWaitableTimerEx(HANDLE hTimer, const LARGE_INTEGER* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, void* wakeContext, std::uint32_t tolerableDelay)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWaitableTimerEx(HANDLE hTimer, const LARGE_INTEGER* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, REASON_CONTEXT* wakeContext, std::uint32_t tolerableDelay)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -43014,7 +43014,7 @@ Activates the specified waitable timer and provides context information for the 
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_TIMER_RESUME_IGNORED`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetWaitableTimerEx(nullptr, nullptr, 0, nullptr, nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeSetWaitableTimerEx(HANDLE hTimer, const LARGE_INTEGER* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, REASON_CONTEXT* wakeContext, std::uint32_t tolerableDelay);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -43275,7 +43275,7 @@ Notifies the thread pool that I/O operations may possibly begin for the specifie
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpStartAsyncIoOperation`; Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Direct Callees:** `ntdll!TpStartAsyncIoOperation`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`, `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtTerminateProcess`, `NtQueryVirtualMemory`, `NtContinue`
-- **Signature:** `void CBNT_WINAPI StartThreadpoolIo(void* objectPointer)`
+- **Signature:** `void CBNT_WINAPI StartThreadpoolIo(PTP_IO objectPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -43284,7 +43284,7 @@ Notifies the thread pool that I/O operations may possibly begin for the specifie
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeStartThreadpoolIo(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeStartThreadpoolIo(PTP_IO objectPointer); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!StrCSpnA`
@@ -44763,7 +44763,7 @@ Posts a work object to the thread pool. A worker thread calls the work object's 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpPostWork`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpPostWork`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtQueryVirtualMemory`
-- **Signature:** `void CBNT_WINAPI SubmitThreadpoolWork(void* work)`
+- **Signature:** `void CBNT_WINAPI SubmitThreadpoolWork(PTP_WORK work)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -44772,7 +44772,7 @@ Posts a work object to the thread pool. A worker thread calls the work object's 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeSubmitThreadpoolWork(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeSubmitThreadpoolWork(PTP_WORK work); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!SubscribeEdpEnabledStateChange`
@@ -45677,7 +45677,7 @@ Requests that a thread pool worker thread call the specified callback function.
 - **Direct Callees:** `ntdll!TpSimpleTryPost`, `ntdll!RtlSetLastWin32ErrorAndNtStatusFromNtStatus`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtSetInformationWorkerFactory`, `NtShutdownWorkerFactory`, `NtTerminateProcess`, `NtTraceEvent`
 - **Callers (546 across corpus):** `aboutsettingshandlers!TrySubmitThreadpoolCallback`, `aboutsettingshandlers!sub_180042C44`, `aboutsettingshandlers!sub_180047474`, `aicomponentmgmt!`winrt::resume_background'::`2'::awaitable::await_su`, `aicomponentmgmt!TrySubmitThreadpoolCallback_0`, `apmon!`winrt::resume_background'::`2'::awaitable::await_su`
-- **Signature:** `std::int32_t CBNT_WINAPI TrySubmitThreadpoolCallback(void* pfns, void* pv, void* pcbe)`
+- **Signature:** `std::int32_t CBNT_WINAPI TrySubmitThreadpoolCallback(void* pfns, void* pv, PTP_CALLBACK_ENVIRON pcbe)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -45688,7 +45688,7 @@ Requests that a thread pool worker thread call the specified callback function.
 - **Returns:** If the function succeeds, it returns TRUE. If the function fails, it returns FALSE. To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeTrySubmitThreadpoolCallback(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeTrySubmitThreadpoolCallback(void* pfns, void* pv, PTP_CALLBACK_ENVIRON pcbe);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -46224,7 +46224,7 @@ Updates the specified attribute in a list of attributes for process and thread c
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFFE`, `Attribute & 0x40000`, `Attribute & 0x20000`, `pValue & 0xFFFFFFF8`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!Feature_CreateProcessSegmentHeapEnablement__private_IsEn`, `kernelbase!Feature_DecoupleAppContainerAndIntegrityLevel__private_I`, `kernelbase!Feature_OutsideInProtection__private_IsEnabledDeviceUsag`, `kernelbase!Feature_DesktopAppOptionalIdentityForSparsePackages__pri`, `kernelbase!BaseSetLastNTError`
 - **Callers (64 across corpus):** `accessibilitycpl!StartList::CreateBreakawayATProcess`, `appinfo!sub_1800331A0`, `appinfo!sub_180035FF0`, `appxdeploymentserver!sub_18030BAD4`, `authbroker!_CreateAuthHostProcess`, `container!container::LaunchApplicationContainer`
-- **Signature:** `std::int32_t CBNT_WINAPI UpdateProcThreadAttribute(void* attributeList, std::uint32_t dwFlags, std::uintptr_t attribute, void* value, std::size_t cbSize, void* previousValue, std::size_t* returnSize)`
+- **Signature:** `std::int32_t CBNT_WINAPI UpdateProcThreadAttribute(LPPROC_THREAD_ATTRIBUTE_LIST attributeList, std::uint32_t dwFlags, std::uintptr_t attribute, void* value, std::size_t cbSize, void* previousValue, std::size_t* returnSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -46240,7 +46240,7 @@ Updates the specified attribute in a list of attributes for process and thread c
 - **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_LENGTH`, `ERROR_INVALID_PARAMETER`
 ```cpp
 std::size_t returnSizeVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeUpdateProcThreadAttribute(nullptr, 0U, 0ULL, nullptr, 0ULL, nullptr, &returnSizeVal);
+const auto res = CbNt::Layers::KernelBase::InvokeUpdateProcThreadAttribute(LPPROC_THREAD_ATTRIBUTE_LIST attributeList, std::uint32_t dwFlags, std::uintptr_t attribute, void* value, std::size_t cbSize, void* previousValue, std::size_t* returnSize);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -47809,7 +47809,7 @@ Retrieves information about a range of pages in the virtual address space of the
 - **Direct Callees:** `ntdll!NtQueryVirtualMemory`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtQueryVirtualMemory`
 - **Callers (304 across corpus):** `aadauthhelper!_resetstkoflw_static`, `aadcloudap!_resetstkoflw_static`, `aadtb!_resetstkoflw_static`, `aadwamextension!_resetstkoflw_static`, `actioncenter!DloadMakePermanentImageCommit`, `acwinrt!_resetstkoflw`
-- **Signature:** `std::size_t CBNT_WINAPI VirtualQuery(const void* address, void* buffer, std::size_t dwLength)`
+- **Signature:** `std::size_t CBNT_WINAPI VirtualQuery(const void* address, MEMORY_BASIC_INFORMATION* buffer, std::size_t dwLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -47820,7 +47820,7 @@ Retrieves information about a range of pages in the virtual address space of the
 - **Returns:** The return value is the actual number of bytes returned in the information buffer. If the function fails, the return value is zero. To get extended error information, call GetLastError. Possible error values include ERROR_INVALID_PARAMETER.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `ERROR_ACCESS_DENIED`, `ERROR_UNEXP_NET_ERR`, `ERROR_PARTITION_TERMINATING`, `ERROR_FILE_INVALID`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeVirtualQuery(nullptr, nullptr, 0ULL);
+const auto res = CbNt::Layers::KernelBase::InvokeVirtualQuery(const void* address, MEMORY_BASIC_INFORMATION* buffer, std::size_t dwLength);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -47971,7 +47971,7 @@ Waits for a debugging event to occur in a process being debugged. Important In t
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!WaitForDebugEventWorker`
 - **Callers (1 across corpus):** `kernel32!WaitForDebugEventStub`
-- **Signature:** `std::int32_t CBNT_WINAPI WaitForDebugEvent(void* debugEvent, std::uint32_t dwMilliseconds)`
+- **Signature:** `std::int32_t CBNT_WINAPI WaitForDebugEvent(DEBUG_EVENT* debugEvent, std::uint32_t dwMilliseconds)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -47981,7 +47981,7 @@ Waits for a debugging event to occur in a process being debugged. Important In t
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeWaitForDebugEvent(nullptr, 0U);
+const auto res = CbNt::Layers::KernelBase::InvokeWaitForDebugEvent(DEBUG_EVENT* debugEvent, std::uint32_t dwMilliseconds);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -48140,7 +48140,7 @@ Waits for outstanding I/O completion callbacks to complete and optionally cancel
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpWaitForIoCompletion`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpWaitForIoCompletion`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtQueryVirtualMemory`
-- **Signature:** `void CBNT_WINAPI WaitForThreadpoolIoCallbacks(void* objectPointer, std::uintptr_t wait)`
+- **Signature:** `void CBNT_WINAPI WaitForThreadpoolIoCallbacks(PTP_IO objectPointer, std::uintptr_t wait)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -48150,7 +48150,7 @@ Waits for outstanding I/O completion callbacks to complete and optionally cancel
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolIoCallbacks(nullptr, 0ULL); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolIoCallbacks(PTP_IO objectPointer, std::uintptr_t wait); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!WaitForThreadpoolTimerCallbacks`
@@ -48162,7 +48162,7 @@ Waits for outstanding timer callbacks to complete and optionally cancels pending
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpWaitForTimer`; Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Direct Callees:** `ntdll!TpWaitForTimer`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI WaitForThreadpoolTimerCallbacks(void* tpTimer, std::uint32_t unsignedlong)`
+- **Signature:** `void CBNT_WINAPI WaitForThreadpoolTimerCallbacks(PTP_TIMER tpTimer, std::uint32_t unsignedlong)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -48172,7 +48172,7 @@ Waits for outstanding timer callbacks to complete and optionally cancels pending
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolTimerCallbacks(nullptr, 0U); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolTimerCallbacks(PTP_TIMER tpTimer, std::uint32_t unsignedlong); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!WaitForThreadpoolWaitCallbacks`
@@ -48184,7 +48184,7 @@ Waits for outstanding wait callbacks to complete and optionally cancels pending 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpWaitForWait`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x10000`, `Flags & 0x20000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Direct Callees:** `ntdll!TpWaitForWait`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtCancelWaitCompletionPacket`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI WaitForThreadpoolWaitCallbacks(void* objectPointer, std::uintptr_t wait)`
+- **Signature:** `void CBNT_WINAPI WaitForThreadpoolWaitCallbacks(PTP_WAIT objectPointer, std::uintptr_t wait)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -48194,7 +48194,7 @@ Waits for outstanding wait callbacks to complete and optionally cancels pending 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolWaitCallbacks(nullptr, 0ULL); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolWaitCallbacks(PTP_WAIT objectPointer, std::uintptr_t wait); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!WaitForThreadpoolWorkCallbacks`
@@ -48206,7 +48206,7 @@ Waits for outstanding work callbacks to complete and optionally cancels pending 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!TpWaitForWork`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpWaitForWork`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`, `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtTerminateProcess`, `NtTraceEvent`, `NtQueryVirtualMemory`
-- **Signature:** `void CBNT_WINAPI WaitForThreadpoolWorkCallbacks(void* work, std::uint8_t cancelPendingCallbacks)`
+- **Signature:** `void CBNT_WINAPI WaitForThreadpoolWorkCallbacks(PTP_WORK work, std::uint8_t cancelPendingCallbacks)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -48216,7 +48216,7 @@ Waits for outstanding work callbacks to complete and optionally cancels pending 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `STATUS_RESOURCE_NOT_OWNED`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolWorkCallbacks(nullptr, 0U); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::KernelBase::InvokeWaitForThreadpoolWorkCallbacks(PTP_WORK work, std::uint8_t cancelPendingCallbacks); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `kernelbase!WaitForUserPolicyForegroundProcessingInternal`
@@ -49134,7 +49134,7 @@ Writes console input a within the Win32 Base subsystem (ANSI narrow-character va
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!WriteConsoleInputInternal`
 - **Callers (1 across corpus):** `kernel32!WriteConsoleInputA`
-- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleInputA(HANDLE hConsoleInput, const void* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsWritten)`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleInputA(HANDLE hConsoleInput, const INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsWritten)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -49147,7 +49147,7 @@ Writes console input a within the Win32 Base subsystem (ANSI narrow-character va
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t numberOfEventsWrittenVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleInputA(nullptr, nullptr, 0U, &numberOfEventsWrittenVal);
+const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleInputA(HANDLE hConsoleInput, const INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsWritten);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -49160,7 +49160,7 @@ Writes console input w within the Win32 Base subsystem (UTF-16 wide-character va
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!WriteConsoleInputInternal`
 - **Callers (1 across corpus):** `kernel32!WriteConsoleInputW`
-- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleInputW(HANDLE hConsoleInput, const void* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsWritten)`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleInputW(HANDLE hConsoleInput, const INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsWritten)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -49173,7 +49173,7 @@ Writes console input w within the Win32 Base subsystem (UTF-16 wide-character va
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t numberOfEventsWrittenVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleInputW(nullptr, nullptr, 0U, &numberOfEventsWrittenVal);
+const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleInputW(HANDLE hConsoleInput, const INPUT_RECORD* buffer, std::uint32_t nLength, std::uint32_t* numberOfEventsWritten);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -49186,7 +49186,7 @@ Writes console output a within the Win32 Base subsystem (ANSI narrow-character v
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!WriteConsoleOutputInternal`
 - **Callers (1 across corpus):** `kernel32!WriteConsoleOutputA`
-- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleOutputA(HANDLE hConsoleOutput, const void* buffer, COORD dwBufferSize, COORD dwBufferCoord, void* writeRegion)`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleOutputA(HANDLE hConsoleOutput, const CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* writeRegion)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -49199,7 +49199,7 @@ Writes console output a within the Win32 Base subsystem (ANSI narrow-character v
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleOutputA(nullptr, nullptr, COORD{}, COORD{}, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleOutputA(HANDLE hConsoleOutput, const CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* writeRegion);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -49293,7 +49293,7 @@ Writes console output w within the Win32 Base subsystem (UTF-16 wide-character v
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!WriteConsoleOutputInternal`
 - **Callers (1 across corpus):** `kernel32!WriteConsoleOutputW`
-- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleOutputW(HANDLE hConsoleOutput, const void* buffer, COORD dwBufferSize, COORD dwBufferCoord, void* writeRegion)`
+- **Signature:** `std::int32_t CBNT_WINAPI WriteConsoleOutputW(HANDLE hConsoleOutput, const CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* writeRegion)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -49306,7 +49306,7 @@ Writes console output w within the Win32 Base subsystem (UTF-16 wide-character v
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleOutputW(nullptr, nullptr, COORD{}, COORD{}, nullptr);
+const auto res = CbNt::Layers::KernelBase::InvokeWriteConsoleOutputW(HANDLE hConsoleOutput, const CHAR_INFO* buffer, COORD dwBufferSize, COORD dwBufferCoord, SMALL_RECT* writeRegion);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

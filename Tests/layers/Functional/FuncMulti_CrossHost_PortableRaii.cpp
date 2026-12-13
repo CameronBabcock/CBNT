@@ -275,6 +275,12 @@ public:
         return &m_ptr;
     }
 
+    [[nodiscard]] wchar_t** Put() noexcept
+    {
+        Reset();
+        return &m_ptr;
+    }
+
     [[nodiscard]] const wchar_t* Get() const noexcept { return m_ptr; }
 
 private:
@@ -3025,9 +3031,9 @@ TEST(FuncMulti_CrossHost_PortableRaii, Shell32AndShlwApiPortableRaii)
         ScopedCoTaskMemWstr params1;
         const auto rEval1 = Shell32::InvokeSHEvaluateSystemCommandTemplate(
             cmdTemplate.c_str(),
-            app1.PutVoid(),
-            cmd1.PutVoid(),
-            params1.PutVoid());
+            app1.Put(),
+            cmd1.Put(),
+            params1.Put());
         ExpectHrOk(rEval1, "SHEvaluateSystemCommandTemplate[cmd_exe]");
         EXPECT_NE(app1.Get(), nullptr);
         if (app1.Get() != nullptr)
@@ -3040,9 +3046,9 @@ TEST(FuncMulti_CrossHost_PortableRaii, Shell32AndShlwApiPortableRaii)
         ScopedCoTaskMemWstr params2;
         const auto rEval2 = Shell32::InvokeSHEvaluateSystemCommandTemplate(
             L"",
-            app2.PutVoid(),
-            cmd2.PutVoid(),
-            params2.PutVoid());
+            app2.Put(),
+            cmd2.Put(),
+            params2.Put());
         ExpectStatusZeroOrNeg(rEval2, "SHEvaluateSystemCommandTemplate[empty]");
     }
 

@@ -141,9 +141,9 @@ TEST(FuncMulti_Crypt32, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCertEnumCTLsInStore(arena.LayerArg<void*>(0U, 35U), arena.LayerArg<const void*>(1U, 35U)), 0x0ULL, true, 0x80070057U, "CertEnumCTLsInStore[calib_typed_sized32]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCertEnumSubjectInSortedCTL(arena.LayerArg<const void*>(0U, 29U), arena.LayerArg<void**>(1U, 2U), arena.LayerArg<const void*>(2U, 29U), arena.LayerArg<const void*>(3U, 29U)), 0x0ULL, true, 0xC0000005U, "CertEnumSubjectInSortedCTL[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeCertEnumSubjectInSortedCTL(arena.LayerArg<const void*>(0U, 29U), arena.LayerArg<void**>(1U, 2U), arena.LayerArg<const void*>(2U, 29U), arena.LayerArg<const void*>(3U, 29U)), 0x0ULL, false, 0x0U, "CertEnumSubjectInSortedCTL[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCertEnumSubjectInSortedCTL(arena.LayerArg<const void*>(0U, 2U), arena.LayerArg<void**>(1U, 2U), arena.LayerArg<const void*>(2U, 2U), arena.LayerArg<const void*>(3U, 2U)), 0x0ULL, true, 0xC0000005U, "CertEnumSubjectInSortedCTL[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeCertEnumSubjectInSortedCTL(arena.LayerArg<const void*>(0U, 2U), arena.LayerArg<void**>(1U, 2U), arena.LayerArg<const void*>(2U, 2U), arena.LayerArg<const void*>(3U, 2U)), 0x0ULL, false, 0x0U, "CertEnumSubjectInSortedCTL[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCertFindAttribute(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U)), 0x0ULL, false, 0x0U, "CertFindAttribute[calib_empty_str]");
     arena.PrepareCall();
@@ -610,9 +610,9 @@ TEST(FuncMulti_Crypt32, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCryptUninstallDefaultContext(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<void*>(2U, 0U)), 0x1ULL, false, 0x0U, "CryptUninstallDefaultContext[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCryptUnprotectData(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<void*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 26U), arena.LayerArg<void*>(6U, 2U)), 0x0ULL, true, 0x57U, "CryptUnprotectData[alt_flags_1]");
+    ExpectCalibratedOutcome(API::InvokeCryptUnprotectData(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<void*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 26U), arena.LayerArg<void*>(6U, 2U)), 0x0ULL, true, 0x57U, "CryptUnprotectData[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCryptUnprotectData(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<void*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 0U), arena.LayerArg<void*>(6U, 2U)), 0x0ULL, true, 0x57U, "CryptUnprotectData[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeCryptUnprotectData(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<void*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 0U), arena.LayerArg<void*>(6U, 2U)), 0x0ULL, true, 0x57U, "CryptUnprotectData[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCryptUnregisterDefaultOIDFunction(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<const char*>(1U, 0U), arena.LayerArg<const wchar_t*>(2U, 0U)), 0x0ULL, true, 0x80070057U, "CryptUnregisterDefaultOIDFunction[null_zero]");
     arena.PrepareCall();

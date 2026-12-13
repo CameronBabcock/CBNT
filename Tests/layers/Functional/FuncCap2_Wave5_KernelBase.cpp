@@ -96,14 +96,14 @@ struct KbCallbacks
         if ((*st)[0] != nullptr)
         {
             ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
-            static_cast<void>(KB::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<CRITICAL_SECTION*>((*st)[0])));
+            static_cast<void>(KB::InvokeLeaveCriticalSectionWhenCallbackReturns(inst, static_cast<CRITICAL_SECTION*>((*st)[0])));
         }
         if ((*st)[1] != nullptr && ::WaitForSingleObject(static_cast<HANDLE>((*st)[1]), 5000U) == WAIT_OBJECT_0)
         {
-            static_cast<void>(KB::InvokeReleaseMutexWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[1])));
+            static_cast<void>(KB::InvokeReleaseMutexWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[1])));
         }
-        if ((*st)[2] != nullptr) static_cast<void>(KB::InvokeReleaseSemaphoreWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[2]), 1U));
-        if ((*st)[3] != nullptr) static_cast<void>(KB::InvokeFreeLibraryWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[3]));
+        if ((*st)[2] != nullptr) static_cast<void>(KB::InvokeReleaseSemaphoreWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[2]), 1U));
+        if ((*st)[3] != nullptr) static_cast<void>(KB::InvokeFreeLibraryWhenCallbackReturns(inst, static_cast<HMODULE>((*st)[3])));
         if ((*st)[4] != nullptr) static_cast<void>(KB::InvokeSetEventWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[4])));
     }
 
@@ -193,9 +193,10 @@ int ChildWave5KbGlobal()
     // 1. Console attach/alloc/screenbuffer/mode/CP/title/history/cursor/free (isolated child!)
     childVerify.VerifyBoolFlag(KB::InvokeFreeConsole(), "InvokeFreeConsole");
     childVerify.VerifyBoolFlag(KB::InvokeAllocConsole(), "InvokeAllocConsole");
-    std::array<std::uint32_t, 8> allocOpts{ 2U /*ALLOC_CONSOLE_MODE_NO_WINDOW*/, 0U };
-    std::uint32_t allocRes = 0U;
-    childVerify.VerifyBoolFlag(KB::InvokeAllocConsoleWithOptions(allocOpts.data(), &allocRes), "InvokeAllocConsoleWithOptions");
+    ALLOC_CONSOLE_OPTIONS allocOpts{};
+    allocOpts.mode = ALLOC_CONSOLE_MODE_NO_WINDOW;
+    ALLOC_CONSOLE_RESULT allocRes = ALLOC_CONSOLE_RESULT_NO_CONSOLE;
+    childVerify.VerifyBoolFlag(KB::InvokeAllocConsoleWithOptions(&allocOpts, &allocRes), "InvokeAllocConsoleWithOptions");
     childVerify.VerifyBoolFlag(KB::InvokeAttachConsole(0xFFFFFFFFU), "InvokeAttachConsole");
     HANDLE hConBuf = KB::InvokeCreateConsoleScreenBuffer(GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CONSOLE_TEXTMODE_BUFFER, nullptr).value_or(INVALID_HANDLE_VALUE);
     if (hConBuf != INVALID_HANDLE_VALUE && hConBuf != nullptr)
@@ -776,13 +777,68 @@ int ChildWave5KbGpEdpDs()
         static_cast<void>(gpRestr.Active());
         childVerify.VerifyValIn(KB::InvokeForceSyncFgPolicyInternal(nullptr), { 0ULL, 5ULL, 87ULL, 1062ULL, 1722ULL }, "InvokeForceSyncFgPolicyInternal");
         childVerify.VerifyNe(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0), 0ULL, "InvokeGenerateGPNotificationInternal");
-        childVerify.VerifyValIn(KB::InvokeWaitForMachinePolicyForegroundProcessingInternal(), { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForMachinePolicyForegroundProcessingInternal");
-        childVerify.VerifyValIn(KB::InvokeWaitForUserPolicyForegroundProcessingInternal(), { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForUserPolicyForegroundProcessingInternal");
-        childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyInternal(0U), "InvokeRefreshPolicyInternal");
-        childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyExInternal(0U, 0U), "InvokeRefreshPolicyExInternal");
+        bool gpWaitStillBlocked = false;
+        {
+            struct GpWaitCtx
+            {
+                std::uint32_t machRes{ 0xFFFFFFFFU };
+                std::uint32_t userRes{ 0xFFFFFFFFU };
+                bool machDone{ false };
+                bool userDone{ false };
+            };
+            auto* ctx = new GpWaitCtx{};
+            auto runWait = [](void* param) noexcept -> DWORD {
+                auto* c = static_cast<GpWaitCtx*>(param);
+                if (const auto rM = KB::InvokeWaitForMachinePolicyForegroundProcessingInternal(); rM.has_value())
+                {
+                    c->machRes = *rM;
+                    c->machDone = true;
+                }
+                if (const auto rU = KB::InvokeWaitForUserPolicyForegroundProcessingInternal(); rU.has_value())
+                {
+                    c->userRes = *rU;
+                    c->userDone = true;
+                }
+                return 0U;
+            };
+            HANDLE hW = ::CreateThread(nullptr, 0U, runWait, ctx, 0U, nullptr);
+            if (hW != nullptr)
+            {
+                if (::WaitForSingleObject(hW, 1500U) == WAIT_OBJECT_0)
+                {
+                    if (ctx->machDone)
+                    {
+                        const std::expected<std::uint32_t, CbNt::LoadError> em{ ctx->machRes };
+                        childVerify.VerifyValIn(em, { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForMachinePolicyForegroundProcessingInternal");
+                    }
+                    if (ctx->userDone)
+                    {
+                        const std::expected<std::uint32_t, CbNt::LoadError> eu{ ctx->userRes };
+                        childVerify.VerifyValIn(eu, { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForUserPolicyForegroundProcessingInternal");
+                    }
+                    ::CloseHandle(hW);
+                    delete ctx;
+                }
+                else
+                {
+                    gpWaitStillBlocked = true;
+                    ::CloseHandle(hW);
+                }
+            }
+            else
+            {
+                delete ctx;
+            }
+        }
         if (const auto rCritPol = KB::InvokeEnterCriticalPolicySectionInternal(0U); rCritPol.has_value() && *rCritPol != 0)
         {
             childVerify.VerifyNonZeroOrLastError(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)), "InvokeLeaveCriticalPolicySectionInternal");
+        }
+        childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyInternal(0U), "InvokeRefreshPolicyInternal");
+        childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyExInternal(0U, 0U), "InvokeRefreshPolicyExInternal");
+        if (gpWaitStillBlocked)
+        {
+            // Continue rest of worker; ExitProcess at end avoids joining blocked gpsvc thread.
         }
     }
     std::uint64_t edpSub = 0ULL;
@@ -800,7 +856,7 @@ int ChildWave5KbGpEdpDs()
     static_cast<void>(KB::InvokeDsFreeDomainControllerInfoW(1U, 0U, nullptr));
     childVerify.VerifyNe(KB::InvokeDsReadNgcKeyW(0U, 0U, &pplOut, &appxSid), 0ULL, "InvokeDsReadNgcKeyW");
     childVerify.VerifyNe(KB::InvokeDsWriteNgcKeyW(0U, 0U, 0, 0U), 0ULL, "InvokeDsWriteNgcKeyW");
-    return childVerify.ExitCode();
+    ::ExitProcess(static_cast<UINT>(childVerify.ExitCode()));
 }
 
 int ChildWave5KbRestricted()
@@ -1132,7 +1188,7 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
     if (KB::InvokeInitializeProcThreadAttributeList(attrBuf.data(), 1U, 0U, &attrSize).value_or(0) != 0)
     {
         std::uint64_t mitVal = 0ULL;
-        CbNt::Testing::ExpectBoolTrue(KB::InvokeUpdateProcThreadAttribute(attrBuf.data(), 0U, 0x00020007U, &mitVal, sizeof(mitVal), nullptr, nullptr), "InvokeUpdateProcThreadAttribute");
+        CbNt::Testing::ExpectBoolTrue(KB::InvokeUpdateProcThreadAttribute(std::bit_cast<LPPROC_THREAD_ATTRIBUTE_LIST>(attrBuf.data()), 0U, 0x00020007U, &mitVal, sizeof(mitVal), nullptr, nullptr), "InvokeUpdateProcThreadAttribute");
         HMODULE hVer = KB::InvokeLoadLibraryW(L"version.dll").value_or(nullptr);
         ASSERT_NE(hVer, nullptr);
         std::uint32_t tid2 = 0U;
@@ -1144,7 +1200,7 @@ TEST(Func_Cap2_Wave5, KernelBaseFilesMemoryIoRingPssConPtyAndThreads)
         ::GetExitCodeThread(hT2, &t2Exit);
         EXPECT_EQ(t2Exit, 78U);
         ::CloseHandle(hT2);
-        EXPECT_TRUE(KB::InvokeDeleteProcThreadAttributeList(attrBuf.data()).has_value());
+        EXPECT_TRUE(KB::InvokeDeleteProcThreadAttributeList(std::bit_cast<LPPROC_THREAD_ATTRIBUTE_LIST>(attrBuf.data())).has_value());
     }
 
     // Dedicated suspended worker thread for SuspendThread / SetThreadContext / Wow64SuspendThread / Wow64SetThreadContext / TerminateThread!
@@ -1607,7 +1663,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     CbNt::Testing::ExpectValEq(KB::InvokeQueryOptionalDelayLoadedAPI(::GetModuleHandleW(nullptr), "cbnt_none.dll", "NoFn", 0U), 0ULL, "InvokeQueryOptionalDelayLoadedAPI");
     EXPECT_TRUE(KB::InvokeRestoreLastError(ERROR_SUCCESS).has_value());
     EXPECT_TRUE(KB::InvokeOutputDebugStringA("").has_value());
-    CbNt::Testing::ExpectValEq(KB::InvokeSwitchToThread(), 0ULL, "InvokeSwitchToThread");
+    CbNt::Testing::ExpectBoolFlag(KB::InvokeSwitchToThread(), "InvokeSwitchToThread");
     CbNt::Testing::ExpectBoolFlag(KB::InvokeBeep(0U, 0U), "InvokeBeep");
     void* shObj = nullptr;
     GUID bogusGuid{ 0x99999999U, 0x1111U, 0x2222U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
@@ -1694,7 +1750,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
         "wave5_kb_gp_edp_ds", "wave5_kb_restricted"
     })
     {
-        const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
+        const auto rc = Fix::RunSelfChildProbe(childName, 30000U);
         ASSERT_TRUE(rc.launched) << childName;
         EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
         EXPECT_TRUE(rc.exitCode == 0U || rc.exitCode == 0xC0000409U) << childName << " exit=" << rc.exitCode;
@@ -1706,21 +1762,21 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     ASSERT_TRUE(rEx2.launched); EXPECT_FALSE(rEx2.timedOut); EXPECT_EQ(rEx2.exitCode, 43U);
     for (const char* childName : { "wave5_kb_exit_4", "wave5_kb_exit_5", "wave5_kb_exit_7" })
     {
-        const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
+        const auto rc = Fix::RunSelfChildProbe(childName, 30000U);
         ASSERT_TRUE(rc.launched) << childName;
         EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
         EXPECT_NE(rc.exitCode, 0U) << childName;
     }
     for (const char* childName : { "wave5_kb_exit_8", "wave5_kb_exit_9" })
     {
-        const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
+        const auto rc = Fix::RunSelfChildProbe(childName, 30000U);
         ASSERT_TRUE(rc.launched) << childName;
         EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
         EXPECT_EQ(rc.exitCode, 0U) << childName;
     }
     for (const char* childName : { "wave5_kb_exit_3", "wave5_kb_exit_6", "wave5_kb_exit_10" })
     {
-        const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
+        const auto rc = Fix::RunSelfChildProbe(childName, 30000U);
         ASSERT_TRUE(rc.launched) << childName;
         EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
     }

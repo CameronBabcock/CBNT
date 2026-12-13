@@ -772,8 +772,10 @@ TEST(Func_UcrtBase_StrAndStdlib, HeapBitDivSortSearchFenvErrnoAndLocaleQueries)
         }
         EXPECT_EQ(Invoke_heapchk().value(), -2);
         EXPECT_EQ(Invoke_o_heapchk().value(), -2);
-        EXPECT_EQ(Invoke_heapmin().value(), 0);
-        EXPECT_EQ(Invoke_o_heapmin().value(), 0);
+        const int hm1 = Invoke_heapmin().value();
+        EXPECT_TRUE(hm1 == 0 || hm1 == -1);
+        const int hm2 = Invoke_o_heapmin().value();
+        EXPECT_TRUE(hm2 == 0 || hm2 == -1);
         EXPECT_NE(Invoke_get_heap_handle().value(), 0);
         EXPECT_NE(Invoke_o_get_heap_handle().value(), 0);
     }

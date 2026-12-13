@@ -274,7 +274,7 @@ TEST(Light_RoundTrip_CoreOs, PipesMemoryMappingHeapSyncAndThreadpool)
     ASSERT_NE(KernelBase::InvokePostQueuedCompletionStatus(iocp.Get(), 321U, 0x4242U, &tagOv).value(), 0);
     std::uint32_t xfer = 0U;
     std::uintptr_t key = 0U;
-    void* outOv = nullptr;
+    OVERLAPPED* outOv = nullptr;
     ASSERT_NE(KernelBase::InvokeGetQueuedCompletionStatus(iocp.Get(), &xfer, &key, &outOv, 1000U).value(), 0);
     EXPECT_EQ(xfer, 321U);
     EXPECT_EQ(key, 0x4242U);
@@ -282,7 +282,7 @@ TEST(Light_RoundTrip_CoreOs, PipesMemoryMappingHeapSyncAndThreadpool)
 
     // Threadpool work item execution
     std::atomic<std::uint32_t> counter{ 0U };
-    void* const work = Kernel32::InvokeCreateThreadpoolWork(std::bit_cast<void*>(&TpWorkCallback), &counter, nullptr).value();
+    PTP_WORK const work = Kernel32::InvokeCreateThreadpoolWork(std::bit_cast<void*>(&TpWorkCallback), &counter, nullptr).value();
     ASSERT_NE(work, nullptr);
     static_cast<void>(Kernel32::InvokeSubmitThreadpoolWork(work));
     static_cast<void>(Kernel32::InvokeWaitForThreadpoolWorkCallbacks(work, 0));
@@ -1040,7 +1040,7 @@ TEST(Light_LayerEnumDrift, ExtendedWin32EnumUpperBounds)
             ::SetLastError(0U);
             constexpr std::uint32_t kCb = 32U;
             std::memcpy(buf, &kCb, sizeof(kCb));
-            const auto r = KernelBase::InvokeGetNLSVersionEx(ic, L"en-US", buf);
+            const auto r = KernelBase::InvokeGetNLSVersionEx(ic, L"en-US", std::bit_cast<NLSVERSIONINFOEX*>(buf));
             *gle = ::GetLastError();
             return r.has_value() && (*r != 0);
         }, nullptr).probedCount;
@@ -1649,10 +1649,10 @@ TEST(Light_RoundTrip_UcrtCryptoComNetDeep, UcrtStringMathStdioCryptoCertComShlwA
     EXPECT_NE(AdvApi32::InvokeSetSecurityDescriptorDacl(&sd, 1, pAcl, 0).value(), 0);
     std::int32_t daclPres = 0;
     std::int32_t daclDef = 0;
-    void* daclPtr = nullptr;
+    ACL* daclPtr = nullptr;
     EXPECT_NE(AdvApi32::InvokeGetSecurityDescriptorDacl(&sd, &daclPres, &daclPtr, &daclDef).value(), 0);
     EXPECT_EQ(daclPres, 1);
-    EXPECT_EQ(daclPtr, aclBuf.data());
+    EXPECT_EQ(daclPtr, pAcl);
     static_cast<void>(AdvApi32::InvokeFreeSid(pSid).value());
 
     LUID privLuid{};

@@ -819,7 +819,7 @@ void WINAPI W4TpWorkFullCb(PTP_CALLBACK_INSTANCE inst, PVOID ctx, PTP_WORK /*wor
     if (c->cs != nullptr)
     {
         ::EnterCriticalSection(c->cs);
-        const auto rLeave = K32::InvokeLeaveCriticalSectionWhenCallbackReturns(PtrBits(inst), c->cs);
+        const auto rLeave = K32::InvokeLeaveCriticalSectionWhenCallbackReturns(inst, c->cs);
         if (rLeave.has_value())
         {
             c->leaveCsOk.store(1U, std::memory_order_relaxed);
@@ -828,7 +828,7 @@ void WINAPI W4TpWorkFullCb(PTP_CALLBACK_INSTANCE inst, PVOID ctx, PTP_WORK /*wor
     const auto rMod = K32::InvokeLoadLibraryExW(L"version.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
     if (rMod.has_value() && *rMod != nullptr)
     {
-        const auto rFree = K32::InvokeFreeLibraryWhenCallbackReturns(PtrBits(inst), *rMod);
+        const auto rFree = K32::InvokeFreeLibraryWhenCallbackReturns(inst, *rMod);
         if (rFree.has_value())
         {
             c->freeLibOk.store(1U, std::memory_order_relaxed);
@@ -1507,16 +1507,16 @@ int ChildConsoleApis()
     v.VerifyCond(::GetLastError() != ERROR_SUCCESS, "AttachConsole[invalid_pid_gle]");
 
     {
-        LocalAllocConsoleOptions opts{};
-        opts.mode = 2U; // ALLOC_CONSOLE_MODE_NO_WINDOW
-        opts.useShowWindow = 0;
+        ALLOC_CONSOLE_OPTIONS opts{};
+        opts.mode = ALLOC_CONSOLE_MODE_NO_WINDOW;
+        opts.useShowWindow = FALSE;
         opts.showWindow = 0U;
-        std::int32_t allocRes = -1;
+        ALLOC_CONSOLE_RESULT allocRes = ALLOC_CONSOLE_RESULT_NO_CONSOLE;
         const auto rAllocOpt = K32::InvokeAllocConsoleWithOptions(&opts, &allocRes);
         if (rAllocOpt.has_value())
         {
             v.VerifyCond(*rAllocOpt >= 0, "AllocConsoleWithOptions[hr_ok]");
-            v.VerifyCond(allocRes >= 0 && allocRes <= 2, "AllocConsoleWithOptions[result_range]");
+            v.VerifyCond(static_cast<int>(allocRes) >= 0 && static_cast<int>(allocRes) <= 2, "AllocConsoleWithOptions[result_range]");
         }
         else
         {
@@ -2400,7 +2400,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
         // C. InitOnceInitialize / InitOnceBeginInitialize / InitOnceComplete / InitOnceExecuteOnce
         INIT_ONCE ioSync{};
         ioSync.Ptr = std::bit_cast<void*>(std::uintptr_t{ 0x20U });
-        ExpectVoidOk(K32::InvokeInitOnceInitialize(PtrBits(&ioSync)), "InitOnceInitialize[sync]");
+        ExpectVoidOk(K32::InvokeInitOnceInitialize(&ioSync), "InitOnceInitialize[sync]");
         EXPECT_EQ(ioSync.Ptr, nullptr);
 
         std::int32_t pending = 0;
@@ -2423,13 +2423,13 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
         EXPECT_EQ(outCtx, &sentinelVal);
 
         INIT_ONCE ioUninit{};
-        ExpectVoidOk(K32::InvokeInitOnceInitialize(PtrBits(&ioUninit)), "InitOnceInitialize[neg]");
+        ExpectVoidOk(K32::InvokeInitOnceInitialize(&ioUninit), "InitOnceInitialize[neg]");
         ExpectBoolFalse(
             K32::InvokeInitOnceComplete(&ioUninit, 0U, nullptr),
             "InitOnceComplete[not_in_progress]");
 
         INIT_ONCE ioExec{};
-        ExpectVoidOk(K32::InvokeInitOnceInitialize(PtrBits(&ioExec)), "InitOnceInitialize[exec]");
+        ExpectVoidOk(K32::InvokeInitOnceInitialize(&ioExec), "InitOnceInitialize[exec]");
         InitOncePayload okPayload{};
         void* execCtx1 = nullptr;
         void* execCtx2 = nullptr;
@@ -2445,7 +2445,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SynchronizationLocksInitOnceAndSList)
         EXPECT_EQ(execCtx2, &okPayload.value);
 
         INIT_ONCE ioFail{};
-        ExpectVoidOk(K32::InvokeInitOnceInitialize(PtrBits(&ioFail)), "InitOnceInitialize[exec_fail]");
+        ExpectVoidOk(K32::InvokeInitOnceInitialize(&ioFail), "InitOnceInitialize[exec_fail]");
         InitOncePayload failPayload{};
         failPayload.shouldSucceed = 0;
         void* failCtx = nullptr;
@@ -3406,18 +3406,18 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, FileDirectoriesCopyMoveDeleteLinksBackupLoc
                 "GetFileInformationByHandleEx[tiny_buf]");
 
             // GetDiskSpaceInformationA (x2: valid dir + nullptr current volume) & GetDiskSpaceInformationW
-            LocalDiskSpaceInfo dsiA1{};
+            DISK_SPACE_INFORMATION dsiA1{};
             ExpectHrOk(K32::InvokeGetDiskSpaceInformationA(dirA.c_str(), &dsiA1), "GetDiskSpaceInformationA[dir]");
-            EXPECT_GT(dsiA1.bytesPerSector, 0U);
-            EXPECT_GT(dsiA1.actualTotalAllocationUnits, 0ULL);
+            EXPECT_GT(dsiA1.BytesPerSector, 0U);
+            EXPECT_GT(dsiA1.ActualTotalAllocationUnits, 0ULL);
 
-            LocalDiskSpaceInfo dsiA2{};
+            DISK_SPACE_INFORMATION dsiA2{};
             ExpectHrOk(K32::InvokeGetDiskSpaceInformationA(nullptr, &dsiA2), "GetDiskSpaceInformationA[null_cur]");
-            EXPECT_GT(dsiA2.bytesPerSector, 0U);
+            EXPECT_GT(dsiA2.BytesPerSector, 0U);
 
-            LocalDiskSpaceInfo dsiW{};
+            DISK_SPACE_INFORMATION dsiW{};
             ExpectHrOk(K32::InvokeGetDiskSpaceInformationW(dir.Path().c_str(), &dsiW), "GetDiskSpaceInformationW[dir]");
-            EXPECT_EQ(dsiW.bytesPerSector, dsiA1.bytesPerSector);
+            EXPECT_EQ(dsiW.BytesPerSector, dsiA1.BytesPerSector);
 
             // GetTempFileNameW (non-creating unique ID + live temp file creation cleaned up immediately)
             std::array<wchar_t, MAX_PATH> tmpOut{};

@@ -181,7 +181,16 @@ int ExecuteChildSpec(const std::string_view spec)
     }
     if (spec == "kernel32!ExitThread:61")
     {
-        ::ExitThread(61U);
+        auto worker = [](void*) noexcept -> DWORD {
+            ::ExitThread(61U);
+        };
+        HANDLE hTh = ::CreateThread(nullptr, 0U, worker, nullptr, 0U, nullptr);
+        if (hTh == nullptr) return 1;
+        const DWORD w = ::WaitForSingleObject(hTh, 5000U);
+        DWORD code = 0U;
+        const BOOL got = ::GetExitCodeThread(hTh, &code);
+        ::CloseHandle(hTh);
+        return (w == WAIT_OBJECT_0 && got != 0) ? static_cast<int>(code) : 2;
     }
     if (spec == "ucrtbase!exit:19")
     {

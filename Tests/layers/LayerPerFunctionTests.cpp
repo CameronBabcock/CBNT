@@ -13137,7 +13137,7 @@ const std::array<LayerPerFunctionDescriptor, 931U> s_shlwapiExports{{
     { "Ord_53", "", 53U, 18U, 3U, 26100U, 4, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_RAII_Func_suite" },
     { "Ord_54", "", 54U, 18U, 3U, 26100U, 16, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_RAII_Func_suite" },
     { "Ord_55", "", 55U, 18U, 3U, 26100U, 48, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_RAII_Func_suite" },
-    { "Ord_56", "", 56U, 18U, 3U, 26100U, 0, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_RAII_Func_suite" },
+    { "Ord_56", "", 56U, 18U, 3U, 26100U, 16, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_RAII_Func_suite" },
     { "Ord_57", "", 57U, 18U, 3U, 26100U, 4, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_RAII_Func_suite" },
     { "Ord_58", "", 58U, 18U, 3U, 26100U, 20, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_child_isolated_Func_suite" },
     { "Ord_59", "", 59U, 18U, 3U, 26100U, 20, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "verified_end_to_end_in_child_isolated_Func_suite" },

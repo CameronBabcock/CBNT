@@ -2757,7 +2757,7 @@ Called by the server to find out about the client that invoked the method execut
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoQueryClientBlanket`; Executes 3 conditional branch(es) and 0 loop(s) across ~48 decompiled lines.
 - **Direct Callees:** `combase!CoQueryClientBlanket`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI CoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2777,7 +2777,7 @@ std::uint32_t pAuthzSvcVal{};
 std::uint32_t pAuthnLevelVal{};
 std::uint32_t pImpLevelVal{};
 std::uint32_t pCapabilitiesVal{};
-const auto res = CbNt::Layers::Ole32::InvokeCoQueryClientBlanket(&pAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitiesVal);
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -2789,7 +2789,7 @@ Retrieves the authentication information the client uses to make calls on the sp
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!CoQueryProxyBlanket`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoQueryProxyBlanket`
-- **Signature:** `std::int32_t CBNT_WINAPI CoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2810,7 +2810,7 @@ std::uint32_t pAuthzSvcVal{};
 std::uint32_t pAuthnLevelVal{};
 std::uint32_t pImpLevelVal{};
 std::uint32_t pCapabilitesVal{};
-const auto res = CbNt::Layers::Ole32::InvokeCoQueryProxyBlanket(nullptr, &pwAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitesVal);
+const auto res = CbNt::Layers::Ole32::InvokeCoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -9813,7 +9813,7 @@ Enables Windows Information Protection enlightened applications to retrieve an I
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `edputil!EdpGetIsManaged`, `ole32!OleGetClipboard`, `ole32!wil::details::in1diag3::Return_Hr`, `edputil!EdpGetContextForWindow`, `ole32!EdpInlSetCurrentThreadPolicyEvaluation`, `ole32!Microsoft::WRL::ComPtr<IUnknown>::InternalRelease`, `ole32!GetDataObjectEnterpriseId`, `ole32!wil::last_error_context::last_error_context`, `ole32!wil::details::FreeProcessHeap`, `ole32!wil::last_error_context::~last_error_context`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
-- **Signature:** `std::int32_t CBNT_WINAPI OleGetClipboardWithEnterpriseInfo(void** dataObject, void* dataEnterpriseId, void* sourceDescription, void* targetDescription, void* dataDescription)`
+- **Signature:** `std::int32_t CBNT_WINAPI OleGetClipboardWithEnterpriseInfo(void** dataObject, wchar_t** dataEnterpriseId, wchar_t** sourceDescription, wchar_t** targetDescription, wchar_t** dataDescription)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9827,7 +9827,7 @@ Enables Windows Information Protection enlightened applications to retrieve an I
 - **Possible Error / Status Codes:** `S_OK`, `CLIPBRD_E_CANT_OPEN`, `CLIPBRD_E_CANT_CLOSE`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `E_FAIL`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 void* dataObjectOut = nullptr;
-const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboardWithEnterpriseInfo(&dataObjectOut, nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::Ole32::InvokeOleGetClipboardWithEnterpriseInfo(void** dataObject, wchar_t** dataEnterpriseId, wchar_t** sourceDescription, wchar_t** targetDescription, wchar_t** dataDescription);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -10358,7 +10358,7 @@ Gets the user type of the specified class from the registry. Developers of custo
 - **Direct Callees:** `ucrtbase!memset`, `ole32!GetClassInfoWithInprocOrLocalServer`, `ole32!wil::details::in1diag3::Return_Hr`, `combase!WindowsGetStringRawBuffer`, `ole32!ResolveStringOrResourceReference`, `ole32!wil::details::unique_storage<wil::details::resource_poli`, `ole32!UtDupString`, `combase!InternalRegOpenClassKey`, `ole32!wil::com_ptr_t<...>::~com_ptr_t<...>`, `kernelbase!RegOpenKeyExW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (89 across corpus):** `cic!ATL::IOleObjectImpl<CListPad>::GetUserType`, `cic!ATL::IOleObjectImpl<CMMCCtrl>::GetUserType`, `cic!ATL::IOleObjectImpl<CSysColorCtrl>::GetUserType`, `comsnap!sub_18000F0A0`, `explorerframe!CIEFrameAuto::get_Type`, `ieframe!ATL::IOleObjectImpl<CNscTree>::GetUserType`
-- **Signature:** `std::int32_t CBNT_WINAPI OleRegGetUserType(const GUID* clsid, std::uint32_t dwFormOfType, void* pszUserType)`
+- **Signature:** `std::int32_t CBNT_WINAPI OleRegGetUserType(const GUID* clsid, std::uint32_t dwFormOfType, wchar_t** pszUserType)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10369,7 +10369,7 @@ Gets the user type of the specified class from the registry. Developers of custo
 - **Returns:** This function can return the standard return value E_OUTOFMEMORY, as well as the following values.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `REGDB_E_CLASSNOTREG`, `REGDB_E_READREGDB`, `OLE_E_REGDB_KEY`, `E_INVALIDARG`, `REGDB_E_INVALIDVALUE`, `E_UNEXPECTED`, `ERROR_ACCESS_DENIED`, `ERROR_SUCCESS`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::Ole32::InvokeOleRegGetUserType(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Ole32::InvokeOleRegGetUserType(const GUID* clsid, std::uint32_t dwFormOfType, wchar_t** pszUserType);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -10885,7 +10885,7 @@ The ReadFmtUserTypeStg function returns the clipboard format and user type previ
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `ole32!ReadCompObjStm`, `ole32!IsValidPtrOut`, `ole32!CompObjStmData::~CompObjStmData`, `ole32!UtGetUNICODEData`
 - **Callers (32 across corpus):** `mfc140!COleConvertDialog::COleConvertDialog`, `mfc140!COleClientItem::ConvertTo`, `mfc140!COlePropertiesDialog::XOleUIObjInfo::GetConvertInfo`, `mfc140!COleControl::XPersistStorage::Load`, `mfc140d!COleConvertDialog::COleConvertDialog`, `mfc140d!COlePropertiesDialog::XOleUIObjInfo::GetConvertInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI ReadFmtUserTypeStg(void* pstg, std::uint16_t* pcf, void* userType)`
+- **Signature:** `std::int32_t CBNT_WINAPI ReadFmtUserTypeStg(void* pstg, std::uint16_t* pcf, wchar_t** userType)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10896,7 +10896,7 @@ The ReadFmtUserTypeStg function returns the clipboard format and user type previ
 - **Returns:** This function supports the standard return values E_FAIL, E_INVALIDARG, and E_OUTOFMEMORY, in addition to the following: This function also returns any of the error values returned by the ISequentialStream::Read method.
 - **Possible Error / Status Codes:** `E_FAIL`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `S_OK`
 ```cpp
-const auto res = CbNt::Layers::Ole32::InvokeReadFmtUserTypeStg(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::Ole32::InvokeReadFmtUserTypeStg(void* pstg, std::uint16_t* pcf, wchar_t** userType);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12298,7 +12298,7 @@ Converts an interface identifier into a string of printable characters. (Forward
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `combase!StringFromIID`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!StringFromIID`
-- **Signature:** `std::int32_t CBNT_WINAPI StringFromIID(const GUID* rclsid, void* outStr)`
+- **Signature:** `std::int32_t CBNT_WINAPI StringFromIID(const GUID* rclsid, wchar_t** outStr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12308,7 +12308,7 @@ Converts an interface identifier into a string of printable characters. (Forward
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::Ole32::InvokeStringFromIID(nullptr, nullptr);
+const auto res = CbNt::Layers::Ole32::InvokeStringFromIID(const GUID* rclsid, wchar_t** outStr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 

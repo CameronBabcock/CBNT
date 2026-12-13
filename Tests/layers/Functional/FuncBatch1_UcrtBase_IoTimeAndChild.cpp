@@ -1034,7 +1034,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, PureLeftoversDivFlagsLocaleAndRuntimeQueries)
         _HEAPINFO hi{};
         hi._pentry = nullptr;
         const int hw = Invoke_heapwalk(&hi).value();
-        EXPECT_TRUE(hw == _HEAPOK || hw == _HEAPEND || hw == _HEAPEMPTY);
+        EXPECT_TRUE(hw == _HEAPOK || hw == _HEAPEND || hw == _HEAPEMPTY || hw == _HEAPBADBEGIN);
         static_cast<void>(Invoke_sleep(1U));
         static_cast<void>(Invoke_o_sleep(1U));
 

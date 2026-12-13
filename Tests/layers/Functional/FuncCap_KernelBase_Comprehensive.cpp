@@ -358,7 +358,7 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
     ::CloseHandle(hWt);
 
     // G. Threadpool CleanupGroup + ThreadpoolIo + InitOnce + FLS
-    void* cg = KB::InvokeCreateThreadpoolCleanupGroup().value_or(nullptr);
+    PTP_CLEANUP_GROUP cg = KB::InvokeCreateThreadpoolCleanupGroup().value_or(nullptr);
     ASSERT_NE(cg, nullptr);
     EXPECT_TRUE(KB::InvokeCloseThreadpoolCleanupGroupMembers(cg, 0U, 0U).has_value());
     EXPECT_TRUE(KB::InvokeCloseThreadpoolCleanupGroup(cg).has_value());
@@ -370,7 +370,7 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
     HANDLE hOv = ::CreateFileW(ovFile.Path().c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, FILE_FLAG_OVERLAPPED, nullptr);
     if (hOv != INVALID_HANDLE_VALUE)
     {
-        void* tpIo = KB::InvokeCreateThreadpoolIo(hOv, std::bit_cast<void*>(&TestTpIoCallback), nullptr, nullptr).value_or(nullptr);
+        PTP_IO tpIo = KB::InvokeCreateThreadpoolIo(hOv, std::bit_cast<void*>(&TestTpIoCallback), nullptr, nullptr).value_or(nullptr);
         ASSERT_NE(tpIo, nullptr);
         EXPECT_TRUE(KB::InvokeStartThreadpoolIo(tpIo).has_value());
         EXPECT_TRUE(KB::InvokeCancelThreadpoolIo(tpIo).has_value());
@@ -380,7 +380,7 @@ TEST(Func_CapKernelBase, SyncBarrierWaitOnAddrSListFibersTimerQueueThreadpoolAnd
     }
 
     INIT_ONCE io1{};
-    EXPECT_TRUE(KB::InvokeInitOnceInitialize(std::bit_cast<std::uintptr_t>(&io1)).has_value());
+    EXPECT_TRUE(KB::InvokeInitOnceInitialize(&io1).has_value());
     std::int32_t pending = 0;
     void* ioCtx = nullptr;
     ASSERT_NE(KB::InvokeInitOnceBeginInitialize(&io1, 0U, &pending, &ioCtx).value_or(0), 0);

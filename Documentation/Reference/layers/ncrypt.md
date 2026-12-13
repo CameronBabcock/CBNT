@@ -2415,7 +2415,7 @@ The NCryptProtectSecret function encrypts data to a specified protection descrip
 - **Direct Callees:** `ntdll!memset`, `ncrypt!KeyProtRouter_GetSettings`, `ncrypt!CNG_FindBCryptOidInfo`, `ncrypt!WPP_SF_sDsd`, `ncrypt!VerifyStackAvailable`, `bcrypt!BCryptGenRandom`, `ncrypt!CMSG_InitEnveloped`, `ncrypt!I_CMsgFree`, `ncrypt!I_AddRecipientsAndEncodeMessage`, `ncrypt!NCryptMsgClose`
 - **Syscall Reach:** `NtReleaseSemaphore`, `NtRaiseException`
 - **Callers (12 across corpus):** `crypt32!PfxProtectPassword`, `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `efscore!EfsxStreamDpapiNgProtectorDataCreate`, `efscore!PFileWrapInRMSLicense`, `efscore!CDplProtectorTest::Protect`, `efscore!CDplAccount::Serialize`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, void** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob)`
+- **Signature:** `std::int32_t CBNT_WINAPI NCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2433,7 +2433,7 @@ The NCryptProtectSecret function encrypts data to a specified protection descrip
 ```cpp
 void* ppbProtectedBlobOut = nullptr;
 std::uint32_t pcbProtectedBlobVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptProtectSecret(nullptr, 0U, nullptr, 0U, nullptr, nullptr, &ppbProtectedBlobOut, &pcbProtectedBlobVal);
+const auto res = CbNt::Layers::NCrypt::InvokeNCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -2788,7 +2788,7 @@ The NCryptUnprotectSecret function decrypts data to a specified protection descr
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFBE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!I_OpenProtectedMessage`, `ncrypt!CMSG_ImportContentEncryptionKey`, `ncrypt!CMSG_DecryptAndAllocate`, `ncrypt!NCryptCloseProtectionDescriptor`, `ncrypt!WPP_SF_sDsd`, `ncrypt!I_GetProcessName`, `ncrypt!McTemplateU0ddz_EventWriteTransfer`, `ncrypt!DebugTraceError`
 - **Callers (20 across corpus):** `crypt32!PfxGetPassword`, `cryptowinrt!Windows::Security::Cryptography::Core::CDataProtecti`, `cryptuiwizard!sub_180019104`, `efscore!EfsxStreamExtractDpapiNgFileKey`, `efscore!PFileUnwrapRMSLicense`, `efscore!CDplUser::RecoveryIngestionHelper`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, void** ppbData, std::uint32_t* pcbData)`
+- **Signature:** `std::int32_t CBNT_WINAPI NCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2806,7 +2806,7 @@ The NCryptUnprotectSecret function decrypts data to a specified protection descr
 ```cpp
 void* ppbDataOut = nullptr;
 std::uint32_t pcbDataVal{};
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptUnprotectSecret(nullptr, 0U, nullptr, 0U, nullptr, nullptr, &ppbDataOut, &pcbDataVal);
+const auto res = CbNt::Layers::NCrypt::InvokeNCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 

@@ -301,13 +301,13 @@ TEST(FuncMulti_Ole32, Group_02)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCoQueryAuthenticationServices(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<void**>(1U, 0U)), 0x80070057ULL, false, 0x0U, "CoQueryAuthenticationServices[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCoQueryClientBlanket(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 0U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 0U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::uint32_t*>(6U, 0U)), 0x80010117ULL, false, 0x0U, "CoQueryClientBlanket[opt_null_out]");
+    ExpectCalibratedOutcome(API::InvokeCoQueryClientBlanket(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 0U), arena.LayerArg<wchar_t**>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 0U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::uint32_t*>(6U, 0U)), 0x80010117ULL, false, 0x0U, "CoQueryClientBlanket[opt_null_out]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCoQueryClientBlanket(arena.LayerArg<std::uint32_t*>(0U, 2U), arena.LayerArg<std::uint32_t*>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 2U), arena.LayerArg<std::uint32_t*>(4U, 2U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::uint32_t*>(6U, 2U)), 0x80010117ULL, false, 0x0U, "CoQueryClientBlanket[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeCoQueryClientBlanket(arena.LayerArg<std::uint32_t*>(0U, 2U), arena.LayerArg<std::uint32_t*>(1U, 2U), arena.LayerArg<wchar_t**>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 2U), arena.LayerArg<std::uint32_t*>(4U, 2U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::uint32_t*>(6U, 2U)), 0x80010117ULL, false, 0x0U, "CoQueryClientBlanket[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCoQueryProxyBlanket(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 3U), arena.LayerArg<std::uint32_t*>(2U, 3U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<std::uint32_t*>(4U, 3U), arena.LayerArg<std::uint32_t*>(5U, 3U), arena.LayerArg<void*>(6U, 2U), arena.LayerArg<std::uint32_t*>(7U, 3U)), 0x80070057ULL, false, 0x0U, "CoQueryProxyBlanket[calib_NullOrEmpty]");
+    ExpectCalibratedOutcome(API::InvokeCoQueryProxyBlanket(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 3U), arena.LayerArg<std::uint32_t*>(2U, 3U), arena.LayerArg<wchar_t**>(3U, 2U), arena.LayerArg<std::uint32_t*>(4U, 3U), arena.LayerArg<std::uint32_t*>(5U, 3U), arena.LayerArg<void*>(6U, 2U), arena.LayerArg<std::uint32_t*>(7U, 3U)), 0x80070057ULL, false, 0x0U, "CoQueryProxyBlanket[calib_NullOrEmpty]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCoQueryProxyBlanket(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 0U), arena.LayerArg<std::uint32_t*>(5U, 0U), arena.LayerArg<void*>(6U, 0U), arena.LayerArg<std::uint32_t*>(7U, 0U)), 0x80070057ULL, false, 0x0U, "CoQueryProxyBlanket[calib_null_zero]");
+    ExpectCalibratedOutcome(API::InvokeCoQueryProxyBlanket(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 0U), arena.LayerArg<wchar_t**>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 0U), arena.LayerArg<std::uint32_t*>(5U, 0U), arena.LayerArg<void*>(6U, 0U), arena.LayerArg<std::uint32_t*>(7U, 0U)), 0x80070057ULL, false, 0x0U, "CoQueryProxyBlanket[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCoQueryReleaseObject(arena.LayerArg<void*>(0U, 0U)), 0x1ULL, false, 0x0U, "CoQueryReleaseObject[calib_null_zero]");
     arena.PrepareCall();
@@ -1313,9 +1313,9 @@ TEST(FuncMulti_Ole32, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleRegGetMiscStatus(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 2U)), 0x80040154ULL, false, 0x0U, "OleRegGetMiscStatus[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleRegGetUserType(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x80070057ULL, false, 0x0U, "OleRegGetUserType[size_query_zero_buf]");
+    ExpectCalibratedOutcome(API::InvokeOleRegGetUserType(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<wchar_t**>(2U, 0U)), 0x80070057ULL, false, 0x0U, "OleRegGetUserType[size_query_zero_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleRegGetUserType(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U)), 0x80040154ULL, false, 0x3F0U, "OleRegGetUserType[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeOleRegGetUserType(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<wchar_t**>(2U, 2U)), 0x80040154ULL, false, 0x3F0U, "OleRegGetUserType[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleReleaseEnumVerbCache(), 0x0ULL, false, 0x0U, "OleReleaseEnumVerbCache[zero_arg_idempotent]");
     arena.PrepareCall();
@@ -1382,7 +1382,7 @@ TEST(FuncMulti_Ole32, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeReadClassStm(arena.LayerArg<void*>(0U, 26U), arena.LayerArg<GUID*>(1U, 0U)), 0x80070057ULL, false, 0x0U, "ReadClassStm[arg0_one]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeReadFmtUserTypeStg(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint16_t*>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x80070057ULL, false, 0x0U, "ReadFmtUserTypeStg[calib_null_zero]");
+    ExpectCalibratedOutcome(API::InvokeReadFmtUserTypeStg(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint16_t*>(1U, 0U), arena.LayerArg<wchar_t**>(2U, 0U)), 0x80070057ULL, false, 0x0U, "ReadFmtUserTypeStg[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeReadOleStg(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 0U), arena.LayerArg<std::uint32_t*>(3U, 0U), arena.LayerArg<void**>(4U, 0U), arena.LayerArg<void**>(5U, 0U)), 0x80070057ULL, false, 0x0U, "ReadOleStg[calib_null_zero]");
     arena.PrepareCall();

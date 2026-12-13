@@ -156,7 +156,7 @@ struct LocalEventDataDescriptor
 TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
 {
     // A. Audit policy enumeration & name resolution
-    void* pCats = nullptr;
+    GUID* pCats = nullptr;
     std::uint32_t catCnt = 0U;
     ASSERT_NE(SH::InvokeAuditEnumerateCategories(&pCats, &catCnt).value_or(std::uint8_t{ 0 }), 0U);
     ASSERT_GT(catCnt, 0U);
@@ -169,7 +169,7 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
     EXPECT_GT(std::wcslen(catName), 0U);
     EXPECT_TRUE(SH::InvokeAuditFree(catName).has_value());
 
-    void* pSubCats = nullptr;
+    GUID* pSubCats = nullptr;
     std::uint32_t subCnt = 0U;
     ASSERT_NE(SH::InvokeAuditEnumerateSubCategories(&catGuids[0], 0U, &pSubCats, &subCnt).value_or(std::uint8_t{ 0 }), 0U);
     ASSERT_GT(subCnt, 0U);
@@ -248,7 +248,7 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
         if (needed > 0U)
         {
             std::vector<std::uint8_t> cfgBuf(needed);
-            EXPECT_NE(SH::InvokeQueryServiceConfigA(hSvc, cfgBuf.data(), needed, &needed).value_or(0), 0);
+            EXPECT_NE(SH::InvokeQueryServiceConfigA(hSvc, std::bit_cast<QUERY_SERVICE_CONFIGA*>(cfgBuf.data()), needed, &needed).value_or(0), 0);
         }
         needed = 0U;
         CbNt::Testing::ExpectValEq(SH::InvokeQueryServiceConfig2A(hSvc, 1U /*SERVICE_CONFIG_DESCRIPTION*/, nullptr, 0U, &needed), 0ULL, "InvokeQueryServiceConfig2A");
@@ -542,7 +542,7 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     EXPECT_NE(A32::InvokeGetSecurityDescriptorGroup(sdBuf.data(), &gotGroup, &grpDef).value_or(0), 0);
     EXPECT_EQ(gotGroup, worldSid.data());
     std::int32_t saclPres = 0;
-    void* gotSacl = nullptr;
+    ACL* gotSacl = nullptr;
     std::int32_t saclDef = 0;
     EXPECT_NE(A32::InvokeGetSecurityDescriptorSacl(sdBuf.data(), &saclPres, &gotSacl, &saclDef).value_or(0), 0);
     EXPECT_NE(saclPres, 0);
@@ -590,7 +590,7 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
 
     LocalExplicitAccessA eaA{};
     EXPECT_TRUE(A32::InvokeBuildExplicitAccessWithNameA(&eaA, evA, GENERIC_READ, 1U /*GRANT_ACCESS*/, 0U).has_value());
-    void* newAclA = nullptr;
+    ACL* newAclA = nullptr;
     ASSERT_EQ(A32::InvokeSetEntriesInAclA(1U, &eaA, nullptr, &newAclA).value_or(1U), 0U);
     ASSERT_NE(newAclA, nullptr);
     std::uint32_t expCntA = 0U;
@@ -604,7 +604,7 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
 
     LocalExplicitAccessW eaW{};
     EXPECT_TRUE(A32::InvokeBuildExplicitAccessWithNameW(&eaW, evW, GENERIC_READ, 1U, 0U).has_value());
-    void* newAclW = nullptr;
+    ACL* newAclW = nullptr;
     ASSERT_EQ(A32::InvokeSetEntriesInAclW(1U, &eaW, nullptr, &newAclW).value_or(1U), 0U);
     ASSERT_NE(newAclW, nullptr);
     std::uint32_t expCntW = 0U;

@@ -36,7 +36,7 @@ TEST(FuncMulti_KernelBase_Part3, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeReleasePackagedDataForFile(arena.LayerArg<void*>(0U, 0U)), 0x0ULL, false, 0x0U, "ReleasePackagedDataForFile[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeReleasePseudoConsole(arena.LayerArg<void*>(0U, 0U)), 0x80070057ULL, false, 0x0U, "ReleasePseudoConsole[null_zero]");
+    ExpectCalibratedOutcome(API::InvokeReleasePseudoConsole(arena.LayerArg<HPCON>(0U, 0U)), 0x80070057ULL, false, 0x0U, "ReleasePseudoConsole[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeReleaseStateLock(arena.LayerArg<std::uint16_t*>(0U, 0U)), 0x0ULL, false, 0x6U, "ReleaseStateLock[null_zero]");
     arena.PrepareCall();
@@ -64,9 +64,9 @@ TEST(FuncMulti_KernelBase_Part3, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeResetWriteWatch(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::size_t>(1U, 26U)), 0xFFFFFFFFULL, false, 0x57U, "ResetWriteWatch[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeResizePseudoConsole(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<COORD>(1U, 27U)), 0x80070006ULL, false, 0x6U, "ResizePseudoConsole[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeResizePseudoConsole(arena.LayerArg<HPCON>(0U, 2U), arena.LayerArg<COORD>(1U, 27U)), 0x80070006ULL, false, 0x6U, "ResizePseudoConsole[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeResizePseudoConsole(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<COORD>(1U, 0U)), 0x80070006ULL, false, 0x6U, "ResizePseudoConsole[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeResizePseudoConsole(arena.LayerArg<HPCON>(0U, 2U), arena.LayerArg<COORD>(1U, 0U)), 0x80070006ULL, false, 0x6U, "ResizePseudoConsole[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeResolveDelayLoadedAPI(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 29U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 0U)), 0x0ULL, false, 0x0U, "ResolveDelayLoadedAPI[sized_scratch_buf]");
     arena.PrepareCall();
@@ -206,9 +206,9 @@ TEST(FuncMulti_KernelBase_Part3, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSaveStateRootFolderPath(arena.LayerArg<std::uintptr_t>(0U, 25U), arena.LayerArg<std::uintptr_t>(1U, 25U)), 0x0ULL, false, 0x80004001U, "SaveStateRootFolderPath[alt_flags_invalid]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSearchPathA(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<const char*>(1U, 6U), arena.LayerArg<const char*>(2U, 6U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<char*>(4U, 0U), arena.LayerArg<void*>(5U, 0U)), 0x0ULL, false, 0x2U, "SearchPathA[size_query_zero_buf]");
+    ExpectCalibratedOutcome(API::InvokeSearchPathA(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<const char*>(1U, 6U), arena.LayerArg<const char*>(2U, 6U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<char*>(4U, 0U), arena.LayerArg<char**>(5U, 0U)), 0x0ULL, false, 0x2U, "SearchPathA[size_query_zero_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSearchPathA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<const char*>(1U, 4U), arena.LayerArg<const char*>(2U, 4U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<char*>(4U, 2U), arena.LayerArg<void*>(5U, 2U)), 0x0ULL, false, 0x57U, "SearchPathA[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeSearchPathA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<const char*>(1U, 4U), arena.LayerArg<const char*>(2U, 4U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<char*>(4U, 2U), arena.LayerArg<char**>(5U, 2U)), 0x0ULL, false, 0x57U, "SearchPathA[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSearchPathW(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<const wchar_t*>(1U, 7U), arena.LayerArg<const wchar_t*>(2U, 7U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<wchar_t*>(4U, 0U), arena.LayerArg<void*>(5U, 0U)), 0x0ULL, false, 0x2U, "SearchPathW[size_query_zero_buf]");
     arena.PrepareCall();
@@ -231,9 +231,9 @@ TEST(FuncMulti_KernelBase_Part3, Group_02)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetCommMask(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x6U, "SetCommMask[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetCommState(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<void*>(1U, 0U)), 0x0ULL, false, 0x6U, "SetCommState[null_zero]");
+    ExpectCalibratedOutcome(API::InvokeSetCommState(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<DCB*>(1U, 0U)), 0x0ULL, false, 0x6U, "SetCommState[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetCommState(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<void*>(1U, 0U)), 0x0ULL, false, 0x6U, "SetCommState[calib_invalid_handle_zero]");
+    ExpectCalibratedOutcome(API::InvokeSetCommState(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<DCB*>(1U, 0U)), 0x0ULL, false, 0x6U, "SetCommState[calib_invalid_handle_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetExtensionProperty(arena.LayerArg<std::uint16_t*>(0U, 0U), arena.LayerArg<wchar_t*>(1U, 0U), arena.LayerArg<const wchar_t*>(2U, 7U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<const std::uint16_t*>(4U, 0U), arena.LayerArg<const std::uint8_t*>(5U, 0U)), 0x80070057ULL, false, 0x0U, "SetExtensionProperty[size_query_zero_buf]");
     arena.PrepareCall();
@@ -291,9 +291,9 @@ TEST(FuncMulti_KernelBase_Part3, Group_02)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetWaitableTimer(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<const LARGE_INTEGER*>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 26U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<std::int32_t>(5U, 26U)), 0x0ULL, false, 0x57U, "SetWaitableTimer[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetWaitableTimerEx(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<const LARGE_INTEGER*>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<std::uint32_t>(6U, 0U)), 0x0ULL, false, 0x57U, "SetWaitableTimerEx[null_zero]");
+    ExpectCalibratedOutcome(API::InvokeSetWaitableTimerEx(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<const LARGE_INTEGER*>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<REASON_CONTEXT*>(5U, 0U), arena.LayerArg<std::uint32_t>(6U, 0U)), 0x0ULL, false, 0x57U, "SetWaitableTimerEx[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetWaitableTimerEx(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<const LARGE_INTEGER*>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 26U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<std::uint32_t>(6U, 26U)), 0x0ULL, false, 0x57U, "SetWaitableTimerEx[null_ptr_flag1]");
+    ExpectCalibratedOutcome(API::InvokeSetWaitableTimerEx(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<const LARGE_INTEGER*>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 26U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<REASON_CONTEXT*>(5U, 0U), arena.LayerArg<std::uint32_t>(6U, 26U)), 0x0ULL, false, 0x57U, "SetWaitableTimerEx[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetupComm(arena.LayerArg<HANDLE>(0U, 44U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x57U, "SetupComm[size_query_zero_buf]");
     arena.PrepareCall();
@@ -665,9 +665,9 @@ TEST(FuncMulti_KernelBase_Part3, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeUpdatePackageStatusForUserSid(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<wchar_t*>(1U, 2U), arena.LayerArg<const std::uint16_t*>(2U, 2U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x57ULL, false, 0x0U, "UpdatePackageStatusForUserSid[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeUpdateProcThreadAttribute(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uintptr_t>(2U, 0U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<std::size_t>(4U, 27U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::size_t*>(6U, 28U)), 0x0ULL, false, 0x1FU, "UpdateProcThreadAttribute[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeUpdateProcThreadAttribute(arena.LayerArg<LPPROC_THREAD_ATTRIBUTE_LIST>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uintptr_t>(2U, 0U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<std::size_t>(4U, 27U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::size_t*>(6U, 28U)), 0x0ULL, false, 0x1FU, "UpdateProcThreadAttribute[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeUpdateProcThreadAttribute(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<std::uintptr_t>(2U, 26U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<std::size_t>(4U, 0U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::size_t*>(6U, 3U)), 0x0ULL, false, 0x1FU, "UpdateProcThreadAttribute[alt_flags_1]");
+    ExpectCalibratedOutcome(API::InvokeUpdateProcThreadAttribute(arena.LayerArg<LPPROC_THREAD_ATTRIBUTE_LIST>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<std::uintptr_t>(2U, 26U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<std::size_t>(4U, 0U), arena.LayerArg<void*>(5U, 2U), arena.LayerArg<std::size_t*>(6U, 3U)), 0x0ULL, false, 0x1FU, "UpdateProcThreadAttribute[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeUrlApplySchemeA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<char*>(1U, 2U), arena.LayerArg<std::uint32_t*>(2U, 3U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x80070057ULL, false, 0x0U, "UrlApplySchemeA[calib_empty_str]");
     arena.PrepareCall();

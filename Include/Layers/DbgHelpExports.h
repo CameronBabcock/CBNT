@@ -894,13 +894,13 @@ using TFnImageDirectoryEntryToData = void*(CBNT_WINAPI*)(void* base, std::uint8_
     return (*fn)(base, mappedAsImage, directoryEntry, size);
 }
 /// @brief Dynamic wrapper for `ImageDirectoryEntryToDataEx` (ord=1152 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnImageDirectoryEntryToDataEx = void*(CBNT_WINAPI*)(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, void* foundHeader);
+using TFnImageDirectoryEntryToDataEx = void*(CBNT_WINAPI*)(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, IMAGE_SECTION_HEADER** foundHeader);
 [[nodiscard]] inline std::expected<TFnImageDirectoryEntryToDataEx, LoadError> ResolveImageDirectoryEntryToDataEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnImageDirectoryEntryToDataEx>(s_cache, ModuleName, "ImageDirectoryEntryToDataEx");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeImageDirectoryEntryToDataEx(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, void* foundHeader) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeImageDirectoryEntryToDataEx(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, IMAGE_SECTION_HEADER** foundHeader) noexcept
 {
     const auto fn = ResolveImageDirectoryEntryToDataEx();
     if (!fn)
@@ -910,13 +910,13 @@ using TFnImageDirectoryEntryToDataEx = void*(CBNT_WINAPI*)(void* base, std::uint
     return (*fn)(base, mappedAsImage, directoryEntry, size, foundHeader);
 }
 /// @brief Dynamic wrapper for `ImageNtHeader` (ord=1153 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnImageNtHeader = void*(CBNT_WINAPI*)(void* base);
+using TFnImageNtHeader = IMAGE_NT_HEADERS*(CBNT_WINAPI*)(void* base);
 [[nodiscard]] inline std::expected<TFnImageNtHeader, LoadError> ResolveImageNtHeader() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnImageNtHeader>(s_cache, ModuleName, "ImageNtHeader");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeImageNtHeader(void* base) noexcept
+[[nodiscard]] inline std::expected<IMAGE_NT_HEADERS*, LoadError> InvokeImageNtHeader(void* base) noexcept
 {
     const auto fn = ResolveImageNtHeader();
     if (!fn)
@@ -926,13 +926,13 @@ using TFnImageNtHeader = void*(CBNT_WINAPI*)(void* base);
     return (*fn)(base);
 }
 /// @brief Dynamic wrapper for `ImageRvaToSection` (ord=1154 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnImageRvaToSection = void*(CBNT_WINAPI*)(void* ntHeaders, void* base, std::uint32_t rva);
+using TFnImageRvaToSection = void*(CBNT_WINAPI*)(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva);
 [[nodiscard]] inline std::expected<TFnImageRvaToSection, LoadError> ResolveImageRvaToSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnImageRvaToSection>(s_cache, ModuleName, "ImageRvaToSection");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeImageRvaToSection(void* ntHeaders, void* base, std::uint32_t rva) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeImageRvaToSection(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva) noexcept
 {
     const auto fn = ResolveImageRvaToSection();
     if (!fn)
@@ -942,13 +942,13 @@ using TFnImageRvaToSection = void*(CBNT_WINAPI*)(void* ntHeaders, void* base, st
     return (*fn)(ntHeaders, base, rva);
 }
 /// @brief Dynamic wrapper for `ImageRvaToVa` (ord=1155 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnImageRvaToVa = void*(CBNT_WINAPI*)(void* ntHeaders, void* base, std::uint32_t rva, void* lastRvaSection);
+using TFnImageRvaToVa = void*(CBNT_WINAPI*)(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva, IMAGE_SECTION_HEADER** lastRvaSection);
 [[nodiscard]] inline std::expected<TFnImageRvaToVa, LoadError> ResolveImageRvaToVa() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnImageRvaToVa>(s_cache, ModuleName, "ImageRvaToVa");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeImageRvaToVa(void* ntHeaders, void* base, std::uint32_t rva, void* lastRvaSection) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeImageRvaToVa(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva, IMAGE_SECTION_HEADER** lastRvaSection) noexcept
 {
     const auto fn = ResolveImageRvaToVa();
     if (!fn)
@@ -3379,13 +3379,13 @@ using TFnSymLoadModuleExW = std::uint64_t(CBNT_WINAPI*)(HANDLE hProcess, HANDLE 
     return (*fn)(hProcess, hFile, imageName, moduleName, baseOfDll, dllSize, data, flags);
 }
 /// @brief Dynamic wrapper for `SymMatchFileName` (ord=1298 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSymMatchFileName = std::int32_t(CBNT_WINAPI*)(const char* fileName, const char* match, void* fileNameStop, void* matchStop);
+using TFnSymMatchFileName = std::int32_t(CBNT_WINAPI*)(const char* fileName, const char* match, char** fileNameStop, char** matchStop);
 [[nodiscard]] inline std::expected<TFnSymMatchFileName, LoadError> ResolveSymMatchFileName() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSymMatchFileName>(s_cache, ModuleName, "SymMatchFileName");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSymMatchFileName(const char* fileName, const char* match, void* fileNameStop, void* matchStop) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSymMatchFileName(const char* fileName, const char* match, char** fileNameStop, char** matchStop) noexcept
 {
     const auto fn = ResolveSymMatchFileName();
     if (!fn)
@@ -3395,13 +3395,13 @@ using TFnSymMatchFileName = std::int32_t(CBNT_WINAPI*)(const char* fileName, con
     return (*fn)(fileName, match, fileNameStop, matchStop);
 }
 /// @brief Dynamic wrapper for `SymMatchFileNameW` (ord=1299 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSymMatchFileNameW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, const wchar_t* match, void* fileNameStop, void* matchStop);
+using TFnSymMatchFileNameW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, const wchar_t* match, wchar_t** fileNameStop, wchar_t** matchStop);
 [[nodiscard]] inline std::expected<TFnSymMatchFileNameW, LoadError> ResolveSymMatchFileNameW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSymMatchFileNameW>(s_cache, ModuleName, "SymMatchFileNameW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSymMatchFileNameW(const wchar_t* fileName, const wchar_t* match, void* fileNameStop, void* matchStop) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSymMatchFileNameW(const wchar_t* fileName, const wchar_t* match, wchar_t** fileNameStop, wchar_t** matchStop) noexcept
 {
     const auto fn = ResolveSymMatchFileNameW();
     if (!fn)

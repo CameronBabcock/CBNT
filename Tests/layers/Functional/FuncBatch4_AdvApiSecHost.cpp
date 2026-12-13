@@ -211,7 +211,7 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         EXPECT_NE(ADV::InvokeIsValidSecurityDescriptor(&sd).value(), 0);
         EXPECT_GT(ADV::InvokeGetSecurityDescriptorLength(&sd).value(), 0U);
         std::int32_t daclPres = 0, daclDef = 0;
-        void* daclOut = nullptr;
+        ACL* daclOut = nullptr;
         EXPECT_NE(ADV::InvokeGetSecurityDescriptorDacl(&sd, &daclPres, &daclOut, &daclDef).value(), 0);
         EXPECT_NE(daclPres, 0);
 
@@ -291,8 +291,8 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         EXPECT_NE(SEC::InvokeQueryServiceStatusEx(hRpcSec, SC_STATUS_PROCESS_INFO, std::bit_cast<std::uint8_t*>(&ssp), sizeof(ssp), &needed).value(), 0);
 
         std::vector<std::uint8_t> cfgBuf(8192U);
-        EXPECT_NE(ADV::InvokeQueryServiceConfigW(hRpcAdv, cfgBuf.data(), 8192U, &needed).value(), 0);
-        EXPECT_NE(SEC::InvokeQueryServiceConfigW(hRpcSec, cfgBuf.data(), 8192U, &needed).value(), 0);
+        EXPECT_NE(ADV::InvokeQueryServiceConfigW(hRpcAdv, std::bit_cast<QUERY_SERVICE_CONFIGW*>(cfgBuf.data()), 8192U, &needed).value(), 0);
+        EXPECT_NE(SEC::InvokeQueryServiceConfigW(hRpcSec, std::bit_cast<QUERY_SERVICE_CONFIGW*>(cfgBuf.data()), 8192U, &needed).value(), 0);
         EXPECT_NE(ADV::InvokeQueryServiceConfig2W(hRpcAdv, SERVICE_CONFIG_DESCRIPTION, cfgBuf.data(), 8192U, &needed).value(), 0);
         EXPECT_NE(SEC::InvokeQueryServiceConfig2W(hRpcSec, SERVICE_CONFIG_DESCRIPTION, cfgBuf.data(), 8192U, &needed).value(), 0);
 

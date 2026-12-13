@@ -1031,7 +1031,7 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
     ::LocalFree(pDescInfo);
 
     const std::string secretMsg = "CBNT-DPAPI-NG-Verified-Secret-2026!";
-    void* pProtBlob = nullptr;
+    std::uint8_t* pProtBlob = nullptr;
     std::uint32_t cbProt = 0U;
     const auto ps = NC::InvokeNCryptProtectSecret(
         hDesc, 0U, std::bit_cast<const std::uint8_t*>(secretMsg.data()),
@@ -1039,7 +1039,7 @@ TEST(Func_CapCrypto_NCrypt, KspPersistedEcdhDpapiNgAndSchannel)
     ASSERT_TRUE(ps.has_value());
     if (NtOk(*ps) && pProtBlob != nullptr && cbProt > 0U)
     {
-        void* pUnprot = nullptr;
+        std::uint8_t* pUnprot = nullptr;
         std::uint32_t cbUnprot = 0U;
         void* hOutDesc = nullptr;
         ASSERT_TRUE(NtOk(NC::InvokeNCryptUnprotectSecret(

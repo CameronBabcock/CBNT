@@ -377,13 +377,13 @@ using TFnGetHostNameW = std::int32_t(CBNT_WINAPI*)(wchar_t* name, std::int32_t n
     return (*fn)(name, namelen);
 }
 /// @brief Dynamic wrapper for `GetNameInfoW` (ord=33 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnGetNameInfoW = std::int32_t(CBNT_WINAPI*)(const void* pSockaddr, std::int32_t sockaddrLength, void* pNodeBuffer, std::uint32_t nodeBufferSize, void* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags);
+using TFnGetNameInfoW = std::int32_t(CBNT_WINAPI*)(const void* pSockaddr, std::int32_t sockaddrLength, wchar_t* pNodeBuffer, std::uint32_t nodeBufferSize, wchar_t* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags);
 [[nodiscard]] inline std::expected<TFnGetNameInfoW, LoadError> ResolveGetNameInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetNameInfoW>(s_cache, ModuleName, "GetNameInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNameInfoW(const void* pSockaddr, std::int32_t sockaddrLength, void* pNodeBuffer, std::uint32_t nodeBufferSize, void* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNameInfoW(const void* pSockaddr, std::int32_t sockaddrLength, wchar_t* pNodeBuffer, std::uint32_t nodeBufferSize, wchar_t* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags) noexcept
 {
     const auto fn = ResolveGetNameInfoW();
     if (!fn)
@@ -1065,13 +1065,13 @@ using TFnWSAGetServiceClassInfoA = std::int32_t(CBNT_WINAPI*)(void* providerId, 
     return (*fn)(providerId, serviceClassId, bufSize, serviceClassInfo);
 }
 /// @brief Dynamic wrapper for `WSAGetServiceClassInfoW` (ord=71 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnWSAGetServiceClassInfoW = std::int32_t(CBNT_WINAPI*)(void* providerId, void* serviceClassId, std::uint32_t* bufSize, void* serviceClassInfo);
+using TFnWSAGetServiceClassInfoW = std::int32_t(CBNT_WINAPI*)(GUID* providerId, GUID* serviceClassId, std::uint32_t* bufSize, void* serviceClassInfo);
 [[nodiscard]] inline std::expected<TFnWSAGetServiceClassInfoW, LoadError> ResolveWSAGetServiceClassInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAGetServiceClassInfoW>(s_cache, ModuleName, "WSAGetServiceClassInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAGetServiceClassInfoW(void* providerId, void* serviceClassId, std::uint32_t* bufSize, void* serviceClassInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAGetServiceClassInfoW(GUID* providerId, GUID* serviceClassId, std::uint32_t* bufSize, void* serviceClassInfo) noexcept
 {
     const auto fn = ResolveWSAGetServiceClassInfoW();
     if (!fn)
@@ -1962,13 +1962,13 @@ using TFnWSCGetApplicationCategoryEx = std::uintptr_t(CBNT_WINAPI*)(const wchar_
     return (*fn)(src, pathLength, extra, extraLength, pPermittedLspCategories, outInt, contextValue);
 }
 /// @brief Dynamic wrapper for `WSCGetProviderInfo` (ord=138 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnWSCGetProviderInfo = std::int32_t(CBNT_WINAPI*)(void* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* outInt);
+using TFnWSCGetProviderInfo = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCGetProviderInfo, LoadError> ResolveWSCGetProviderInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCGetProviderInfo>(s_cache, ModuleName, "WSCGetProviderInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCGetProviderInfo(void* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCGetProviderInfo(GUID* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCGetProviderInfo();
     if (!fn)
@@ -1978,13 +1978,13 @@ using TFnWSCGetProviderInfo = std::int32_t(CBNT_WINAPI*)(void* providerId, std::
     return (*fn)(providerId, infoType, info, infoSize, flags, outInt);
 }
 /// @brief Official Win11 SDK um/ws2spi.h (#if defined(_WIN64)). (ord=139 | minBuild=26100 | abi=manual_oracle_verified)
-using TFnWSCGetProviderInfo32 = std::int32_t(CBNT_WINAPI*)(void* providerId, std::int32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* errNo);
+using TFnWSCGetProviderInfo32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::int32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* errNo);
 [[nodiscard]] inline std::expected<TFnWSCGetProviderInfo32, LoadError> ResolveWSCGetProviderInfo32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCGetProviderInfo32>(s_cache, ModuleName, "WSCGetProviderInfo32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCGetProviderInfo32(void* providerId, std::int32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* errNo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCGetProviderInfo32(GUID* providerId, std::int32_t infoType, std::uint8_t* info, std::size_t* infoSize, std::uint32_t flags, std::int32_t* errNo) noexcept
 {
     const auto fn = ResolveWSCGetProviderInfo32();
     if (!fn)
@@ -1994,13 +1994,13 @@ using TFnWSCGetProviderInfo32 = std::int32_t(CBNT_WINAPI*)(void* providerId, std
     return (*fn)(providerId, infoType, info, infoSize, flags, errNo);
 }
 /// @brief Dynamic wrapper for `WSCGetProviderPath` (ord=140 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnWSCGetProviderPath = std::int32_t(CBNT_WINAPI*)(void* providerId, wchar_t* providerDllPath, std::int32_t* providerDllPathLen, std::int32_t* outInt);
+using TFnWSCGetProviderPath = std::int32_t(CBNT_WINAPI*)(GUID* providerId, wchar_t* providerDllPath, std::int32_t* providerDllPathLen, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCGetProviderPath, LoadError> ResolveWSCGetProviderPath() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCGetProviderPath>(s_cache, ModuleName, "WSCGetProviderPath");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCGetProviderPath(void* providerId, wchar_t* providerDllPath, std::int32_t* providerDllPathLen, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCGetProviderPath(GUID* providerId, wchar_t* providerDllPath, std::int32_t* providerDllPathLen, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCGetProviderPath();
     if (!fn)
@@ -2955,13 +2955,13 @@ using TFngethostname = std::int32_t(CBNT_WINAPI*)(char* name, std::int32_t namel
     return (*fn)(name, namelen);
 }
 /// @brief Dynamic wrapper for `getnameinfo` (ord=193 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFngetnameinfo = std::int32_t(CBNT_WINAPI*)(const void* pSockaddr, std::int32_t sockaddrLength, const void* pNodeBuffer, std::uint32_t nodeBufferSize, const void* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags);
+using TFngetnameinfo = std::int32_t(CBNT_WINAPI*)(const void* pSockaddr, std::int32_t sockaddrLength, char* pNodeBuffer, std::uint32_t nodeBufferSize, char* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags);
 [[nodiscard]] inline std::expected<TFngetnameinfo, LoadError> Resolvegetnameinfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFngetnameinfo>(s_cache, ModuleName, "getnameinfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokegetnameinfo(const void* pSockaddr, std::int32_t sockaddrLength, const void* pNodeBuffer, std::uint32_t nodeBufferSize, const void* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> Invokegetnameinfo(const void* pSockaddr, std::int32_t sockaddrLength, char* pNodeBuffer, std::uint32_t nodeBufferSize, char* pServiceBuffer, std::uint32_t serviceBufferSize, std::int32_t flags) noexcept
 {
     const auto fn = Resolvegetnameinfo();
     if (!fn)

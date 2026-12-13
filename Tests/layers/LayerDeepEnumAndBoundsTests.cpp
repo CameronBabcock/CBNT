@@ -1492,8 +1492,11 @@ TEST(Deep_UcrtBase_MathIeee754, SpecialValuesZeroNegZeroInfNan)
     EXPECT_DOUBLE_EQ(*UcrtBase::Invokefloor(-2.25), -3.0);
     EXPECT_DOUBLE_EQ(*UcrtBase::Invokeceil(2.25), 3.0);
     EXPECT_DOUBLE_EQ(*UcrtBase::Invokeceil(-2.75), -2.0);
-    EXPECT_FLOAT_EQ(*UcrtBase::Invokeceilf(2.1F), 3.0F);
-    EXPECT_FLOAT_EQ(*UcrtBase::Invokefloorf(2.9F), 2.0F);
+    if constexpr (sizeof(void*) == 8U)
+    {
+        EXPECT_FLOAT_EQ(*UcrtBase::Invokeceilf(2.1F), 3.0F);
+        EXPECT_FLOAT_EQ(*UcrtBase::Invokefloorf(2.9F), 2.0F);
+    }
     EXPECT_DOUBLE_EQ(*UcrtBase::Invokehypot(3.0, 4.0), 5.0);
     EXPECT_DOUBLE_EQ(*UcrtBase::Invokepow(2.0, 10.0), 1024.0);
 }

@@ -259,7 +259,7 @@ The AccessCheckByType function determines whether a security descriptor grants a
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByType`
 - **Syscall Reach:** `NtAccessCheckByType`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByType(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, void* objectTypeList, std::uint32_t objectTypeListLength, void* genericMapping, void* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccess, std::int32_t* accessStatus)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByType(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccess, std::int32_t* accessStatus)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -281,7 +281,7 @@ The AccessCheckByType function determines whether a security descriptor grants a
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByType(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &privilegeSetLengthVal, &grantedAccessVal, &accessStatusVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByType(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccess, std::int32_t* accessStatus);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -294,7 +294,7 @@ The AccessCheckByTypeAndAuditAlarm function determines whether a security descri
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernel32!BaseSetLastNTError`, `ntdll!RtlFreeAnsiString`, `kernelbase!AccessCheckByTypeAndAuditAlarmW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -321,7 +321,7 @@ The AccessCheckByTypeAndAuditAlarm function determines whether a security descri
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmA("", nullptr, "", "", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -334,7 +334,7 @@ Checks access for check by type and audit alarm w within the Win32 Advanced Secu
 - **Internal Behavior / Modes:** Straight-line execution (~39 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByTypeAndAuditAlarmW`
 - **Syscall Reach:** `NtAccessCheckByTypeAndAuditAlarm`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -361,7 +361,7 @@ Checks access for check by type and audit alarm w within the Win32 Advanced Secu
 std::uint32_t grantedAccessVal{};
 std::int32_t accessStatusVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmW(L"", nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::int32_t* accessStatus, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -374,7 +374,7 @@ The AccessCheckByTypeResultList function determines whether a security descripto
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByTypeResultList`
 - **Syscall Reach:** `NtAccessCheckByTypeResultList`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultList(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, void* objectTypeList, std::uint32_t objectTypeListLength, void* genericMapping, void* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultList(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -396,7 +396,7 @@ The AccessCheckByTypeResultList function determines whether a security descripto
 std::uint32_t privilegeSetLengthVal{};
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultList(nullptr, nullptr, nullptr, 0U, nullptr, 0U, nullptr, nullptr, &privilegeSetLengthVal, &grantedAccessListVal, &accessStatusListVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultList(void* pSecurityDescriptor, void* principalSelfSid, HANDLE clientToken, std::uint32_t desiredAccess, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, PRIVILEGE_SET* privilegeSet, std::uint32_t* privilegeSetLength, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -409,7 +409,7 @@ The AccessCheckByTypeResultListAndAuditAlarm function determines whether a secur
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernelbase!AccessCheckByTypeResultListAndAuditAlarmW`, `ntdll!RtlFreeAnsiString`, `kernel32!BaseSetLastNTError`
 - **Syscall Reach:** `NtAccessCheckByTypeResultListAndAuditAlarm`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -436,7 +436,7 @@ The AccessCheckByTypeResultListAndAuditAlarm function determines whether a secur
 std::uint32_t grantedAccessVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmA("", nullptr, "", "", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusListVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmA(const char* subsystemName, void* handleId, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -449,7 +449,7 @@ The AccessCheckByTypeResultListAndAuditAlarmByHandle function determines whether
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `kernel32!BaseSetLastNTError`, `ntdll!RtlFreeAnsiString`, `kernelbase!AccessCheckByTypeResultListAndAuditAlarmByHandleW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmByHandleA(const char* subsystemName, void* handleId, HANDLE clientToken, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmByHandleA(const char* subsystemName, void* handleId, HANDLE clientToken, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -477,7 +477,7 @@ The AccessCheckByTypeResultListAndAuditAlarmByHandle function determines whether
 std::uint32_t grantedAccessVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleA("", nullptr, nullptr, "", "", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessVal, &accessStatusListVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleA(const char* subsystemName, void* handleId, HANDLE clientToken, const char* objectTypeName, const char* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccess, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -490,7 +490,7 @@ Checks access for check by type result list and audit alarm by handle w within t
 - **Internal Behavior / Modes:** Straight-line execution (~41 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByTypeResultListAndAuditAlarmByHandleW`
 - **Syscall Reach:** `NtAccessCheckByTypeResultListAndAuditAlarmByHandle`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmByHandleW(const wchar_t* subsystemName, void* handleId, HANDLE clientToken, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmByHandleW(const wchar_t* subsystemName, void* handleId, HANDLE clientToken, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -518,7 +518,7 @@ Checks access for check by type result list and audit alarm by handle w within t
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(L"", nullptr, nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessListVal, &accessStatusListVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmByHandleW(const wchar_t* subsystemName, void* handleId, HANDLE clientToken, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -531,7 +531,7 @@ Checks access for check by type result list and audit alarm w within the Win32 A
 - **Internal Behavior / Modes:** Straight-line execution (~39 decompiled lines, zero internal branches).
 - **Direct Callees:** `kernelbase!AccessCheckByTypeResultListAndAuditAlarmW`
 - **Syscall Reach:** `NtAccessCheckByTypeResultListAndAuditAlarm`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, void* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
+- **Signature:** `std::int32_t CBNT_WINAPI AccessCheckByTypeResultListAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -558,7 +558,7 @@ Checks access for check by type result list and audit alarm w within the Win32 A
 std::uint32_t grantedAccessListVal{};
 std::uint32_t accessStatusListVal{};
 std::int32_t pfGenerateOnCloseVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmW(L"", nullptr, L"", L"", nullptr, nullptr, 0U, 0U, 0U, nullptr, 0U, nullptr, 0, &grantedAccessListVal, &accessStatusListVal, &pfGenerateOnCloseVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAccessCheckByTypeResultListAndAuditAlarmW(const wchar_t* subsystemName, void* handleId, const wchar_t* objectTypeName, const wchar_t* objectName, void* securityDescriptor, void* principalSelfSid, std::uint32_t desiredAccess, std::uint32_t auditType, std::uint32_t flags, OBJECT_TYPE_LIST* objectTypeList, std::uint32_t objectTypeListLength, GENERIC_MAPPING* genericMapping, std::int32_t objectCreation, std::uint32_t* grantedAccessList, std::uint32_t* accessStatusList, std::int32_t* pfGenerateOnClose);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -844,7 +844,7 @@ The AddConditionalAce function adds a conditional access control entry (ACE) to 
 - **Direct Callees:** `ntdll!RtlValidSid`, `kernel32!SetLastErrorStub`, `advapi32!LocalGetConditionForString`, `ntdll!RtlLengthSid`, `kernelbase!LocalAlloc`, `ntdll!RtlCopySid`, `msvcrt!memmove`, `ntdll!RtlAddAce`, `ntdll!RtlNtStatusToDosError`, `kernel32!LocalFreeStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `aclui!EditConditionalAceClaims`
-- **Signature:** `std::int32_t CBNT_WINAPI AddConditionalAce(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint8_t aceType, std::uint32_t accessMask, void* pSid, void* conditionStr, std::uint32_t* returnLength)`
+- **Signature:** `std::int32_t CBNT_WINAPI AddConditionalAce(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint8_t aceType, std::uint32_t accessMask, void* pSid, wchar_t* conditionStr, std::uint32_t* returnLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -861,7 +861,7 @@ The AddConditionalAce function adds a conditional access control entry (ACE) to 
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
 ```cpp
 std::uint32_t returnLengthVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAddConditionalAce(nullptr, 0U, 0U, 0U, 0U, nullptr, nullptr, &returnLengthVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAddConditionalAce(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint8_t aceType, std::uint32_t accessMask, void* pSid, wchar_t* conditionStr, std::uint32_t* returnLength);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -1153,7 +1153,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!AuditEnumerateCategories`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateCategories(void** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateCategories(GUID** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1165,7 +1165,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 ```cpp
 void* ppAuditCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateCategories(&ppAuditCategoriesArrayOut, &pdwCountReturnedVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateCategories(GUID** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1201,7 +1201,7 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 - **Direct Callees:** `sechost!AuditEnumerateSubCategories`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `auditcse!sub_18001815C`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateSubCategories(const void* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, void** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateSubCategories(const GUID* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, GUID** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1215,7 +1215,7 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 ```cpp
 void* ppAuditSubCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateSubCategories(nullptr, 0U, &ppAuditSubCategoriesArrayOut, &pdwCountReturnedVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditEnumerateSubCategories(const GUID* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, GUID** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1294,7 +1294,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!AuditLookupCategoryNameW`, `advapi32!AuditpUnicodeToAnsi`, `kernel32!SetLastErrorStub`, `sechost!AuditFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupCategoryNameA(const GUID* pAuditCategoryGuid, void* ppszCategoryName)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupCategoryNameA(const GUID* pAuditCategoryGuid, char** ppszCategoryName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1304,7 +1304,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameA(nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameA(const GUID* pAuditCategoryGuid, char** ppszCategoryName);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1317,7 +1317,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!AuditLookupCategoryNameW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, void* ppszCategoryName)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, wchar_t** ppszCategoryName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1327,7 +1327,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameW(nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, wchar_t** ppszCategoryName);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1340,7 +1340,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `sechost!AuditLookupSubCategoryNameW`, `advapi32!AuditpUnicodeToAnsi`, `kernel32!SetLastErrorStub`, `sechost!AuditFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupSubCategoryNameA(const GUID* pAuditSubCategoryGuid, void* ppszSubCategoryName)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupSubCategoryNameA(const GUID* pAuditSubCategoryGuid, char** ppszSubCategoryName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1350,7 +1350,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_HANDLE`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameA(nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameA(const GUID* pAuditSubCategoryGuid, char** ppszSubCategoryName);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1364,7 +1364,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 - **Direct Callees:** `sechost!AuditLookupSubCategoryNameW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `auditcse!sub_180018424`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, void* ppszSubCategoryName)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, wchar_t** ppszSubCategoryName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1374,7 +1374,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameW(nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, wchar_t** ppszSubCategoryName);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1387,7 +1387,7 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 - **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `kernel32!SetLastErrorStub`, `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlNtStatusToDosError`, `advapi32!AuditpQueryGlobalSacl`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditQueryGlobalSaclA(const char* objectTypeName, void* acl)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditQueryGlobalSaclA(const char* objectTypeName, ACL** acl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1397,7 +1397,7 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_IO_PENDING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclA("", nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclA(const char* objectTypeName, ACL** acl);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1410,7 +1410,7 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!AuditQueryGlobalSaclW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditQueryGlobalSaclW(const wchar_t* objectTypeName, void* acl)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditQueryGlobalSaclW(const wchar_t* objectTypeName, ACL** acl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1420,7 +1420,7 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclW(L"", nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeAuditQueryGlobalSaclW(const wchar_t* objectTypeName, ACL** acl);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3652,7 +3652,7 @@ The CreatePrivateObjectSecurityWithMultipleInheritance function allocates and in
 - **Direct Callees:** `kernelbase!CreatePrivateObjectSecurityWithMultipleInheritance`
 - **Syscall Reach:** `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtWaitForAlertByThreadId`
 - **Callers (1 across corpus):** `appventvirtualization!ORCreateKey`
-- **Signature:** `std::int32_t CBNT_WINAPI CreatePrivateObjectSecurityWithMultipleInheritance(void* parentDescriptor, void* creatorDescriptor, void** newDescriptor, void** objectTypes, std::uint32_t guidCount, std::int32_t isContainerObject, std::uint32_t autoInheritFlags, HANDLE token, GENERIC_MAPPING* genericMapping)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreatePrivateObjectSecurityWithMultipleInheritance(void* parentDescriptor, void* creatorDescriptor, void** newDescriptor, GUID** objectTypes, std::uint32_t guidCount, std::int32_t isContainerObject, std::uint32_t autoInheritFlags, HANDLE token, GENERIC_MAPPING* genericMapping)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3671,7 +3671,7 @@ The CreatePrivateObjectSecurityWithMultipleInheritance function allocates and in
 ```cpp
 void* newDescriptorOut = nullptr;
 void* objectTypesOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(nullptr, nullptr, &newDescriptorOut, &objectTypesOut, 0U, 0, 0U, nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeCreatePrivateObjectSecurityWithMultipleInheritance(void* parentDescriptor, void* creatorDescriptor, void** newDescriptor, GUID** objectTypes, std::uint32_t guidCount, std::int32_t isContainerObject, std::uint32_t autoInheritFlags, HANDLE token, GENERIC_MAPPING* genericMapping);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3816,7 +3816,7 @@ The CreateRestrictedToken function creates a new access token that is a restrict
 - **Direct Callees:** `kernelbase!CreateRestrictedToken`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `msfeedsbs!sub_180001030`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateRestrictedToken(HANDLE existingTokenHandle, std::uint32_t flags, std::uint32_t disableSidCount, void* sidsToDisable, std::uint32_t deletePrivilegeCount, void* privilegesToDelete, std::uint32_t restrictedSidCount, void* sidsToRestrict, HANDLE* newTokenHandle)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateRestrictedToken(HANDLE existingTokenHandle, std::uint32_t flags, std::uint32_t disableSidCount, SID_AND_ATTRIBUTES* sidsToDisable, std::uint32_t deletePrivilegeCount, LUID_AND_ATTRIBUTES* privilegesToDelete, std::uint32_t restrictedSidCount, SID_AND_ATTRIBUTES* sidsToRestrict, HANDLE* newTokenHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3834,7 +3834,7 @@ The CreateRestrictedToken function creates a new access token that is a restrict
 - **Possible Error / Status Codes:** `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `STATUS_INTEGER_OVERFLOW`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
 HANDLE newTokenHandleVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeCreateRestrictedToken(nullptr, 0U, 0U, nullptr, 0U, nullptr, 0U, nullptr, &newTokenHandleVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeCreateRestrictedToken(HANDLE existingTokenHandle, std::uint32_t flags, std::uint32_t disableSidCount, SID_AND_ATTRIBUTES* sidsToDisable, std::uint32_t deletePrivilegeCount, LUID_AND_ATTRIBUTES* privilegesToDelete, std::uint32_t restrictedSidCount, SID_AND_ATTRIBUTES* sidsToRestrict, HANDLE* newTokenHandle);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4399,7 +4399,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!CredMarshalCredentialA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialA(std::uint32_t credType, void* credential, void* marshaledCredential)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialA(std::uint32_t credType, void* credential, char** marshaledCredential)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4410,7 +4410,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialA(0U, nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialA(std::uint32_t credType, void* credential, char** marshaledCredential);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4424,7 +4424,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Direct Callees:** `sechost!CredMarshalCredentialW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `davclnt!sub_18000E9F8`
-- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialW(std::uint32_t credType, void* credential, void* marshaledCredential)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialW(std::uint32_t credType, void* credential, wchar_t** marshaledCredential)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4435,7 +4435,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialW(0U, nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeCredMarshalCredentialW(std::uint32_t credType, void* credential, wchar_t** marshaledCredential);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6567,7 +6567,7 @@ Retrieves the name and status of each service that depends on the specified serv
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `advapi32!ScMapRpcError`, `advapi32!ScConvertOffsets64`, `kernel32!SetLastErrorStub`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDependentServicesA(SC_HANDLE hService, std::uint32_t dwServiceState, void* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDependentServicesA(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSA* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6583,7 +6583,7 @@ Retrieves the name and status of each service that depends on the specified serv
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesA(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesA(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSA* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6597,7 +6597,7 @@ Retrieves the name and status of each service that depends on the specified serv
 - **Direct Callees:** `sechost!EnumDependentServicesW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (6 across corpus):** `appxdeploymentextensions.desktop!sub_180184578`, `comuid!sub_180014D84`, `iernonce!sub_18000291C`, `msi!CMsiOpExecute::StopService`, `rstrtmgr!SvcInfoDecorator::ResolveDepends`, `ttdrecord!TTD::UninstallMonitorService`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, void* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6613,7 +6613,7 @@ Retrieves the name and status of each service that depends on the specified serv
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesW(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeEnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6781,7 +6781,7 @@ Enumerates services in the specified service control manager database. The name 
 - **Internal Behavior / Modes:** Straight-line execution (~24 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!EnumServiceGroupW`
 - **Callers (4 across corpus):** `appventsubsystemcontroller!virtual_services::win32_wrappers::enum_services_stat`, `certmgr!sub_1800AA594`, `comuid!sub_18001EA10`, `filemgmt!sub_180014774`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumServicesStatusW(SC_HANDLE hSCManager, std::uint32_t dwServiceType, std::uint32_t dwServiceState, void* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned, std::uint32_t* resumeHandle)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumServicesStatusW(SC_HANDLE hSCManager, std::uint32_t dwServiceType, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned, std::uint32_t* resumeHandle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6800,7 +6800,7 @@ Enumerates services in the specified service control manager database. The name 
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
 std::uint32_t resumeHandleVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEnumServicesStatusW(nullptr, 0U, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal, &resumeHandleVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeEnumServicesStatusW(SC_HANDLE hSCManager, std::uint32_t dwServiceType, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned, std::uint32_t* resumeHandle);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6967,7 +6967,7 @@ Retrieves the permissions for the specified controller or provider. In `advapi32
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!EventAccessQuery`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
-- **Signature:** `std::uint32_t CBNT_WINAPI EventAccessQuery(void* guid, void* buffer, std::uint32_t* bufferSize)`
+- **Signature:** `std::uint32_t CBNT_WINAPI EventAccessQuery(GUID* guid, void* buffer, std::uint32_t* bufferSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6979,7 +6979,7 @@ Retrieves the permissions for the specified controller or provider. In `advapi32
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_ARITHMETIC_OVERFLOW`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`
 ```cpp
 std::uint32_t bufferSizeVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeEventAccessQuery(nullptr, nullptr, &bufferSizeVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeEventAccessQuery(GUID* guid, void* buffer, std::uint32_t* bufferSize);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7900,7 +7900,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntmarta!GetExplicitEntriesFromAclW`
 - **Callers (6 across corpus):** `cfgbkend!sub_18000AE00`, `cfgbkend!sub_18000C1E0`, `cfgbkend!sub_18000CC38`, `directxdatabasehelper!InitializeGraphicsSettingsRegKey`, `peerdistsh!sub_180030EF8`, `servicingcommon!CompareObjectSDToSddl`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetExplicitEntriesFromAclA(void* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetExplicitEntriesFromAclA(ACL* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7912,7 +7912,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 std::uint32_t pcCountOfExplicitEntriesVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclA(nullptr, &pcCountOfExplicitEntriesVal, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclA(ACL* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7925,7 +7925,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntmarta!GetExplicitEntriesFromAclW`
 - **Callers (6 across corpus):** `cfgbkend!sub_18000AE00`, `cfgbkend!sub_18000C1E0`, `cfgbkend!sub_18000CC38`, `directxdatabasehelper!InitializeGraphicsSettingsRegKey`, `peerdistsh!sub_180030EF8`, `servicingcommon!CompareObjectSDToSddl`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetExplicitEntriesFromAclW(void* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetExplicitEntriesFromAclW(ACL* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7937,7 +7937,7 @@ The GetExplicitEntriesFromAcl function retrieves an array of structures that des
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 std::uint32_t pcCountOfExplicitEntriesVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclW(nullptr, &pcCountOfExplicitEntriesVal, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetExplicitEntriesFromAclW(ACL* pacl, std::uint32_t* pcCountOfExplicitEntries, void* pListOfExplicitEntries);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8095,7 +8095,7 @@ The GetInheritanceSource function returns information about the source of inheri
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `advapi32!AccProvpLoadMartaFunctions`
 - **Callers (3 across corpus):** `dssec!CDSSecurityInfo::GetInheritSource`, `ntshrui!IsFolderPrivateForUser`, `rshx32!CNTFSSecurity::GetInheritSource`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetInheritanceSourceW(wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, std::int32_t container, void** pObjectClassGuids, std::uint32_t guidCount, ACL* pAcl, void* pfnArray, GENERIC_MAPPING* pGenericMapping, void* pInheritArray)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetInheritanceSourceW(wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, std::int32_t container, GUID** pObjectClassGuids, std::uint32_t guidCount, ACL* pAcl, void* pfnArray, GENERIC_MAPPING* pGenericMapping, void* pInheritArray)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8115,7 +8115,7 @@ The GetInheritanceSource function returns information about the source of inheri
 ```cpp
 wchar_t pObjectNameBuf[64]{};
 void* pObjectClassGuidsOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeGetInheritanceSourceW(pObjectNameBuf, 0U, 0U, 0, &pObjectClassGuidsOut, 0U, nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetInheritanceSourceW(wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, std::int32_t container, GUID** pObjectClassGuids, std::uint32_t guidCount, ACL* pAcl, void* pfnArray, GENERIC_MAPPING* pGenericMapping, void* pInheritArray);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8455,7 +8455,7 @@ The GetNamedSecurityInfo function retrieves a copy of the security descriptor fo
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntmarta!GetNamedSecurityInfoW`
 - **Callers (54 across corpus):** `acmigration!MakeRegistryWritable`, `appmgmts!AddAdminAccess`, `appraiser!Windows::Compat::Appraiser::AuxJsonOutputter::MakeFi`, `appventstreamingmanager!sub_180012294`, `appventstreamingmanager!sub_18001E724`, `appventvirtualization!ATL::AtlGetDacl`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetNamedSecurityInfoW(const wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, void* ppDacl, void* ppSacl, void** ppSecurityDescriptor)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetNamedSecurityInfoW(const wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, ACL** ppDacl, ACL** ppSacl, void** ppSecurityDescriptor)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8472,7 +8472,7 @@ The GetNamedSecurityInfo function retrieves a copy of the security descriptor fo
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeGetNamedSecurityInfoW(L"", 0U, 0U, nullptr, nullptr, nullptr, nullptr, &ppSecurityDescriptorOut);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetNamedSecurityInfoW(const wchar_t* pObjectName, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, ACL** ppDacl, ACL** ppSacl, void** ppSecurityDescriptor);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8614,7 +8614,7 @@ The GetSecurityDescriptorDacl function retrieves a pointer to the discretionary 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetSecurityDescriptorDacl`
 - **Callers (67 across corpus):** `aclui!CCentralPolicy::AddPolicyContent`, `aclui!CAdvancedListPage2::CanAclBeDisplayed`, `aclui!CPermPage::CanAclBeDisplayed`, `aclui!CAdvancedListPage2::GetACL`, `aclui!CEffectivePermissionModel::GetCapCapeObjects`, `aclui!CPermPage::InitDlg`
-- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorDacl(void* pSecurityDescriptor, std::int32_t* daclPresent, void* pDacl, std::int32_t* daclDefaulted)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorDacl(void* pSecurityDescriptor, std::int32_t* daclPresent, ACL** pDacl, std::int32_t* daclDefaulted)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8628,7 +8628,7 @@ The GetSecurityDescriptorDacl function retrieves a pointer to the discretionary 
 ```cpp
 std::int32_t daclPresentVal{};
 std::int32_t daclDefaultedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorDacl(nullptr, &daclPresentVal, nullptr, &daclDefaultedVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorDacl(void* pSecurityDescriptor, std::int32_t* daclPresent, ACL** pDacl, std::int32_t* daclDefaulted);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8735,7 +8735,7 @@ The GetSecurityDescriptorSacl function retrieves a pointer to the system access 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!GetSecurityDescriptorSacl`
 - **Callers (36 across corpus):** `aclui!CAdvancedListPage2::CanAclBeDisplayed`, `aclui!CEffectivePermissionModel::ComputeEffectivePermissio`, `aclui!CAdvancedDialogRoot::DetectObjectCAPID`, `aclui!CAdvancedListPage2::GetACL`, `aclui!CEffectivePermissionModel::GetCapCapeObjects`, `aclui!CSecurityDialogData::GetLabelNameAndSid`
-- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorSacl(void* pSecurityDescriptor, std::int32_t* saclPresent, void* pSacl, std::int32_t* saclDefaulted)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetSecurityDescriptorSacl(void* pSecurityDescriptor, std::int32_t* saclPresent, ACL** pSacl, std::int32_t* saclDefaulted)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8749,7 +8749,7 @@ The GetSecurityDescriptorSacl function retrieves a pointer to the system access 
 ```cpp
 std::int32_t saclPresentVal{};
 std::int32_t saclDefaultedVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorSacl(nullptr, &saclPresentVal, nullptr, &saclDefaultedVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityDescriptorSacl(void* pSecurityDescriptor, std::int32_t* saclPresent, ACL** pSacl, std::int32_t* saclDefaulted);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8762,7 +8762,7 @@ The GetSecurityInfo function retrieves a copy of the security descriptor for an 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntmarta!GetSecurityInfo`
 - **Callers (26 across corpus):** `aclayers!NS_WRPMitigation::MySfpIsHandleProtected`, `appidsvc!sub_180006B80`, `appxdeploymentextensions.desktop!sub_18019F25C`, `appxdeploymentserver!sub_1801011C8`, `appxdeploymentserver!sub_180134484`, `appxdeploymentserver!sub_180220324`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetSecurityInfo(HANDLE handle, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, void* ppDacl, void* ppSacl, void** ppSecurityDescriptor)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetSecurityInfo(HANDLE handle, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, ACL** ppDacl, ACL** ppSacl, void** ppSecurityDescriptor)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8779,7 +8779,7 @@ The GetSecurityInfo function retrieves a copy of the security descriptor for an 
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
 void* ppSecurityDescriptorOut = nullptr;
-const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityInfo(nullptr, 0U, 0U, nullptr, nullptr, nullptr, nullptr, &ppSecurityDescriptorOut);
+const auto res = CbNt::Layers::AdvApi32::InvokeGetSecurityInfo(HANDLE handle, std::uint32_t objectType, std::uint32_t securityInfo, void* ppsidOwner, void* ppsidGroup, ACL** ppDacl, ACL** ppSacl, void** ppSecurityDescriptor);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -9859,7 +9859,7 @@ The InitializeSid function initializes a security identifier (SID). In `advapi32
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!InitializeSid`
 - **Callers (10 across corpus):** `appventstreamingmanager!sub_18000E07C`, `appventsubsystemcontroller!ATL::CSid::CSid`, `appventvirtualization!ATL::CSid::CSid`, `appventvirtualization!ORGetRelativeSecurityDescriptor`, `appvstreamingux!sub_1800082A8`, `helppaneproxy!sub_180008FD8`
-- **Signature:** `std::int32_t CBNT_WINAPI InitializeSid(void* sid, void* pIdentifierAuthority, std::uint8_t nSubAuthorityCount)`
+- **Signature:** `std::int32_t CBNT_WINAPI InitializeSid(void* sid, SID_IDENTIFIER_AUTHORITY* pIdentifierAuthority, std::uint8_t nSubAuthorityCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9870,7 +9870,7 @@ The InitializeSid function initializes a security identifier (SID). In `advapi32
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeInitializeSid(nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::AdvApi32::InvokeInitializeSid(void* sid, SID_IDENTIFIER_AUTHORITY* pIdentifierAuthority, std::uint8_t nSubAuthorityCount);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10344,7 +10344,7 @@ The LogonUserEx function attempts to log a user on to the local computer. The lo
 
 - **Internal Behavior / Modes:** Straight-line execution (~30 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LogonUserCommonA`
-- **Signature:** `std::int32_t CBNT_WINAPI LogonUserExA(const char* username, const char* domain, const char* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, void* pQuotaLimits)`
+- **Signature:** `std::int32_t CBNT_WINAPI LogonUserExA(const char* username, const char* domain, const char* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, QUOTA_LIMITS* pQuotaLimits)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10364,7 +10364,7 @@ The LogonUserEx function attempts to log a user on to the local computer. The lo
 ```cpp
 HANDLE phTokenVal{};
 std::uint32_t pdwProfileLengthVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExA("", "", "", 0U, 0U, &phTokenVal, nullptr, nullptr, &pdwProfileLengthVal, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExA(const char* username, const char* domain, const char* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, QUOTA_LIMITS* pQuotaLimits);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10412,7 +10412,7 @@ The LogonUserEx function attempts to log a user on to the local computer. The lo
 - **Internal Behavior / Modes:** Straight-line execution (~30 decompiled lines, zero internal branches).
 - **Direct Callees:** `advapi32!LogonUserCommonW`
 - **Callers (5 across corpus):** `certca!myImpersonateSid`, `certcli!myImpersonateSid`, `certenroll!myImpersonateSid`, `sdengin2!CreateNetworkAccessTokenFromCreds`, `sdrsvc!CreateNetworkAccessTokenFromCreds`
-- **Signature:** `std::int32_t CBNT_WINAPI LogonUserExW(const wchar_t* username, const wchar_t* domain, const wchar_t* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, void* pQuotaLimits)`
+- **Signature:** `std::int32_t CBNT_WINAPI LogonUserExW(const wchar_t* username, const wchar_t* domain, const wchar_t* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, QUOTA_LIMITS* pQuotaLimits)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10432,7 +10432,7 @@ The LogonUserEx function attempts to log a user on to the local computer. The lo
 ```cpp
 HANDLE phTokenVal{};
 std::uint32_t pdwProfileLengthVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExW(L"", L"", L"", 0U, 0U, &phTokenVal, nullptr, nullptr, &pdwProfileLengthVal, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeLogonUserExW(const wchar_t* username, const wchar_t* domain, const wchar_t* password, std::uint32_t dwLogonType, std::uint32_t dwLogonProvider, HANDLE* phToken, void* ppLogonSid, void* ppProfileBuffer, std::uint32_t* pdwProfileLength, QUOTA_LIMITS* pQuotaLimits);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11368,7 +11368,7 @@ Retrieves quotas for account within the Local Security Authority; delegates to `
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
-- **Signature:** `std::int32_t CBNT_WINAPI LsaGetQuotasForAccount(void* accountHandle, void* quotaLimits)`
+- **Signature:** `std::int32_t CBNT_WINAPI LsaGetQuotasForAccount(void* accountHandle, QUOTA_LIMITS* quotaLimits)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11378,7 +11378,7 @@ Retrieves quotas for account within the Local Security Authority; delegates to `
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeLsaGetQuotasForAccount(nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeLsaGetQuotasForAccount(void* accountHandle, QUOTA_LIMITS* quotaLimits);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11589,7 +11589,7 @@ Invokes trust scanner within the Local Security Authority; delegates to `rpcrt4!
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
-- **Signature:** `std::intptr_t CBNT_WINAPI LsaInvokeTrustScanner(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uintptr_t contextValue3)`
+- **Signature:** `std::intptr_t CBNT_WINAPI LsaInvokeTrustScanner(std::uintptr_t contextValue, wchar_t* contextValue2, std::int32_t value, wchar_t* contextValue3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11601,7 +11601,7 @@ Invokes trust scanner within the Local Security Authority; delegates to `rpcrt4!
 - **Returns:** Returns `std::intptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeLsaInvokeTrustScanner(0ULL, 0ULL, 0, 0ULL);
+const auto res = CbNt::Layers::AdvApi32::InvokeLsaInvokeTrustScanner(std::uintptr_t contextValue, wchar_t* contextValue2, std::int32_t value, wchar_t* contextValue3);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -12602,7 +12602,7 @@ Updates or configures quotas for account within the Local Security Authority; de
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `rpcrt4!I_RpcMapWin32Status`
-- **Signature:** `std::int32_t CBNT_WINAPI LsaSetQuotasForAccount(void* accountHandle, void* quotaLimits)`
+- **Signature:** `std::int32_t CBNT_WINAPI LsaSetQuotasForAccount(void* accountHandle, QUOTA_LIMITS* quotaLimits)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12612,7 +12612,7 @@ Updates or configures quotas for account within the Local Security Authority; de
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetQuotasForAccount(nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeLsaSetQuotasForAccount(void* accountHandle, QUOTA_LIMITS* quotaLimits);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14976,7 +14976,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `sechost!QueryServiceConfigA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigA(SC_HANDLE hService, void* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
+- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigA(SC_HANDLE hService, QUERY_SERVICE_CONFIGA* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14989,7 +14989,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigA(nullptr, nullptr, 0U, &pcbBytesNeededVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigA(SC_HANDLE hService, QUERY_SERVICE_CONFIGA* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -15003,7 +15003,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Direct Callees:** `sechost!QueryServiceConfigW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (21 across corpus):** `acmigration!CheckDriverStatus`, `comuid!sub_18004FF88`, `devmgr!CDriver::CreateFromService`, `dtsh!QueryServiceConfigWithAlloc`, `gpprefcl!apmNtServiceMgr::queryServiceConfig`, `mdminst!sub_180004C34`
-- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigW(SC_HANDLE hService, void* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
+- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigW(SC_HANDLE hService, QUERY_SERVICE_CONFIGW* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15016,7 +15016,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigW(nullptr, nullptr, 0U, &pcbBytesNeededVal);
+const auto res = CbNt::Layers::AdvApi32::InvokeQueryServiceConfigW(SC_HANDLE hService, QUERY_SERVICE_CONFIGW* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16186,7 +16186,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 - **Direct Callees:** `kernelbase!RegEnumKeyExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (30 across corpus):** `cdosys!sub_180017978`, `cdosys!sub_18003F400`, `helppaneproxy!sub_180005798`, `iasmigplugin!sub_18002A4D8`, `iasrecst!sub_180005778`, `inetcomm!CFontCache::SetFaceNameFromReg`
-- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExA(HKEY hKey, std::uint32_t dwIndex, char* name, std::uint32_t* name2, std::uint32_t* reserved, char* buffer, std::uint32_t* outValue, void* lastWriteTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExA(HKEY hKey, std::uint32_t dwIndex, char* name, std::uint32_t* name2, std::uint32_t* reserved, char* buffer, std::uint32_t* outValue, FILETIME* lastWriteTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16207,7 +16207,7 @@ std::uint32_t name2Val{};
 std::uint32_t reservedVal{};
 char bufferBuf[64]{};
 std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExA(nullptr, 0U, nameBuf, &name2Val, &reservedVal, bufferBuf, &outValueVal, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExA(HKEY hKey, std::uint32_t dwIndex, char* name, std::uint32_t* name2, std::uint32_t* reserved, char* buffer, std::uint32_t* outValue, FILETIME* lastWriteTime);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16221,7 +16221,7 @@ Enumerates the subkeys of the specified open registry key. The function retrieve
 - **Direct Callees:** `kernelbase!RegEnumKeyExW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (354 across corpus):** `accessibilitycpl!ATManager::GetAccommodations`, `acmigration!CFineReaderShim::CheckFineReaderKey`, `acmigration!CollectRegistrySdbInfoToSave`, `acmigration!CFineReaderShim::FindFineReaderKeys`, `acmigration!FineReaderCollect`, `acmigration!AppCompatUtility::RegOperations::GetSubkeyNames`
-- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExW(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, void* lastWriteTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegEnumKeyExW(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, FILETIME* lastWriteTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16242,7 +16242,7 @@ std::uint32_t name2Val{};
 std::uint32_t reservedVal{};
 wchar_t wideBufferBuf[64]{};
 std::uint32_t outValueVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExW(nullptr, 0U, nameBuf, &name2Val, &reservedVal, wideBufferBuf, &outValueVal, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeRegEnumKeyExW(HKEY hKey, std::uint32_t dwIndex, wchar_t* name, std::uint32_t* name2, std::uint32_t* reserved, wchar_t* wideBuffer, std::uint32_t* outValue, FILETIME* lastWriteTime);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -16933,7 +16933,7 @@ Retrieves information about the specified registry key. In `advapi32.dll`, it ac
 - **Direct Callees:** `kernelbase!RegQueryInfoKeyW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (375 across corpus):** `acmigration!AppCompatUtility::RegOperations::GetStringValues`, `acmigration!AppCompatUtility::RegOperations::GetSubkeyNames`, `acmigration!MatchRegValues`, `advpack!GetNumberOfValues`, `advpack!SaveRestoreInfo`, `advpack!VerifyBackupRegData`
-- **Signature:** `std::int32_t CBNT_WINAPI RegQueryInfoKeyW(HKEY hKey, wchar_t* wideBuffer, std::uint32_t* outValue, std::uint32_t* reserved, std::uint32_t* cSubKeys, std::uint32_t* maxSubKeyLen, std::uint32_t* maxClassLen, std::uint32_t* cValues, std::uint32_t* maxValueNameLen, std::uint32_t* maxValueLen, std::uint32_t* securityDescriptor, void* lastWriteTime)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegQueryInfoKeyW(HKEY hKey, wchar_t* wideBuffer, std::uint32_t* outValue, std::uint32_t* reserved, std::uint32_t* cSubKeys, std::uint32_t* maxSubKeyLen, std::uint32_t* maxClassLen, std::uint32_t* cValues, std::uint32_t* maxValueNameLen, std::uint32_t* maxValueLen, std::uint32_t* securityDescriptor, FILETIME* lastWriteTime)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -16963,7 +16963,7 @@ std::uint32_t cValuesVal{};
 std::uint32_t maxValueNameLenVal{};
 std::uint32_t maxValueLenVal{};
 std::uint32_t securityDescriptorVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeRegQueryInfoKeyW(nullptr, wideBufferBuf, &outValueVal, &reservedVal, &cSubKeysVal, &maxSubKeyLenVal, &maxClassLenVal, &cValuesVal, &maxValueNameLenVal, &maxValueLenVal, &securityDescriptorVal, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeRegQueryInfoKeyW(HKEY hKey, wchar_t* wideBuffer, std::uint32_t* outValue, std::uint32_t* reserved, std::uint32_t* cSubKeys, std::uint32_t* maxSubKeyLen, std::uint32_t* maxClassLen, std::uint32_t* cValues, std::uint32_t* maxValueNameLen, std::uint32_t* maxValueLen, std::uint32_t* securityDescriptor, FILETIME* lastWriteTime);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -18736,7 +18736,7 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 - **Direct Callees:** `kernelbase!LocalAlloc`, `ntmarta!SetEntriesInAclW`, `kernel32!LocalFreeStub`, `advapi32!ConvertStringAToStringW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `cmcfg32!sub_180001A94`, `directxdatabasehelper!AddAllAppPackagesReadAccessToDACL`, `msdtcprx!sub_18001EDF4`
-- **Signature:** `std::uint32_t CBNT_WINAPI SetEntriesInAclA(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, void* newAcl)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SetEntriesInAclA(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, ACL** newAcl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18748,7 +18748,7 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclA(0U, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclA(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, ACL** newAcl);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -18761,7 +18761,7 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntmarta!SetEntriesInAclW`
 - **Callers (37 across corpus):** `acmigration!MakeRegistryWritable`, `aeinv!UtcThrottle::InitializeSecurityDesc`, `appmgmts!AddAdminAccess`, `appraiser!UtcThrottle::InitializeSecurityDesc`, `appraiser!Windows::Compat::Appraiser::AuxJsonOutputter::MakeFi`, `appventvirtualization!WcGrantFullAccessToAdmin`
-- **Signature:** `std::uint32_t CBNT_WINAPI SetEntriesInAclW(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, void* newAcl)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SetEntriesInAclW(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, ACL** newAcl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18773,7 +18773,7 @@ The SetEntriesInAcl function creates a new access control list (ACL) by merging 
 - **Returns:** If the function succeeds, the function returns ERROR_SUCCESS. If the function fails, it returns a nonzero error code defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclW(0U, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeSetEntriesInAclW(std::uint32_t cCountOfExplicitEntries, void* pListOfExplicitEntries, ACL* oldAcl, ACL** newAcl);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -19609,7 +19609,7 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 - **Direct Callees:** `sechost!StartServiceA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `cmdial32!sub_1800358D8`, `iprtrmgr!VerifyOrStartIpStack`, `tapi3!AllocClientResources`
-- **Signature:** `std::int32_t CBNT_WINAPI StartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, void* serviceArgVectors)`
+- **Signature:** `std::int32_t CBNT_WINAPI StartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const char** serviceArgVectors)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19620,7 +19620,7 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceA(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const char** serviceArgVectors);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -19678,7 +19678,7 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 - **Direct Callees:** `sechost!StartServiceW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (33 across corpus):** `acmigration!RealCloudPlayerApply`, `acmigration!CFineReaderShim::RestartService`, `acspecfc!NS_SproutService::RestartTabletInputService`, `appventsubsystemcontroller!virtual_services::win32_wrappers::start_service`, `axinstsv!AicpStartAIS`, `difxapi!pStartService`
-- **Signature:** `std::int32_t CBNT_WINAPI StartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, void* serviceArgVectors)`
+- **Signature:** `std::int32_t CBNT_WINAPI StartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const wchar_t** serviceArgVectors)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -19689,7 +19689,7 @@ Starts a service. In `advapi32.dll`, it accepts 3 parameter(s) (`hService`, `dwN
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceW(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::AdvApi32::InvokeStartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const wchar_t** serviceArgVectors);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

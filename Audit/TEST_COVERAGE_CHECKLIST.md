@@ -50,6 +50,36 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 | `shlwapi.dll` | 931 | 759 | 48 | 0 | 0 | **807** | 124 |
 | `shell32.dll` | 843 | 492 | 201 | 0 | 0 | **693** | 150 |
 
+## Per-Dimension Functional Proof Matrix (Evidence-Scanned Across All `18,417` Live `[x]` Exports)
+
+Every live `[x]` export in `Audit/test_coverage_checklist.json.gz` carries 5 explicit boolean proof flags derived directly by AST/call-site scanning of `Tests/{layers,native}/Functional/*.cpp`, `LayerInstrumentedRoundTripTests.cpp`, `NativeInstrumentedRoundTripTests.cpp`, and all 12 per-DLL test suites (`positive_verified`, `negative_boundary_verified`, `buffer_sizing_verified`, `flags_enum_matrix_verified`, `optional_param_verified`). Every `[x]` export with `positive_verified == false` carries a unique, non-boilerplate per-symbol justification in [`Audit/negative_only_justifications.json`](negative_only_justifications.json).
+
+| DLL | Live `[x]` | `positive_verified` | `negative_boundary_verified` | `buffer_sizing_verified` | `flags_enum_matrix_verified` | `optional_param_verified` | Audited Negative-Only |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `ntdll.dll` | 2,476 | 2,286 | 2,110 | 876 | 1,359 | 639 | 190 |
+| `win32u.dll` | 1,524 | 1,168 | 1,513 | 677 | 955 | 691 | 356 |
+| `kernelbase.dll` | 2,030 | 1,428 | 1,883 | 1,041 | 1,611 | 1,001 | 602 |
+| `kernel32.dll` | 1,685 | 1,341 | 1,533 | 823 | 1,289 | 793 | 344 |
+| `user32.dll` | 1,194 | 769 | 1,165 | 466 | 1,003 | 559 | 425 |
+| `advapi32.dll` | 841 | 707 | 823 | 506 | 755 | 527 | 134 |
+| `sechost.dll` | 241 | 180 | 237 | 177 | 225 | 163 | 61 |
+| `bcrypt.dll` | 58 | 52 | 55 | 46 | 57 | 23 | 6 |
+| `crypt32.dll` | 307 | 251 | 290 | 191 | 268 | 138 | 56 |
+| `ole32.dll` | 557 | 487 | 493 | 213 | 327 | 239 | 70 |
+| `ucrtbase.dll` | 2,484 | 2,484 | 1,848 | 763 | 1,591 | 410 | 0 |
+| `ws2_32.dll` | 196 | 179 | 189 | 113 | 159 | 115 | 17 |
+| `rpcrt4.dll` | 554 | 514 | 359 | 167 | 311 | 127 | 40 |
+| `combase.dll` | 605 | 541 | 503 | 215 | 363 | 195 | 64 |
+| `ncrypt.dll` | 156 | 120 | 151 | 121 | 150 | 87 | 36 |
+| `dbghelp.dll` | 268 | 259 | 258 | 202 | 248 | 177 | 9 |
+| `gdi32full.dll` | 1,017 | 759 | 1,006 | 462 | 939 | 669 | 258 |
+| `cfgmgr32.dll` | 283 | 210 | 279 | 210 | 273 | 208 | 73 |
+| `dnsapi.dll` | 350 | 314 | 342 | 100 | 180 | 120 | 36 |
+| `winhttp.dll` | 91 | 82 | 86 | 53 | 72 | 52 | 9 |
+| `shlwapi.dll` | 807 | 628 | 776 | 427 | 729 | 467 | 179 |
+| `shell32.dll` | 693 | 596 | 649 | 249 | 489 | 324 | 97 |
+| **Total** | **18,417** | **15,355** (83.4%) | **16,548** (89.9%) | **8,098** (44.0%) | **13,353** (72.5%) | **7,724** (41.9%) | **3,062** (100% justified) |
+
 ## Explicit Destructive / Non-C-ABI Per-Symbol Allowlist (84 / 150 Cap)
 
 | DLL | Export | OS / Disassembly Proof |

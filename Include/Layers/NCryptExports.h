@@ -1685,13 +1685,13 @@ using TFnNCryptProtectKey = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contextVa
     return (*fn)(contextValue, outWideText, outputBytes, flags, pMemPara, hWnd, contextValue2, dwFlags);
 }
 /// @brief Dynamic wrapper for `NCryptProtectSecret` (ord=94 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnNCryptProtectSecret = std::int32_t(CBNT_WINAPI*)(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, void** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob);
+using TFnNCryptProtectSecret = std::int32_t(CBNT_WINAPI*)(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob);
 [[nodiscard]] inline std::expected<TFnNCryptProtectSecret, LoadError> ResolveNCryptProtectSecret() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptProtectSecret>(s_cache, ModuleName, "NCryptProtectSecret");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, void** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptProtectSecret(void* hDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbData, std::uint32_t cbData, const void* pMemPara, HWND hWnd, std::uint8_t** ppbProtectedBlob, std::uint32_t* pcbProtectedBlob) noexcept
 {
     const auto fn = ResolveNCryptProtectSecret();
     if (!fn)
@@ -1909,13 +1909,13 @@ using TFnNCryptUnprotectKey = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t context
     return (*fn)(contextValue, contextValue2, context, window, contextValue3, contextValue4, value);
 }
 /// @brief Dynamic wrapper for `NCryptUnprotectSecret` (ord=108 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B).
-using TFnNCryptUnprotectSecret = std::int32_t(CBNT_WINAPI*)(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, void** ppbData, std::uint32_t* pcbData);
+using TFnNCryptUnprotectSecret = std::int32_t(CBNT_WINAPI*)(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData);
 [[nodiscard]] inline std::expected<TFnNCryptUnprotectSecret, LoadError> ResolveNCryptUnprotectSecret() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptUnprotectSecret>(s_cache, ModuleName, "NCryptUnprotectSecret");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, void** ppbData, std::uint32_t* pcbData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptUnprotectSecret(void* phDescriptor, std::uint32_t dwFlags, const std::uint8_t* pbProtectedBlob, std::uint32_t cbProtectedBlob, const void* pMemPara, HWND hWnd, std::uint8_t** ppbData, std::uint32_t* pcbData) noexcept
 {
     const auto fn = ResolveNCryptUnprotectSecret();
     if (!fn)

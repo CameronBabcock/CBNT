@@ -82,23 +82,6 @@ struct LocalObjectAttributes
 };
 static_assert(sizeof(LocalObjectAttributes) == (sizeof(void*) == 8U ? 48U : 24U), "LocalObjectAttributes ABI mismatch");
 
-struct LocalDiskSpaceInfo
-{
-    std::uint64_t ActualTotalAllocationUnits{ 0ULL };
-    std::uint64_t ActualAvailableAllocationUnits{ 0ULL };
-    std::uint64_t ActualPoolUnavailableAllocationUnits{ 0ULL };
-    std::uint64_t CallerTotalAllocationUnits{ 0ULL };
-    std::uint64_t CallerAvailableAllocationUnits{ 0ULL };
-    std::uint64_t CallerPoolUnavailableAllocationUnits{ 0ULL };
-    std::uint64_t UsedAllocationUnits{ 0ULL };
-    std::uint64_t TotalReservedAllocationUnits{ 0ULL };
-    std::uint64_t VolumeStorageReserveAllocationUnits{ 0ULL };
-    std::uint64_t AvailableCommittedAllocationUnits{ 0ULL };
-    std::uint64_t PoolAvailableAllocationUnits{ 0ULL };
-    std::uint32_t SectorsPerAllocationUnit{ 0U };
-    std::uint32_t BytesPerSector{ 0U };
-};
-
 struct LocalGamingDeviceModelInfo
 {
     std::uint32_t vendorId{ 0U };
@@ -632,14 +615,14 @@ void __stdcall W4KbP1TpWorkMainCb(PTP_CALLBACK_INSTANCE inst, void* ctxPtr, PTP_
         {
             ctx->enterCsStatus.store(*rEnt, std::memory_order_release);
             const auto rLeave = KB::InvokeLeaveCriticalSectionWhenCallbackReturns(
-                std::bit_cast<std::uintptr_t>(inst), ctx->cs);
+                inst, ctx->cs);
             ctx->leaveOk.store(rLeave.has_value(), std::memory_order_release);
         }
     }
     if (ctx->modToFree != nullptr)
     {
         const auto rFree = KB::InvokeFreeLibraryWhenCallbackReturns(
-            std::bit_cast<std::uintptr_t>(inst), ctx->modToFree);
+            inst, ctx->modToFree);
         ctx->freeLibOk.store(rFree.has_value(), std::memory_order_release);
     }
 }
@@ -882,8 +865,9 @@ int ChildW4KbP1Console()
             KB::InvokeGenerateConsoleCtrlEvent(CTRL_BREAK_EVENT, 0x7FFFFFFEU),
             "GenerateConsoleCtrlEvent[bogus_group_detached]");
 
-        LocalAllocConsoleOptions optsNoWin{ 2U /*ALLOC_CONSOLE_MODE_NO_WINDOW*/, 0, 0U };
-        std::uint32_t allocRes1 = 99U;
+        ALLOC_CONSOLE_OPTIONS optsNoWin{};
+        optsNoWin.mode = ALLOC_CONSOLE_MODE_NO_WINDOW;
+        ALLOC_CONSOLE_RESULT allocRes1 = ALLOC_CONSOLE_RESULT_NO_CONSOLE;
         const auto rAlloc1 = KB::InvokeAllocConsoleWithOptions(&optsNoWin, &allocRes1);
         bool allocated = false;
         if (rAlloc1.has_value())
@@ -891,7 +875,7 @@ int ChildW4KbP1Console()
             v.VerifyStatusZeroOrNeg(rAlloc1, "AllocConsoleWithOptions[no_window]");
             if (*rAlloc1 == 0)
             {
-                v.VerifyCond(allocRes1 <= 2U, "AllocConsoleWithOptions[result_enum_1]");
+                v.VerifyCond(static_cast<std::uint32_t>(allocRes1) <= 2U, "AllocConsoleWithOptions[result_enum_1]");
                 allocated = (allocRes1 == 1U || allocRes1 == 2U);
             }
         }
@@ -900,8 +884,9 @@ int ChildW4KbP1Console()
             v.VerifyCond(rAlloc1.error().code == LoadErrorCode::ExportNotFound, "AllocConsoleWithOptions[not_found]");
         }
 
-        LocalAllocConsoleOptions optsDefault{ 0U /*ALLOC_CONSOLE_MODE_DEFAULT*/, 0, 0U };
-        std::uint32_t allocRes2 = 99U;
+        ALLOC_CONSOLE_OPTIONS optsDefault{};
+        optsDefault.mode = ALLOC_CONSOLE_MODE_DEFAULT;
+        ALLOC_CONSOLE_RESULT allocRes2 = ALLOC_CONSOLE_RESULT_NO_CONSOLE;
         const auto rAlloc2 = KB::InvokeAllocConsoleWithOptions(&optsDefault, &allocRes2);
         if (rAlloc2.has_value())
         {
@@ -2464,7 +2449,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, FileSystemDirectoriesMappingAndFind)
             std::array<wchar_t, MAX_PATH + 32> tfW{};
             ExpectValEq(KB::InvokeGetTempFileNameW(tmpDir.Path().c_str(), L"cbn", 2U, tfW.data()), 2ULL, "GetTempFileNameW");
 
-            LocalDiskSpaceInfo dsiA{};
+            DISK_SPACE_INFORMATION dsiA{};
             const auto rDsiA = KB::InvokeGetDiskSpaceInformationA(tmpDirA.c_str(), &dsiA);
             ExpectHrOkOrNotFound(rDsiA, "GetDiskSpaceInformationA[temp_dir]");
             if (rDsiA.has_value())
@@ -2472,12 +2457,12 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, FileSystemDirectoriesMappingAndFind)
                 EXPECT_GT(dsiA.BytesPerSector, 0U);
             }
 
-            LocalDiskSpaceInfo dsiBad{};
+            DISK_SPACE_INFORMATION dsiBad{};
             ExpectHrErrOrNotFound(
                 KB::InvokeGetDiskSpaceInformationA("Z:\\cbnt_w4_no_such_drive_99999", &dsiBad),
                 "GetDiskSpaceInformationA[invalid_path]");
 
-            LocalDiskSpaceInfo dsiW{};
+            DISK_SPACE_INFORMATION dsiW{};
             const auto rDsiW = KB::InvokeGetDiskSpaceInformationW(tmpDir.Path().c_str(), &dsiW);
             ExpectHrOkOrNotFound(rDsiW, "GetDiskSpaceInformationW[temp_dir]");
             if (rDsiW.has_value())

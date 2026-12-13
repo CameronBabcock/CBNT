@@ -4673,13 +4673,13 @@ using TFnCoQueryAuthenticationServices = std::int32_t(CBNT_WINAPI*)(std::uint32_
     return (*fn)(pcAuthSvc, asAuthSvc);
 }
 /// @brief Dynamic wrapper for `CoQueryClientBlanket` (ord=321 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCoQueryClientBlanket = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities);
+using TFnCoQueryClientBlanket = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities);
 [[nodiscard]] inline std::expected<TFnCoQueryClientBlanket, LoadError> ResolveCoQueryClientBlanket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoQueryClientBlanket>(s_cache, ModuleName, "CoQueryClientBlanket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities) noexcept
 {
     const auto fn = ResolveCoQueryClientBlanket();
     if (!fn)
@@ -4689,13 +4689,13 @@ using TFnCoQueryClientBlanket = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pAuthn
     return (*fn)(pAuthnSvc, pAuthzSvc, pServerPrincName, pAuthnLevel, pImpLevel, pPrivs, pCapabilities);
 }
 /// @brief Dynamic wrapper for `CoQueryProxyBlanket` (ord=322 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCoQueryProxyBlanket = std::int32_t(CBNT_WINAPI*)(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites);
+using TFnCoQueryProxyBlanket = std::int32_t(CBNT_WINAPI*)(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites);
 [[nodiscard]] inline std::expected<TFnCoQueryProxyBlanket, LoadError> ResolveCoQueryProxyBlanket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCoQueryProxyBlanket>(s_cache, ModuleName, "CoQueryProxyBlanket");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites) noexcept
 {
     const auto fn = ResolveCoQueryProxyBlanket();
     if (!fn)
@@ -10018,13 +10018,13 @@ using TFnStringFromGUID2 = std::int32_t(CBNT_WINAPI*)(const GUID* rguid, wchar_t
     return (*fn)(rguid, str, cchMax);
 }
 /// @brief Dynamic wrapper for `StringFromIID` (ord=579 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnStringFromIID = std::int32_t(CBNT_WINAPI*)(const GUID* rclsid, void* outStr);
+using TFnStringFromIID = std::int32_t(CBNT_WINAPI*)(const GUID* rclsid, wchar_t** outStr);
 [[nodiscard]] inline std::expected<TFnStringFromIID, LoadError> ResolveStringFromIID() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStringFromIID>(s_cache, ModuleName, "StringFromIID");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStringFromIID(const GUID* rclsid, void* outStr) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStringFromIID(const GUID* rclsid, wchar_t** outStr) noexcept
 {
     const auto fn = ResolveStringFromIID();
     if (!fn)

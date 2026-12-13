@@ -6256,13 +6256,13 @@ using TFnFreeIconList = void(CBNT_WINAPI*)(void* iconList, std::int32_t count);
     return {};
 }
 /// @brief Dynamic wrapper for `GetCurrentProcessExplicitAppUserModelID` (ord=307 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetCurrentProcessExplicitAppUserModelID = std::int32_t(CBNT_WINAPI*)(void* appID);
+using TFnGetCurrentProcessExplicitAppUserModelID = std::int32_t(CBNT_WINAPI*)(wchar_t** appID);
 [[nodiscard]] inline std::expected<TFnGetCurrentProcessExplicitAppUserModelID, LoadError> ResolveGetCurrentProcessExplicitAppUserModelID() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCurrentProcessExplicitAppUserModelID>(s_cache, ModuleName, "GetCurrentProcessExplicitAppUserModelID");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCurrentProcessExplicitAppUserModelID(void* appID) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCurrentProcessExplicitAppUserModelID(wchar_t** appID) noexcept
 {
     const auto fn = ResolveGetCurrentProcessExplicitAppUserModelID();
     if (!fn)
@@ -10300,13 +10300,13 @@ using TFnSHEnumerateUnreadMailAccountsW = std::int32_t(CBNT_WINAPI*)(HKEY hKeyUs
     return (*fn)(hKeyUser, dwIndex, pszMailAddress, cchMailAddress);
 }
 /// @brief Dynamic wrapper for `SHEvaluateSystemCommandTemplate` (ord=483 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSHEvaluateSystemCommandTemplate = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszCmdTemplate, void* ppszApplication, void* ppszCommandLine, void* ppszParameters);
+using TFnSHEvaluateSystemCommandTemplate = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszCmdTemplate, wchar_t** ppszApplication, wchar_t** ppszCommandLine, wchar_t** ppszParameters);
 [[nodiscard]] inline std::expected<TFnSHEvaluateSystemCommandTemplate, LoadError> ResolveSHEvaluateSystemCommandTemplate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHEvaluateSystemCommandTemplate>(s_cache, ModuleName, "SHEvaluateSystemCommandTemplate");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHEvaluateSystemCommandTemplate(const wchar_t* pszCmdTemplate, void* ppszApplication, void* ppszCommandLine, void* ppszParameters) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHEvaluateSystemCommandTemplate(const wchar_t* pszCmdTemplate, wchar_t** ppszApplication, wchar_t** ppszCommandLine, wchar_t** ppszParameters) noexcept
 {
     const auto fn = ResolveSHEvaluateSystemCommandTemplate();
     if (!fn)
@@ -10912,13 +10912,13 @@ using TFnSHGetKnownFolderItem = std::int32_t(CBNT_WINAPI*)(const void* rfid, std
     return (*fn)(rfid, flags, hToken, riid, ppv);
 }
 /// @brief Dynamic wrapper for `SHGetKnownFolderPath` (ord=515 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSHGetKnownFolderPath = std::int32_t(CBNT_WINAPI*)(const void* rfid, std::uint32_t dwFlags, HANDLE hToken, void* ppszPath);
+using TFnSHGetKnownFolderPath = std::int32_t(CBNT_WINAPI*)(const void* rfid, std::uint32_t dwFlags, HANDLE hToken, wchar_t** ppszPath);
 [[nodiscard]] inline std::expected<TFnSHGetKnownFolderPath, LoadError> ResolveSHGetKnownFolderPath() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHGetKnownFolderPath>(s_cache, ModuleName, "SHGetKnownFolderPath");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHGetKnownFolderPath(const void* rfid, std::uint32_t dwFlags, HANDLE hToken, void* ppszPath) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHGetKnownFolderPath(const void* rfid, std::uint32_t dwFlags, HANDLE hToken, wchar_t** ppszPath) noexcept
 {
     const auto fn = ResolveSHGetKnownFolderPath();
     if (!fn)
@@ -10960,13 +10960,13 @@ using TFnSHGetMalloc = std::int32_t(CBNT_WINAPI*)(void** ppMalloc);
     return (*fn)(ppMalloc);
 }
 /// @brief Dynamic wrapper for `SHGetNameFromIDList` (ord=518 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSHGetNameFromIDList = std::int32_t(CBNT_WINAPI*)(const void* pidl, std::uint32_t sigdnName, void* ppszName);
+using TFnSHGetNameFromIDList = std::int32_t(CBNT_WINAPI*)(const void* pidl, std::uint32_t sigdnName, wchar_t** ppszName);
 [[nodiscard]] inline std::expected<TFnSHGetNameFromIDList, LoadError> ResolveSHGetNameFromIDList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHGetNameFromIDList>(s_cache, ModuleName, "SHGetNameFromIDList");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHGetNameFromIDList(const void* pidl, std::uint32_t sigdnName, void* ppszName) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHGetNameFromIDList(const void* pidl, std::uint32_t sigdnName, wchar_t** ppszName) noexcept
 {
     const auto fn = ResolveSHGetNameFromIDList();
     if (!fn)

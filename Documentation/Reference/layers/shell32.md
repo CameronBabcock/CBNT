@@ -8935,7 +8935,7 @@ Retrieves the application-defined, explicit Application User Model ID (AppUserMo
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!GetCurrentProcessExplicitAppUserModelID`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCurrentProcessExplicitAppUserModelID(void* appID)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCurrentProcessExplicitAppUserModelID(wchar_t** appID)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8944,7 +8944,7 @@ Retrieves the application-defined, explicit Application User Model ID (AppUserMo
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::Shell32::InvokeGetCurrentProcessExplicitAppUserModelID(nullptr);
+const auto res = CbNt::Layers::Shell32::InvokeGetCurrentProcessExplicitAppUserModelID(wchar_t** appID);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14936,7 +14936,7 @@ Enforces strict validation of parameters used in a call to CreateProcess or Shel
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHEvaluateSystemCommandTemplate`
 - **Callers (11 across corpus):** `rdpcorets!ExpandAppPath`, `searchfolder!CStartMenuProgramsResultSetManager::_GetProgramsRunR`, `sendmail!GetDefaultMailClientExePath`, `settingshandlers_startup!TmGetDetailsFromCrudeCmdLine`, `settingshandlers_storagesense!TmGetDetailsFromCrudeCmdLine`, `shlwapi!RunRegCommand`
-- **Signature:** `std::int32_t CBNT_WINAPI SHEvaluateSystemCommandTemplate(const wchar_t* pszCmdTemplate, void* ppszApplication, void* ppszCommandLine, void* ppszParameters)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHEvaluateSystemCommandTemplate(const wchar_t* pszCmdTemplate, wchar_t** ppszApplication, wchar_t** ppszCommandLine, wchar_t** ppszParameters)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14948,7 +14948,7 @@ Enforces strict validation of parameters used in a call to CreateProcess or Shel
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::Shell32::InvokeSHEvaluateSystemCommandTemplate(L"", nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::Shell32::InvokeSHEvaluateSystemCommandTemplate(const wchar_t* pszCmdTemplate, wchar_t** ppszApplication, wchar_t** ppszCommandLine, wchar_t** ppszParameters);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -15870,7 +15870,7 @@ Retrieves the full path of a known folder identified by the folder's KNOWNFOLDER
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetKnownFolderPath`
 - **Callers (171 across corpus):** `aeinv!Utility::GetDirectoriesToIgnoreForFullPathMatching`, `aeinv!Utility::GetDirectoriesToIgnoreForPartialPathMatchin`, `aeinv!OrphanFileFinder::GetListOfDirectoriesToSearch`, `appvcatalog!sub_180047FB8`, `appventsubsystemcontroller!AppV::Client::DataDirectoriesUtilities::GetDirectory`, `appventsubsystemcontroller!AppV::shared::GetKnownFolderPath`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetKnownFolderPath(const void* rfid, std::uint32_t dwFlags, HANDLE hToken, void* ppszPath)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetKnownFolderPath(const void* rfid, std::uint32_t dwFlags, HANDLE hToken, wchar_t** ppszPath)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15882,7 +15882,7 @@ Retrieves the full path of a known folder identified by the folder's KNOWNFOLDER
 - **Returns:** Type: HRESULT Returns S_OK if successful, or an error value otherwise, including the following:
 - **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::Shell32::InvokeSHGetKnownFolderPath(nullptr, 0U, nullptr, nullptr);
+const auto res = CbNt::Layers::Shell32::InvokeSHGetKnownFolderPath(const void* rfid, std::uint32_t dwFlags, HANDLE hToken, wchar_t** ppszPath);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -15945,7 +15945,7 @@ Retrieves the display name of an item identified by its IDList. In `shell32.dll`
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetNameFromIDList`
 - **Callers (20 across corpus):** `acppage!GetCaptionFromPidl`, `dxp!sub_1800170B0`, `explorerframe!SessionWatcherTelemetry::GetPathPropertiesFromPidl`, `explorerframe!SessionWatcherTelemetry::ScopeSearched_`, `explorerframe!CheckAndReNavigateToParentTask::_GetIDList`, `explorerframe!CNscTree::_IsItemNameInTree`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetNameFromIDList(const void* pidl, std::uint32_t sigdnName, void* ppszName)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetNameFromIDList(const void* pidl, std::uint32_t sigdnName, wchar_t** ppszName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15956,7 +15956,7 @@ Retrieves the display name of an item identified by its IDList. In `shell32.dll`
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::Shell32::InvokeSHGetNameFromIDList(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Shell32::InvokeSHGetNameFromIDList(const void* pidl, std::uint32_t sigdnName, wchar_t** ppszName);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 

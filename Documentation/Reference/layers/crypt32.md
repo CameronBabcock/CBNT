@@ -3111,7 +3111,7 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 - **Direct Callees:** `crypt32!MkWStr`, `crypt32!CertStrToNameW`, `kernelbase!GetLastError`, `crypt32!PkiNonzeroAlloc`, `kernelbase!WideCharToMultiByte`, `crypt32!PkiDefaultCryptFree`, `ntdll!RtlSetLastWin32Error`, `crypt32!ICM_Free`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `ikeext!CgaGetCgaCertSubject`
-- **Signature:** `std::int32_t CBNT_WINAPI CertStrToNameA(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, void* ppszError)`
+- **Signature:** `std::int32_t CBNT_WINAPI CertStrToNameA(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const char** ppszError)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3127,7 +3127,7 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 - **Possible Error / Status Codes:** `E_PENDING`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
-const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameA(0U, "", 0U, nullptr, nullptr, &pcbEncodedVal, nullptr);
+const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameA(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const char** ppszError);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3141,7 +3141,7 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `crypt32!PkiDefaultCryptFree`, `crypt32!PkiNonzeroAlloc`, `crypt32!X500KeyToOID`, `ucrtbase!strcmp`, `crypt32!UnicodeNameInfoEncode`, `crypt32!ChainIsWhiteSpace`, `crypt32!CryptEncodeObjectEx`, `crypt32!GetX500OID`, `crypt32!PkiRealloc`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (28 across corpus):** `appxdeploymentserver!sub_180207218`, `appxpackaging!Appx::Packaging::GetEncodedSubjectName`, `cdp!shared::CertificateFactory::GenerateNewSelfSignedCer`, `certcli!dsGetCAConfig`, `certenroll!myCertStrToName`
-- **Signature:** `std::int32_t CBNT_WINAPI CertStrToNameW(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, void* ppszError)`
+- **Signature:** `std::int32_t CBNT_WINAPI CertStrToNameW(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const wchar_t** ppszError)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3157,7 +3157,7 @@ The CertStrToName function converts a null-terminated X.500 string to an encoded
 - **Possible Error / Status Codes:** `E_PENDING`, `S_OK`, `E_INVALIDARG`, `E_UNEXPECTED`, `CRYPT_E_BAD_ENCODE`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `E_OUTOFMEMORY`, `EINVAL`, `ERANGE`, `ERROR_INSUFFICIENT_BUFFER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbEncodedVal{};
-const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameW(0U, L"", 0U, nullptr, nullptr, &pcbEncodedVal, nullptr);
+const auto res = CbNt::Layers::Crypt32::InvokeCertStrToNameW(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const wchar_t** ppszError);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6234,7 +6234,7 @@ The CryptUnprotectData function decrypts and does an integrity check of the data
 - **Direct Callees:** `ucrtbase!memset`, `dpapi!CryptUnprotectDataNoUI`, `kernelbase!LocalFree`, `crypt32!_CryptProtectPrompt`, `kernelbase!GetLastError`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (191 across corpus):** `aadcloudap!CookieCache::Decrypt`, `aadcloudap!TokenBindingHelper::VerifyBindingKeyCreationInfo`, `aadtb!ProtectDataWin32::Unprotect`, `actioncenter!CCheckInternal::DecryptAndLoadSetting`, `adpsvc!sub_1800337E0`, `cdp!cdp::FromLocalKey`
-- **Signature:** `std::int32_t CBNT_WINAPI CryptUnprotectData(void* pDataIn, void* ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut)`
+- **Signature:** `std::int32_t CBNT_WINAPI CryptUnprotectData(void* pDataIn, wchar_t** ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6249,7 +6249,7 @@ The CryptUnprotectData function decrypts and does an integrity check of the data
 - **Returns:** If the function succeeds, the function returns TRUE . If the function fails, it returns FALSE . For extended error information, call GetLastError.
 - **Possible Error / Status Codes:** `ERROR_INVALID_DATA`, `ERROR_INVALID_PARAMETER`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Crypt32::InvokeCryptUnprotectData(nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Crypt32::InvokeCryptUnprotectData(void* pDataIn, wchar_t** ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

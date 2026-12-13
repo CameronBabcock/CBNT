@@ -680,7 +680,7 @@ Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpc
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `rpcrt4!I_RpcBindingInqDynamicEndpointW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!I_RpcBindingInqDynamicEndpointW`
-- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqDynamicEndpoint(void* binding, void* dynamicEndpoint)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqDynamicEndpoint(void* binding, std::uint8_t** dynamicEndpoint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -690,7 +690,7 @@ Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpc
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpoint(nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpoint(void* binding, std::uint8_t** dynamicEndpoint);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -701,7 +701,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Executes RPC runtime internal `binding inq dynamic endpoint a` operation in `rpcrt4.dll` (ANSI narrow-character variant); operates directly in `rpcrt4.dll` with `2` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
-- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqDynamicEndpointA(void* binding, void* dynamicEndpoint)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqDynamicEndpointA(void* binding, std::uint8_t** dynamicEndpoint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -711,7 +711,7 @@ Executes RPC runtime internal `binding inq dynamic endpoint a` operation in `rpc
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointA(nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointA(void* binding, std::uint8_t** dynamicEndpoint);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -724,7 +724,7 @@ Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpc
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!PerformRpcInitialization`
 - **Callers (1 across corpus):** `rpcrt4!BindingAndIfToTower`
-- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqDynamicEndpointW(void* binding, void* dynamicEndpoint)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqDynamicEndpointW(void* binding, std::uint16_t** dynamicEndpoint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -734,7 +734,7 @@ Executes RPC runtime internal `binding inq dynamic endpoint w` operation in `rpc
 - **Returns:** `std::int32_t`: Win32/RPC/DNS status code (`0` = `ERROR_SUCCESS`) or boolean/count.
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointW(nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqDynamicEndpointW(void* binding, std::uint16_t** dynamicEndpoint);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -771,7 +771,7 @@ Executes RPC runtime internal `binding inq marshalled target info` operation in 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!OSF_CCALL::GetCallSecurityContext`, `rpcrt4!SECURITY_CONTEXT::InqMarshalledTargetInfo`
 - **Callers (1 across corpus):** `rpcss!CRpcSecurityCallbackManager::RpcSecurityCallbackFunc`
-- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqMarshalledTargetInfo(void* binding, std::uint32_t* marshalledTargetInfoSize, void* marshalledTargetInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingInqMarshalledTargetInfo(void* binding, std::uint32_t* marshalledTargetInfoSize, std::uint8_t** marshalledTargetInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -783,7 +783,7 @@ Executes RPC runtime internal `binding inq marshalled target info` operation in 
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
 std::uint32_t marshalledTargetInfoSizeVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqMarshalledTargetInfo(nullptr, &marshalledTargetInfoSizeVal, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingInqMarshalledTargetInfo(void* binding, std::uint32_t* marshalledTargetInfoSize, std::uint8_t** marshalledTargetInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -960,7 +960,7 @@ Executes RPC runtime internal `binding to static string binding w` operation in 
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!SVR_BINDING_HANDLE::ToStaticStringBinding`
-- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingToStaticStringBindingW(void* binding, void** stringBinding)`
+- **Signature:** `std::int32_t CBNT_WINAPI I_RpcBindingToStaticStringBindingW(void* binding, std::uint16_t** stringBinding)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -971,7 +971,7 @@ Executes RPC runtime internal `binding to static string binding w` operation in 
 - **Possible Error / Status Codes:** `RPC_S_INVALID_BINDING`
 ```cpp
 void* stringBindingOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingToStaticStringBindingW(nullptr, &stringBindingOut);
+const auto res = CbNt::Layers::RpcRt4::InvokeI_RpcBindingToStaticStringBindingW(void* binding, std::uint16_t** stringBinding);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3665,7 +3665,7 @@ Executes RPC/NDR marshaling `byte count pointer unmarshall` operation in `rpcrt4
 
 - **Internal Behavior / Modes:** Executes 12 conditional branch(es) and 0 loop(s) across ~120 decompiled lines.
 - **Direct Callees:** `rpcrt4!NdrpComputeConformance`, `rpcrt4!NdrSimpleStructMemorySize`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrUserMarshalMemorySize`, `rpcrt4!NdrNonEncapsulatedUnionMemorySize`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`, `rpcrt4!NdrSimpleTypeUnmarshall`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrByteCountPointerUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrByteCountPointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3678,7 +3678,7 @@ Executes RPC/NDR marshaling `byte count pointer unmarshall` operation in `rpcrt4
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrByteCountPointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -3994,7 +3994,7 @@ The NdrComplexArrayUnmarshall function unmarshals the complex array from the net
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrComplexArrayMemorySize`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrpComplexArrayUnmarshall`, `rpcrt4!NdrpUserMemoryValidate`, `rpcrt4!NdrFullPointerInsertRefId`
 - **Callers (11 across corpus):** `rpcrt4!NdrSupplementUnmarshall`, `rpcrt4!NdrpUnionUnmarshall`, `rpcrt4!NdrpXmitOrRepAsPtrUnmarshall`, `rpcrt4!NDR_PIPE_HELPER32::UnmarshallType`, `rpcrt4!NdrByteCountPointerUnmarshall`, `rpcrt4!NdrMesTypeDecode`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrComplexArrayUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrComplexArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4007,7 +4007,7 @@ The NdrComplexArrayUnmarshall function unmarshals the complex array from the net
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4112,7 +4112,7 @@ The NdrComplexStructUnmarshall function unmarshals the complex structure from th
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `uFlags2 & 0x11`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrComplexStructComputeConformanceSetup`, `rpcrt4!NdrpLoadNdrOleExtension`, `rpcrt4!NdrComplexStructMemorySize`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrSimpleStructComputeConformanceSetup`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`, `ntdll!memmove`, `rpcrt4!NdrpEndComputeConformanceContext`, `rpcrt4!NdrpArrayDimensions`
 - **Callers (11 across corpus):** `rpcrt4!NdrSupplementUnmarshall`, `rpcrt4!NdrpUnionUnmarshall`, `rpcrt4!NdrpXmitOrRepAsPtrUnmarshall`, `rpcrt4!NDR_PIPE_HELPER32::UnmarshallType`, `rpcrt4!NdrByteCountPointerUnmarshall`, `rpcrt4!NdrMesTypeDecode`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrComplexStructUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrComplexStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4125,7 +4125,7 @@ The NdrComplexStructUnmarshall function unmarshals the complex structure from th
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrComplexStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4228,7 +4228,7 @@ The NdrConformantArrayUnmarshall function unmarshals a conformant array.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpConformantArrayUnmarshall`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpUserMemoryValidate`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantArrayUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4241,7 +4241,7 @@ The NdrConformantArrayUnmarshall function unmarshals a conformant array.
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4322,7 +4322,7 @@ The NdrConformantStringUnmarshall function unmarshals the conformant string from
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpConformantStringUnmarshall`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!RpcRaiseException`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpUserMemoryValidate`
 - **Callers (4 across corpus):** `rpcrt4!NDR_UNMRSHL_POINTER_QUEUE_ELEMENT::Dispatch`, `rpcrt4!NdrpPointerUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrPointerUnmarshall`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantStringUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantStringUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4335,7 +4335,7 @@ The NdrConformantStringUnmarshall function unmarshals the conformant string from
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStringUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStringUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4436,7 +4436,7 @@ Executes RPC/NDR marshaling `conformant struct unmarshall` operation in `rpcrt4.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `uFlags2 & 0x11`.
 - **Direct Callees:** `rpcrt4!NdrpValidateCorrelatedValue`, `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrConformantStructComputeConformanceSetup`, `rpcrt4!NdrpValidateComputeConformanceValue`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpAddCorrelationData`, `rpcrt4!NdrpCheckClientTopLevelConformance`, `rpcrt4!NdrpUserMemoryValidate`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantStructUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4449,7 +4449,7 @@ Executes RPC/NDR marshaling `conformant struct unmarshall` operation in `rpcrt4.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4550,7 +4550,7 @@ Executes RPC/NDR marshaling `conformant varying array unmarshall` operation in `
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpConformantVaryingArrayUnmarshall`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrpUserMemoryValidate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantVaryingArrayUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantVaryingArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4563,7 +4563,7 @@ Executes RPC/NDR marshaling `conformant varying array unmarshall` operation in `
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4664,7 +4664,7 @@ Executes RPC/NDR marshaling `conformant varying struct unmarshall` operation in 
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `uFlags2 & 0x11`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `rpcrt4!NdrConformantVaryingStructComputeConformanceSetup`, `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!Feature_4038823224__private_IsEnabledDeviceUsageNoInline`, `rpcrt4!NdrpGetDisableClientHardeningAndLog`, `rpcrt4!NdrpCheckClientTopLevelConformance`, `rpcrt4!NdrpValidateComputeConformanceValue`, `rpcrt4!NdrpStringStructLen`, `rpcrt4!NdrpGetLHBackwardCompatOption`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantVaryingStructUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrConformantVaryingStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4677,7 +4677,7 @@ Executes RPC/NDR marshaling `conformant varying struct unmarshall` operation in 
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrConformantVaryingStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -5105,7 +5105,7 @@ Executes RPC/NDR marshaling `encapsulated union unmarshall` operation in `rpcrt4
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrSimpleTypeUnmarshall`, `rpcrt4!NdrpUnionUnmarshall`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrEncapsulatedUnionUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrEncapsulatedUnionUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5118,7 +5118,7 @@ Executes RPC/NDR marshaling `encapsulated union unmarshall` operation in `rpcrt4
 - **Possible Error / Status Codes:** `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrEncapsulatedUnionUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -5219,7 +5219,7 @@ Executes RPC/NDR marshaling `fixed array unmarshall` operation in `rpcrt4.dll`; 
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrFixedArrayUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrFixedArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5232,7 +5232,7 @@ Executes RPC/NDR marshaling `fixed array unmarshall` operation in `rpcrt4.dll`; 
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrFixedArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -5679,7 +5679,7 @@ The NdrInterfacePointerUnmarshall function unmarshalls the data referenced by th
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`
 - **Callers (4 across corpus):** `rpcrt4!NDR_UNMRSHL_POINTER_QUEUE_ELEMENT::Dispatch`, `rpcrt4!NdrpPointerUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrPointerUnmarshall`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrInterfacePointerUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrInterfacePointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5692,7 +5692,7 @@ The NdrInterfacePointerUnmarshall function unmarshalls the data referenced by th
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrInterfacePointerUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrInterfacePointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6286,7 +6286,7 @@ Executes RPC/NDR marshaling `non conformant string unmarshall` operation in `rpc
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `ntdll!memmove`, `rpcrt4!MultiplyWithOverflowCheck`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrNonConformantStringUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrNonConformantStringUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6299,7 +6299,7 @@ Executes RPC/NDR marshaling `non conformant string unmarshall` operation in `rpc
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonConformantStringUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6401,7 +6401,7 @@ Executes RPC/NDR marshaling `non encapsulated union unmarshall` operation in `rp
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpUnionUnmarshall`, `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrFullPointerInsertRefId`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrNonEncapsulatedUnionUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrNonEncapsulatedUnionUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6414,7 +6414,7 @@ Executes RPC/NDR marshaling `non encapsulated union unmarshall` operation in `rp
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrNonEncapsulatedUnionUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6720,7 +6720,7 @@ The NdrPointerUnmarshall function unmarshalls a top level pointer to anything. P
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrInterfacePointerUnmarshall`, `rpcrt4!NdrFullPointerQueryRefId`, `rpcrt4!NdrpAreFullPointerFormatsEquivalent`, `rpcrt4!NdrpCleanupClientOrphaning`, `rpcrt4!NdrpFreeOlePointer`, `rpcrt4!NdrpCheckMaybeNULLSizeisPointer`, `rpcrt4!NdrpGetAllocateAllNodesContext`, `rpcrt4!NdrpLogAllocateLeakEvent`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrPointerUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrPointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6733,7 +6733,7 @@ The NdrPointerUnmarshall function unmarshalls a top level pointer to anything. P
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrPointerUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrPointerUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -6853,7 +6853,7 @@ Executes RPC/NDR marshaling `range unmarshall` operation in `rpcrt4.dll`; delega
 
 - **Internal Behavior / Modes:** Dispatches `switch ((int)v7)` across 9 case(s) (incl. `1`, `2`, `4`, `3`, `5`, `13`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSafeAllocate`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrRangeUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrRangeUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6866,7 +6866,7 @@ Executes RPC/NDR marshaling `range unmarshall` operation in `rpcrt4.dll`; delega
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrRangeUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrRangeUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -7414,7 +7414,7 @@ The NdrSimpleStructUnmarshall function unmarshals the simple structure from the 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpEndComputeConformanceContext`, `rpcrt4!NdrSimpleStructComputeConformanceSetup`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`
 - **Callers (11 across corpus):** `rpcrt4!NdrSupplementUnmarshall`, `rpcrt4!NdrpUnionUnmarshall`, `rpcrt4!NdrpXmitOrRepAsPtrUnmarshall`, `rpcrt4!NDR_PIPE_HELPER32::UnmarshallType`, `rpcrt4!NdrByteCountPointerUnmarshall`, `rpcrt4!NdrMesTypeDecode`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrSimpleStructUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrSimpleStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7427,7 +7427,7 @@ The NdrSimpleStructUnmarshall function unmarshals the simple structure from the 
 - **Possible Error / Status Codes:** `RPC_S_OUT_OF_MEMORY`, `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrSimpleStructUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -7876,7 +7876,7 @@ The NdrUserMarshalUnmarshall function calls a user-defined unmarshal routine to 
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrpUserMarshalUnmarshall`, `rpcrt4!Feature_Servicing_MSRC106852RegressionFix__private_IsEna`, `rpcrt4!NdrpRecordCustomUnmarshal`, `rpcrt4!RpcRaiseException`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrUserMarshalUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrUserMarshalUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7889,7 +7889,7 @@ The NdrUserMarshalUnmarshall function calls a user-defined unmarshal routine to 
 - **Possible Error / Status Codes:** `STATUS_ACCESS_VIOLATION`, `RPC_S_INTERNAL_ERROR`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrUserMarshalUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -7990,7 +7990,7 @@ Executes RPC/NDR marshaling `varying array unmarshall` operation in `rpcrt4.dll`
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpCheckBound`, `rpcrt4!NdrpCheckCorrelation`, `rpcrt4!MultiplyWithOverflowCheck`, `ntdll!memmove`, `rpcrt4!RpcRaiseException`, `rpcrt4!NdrSafeAllocate`, `rpcrt4!NdrFullPointerInsertRefId`, `rpcrt4!NdrpEmbeddedPointerUnmarshall`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrVaryingArrayUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrVaryingArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8003,7 +8003,7 @@ Executes RPC/NDR marshaling `varying array unmarshall` operation in `rpcrt4.dll`
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrVaryingArrayUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -8103,7 +8103,7 @@ Executes RPC/NDR marshaling `xmit or rep as unmarshall` operation in `rpcrt4.dll
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrpXmitOrRepAsPtrUnmarshall`, `rpcrt4!NdrSafeAllocate`, `ntdll!memset`, `rpcrt4!NdrSimpleTypeUnmarshall`, `rpcrt4!NdrComplexStructUnmarshall`, `rpcrt4!NdrComplexArrayUnmarshall`, `rpcrt4!NdrSimpleStructUnmarshall`, `rpcrt4!NdrComplexArrayFree`, `rpcrt4!NdrConformantArrayFree`, `rpcrt4!NdrSupplementFree`
-- **Signature:** `std::uint8_t* CBNT_WINAPI NdrXmitOrRepAsUnmarshall(void* pStubMsg, void** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
+- **Signature:** `std::uint8_t* CBNT_WINAPI NdrXmitOrRepAsUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8116,7 +8116,7 @@ Executes RPC/NDR marshaling `xmit or rep as unmarshall` operation in `rpcrt4.dll
 - **Possible Error / Status Codes:** `RPC_S_INTERNAL_ERROR`, `RPC_S_OUT_OF_MEMORY`
 ```cpp
 void* ppMemoryOut = nullptr;
-const auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsUnmarshall(nullptr, &ppMemoryOut, nullptr, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeNdrXmitOrRepAsUnmarshall(void* pStubMsg, std::uint8_t** ppMemory, const std::uint8_t* pFormat, std::uint8_t fMustAlloc);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -8700,7 +8700,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcBindingInqAuthClientExW`, `rpcrt4!FreeWrapper`, `rpcrt4!CNlDelUnicodeAnsi::Convert`, `rpcrt4!CNlDelUnicodeAnsi::~CNlDelUnicodeAnsi`
 - **Callers (3 across corpus):** `msdtcprx!sub_18004F7E0`, `msdtcprx!sub_18004F9B0`, `rpcrt4!RpcBindingInqAuthClientA`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthClientExA(void* clientBinding, void* privs, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthClientExA(void* clientBinding, void* privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8718,7 +8718,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExA(nullptr, nullptr, nullptr, &authnLevelVal, &authnSvcVal, &authzSvcVal, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExA(void* clientBinding, void* privs, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8731,7 +8731,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`
 - **Callers (3 across corpus):** `msdtcprx!sub_180055B9C`, `msdtcprx!sub_180055DC4`, `rpcrt4!RpcBindingInqAuthClientExA`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthClientExW(void* clientBinding, void* privs, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthClientExW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8749,7 +8749,7 @@ A server application calls the RpcBindingInqAuthClientEx function to obtain exte
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExW(nullptr, nullptr, nullptr, &authnLevelVal, &authnSvcVal, &authzSvcVal, 0U);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientExW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc, std::uint32_t flags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8762,7 +8762,7 @@ A server application calls the RpcBindingInqAuthClient function to obtain the pr
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcpGetThreadContext`
 - **Callers (36 across corpus):** `adhsvc!sub_180002F60`, `appventsubsystemcontroller!VerifyAuthLevelAndService`, `appventsubsystems64!VerifyAuthLevelAndService`, `authz!AuthzpAllocateQuotaHandle`, `bthserv!BthServRpcAuthenticate`, `combase!CServerSecurity::QueryBlanket`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthClientW(void* clientBinding, void* privs, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthClientW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8779,7 +8779,7 @@ A server application calls the RpcBindingInqAuthClient function to obtain the pr
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientW(nullptr, nullptr, nullptr, &authnLevelVal, &authnSvcVal, &authzSvcVal);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthClientW(void* clientBinding, void* privs, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, std::uint32_t* authzSvc);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8822,7 +8822,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcBindingInqAuthInfoExW`, `rpcrt4!CNlDelUnicodeAnsi::Convert`, `rpcrt4!CNlDelUnicodeAnsi::~CNlDelUnicodeAnsi`
 - **Callers (1 across corpus):** `rpcrt4!RpcBindingInqAuthInfoA`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthInfoExA(void* binding, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthInfoExA(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8841,7 +8841,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExA(nullptr, nullptr, &authnLevelVal, &authnSvcVal, nullptr, &authzSvcVal, 0U, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExA(void* binding, std::uint8_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8854,7 +8854,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!DuplicateString`, `rpcrt4!CLIENT_AUTH_INFO::IsStdCredsSecurityProvider`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!FreeWrapper`
 - **Callers (3 across corpus):** `combase!QueryBlanketFromChannel`, `rpcrt4!RpcBindingInqAuthInfoExA`, `rpcrt4!RpcBindingInqAuthInfoW`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthInfoExW(void* binding, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthInfoExW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8873,7 +8873,7 @@ The RpcBindingInqAuthInfoEx function returns authentication, authorization, and 
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExW(nullptr, nullptr, &authnLevelVal, &authnSvcVal, nullptr, &authzSvcVal, 0U, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoExW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc, std::uint32_t rpcQosVersion, void* securityQOS);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8885,7 +8885,7 @@ The RpcBindingInqAuthInfo function returns authentication and authorization info
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcBindingInqAuthInfoExW`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthInfoW(void* binding, void* serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingInqAuthInfoW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8902,7 +8902,7 @@ The RpcBindingInqAuthInfo function returns authentication and authorization info
 std::uint32_t authnLevelVal{};
 std::uint32_t authnSvcVal{};
 std::uint32_t authzSvcVal{};
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoW(nullptr, nullptr, &authnLevelVal, &authnSvcVal, nullptr, &authzSvcVal);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingInqAuthInfoW(void* binding, std::uint16_t** serverPrincName, std::uint32_t* authnLevel, std::uint32_t* authnSvc, void* authIdentity, std::uint32_t* authzSvc);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9215,7 +9215,7 @@ The RpcBindingToStringBinding function returns a string representation of a bind
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!PerformRpcInitialization`
 - **Callers (99 across corpus):** `adhsvc!sub_180002F60`, `appmgmts!CRpcServerUtility::AllowLocalOnlyServerSecurityCallb`, `audiosrv!ServerEndpointIsStarted`, `combase!CheckAccess`, `combase!GetClientNetworkAddress`, `combase!InquireStringBindings`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingToStringBindingW(void* binding, void* stringBinding)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcBindingToStringBindingW(void* binding, std::uint16_t** stringBinding)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9225,7 +9225,7 @@ The RpcBindingToStringBinding function returns a string representation of a bind
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_BINDING`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingToStringBindingW(nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcBindingToStringBindingW(void* binding, std::uint16_t** stringBinding);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9327,7 +9327,7 @@ Server programs use the RpcCertGeneratePrincipalName function to generate princi
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcCertGeneratePrincipalNameW`, `rpcrt4!CNlDelUnicodeAnsi::Convert`, `rpcrt4!CNlDelUnicodeAnsi::~CNlDelUnicodeAnsi`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcCertGeneratePrincipalNameA(const void* context, std::uint32_t flags, void* pBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcCertGeneratePrincipalNameA(const void* context, std::uint32_t flags, std::uint8_t** pBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9338,7 +9338,7 @@ Server programs use the RpcCertGeneratePrincipalName function to generate princi
 - **Returns:** This function does not return a value.
 - **Possible Error / Status Codes:** `RPC_S_CANNOT_SUPPORT`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameA(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameA(const void* context, std::uint32_t flags, std::uint8_t** pBuffer);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9351,7 +9351,7 @@ Server programs use the RpcCertGeneratePrincipalName function to generate princi
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!IsProcessAndProvisionCertificatePresent`, `rpcrtremote!GeneratePrincipalName`, `rpcrt4!RPC_STATUSFromHRESULT`
 - **Callers (5 across corpus):** `combase!CSSL::PrincipalName`, `msdtcprx!sub_18004FCCC`, `msdtcprx!sub_180063228`, `rpcrt4!OSF_SCALL::GetServerPrincipalName`, `rpcrt4!RpcCertGeneratePrincipalNameA`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcCertGeneratePrincipalNameW(const void* context, std::uint32_t flags, void* pBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcCertGeneratePrincipalNameW(const void* context, std::uint32_t flags, std::uint16_t** pBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -9362,7 +9362,7 @@ Server programs use the RpcCertGeneratePrincipalName function to generate princi
 - **Returns:** This function does not return a value.
 - **Possible Error / Status Codes:** `RPC_S_CANNOT_SUPPORT`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameW(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcCertGeneratePrincipalNameW(const void* context, std::uint32_t flags, std::uint16_t** pBuffer);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -9996,7 +9996,7 @@ The RpcMgmtEpEltInqNext function returns one element from an endpoint map.
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `rpcrt4!NdrClientCall3`, `rpcrt4!TowerExplode`, `rpcrt4!A2WAttachHelper`, `rpcrt4!FreeWrapper`, `rpcrt4!GENERIC_OBJECT::InvalidHandle`, `rpcrt4!RpcStringBindingComposeW`, `rpcrt4!RpcBindingFromStringBindingW`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!RpcBindingToStringBindingW`
 - **Callers (1 across corpus):** `rpcrt4!RpcMgmtEpEltInqNextW`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcMgmtEpEltInqNextA(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, void* annotation)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcMgmtEpEltInqNextA(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint8_t** annotation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10009,7 +10009,7 @@ The RpcMgmtEpEltInqNext function returns one element from an endpoint map.
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_STRING_UUID`, `ERROR_SUCCESS`, `RPC_S_INVALID_STRING_BINDING`, `RPC_S_PROTSEQ_NOT_SUPPORTED`, `RPC_S_INVALID_RPC_PROTSEQ`, `RPC_S_INVALID_ENDPOINT_FORMAT`, `RPC_S_STRING_TOO_LONG`, `RPC_S_INVALID_NET_ADDR`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextA(nullptr, nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextA(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint8_t** annotation);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10022,7 +10022,7 @@ The RpcMgmtEpEltInqNext function returns one element from an endpoint map.
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!RpcMgmtEpEltInqNextA`, `rpcrt4!A2WAttachHelper`, `rpcrt4!FreeWrapper`
 - **Callers (1 across corpus):** `ntdsapi!DRSGetPartialRpcBindingByInstance`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcMgmtEpEltInqNextW(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, void* annotation)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcMgmtEpEltInqNextW(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint16_t** annotation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10035,7 +10035,7 @@ The RpcMgmtEpEltInqNext function returns one element from an endpoint map.
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_OUTOFMEMORY`, `RPC_S_INVALID_STRING_UUID`, `ERROR_SUCCESS`, `RPC_S_INVALID_STRING_BINDING`, `RPC_S_PROTSEQ_NOT_SUPPORTED`, `RPC_S_INVALID_RPC_PROTSEQ`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextW(nullptr, nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtEpEltInqNextW(void* inquiryContext, void* ifId, void* binding, GUID* objectUuid, std::uint16_t** annotation);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10167,7 +10167,7 @@ The RpcMgmtInqServerPrincName function returns a server's principal name.
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!ThreadSelf`, `rpcrt4!RpcpPurgeEEInfoFromThreadIfNecessary`, `rpcrt4!AllocWrapper`, `rpcrt4!NdrClientCall3`, `rpcrt4!A2WAttachHelper`, `rpcrt4!FreeWrapper`, `rpcrt4!RPC_SERVER::InquirePrincipalName`, `rpcrt4!PerformRpcInitialization`
 - **Callers (22 across corpus):** `certcli!crSetRPCSecurity`, `dot3api!STRING_BINDING_HANDLE_bind`, `dusmsvc!STRING_HANDLE_bind`, `frameserverclient!FSRpcBindToServerByEndpointName`, `frameservermonitorclient!sub_180023958`, `luiapi!STRING_BINDING_HANDLE_bind`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcMgmtInqServerPrincNameW(void* binding, std::uint32_t authnSvc, void* serverPrincName)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcMgmtInqServerPrincNameW(void* binding, std::uint32_t authnSvc, std::uint16_t** serverPrincName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10178,7 +10178,7 @@ The RpcMgmtInqServerPrincName function returns a server's principal name.
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_BINDING`, `RPC_S_WRONG_KIND_OF_BINDING`, `ERROR_OUTOFMEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtInqServerPrincNameW(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcMgmtInqServerPrincNameW(void* binding, std::uint32_t authnSvc, std::uint16_t** serverPrincName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10500,7 +10500,7 @@ The RpcNsBindingInqEntryName function returns the entry name from which the bind
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `rpcrt4!ShouldSkipLogging`, `kernel32!GetCurrentProcessId`, `kernelbase!GetCommandLineW`, `rpcrt4!McTemplateU0zd_EtwEventWriteTransfer`
 - **Callers (1 across corpus):** `rpcrt4!RpcNsBindingInqEntryNameA`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcNsBindingInqEntryNameW(void* binding, std::uint32_t entryNameSyntax, void* entryName)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcNsBindingInqEntryNameW(void* binding, std::uint32_t entryNameSyntax, std::uint16_t** entryName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10511,7 +10511,7 @@ The RpcNsBindingInqEntryName function returns the entry name from which the bind
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_BINDING`, `RPC_S_NO_ENTRY_NAME`, `RPC_S_INVALID_NAME_SYNTAX`, `RPC_S_UNSUPPORTED_NAME_SYNTAX`, `RPC_S_INCOMPLETE_NAME`, `RPC_S_CANNOT_SUPPORT`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcNsBindingInqEntryNameW(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcNsBindingInqEntryNameW(void* binding, std::uint32_t entryNameSyntax, std::uint16_t** entryName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10873,7 +10873,7 @@ The RpcServerInqDefaultPrincName function obtains the default principal name for
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!FindServerCredentials`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!SECURITY_CREDENTIALS::InquireDefaultPrincName`, `rpcrt4!DuplicateString`, `rpcrt4!SECURITY_CREDENTIALS::DereferenceCredentials`
 - **Callers (38 across corpus):** `adhsvc!sub_180006620`, `aphostservice!CommsSecureRpcServer::Initialize`, `authz!AuthzrInitializeRemoteAccessCheck`, `bthserv!BthServStartRPC`, `dot3svc!LanSvcStartRPCServer`, `dpapisrv!InitializeBackupKeyServer`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInqDefaultPrincNameW(std::uint32_t authnSvc, void* princName)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcServerInqDefaultPrincNameW(std::uint32_t authnSvc, std::uint16_t** princName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10883,7 +10883,7 @@ The RpcServerInqDefaultPrincName function obtains the default principal name for
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `ERROR_OUTOFMEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInqDefaultPrincNameW(0U, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcServerInqDefaultPrincNameW(std::uint32_t authnSvc, std::uint16_t** princName);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12311,7 +12311,7 @@ The RpcStringBindingCompose function creates a string binding handle.
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!AllocWrapper`, `rpcrt4!DuplicateString`, `rpcrt4!DCE_BINDING::StringBindingCompose`, `rpcrt4!DCE_BINDING::`scalar deleting destructor'`, `rpcrt4!PerformRpcInitialization`, `rpcrt4!RPC_UUID::ConvertFromString`
 - **Callers (374 across corpus):** `accountaccessor!sub_18002DFD4`, `accountsrt!sub_180038C50`, `acgenral!AicpCreateBindingHandleEx`, `activationmanager!AicpCreateBindingHandleEx`, `adhapi!sub_1800030E8`, `advapi32!GetBindingHandle`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcStringBindingComposeW(std::uint16_t* objUuid, std::uint16_t* protSeq, std::uint16_t* networkAddr, std::uint16_t* endpoint, std::uint16_t* options, void* stringBinding)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcStringBindingComposeW(std::uint16_t* objUuid, std::uint16_t* protSeq, std::uint16_t* networkAddr, std::uint16_t* endpoint, std::uint16_t* options, std::uint16_t** stringBinding)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12325,7 +12325,7 @@ The RpcStringBindingCompose function creates a string binding handle.
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_STRING_UUID`, `ERROR_OUTOFMEMORY`, `ERROR_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingComposeW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingComposeW(std::uint16_t* objUuid, std::uint16_t* protSeq, std::uint16_t* networkAddr, std::uint16_t* endpoint, std::uint16_t* options, std::uint16_t** stringBinding);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12365,7 +12365,7 @@ The RpcStringBindingParse function returns the object UUID part and the address 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!VerifyStackAvailable`, `ntdll!memmove`, `rpcrt4!AllocWrapper`, `rpcrt4!DCE_BINDING::DCE_BINDING`, `rpcrt4!DuplicateString`, `rpcrt4!DCE_BINDING::ObjectUuidCompose`, `rpcrt4!AllocateEmptyString`, `rpcrt4!RpcStringFreeW`, `rpcrt4!DCE_BINDING::`scalar deleting destructor'`, `rpcrt4!PerformRpcInitialization`
 - **Callers (100 across corpus):** `adhsvc!sub_180002F60`, `appmgmts!CRpcServerUtility::AllowLocalOnlyServerSecurityCallb`, `audiosrv!ServerEndpointIsStarted`, `combase!CheckAccess`, `combase!CFastBH::CreateFromBindingString`, `combase!GetClientNetworkAddress`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcStringBindingParseW(std::uint16_t* stringBinding, void* objUuid, void* protseq, void* networkAddr, void* endpoint, void* networkOptions)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcStringBindingParseW(std::uint16_t* stringBinding, std::uint16_t** objUuid, std::uint16_t** protseq, std::uint16_t** networkAddr, std::uint16_t** endpoint, std::uint16_t** networkOptions)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12379,7 +12379,7 @@ The RpcStringBindingParse function returns the object UUID part and the address 
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_INVALID_STRING_BINDING`, `ERROR_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingParseW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringBindingParseW(std::uint16_t* stringBinding, std::uint16_t** objUuid, std::uint16_t** protseq, std::uint16_t** networkAddr, std::uint16_t** endpoint, std::uint16_t** networkOptions);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12414,7 +12414,7 @@ The RpcStringFree function frees a character string allocated by the RPC run-tim
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!FreeWrapper`, `rpcrt4!PerformRpcInitialization`
 - **Callers (1,047 across corpus):** `aadauthhelper!DeviceRegistrationStateApi::PopulateJoinInfo`, `aadcloudap!DeviceRegistrationStateApi::PopulateJoinInfo`, `aadcloudap!AikController::UpdateAik`, `accountaccessor!sub_18002DFD4`, `accountsrt!sub_1800397D4`, `acgenral!AicpCreateBindingHandleEx`
-- **Signature:** `std::int32_t CBNT_WINAPI RpcStringFreeW(void* string)`
+- **Signature:** `std::int32_t CBNT_WINAPI RpcStringFreeW(std::uint16_t** string)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12423,7 +12423,7 @@ The RpcStringFree function frees a character string allocated by the RPC run-tim
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringFreeW(nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeRpcStringFreeW(std::uint16_t** string);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12784,7 +12784,7 @@ The UuidToString function converts a UUID to a string. In `rpcrt4.dll`, it accep
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!PerformRpcInitialization`, `rpcrt4!RPC_UUID::ConvertToString`, `rpcrt4!W2AAttachHelper`
 - **Callers (51 across corpus):** `appcontracts!RemoteApplicationContractExecutable::BeginLaunch`, `azroles!sub_180050F04`, `comsvcs!CRMClerkBase::DumpLogRecord`, `crypt32!CertDiagPrvXmlFormatUuid`, `cryptuiwizard!sub_180007AA0`, `logoncli!NetpDcBuildRelativeDnsName`
-- **Signature:** `std::int32_t CBNT_WINAPI UuidToStringA(const void* uuid, void* stringUuid)`
+- **Signature:** `std::int32_t CBNT_WINAPI UuidToStringA(const void* uuid, std::uint8_t** stringUuid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12794,7 +12794,7 @@ The UuidToString function converts a UUID to a string. In `rpcrt4.dll`, it accep
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_OUT_OF_MEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringA(nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringA(const void* uuid, std::uint8_t** stringUuid);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12807,7 +12807,7 @@ The UuidToString function converts a UUID to a string. In `rpcrt4.dll`, it accep
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!AllocWrapper`, `rpcrt4!RPC_UUID::ConvertToString`, `rpcrt4!PerformRpcInitialization`
 - **Callers (468 across corpus):** `aadauthhelper!DeviceRegistrationStateApi::PopulateJoinInfo`, `aadcloudap!DeviceRegistrationStateApi::PopulateJoinInfo`, `aadcloudap!AikController::UpdateAik`, `advapi32!SddlpUuidToString`, `apmon!Ncd::NWsdUtil::CreateWFDControl`, `apmon!IppMon::GeneratePortName`
-- **Signature:** `std::int32_t CBNT_WINAPI UuidToStringW(const void* uuid, void* stringUuid)`
+- **Signature:** `std::int32_t CBNT_WINAPI UuidToStringW(const void* uuid, std::uint16_t** stringUuid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12817,7 +12817,7 @@ The UuidToString function converts a UUID to a string. In `rpcrt4.dll`, it accep
 - **Returns:** Note For a list of valid error codes, see RPC Return Values .
 - **Possible Error / Status Codes:** `RPC_S_OK`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `ERROR_OUTOFMEMORY`
 ```cpp
-const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringW(nullptr, nullptr);
+const auto res = CbNt::Layers::RpcRt4::InvokeUuidToStringW(const void* uuid, std::uint16_t** stringUuid);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

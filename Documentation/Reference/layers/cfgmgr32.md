@@ -1450,7 +1450,7 @@ Searches for range within the PnP Configuration Manager; delegates to `cfgmgr32!
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Find_Range(void* pullStart, std::uint64_t ullStart, std::uint32_t ulLength, std::uint64_t ullAlignment, std::uint64_t ullEnd, std::uintptr_t rlh, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Find_Range(std::uint64_t* pullStart, std::uint64_t ullStart, std::uint32_t ulLength, std::uint64_t ullAlignment, std::uint64_t ullEnd, std::uintptr_t rlh, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1465,7 +1465,7 @@ Searches for range within the PnP Configuration Manager; delegates to `cfgmgr32!
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Find_Range(nullptr, 0ULL, 0U, 0ULL, 0ULL, 0ULL, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Find_Range(std::uint64_t* pullStart, std::uint64_t ullStart, std::uint32_t ulLength, std::uint64_t ullAlignment, std::uint64_t ullEnd, std::uintptr_t rlh, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1477,7 +1477,7 @@ Executes PnP Configuration Manager `first range` operation in `cfgmgr32.dll`; de
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!IsValidRangeList`, `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`, `cfgmgr32!CfgMgrEndSynchronizedAccess`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_First_Range(std::uintptr_t rlh, void* pullStart, void* pullEnd, std::uintptr_t* preElement, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_First_Range(std::uintptr_t rlh, std::uint64_t* pullStart, std::uint64_t* pullEnd, std::uintptr_t* preElement, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1491,7 +1491,7 @@ Executes PnP Configuration Manager `first range` operation in `cfgmgr32.dll`; de
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uintptr_t preElementVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_First_Range(0ULL, nullptr, nullptr, &preElementVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_First_Range(std::uintptr_t rlh, std::uint64_t* pullStart, std::uint64_t* pullEnd, std::uintptr_t* preElement, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1745,7 +1745,7 @@ Retrieves class key name a within the PnP Configuration Manager (ANSI narrow-cha
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Key_Name_ExA`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_NameA(void* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_NameA(GUID* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1759,7 +1759,7 @@ Retrieves class key name a within the PnP Configuration Manager (ANSI narrow-cha
 ```cpp
 char pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameA(nullptr, pszKeyNameBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameA(GUID* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1772,7 +1772,7 @@ Retrieves class key name w within the PnP Configuration Manager (UTF-16 wide-cha
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (2 across corpus):** `cfgmgr32!CM_Get_Class_Key_Name_ExA`, `cfgmgr32!CM_Get_Class_Key_Name_ExW`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_NameW(void* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_NameW(GUID* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1786,7 +1786,7 @@ Retrieves class key name w within the PnP Configuration Manager (UTF-16 wide-cha
 ```cpp
 wchar_t pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameW(nullptr, pszKeyNameBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_NameW(GUID* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1799,7 +1799,7 @@ Retrieves class key name ex a within the PnP Configuration Manager (ANSI narrow-
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Key_NameW`, `cfgmgr32!PnPUnicodeToMultiByte`
 - **Callers (1 across corpus):** `cfgmgr32!CM_Get_Class_Key_NameA`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_Name_ExA(void* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_Name_ExA(GUID* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1814,7 +1814,7 @@ Retrieves class key name ex a within the PnP Configuration Manager (ANSI narrow-
 ```cpp
 char pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExA(nullptr, pszKeyNameBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExA(GUID* classGuid, char* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1827,7 +1827,7 @@ Retrieves class key name ex w within the PnP Configuration Manager (UTF-16 wide-
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (2 across corpus):** `cfgmgr32!CM_Get_Class_Key_Name_ExA`, `cfgmgr32!CM_Get_Class_Key_Name_ExW`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_Name_ExW(void* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Key_Name_ExW(GUID* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1842,7 +1842,7 @@ Retrieves class key name ex w within the PnP Configuration Manager (UTF-16 wide-
 ```cpp
 wchar_t pszKeyNameBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExW(nullptr, pszKeyNameBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Key_Name_ExW(GUID* classGuid, wchar_t* pszKeyName, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1854,7 +1854,7 @@ Retrieves class name a within the PnP Configuration Manager (ANSI narrow-charact
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Name_ExA`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_NameA(void* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_NameA(GUID* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1868,7 +1868,7 @@ Retrieves class name a within the PnP Configuration Manager (ANSI narrow-charact
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameA(nullptr, bufferBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameA(GUID* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1881,7 +1881,7 @@ Retrieves class name w within the PnP Configuration Manager (UTF-16 wide-charact
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!Local_CM_Get_Class_Property`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (2 across corpus):** `cfgmgr32!CM_Get_Class_Name_ExW`, `drvsetup!QueryDeviceRestartRequirements`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_NameW(void* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_NameW(GUID* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1895,7 +1895,7 @@ Retrieves class name w within the PnP Configuration Manager (UTF-16 wide-charact
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameW(nullptr, bufferBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_NameW(GUID* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1908,7 +1908,7 @@ Retrieves class name ex a within the PnP Configuration Manager (ANSI narrow-char
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_Name_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`
 - **Callers (1 across corpus):** `cfgmgr32!CM_Get_Class_NameA`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Name_ExA(void* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Name_ExA(GUID* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1923,7 +1923,7 @@ Retrieves class name ex a within the PnP Configuration Manager (ANSI narrow-char
 ```cpp
 char bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExA(nullptr, bufferBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExA(GUID* classGuid, char* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1936,7 +1936,7 @@ Retrieves class name ex w within the PnP Configuration Manager (UTF-16 wide-char
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Class_NameW`
 - **Callers (2 across corpus):** `cfgmgr32!CM_Get_Class_Name_ExA`, `devobj!DevObjClassGuidsFromName`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Name_ExW(void* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Name_ExW(GUID* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1951,7 +1951,7 @@ Retrieves class name ex w within the PnP Configuration Manager (UTF-16 wide-char
 ```cpp
 wchar_t bufferBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExW(nullptr, bufferBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Name_ExW(GUID* classGuid, wchar_t* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2107,7 +2107,7 @@ The CM_Get_Class_Registry_Property function retrieves a device setup class prope
 - **Direct Callees:** `cfgmgr32!CfgMgrStringFromGuid`, `cfgmgr32!CM_Get_Class_Registry_PropertyW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CfgMgrConvertSDToText`, `cfgmgr32!StringCchLengthW`, `ntdll!memmove`, `cfgmgr32!CfgMgrExceptionHandler`, `ntdll!RtlFreeHeap`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `cfgmgr32!CM_Get_Class_Registry_PropertyA`, `cfgmgr32!CM_Get_Class_Registry_PropertyW`, `devobj!_DevObjGetClassRegistryProperty`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Registry_PropertyW(void* classGuid, std::uint32_t ulProperty, std::uint32_t* pulRegDataType, void* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Class_Registry_PropertyW(GUID* classGuid, std::uint32_t ulProperty, std::uint32_t* pulRegDataType, void* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2124,7 +2124,7 @@ The CM_Get_Class_Registry_Property function retrieves a device setup class prope
 ```cpp
 std::uint32_t pulRegDataTypeVal{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Registry_PropertyW(nullptr, 0U, &pulRegDataTypeVal, nullptr, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Class_Registry_PropertyW(GUID* classGuid, std::uint32_t ulProperty, std::uint32_t* pulRegDataType, void* buffer, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2957,7 +2957,7 @@ Retrieves device interface alias a within the PnP Configuration Manager (ANSI na
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_Alias_ExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_AliasA(const char* pszDeviceInterface, void* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_AliasA(const char* pszDeviceInterface, GUID* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2972,7 +2972,7 @@ Retrieves device interface alias a within the PnP Configuration Manager (ANSI na
 ```cpp
 char pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasA("", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasA(const char* pszDeviceInterface, GUID* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2985,7 +2985,7 @@ The CM_Get_Device_Interface_Alias function returns the alias of the specified de
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!Local_CM_Get_Device_Interface_Alias`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (27 across corpus):** `cfgmgr32!CM_Get_Device_Interface_Alias_ExW`, `devenum!__acrt_get_current_directory_narrow_acp_or_utf8<...>`, `devenum!sub_18000ACA8`, `dxdiagn!GetVideoCaptureInfo`, `frameserver!FSGetAliasDeviceName2`, `frameserver!FSGetUniqueSymbolicName`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_AliasW(const wchar_t* pszDeviceInterface, void* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_AliasW(const wchar_t* pszDeviceInterface, GUID* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3000,7 +3000,7 @@ The CM_Get_Device_Interface_Alias function returns the alias of the specified de
 ```cpp
 wchar_t pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasW(L"", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_AliasW(const wchar_t* pszDeviceInterface, GUID* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3014,7 +3014,7 @@ Retrieves device interface alias ex a within the PnP Configuration Manager (ANSI
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!CM_Get_Device_Interface_Alias_ExW`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!PnPUnicodeToMultiByte`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `cfgmgr32!CM_Get_Device_Interface_AliasA`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_Alias_ExA(const char* pszDeviceInterface, void* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_Alias_ExA(const char* pszDeviceInterface, GUID* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3030,7 +3030,7 @@ Retrieves device interface alias ex a within the PnP Configuration Manager (ANSI
 ```cpp
 char pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExA("", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExA(const char* pszDeviceInterface, GUID* aliasInterfaceGuid, char* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3043,7 +3043,7 @@ Retrieves device interface alias ex w within the PnP Configuration Manager (UTF-
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Get_Device_Interface_AliasW`
 - **Callers (2 across corpus):** `cfgmgr32!CM_Get_Device_Interface_Alias_ExA`, `devobj!DevObjGetDeviceInterfaceAlias`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_Alias_ExW(const wchar_t* pszDeviceInterface, void* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Get_Device_Interface_Alias_ExW(const wchar_t* pszDeviceInterface, GUID* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3059,7 +3059,7 @@ Retrieves device interface alias ex w within the PnP Configuration Manager (UTF-
 ```cpp
 wchar_t pszAliasDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExW(L"", nullptr, pszAliasDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Get_Device_Interface_Alias_ExW(const wchar_t* pszDeviceInterface, GUID* aliasInterfaceGuid, wchar_t* pszAliasDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -4716,7 +4716,7 @@ Executes PnP Configuration Manager `next range` operation in `cfgmgr32.dll`; del
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CfgMgrBeginSynchronizedAccess`, `cfgmgr32!CfgMgrEndSynchronizedAccess`, `cfgmgr32!CfgMgrExceptionHandler`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Next_Range(std::uintptr_t* preElement, void* pullStart, void* pullEnd, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Next_Range(std::uintptr_t* preElement, std::uint64_t* pullStart, std::uint64_t* pullEnd, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4729,7 +4729,7 @@ Executes PnP Configuration Manager `next range` operation in `cfgmgr32.dll`; del
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uintptr_t preElementVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Next_Range(&preElementVal, nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Next_Range(std::uintptr_t* preElement, std::uint64_t* pullStart, std::uint64_t* pullEnd, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5396,7 +5396,7 @@ Registers device interface a within the PnP Configuration Manager (ANSI narrow-c
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `cfgmgr32!CM_Register_Device_Interface_ExA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_InterfaceA(std::uint32_t dnDevInst, void* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_InterfaceA(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5412,7 +5412,7 @@ Registers device interface a within the PnP Configuration Manager (ANSI narrow-c
 ```cpp
 char pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceA(0U, nullptr, "", pszDeviceInterfaceBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceA(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5425,7 +5425,7 @@ Registers device interface w within the PnP Configuration Manager (UTF-16 wide-c
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!PnPGetDevInstTable`, `cfgmgr32!DevInstTableDeviceIdFromDevInst`, `cfgmgr32!IsValidDeviceId`, `cfgmgr32!Local_CM_Register_Device_Interface`, `cfgmgr32!CfgMgrExceptionHandler`
 - **Callers (1 across corpus):** `cfgmgr32!CM_Register_Device_Interface_ExW`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_InterfaceW(std::uint32_t dnDevInst, void* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_InterfaceW(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5441,7 +5441,7 @@ Registers device interface w within the PnP Configuration Manager (UTF-16 wide-c
 ```cpp
 wchar_t pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceW(0U, nullptr, L"", pszDeviceInterfaceBuf, &pulLengthVal, 0U);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_InterfaceW(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5455,7 +5455,7 @@ Registers device interface ex a within the PnP Configuration Manager (ANSI narro
 - **Direct Callees:** `cfgmgr32!CfgMgrCaptureAndConvertAnsiArg`, `cfgmgr32!Feature_DeviceInstall_CfgMgrApiFixes__private_IsEnabledD`, `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `cfgmgr32!CM_Register_Device_Interface_ExW`, `cfgmgr32!PnPUnicodeToMultiByte`, `cfgmgr32!CfgMgrExceptionHandler`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `cfgmgr32!CM_Register_Device_InterfaceA`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_Interface_ExA(std::uint32_t dnDevInst, void* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_Interface_ExA(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5472,7 +5472,7 @@ Registers device interface ex a within the PnP Configuration Manager (ANSI narro
 ```cpp
 char pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExA(0U, nullptr, "", pszDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExA(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const char* pszReference, char* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5485,7 +5485,7 @@ Registers device interface ex w within the PnP Configuration Manager (UTF-16 wid
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `cfgmgr32!CM_Register_Device_InterfaceW`
 - **Callers (2 across corpus):** `cfgmgr32!CM_Register_Device_Interface_ExA`, `devobj!DevObjCreateDeviceInterface`
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_Interface_ExW(std::uint32_t dnDevInst, void* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Register_Device_Interface_ExW(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5502,7 +5502,7 @@ Registers device interface ex w within the PnP Configuration Manager (UTF-16 wid
 ```cpp
 wchar_t pszDeviceInterfaceBuf[64]{};
 std::uint32_t pulLengthVal{};
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExW(0U, nullptr, L"", pszDeviceInterfaceBuf, &pulLengthVal, 0U, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Register_Device_Interface_ExW(std::uint32_t dnDevInst, GUID* interfaceClassGuid, const wchar_t* pszReference, wchar_t* pszDeviceInterface, std::uint32_t* pulLength, std::uint32_t ulFlags, void* hMachine);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6629,7 +6629,7 @@ if (res.has_value()) { /* consume *res */ }
 Writes user power key within the PnP Configuration Manager; operates directly in `cfgmgr32.dll` with `8` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
-- **Signature:** `std::uint32_t CBNT_WINAPI CM_Write_UserPowerKey(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CM_Write_UserPowerKey(const GUID* unused1, const GUID* unused2, const GUID* unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6645,7 +6645,7 @@ Writes user power key within the PnP Configuration Manager; operates directly in
 - **Returns:** `CONFIGRET` (`0` = `CR_SUCCESS`; non-zero `CR_*` error code on failure).
 - **Possible Error / Status Codes:** `CR_CALL_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Write_UserPowerKey(0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
+const auto res = CbNt::Layers::CfgMgr32::InvokeCM_Write_UserPowerKey(const GUID* unused1, const GUID* unused2, const GUID* unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7217,7 +7217,7 @@ Registers a device interface for a software device and optionally sets propertie
 - **Direct Callees:** `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `rpcrt4!MesEncodeDynBufferHandleCreate`, `rpcrt4!NdrMesTypeEncode3`, `cfgmgr32!SwdUtilSyncDeviceIoControlNoCompletion`, `rpcrt4!MesHandleFree`, `ntdll!RtlFreeHeap`, `ntdll!memmove`, `cfgmgr32!SwMemFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (18 across corpus):** `audioendpointbuilder!AudioDeviceRegisterAlternateInterface`, `audioendpointbuilder!CAudioDevice::FinishAudioDeviceCreation`, `audioendpointbuilder!SwMidiPortCreateCallback`, `das!DAS::DevnodeManagment::Interface::Create`, `frameservermonitor!sub_180024764`, `localspl!DeviceObject::RegisterDeviceInterface`
-- **Signature:** `std::int32_t CBNT_WINAPI SwDeviceInterfaceRegister(void* hSwDevice, const GUID* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, void* ppszDeviceInterfaceId)`
+- **Signature:** `std::int32_t CBNT_WINAPI SwDeviceInterfaceRegister(void* hSwDevice, const GUID* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, wchar_t** ppszDeviceInterfaceId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7232,7 +7232,7 @@ Registers a device interface for a software device and optionally sets propertie
 - **Returns:** S_OK is returned if SwDeviceInterfaceRegister successfully registered the interface; otherwise, an appropriate error value.
 - **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `RPC_E_SERVER_CANTMARSHAL_DATA`, `RPC_S_OK`, `RPC_S_INVALID_ARG`, `RPC_S_OUT_OF_MEMORY`, `ERROR_SUCCESS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceInterfaceRegister(nullptr, nullptr, L"", 0U, nullptr, 0, nullptr);
+const auto res = CbNt::Layers::CfgMgr32::InvokeSwDeviceInterfaceRegister(void* hSwDevice, const GUID* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, wchar_t** ppszDeviceInterfaceId);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

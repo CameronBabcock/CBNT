@@ -4684,7 +4684,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 - **Direct Callees:** `gdi32!GdiConvertToDevmodeW`, `win32u!NtUserChangeDisplaySettings`, `user32!ChangeDispSettingsNotificationA`, `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtUserChangeDisplaySettings`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (4 across corpus):** `ddraw!SynchronizedChangeDisplaySettings`, `quartz!CRendererMacroVision::SetMacroVision`, `quartz!CRendererMacroVision::StopMacroVision`, `user32!ChangeDisplaySettingsA`
-- **Signature:** `std::int32_t CBNT_WINAPI ChangeDisplaySettingsExA(const char* deviceName, void* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam)`
+- **Signature:** `std::int32_t CBNT_WINAPI ChangeDisplaySettingsExA(const char* deviceName, DEVMODEA* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4697,7 +4697,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 - **Returns:** The ChangeDisplaySettingsEx function returns one of the following values.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExA("", nullptr, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExA(const char* deviceName, DEVMODEA* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4711,7 +4711,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `win32u!NtUserChangeDisplaySettings`, `user32!ChangeDispSettingsNotificationW`
 - **Syscall Reach:** `NtUserChangeDisplaySettings`
 - **Callers (15 across corpus):** `display!CDisplaySettings::RestoreSettings`, `display!CDisplaySettings::SaveSettings`, `display!CDisplaySettings::SetPruningMode`, `dxgi!CDXGISwapChain::CPrepWin32Sentinel::PrepUser`, `dxgi!CDXGISwapChain::CPrepWin32Sentinel::PrepWin32AndRetu`, `dxgi!CDXGISwapChain::CPrepWin32Sentinel::RestoreDesktopMo`
-- **Signature:** `std::int32_t CBNT_WINAPI ChangeDisplaySettingsExW(const wchar_t* deviceName, void* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam)`
+- **Signature:** `std::int32_t CBNT_WINAPI ChangeDisplaySettingsExW(const wchar_t* deviceName, DEVMODEW* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4724,7 +4724,7 @@ The ChangeDisplaySettingsEx function changes the settings of the specified displ
 - **Returns:** The ChangeDisplaySettingsEx function returns one of the following values.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExW(L"", nullptr, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsExW(const wchar_t* deviceName, DEVMODEW* devMode, HWND hwnd, std::uint32_t dwflags, void* lParam);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4738,7 +4738,7 @@ The ChangeDisplaySettings function changes the settings of the default display d
 - **Direct Callees:** `user32!ChangeDisplaySettingsExW`
 - **Syscall Reach:** `NtUserChangeDisplaySettings`
 - **Callers (6 across corpus):** `display!_DisplaySaveSettings`, `display!CDisplayData::_LegacySaveSettings`, `dxgi!DoModeChangeOnLaunch`, `dxgi!CModule::RestoreOriginalMode`, `syssetup!SetupSetDisplay`, `werui!RestoreFromDirectXRunningFullScreen`
-- **Signature:** `std::int32_t CBNT_WINAPI ChangeDisplaySettingsW(void* devMode, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI ChangeDisplaySettingsW(DEVMODEW* devMode, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4748,7 +4748,7 @@ The ChangeDisplaySettings function changes the settings of the default display d
 - **Returns:** The ChangeDisplaySettings function returns one of the following values.
 - **Possible Error / Status Codes:** `STATUS_AAD_CLOUDAP_E_CALLER_MISMATCH`, `STATUS_RTPM_CONTEXT_CONTINUE`, `STATUS_ABANDONED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsW(nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeChangeDisplaySettingsW(DEVMODEW* devMode, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6168,7 +6168,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `user32!SetLastNtError`, `ntdll!RtlFreeAnsiString`, `gdi32!GdiConvertToDevmodeW`, `user32!CommonCreateDesktop`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `user32!CreateDesktopA`
-- **Signature:** `HDESK CBNT_WINAPI CreateDesktopExA(const char* desktop, const char* device, void* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid)`
+- **Signature:** `HDESK CBNT_WINAPI CreateDesktopExA(const char* desktop, const char* device, DEVMODEA* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6184,7 +6184,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateDesktopExA("", "", nullptr, 0U, 0U, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeCreateDesktopExA(const char* desktop, const char* device, DEVMODEA* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6197,7 +6197,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `user32!CommonCreateDesktop`
 - **Callers (1 across corpus):** `user32!CreateDesktopW`
-- **Signature:** `HDESK CBNT_WINAPI CreateDesktopExW(const wchar_t* desktop, const wchar_t* device, void* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid)`
+- **Signature:** `HDESK CBNT_WINAPI CreateDesktopExW(const wchar_t* desktop, const wchar_t* device, DEVMODEW* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6213,7 +6213,7 @@ Creates a new desktop with the specified heap, associates it with the current wi
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateDesktopExW(L"", L"", nullptr, 0U, 0U, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeCreateDesktopExW(const wchar_t* desktop, const wchar_t* device, DEVMODEW* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t ulHeapSize, void* pvoid);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6226,7 +6226,7 @@ Creates a new desktop, associates it with the current window station of the call
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!CreateDesktopExW`
 - **Callers (6 across corpus):** `appxdeploymentserver!sub_18030874C`, `mssrch!FilterHostProcessPoolManager::FilterHostProcessPoolM`, `uireng!SptpBitmapWindowStart`, `windows.warp.jitservice!CreateWinStationDesktop`, `winethc!sub_18000EE64`, `wininitext!CreatePrimaryTerminal`
-- **Signature:** `HDESK CBNT_WINAPI CreateDesktopW(const wchar_t* desktop, const wchar_t* device, void* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes)`
+- **Signature:** `HDESK CBNT_WINAPI CreateDesktopW(const wchar_t* desktop, const wchar_t* device, DEVMODEW* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6240,7 +6240,7 @@ Creates a new desktop, associates it with the current window station of the call
 - **Returns:** If the function succeeds, the return value is a handle to the newly created desktop.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateDesktopW(L"", L"", nullptr, 0U, 0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeCreateDesktopW(const wchar_t* desktop, const wchar_t* device, DEVMODEW* pDevmode, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess, SECURITY_ATTRIBUTES* securityAttributes);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7066,7 +7066,7 @@ Establishes a conversation with a server application that supports the specified
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `user32!ValidateConnectParameters`, `user32!ConnectConv`, `user32!SetLastDDEMLError`, `kernel32!GlobalDeleteAtom`, `ntdll!RtlLeaveCriticalSection`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (1 across corpus):** `ieframe!CIEDDE::_SendDDEMessageHsz`
-- **Signature:** `HCONV CBNT_WINAPI DdeConnect(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, const void* pCC)`
+- **Signature:** `HCONV CBNT_WINAPI DdeConnect(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, const CONVCONTEXT* pCC)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7078,7 +7078,7 @@ Establishes a conversation with a server application that supports the specified
 - **Returns:** Type: HCONV If the function succeeds, the return value is the handle to the established conversation. If the function fails, the return value is 0L. The DdeGetLastError function can be used to get the error code, which can be one of the following values:
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDdeConnect(0U, HSZ{}, HSZ{}, nullptr);
+const auto res = CbNt::Layers::User32::InvokeDdeConnect(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, const CONVCONTEXT* pCC);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7092,7 +7092,7 @@ Establishes a conversation with all server applications that support the specifi
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `ntdll!RtlEnterCriticalSection`, `user32!ValidateConnectParameters`, `user32!ConnectConv`, `user32!SetLastDDEMLError`, `kernel32!DeleteAtom`, `ntdll!RtlLeaveCriticalSection`, `kernelbase!LocalAlloc`, `user32!DisconnectConv`, `user32!CreateHandle`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Signature:** `HCONVLIST CBNT_WINAPI DdeConnectList(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, HCONVLIST hConvList, const void* pCC)`
+- **Signature:** `HCONVLIST CBNT_WINAPI DdeConnectList(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, HCONVLIST hConvList, const CONVCONTEXT* pCC)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7105,7 +7105,7 @@ Establishes a conversation with all server applications that support the specifi
 - **Returns:** Type: HCONVLIST If the function succeeds, the return value is the handle to a new conversation list.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDdeConnectList(0U, HSZ{}, HSZ{}, HCONVLIST{}, nullptr);
+const auto res = CbNt::Layers::User32::InvokeDdeConnectList(std::uint32_t idInst, HSZ hszService, HSZ hszTopic, HCONVLIST hConvList, const CONVCONTEXT* pCC);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8280,7 +8280,7 @@ Destroys the specified pointer injection device. In `user32.dll`, it accepts 1 p
 - **Direct Callees:** `win32u!NtUserRemoveInjectionDevice`
 - **Syscall Reach:** `NtUserRemoveInjectionDevice`
 - **Callers (10 across corpus):** `docking.virtualinput!Docking::VirtualInput::PtpInputManager::_Uninitializ`, `heatcore!sub_180015174`, `heatcore!sub_180015198`, `inputinjectionbroker!Windows::UI::Input::Preview::Injection::InputInjecto`, `inputinjectionbroker!Windows::UI::Input::InjectionBrokerImpl::Uninitializ`
-- **Signature:** `void CBNT_WINAPI DestroySyntheticPointerDevice(void* device)`
+- **Signature:** `void CBNT_WINAPI DestroySyntheticPointerDevice(HSYNTHETICPOINTERDEVICE device)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8289,7 +8289,7 @@ Destroys the specified pointer injection device. In `user32.dll`, it accepts 1 p
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-if (auto res = CbNt::Layers::User32::InvokeDestroySyntheticPointerDevice(nullptr); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::User32::InvokeDestroySyntheticPointerDevice(HSYNTHETICPOINTERDEVICE device); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `user32!DestroyWindow`
@@ -10137,7 +10137,7 @@ The EnumDisplayDevices function lets you obtain information about the display de
 - **Direct Callees:** `ntdll!memset`, `win32u!NtUserEnumDisplayDevices`, `ntdll!RtlUnicodeToMultiByteN`, `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`
 - **Syscall Reach:** `NtUserEnumDisplayDevices`
 - **Callers (8 across corpus):** `d3d9!CEnum::CEnum`, `d3d9!CSwapChain::MirrorDriverExists`, `d3d9!getPrimaryDisplayName`, `d3d9!D3D9GetWindowedPresentStats`, `d3d9!IsRemoteDevice`, `ddraw!GetNumberOfMonitorAttachedToDesktop`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplayDevicesA(const char* device, std::uint32_t iDevNum, void* displayDevice, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplayDevicesA(const char* device, std::uint32_t iDevNum, DISPLAY_DEVICEA* displayDevice, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10149,7 +10149,7 @@ The EnumDisplayDevices function lets you obtain information about the display de
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function fails if iDevNum is greater than the largest device index.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_2`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesA("", 0U, nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesA(const char* device, std::uint32_t iDevNum, DISPLAY_DEVICEA* displayDevice, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10163,7 +10163,7 @@ The EnumDisplayDevices function lets you obtain information about the display de
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserEnumDisplayDevices`, `ntdll!memmove`
 - **Syscall Reach:** `NtUserEnumDisplayDevices`
 - **Callers (69 across corpus):** `acgenral!NS_ForceLoadMirrorDrvMitigation::GetMirrorDrvDeviceN`, `colorui!ColorDataController::GetDisplays`, `d3d11!IsRemoteDevice`, `dcntel!DisplayInfo::CDisplayInfoInternal::GetActualResoluti`, `dcomp!GetPrimaryDisplayDimensionHelper`, `deskmon!sub_18000197C`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplayDevicesW(const wchar_t* device, std::uint32_t iDevNum, void* displayDevice, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplayDevicesW(const wchar_t* device, std::uint32_t iDevNum, DISPLAY_DEVICEW* displayDevice, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10175,7 +10175,7 @@ The EnumDisplayDevices function lets you obtain information about the display de
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. The function fails if iDevNum is greater than the largest device index.
 - **Possible Error / Status Codes:** `STATUS_UNSUCCESSFUL`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesW(L"", 0U, nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplayDevicesW(const wchar_t* device, std::uint32_t iDevNum, DISPLAY_DEVICEW* displayDevice, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10240,7 +10240,7 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 - **Direct Callees:** `ntdll!RtlInitAnsiString`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `win32u!NtUserEnumDisplaySettings`, `ntdll!RtlUnicodeToMultiByteN`, `ntdll!memmove`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `user32!EnumDisplaySettingsA`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplaySettingsExA(const char* deviceName, std::uint32_t iModeNum, void* devMode, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplaySettingsExA(const char* deviceName, std::uint32_t iModeNum, DEVMODEA* devMode, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10252,7 +10252,7 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExA("", 0U, nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExA(const char* deviceName, std::uint32_t iModeNum, DEVMODEA* devMode, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10266,7 +10266,7 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!RtlAllocateHeap`, `win32u!NtUserEnumDisplaySettings`, `ntdll!memmove`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (13 across corpus):** `dcntel!DisplayInfo::CDisplayInfoInternal::GetActualResoluti`, `dispdiag2!CollectGdiTree`, `display!CDisplaySettings::GetSupportedOrientations`, `display!CDisplaySettings::InitSettings`, `display!CDisplayData::_GetPathOrientations`, `display!CDisplaySettings::_SetFilterOptions`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplaySettingsExW(const wchar_t* deviceName, std::uint32_t iModeNum, void* devMode, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplaySettingsExW(const wchar_t* deviceName, std::uint32_t iModeNum, DEVMODEW* devMode, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10278,7 +10278,7 @@ The EnumDisplaySettingsEx function retrieves information about one of the graphi
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExW(L"", 0U, nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsExW(const wchar_t* deviceName, std::uint32_t iModeNum, DEVMODEW* devMode, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10292,7 +10292,7 @@ The EnumDisplaySettings function retrieves information about one of the graphics
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!RtlAllocateHeap`, `win32u!NtUserEnumDisplaySettings`, `ntdll!memmove`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (50 across corpus):** `aclayers!NS_VirtualRegistry::BuildCurrentConfig`, `aclui!DirectUI::WidthCombobox::_AutoSizeDroppedWidth`, `dcomp!GetPrimaryDisplayDimensionHelper`, `display!CDisplayData::EnumViewProps`, `displaymanager!sub_18000FD40`, `dxdiagn!EnumDisplayDevices_GDI`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplaySettingsW(const wchar_t* deviceName, std::uint32_t iModeNum, void* devMode)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDisplaySettingsW(const wchar_t* deviceName, std::uint32_t iModeNum, DEVMODEW* devMode)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10303,7 +10303,7 @@ The EnumDisplaySettings function retrieves information about one of the graphics
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsW(L"", 0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeEnumDisplaySettingsW(const wchar_t* deviceName, std::uint32_t iModeNum, DEVMODEW* devMode);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10527,7 +10527,7 @@ Returns the score of a polygon as the probable touch target (compared to all oth
 - **Direct Callees:** `ntdll!memset`, `user32!_ValidatePointerTargetingInput`, `user32!TouchTargetingCreateContact`, `user32!TouchTargetingIntersectSegment`, `user32!TouchTargetingSnapToSegment`, `user32!TouchTargetingRank`, `user32!PtInRect`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `inputhost!sub_1800BF1B0`, `windows.ui!CTouchHitTestingEventArgs::EvaluateProximityToPolygo`, `windows.ui.xaml!DirectUI::CTouchHitTestingEventArgs::EvaluateProximi`
-- **Signature:** `std::int32_t CBNT_WINAPI EvaluateProximityToPolygon(std::uint32_t numVertices, const POINT* controlPolygon, const void* pHitTestingInput, void* pProximityEval)`
+- **Signature:** `std::int32_t CBNT_WINAPI EvaluateProximityToPolygon(std::uint32_t numVertices, const POINT* controlPolygon, const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, void* pProximityEval)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10539,7 +10539,7 @@ Returns the score of a polygon as the probable touch target (compared to all oth
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
 - **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToPolygon(0U, nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToPolygon(std::uint32_t numVertices, const POINT* controlPolygon, const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, void* pProximityEval);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10553,7 +10553,7 @@ Returns the score of a rectangle as the probable touch target, compared to all o
 - **Direct Callees:** `ntdll!memset`, `user32!_ValidatePointerTargetingInput`, `user32!PtInRect`, `ntdll!RtlSetLastWin32Error`, `user32!TouchTargetingCreateContact`, `user32!TouchTargetingRankForRect`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `inputhost!sub_1800BF3C0`, `windows.ui!CTouchHitTestingEventArgs::EvaluateProximityToRect`, `windows.ui.xaml!DirectUI::CTouchHitTestingEventArgs::EvaluateProximi`
-- **Signature:** `std::int32_t CBNT_WINAPI EvaluateProximityToRect(const RECT* controlBoundingBox, const void* pHitTestingInput, void* pProximityEval)`
+- **Signature:** `std::int32_t CBNT_WINAPI EvaluateProximityToRect(const RECT* controlBoundingBox, const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, void* pProximityEval)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10564,7 +10564,7 @@ Returns the score of a rectangle as the probable touch target, compared to all o
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
 - **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToRect(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::User32::InvokeEvaluateProximityToRect(const RECT* controlBoundingBox, const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, void* pProximityEval);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10909,7 +10909,7 @@ Retrieves status information for the specified window if it is the application-s
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI GetAltTabInfoA(HWND hwnd, std::int32_t iItem, void* pati, char* pszItemText, std::uint32_t cchItemText)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetAltTabInfoA(HWND hwnd, std::int32_t iItem, ALTTABINFO* pati, char* pszItemText, std::uint32_t cchItemText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10923,7 +10923,7 @@ Retrieves status information for the specified window if it is the application-s
 - **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 char pszItemTextBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoA(nullptr, 0, nullptr, pszItemTextBuf, 0U);
+const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoA(HWND hwnd, std::int32_t iItem, ALTTABINFO* pati, char* pszItemText, std::uint32_t cchItemText);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -10936,7 +10936,7 @@ Retrieves status information for the specified window if it is the application-s
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Trivial constant-return stub returning `false`.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI GetAltTabInfoW(HWND hwnd, std::int32_t iItem, void* pati, wchar_t* pszItemText, std::uint32_t cchItemText)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetAltTabInfoW(HWND hwnd, std::int32_t iItem, ALTTABINFO* pati, wchar_t* pszItemText, std::uint32_t cchItemText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -10950,7 +10950,7 @@ Retrieves status information for the specified window if it is the application-s
 - **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 wchar_t pszItemTextBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoW(nullptr, 0, nullptr, pszItemTextBuf, 0U);
+const auto res = CbNt::Layers::User32::InvokeGetAltTabInfoW(HWND hwnd, std::int32_t iItem, ALTTABINFO* pati, wchar_t* pszItemText, std::uint32_t cchItemText);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11688,7 +11688,7 @@ Retrieves information about the specified combo box. In `user32.dll`, it accepts
 - **Direct Callees:** `win32u!NtUserGetComboBoxInfo`
 - **Syscall Reach:** `NtUserGetComboBoxInfo`
 - **Callers (22 across corpus):** `autoplay!sub_180009710`, `comdlg32!CComboBoxExBase::GetEditText`, `comdlg32!CComboBoxExBase::SetEditText`, `comdlg32!CComboBoxExBase::_GetEdit`, `comdlg32!CComboBox::_IsTruncated`, `comdlg32!CComboBox::_SetToolTipPos`
-- **Signature:** `std::int32_t CBNT_WINAPI GetComboBoxInfo(HWND hwndCombo, const void* pcbi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetComboBoxInfo(HWND hwndCombo, COMBOBOXINFO* pcbi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11698,7 +11698,7 @@ Retrieves information about the specified combo box. In `user32.dll`, it accepts
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetComboBoxInfo(nullptr, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetComboBoxInfo(HWND hwndCombo, COMBOBOXINFO* pcbi);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -11798,7 +11798,7 @@ Retrieves information about the global cursor. In `user32.dll`, it accepts 1 par
 - **Direct Callees:** `win32u!NtUserGetCursorInfo`
 - **Syscall Reach:** `NtUserGetCursorInfo`
 - **Callers (27 across corpus):** `applicationframe!sub_18002EAA0`, `bcastdvruserservice!Windows::Media::Capture::Internal::VNRMouseCursorInf`, `duser!HWndContainer::IsCursorSuppressed`, `duser!HWndContainer::xdHandleMessage`, `edgehtml!CView::EnsureView`, `edgehtml!CView::ExecuteDeferredCursorTask`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCursorInfo(const void* pci)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCursorInfo(CURSORINFO* pci)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11807,7 +11807,7 @@ Retrieves information about the global cursor. In `user32.dll`, it accepts 1 par
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetCursorInfo(nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetCursorInfo(CURSORINFO* pci);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12413,7 +12413,7 @@ Retrieves the configuration for which Windows Touch gesture messages are sent fr
 - **Direct Callees:** `win32u!NtUserGetGestureConfig`
 - **Syscall Reach:** `NtUserGetGestureConfig`
 - **Callers (1 across corpus):** `ninput!CConfiguration::_getGestureConfig`
-- **Signature:** `std::int32_t CBNT_WINAPI GetGestureConfig(HWND hwnd, std::uint32_t dwReserved, std::uint32_t dwFlags, std::uint32_t* pcIDs, void* pGestureConfig, std::uint32_t cbSize)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetGestureConfig(HWND hwnd, std::uint32_t dwReserved, std::uint32_t dwFlags, std::uint32_t* pcIDs, GESTURECONFIG* pGestureConfig, std::uint32_t cbSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12428,7 +12428,7 @@ Retrieves the configuration for which Windows Touch gesture messages are sent fr
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
 ```cpp
 std::uint32_t pcIDsVal{};
-const auto res = CbNt::Layers::User32::InvokeGetGestureConfig(nullptr, 0U, 0U, &pcIDsVal, nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeGetGestureConfig(HWND hwnd, std::uint32_t dwReserved, std::uint32_t dwFlags, std::uint32_t* pcIDs, GESTURECONFIG* pGestureConfig, std::uint32_t cbSize);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -12927,7 +12927,7 @@ Retrieves the time of the last input event. In `user32.dll`, it accepts 1 parame
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (18 across corpus):** `authui!CIdleTimer::Start`, `authui!DirectUI::SimpleTimer::InvokeHelper<<lambda_83863dfd`, `cbdhsvc!LocalContentChangeListenerDependency::GetLastInputIn`, `dot3ui!LogonScreenHelper::CheckTimer`, `edgehtml!CCaretBase::UpdateBlinkState`, `ieframe!CBrowserFrame::CBrowserFrame`
-- **Signature:** `std::int32_t CBNT_WINAPI GetLastInputInfo(void* plii)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetLastInputInfo(LASTINPUTINFO* plii)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12936,7 +12936,7 @@ Retrieves the time of the last input event. In `user32.dll`, it accepts 1 parame
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetLastInputInfo(nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetLastInputInfo(LASTINPUTINFO* plii);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -13178,7 +13178,7 @@ Retrieves information about the specified menu bar. In `user32.dll`, it accepts 
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuBarInfo`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserGetMenuBarInfo`
 - **Syscall Reach:** `NtUserGetMenuBarInfo`
 - **Callers (8 across corpus):** `mfc140!CFrameWnd::GetMenuBarInfo`, `mfc140d!CFrameWnd::GetMenuBarInfo`, `mfc140u!CFrameWnd::GetMenuBarInfo`, `mfc140ud!CFrameWnd::GetMenuBarInfo`, `uiamanager!BasicHwndUtils::GetHwndCanMove`, `uiautomationcore!BasicHwndUtils::GetSystemMenuHandle`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuBarInfo(HWND hwnd, std::int32_t idObject, std::int32_t idItem, void* pmbi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuBarInfo(HWND hwnd, std::int32_t idObject, std::int32_t idItem, MENUBARINFO* pmbi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13190,7 +13190,7 @@ Retrieves information about the specified menu bar. In `user32.dll`, it accepts 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuBarInfo(nullptr, 0, 0, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetMenuBarInfo(HWND hwnd, std::int32_t idObject, std::int32_t idItem, MENUBARINFO* pmbi);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14013,7 +14013,7 @@ Gets the entire frame of information for the specified pointers associated with 
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (4 across corpus):** `directmanipulation!CInputManager::ProcessAutoInput`, `twinui!TouchpadGestureInputProvider::_GetContactCountForPoi`, `twinui!TouchpadGestureInputProvider::_OnPointerUpdate`, `windows.ui.input.inking!sub_1800B223C`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, void* pointerInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_INFO* pointerInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14025,7 +14025,7 @@ Gets the entire frame of information for the specified pointers associated with 
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfo(0U, &pointerCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_INFO* pointerInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14039,7 +14039,7 @@ Gets the entire frame of information (including coalesced input frames) for the 
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (5 across corpus):** `edgehtml!ControlToEdgeIFlashShimHandlerGetPointerFrameInfoHis`, `msftedit!CTouchTracker::HandleTouchWindowMessage`, `twinui!TouchpadGestureHandler::ProcessInteractionContextOut`, `windows.ui.xaml!ElementGestureTracker::ProcessPointerInformation`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, void* pointerInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_INFO* pointerInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14053,7 +14053,7 @@ Gets the entire frame of information (including coalesced input frames) for the 
 ```cpp
 std::uint32_t entriesCountVal{};
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfoHistory(0U, &entriesCountVal, &pointerCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_INFO* pointerInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14066,7 +14066,7 @@ Gets the entire frame of pen-based information for the specified pointers (of ty
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFramePenInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, void* penInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFramePenInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_PEN_INFO* penInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14078,7 +14078,7 @@ Gets the entire frame of pen-based information for the specified pointers (of ty
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfo(0U, &pointerCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_PEN_INFO* penInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14091,7 +14091,7 @@ Gets the entire frame of pen-based information (including coalesced input frames
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFramePenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, void* penInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFramePenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_PEN_INFO* penInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14105,7 +14105,7 @@ Gets the entire frame of pen-based information (including coalesced input frames
 ```cpp
 std::uint32_t entriesCountVal{};
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfoHistory(0U, &entriesCountVal, &pointerCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFramePenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_PEN_INFO* penInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14144,7 +14144,7 @@ Gets the entire frame of touch-based information for the specified pointers (of 
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (1 across corpus):** `edgehtml!ControlToEdgeIFlashShimHandlerGetPointerFrameTouchIn`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameTouchInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, void* touchInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameTouchInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14156,7 +14156,7 @@ Gets the entire frame of touch-based information for the specified pointers (of 
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfo(0U, &pointerCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14170,7 +14170,7 @@ Gets the entire frame of touch-based information (including coalesced input fram
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (1 across corpus):** `srh!CTouchMonitor::_ProcessTouchMessage`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, void* touchInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14184,7 +14184,7 @@ Gets the entire frame of touch-based information (including coalesced input fram
 ```cpp
 std::uint32_t entriesCountVal{};
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfoHistory(0U, &entriesCountVal, &pointerCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14197,7 +14197,7 @@ Retrieves pointer frame touchpad info within the Win32 USER subsystem; delegates
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameTouchpadInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, void* touchpadInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerFrameTouchpadInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchpadInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14209,7 +14209,7 @@ Retrieves pointer frame touchpad info within the Win32 USER subsystem; delegates
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t pointerCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfo(0U, &pointerCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfo(std::uint32_t pointerId, std::uint32_t* pointerCount, POINTER_TOUCH_INFO* touchpadInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14223,7 +14223,7 @@ Retrieves pointer frame touchpad info history within the Win32 USER subsystem; d
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (1 across corpus):** `twinui!TouchpadGestureInputProvider::_ProcessPointerFrame`
-- **Signature:** `std::uintptr_t CBNT_WINAPI GetPointerFrameTouchpadInfoHistory(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t address)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI GetPointerFrameTouchpadInfoHistory(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, POINTER_TOUCH_INFO* address)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14235,7 +14235,7 @@ Retrieves pointer frame touchpad info history within the Win32 USER subsystem; d
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfoHistory(0ULL, 0ULL, 0ULL, 0ULL);
+const auto res = CbNt::Layers::User32::InvokeGetPointerFrameTouchpadInfoHistory(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, POINTER_TOUCH_INFO* address);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -14249,7 +14249,7 @@ Gets the information for the specified pointer associated with the current messa
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (32 across corpus):** `directmanipulation!CContactMetaData::FindContactId`, `directmanipulation!CInputManager::ProcessAutoInput`, `directmanipulation!CInputManager::ProcessManualInputWithPointerPoint`, `edgehtml!ControlToEdgeIFlashShimHandlerGetPointerInfoApcCall:`, `msctf!ShellHandwriting::DelegationManager::ProcessAutoInpu`, `msctf!_GetMsgHook`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerInfo(std::uint32_t pointerId, void* pointerInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerInfo(std::uint32_t pointerId, POINTER_INFO* pointerInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14259,7 +14259,7 @@ Gets the information for the specified pointer associated with the current messa
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerInfo(0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerInfo(std::uint32_t pointerId, POINTER_INFO* pointerInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14273,7 +14273,7 @@ Gets the information associated with the individual inputs, if any, that were co
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (4 across corpus):** `ninput!GetPointerInfoHistoryWrapper`, `twinui!CCrossSlideGestureProvider::_ProcessRegionInteractio`, `windows.ui!Windows::UI::Input::CPointerPointStatics::GetPointsH`, `wisp!CManager::OnPointerInput`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, void* pointerInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_INFO* pointerInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14285,7 +14285,7 @@ Gets the information associated with the individual inputs, if any, that were co
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerInfoHistory(0U, &entriesCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_INFO* pointerInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14324,7 +14324,7 @@ Gets the pen-based information for the specified pointer (of type PT_PEN ) assoc
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (4 across corpus):** `msctf!ShellHandwriting::DelegationManager::FSM_ProcessDele`, `msctf!_GetMsgHook`, `ninput!CDefaultPointerHandler::Handle`, `wisp!CManager::OnPointerInput`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerPenInfo(std::uint32_t pointerId, void* penInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerPenInfo(std::uint32_t pointerId, POINTER_PEN_INFO* penInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14334,7 +14334,7 @@ Gets the pen-based information for the specified pointer (of type PT_PEN ) assoc
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfo(0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfo(std::uint32_t pointerId, POINTER_PEN_INFO* penInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14348,7 +14348,7 @@ Gets the pen-based information associated with the individual inputs, if any, th
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (2 across corpus):** `ninput!GetPointerInfoHistoryWrapper`, `windows.ui!Windows::UI::Input::CPointerPointStatics::GetPointsH`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerPenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, void* penInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerPenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_PEN_INFO* penInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14360,7 +14360,7 @@ Gets the pen-based information associated with the individual inputs, if any, th
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfoHistory(0U, &entriesCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerPenInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_PEN_INFO* penInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14374,7 +14374,7 @@ Gets the touch-based information for the specified pointer (of type PT_TOUCH ) a
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (2 across corpus):** `directmanipulation!CInputManager::_ImplicitHitTestRegions`, `ninput!CDefaultPointerHandler::Handle`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerTouchInfo(std::uint32_t pointerId, void* touchInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerTouchInfo(std::uint32_t pointerId, POINTER_TOUCH_INFO* touchInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14384,7 +14384,7 @@ Gets the touch-based information for the specified pointer (of type PT_TOUCH ) a
 - **Returns:** If the function succeeds, the return value is non-zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfo(0U, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfo(std::uint32_t pointerId, POINTER_TOUCH_INFO* touchInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14398,7 +14398,7 @@ Gets the touch-based information associated with the individual inputs, if any, 
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (2 across corpus):** `ninput!GetPointerInfoHistoryWrapper`, `windows.ui!Windows::UI::Input::CPointerPointStatics::GetPointsH`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, void* touchInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_TOUCH_INFO* touchInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14410,7 +14410,7 @@ Gets the touch-based information associated with the individual inputs, if any, 
 - **Possible Error / Status Codes:** `ERROR_NO_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_DATATYPE_MISMATCH`
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfoHistory(0U, &entriesCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerTouchInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_TOUCH_INFO* touchInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14448,7 +14448,7 @@ Retrieves pointer touchpad info history within the Win32 USER subsystem; delegat
 - **Direct Callees:** `win32u!NtUserGetPointerInfoList`
 - **Syscall Reach:** `NtUserGetPointerInfoList`
 - **Callers (2 across corpus):** `ninput!GetPointerInfoHistoryWrapper`, `windows.ui!Windows::UI::Input::CPointerPointStatics::GetPointsH`
-- **Signature:** `std::int32_t CBNT_WINAPI GetPointerTouchpadInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, void* touchpadInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetPointerTouchpadInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_TOUCH_INFO* touchpadInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14460,7 +14460,7 @@ Retrieves pointer touchpad info history within the Win32 USER subsystem; delegat
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t entriesCountVal{};
-const auto res = CbNt::Layers::User32::InvokeGetPointerTouchpadInfoHistory(0U, &entriesCountVal, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetPointerTouchpadInfoHistory(std::uint32_t pointerId, std::uint32_t* entriesCount, POINTER_TOUCH_INFO* touchpadInfo);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -14809,7 +14809,7 @@ Enumerates the raw input devices attached to the system. In `user32.dll`, it acc
 - **Direct Callees:** `win32u!NtUserGetRawInputDeviceList`
 - **Syscall Reach:** `NtUserGetRawInputDeviceList`
 - **Callers (8 across corpus):** `dinput!sub_180002E6C`, `dinput8!sub_180003C80`, `logoncontroller!CHardwareDetection::s_GetPhysicalKeyboardCount`, `passwordenrollmentmanager!CHardwareDetection::s_GetPhysicalKeyboardCount`, `sndvolsso!sub_18001DFA4`, `usercpl!sub_180079C74`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetRawInputDeviceList(void* pRawInputDeviceList, std::uint32_t* puiNumDevices, std::uint32_t cbSize)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetRawInputDeviceList(RAWINPUTDEVICELIST* pRawInputDeviceList, std::uint32_t* puiNumDevices, std::uint32_t cbSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14821,7 +14821,7 @@ Enumerates the raw input devices attached to the system. In `user32.dll`, it acc
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t puiNumDevicesVal{};
-const auto res = CbNt::Layers::User32::InvokeGetRawInputDeviceList(nullptr, &puiNumDevicesVal, 0U);
+const auto res = CbNt::Layers::User32::InvokeGetRawInputDeviceList(RAWINPUTDEVICELIST* pRawInputDeviceList, std::uint32_t* puiNumDevices, std::uint32_t cbSize);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -14888,7 +14888,7 @@ Retrieves the information about the raw input devices for the current applicatio
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserGetRegisteredRawInputDevices`
 - **Syscall Reach:** `NtUserGetRegisteredRawInputDevices`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetRegisteredRawInputDevices(void* pRawInputDevices, std::uint32_t* puiNumDevices, std::uint32_t cbSize)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetRegisteredRawInputDevices(RAWINPUTDEVICE* pRawInputDevices, std::uint32_t* puiNumDevices, std::uint32_t cbSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14900,7 +14900,7 @@ Retrieves the information about the raw input devices for the current applicatio
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`
 ```cpp
 std::uint32_t puiNumDevicesVal{};
-const auto res = CbNt::Layers::User32::InvokeGetRegisteredRawInputDevices(nullptr, &puiNumDevicesVal, 0U);
+const auto res = CbNt::Layers::User32::InvokeGetRegisteredRawInputDevices(RAWINPUTDEVICE* pRawInputDevices, std::uint32_t* puiNumDevices, std::uint32_t cbSize);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -14914,7 +14914,7 @@ The GetScrollBarInfo function retrieves information about the specified scroll b
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!GetObjectIdString`, `user32!Scrollbar::GetFnidString`, `user32!WPP_SF_qsls`, `user32!MicrosoftTelemetryAssertTriggeredArgs`, `user32!GetRealWindowOwner`, `kernel32!GetCurrentProcessId`, `win32u!NtUserGetScrollBarInfo`, `user32!WPP_SF_q`, `user32!Scrollbar::GetScrollBarInfo`
 - **Syscall Reach:** `NtUserGetScrollBarInfo`
 - **Callers (8 across corpus):** `explorerframe!LineScroller::_UpdateScrollbarMetrics`, `ninput!CGenericPanner::_CheckIfOverScrollbar`, `ninput!CListViewPanner::_CheckIfOverScrollbar`, `uiamanager!BasicHwndUtils::IsScrollable`, `uiautomationcore!BasicHwndUtils::IsScrollable`, `uiautomationcore!HwndProxy::IsScrollable`
-- **Signature:** `std::int32_t CBNT_WINAPI GetScrollBarInfo(HWND hwnd, std::int32_t idObject, void* psbi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetScrollBarInfo(HWND hwnd, std::int32_t idObject, SCROLLBARINFO* psbi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14925,7 +14925,7 @@ The GetScrollBarInfo function retrieves information about the specified scroll b
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetScrollBarInfo(nullptr, 0, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetScrollBarInfo(HWND hwnd, std::int32_t idObject, SCROLLBARINFO* psbi);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -15370,7 +15370,7 @@ Retrieves information about the specified title bar. In `user32.dll`, it accepts
 - **Direct Callees:** `win32u!NtUserGetTitleBarInfo`
 - **Syscall Reach:** `NtUserGetTitleBarInfo`
 - **Callers (5 across corpus):** `dwmghost!sub_1800067B4`, `ieframe!GetCaptionHeight`, `ieframe!CClientCaption::IsSysMenuRegion`, `uiribbon!sub_18015CD10`, `uxtheme!NcCanClose`
-- **Signature:** `std::int32_t CBNT_WINAPI GetTitleBarInfo(HWND hwnd, void* pti)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetTitleBarInfo(HWND hwnd, TITLEBARINFO* pti)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15380,7 +15380,7 @@ Retrieves information about the specified title bar. In `user32.dll`, it accepts
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetTitleBarInfo(nullptr, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetTitleBarInfo(HWND hwnd, TITLEBARINFO* pti);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -15903,7 +15903,7 @@ Retrieves information about the specified window. In `user32.dll`, it accepts 2 
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `user32!ValidateHwnd`, `win32u!NtUserGetThreadState`, `win32u!NtUserTransformRect`, `user32!GetWindowBorders`, `user32!AreUserModeMenusEnabled`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (57 across corpus):** `d3d9!CSwapChain::PresentOverlay`, `d3d9!CSwapChain::UpdateFullscreenPresentInfo`, `d3d9!DdBlt`, `ddraw!DdBltInternal`, `ddraw!EnumDestChildWndProc`, `ddraw!EnumDestWndProc`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowInfo(HWND hwnd, void* pwi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowInfo(HWND hwnd, WINDOWINFO* pwi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -15913,7 +15913,7 @@ Retrieves information about the specified window. In `user32.dll`, it accepts 2 
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowInfo(nullptr, nullptr);
+const auto res = CbNt::Layers::User32::InvokeGetWindowInfo(HWND hwnd, WINDOWINFO* pwi);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -17122,7 +17122,7 @@ Simulates pointer input (pen or touch). In `user32.dll`, it accepts 3 parameter(
 - **Direct Callees:** `win32u!NtUserInjectPointerInput`
 - **Syscall Reach:** `NtUserInjectPointerInput`
 - **Callers (8 across corpus):** `inputinjectionbroker!Windows::UI::Input::InjectionBrokerImpl::InjectPenIn`, `inputinjectionbroker!Windows::UI::Input::Preview::Injection::InputInjecto`, `inputinjectionbroker!Windows::UI::Input::InjectionBrokerImpl::InjectTouch`, `ism!ManipulationInjector::InjectAndScrub`, `rdpsharercom!InputInjector::InjectPenInput`
-- **Signature:** `std::int32_t CBNT_WINAPI InjectSyntheticPointerInput(void* device, const void* pointerInfo, std::uint32_t count)`
+- **Signature:** `std::int32_t CBNT_WINAPI InjectSyntheticPointerInput(HSYNTHETICPOINTERDEVICE device, const void* pointerInfo, std::uint32_t count)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17133,7 +17133,7 @@ Simulates pointer input (pen or touch). In `user32.dll`, it accepts 3 parameter(
 - **Returns:** If this function succeeds, it returns TRUE. Otherwise, it returns FALSE. To retrieve extended error information, call the GetLastError function.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInjectSyntheticPointerInput(nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeInjectSyntheticPointerInput(HSYNTHETICPOINTERDEVICE device, const void* pointerInfo, std::uint32_t count);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -17170,7 +17170,7 @@ Executes Win32 USER subsystem `inject touchpad action` operation in `user32.dll`
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtUserInjectTouchpadAction`
 - **Syscall Reach:** `NtUserInjectTouchpadAction`
-- **Signature:** `std::int32_t CBNT_WINAPI InjectTouchpadAction(void* hDevice, std::uint32_t action)`
+- **Signature:** `std::int32_t CBNT_WINAPI InjectTouchpadAction(HSYNTHETICPOINTERDEVICE hDevice, std::uint32_t action)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -17180,7 +17180,7 @@ Executes Win32 USER subsystem `inject touchpad action` operation in `user32.dll`
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInjectTouchpadAction(nullptr, 0U);
+const auto res = CbNt::Layers::User32::InvokeInjectTouchpadAction(HSYNTHETICPOINTERDEVICE hDevice, std::uint32_t action);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -20488,7 +20488,7 @@ Returns the proximity evaluation score and the adjusted touch-point coordinates 
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~29 decompiled lines.
 - **Callers (5 across corpus):** `inputhost!sub_1800BDFCC`, `windows.ui!Windows::UI::Core::CCoreInput<...>::OnTouchHitTestin`, `windows.ui!Windows::UI::Core::WindowServer::OnTouchHitTestingEv`, `windows.ui.xaml!DirectUI::TouchHitTestingHandler::OnTouchHitTestingE`
-- **Signature:** `std::intptr_t CBNT_WINAPI PackTouchHitTestingProximityEvaluation(const void* pHitTestingInput, const void* pProximityEval)`
+- **Signature:** `std::intptr_t CBNT_WINAPI PackTouchHitTestingProximityEvaluation(const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, const void* pProximityEval)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20498,7 +20498,7 @@ Returns the proximity evaluation score and the adjusted touch-point coordinates 
 - **Returns:** If this function succeeds, it returns the score and adjustedPoint values from TOUCH_HIT_TESTING_PROXIMITY_EVALUATION as an LRESULT. To retrieve extended error information, call the GetLastError function.
 - **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokePackTouchHitTestingProximityEvaluation(nullptr, nullptr);
+const auto res = CbNt::Layers::User32::InvokePackTouchHitTestingProximityEvaluation(const TOUCH_HIT_TESTING_INPUT* pHitTestingInput, const void* pProximityEval);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -23318,7 +23318,7 @@ Synthesizes keystrokes, mouse motions, and button clicks. In `user32.dll`, it ac
 - **Direct Callees:** `win32u!NtUserSendInput`
 - **Syscall Reach:** `NtUserSendInput`
 - **Callers (55 across corpus):** `accessibilitycpl!SendWinkeyPlusU`, `cloudexperiencehost!sub_1800376F0`, `cloudexperiencehostcommon!CloudExperienceHostAPI::UtilStaticsCore::InjectTabKe`, `cloudexperiencehostcommon!Windows::Internal::ComTaskPool::CTaskWrapper<<...> >`, `connect!sub_1800271C8`, `explorerframe!CSearchEditBox::_DoContextMenu`
-- **Signature:** `std::uint32_t CBNT_WINAPI SendInput(std::uint32_t cInputs, void* pInputs, std::int32_t cbSize)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SendInput(std::uint32_t cInputs, INPUT* pInputs, std::int32_t cbSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23329,7 +23329,7 @@ Synthesizes keystrokes, mouse motions, and button clicks. In `user32.dll`, it ac
 - **Returns:** Type: UINT The function returns the number of events that it successfully inserted into the keyboard or mouse input stream.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSendInput(0U, nullptr, 0);
+const auto res = CbNt::Layers::User32::InvokeSendInput(std::uint32_t cInputs, INPUT* pInputs, std::int32_t cbSize);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -27374,7 +27374,7 @@ Posts messages when the mouse pointer leaves a window or hovers over a window fo
 - **Direct Callees:** `win32u!NtUserTrackMouseEvent`
 - **Syscall Reach:** `NtUserTrackMouseEvent`
 - **Callers (98 across corpus):** `applicationframe!sub_1800353C0`, `chartv!sub_180011210`, `chartv!sub_180011444`, `duser!HWndContainer::OnTrackMouseLeave`, `dwmapi!DwmDefWindowProc`, `explorerframe!CSelectionManager::HandleInputEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI TrackMouseEvent(void* eventTrack)`
+- **Signature:** `std::int32_t CBNT_WINAPI TrackMouseEvent(TRACKMOUSEEVENT* eventTrack)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -27383,7 +27383,7 @@ Posts messages when the mouse pointer leaves a window or hovers over a window fo
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero . If the function fails, return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeTrackMouseEvent(nullptr);
+const auto res = CbNt::Layers::User32::InvokeTrackMouseEvent(TRACKMOUSEEVENT* eventTrack);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -27759,7 +27759,7 @@ Unpacks a Dynamic Data Exchange (DDE) lParam value received from a posted DDE me
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!IsValidGlobalHandle`
 - **Callers (17 across corpus):** `mfc140!CFrameWnd::OnDDEExecute`, `mfc140d!CFrameWnd::OnDDEExecute`, `mfc140d!TraceDDE`, `mfc140d!UnpackDDElParam_0`, `mfc140u!CFrameWnd::OnDDEExecute`, `mfc140ud!CFrameWnd::OnDDEExecute`
-- **Signature:** `std::int32_t CBNT_WINAPI UnpackDDElParam(std::uint32_t msg, std::intptr_t lParam, void* puiLo, void* puiHi)`
+- **Signature:** `std::int32_t CBNT_WINAPI UnpackDDElParam(std::uint32_t msg, std::intptr_t lParam, std::uintptr_t* puiLo, std::uintptr_t* puiHi)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -27771,7 +27771,7 @@ Unpacks a Dynamic Data Exchange (DDE) lParam value received from a posted DDE me
 - **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeUnpackDDElParam(0U, 0LL, nullptr, nullptr);
+const auto res = CbNt::Layers::User32::InvokeUnpackDDElParam(std::uint32_t msg, std::intptr_t lParam, std::uintptr_t* puiLo, std::uintptr_t* puiHi);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

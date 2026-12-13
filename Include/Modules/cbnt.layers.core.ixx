@@ -21,8 +21,6 @@ export module cbnt.layers.core;
 
 export import cbnt.core;
 
-export using ::GUID;
-
 export namespace CbNt::Layers
 {
     using ::CbNt::Layers::ExportKind;

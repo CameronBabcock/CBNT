@@ -386,7 +386,7 @@ private:
 class ScopedTpPool final
 {
 public:
-    explicit ScopedTpPool(void* pool = nullptr) noexcept : m_pool(pool) {}
+    explicit ScopedTpPool(PTP_POOL pool = nullptr) noexcept : m_pool(pool) {}
     ScopedTpPool(const ScopedTpPool&) = delete;
     ScopedTpPool& operator=(const ScopedTpPool&) = delete;
     ~ScopedTpPool() noexcept
@@ -397,16 +397,16 @@ public:
         }
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_pool; }
+    [[nodiscard]] PTP_POOL Get() const noexcept { return m_pool; }
 
 private:
-    void* m_pool{ nullptr };
+    PTP_POOL m_pool{ nullptr };
 };
 
 class ScopedTpWork final
 {
 public:
-    explicit ScopedTpWork(void* work = nullptr) noexcept : m_work(work) {}
+    explicit ScopedTpWork(PTP_WORK work = nullptr) noexcept : m_work(work) {}
     ScopedTpWork(const ScopedTpWork&) = delete;
     ScopedTpWork& operator=(const ScopedTpWork&) = delete;
     ~ScopedTpWork() noexcept
@@ -417,16 +417,16 @@ public:
         }
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_work; }
+    [[nodiscard]] PTP_WORK Get() const noexcept { return m_work; }
 
 private:
-    void* m_work{ nullptr };
+    PTP_WORK m_work{ nullptr };
 };
 
 class ScopedTpTimer final
 {
 public:
-    explicit ScopedTpTimer(void* timer = nullptr) noexcept : m_timer(timer) {}
+    explicit ScopedTpTimer(PTP_TIMER timer = nullptr) noexcept : m_timer(timer) {}
     ScopedTpTimer(const ScopedTpTimer&) = delete;
     ScopedTpTimer& operator=(const ScopedTpTimer&) = delete;
     ~ScopedTpTimer() noexcept
@@ -437,16 +437,16 @@ public:
         }
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_timer; }
+    [[nodiscard]] PTP_TIMER Get() const noexcept { return m_timer; }
 
 private:
-    void* m_timer{ nullptr };
+    PTP_TIMER m_timer{ nullptr };
 };
 
 class ScopedTpWait final
 {
 public:
-    explicit ScopedTpWait(void* wait = nullptr) noexcept : m_wait(wait) {}
+    explicit ScopedTpWait(PTP_WAIT wait = nullptr) noexcept : m_wait(wait) {}
     ScopedTpWait(const ScopedTpWait&) = delete;
     ScopedTpWait& operator=(const ScopedTpWait&) = delete;
     ~ScopedTpWait() noexcept
@@ -457,16 +457,16 @@ public:
         }
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_wait; }
+    [[nodiscard]] PTP_WAIT Get() const noexcept { return m_wait; }
 
 private:
-    void* m_wait{ nullptr };
+    PTP_WAIT m_wait{ nullptr };
 };
 
 class ScopedTpIo final
 {
 public:
-    explicit ScopedTpIo(void* io = nullptr) noexcept : m_io(io) {}
+    explicit ScopedTpIo(PTP_IO io = nullptr) noexcept : m_io(io) {}
     ScopedTpIo(const ScopedTpIo&) = delete;
     ScopedTpIo& operator=(const ScopedTpIo&) = delete;
     ~ScopedTpIo() noexcept
@@ -477,10 +477,10 @@ public:
         }
     }
 
-    [[nodiscard]] void* Get() const noexcept { return m_io; }
+    [[nodiscard]] PTP_IO Get() const noexcept { return m_io; }
 
 private:
-    void* m_io{ nullptr };
+    PTP_IO m_io{ nullptr };
 };
 
 class ScopedPssMarker final
@@ -650,7 +650,7 @@ struct TpCallbackReleasePayload
     std::atomic<std::int32_t> ran{ 0 };
 };
 
-void __stdcall Wave4KbP2TpWorkCb(void* inst, void* ctx, void*) noexcept
+void __stdcall Wave4KbP2TpWorkCb(PTP_CALLBACK_INSTANCE inst, void* ctx, PTP_WORK) noexcept
 {
     auto* const p = static_cast<TpCallbackReleasePayload*>(ctx);
     if (p != nullptr)
@@ -660,14 +660,14 @@ void __stdcall Wave4KbP2TpWorkCb(void* inst, void* ctx, void*) noexcept
             if (::WaitForSingleObject(p->mutexToRelease, 2000U) == WAIT_OBJECT_0)
             {
                 static_cast<void>(KB::InvokeReleaseMutexWhenCallbackReturns(
-                    std::bit_cast<std::uintptr_t>(inst),
+                    inst,
                     p->mutexToRelease));
             }
         }
         if (p->semToRelease != nullptr)
         {
             static_cast<void>(KB::InvokeReleaseSemaphoreWhenCallbackReturns(
-                std::bit_cast<std::uintptr_t>(inst),
+                inst,
                 p->semToRelease,
                 1U));
         }
@@ -1817,7 +1817,7 @@ int ChildW4KbP2ProcThreadEnvIsolated()
 
         Fix::ScopedVirtualBuffer cfgBuf(4096U, PAGE_READWRITE);
         v.VerifyCond(cfgBuf.Valid(), "ScopedVirtualBuffer[cfg]");
-        LocalCfgCallTargetInfo cfgInfo{ 0U, kCfgCallTargetValid };
+        CFG_CALL_TARGET_INFO cfgInfo{ 0U, kCfgCallTargetValid };
         v.VerifyNonZeroOrLastError(
             KB::InvokeSetProcessValidCallTargets(hCurProc, cfgBuf.Data(), 4096U, 1U, &cfgInfo),
             "SetProcessValidCallTargets[self]");

@@ -116,7 +116,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`, `ntdll!memmove`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `advapi32!AuditEnumerateCategoriesStub`, `auditpolcore!sub_18000A79C`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateCategories(void** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateCategories(GUID** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -128,7 +128,7 @@ The AuditEnumerateCategories function enumerates the available audit-policy cate
 ```cpp
 void* ppAuditCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateCategories(&ppAuditCategoriesArrayOut, &pdwCountReturnedVal);
+const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateCategories(GUID** ppAuditCategoriesArray, std::uint32_t* pdwCountReturned);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -165,7 +165,7 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `ntdll!RtlNtStatusToDosError`, `kernelbase!LocalAlloc`, `kernelbase!LocalFree`, `ntdll!memmove`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `advapi32!AuditEnumerateSubCategoriesStub`, `auditpolcore!sub_18000A79C`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateSubCategories(const void* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, void** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditEnumerateSubCategories(const GUID* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, GUID** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -179,7 +179,7 @@ The AuditEnumerateSubCategories function enumerates the available audit-policy s
 ```cpp
 void* ppAuditSubCategoriesArrayOut = nullptr;
 std::uint32_t pdwCountReturnedVal{};
-const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateSubCategories(nullptr, 0U, &ppAuditSubCategoriesArrayOut, &pdwCountReturnedVal);
+const auto res = CbNt::Layers::SecHost::InvokeAuditEnumerateSubCategories(const GUID* pAuditCategoryGuid, std::uint8_t bRetrieveAllSubCategories, GUID** ppAuditSubCategoriesArray, std::uint32_t* pdwCountReturned);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -215,7 +215,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!LocalAlloc`, `ntdll!memmove`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `advapi32!AuditLookupCategoryNameA`, `advapi32!AuditLookupCategoryNameWStub`, `auditpolcore!sub_18000A79C`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, void* ppszCategoryName)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, wchar_t** ppszCategoryName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -225,7 +225,7 @@ The AuditLookupCategoryName function retrieves the display name of the specified
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeAuditLookupCategoryNameW(nullptr, nullptr);
+const auto res = CbNt::Layers::SecHost::InvokeAuditLookupCategoryNameW(const GUID* pAuditCategoryGuid, wchar_t** ppszCategoryName);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -239,7 +239,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 - **Direct Callees:** `rpcrt4!NdrClientCall3`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!LocalAlloc`, `ntdll!memmove`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `advapi32!AuditLookupSubCategoryNameA`, `advapi32!AuditLookupSubCategoryNameWStub`, `auditpolcore!sub_18000A79C`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, void* ppszSubCategoryName)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, wchar_t** ppszSubCategoryName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -249,7 +249,7 @@ The AuditLookupSubCategoryName function retrieves the display name of the specif
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_INVALID_HANDLE`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeAuditLookupSubCategoryNameW(nullptr, nullptr);
+const auto res = CbNt::Layers::SecHost::InvokeAuditLookupSubCategoryNameW(const GUID* pAuditSubCategoryGuid, wchar_t** ppszSubCategoryName);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -263,7 +263,7 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `ntdll!RtlInitUnicodeString`, `sechost!AuditpQueryGlobalSacl`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `advapi32!AuditQueryGlobalSaclWStub`, `auditpolcore!sub_18000416C`, `auditpolcore!sub_18000AAFC`
-- **Signature:** `std::uint8_t CBNT_WINAPI AuditQueryGlobalSaclW(const wchar_t* objectTypeName, void* acl)`
+- **Signature:** `std::uint8_t CBNT_WINAPI AuditQueryGlobalSaclW(const wchar_t* objectTypeName, ACL** acl)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -273,7 +273,7 @@ The AuditQueryGlobalSacl function retrieves a global system access control list 
 - **Returns:** If the function succeeds, it returns TRUE . If the function fails, it returns FALSE . To get extended error information, call GetLastError . GetLastError may return one of the following error codes defined in WinError.h.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeAuditQueryGlobalSaclW(L"", nullptr);
+const auto res = CbNt::Layers::SecHost::InvokeAuditQueryGlobalSaclW(const wchar_t* objectTypeName, ACL** acl);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1621,7 +1621,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Direct Callees:** `sechost!CredMarshalCredentialW`, `sechost!CredpAllocStrFromStr`, `ntdll!RtlSetLastWin32Error`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `advapi32!CredMarshalCredentialAStub`
-- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialA(std::uint32_t credType, void* credential, void* marshaledCredential)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialA(std::uint32_t credType, void* credential, char** marshaledCredential)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1632,7 +1632,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialA(0U, nullptr, nullptr);
+const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialA(std::uint32_t credType, void* credential, char** marshaledCredential);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -1646,7 +1646,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Direct Callees:** `sechost!CredpMarshalSize`, `kernelbase!LocalAlloc`, `ntdll!RtlSetLastWin32Error`, `sechost!CredpMarshalChar`, `sechost!CredpMarshalBytes`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (20 across corpus):** `advapi32!CredMarshalCredentialWStub`, `credui!CredpGetMarshalledCertHashFromCspData`, `efsadu!EfsUIUtilpPromptForPinDialog`, `networkmobilesettings!SystemSettings::DataModel::EapTlsCertPinCredUI::Show`, `networkmobilesettings!SystemSettings::Handlers::VpnConnectionSetting::Show`, `rascustom!LibInterface::SetCredentialUserData`
-- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialW(std::uint32_t credType, void* credential, void* marshaledCredential)`
+- **Signature:** `std::int32_t CBNT_WINAPI CredMarshalCredentialW(std::uint32_t credType, void* credential, wchar_t** marshaledCredential)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1657,7 +1657,7 @@ The CredMarshalCredential function transforms a credential into a text string. H
 - **Returns:** This function returns TRUE on success and FALSE on failure. The GetLastError function can be called to get a more specific status code. The following status code can be returned: ERROR_INVALID_PARAMETER CredType is not valid.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialW(0U, nullptr, nullptr);
+const auto res = CbNt::Layers::SecHost::InvokeCredMarshalCredentialW(std::uint32_t credType, void* credential, wchar_t** marshaledCredential);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -2529,7 +2529,7 @@ Retrieves the name and status of each service that depends on the specified serv
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `sechost!ScConvertOffsets64`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (16 across corpus):** `acgenral!NS_DeleteFileToStopDriverAndDelete::StopDependentSer`, `advapi32!EnumDependentServicesWStub`, `appxdeploymentserver!sub_180094F9C`, `bfe!BfeFwTriggerIsServiceDependOnBfe`, `filemgmt!sub_18002AE20`, `joinutil!NetpStopService`
-- **Signature:** `std::int32_t CBNT_WINAPI EnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, void* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2545,7 +2545,7 @@ Retrieves the name and status of each service that depends on the specified serv
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
 std::uint32_t servicesReturnedVal{};
-const auto res = CbNt::Layers::SecHost::InvokeEnumDependentServicesW(nullptr, 0U, nullptr, 0U, &pcbBytesNeededVal, &servicesReturnedVal);
+const auto res = CbNt::Layers::SecHost::InvokeEnumDependentServicesW(SC_HANDLE hService, std::uint32_t dwServiceState, ENUM_SERVICE_STATUSW* services, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded, std::uint32_t* servicesReturned);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -2675,7 +2675,7 @@ Retrieves the permissions for the specified controller or provider. In `sechost.
 - **Direct Callees:** `sechost!_TlgActivityBase<TraceLoggingActivity<...>,16,5>::zInter`, `sechost!_tlgWriteTemplate<...>::Write<_tlgWrapperByRef<...> >`, `kernelbase!RegOpenKeyExW`, `ntdll!RtlGetPersistedStateLocation`, `sechost!EtwpGuidToString`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlQueryRegistryValueWithFallback`, `kernelbase!RegQueryValueExW`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlValidRelativeSecurityDescriptor`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (3 across corpus):** `advapi32!EventAccessQueryStub`, `pla!PlaiGetEtwSecurity`, `sechost!EtwpSetOrAddAce`
-- **Signature:** `std::uint32_t CBNT_WINAPI EventAccessQuery(void* guid, void* buffer, std::uint32_t* bufferSize)`
+- **Signature:** `std::uint32_t CBNT_WINAPI EventAccessQuery(GUID* guid, void* buffer, std::uint32_t* bufferSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2687,7 +2687,7 @@ Retrieves the permissions for the specified controller or provider. In `sechost.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_WRITE_PROTECT`, `ERROR_STACK_BUFFER_OVERRUN`
 ```cpp
 std::uint32_t bufferSizeVal{};
-const auto res = CbNt::Layers::SecHost::InvokeEventAccessQuery(nullptr, nullptr, &bufferSizeVal);
+const auto res = CbNt::Layers::SecHost::InvokeEventAccessQuery(GUID* guid, void* buffer, std::uint32_t* bufferSize);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3086,7 +3086,7 @@ Retrieves service directory within the Windows Security/SCM host; delegates to `
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
 - **Callers (6 across corpus):** `fntcache!FontCacheServiceConfiguration::ComputeFontCacheDirec`, `semgrsvc!sub_18001049C`, `wbiosrvc!CDatabaseManager::InitializeServiceDirectory`, `wevtsvc!GetNameForHeartBeatFile`, `windows.management.service!Microsoft::Windows::Autopilot::AutopilotServiceState`, `winhttp!WinHttpAutoProxySvcMain`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetServiceDirectory(SERVICE_STATUS_HANDLE hServiceStatus, std::uint32_t eDirectoryType, void* pathBuffer, std::uint32_t cchPathBufferLength, std::uint32_t* requiredBufferLength)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetServiceDirectory(SERVICE_STATUS_HANDLE hServiceStatus, std::uint32_t eDirectoryType, wchar_t* pathBuffer, std::uint32_t cchPathBufferLength, std::uint32_t* requiredBufferLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3100,7 +3100,7 @@ Retrieves service directory within the Windows Security/SCM host; delegates to `
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t requiredBufferLengthVal{};
-const auto res = CbNt::Layers::SecHost::InvokeGetServiceDirectory(SERVICE_STATUS_HANDLE{}, 0U, nullptr, 0U, &requiredBufferLengthVal);
+const auto res = CbNt::Layers::SecHost::InvokeGetServiceDirectory(SERVICE_STATUS_HANDLE hServiceStatus, std::uint32_t eDirectoryType, wchar_t* pathBuffer, std::uint32_t cchPathBufferLength, std::uint32_t* requiredBufferLength);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -3217,7 +3217,7 @@ Retrieves shared service directory within the Windows Security/SCM host; delegat
 
 - **Internal Behavior / Modes:** Marshals arguments over RPC client stub (`NdrClientCall*`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetSharedServiceDirectory(SC_HANDLE serviceHandle, std::uint32_t directoryType, void* pathBuffer, std::uint32_t pathBufferLength, std::uint32_t* requiredBufferLength)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetSharedServiceDirectory(SC_HANDLE serviceHandle, std::uint32_t directoryType, wchar_t* pathBuffer, std::uint32_t pathBufferLength, std::uint32_t* requiredBufferLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3231,7 +3231,7 @@ Retrieves shared service directory within the Windows Security/SCM host; delegat
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t requiredBufferLengthVal{};
-const auto res = CbNt::Layers::SecHost::InvokeGetSharedServiceDirectory(nullptr, 0U, nullptr, 0U, &requiredBufferLengthVal);
+const auto res = CbNt::Layers::SecHost::InvokeGetSharedServiceDirectory(SC_HANDLE serviceHandle, std::uint32_t directoryType, wchar_t* pathBuffer, std::uint32_t pathBufferLength, std::uint32_t* requiredBufferLength);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -5427,7 +5427,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Direct Callees:** `ntdll!memset`, `sechost!RQueryServiceConfigA`, `sechost!ScMapRpcError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (9 across corpus):** `advapi32!QueryServiceConfigAStub`, `d3d9!GPMHelper::GetServiceInfo`, `doclient!_GetServiceStartType`, `domiprov!_GetServiceStartType`, `dxgi!GPMHelper::GetServiceInfo`, `msdtcprx!sub_1800179E0`
-- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigA(SC_HANDLE hService, void* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
+- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigA(SC_HANDLE hService, QUERY_SERVICE_CONFIGA* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5440,7 +5440,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigA(nullptr, nullptr, 0U, &pcbBytesNeededVal);
+const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigA(SC_HANDLE hService, QUERY_SERVICE_CONFIGA* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -5454,7 +5454,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `ntdll!RtlSetLastWin32Error`, `sechost!RQueryServiceConfigW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (148 across corpus):** `adsnt!sub_180033710`, `adsnt!sub_18003395C`, `advapi32!QueryServiceConfigWStub`, `applockercsp!<lambda_168cf6d1732a4b23530331db16819cda>::operator(`, `applockercsp!<lambda_86c13f4b8c032109a08ebb4c9813353d>::operator(`, `appsruprov!sub_180008C84`
-- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigW(SC_HANDLE hService, void* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
+- **Signature:** `std::int32_t CBNT_WINAPI QueryServiceConfigW(SC_HANDLE hService, QUERY_SERVICE_CONFIGW* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5467,7 +5467,7 @@ Retrieves the configuration parameters of the specified service. Optional config
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t pcbBytesNeededVal{};
-const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigW(nullptr, nullptr, 0U, &pcbBytesNeededVal);
+const auto res = CbNt::Layers::SecHost::InvokeQueryServiceConfigW(SC_HANDLE hService, QUERY_SERVICE_CONFIGW* serviceConfig, std::uint32_t cbBufSize, std::uint32_t* pcbBytesNeeded);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6059,7 +6059,7 @@ Starts a service. In `sechost.dll`, it accepts 3 parameter(s) (`hService`, `dwNu
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (16 across corpus):** `advapi32!StartServiceAStub`, `msdtcprx!sub_180005930`, `msdtcprx!sub_180069D28`, `mtxclu!sub_180019638`, `ngcctnrsvc!StartFveEnableService`, `qwave!sub_180020F28`
-- **Signature:** `std::int32_t CBNT_WINAPI StartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, void* serviceArgVectors)`
+- **Signature:** `std::int32_t CBNT_WINAPI StartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const char** serviceArgVectors)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6070,7 +6070,7 @@ Starts a service. In `sechost.dll`, it accepts 3 parameter(s) (`hService`, `dwNu
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeStartServiceA(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::SecHost::InvokeStartServiceA(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const char** serviceArgVectors);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6132,7 +6132,7 @@ Starts a service. In `sechost.dll`, it accepts 3 parameter(s) (`hService`, `dwNu
 - **Direct Callees:** `rpcrt4!NdrClientCall2`, `sechost!ScMapRpcError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (179 across corpus):** `acgenral!AicpStartAIS`, `activationmanager!AicpStartAIS`, `adhsvc!StartAddress`, `adsnt!sub_180034868`, `advapi32!Bind`, `advapi32!StartSeclogonService`
-- **Signature:** `std::int32_t CBNT_WINAPI StartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, void* serviceArgVectors)`
+- **Signature:** `std::int32_t CBNT_WINAPI StartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const wchar_t** serviceArgVectors)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6143,7 +6143,7 @@ Starts a service. In `sechost.dll`, it accepts 3 parameter(s) (`hService`, `dwNu
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_PATH_NOT_FOUND`, `ERROR_SERVICE_ALREADY_RUNNING`, `ERROR_SERVICE_DATABASE_LOCKED`, `ERROR_SERVICE_DEPENDENCY_DELETED`, `ERROR_SERVICE_DEPENDENCY_FAIL`, `ERROR_SERVICE_DISABLED`, `ERROR_SERVICE_LOGON_FAILED`, `ERROR_SERVICE_MARKED_FOR_DELETE`, `ERROR_SERVICE_NO_THREAD`, `ERROR_SERVICE_REQUEST_TIMEOUT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::SecHost::InvokeStartServiceW(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::SecHost::InvokeStartServiceW(SC_HANDLE hService, std::uint32_t dwNumServiceArgs, const wchar_t** serviceArgVectors);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

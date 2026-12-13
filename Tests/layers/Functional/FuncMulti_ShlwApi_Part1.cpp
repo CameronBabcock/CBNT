@@ -25,9 +25,9 @@ TEST(FuncMulti_ShlwApi_Part1, Group_01)
     TypedSlotArena arena;
     CbNt::Testing::ScopedComSta comGuard;
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeAssocGetPerceivedType(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void*>(3U, 2U)), 0x80070002ULL, false, 0x0U, "AssocGetPerceivedType[calib_typed_alpha_cap256]");
+    ExpectCalibratedOutcome(API::InvokeAssocGetPerceivedType(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<wchar_t**>(3U, 2U)), 0x80070002ULL, false, 0x0U, "AssocGetPerceivedType[calib_typed_alpha_cap256]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeAssocGetPerceivedType(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<void*>(1U, 35U), arena.LayerArg<void*>(2U, 35U), arena.LayerArg<void*>(3U, 35U)), 0x80070002ULL, false, 0x0U, "AssocGetPerceivedType[calib_typed_sized32]");
+    ExpectCalibratedOutcome(API::InvokeAssocGetPerceivedType(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<void*>(1U, 35U), arena.LayerArg<void*>(2U, 35U), arena.LayerArg<wchar_t**>(3U, 35U)), 0x80070002ULL, false, 0x0U, "AssocGetPerceivedType[calib_typed_sized32]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeAssocIsDangerous(arena.LayerArg<const wchar_t*>(0U, 7U)), 0x0ULL, false, 0x490U, "AssocIsDangerous[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1585,9 +1585,9 @@ TEST(FuncMulti_ShlwApi_Part1, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePathCreateFromUrlA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<char*>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x80070057ULL, false, 0x0U, "PathCreateFromUrlA[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePathCreateFromUrlAlloc(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x80070057ULL, false, 0x0U, "PathCreateFromUrlAlloc[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokePathCreateFromUrlAlloc(arena.LayerArg<const wchar_t*>(0U, 43U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x80070057ULL, false, 0x0U, "PathCreateFromUrlAlloc[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePathCreateFromUrlAlloc(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x80070057ULL, false, 0x0U, "PathCreateFromUrlAlloc[calib_sample_str]");
+    ExpectCalibratedOutcome(API::InvokePathCreateFromUrlAlloc(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<wchar_t**>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x80070057ULL, false, 0x0U, "PathCreateFromUrlAlloc[calib_sample_str]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePathCreateFromUrlW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<wchar_t*>(1U, 2U), arena.LayerArg<std::uint32_t*>(2U, 3U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x80070057ULL, false, 0x0U, "PathCreateFromUrlW[calib_empty_str]");
     arena.PrepareCall();

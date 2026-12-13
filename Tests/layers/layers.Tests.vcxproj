@@ -115,6 +115,9 @@
     <ClCompile Include="Functional\FuncMulti_Wave4_Kernel32_Part2.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave4_Kernel32_Part1.cpp" />
     <ClCompile Include="Functional\FuncMulti_CrossHost_PortableRaii.cpp" />
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_GdiUser.cpp" />
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_ComShellNetCrypto.cpp" />
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_CoreOsSec.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_StdioString.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_OneCoreAndChild.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_MathComplex.cpp" />

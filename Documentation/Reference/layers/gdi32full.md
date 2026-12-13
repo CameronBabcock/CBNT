@@ -714,7 +714,7 @@ The ChoosePixelFormat function attempts to match an appropriate pixel format sup
 - **Direct Callees:** `kernelbase!LoadLibraryExA`, `kernelbase!GetProcAddress`, `kernelbase!FreeLibrary`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtManageHotPatch`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (3 across corpus):** `gdi32!ChoosePixelFormat`, `gdi32full!MRPIXELFORMAT::bPlay`, `gdi32full!InitGlPrinting`
-- **Signature:** `std::int32_t CBNT_WINAPI ChoosePixelFormat(HDC hdc, const void* ppfd)`
+- **Signature:** `std::int32_t CBNT_WINAPI ChoosePixelFormat(HDC hdc, const PIXELFORMATDESCRIPTOR* ppfd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -724,7 +724,7 @@ The ChoosePixelFormat function attempts to match an appropriate pixel format sup
 - **Returns:** If the function succeeds, the return value is a pixel format index (one-based) that is the closest match to the given pixel format descriptor. If the function fails, the return value is zero. To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_SOME_NOT_MAPPED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_SUCH_FILE`, `STATUS_INVALID_THREAD`, `STATUS_NO_APPLICATION_PACKAGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeChoosePixelFormat(nullptr, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeChoosePixelFormat(HDC hdc, const PIXELFORMATDESCRIPTOR* ppfd);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -1131,7 +1131,7 @@ The CreateBrushIndirect function creates a logical brush that has the specified 
 - **Direct Callees:** `gdi32full!CreateBrush`, `gdi32full!GdiTrackHCreate`, `kernelbase!GlobalLock`, `kernelbase!GlobalUnlock`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (3 across corpus):** `gdi32!CreateBrushIndirectStub`, `gdi32full!MRCREATEBRUSHINDIRECT::bPlay`, `gdi32full!PlayMetaFileRecord`
-- **Signature:** `HBRUSH CBNT_WINAPI CreateBrushIndirect(const void* plbrush)`
+- **Signature:** `HBRUSH CBNT_WINAPI CreateBrushIndirect(const LOGBRUSH* plbrush)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1140,7 +1140,7 @@ The CreateBrushIndirect function creates a logical brush that has the specified 
 - **Returns:** If the function succeeds, the return value identifies a logical brush. If the function fails, the return value is NULL .
 - **Possible Error / Status Codes:** `ERROR_DISCARDED`, `ERROR_INVALID_HANDLE`, `NO_ERROR`, `ERROR_NOT_LOCKED`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeCreateBrushIndirect(nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeCreateBrushIndirect(const LOGBRUSH* plbrush);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2011,7 +2011,7 @@ The CreatePenIndirect function creates a logical cosmetic pen that has the style
 - **Direct Callees:** `gdi32full!CreatePen`
 - **Syscall Reach:** `NtGdiCreatePen`, `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (1 across corpus):** `gdi32!CreatePenIndirectStub`
-- **Signature:** `HPEN CBNT_WINAPI CreatePenIndirect(const void* plpen)`
+- **Signature:** `HPEN CBNT_WINAPI CreatePenIndirect(const LOGPEN* plpen)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2020,7 +2020,7 @@ The CreatePenIndirect function creates a logical cosmetic pen that has the style
 - **Returns:** If the function succeeds, the return value is a handle that identifies a logical cosmetic pen. If the function fails, the return value is NULL .
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePenIndirect(nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeCreatePenIndirect(const LOGPEN* plpen);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2400,7 +2400,7 @@ The DescribePixelFormat function obtains information about the pixel format iden
 - **Direct Callees:** `kernelbase!LoadLibraryExA`, `kernelbase!GetProcAddress`, `kernelbase!FreeLibrary`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtManageHotPatch`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (2 across corpus):** `gdi32!DescribePixelFormat`, `gdi32full!pmdcAllocMDC`
-- **Signature:** `std::int32_t CBNT_WINAPI DescribePixelFormat(HDC hdc, std::int32_t iPixelFormat, std::uint32_t nBytes, void* ppfd)`
+- **Signature:** `std::int32_t CBNT_WINAPI DescribePixelFormat(HDC hdc, std::int32_t iPixelFormat, std::uint32_t nBytes, PIXELFORMATDESCRIPTOR* ppfd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2412,7 +2412,7 @@ The DescribePixelFormat function obtains information about the pixel format iden
 - **Returns:** If the function succeeds, the return value is the maximum pixel format index of the device context.
 - **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_SOME_NOT_MAPPED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_SUCH_FILE`, `STATUS_INVALID_THREAD`, `STATUS_NO_APPLICATION_PACKAGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeDescribePixelFormat(nullptr, 0, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeDescribePixelFormat(HDC hdc, std::int32_t iPixelFormat, std::uint32_t nBytes, PIXELFORMATDESCRIPTOR* ppfd);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3086,7 +3086,7 @@ The EngMultiByteToUnicodeN function converts the specified ANSI source string in
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlMultiByteToUnicodeN`
 - **Callers (1 across corpus):** `gdi32!EngMultiByteToUnicodeN`
-- **Signature:** `void CBNT_WINAPI EngMultiByteToUnicodeN(wchar_t* unicodeString, std::uint32_t maxBytesInUnicodeString, std::uint32_t* bytesInUnicodeString, const void* multiByteString, std::uint32_t bytesInMultiByteString)`
+- **Signature:** `void CBNT_WINAPI EngMultiByteToUnicodeN(wchar_t* unicodeString, std::uint32_t maxBytesInUnicodeString, std::uint32_t* bytesInUnicodeString, const char* multiByteString, std::uint32_t bytesInMultiByteString)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3101,7 +3101,7 @@ The EngMultiByteToUnicodeN function converts the specified ANSI source string in
 ```cpp
     wchar_t unicodeStringBuf[64]{};
     std::uint32_t bytesInUnicodeStringVal{};
-if (auto res = CbNt::Layers::Gdi32Full::InvokeEngMultiByteToUnicodeN(unicodeStringBuf, 0U, &bytesInUnicodeStringVal, nullptr, 0U); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::Gdi32Full::InvokeEngMultiByteToUnicodeN(wchar_t* unicodeString, std::uint32_t maxBytesInUnicodeString, std::uint32_t* bytesInUnicodeString, const char* multiByteString, std::uint32_t bytesInMultiByteString); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `gdi32full!EngMultiByteToWideChar`
@@ -3209,7 +3209,7 @@ The EngUnicodeToMultiByteN function converts the specified Unicode string into a
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlUnicodeToMultiByteN`
 - **Callers (1 across corpus):** `gdi32!EngUnicodeToMultiByteN`
-- **Signature:** `void CBNT_WINAPI EngUnicodeToMultiByteN(const void* multiByteString, std::uint32_t maxBytesInMultiByteString, std::uint32_t* bytesInMultiByteString, wchar_t* unicodeString, std::uint32_t bytesInUnicodeString)`
+- **Signature:** `void CBNT_WINAPI EngUnicodeToMultiByteN(char* multiByteString, std::uint32_t maxBytesInMultiByteString, std::uint32_t* bytesInMultiByteString, wchar_t* unicodeString, std::uint32_t bytesInUnicodeString)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3224,7 +3224,7 @@ The EngUnicodeToMultiByteN function converts the specified Unicode string into a
 ```cpp
     std::uint32_t bytesInMultiByteStringVal{};
     wchar_t unicodeStringBuf[64]{};
-if (auto res = CbNt::Layers::Gdi32Full::InvokeEngUnicodeToMultiByteN(nullptr, 0U, &bytesInMultiByteStringVal, unicodeStringBuf, 0U); !res.has_value()) { /* handle load error */ }
+if (auto res = CbNt::Layers::Gdi32Full::InvokeEngUnicodeToMultiByteN(char* multiByteString, std::uint32_t maxBytesInMultiByteString, std::uint32_t* bytesInMultiByteString, wchar_t* unicodeString, std::uint32_t bytesInUnicodeString); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `gdi32full!EngWideCharToMultiByte`
@@ -3647,7 +3647,7 @@ The ExtCreatePen function creates a logical cosmetic or geometric pen that has t
 - **Direct Callees:** `win32u!NtGdiExtCreatePen`, `kernelbase!GlobalUnlock`, `gdi32full!GdiTrackHCreate`, `gdi32!GdiSetLastError`, `kernelbase!GlobalLock`, `gdi32full!pbmiConvertInfo`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtGdiExtCreatePen`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (3 across corpus):** `gdi32!ExtCreatePen`, `gdi32full!MREXTCREATEPEN::bPlay`, `uireng!CBasicInfo::DrawPointerTrail`
-- **Signature:** `HPEN CBNT_WINAPI ExtCreatePen(std::uint32_t iPenStyle, std::uint32_t cWidth, const void* plbrush, std::uint32_t cStyle, const std::uint32_t* pstyle)`
+- **Signature:** `HPEN CBNT_WINAPI ExtCreatePen(std::uint32_t iPenStyle, std::uint32_t cWidth, const LOGBRUSH* plbrush, std::uint32_t cStyle, const std::uint32_t* pstyle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3660,7 +3660,7 @@ The ExtCreatePen function creates a logical cosmetic or geometric pen that has t
 - **Returns:** If the function succeeds, the return value is a handle that identifies a logical pen. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `NO_ERROR`, `ERROR_NOT_LOCKED`, `ERROR_INVALID_HANDLE`, `ERROR_DISCARDED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeExtCreatePen(0U, 0U, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeExtCreatePen(std::uint32_t iPenStyle, std::uint32_t cWidth, const LOGBRUSH* plbrush, std::uint32_t cStyle, const std::uint32_t* pstyle);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -6526,7 +6526,7 @@ The GetCharABCWidths function retrieves the widths, in logical units, of consecu
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!bGetCharABCWidthsA`
 - **Callers (1 across corpus):** `gdi32!GetCharABCWidthsA`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCharABCWidthsA(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* abc)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCharABCWidthsA(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, ABC* abc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6538,7 +6538,7 @@ The GetCharABCWidths function retrieves the widths, in logical units, of consecu
 - **Returns:** If the function succeeds, the return value is nonzero If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsA(nullptr, 0U, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsA(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, ABC* abc);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6629,7 +6629,7 @@ The GetCharABCWidthsI function retrieves the widths, in logical units, of consec
 - **Direct Callees:** `win32u!NtGdiGetCharABCWidthsW`
 - **Syscall Reach:** `NtGdiGetCharABCWidthsW`
 - **Callers (1 across corpus):** `gdi32!GetCharABCWidthsI`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCharABCWidthsI(HDC hdc, std::uint32_t giFirst, std::uint32_t cgi, std::uint16_t* pgi, void* pabc)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCharABCWidthsI(HDC hdc, std::uint32_t giFirst, std::uint32_t cgi, std::uint16_t* pgi, ABC* pabc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6642,7 +6642,7 @@ The GetCharABCWidthsI function retrieves the widths, in logical units, of consec
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsI(nullptr, 0U, 0U, nullptr, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsI(HDC hdc, std::uint32_t giFirst, std::uint32_t cgi, std::uint16_t* pgi, ABC* pabc);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6655,7 +6655,7 @@ The GetCharABCWidths function retrieves the widths, in logical units, of consecu
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!bGetCharABCWidthsW`
 - **Callers (4 across corpus):** `gdi32!GetCharABCWidthsW`, `msftedit!CGdiGraphicContext::GetCharABCWidthsW`, `msftedit!CTouchSelectionHandle::GetPostWidth`, `msftedit!CTouchSelectionHandle::RenderHandle`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCharABCWidthsW(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* abc)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCharABCWidthsW(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, ABC* abc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6667,7 +6667,7 @@ The GetCharABCWidths function retrieves the widths, in logical units, of consecu
 - **Returns:** If the function succeeds, the return value is nonzero If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsW(nullptr, 0U, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharABCWidthsW(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, ABC* abc);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6758,7 +6758,7 @@ The GetCharWidthFloat function retrieves the fractional widths of consecutive ch
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!bGetCharWidthA`
 - **Callers (1 across corpus):** `gdi32!GetCharWidthFloatA`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCharWidthFloatA(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* buffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCharWidthFloatA(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, float* buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6770,7 +6770,7 @@ The GetCharWidthFloat function retrieves the fractional widths of consecutive ch
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatA(nullptr, 0U, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatA(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, float* buffer);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -6783,7 +6783,7 @@ The GetCharWidthFloat function retrieves the fractional widths of consecutive ch
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32full!bGetCharWidthW`
 - **Callers (1 across corpus):** `gdi32!GetCharWidthFloatW`
-- **Signature:** `std::int32_t CBNT_WINAPI GetCharWidthFloatW(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* buffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetCharWidthFloatW(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, float* buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6795,7 +6795,7 @@ The GetCharWidthFloat function retrieves the fractional widths of consecutive ch
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatW(nullptr, 0U, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetCharWidthFloatW(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, float* buffer);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -7460,7 +7460,7 @@ The GetEnhMetaFileHeader function retrieves the record containing the header for
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!pvClientObjGet`, `ucrtbase!memmove`, `gdi32!GdiSetLastError`
 - **Callers (2 across corpus):** `gdi32!GetEnhMetaFileHeader`, `msftedit!CRTFObject::GetEnhMetafilePict`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetEnhMetaFileHeader(HENHMETAFILE hemf, std::uint32_t nSize, void* enhMetaHeader)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetEnhMetaFileHeader(HENHMETAFILE hemf, std::uint32_t nSize, ENHMETAHEADER* enhMetaHeader)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7471,7 +7471,7 @@ The GetEnhMetaFileHeader function retrieves the record containing the header for
 - **Returns:** If the function succeeds and the structure pointer is NULL , the return value is the size of the record that contains the header; if the structure pointer is a valid pointer, the return value is the number of bytes copied. Otherwise, it is zero.
 - **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetEnhMetaFileHeader(HENHMETAFILE{}, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetEnhMetaFileHeader(HENHMETAFILE hemf, std::uint32_t nSize, ENHMETAHEADER* enhMetaHeader);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -7762,7 +7762,7 @@ The GetFontUnicodeRanges function returns information about which Unicode charac
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `win32u!NtGdiGetFontUnicodeRanges`
 - **Syscall Reach:** `NtGdiGetFontUnicodeRanges`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetFontUnicodeRanges(HDC hdc, void* gs)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetFontUnicodeRanges(HDC hdc, GLYPHSET* gs)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -7772,7 +7772,7 @@ The GetFontUnicodeRanges function returns information about which Unicode charac
 - **Returns:** If the function succeeds, it returns number of bytes written to the GLYPHSET structure or, if the lpgs parameter is NULL , it returns the size of the GLYPHSET structure required to store the information. If the function fails, it returns zero. No extended error information is available.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontUnicodeRanges(nullptr, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetFontUnicodeRanges(HDC hdc, GLYPHSET* gs);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8022,7 +8022,7 @@ The GetKerningPairs function retrieves the character-kerning pairs for the curre
 - **Direct Callees:** `win32u!NtGdiGetKerningPairs`, `gdi32full!GetCodePage`, `kernelbase!WideCharToMultiByte`, `kernelbase!IsDBCSLeadByteEx`, `ntdll!RtlAllocateHeap`, `gdi32!GdiSetLastError`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtGdiGetKerningPairs`, `NtGdiGetCharSet`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (4 across corpus):** `gdi32!GetKerningPairsAStub`, `gdi32full!GetPairKernTable`, `gdi32full!GetETM`, `msftedit!CW32System::GetKerningPairs`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetKerningPairsA(HDC hdc, std::uint32_t nPairs, void* kernPair)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetKerningPairsA(HDC hdc, std::uint32_t nPairs, KERNINGPAIR* kernPair)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8033,7 +8033,7 @@ The GetKerningPairs function retrieves the character-kerning pairs for the curre
 - **Returns:** If the function succeeds, the return value is the number of kerning pairs returned. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsA(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsA(HDC hdc, std::uint32_t nPairs, KERNINGPAIR* kernPair);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8047,7 +8047,7 @@ The GetKerningPairs function retrieves the character-kerning pairs for the curre
 - **Direct Callees:** `win32u!NtGdiGetKerningPairs`, `gdi32!GdiSetLastError`
 - **Syscall Reach:** `NtGdiGetKerningPairs`
 - **Callers (1 across corpus):** `gdi32!GetKerningPairsW`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetKerningPairsW(HDC hdc, std::uint32_t nPairs, void* kernPair)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetKerningPairsW(HDC hdc, std::uint32_t nPairs, KERNINGPAIR* kernPair)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8058,7 +8058,7 @@ The GetKerningPairs function retrieves the character-kerning pairs for the curre
 - **Returns:** If the function succeeds, the return value is the number of kerning pairs returned. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsW(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetKerningPairsW(HDC hdc, std::uint32_t nPairs, KERNINGPAIR* kernPair);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8258,7 +8258,7 @@ The GetMiterLimit function retrieves the miter limit for the specified device co
 - **Direct Callees:** `win32u!NtGdiGetMiterLimit`
 - **Syscall Reach:** `NtGdiGetMiterLimit`
 - **Callers (1 across corpus):** `gdi32!GetMiterLimit`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMiterLimit(HDC hdc, void* plimit)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMiterLimit(HDC hdc, float* plimit)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8268,7 +8268,7 @@ The GetMiterLimit function retrieves the miter limit for the specified device co
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetMiterLimit(nullptr, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetMiterLimit(HDC hdc, float* plimit);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -8672,7 +8672,7 @@ The GetRegionData function fills the specified buffer with data describing a reg
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32!GetRegionData`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetRegionData(HRGN hrgn, std::uint32_t nCount, void* rgnData)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetRegionData(HRGN hrgn, std::uint32_t nCount, RGNDATA* rgnData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8683,7 +8683,7 @@ The GetRegionData function fills the specified buffer with data describing a reg
 - **Returns:** If the function succeeds and *nCount* specifies an adequate number of bytes, then the return value equals the actual number of bytes used (less than or equal to *nCount*).
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetRegionData(nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetRegionData(HRGN hrgn, std::uint32_t nCount, RGNDATA* rgnData);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8931,7 +8931,7 @@ Retrieves information about the character set of the font that is currently sele
 - **Direct Callees:** `win32u!NtGdiGetTextCharsetInfo`
 - **Syscall Reach:** `NtGdiGetTextCharsetInfo`
 - **Callers (2 across corpus):** `msftedit!CGdiGraphicContext::GetFontSignature`, `msftedit!CLangProfileSink::OnLanguageChange`
-- **Signature:** `std::int32_t CBNT_WINAPI GetTextCharsetInfo(HDC hdc, void* sig, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetTextCharsetInfo(HDC hdc, FONTSIGNATURE* sig, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -8942,7 +8942,7 @@ Retrieves information about the character set of the font that is currently sele
 - **Returns:** If successful, returns a value identifying the character set of the font currently selected into the specified device context. For a list of possible values, see *lfCharSet* field of the LOGFONT structure . If the function fails, the return value is DEFAULT_CHARSET.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextCharsetInfo(nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::Gdi32Full::InvokeGetTextCharsetInfo(HDC hdc, FONTSIGNATURE* sig, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -21395,7 +21395,7 @@ Takes an array of advance widths for a run and generates an array of adjusted ad
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `gdi32full!ApplyPiDxToItem`
-- **Signature:** `std::int32_t CBNT_WINAPI ScriptApplyLogicalWidth(const std::int32_t* piDx, std::int32_t cChars, std::int32_t cGlyphs, const std::uint16_t* pwLogClust, const void* psva, const std::int32_t* piAdvance, const void* psa, void* pABC, std::int32_t* piJustify)`
+- **Signature:** `std::int32_t CBNT_WINAPI ScriptApplyLogicalWidth(const std::int32_t* piDx, std::int32_t cChars, std::int32_t cGlyphs, const std::uint16_t* pwLogClust, const void* psva, const std::int32_t* piAdvance, const void* psa, ABC* pABC, std::int32_t* piJustify)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21413,7 +21413,7 @@ Takes an array of advance widths for a run and generates an array of adjusted ad
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
 ```cpp
 std::int32_t piJustifyVal{};
-const auto res = CbNt::Layers::Gdi32Full::InvokeScriptApplyLogicalWidth(nullptr, 0, 0, nullptr, nullptr, nullptr, nullptr, nullptr, &piJustifyVal);
+const auto res = CbNt::Layers::Gdi32Full::InvokeScriptApplyLogicalWidth(const std::int32_t* piDx, std::int32_t cChars, std::int32_t cGlyphs, const std::uint16_t* pwLogClust, const void* psva, const std::int32_t* piAdvance, const void* psa, ABC* pABC, std::int32_t* piJustify);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -21702,7 +21702,7 @@ Retrieves the ABC width of a given glyph. In `gdi32full.dll`, it accepts 4 param
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32full!UspAcquireTempAlloc`, `gdi32full!ScriptCheckCache`, `gdi32full!GetGlyphABCWidth`, `gdi32full!CTempMemory::~CTempMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI ScriptGetGlyphABCWidth(HDC hdc, void* psc, std::uint16_t wGlyph, void* pABC)`
+- **Signature:** `std::int32_t CBNT_WINAPI ScriptGetGlyphABCWidth(HDC hdc, void* psc, std::uint16_t wGlyph, ABC* pABC)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21714,7 +21714,7 @@ Retrieves the ABC width of a given glyph. In `gdi32full.dll`, it accepts 4 param
 - **Returns:** Returns S_OK if the ABC width of the glyph is retrieved. The function returns a nonzero HRESULT value if it does not succeed. The function returns E_HANDLE if the font or operating system does not support glyph indexes.
 - **Possible Error / Status Codes:** `S_OK`, `E_HANDLE`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetGlyphABCWidth(nullptr, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeScriptGetGlyphABCWidth(HDC hdc, void* psc, std::uint16_t wGlyph, ABC* pABC);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -21920,7 +21920,7 @@ Generates glyph advance width and two-dimensional offset information from the ou
 - **Direct Callees:** `kernel32!TlsGetValue`, `kernel32!TlsSetValueStub`, `ntdll!RtlEnterCriticalSection`, `gdi32full!UpdateCache`, `ntdll!RtlLeaveCriticalSection`, `gdi32full!ShlPlaceOT`, `gdi32full!ShlPlace`, `ntdll!RtlFreeHeap`, `kernelbase!GetLastError`, `ucrtbase!memset`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (3 across corpus):** `msftedit!ScriptPlace_0`, `riched20!OlsGetGlyphPositions`, `riched20!CUniscribe::PlaceString`
-- **Signature:** `std::int32_t CBNT_WINAPI ScriptPlace(HDC hdc, void* psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, void* pABC)`
+- **Signature:** `std::int32_t CBNT_WINAPI ScriptPlace(HDC hdc, void* psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, ABC* pABC)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -21939,7 +21939,7 @@ Generates glyph advance width and two-dimensional offset information from the ou
 ```cpp
 std::int32_t piAdvanceVal{};
 std::uint64_t pGoffsetVal{};
-const auto res = CbNt::Layers::Gdi32Full::InvokeScriptPlace(nullptr, nullptr, nullptr, 0, nullptr, nullptr, &piAdvanceVal, &pGoffsetVal, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeScriptPlace(HDC hdc, void* psc, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const void* psva, void* psa, std::int32_t* piAdvance, std::uint64_t* pGoffset, ABC* pABC);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -22970,7 +22970,7 @@ The SetColorAdjustment function sets the color adjustment values for a device co
 - **Direct Callees:** `gdi32!pldcGet`, `gdi32full!MF_SetColorAdjustment`, `win32u!NtGdiSetColorAdjustment`, `gdi32!GdiSetLastError`
 - **Syscall Reach:** `NtGdiSetColorAdjustment`
 - **Callers (2 across corpus):** `gdi32!SetColorAdjustment`, `gdi32full!MRSETCOLORADJUSTMENT::bPlay`
-- **Signature:** `std::int32_t CBNT_WINAPI SetColorAdjustment(HDC hdc, const void* ca)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetColorAdjustment(HDC hdc, const COLORADJUSTMENT* ca)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -22980,7 +22980,7 @@ The SetColorAdjustment function sets the color adjustment values for a device co
 - **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
 - **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeSetColorAdjustment(nullptr, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeSetColorAdjustment(HDC hdc, const COLORADJUSTMENT* ca);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -23539,7 +23539,7 @@ The SetPixelFormat function sets the pixel format of the specified device contex
 - **Direct Callees:** `kernelbase!LoadLibraryExA`, `kernelbase!GetProcAddress`, `kernelbase!FreeLibrary`, `gdi32!pldcGet`, `gdi32full!MF_SetPixelFormat`, `gdi32!GdiSetLastError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtManageHotPatch`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (3 across corpus):** `gdi32!SetPixelFormat`, `gdi32full!MRPIXELFORMAT::bPlay`, `gdi32full!InitGlPrinting`
-- **Signature:** `std::int32_t CBNT_WINAPI SetPixelFormat(HDC hdc, std::int32_t format, const void* ppfd)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetPixelFormat(HDC hdc, std::int32_t format, const PIXELFORMATDESCRIPTOR* ppfd)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -23550,7 +23550,7 @@ The SetPixelFormat function sets the pixel format of the specified device contex
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To get extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_FILE_NOT_FOUND`, `ERROR_SOME_NOT_MAPPED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_PROC_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NAME_TOO_LONG`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_SUCH_FILE`, `STATUS_INVALID_THREAD`, `STATUS_NO_APPLICATION_PACKAGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeSetPixelFormat(nullptr, 0, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeSetPixelFormat(HDC hdc, std::int32_t format, const PIXELFORMATDESCRIPTOR* ppfd);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -24097,7 +24097,7 @@ The StartDoc function starts a print job. In `gdi32full.dll`, it accepts 2 param
 - **Direct Callees:** `ntdll!RtlMultiByteToUnicodeN`, `gdi32!GdiSetLastError`, `ucrtbase!_o__stricmp`, `gdi32!StartDocW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `gdi32!StartDocAStub`, `gdi32full!EscapeImpl`
-- **Signature:** `std::int32_t CBNT_WINAPI StartDocA(HDC hdc, const void* di)`
+- **Signature:** `std::int32_t CBNT_WINAPI StartDocA(HDC hdc, const DOCINFOA* di)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24107,7 +24107,7 @@ The StartDoc function starts a print job. In `gdi32full.dll`, it accepts 2 param
 - **Returns:** If the function succeeds, the return value is greater than zero. This value is the print job identifier for the document. If the function fails, the return value is less than or equal to zero.
 - **Possible Error / Status Codes:** `EINVAL`, `ERANGE`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocA(nullptr, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocA(HDC hdc, const DOCINFOA* di);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -24119,7 +24119,7 @@ The StartDoc function starts a print job. In `gdi32full.dll`, it accepts 2 param
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `gdi32!StartDocW`
-- **Signature:** `std::int32_t CBNT_WINAPI StartDocW(HDC hdc, const void* di)`
+- **Signature:** `std::int32_t CBNT_WINAPI StartDocW(HDC hdc, const DOCINFOW* di)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24129,7 +24129,7 @@ The StartDoc function starts a print job. In `gdi32full.dll`, it accepts 2 param
 - **Returns:** If the function succeeds, the return value is greater than zero. This value is the print job identifier for the document. If the function fails, the return value is less than or equal to zero.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocW(nullptr, nullptr);
+const auto res = CbNt::Layers::Gdi32Full::InvokeStartDocW(HDC hdc, const DOCINFOW* di);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -24482,7 +24482,7 @@ Translates character set information and sets all members of a destination struc
 - **Direct Callees:** `kernelbase!GetLocaleInfoW`, `gdi32!GdiSetLastError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`
 - **Callers (11 across corpus):** `console!CodePageToCharSet`, `gdi32!TranslateCharsetInfoStub`, `gdi32full!AnsiToUnicode`, `gdi32full!GetFontDetails`, `gdi32full!LoadGdiFont`, `gdi32full!SetInputBuffers`
-- **Signature:** `std::int32_t CBNT_WINAPI TranslateCharsetInfo(std::uint32_t* src, const void* cs, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI TranslateCharsetInfo(std::uint32_t* src, CHARSETINFO* cs, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -24494,7 +24494,7 @@ Translates character set information and sets all members of a destination struc
 - **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
 std::uint32_t srcVal{};
-const auto res = CbNt::Layers::Gdi32Full::InvokeTranslateCharsetInfo(&srcVal, nullptr, 0U);
+const auto res = CbNt::Layers::Gdi32Full::InvokeTranslateCharsetInfo(std::uint32_t* src, CHARSETINFO* cs, std::uint32_t dwFlags);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

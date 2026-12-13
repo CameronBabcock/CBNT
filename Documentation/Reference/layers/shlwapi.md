@@ -12499,7 +12499,7 @@ Retrieves a file's perceived type based on its extension. In `shlwapi.dll`, it a
 - **Direct Callees:** `shlwapi!_LookupKnownTypeByExt`, `kernelbase!RegGetValueW`, `shlwapi!StringCchPrintfW`, `shlwapi!_LookupKnownTypeByType`, `shcore!SHStrDupW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (18 across corpus):** `comdlg32!CFileValidate::_SetFallBackFolderID`, `edgehtml!CheckPerceivedFileType`, `ieframe!CSafeOpenDialogHelpers::InitUI`, `ieframe!CDownloadFilePathUtilities::PathIsRunnable`, `ieframe!UpdateVerb`, `mshtml!CheckPerceivedFileType`
-- **Signature:** `std::int32_t CBNT_WINAPI AssocGetPerceivedType(const wchar_t* pszExt, void* ptype, void* pflag, void* ppszType)`
+- **Signature:** `std::int32_t CBNT_WINAPI AssocGetPerceivedType(const wchar_t* pszExt, void* ptype, void* pflag, wchar_t** ppszType)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12511,7 +12511,7 @@ Retrieves a file's perceived type based on its extension. In `shlwapi.dll`, it a
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_FILE_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `ERROR_ACCESS_DENIED`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeAssocGetPerceivedType(L"", nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::ShlwApi::InvokeAssocGetPerceivedType(const wchar_t* pszExt, void* ptype, void* pflag, wchar_t** ppszType);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13118,7 +13118,7 @@ Reads from a stream and writes into a string. In `shlwapi.dll`, it accepts 2 par
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!IStream_ReadStr`
 - **Callers (1 across corpus):** `ieframe!IStream_ReadStrIE`
-- **Signature:** `std::int32_t CBNT_WINAPI IStream_ReadStr(void* pstm, void* ppsz)`
+- **Signature:** `std::int32_t CBNT_WINAPI IStream_ReadStr(void* pstm, wchar_t** ppsz)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13128,7 +13128,7 @@ Reads from a stream and writes into a string. In `shlwapi.dll`, it accepts 2 par
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeIStream_ReadStr(nullptr, nullptr);
+const auto res = CbNt::Layers::ShlwApi::InvokeIStream_ReadStr(void* pstm, wchar_t** ppsz);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14146,7 +14146,7 @@ Creates a path from a file URL. In `shlwapi.dll`, it accepts 3 parameter(s) (`ps
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!PathCreateFromUrlAlloc`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `std::int32_t CBNT_WINAPI PathCreateFromUrlAlloc(const wchar_t* pszIn, void* ppszOut, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI PathCreateFromUrlAlloc(const wchar_t* pszIn, wchar_t** ppszOut, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -14157,7 +14157,7 @@ Creates a path from a file URL. In `shlwapi.dll`, it accepts 3 parameter(s) (`ps
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_OUTOFMEMORY`, `E_INVALIDARG`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokePathCreateFromUrlAlloc(L"", nullptr, 0U);
+const auto res = CbNt::Layers::ShlwApi::InvokePathCreateFromUrlAlloc(const wchar_t* pszIn, wchar_t** ppszOut, std::uint32_t dwFlags);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -18857,7 +18857,7 @@ Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHStrDupA`
 - **Callers (3 across corpus):** `appresolver!sub_180030C20`, `deviceelementsource!CExecuteItem::Execute`, `settingshandlers_nt!CExecuteItem::Execute`
-- **Signature:** `std::int32_t CBNT_WINAPI SHStrDupA(const char* psz, void* ppwsz)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHStrDupA(const char* psz, wchar_t** ppwsz)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18867,7 +18867,7 @@ Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts
 - **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupA("", nullptr);
+const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupA(const char* psz, wchar_t** ppwsz);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -18880,7 +18880,7 @@ Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHStrDupW`
 - **Callers (314 across corpus):** `accessibilitycpl!CControlPanelNavLink::SetName`, `acgenral!NS_InstallFonts::CEnumFontNames::Next`, `actioncentercpl!CControlPanelNavLinkCommand::SetAppletOrCommand`, `actioncentercpl!CControlPanelNavLink::SetName`, `autoplay!sub_180006880`, `autoplay!sub_18000773C`
-- **Signature:** `std::int32_t CBNT_WINAPI SHStrDupW(const wchar_t* psz, void* ppwsz)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHStrDupW(const wchar_t* psz, wchar_t** ppwsz)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -18890,7 +18890,7 @@ Makes a copy of a string in newly allocated memory. In `shlwapi.dll`, it accepts
 - **Returns:** Type: HRESULT Returns S_OK if successful, or a COM error value otherwise.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupW(L"", nullptr);
+const auto res = CbNt::Layers::ShlwApi::InvokeSHStrDupW(const wchar_t* psz, wchar_t** ppwsz);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -20503,7 +20503,7 @@ Takes an STRRET structure returned by IShellFolder::GetDisplayNameOf and returns
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!StrRetToStrW`
 - **Callers (15 across corpus):** `colorui!ColorDeviceShellExt::CanShowColorPage`, `comdlg32!DisplayNameOfAsString`, `comdlg32!CAsyncParser::FindNamesInView`, `iedkcs32!sub_180014858`, `ieframe!DisplayNameOfAsString`, `netcenter!GetDisplayName`
-- **Signature:** `std::int32_t CBNT_WINAPI StrRetToStrW(void* pstr, const void* pidl, void* ppsz)`
+- **Signature:** `std::int32_t CBNT_WINAPI StrRetToStrW(void* pstr, const void* pidl, wchar_t** ppsz)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -20514,7 +20514,7 @@ Takes an STRRET structure returned by IShellFolder::GetDisplayNameOf and returns
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToStrW(nullptr, nullptr, nullptr);
+const auto res = CbNt::Layers::ShlwApi::InvokeStrRetToStrW(void* pstr, const void* pidl, wchar_t** ppsz);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 

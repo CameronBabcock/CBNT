@@ -979,7 +979,7 @@ Locates a directory entry within the image header and returns the address of the
 - **Direct Callees:** `dbghelp!ImageNtHeader`, `dbghelp!ImageDirectoryEntryToData64`, `dbghelp!ImageDirectoryEntryToData32`, `ntdll!RtlSetLastWin32Error`, `dbghelp!ImageDirectoryEntryToDataRom`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `dbgeng!ProcClrDataTarget::GetMetadata`, `dbghelp!ImageDirectoryEntryToData`
-- **Signature:** `void* CBNT_WINAPI ImageDirectoryEntryToDataEx(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, void* foundHeader)`
+- **Signature:** `void* CBNT_WINAPI ImageDirectoryEntryToDataEx(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, IMAGE_SECTION_HEADER** foundHeader)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -993,7 +993,7 @@ Locates a directory entry within the image header and returns the address of the
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_BAD_EXE_FORMAT`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
 std::uint32_t sizeVal{};
-const auto res = CbNt::Layers::DbgHelp::InvokeImageDirectoryEntryToDataEx(nullptr, 0U, 0U, &sizeVal, nullptr);
+const auto res = CbNt::Layers::DbgHelp::InvokeImageDirectoryEntryToDataEx(void* base, std::uint8_t mappedAsImage, std::uint16_t directoryEntry, std::uint32_t* size, IMAGE_SECTION_HEADER** foundHeader);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -1030,7 +1030,7 @@ Locates a relative virtual address (RVA) within the image header of a file that 
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `dbghelp!ImageRvaToVa`
-- **Signature:** `void* CBNT_WINAPI ImageRvaToSection(void* ntHeaders, void* base, std::uint32_t rva)`
+- **Signature:** `void* CBNT_WINAPI ImageRvaToSection(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1041,7 +1041,7 @@ Locates a relative virtual address (RVA) within the image header of a file that 
 - **Returns:** If the function succeeds, the return value is a pointer to an IMAGE_SECTION_HEADER structure. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToSection(nullptr, nullptr, 0U);
+const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToSection(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -1055,7 +1055,7 @@ Locates a relative virtual address (RVA) within the image header of a file that 
 - **Direct Callees:** `dbghelp!ImageRvaToSection`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `dbgeng!ProcClrDataTarget::GetMetadata`
-- **Signature:** `void* CBNT_WINAPI ImageRvaToVa(void* ntHeaders, void* base, std::uint32_t rva, void* lastRvaSection)`
+- **Signature:** `void* CBNT_WINAPI ImageRvaToVa(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva, IMAGE_SECTION_HEADER** lastRvaSection)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -1067,7 +1067,7 @@ Locates a relative virtual address (RVA) within the image header of a file that 
 - **Returns:** If the function succeeds, the return value is the virtual address in the mapped file. If the function fails, the return value is NULL . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToVa(nullptr, nullptr, 0U, nullptr);
+const auto res = CbNt::Layers::DbgHelp::InvokeImageRvaToVa(IMAGE_NT_HEADERS* ntHeaders, void* base, std::uint32_t rva, IMAGE_SECTION_HEADER** lastRvaSection);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -4996,7 +4996,7 @@ Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parame
 - **Direct Callees:** `ucrtbase!_o_tolower`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (2 across corpus):** `dbghelp!FindNextSourceEntryForFile`, `imagehlp!SymMatchFileName`
-- **Signature:** `std::int32_t CBNT_WINAPI SymMatchFileName(const char* fileName, const char* match, void* fileNameStop, void* matchStop)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymMatchFileName(const char* fileName, const char* match, char** fileNameStop, char** matchStop)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5008,7 +5008,7 @@ Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parame
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `EINVAL`, `ERANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileName("", "", nullptr, nullptr);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileName(const char* fileName, const char* match, char** fileNameStop, char** matchStop);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -5022,7 +5022,7 @@ Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parame
 - **Direct Callees:** `ucrtbase!_o_towlower`, `ucrtbase!_o_tolower`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (5 across corpus):** `dbgeng!MatchLongestPathComponentSuffix`, `dbgeng!MatchSrcFileName`, `dbghelp!PrintInvalidModuleList`, `dbghelp!ReportSymbolLoadSummary`, `imagehlp!SymMatchFileNameW`
-- **Signature:** `std::int32_t CBNT_WINAPI SymMatchFileNameW(const wchar_t* fileName, const wchar_t* match, void* fileNameStop, void* matchStop)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymMatchFileNameW(const wchar_t* fileName, const wchar_t* match, wchar_t** fileNameStop, wchar_t** matchStop)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5034,7 +5034,7 @@ Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parame
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
 ```cpp
-const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileNameW(L"", L"", nullptr, nullptr);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymMatchFileNameW(const wchar_t* fileName, const wchar_t* match, wchar_t** fileNameStop, wchar_t** matchStop);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 

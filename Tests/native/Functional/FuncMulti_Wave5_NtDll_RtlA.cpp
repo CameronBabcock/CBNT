@@ -2700,7 +2700,14 @@ TEST(FuncMulti_Wave5_NtDll_RtlA, SyncSrwResourceCsBarrierAtomTableTimersAndWait)
             "RtlBarrierForDelete_1");
         if (b1.ReleaseOwnership())
         {
-            ExpectValNeOrNotFound(NT::InvokeRtlDeleteBarrier(b1.Get()), 0ULL, "RtlDeleteBarrier");
+            if (const auto rDelB = NT::InvokeRtlDeleteBarrier(b1.Get()); rDelB.has_value())
+            {
+                EXPECT_GE(*rDelB, 0);
+            }
+            else
+            {
+                EXPECT_EQ(rDelB.error().code, NativeErrorCode::ExportNotFound);
+            }
         }
 
         ScopedRtlBarrier b2(1, -1);

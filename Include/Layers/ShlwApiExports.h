@@ -1658,7 +1658,7 @@ using TFnOrdinal_55 = HWND(CBNT_WINAPI*)(std::uint32_t dwExStyle, const wchar_t*
     }
     return (*fn)(dwExStyle, className, windowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, context);
 }
-/// @brief Dynamic wrapper for `Ordinal #56` (ord=56 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=0B | fwd=USER32.DefWindowProcW).
+/// @brief Dynamic wrapper for `Ordinal #56` (ord=56 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B | fwd=USER32.DefWindowProcW).
 using TFnOrdinal_56 = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam);
 [[nodiscard]] inline std::expected<TFnOrdinal_56, LoadError> ResolveOrdinal_56() noexcept
 {
@@ -8593,13 +8593,13 @@ using TFnAssocCreate = std::int32_t(CBNT_WINAPI*)(GUID clsid, const GUID* riid, 
     return (*fn)(clsid, riid, ppv);
 }
 /// @brief Dynamic wrapper for `AssocGetPerceivedType` (ord=584 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnAssocGetPerceivedType = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszExt, void* ptype, void* pflag, void* ppszType);
+using TFnAssocGetPerceivedType = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszExt, void* ptype, void* pflag, wchar_t** ppszType);
 [[nodiscard]] inline std::expected<TFnAssocGetPerceivedType, LoadError> ResolveAssocGetPerceivedType() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAssocGetPerceivedType>(s_cache, ModuleName, "AssocGetPerceivedType");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAssocGetPerceivedType(const wchar_t* pszExt, void* ptype, void* pflag, void* ppszType) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAssocGetPerceivedType(const wchar_t* pszExt, void* ptype, void* pflag, wchar_t** ppszType) noexcept
 {
     const auto fn = ResolveAssocGetPerceivedType();
     if (!fn)
@@ -8994,13 +8994,13 @@ using TFnIStream_ReadPidl = std::int32_t(CBNT_WINAPI*)(void* pstm, void* ppidlOu
     return (*fn)(pstm, ppidlOut);
 }
 /// @brief Dynamic wrapper for `IStream_ReadStr` (ord=596 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnIStream_ReadStr = std::int32_t(CBNT_WINAPI*)(void* pstm, void* ppsz);
+using TFnIStream_ReadStr = std::int32_t(CBNT_WINAPI*)(void* pstm, wchar_t** ppsz);
 [[nodiscard]] inline std::expected<TFnIStream_ReadStr, LoadError> ResolveIStream_ReadStr() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIStream_ReadStr>(s_cache, ModuleName, "IStream_ReadStr");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIStream_ReadStr(void* pstm, void* ppsz) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIStream_ReadStr(void* pstm, wchar_t** ppsz) noexcept
 {
     const auto fn = ResolveIStream_ReadStr();
     if (!fn)
@@ -9684,13 +9684,13 @@ using TFnPathCreateFromUrlA = std::int32_t(CBNT_WINAPI*)(const char* pszUrl, cha
     return (*fn)(pszUrl, pszPath, pcchPath, dwFlags);
 }
 /// @brief Dynamic wrapper for `PathCreateFromUrlAlloc` (ord=666 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnPathCreateFromUrlAlloc = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszIn, void* ppszOut, std::uint32_t dwFlags);
+using TFnPathCreateFromUrlAlloc = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszIn, wchar_t** ppszOut, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnPathCreateFromUrlAlloc, LoadError> ResolvePathCreateFromUrlAlloc() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPathCreateFromUrlAlloc>(s_cache, ModuleName, "PathCreateFromUrlAlloc");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePathCreateFromUrlAlloc(const wchar_t* pszIn, void* ppszOut, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePathCreateFromUrlAlloc(const wchar_t* pszIn, wchar_t** ppszOut, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolvePathCreateFromUrlAlloc();
     if (!fn)
@@ -12770,13 +12770,13 @@ using TFnSHSkipJunction = std::int32_t(CBNT_WINAPI*)(void* pbc, const GUID* pcls
     return (*fn)(pbc, pclsid);
 }
 /// @brief Dynamic wrapper for `SHStrDupA` (ord=832 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSHStrDupA = std::int32_t(CBNT_WINAPI*)(const char* psz, void* ppwsz);
+using TFnSHStrDupA = std::int32_t(CBNT_WINAPI*)(const char* psz, wchar_t** ppwsz);
 [[nodiscard]] inline std::expected<TFnSHStrDupA, LoadError> ResolveSHStrDupA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHStrDupA>(s_cache, ModuleName, "SHStrDupA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHStrDupA(const char* psz, void* ppwsz) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHStrDupA(const char* psz, wchar_t** ppwsz) noexcept
 {
     const auto fn = ResolveSHStrDupA();
     if (!fn)
@@ -12786,13 +12786,13 @@ using TFnSHStrDupA = std::int32_t(CBNT_WINAPI*)(const char* psz, void* ppwsz);
     return (*fn)(psz, ppwsz);
 }
 /// @brief Dynamic wrapper for `SHStrDupW` (ord=833 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSHStrDupW = std::int32_t(CBNT_WINAPI*)(const wchar_t* psz, void* ppwsz);
+using TFnSHStrDupW = std::int32_t(CBNT_WINAPI*)(const wchar_t* psz, wchar_t** ppwsz);
 [[nodiscard]] inline std::expected<TFnSHStrDupW, LoadError> ResolveSHStrDupW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSHStrDupW>(s_cache, ModuleName, "SHStrDupW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHStrDupW(const wchar_t* psz, void* ppwsz) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSHStrDupW(const wchar_t* psz, wchar_t** ppwsz) noexcept
 {
     const auto fn = ResolveSHStrDupW();
     if (!fn)
@@ -13861,13 +13861,13 @@ using TFnStrRetToStrA = std::int32_t(CBNT_WINAPI*)(void* pstr, const void* pidl,
     return (*fn)(pstr, pidl, ppsz);
 }
 /// @brief Dynamic wrapper for `StrRetToStrW` (ord=885 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnStrRetToStrW = std::int32_t(CBNT_WINAPI*)(void* pstr, const void* pidl, void* ppsz);
+using TFnStrRetToStrW = std::int32_t(CBNT_WINAPI*)(void* pstr, const void* pidl, wchar_t** ppsz);
 [[nodiscard]] inline std::expected<TFnStrRetToStrW, LoadError> ResolveStrRetToStrW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStrRetToStrW>(s_cache, ModuleName, "StrRetToStrW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStrRetToStrW(void* pstr, const void* pidl, void* ppsz) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStrRetToStrW(void* pstr, const void* pidl, wchar_t** ppsz) noexcept
 {
     const auto fn = ResolveStrRetToStrW();
     if (!fn)

@@ -285,13 +285,13 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         static_cast<void>(KB::InvokeReleaseSRWLockExclusive(&srw));
 
         INIT_ONCE io{};
-        static_cast<void>(KB::InvokeInitOnceInitialize(std::bit_cast<std::uintptr_t>(&io)));
+        static_cast<void>(KB::InvokeInitOnceInitialize(&io));
         void* outCtx = nullptr;
         void* marker = std::bit_cast<void*>(static_cast<std::uintptr_t>(0x0FADE004U));
         EXPECT_NE(KB::InvokeInitOnceExecuteOnce(&io, std::bit_cast<void*>(&KbInitOnceCb), marker, &outCtx).value(), 0);
         EXPECT_EQ(outCtx, marker);
         INIT_ONCE io2{};
-        static_cast<void>(K32::InvokeInitOnceInitialize(std::bit_cast<std::uintptr_t>(&io2)));
+        static_cast<void>(K32::InvokeInitOnceInitialize(&io2));
         std::int32_t pending = 0;
         EXPECT_NE(KB::InvokeInitOnceBeginInitialize(&io2, 0U, &pending, &outCtx).value(), 0);
         EXPECT_NE(pending, 0);
@@ -393,7 +393,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         EXPECT_NE(KB::InvokePostQueuedCompletionStatus(iocp, 77U, 0xCAFEU, &dummyOv).value(), 0);
         std::uint32_t bytes = 0U;
         std::uintptr_t key = 0U;
-        void* outOv = nullptr;
+        OVERLAPPED* outOv = nullptr;
         EXPECT_NE(K32::InvokeGetQueuedCompletionStatus(iocp, &bytes, &key, &outOv, 2000U).value(), 0);
         EXPECT_EQ(bytes, 77U);
         EXPECT_EQ(key, static_cast<std::uintptr_t>(0xCAFEU));
@@ -406,21 +406,21 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         EXPECT_EQ(entries[0].dwNumberOfBytesTransferred, 88U);
 
         // Threadpool full round-trip (Work, Timer, Wait, Simple, CleanupGroup, Pool)
-        void* pool = KB::InvokeCreateThreadpool(nullptr).value();
+        PTP_POOL pool = KB::InvokeCreateThreadpool(nullptr).value();
         ASSERT_NE(pool, nullptr);
         static_cast<void>(KB::InvokeSetThreadpoolThreadMaximum(pool, std::bit_cast<void*>(static_cast<std::uintptr_t>(2U))));
         EXPECT_NE(K32::InvokeSetThreadpoolThreadMinimum(pool, 1U).value(), 0);
-        void* cg = KB::InvokeCreateThreadpoolCleanupGroup().value();
+        PTP_CLEANUP_GROUP cg = KB::InvokeCreateThreadpoolCleanupGroup().value();
         ASSERT_NE(cg, nullptr);
 
         g_tpWorkRan.store(0);
-        void* wk = KB::InvokeCreateThreadpoolWork(std::bit_cast<void*>(&KbTpWorkCb), &g_tpWorkRan, nullptr).value();
+        PTP_WORK wk = KB::InvokeCreateThreadpoolWork(std::bit_cast<void*>(&KbTpWorkCb), &g_tpWorkRan, nullptr).value();
         ASSERT_NE(wk, nullptr);
         static_cast<void>(KB::InvokeSubmitThreadpoolWork(wk));
         static_cast<void>(K32::InvokeWaitForThreadpoolWorkCallbacks(wk, 0U));
         static_cast<void>(KB::InvokeCloseThreadpoolWork(wk));
 
-        void* tpTm = KB::InvokeCreateThreadpoolTimer(std::bit_cast<void*>(&KbTpTimerCb), &g_tpWorkRan, nullptr).value();
+        PTP_TIMER tpTm = KB::InvokeCreateThreadpoolTimer(std::bit_cast<void*>(&KbTpTimerCb), &g_tpWorkRan, nullptr).value();
         ASSERT_NE(tpTm, nullptr);
         FILETIME ftDue{};
         const std::int64_t rel = -10000LL;
@@ -431,7 +431,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         static_cast<void>(KB::InvokeCloseThreadpoolTimer(tpTm));
 
         ScopedSyncEvent waitEv(true, true);
-        void* tpWt = KB::InvokeCreateThreadpoolWait(std::bit_cast<void*>(&KbTpWaitCb), &g_tpWorkRan, nullptr).value();
+        PTP_WAIT tpWt = KB::InvokeCreateThreadpoolWait(std::bit_cast<void*>(&KbTpWaitCb), &g_tpWorkRan, nullptr).value();
         ASSERT_NE(tpWt, nullptr);
         static_cast<void>(KB::InvokeSetThreadpoolWait(tpWt, waitEv.Get(), nullptr));
         ::Sleep(30U);

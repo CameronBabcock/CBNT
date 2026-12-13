@@ -380,12 +380,12 @@ public:
         }
     }
 
-    [[nodiscard]] void* Pool() const noexcept { return m_pool; }
+    [[nodiscard]] PTP_POOL Pool() const noexcept { return m_pool; }
     [[nodiscard]] TP_CALLBACK_ENVIRON* Env() noexcept { return m_envInit ? &m_env : nullptr; }
     [[nodiscard]] bool Valid() const noexcept { return m_pool != nullptr && m_envInit; }
 
 private:
-    void* m_pool{ nullptr };
+    PTP_POOL m_pool{ nullptr };
     TP_CALLBACK_ENVIRON m_env{};
     bool m_envInit{ false };
 };
@@ -557,12 +557,12 @@ void CALLBACK TpReleaseWhenReturnsCb(PTP_CALLBACK_INSTANCE instance, PVOID ctx, 
         if (w == WAIT_OBJECT_0)
         {
             st->mutexAcquired.store(true, std::memory_order_release);
-            static_cast<void>(K32::InvokeReleaseMutexWhenCallbackReturns(PtrBits(instance), st->mutexHandle));
+            static_cast<void>(K32::InvokeReleaseMutexWhenCallbackReturns(instance, st->mutexHandle));
         }
     }
     if (st->semHandle != nullptr)
     {
-        static_cast<void>(K32::InvokeReleaseSemaphoreWhenCallbackReturns(PtrBits(instance), st->semHandle, 1U));
+        static_cast<void>(K32::InvokeReleaseSemaphoreWhenCallbackReturns(instance, st->semHandle, 1U));
     }
     if (st->evtHandle != nullptr)
     {
@@ -3048,7 +3048,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool
             const auto rWork = K32::InvokeCreateThreadpoolWork(std::bit_cast<void*>(&TpWorkCounterCb), &workCtx, tp.Env());
             ExpectPtrNonNull(rWork, "CreateThreadpoolWork");
             ASSERT_TRUE(rWork.has_value() && *rWork != nullptr);
-            void* const work = *rWork;
+            PTP_WORK const work = *rWork;
 
             ExpectVoidOk(K32::InvokeSubmitThreadpoolWork(work), "SubmitThreadpoolWork[1]");
             ExpectVoidOk(K32::InvokeSubmitThreadpoolWork(work), "SubmitThreadpoolWork[2]");
@@ -3072,7 +3072,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool
             const auto rWork = K32::InvokeCreateThreadpoolWork(std::bit_cast<void*>(&TpReleaseWhenReturnsCb), &relCtx, tp.Env());
             ExpectPtrNonNull(rWork, "CreateThreadpoolWork[release_when_returns]");
             ASSERT_TRUE(rWork.has_value() && *rWork != nullptr);
-            void* const work = *rWork;
+            PTP_WORK const work = *rWork;
 
             ExpectVoidOk(K32::InvokeSubmitThreadpoolWork(work), "SubmitThreadpoolWork[release_when_returns]");
             ExpectVoidOk(K32::InvokeWaitForThreadpoolWorkCallbacks(work, 0U), "WaitForThreadpoolWorkCallbacks[release_when_returns]");
@@ -3094,7 +3094,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool
             const auto rTimer = K32::InvokeCreateThreadpoolTimer(std::bit_cast<void*>(&TpTimerCb), &tmCtx, tp.Env());
             ExpectPtrNonNull(rTimer, "CreateThreadpoolTimer");
             ASSERT_TRUE(rTimer.has_value() && *rTimer != nullptr);
-            void* const timer = *rTimer;
+            PTP_TIMER const timer = *rTimer;
 
             ULARGE_INTEGER relDue{};
             relDue.QuadPart = static_cast<ULONGLONG>(-10000LL); // 1 ms relative
@@ -3120,7 +3120,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool
             const auto rWait = K32::InvokeCreateThreadpoolWait(std::bit_cast<void*>(&TpWaitCb), &waitCtx, tp.Env());
             ExpectPtrNonNull(rWait, "CreateThreadpoolWait");
             ASSERT_TRUE(rWait.has_value() && *rWait != nullptr);
-            void* const tpWait = *rWait;
+            PTP_WAIT const tpWait = *rWait;
 
             ExpectVoidOk(K32::InvokeSetThreadpoolWait(tpWait, targetEv.Get(), nullptr), "SetThreadpoolWait[arm]");
             EXPECT_EQ(::WaitForSingleObject(doneEv.Get(), 5000U), WAIT_OBJECT_0);
@@ -3146,7 +3146,7 @@ TEST(FuncMulti_Wave4_Kernel32_Part2, SynchronizationWaitsTimerQueueAndThreadpool
             const auto rIo = K32::InvokeCreateThreadpoolIo(hOv.Get(), std::bit_cast<void*>(&TpIoCb), &ioCtx, tp.Env());
             ExpectPtrNonNull(rIo, "CreateThreadpoolIo");
             ASSERT_TRUE(rIo.has_value() && *rIo != nullptr);
-            void* const tpIo = *rIo;
+            PTP_IO const tpIo = *rIo;
 
             ExpectVoidOk(K32::InvokeStartThreadpoolIo(tpIo), "StartThreadpoolIo[live]");
             OVERLAPPED ov{};

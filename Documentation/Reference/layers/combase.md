@@ -5685,7 +5685,7 @@ Called by the server to find out about the client that invoked the method execut
 - **Direct Callees:** `combase!CoGetCallContext`, `combase!CServerSecurity::QueryBlanket`, `combase!CServerSecurity::Release`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (4 across corpus):** `combase!CheckAccessControl`, `combase!CoVrfCheckServerSecurityBlanket`, `combase!ValidateAccessCheckClient`, `msaatext!sub_180007280`
-- **Signature:** `std::int32_t CBNT_WINAPI CoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5705,7 +5705,7 @@ std::uint32_t pAuthzSvcVal{};
 std::uint32_t pAuthnLevelVal{};
 std::uint32_t pImpLevelVal{};
 std::uint32_t pCapabilitiesVal{};
-const auto res = CbNt::Layers::ComBase::InvokeCoQueryClientBlanket(&pAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitiesVal);
+const auto res = CbNt::Layers::ComBase::InvokeCoQueryClientBlanket(std::uint32_t* pAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pPrivs, std::uint32_t* pCapabilities);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -5718,7 +5718,7 @@ Retrieves the authentication information the client uses to make calls on the sp
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CStdIdentity::CInternalUnk::QueryInterface`, `combase!CClientSecurity::QueryBlanket`, `combase!CStdIdentity::Release`
 - **Callers (15 across corpus):** `combase!CClientSecurity::QueryBlanket`, `cscobj!COfflineFilesCache::CreateInstance`, `cscobj!CObjectInGIT<...>::CreateInstanceAndMarshalToGIT`, `cscobj!CscCom_SetClientProxyBlanket`, `cscobj!CscCom_SetOneClientProxyBlanket`, `cscsvc!CscCom_SetClientProxyBlanket`
-- **Signature:** `std::int32_t CBNT_WINAPI CoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, void* pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites)`
+- **Signature:** `std::int32_t CBNT_WINAPI CoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -5739,7 +5739,7 @@ std::uint32_t pAuthzSvcVal{};
 std::uint32_t pAuthnLevelVal{};
 std::uint32_t pImpLevelVal{};
 std::uint32_t pCapabilitesVal{};
-const auto res = CbNt::Layers::ComBase::InvokeCoQueryProxyBlanket(nullptr, &pwAuthnSvcVal, &pAuthzSvcVal, nullptr, &pAuthnLevelVal, &pImpLevelVal, nullptr, &pCapabilitesVal);
+const auto res = CbNt::Layers::ComBase::InvokeCoQueryProxyBlanket(void* pProxy, std::uint32_t* pwAuthnSvc, std::uint32_t* pAuthzSvc, wchar_t** pServerPrincName, std::uint32_t* pAuthnLevel, std::uint32_t* pImpLevel, void* pAuthInfo, std::uint32_t* pCapabilites);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13030,7 +13030,7 @@ Converts an interface identifier into a string of printable characters.
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!wStringFromIID`
 - **Callers (98 across corpus):** `audioeng!GetOverrideMaxDynamicObjectCount`, `audioeng!ASAR::GetPackageFullNameIfSupportsSpatialTech`, `audioses!GetOverrideMaxDynamicObjectCount`, `audiosrv!GetOverrideMaxDynamicObjectCount`, `catsrvut!CEndpointsTable::OnPopulateCache`, `catsrvut!CEndpointsTable::OnUpdateStore`
-- **Signature:** `std::int32_t CBNT_WINAPI StringFromIID(const GUID* rclsid, void* outStr)`
+- **Signature:** `std::int32_t CBNT_WINAPI StringFromIID(const GUID* rclsid, wchar_t** outStr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -13040,7 +13040,7 @@ Converts an interface identifier into a string of printable characters.
 - **Returns:** This function can return the standard return values E_OUTOFMEMORY and S_OK.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_INVALIDARG`
 ```cpp
-const auto res = CbNt::Layers::ComBase::InvokeStringFromIID(nullptr, nullptr);
+const auto res = CbNt::Layers::ComBase::InvokeStringFromIID(const GUID* rclsid, wchar_t** outStr);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 

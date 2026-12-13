@@ -689,7 +689,8 @@ TEST(Func_Cap2_Wave2, AdvApi32LsaScmCredEtwWmiAndChild)
     EXPECT_LT(ADV::InvokeLsaEnumerateAccountRights(nullptr, nullptr, &dummyOut, &dummyCnt).value_or(0), 0);
     EXPECT_LT(ADV::InvokeLsaEnumerateAccountsWithUserRight(nullptr, nullptr, &dummyOut, &dummyCnt).value_or(0), 0);
     EXPECT_LT(ADV::InvokeLsaEnumeratePrivilegesOfAccount(nullptr, &dummyOut).value_or(0), 0);
-    EXPECT_LT(ADV::InvokeLsaGetQuotasForAccount(nullptr, &dummyOut).value_or(0), 0);
+    QUOTA_LIMITS dummyQuotas{};
+    EXPECT_LT(ADV::InvokeLsaGetQuotasForAccount(nullptr, &dummyQuotas).value_or(0), 0);
     EXPECT_LT(ADV::InvokeLsaGetSystemAccessAccount(nullptr, &dummyCnt).value_or(0), 0);
     EXPECT_LT(ADV::InvokeLsaICLookupNames(nullptr, 0, 0U, nullptr, &dummyOut, &dummyH, 0, 0, 0U, nullptr).value_or(0), 0);
     std::array<std::uintptr_t, 4> fakeLsaPol{};

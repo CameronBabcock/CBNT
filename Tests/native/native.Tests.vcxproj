@@ -97,6 +97,7 @@
     <ClCompile Include="PerFunctionTests.cpp" />
     <ClCompile Include="NativeMultiModeTests.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_RtlC.cpp" />
+    <ClCompile Include="Functional\FuncMulti_PositiveExpansion_Native.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_RtlA.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_RtlB.cpp" />
     <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_LdrTpEtwCrt.cpp" />

@@ -2317,13 +2317,13 @@ using TFnCertSetStoreProperty = std::int32_t(CBNT_WINAPI*)(void* hCertStore, std
     return (*fn)(hCertStore, dwPropId, dwFlags, pvData);
 }
 /// @brief Dynamic wrapper for `CertStrToNameA` (ord=1131 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnCertStrToNameA = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, void* ppszError);
+using TFnCertStrToNameA = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const char** ppszError);
 [[nodiscard]] inline std::expected<TFnCertStrToNameA, LoadError> ResolveCertStrToNameA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertStrToNameA>(s_cache, ModuleName, "CertStrToNameA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertStrToNameA(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, void* ppszError) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertStrToNameA(std::uint32_t dwCertEncodingType, const char* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const char** ppszError) noexcept
 {
     const auto fn = ResolveCertStrToNameA();
     if (!fn)
@@ -2333,13 +2333,13 @@ using TFnCertStrToNameA = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodin
     return (*fn)(dwCertEncodingType, pszX500, dwStrType, pvReserved, pbEncoded, pcbEncoded, ppszError);
 }
 /// @brief Dynamic wrapper for `CertStrToNameW` (ord=1132 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnCertStrToNameW = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, void* ppszError);
+using TFnCertStrToNameW = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const wchar_t** ppszError);
 [[nodiscard]] inline std::expected<TFnCertStrToNameW, LoadError> ResolveCertStrToNameW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertStrToNameW>(s_cache, ModuleName, "CertStrToNameW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertStrToNameW(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, void* ppszError) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertStrToNameW(std::uint32_t dwCertEncodingType, const wchar_t* pszX500, std::uint32_t dwStrType, void* pvReserved, std::uint8_t* pbEncoded, std::uint32_t* pcbEncoded, const wchar_t** ppszError) noexcept
 {
     const auto fn = ResolveCertStrToNameW();
     if (!fn)
@@ -4144,13 +4144,13 @@ using TFnCryptUninstallDefaultContext = std::int32_t(CBNT_WINAPI*)(void* hDefaul
     return (*fn)(hDefaultContext, dwFlags, pvReserved);
 }
 /// @brief Dynamic wrapper for `CryptUnprotectData` (ord=1238 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=28B).
-using TFnCryptUnprotectData = std::int32_t(CBNT_WINAPI*)(void* pDataIn, void* ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut);
+using TFnCryptUnprotectData = std::int32_t(CBNT_WINAPI*)(void* pDataIn, wchar_t** ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut);
 [[nodiscard]] inline std::expected<TFnCryptUnprotectData, LoadError> ResolveCryptUnprotectData() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptUnprotectData>(s_cache, ModuleName, "CryptUnprotectData");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptUnprotectData(void* pDataIn, void* ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptUnprotectData(void* pDataIn, wchar_t** ppszDataDescr, void* pOptionalEntropy, void* pvReserved, void* pPromptStruct, std::uint32_t dwFlags, void* pDataOut) noexcept
 {
     const auto fn = ResolveCryptUnprotectData();
     if (!fn)

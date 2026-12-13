@@ -41,6 +41,8 @@ export import cbnt.winhttp;
 export import cbnt.shlwapi;
 export import cbnt.shell32;
 
+export using ::GUID;
+
 export namespace CbNt::Layers
 {
     using ::CbNt::Layers::kTotalLayerExports;

@@ -479,9 +479,9 @@ TEST(FuncMulti_ShlwApi_Part2, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeStrRetToStrA(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U)), 0x0ULL, false, 0x57U, "StrRetToStrA[calib_scratch_zero_len]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeStrRetToStrW(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 29U), arena.LayerArg<void*>(2U, 2U)), 0x80004005ULL, false, 0x0U, "StrRetToStrW[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeStrRetToStrW(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 29U), arena.LayerArg<wchar_t**>(2U, 2U)), 0x80004005ULL, false, 0x0U, "StrRetToStrW[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeStrRetToStrW(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U)), 0x80004005ULL, false, 0x0U, "StrRetToStrW[calib_scratch_zero_len]");
+    ExpectCalibratedOutcome(API::InvokeStrRetToStrW(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<wchar_t**>(2U, 2U)), 0x80004005ULL, false, 0x0U, "StrRetToStrW[calib_scratch_zero_len]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeStrSpnA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<const char*>(1U, 4U)), 0x0ULL, false, 0x0U, "StrSpnA[calib_empty_str]");
     arena.PrepareCall();

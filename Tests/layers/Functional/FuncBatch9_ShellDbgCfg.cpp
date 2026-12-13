@@ -781,16 +781,16 @@ TEST(Func_ShellDbgCfg, DbgHelpPeImagesSymbolsUndecorateDirectoryAndMiniDump)
     ASSERT_NE(hNtdll, nullptr);
     EXPECT_GT(DBG::InvokeGetTimestampForLoadedLibrary(::GetModuleHandleW(nullptr)).value(), 0U);
 
-    void* ntHdr = DBG::InvokeImageNtHeader(hNtdll).value();
+    IMAGE_NT_HEADERS* ntHdr = DBG::InvokeImageNtHeader(hNtdll).value();
     ASSERT_NE(ntHdr, nullptr);
-    EXPECT_EQ(*static_cast<const std::uint32_t*>(ntHdr), static_cast<std::uint32_t>(IMAGE_NT_SIGNATURE));
+    EXPECT_EQ(ntHdr->Signature, static_cast<std::uint32_t>(IMAGE_NT_SIGNATURE));
 
     std::uint32_t expDirSize = 0U;
     void* expDir = DBG::InvokeImageDirectoryEntryToData(hNtdll, TRUE, IMAGE_DIRECTORY_ENTRY_EXPORT, &expDirSize).value();
     ASSERT_NE(expDir, nullptr);
     EXPECT_GT(expDirSize, 0U);
 
-    void* foundSec = nullptr;
+    IMAGE_SECTION_HEADER* foundSec = nullptr;
     std::uint32_t expDirSize2 = 0U;
     void* expDir2 = DBG::InvokeImageDirectoryEntryToDataEx(hNtdll, TRUE, IMAGE_DIRECTORY_ENTRY_EXPORT, &expDirSize2, &foundSec).value();
     EXPECT_EQ(expDir2, expDir);

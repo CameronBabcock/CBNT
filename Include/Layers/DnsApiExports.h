@@ -3597,13 +3597,13 @@ using TFnDnsServiceBrowseCancel = std::int32_t(CBNT_WINAPI*)(void* pCancelHandle
     return (*fn)(pCancelHandle);
 }
 /// @brief Dynamic wrapper for `DnsServiceConstructInstance` (ord=209 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnDnsServiceConstructInstance = void*(CBNT_WINAPI*)(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, void* keys, void* values);
+using TFnDnsServiceConstructInstance = void*(CBNT_WINAPI*)(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, const wchar_t** keys, const wchar_t** values);
 [[nodiscard]] inline std::expected<TFnDnsServiceConstructInstance, LoadError> ResolveDnsServiceConstructInstance() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsServiceConstructInstance>(s_cache, ModuleName, "DnsServiceConstructInstance");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeDnsServiceConstructInstance(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, void* keys, void* values) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeDnsServiceConstructInstance(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, const wchar_t** keys, const wchar_t** values) noexcept
 {
     const auto fn = ResolveDnsServiceConstructInstance();
     if (!fn)

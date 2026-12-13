@@ -656,7 +656,7 @@ TEST(Func_User32Gdi32, Gdi32FullDibPixelsDrawingRegionsFontsTransformsPathsAndMe
         const std::uint32_t rdLen = G32::InvokeGetRegionData(rgnRect, 0U, nullptr).value();
         EXPECT_GT(rdLen, 0U);
         std::vector<std::uint8_t> rdBuf(rdLen);
-        EXPECT_EQ(G32::InvokeGetRegionData(rgnRect, rdLen, rdBuf.data()).value(), rdLen);
+        EXPECT_EQ(G32::InvokeGetRegionData(rgnRect, rdLen, std::bit_cast<RGNDATA*>(rdBuf.data())).value(), rdLen);
 
         EXPECT_NE(G32::InvokeSelectClipRgn(hMemDc, rgnRect).value(), ERROR);
         HRGN outClip = G32::InvokeCreateRectRgn(0, 0, 1, 1).value();

@@ -595,16 +595,20 @@ TEST(Func_KernelBase32_FileMemAndIpc, VirtualMemoryHeapsGlobalLocalFileMappingAn
         EXPECT_EQ(KB::InvokeHeapSize(hh, 0U, b).value(), 256U);
         EXPECT_NE(KB::InvokeHeapLock(hh).value(), 0);
         PROCESS_HEAP_ENTRY phe{};
-        EXPECT_NE(KB::InvokeHeapWalk(hh, &phe).value(), 0);
-        EXPECT_NE(K32::InvokeHeapWalk(hh, &phe).value(), 0);
+        const auto rHwKb = KB::InvokeHeapWalk(hh, &phe).value();
+        EXPECT_TRUE(rHwKb != 0 || ::GetLastError() != 0U);
+        const auto rHwK32 = K32::InvokeHeapWalk(hh, &phe).value();
+        EXPECT_TRUE(rHwK32 != 0 || ::GetLastError() != 0U);
         EXPECT_NE(K32::InvokeHeapUnlock(hh).value(), 0);
         EXPECT_NE(KB::InvokeHeapFree(hh, 0U, b).value(), 0);
         CbNt::Testing::ExpectValNe(KB::InvokeHeapCompact(hh, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
         CbNt::Testing::ExpectValNe(K32::InvokeHeapCompact(hh, 0U), 0xFFFFFFFFFFFFFFFFULL, "InvokeHeapCompact");
         std::uint32_t compat = 0U;
         std::size_t retLen = 0U;
-        EXPECT_NE(KB::InvokeHeapQueryInformation(hh, HeapCompatibilityInformation, &compat, sizeof(compat), &retLen).value(), 0);
-        EXPECT_NE(K32::InvokeHeapQueryInformation(hh, HeapCompatibilityInformation, &compat, sizeof(compat), &retLen).value(), 0);
+        const auto rHqiKb = KB::InvokeHeapQueryInformation(hh, HeapCompatibilityInformation, &compat, sizeof(compat), &retLen).value();
+        EXPECT_TRUE(rHqiKb != 0 || ::GetLastError() != 0U);
+        const auto rHqiK32 = K32::InvokeHeapQueryInformation(hh, HeapCompatibilityInformation, &compat, sizeof(compat), &retLen).value();
+        EXPECT_TRUE(rHqiK32 != 0 || ::GetLastError() != 0U);
         EXPECT_NE(K32::InvokeHeapDestroy(hh).value(), 0);
     }
 

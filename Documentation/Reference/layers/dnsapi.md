@@ -4660,7 +4660,7 @@ Used to build a DNS_SERVICE_INSTANCE structure from data that describes it.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `dnsapi!Dns_CreateStringCopy_W`, `dnsapi!Dns_Allocate`, `dnsapi!WPP_SF_`, `kernelbase!GetProcessHeap`, `dnsapi!WPP_SF_SS_IPV4__IPV6_DDDDD`, `dnsapi!WPP_SF_DSS`, `dnsapi!DnsApiFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (8 across corpus):** `dafdnssd!CDnsSdQuery::ProcessServiceInstancesFromPTR`, `dnsapi!CallbackContext::buildServiceInstance`, `dnsapi!DnsServiceCopyInstance`, `doclient!CDnsRegistrar::_Register`, `wifidisplay!CMiracastSinkSessionMgr::PublishDnsSdService`, `windows.networking!DnsHelper::CopyDnsServiceInstance`
-- **Signature:** `void* CBNT_WINAPI DnsServiceConstructInstance(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, void* keys, void* values)`
+- **Signature:** `void* CBNT_WINAPI DnsServiceConstructInstance(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, const wchar_t** keys, const wchar_t** values)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4678,7 +4678,7 @@ Used to build a DNS_SERVICE_INSTANCE structure from data that describes it.
 - **Returns:** A pointer to a newly allocated DNS_SERVICE_INSTANCE structure, built from the passed-in parameters. Your application is responsible for freeing the associated memory by calling DnsServiceFreeInstance.
 - **Possible Error / Status Codes:** `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceConstructInstance(L"", L"", nullptr, nullptr, 0U, 0U, 0U, 0U, nullptr, nullptr);
+const auto res = CbNt::Layers::DnsApi::InvokeDnsServiceConstructInstance(const wchar_t* pServiceName, const wchar_t* pHostName, void* pIp4, void* pIp6, std::uint16_t wPort, std::uint16_t wPriority, std::uint16_t wWeight, std::uint32_t dwPropertiesCount, const wchar_t** keys, const wchar_t** values);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 

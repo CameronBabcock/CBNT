@@ -97,13 +97,13 @@ struct K32Callbacks
         if ((*st)[0] != nullptr)
         {
             ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
-            static_cast<void>(K32::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<CRITICAL_SECTION*>((*st)[0])));
+            static_cast<void>(K32::InvokeLeaveCriticalSectionWhenCallbackReturns(inst, static_cast<CRITICAL_SECTION*>((*st)[0])));
         }
         if ((*st)[1] != nullptr && ::WaitForSingleObject(static_cast<HANDLE>((*st)[1]), 5000U) == WAIT_OBJECT_0)
         {
-            static_cast<void>(K32::InvokeReleaseMutexWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[1])));
+            static_cast<void>(K32::InvokeReleaseMutexWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[1])));
         }
-        if ((*st)[2] != nullptr) static_cast<void>(K32::InvokeReleaseSemaphoreWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<HANDLE>((*st)[2]), 1U));
+        if ((*st)[2] != nullptr) static_cast<void>(K32::InvokeReleaseSemaphoreWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[2]), 1U));
         if ((*st)[3] != nullptr) static_cast<void>(K32::InvokeSetEventWhenCallbackReturns(inst, static_cast<HANDLE>((*st)[3])));
     }
     static void __stdcall TpDisassocCb(PTP_CALLBACK_INSTANCE inst, void* ctx) noexcept
@@ -113,7 +113,7 @@ struct K32Callbacks
     }
     static void __stdcall TpFreeLibCb(PTP_CALLBACK_INSTANCE inst, void* mod) noexcept
     {
-        if (mod != nullptr) static_cast<void>(K32::InvokeFreeLibraryWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), mod));
+        if (mod != nullptr) static_cast<void>(K32::InvokeFreeLibraryWhenCallbackReturns(inst, static_cast<HMODULE>(mod)));
     }
     static BOOL __stdcall EnumResTypeA(HMODULE, LPSTR, LONG_PTR) noexcept { return FALSE; }
     static BOOL __stdcall EnumResTypeW(HMODULE, LPWSTR, LONG_PTR) noexcept { return FALSE; }
@@ -251,9 +251,10 @@ int ChildWave5K32Global()
     // 1. Console global operations (isolated child!)
     childVerify.VerifyBoolFlag(K32::InvokeFreeConsole(), "InvokeFreeConsole");
     childVerify.VerifyBoolFlag(K32::InvokeAllocConsole(), "InvokeAllocConsole");
-    std::array<std::uint32_t, 8> allocOpts{ 2U, 0U };
-    std::uint32_t allocRes = 0U;
-    childVerify.VerifyBoolFlag(K32::InvokeAllocConsoleWithOptions(allocOpts.data(), &allocRes), "InvokeAllocConsoleWithOptions");
+    ALLOC_CONSOLE_OPTIONS allocOpts{};
+    allocOpts.mode = ALLOC_CONSOLE_MODE_NO_WINDOW;
+    ALLOC_CONSOLE_RESULT allocRes = ALLOC_CONSOLE_RESULT_NO_CONSOLE;
+    childVerify.VerifyBoolFlag(K32::InvokeAllocConsoleWithOptions(&allocOpts, &allocRes), "InvokeAllocConsoleWithOptions");
     childVerify.VerifyBoolFlag(K32::InvokeAttachConsole(0xFFFFFFFFU), "InvokeAttachConsole");
     HANDLE hCon = K32::InvokeCreateConsoleScreenBuffer(GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CONSOLE_TEXTMODE_BUFFER, nullptr).value_or(INVALID_HANDLE_VALUE);
     HANDLE hConUse = (hCon != INVALID_HANDLE_VALUE && hCon != nullptr) ? hCon : nullptr;
@@ -862,13 +863,13 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
     if (K32::InvokeInitializeProcThreadAttributeList(ptBuf.data(), 1U, 0U, &ptSz).value_or(0) != 0)
     {
         std::uint64_t mitVal = 0ULL;
-        CbNt::Testing::ExpectBoolTrue(K32::InvokeUpdateProcThreadAttribute(ptBuf.data(), 0U, 0x00020007U, &mitVal, sizeof(mitVal), nullptr, nullptr), "InvokeUpdateProcThreadAttribute");
+        CbNt::Testing::ExpectBoolTrue(K32::InvokeUpdateProcThreadAttribute(std::bit_cast<LPPROC_THREAD_ATTRIBUTE_LIST>(ptBuf.data()), 0U, 0x00020007U, &mitVal, sizeof(mitVal), nullptr, nullptr), "InvokeUpdateProcThreadAttribute");
         std::atomic<std::uint32_t> r2Ran{ 0U };
         HANDLE hT2b = K32::InvokeCreateRemoteThreadEx(hSelf, nullptr, 0U, std::bit_cast<void*>(&K32Callbacks::SimpleReturn41), &r2Ran, 0U, nullptr, &tid2).value_or(nullptr);
         ASSERT_NE(hT2b, nullptr);
         ::WaitForSingleObject(hT2b, 5000U);
         ::CloseHandle(hT2b);
-        EXPECT_TRUE(K32::InvokeDeleteProcThreadAttributeList(ptBuf.data()).has_value());
+        EXPECT_TRUE(K32::InvokeDeleteProcThreadAttributeList(std::bit_cast<LPPROC_THREAD_ATTRIBUTE_LIST>(ptBuf.data())).has_value());
     }
 
     // Suspended worker for SuspendThread / SetThreadContext / CopyContext / SetXStateFeaturesMask / Wow64* / TerminateThread!
@@ -976,7 +977,7 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
     EXPECT_NE(K32::InvokeQueueUserAPC2(std::bit_cast<void*>(&K32Callbacks::ApcFn), ::GetCurrentThread(), std::bit_cast<std::uintptr_t>(&apcCnt), 0U).value_or(0), 0);
     ::SleepEx(0U, TRUE);
     EXPECT_TRUE(K32::InvokeSleep(0U).has_value());
-    CbNt::Testing::ExpectValEq(K32::InvokeSwitchToThread(), 0ULL, "InvokeSwitchToThread");
+    CbNt::Testing::ExpectBoolFlag(K32::InvokeSwitchToThread(), "InvokeSwitchToThread");
 
     const std::uint32_t tlsIdx = K32::InvokeTlsAlloc().value_or(TLS_OUT_OF_INDEXES);
     ASSERT_NE(tlsIdx, TLS_OUT_OF_INDEXES);
@@ -1003,19 +1004,19 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
     EXPECT_TRUE(K32::InvokeFreeMemoryJobObject(nullptr).has_value());
 
     // Threadpool full lifecycle (Pool, CleanupGroup, Timer, Wait, Io, TrySubmit, *WhenCallbackReturns!)
-    void* hPool = K32::InvokeCreateThreadpool(nullptr).value_or(nullptr);
+    PTP_POOL hPool = K32::InvokeCreateThreadpool(nullptr).value_or(nullptr);
     ASSERT_NE(hPool, nullptr);
     TP_POOL_STACK_INFORMATION tpsi{ 0U, 0U };
     CbNt::Testing::ExpectBoolTrue(K32::InvokeSetThreadpoolStackInformation(hPool, &tpsi), "InvokeSetThreadpoolStackInformation");
     EXPECT_TRUE(K32::InvokeSetThreadpoolThreadMaximum(hPool, std::bit_cast<void*>(static_cast<std::uintptr_t>(4U))).has_value());
-    void* hCg = K32::InvokeCreateThreadpoolCleanupGroup().value_or(nullptr);
+    PTP_CLEANUP_GROUP hCg = K32::InvokeCreateThreadpoolCleanupGroup().value_or(nullptr);
     ASSERT_NE(hCg, nullptr);
     TP_CALLBACK_ENVIRON cbEnv{};
     ::InitializeThreadpoolEnvironment(&cbEnv);
     ::SetThreadpoolCallbackPool(&cbEnv, static_cast<PTP_POOL>(hPool));
     ::SetThreadpoolCallbackCleanupGroup(&cbEnv, static_cast<PTP_CLEANUP_GROUP>(hCg), nullptr);
 
-    void* tpT = K32::InvokeCreateThreadpoolTimer(std::bit_cast<void*>(&K32Callbacks::TpTimerCb), nullptr, &cbEnv).value_or(nullptr);
+    PTP_TIMER tpT = K32::InvokeCreateThreadpoolTimer(std::bit_cast<void*>(&K32Callbacks::TpTimerCb), nullptr, &cbEnv).value_or(nullptr);
     if (tpT != nullptr)
     {
         FILETIME ftFar{ 0xFFFFFFFFU, 0xFFFFFFFFU };
@@ -1024,7 +1025,7 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
         CbNt::Testing::ExpectBoolTrue(K32::InvokeSetThreadpoolTimerEx(tpT, nullptr, 0U, 0U), "InvokeSetThreadpoolTimerEx");
         EXPECT_TRUE(K32::InvokeCloseThreadpoolTimer(tpT).has_value());
     }
-    void* tpW = K32::InvokeCreateThreadpoolWait(std::bit_cast<void*>(&K32Callbacks::TpWaitCb), nullptr, &cbEnv).value_or(nullptr);
+    PTP_WAIT tpW = K32::InvokeCreateThreadpoolWait(std::bit_cast<void*>(&K32Callbacks::TpWaitCb), nullptr, &cbEnv).value_or(nullptr);
     if (tpW != nullptr)
     {
         EXPECT_TRUE(K32::InvokeSetThreadpoolWait(tpW, nullptr, nullptr).has_value());
@@ -1034,7 +1035,7 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
     HANDLE hIoFile = ::CreateFileW(tempDir.ChildPath(L"tp_io.bin").c_str(), GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS, FILE_FLAG_OVERLAPPED, nullptr);
     if (hIoFile != INVALID_HANDLE_VALUE)
     {
-        void* tpIo = K32::InvokeCreateThreadpoolIo(hIoFile, std::bit_cast<void*>(&K32Callbacks::TpIoCb), nullptr, &cbEnv).value_or(nullptr);
+        PTP_IO tpIo = K32::InvokeCreateThreadpoolIo(hIoFile, std::bit_cast<void*>(&K32Callbacks::TpIoCb), nullptr, &cbEnv).value_or(nullptr);
         if (tpIo != nullptr)
         {
             EXPECT_TRUE(K32::InvokeStartThreadpoolIo(tpIo).has_value());

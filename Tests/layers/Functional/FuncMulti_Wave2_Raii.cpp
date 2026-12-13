@@ -454,10 +454,10 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
     { SCOPED_TRACE("Ole32::clip_set1"); ExpectHrOk(OLE::InvokeOleSetClipboard(nullptr), "OleSetClipboard[clear_1]"); }
     {
         void* pDataObj = nullptr;
-        void* pEntId = nullptr;
-        void* pSrcDesc = nullptr;
-        void* pTgtDesc = nullptr;
-        void* pDataDesc = nullptr;
+        wchar_t* pEntId = nullptr;
+        wchar_t* pSrcDesc = nullptr;
+        wchar_t* pTgtDesc = nullptr;
+        wchar_t* pDataDesc = nullptr;
         SCOPED_TRACE("Ole32::clip_getent");
         const auto hrClip1 = OLE::InvokeOleGetClipboardWithEnterpriseInfo(&pDataObj, &pEntId, &pSrcDesc, &pTgtDesc, &pDataDesc);
         ASSERT_TRUE(hrClip1.has_value());

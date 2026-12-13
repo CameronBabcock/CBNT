@@ -772,9 +772,9 @@ TEST(FuncMulti_User32_Part2, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOneOf(API::InvokePackDDElParam(arena.LayerArg<std::uint32_t>(0U, 25U), arena.LayerArg<std::uintptr_t>(1U, 25U), arena.LayerArg<std::uintptr_t>(2U, 25U)), { 0xFFFFFFFFFFFFFFFFULL, 0xFFFFFFFFULL }, "PackDDElParam[alt_flags_invalid]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePackTouchHitTestingProximityEvaluation(arena.LayerArg<const void*>(0U, 29U), arena.LayerArg<const void*>(1U, 29U)), 0x10000000ULL, false, 0x0U, "PackTouchHitTestingProximityEvaluation[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokePackTouchHitTestingProximityEvaluation(arena.LayerArg<const TOUCH_HIT_TESTING_INPUT*>(0U, 29U), arena.LayerArg<const void*>(1U, 29U)), 0x10000000ULL, false, 0x0U, "PackTouchHitTestingProximityEvaluation[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokePackTouchHitTestingProximityEvaluation(arena.LayerArg<const void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U)), 0x0ULL, false, 0x0U, "PackTouchHitTestingProximityEvaluation[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokePackTouchHitTestingProximityEvaluation(arena.LayerArg<const TOUCH_HIT_TESTING_INPUT*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U)), 0x0ULL, false, 0x0U, "PackTouchHitTestingProximityEvaluation[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokePaintDesktop(arena.LayerArg<HDC>(0U, 1U)), 0x0ULL, false, 0x0U, "PaintDesktop[invalid_handle_scratch]");
     arena.PrepareCall();
@@ -1678,9 +1678,9 @@ TEST(FuncMulti_User32_Part2, Group_09)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeToUnicodeEx(arena.LayerArg<std::uint32_t>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<const std::uint8_t*>(2U, 2U), arena.LayerArg<wchar_t*>(3U, 2U), arena.LayerArg<std::int32_t>(4U, 0U), arena.LayerArg<std::uint32_t>(5U, 0U), arena.LayerArg<HKL>(6U, 0U)), 0x0ULL, false, 0x57U, "ToUnicodeEx[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeTrackMouseEvent(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x57U, "TrackMouseEvent[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeTrackMouseEvent(arena.LayerArg<TRACKMOUSEEVENT*>(0U, 2U)), 0x0ULL, false, 0x57U, "TrackMouseEvent[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeTrackMouseEvent(arena.LayerArg<void*>(0U, 26U)), 0x0ULL, false, 0x3E6U, "TrackMouseEvent[arg0_one]");
+    ExpectCalibratedOutcome(API::InvokeTrackMouseEvent(arena.LayerArg<TRACKMOUSEEVENT*>(0U, 26U)), 0x0ULL, false, 0x3E6U, "TrackMouseEvent[arg0_one]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeTranslateAccelerator(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<HACCEL>(1U, 24U), arena.LayerArg<void*>(2U, 37U)), 0x0ULL, false, 0x0U, "TranslateAccelerator[calib_inv_h_scratch]");
     arena.PrepareCall();
@@ -1723,9 +1723,9 @@ TEST(FuncMulti_User32_Part2, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeUnlockWindowStation(arena.LayerArg<HANDLE>(0U, 26U)), 0x0ULL, false, 0x6U, "UnlockWindowStation[arg0_one]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeUnpackDDElParam(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<std::intptr_t>(1U, 26U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void*>(3U, 2U)), 0x1ULL, false, 0x0U, "UnpackDDElParam[alt_flags_1]");
+    ExpectCalibratedOutcome(API::InvokeUnpackDDElParam(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<std::intptr_t>(1U, 26U), arena.LayerArg<std::uintptr_t*>(2U, 2U), arena.LayerArg<std::uintptr_t*>(3U, 2U)), 0x1ULL, false, 0x0U, "UnpackDDElParam[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeUnpackDDElParam(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<std::intptr_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<void*>(3U, 2U)), 0x1ULL, false, 0x0U, "UnpackDDElParam[invalid_handle_scratch]");
+    ExpectCalibratedOutcome(API::InvokeUnpackDDElParam(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<std::intptr_t>(1U, 0U), arena.LayerArg<std::uintptr_t*>(2U, 2U), arena.LayerArg<std::uintptr_t*>(3U, 2U)), 0x1ULL, false, 0x0U, "UnpackDDElParam[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeUnregisterClassW(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<HINSTANCE>(1U, 0U)), 0x0ULL, false, 0x57U, "UnregisterClassW[null_zero]");
     arena.PrepareCall();
