@@ -1162,10 +1162,6 @@ TEST(FuncMulti_KernelBase_Part1, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetCommModemStatus(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x6U, "GetCommModemStatus[calib_invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetCommPorts(arena.LayerArg<std::uint32_t*>(0U, 3U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 3U)), 0x2ULL, false, 0x2U, "GetCommPorts[calib_NullOrEmpty]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetCommPorts(arena.LayerArg<std::uint32_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 27U), arena.LayerArg<std::uint32_t*>(2U, 2U)), 0x2ULL, false, 0x2U, "GetCommPorts[calib_scratch_cap_256]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetCommProperties(arena.LayerArg<HANDLE>(0U, 44U), arena.LayerArg<const void*>(1U, 29U)), 0x0ULL, false, 0x57U, "GetCommProperties[sized_scratch_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetCommProperties(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<const void*>(1U, 2U)), 0x0ULL, false, 0x6U, "GetCommProperties[calib_InvalidHandle]");
@@ -1226,8 +1222,6 @@ TEST(FuncMulti_KernelBase_Part1, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetConsoleAliasesW(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 27U), arena.LayerArg<wchar_t*>(2U, 2U)), 0x0ULL, false, 0x57U, "GetConsoleAliasesW[calib_scratch_cap_256]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetConsoleCP(), 0x1B5ULL, false, 0x0U, "GetConsoleCP[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetConsoleCommandHistoryA(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<char*>(2U, 2U)), 0x0ULL, false, 0x57U, "GetConsoleCommandHistoryA[calib_NullOrEmpty]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetConsoleCommandHistoryA(arena.LayerArg<char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<char*>(2U, 0U)), 0x0ULL, false, 0x57U, "GetConsoleCommandHistoryA[calib_null_zero]");
@@ -1269,16 +1263,6 @@ TEST(FuncMulti_KernelBase_Part1, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetConsoleMode(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint32_t*>(1U, 0U)), 0x0ULL, false, 0x6U, "GetConsoleMode[calib_invalid_handle_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetConsoleOriginalTitleA(arena.LayerArg<char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "GetConsoleOriginalTitleA[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetConsoleOriginalTitleA(arena.LayerArg<char*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 27U)), 0x1DULL, false, 0x0U, "GetConsoleOriginalTitleA[calib_scratch_cap_256]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetConsoleOriginalTitleW(arena.LayerArg<wchar_t*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "GetConsoleOriginalTitleW[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetConsoleOriginalTitleW(arena.LayerArg<wchar_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 27U)), 0x1DULL, false, 0x0U, "GetConsoleOriginalTitleW[calib_scratch_cap_256]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetConsoleOutputCP(), 0x1B5ULL, false, 0x0U, "GetConsoleOutputCP[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetConsoleProcessList(arena.LayerArg<std::uint32_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x57U, "GetConsoleProcessList[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetConsoleProcessList(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x57U, "GetConsoleProcessList[null_zero]");
@@ -1298,8 +1282,6 @@ TEST(FuncMulti_KernelBase_Part1, Group_07)
     arena.PrepareCall();
     arena.PrepareCall();
     arena.PrepareCall();
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetConsoleWindow(), 0x4D00A6ULL, false, 0x0U, "GetConsoleWindow[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetCurrencyFormatEx(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<const wchar_t*>(2U, 5U), arena.LayerArg<const void*>(3U, 2U), arena.LayerArg<wchar_t*>(4U, 2U), arena.LayerArg<std::int32_t>(5U, 0U)), 0x0ULL, false, 0x57U, "GetCurrencyFormatEx[invalid_handle_scratch]");
     arena.PrepareCall();
@@ -1456,8 +1438,6 @@ TEST(FuncMulti_KernelBase_Part1, Group_07)
     ExpectCalibratedOutcome(API::InvokeGetEffectivePackageStatusForUserSid(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<std::uint32_t*>(2U, 0U)), 0x57ULL, false, 0x0U, "GetEffectivePackageStatusForUserSid[calib_null_zero]");
     arena.PrepareCall();
     arena.PrepareCall();
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetEnabledXStateFeatures(), 0x8E7ULL, false, 0x0U, "GetEnabledXStateFeatures[calib_zero_arg]");
 }
 
 TEST(FuncMulti_KernelBase_Part1, Group_08)

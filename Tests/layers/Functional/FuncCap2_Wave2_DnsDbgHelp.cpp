@@ -88,10 +88,23 @@ int ChildWave2DnsGlobalAndRestricted()
         if (DNS::InvokeDnsSetSettings(0U).value_or(0U) == 0U) return 17;
     }
 
-    // Socket/Winsock cleanup APIs run safely inside isolated child
-    childVerify.VerifyValIn(DNS::InvokeSocket_CacheCleanup(), { 0ULL, 1ULL, 120ULL }, "InvokeSocket_CacheCleanup");
-    childVerify.VerifyValIn(DNS::InvokeSocket_CleanupWinsock(), { 0ULL, 1ULL, 120ULL }, "InvokeSocket_CleanupWinsock");
-    childVerify.VerifyValIn(DNS::InvokeDns_CleanupWinsock(), { 0ULL, 1ULL, 120ULL }, "InvokeDns_CleanupWinsock");
+    // Socket/Winsock cleanup APIs are void no-op stubs (`ret 0`) on Build 26100
+    // (leaving EAX/RAX untouched) and return 0/1/120 on Build 26340; verify clean
+    // invocation with zero Win32 error side effects inside the isolated child.
+    auto verifyVoidCleanupStub = [](const auto& res) -> bool {
+        if (!res.has_value())
+        {
+            return false;
+        }
+        const DWORD gle = ::GetLastError();
+        return (gle == 0U || gle == ERROR_CALL_NOT_IMPLEMENTED);
+    };
+    ::SetLastError(0U);
+    if (!verifyVoidCleanupStub(DNS::InvokeSocket_CacheCleanup())) return 18;
+    ::SetLastError(0U);
+    if (!verifyVoidCleanupStub(DNS::InvokeSocket_CleanupWinsock())) return 19;
+    ::SetLastError(0U);
+    if (!verifyVoidCleanupStub(DNS::InvokeDns_CleanupWinsock())) return 20;
     return childVerify.ExitCode();
 }
 

@@ -287,7 +287,7 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, SyncPrimitivesThreadsJobsIocpAndThre
         INIT_ONCE io{};
         static_cast<void>(KB::InvokeInitOnceInitialize(std::bit_cast<std::uintptr_t>(&io)));
         void* outCtx = nullptr;
-        void* marker = std::bit_cast<void*>(static_cast<std::uintptr_t>(0x1234U));
+        void* marker = std::bit_cast<void*>(static_cast<std::uintptr_t>(0x0FADE004U));
         EXPECT_NE(KB::InvokeInitOnceExecuteOnce(&io, std::bit_cast<void*>(&KbInitOnceCb), marker, &outCtx).value(), 0);
         EXPECT_EQ(outCtx, marker);
         INIT_ONCE io2{};

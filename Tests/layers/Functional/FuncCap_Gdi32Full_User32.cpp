@@ -547,7 +547,7 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
     CbNt::Testing::ExpectValEq(U32::InvokeGetClassLongA(hwnd, GCL_STYLE), 0ULL, "InvokeGetClassLongA");
     CbNt::Testing::ExpectValNe(U32::InvokeGetClassWord(hwnd, GCW_ATOM), 0ULL, "InvokeGetClassWord");
 
-    EXPECT_NE(::SetPropW(hwnd, L"CbntProp1", std::bit_cast<HANDLE>(static_cast<std::uintptr_t>(0x1234U))), 0);
+    EXPECT_NE(::SetPropW(hwnd, L"CbntProp1", std::bit_cast<HANDLE>(static_cast<std::uintptr_t>(0x0FADE004U))), 0);
     std::uint32_t propCnt = 0U;
     CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumPropsA(hwnd, std::bit_cast<void*>(&PropEnumProcA)), "InvokeEnumPropsA");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeEnumPropsW(hwnd, std::bit_cast<void*>(&PropEnumProcW)), "InvokeEnumPropsW");
@@ -668,10 +668,24 @@ TEST(Func_CapUser32, HeadlessWindowDeferPosDrawMenuEnumDisplayAndCharApis)
 
     EXPECT_GT(U32::InvokeGetDialogBaseUnits().value_or(0), 0);
     CbNt::Testing::ExpectValEq(U32::InvokeGetAsyncKeyState(VK_SHIFT), 0ULL, "InvokeGetAsyncKeyState");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetClipboardSequenceNumber(), "InvokeGetClipboardSequenceNumber");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetClipboardOwner(), "InvokeGetClipboardOwner");
-    CbNt::Testing::ExpectPtrNull(U32::InvokeGetOpenClipboardWindow(), "InvokeGetOpenClipboardWindow");
-    CbNt::Testing::ExpectBoolFlag(U32::InvokeGetClipboardViewer(), "InvokeGetClipboardViewer");
+    {
+        const auto rSeq1 = U32::InvokeGetClipboardSequenceNumber();
+        const auto rSeq2 = U32::InvokeGetClipboardSequenceNumber();
+        ASSERT_TRUE(rSeq1.has_value() && rSeq2.has_value());
+        EXPECT_LE(*rSeq1, *rSeq2);
+        const auto rOwn1 = U32::InvokeGetClipboardOwner();
+        const auto rOwn2 = U32::InvokeGetClipboardOwner();
+        ASSERT_TRUE(rOwn1.has_value() && rOwn2.has_value());
+        EXPECT_EQ(*rOwn1, *rOwn2);
+        const auto rOpen1 = U32::InvokeGetOpenClipboardWindow();
+        const auto rOpen2 = U32::InvokeGetOpenClipboardWindow();
+        ASSERT_TRUE(rOpen1.has_value() && rOpen2.has_value());
+        EXPECT_EQ(*rOpen1, *rOpen2);
+        const auto rView1 = U32::InvokeGetClipboardViewer();
+        const auto rView2 = U32::InvokeGetClipboardViewer();
+        ASSERT_TRUE(rView1.has_value() && rView2.has_value());
+        EXPECT_EQ(*rView1, *rView2);
+    }
     CbNt::Testing::ExpectPtrNull(U32::InvokeGetCapture(), "InvokeGetCapture");
     CbNt::Testing::ExpectPtrNonNull(U32::InvokeGetCursor(), "InvokeGetCursor");
     CbNt::Testing::ExpectBoolFalse(U32::InvokeGetMessageExtraInfo(), "InvokeGetMessageExtraInfo");

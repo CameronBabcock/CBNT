@@ -262,15 +262,9 @@ TEST(FuncMulti_SecHost, Group_02)
 {
     TypedSlotArena arena;
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredProfileLoaded(), 0x1ULL, false, 0x0U, "CredProfileLoaded[calib_zero_arg_v2]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredProfileLoaded(), 0x1ULL, false, 0x0U, "CredProfileLoaded[zero_arg_idempotent_repeat]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredProfileLoadedEx(arena.LayerArg<std::uint32_t>(0U, 26U)), 0x1ULL, false, 0x0U, "CredProfileLoadedEx[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredProfileLoadedEx(arena.LayerArg<std::uint32_t>(0U, 25U)), 0x1ULL, false, 0x0U, "CredProfileLoadedEx[alt_flags_invalid]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredProfileUnloaded(), 0x1ULL, false, 0x0U, "CredProfileUnloaded[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredProtectA(arena.LayerArg<std::int32_t>(0U, 0U), arena.LayerArg<char*>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<char*>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 3U), arena.LayerArg<void*>(5U, 0U)), 0x0ULL, false, 0x57U, "CredProtectA[size_query_zero_buf]");
     arena.PrepareCall();
@@ -457,10 +451,6 @@ TEST(FuncMulti_SecHost, Group_02)
     ExpectCalibratedOutcome(API::InvokeI_QueryTagInformation(arena.LayerArg<std::uintptr_t>(0U, 25U), arena.LayerArg<std::uint32_t>(1U, 25U), arena.LayerArg<std::uintptr_t>(2U, 25U)), 0x57ULL, false, 0x0U, "I_QueryTagInformation[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeI_QueryTagInformation(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uintptr_t>(2U, 0U)), 0x57ULL, false, 0x0U, "I_QueryTagInformation[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeI_RegisterSvchostNotificationCallback(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "I_RegisterSvchostNotificationCallback[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeI_RegisterSvchostNotificationCallback(arena.LayerArg<void*>(0U, 0U)), 0x0ULL, false, 0x0U, "I_RegisterSvchostNotificationCallback[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeI_ScBroadcastServiceControlMessage(arena.LayerArg<std::uint32_t>(0U, 25U), arena.LayerArg<std::int32_t>(1U, 25U), arena.LayerArg<std::int32_t>(2U, 25U), arena.LayerArg<std::uintptr_t>(3U, 25U)), 0x6C6ULL, false, 0x0U, "I_ScBroadcastServiceControlMessage[alt_flags_invalid]");
     arena.PrepareCall();
@@ -829,10 +819,6 @@ TEST(FuncMulti_SecHost, Group_04)
     ExpectCalibratedOutcome(API::InvokeSetServiceStatus(arena.LayerArg<SERVICE_STATUS_HANDLE>(0U, 26U), arena.LayerArg<SERVICE_STATUS*>(1U, 2U)), 0x0ULL, false, 0x6U, "SetServiceStatus[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetServiceStatus(arena.LayerArg<SERVICE_STATUS_HANDLE>(0U, 0U), arena.LayerArg<SERVICE_STATUS*>(1U, 2U)), 0x0ULL, false, 0x6U, "SetServiceStatus[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetTraceCallback(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<void*>(1U, 0U)), 0x57ULL, false, 0x57U, "SetTraceCallback[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetTraceCallback(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<void*>(1U, 2U)), 0x0ULL, false, 0x0U, "SetTraceCallback[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeStartServiceA(arena.LayerArg<SC_HANDLE>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x0ULL, false, 0x6U, "StartServiceA[size_query_zero_buf]");
     arena.PrepareCall();

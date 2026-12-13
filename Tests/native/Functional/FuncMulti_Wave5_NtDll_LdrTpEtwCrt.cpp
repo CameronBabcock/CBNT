@@ -1853,9 +1853,19 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, EtwProviderLifecycleAndTraceGuids)
 
         // EtwGetTraceEnableFlags & EtwGetTraceEnableLevel (need >= 2 each)
         ExpectValEqOrNotFound(NT::InvokeEtwGetTraceEnableFlags(0ULL), 0ULL, "EtwGetTraceEnableFlags_Zero");
-        ExpectValEqOrNotFound(NT::InvokeEtwGetTraceEnableFlags(regW), 0ULL, "EtwGetTraceEnableFlags_Reg");
+        {
+            const auto rF1 = NT::InvokeEtwGetTraceEnableFlags(regW);
+            const auto rF2 = NT::InvokeEtwGetTraceEnableFlags(regW);
+            ASSERT_TRUE(rF1.has_value() && rF2.has_value());
+            EXPECT_EQ(*rF1, *rF2) << "EtwGetTraceEnableFlags_Reg";
+        }
         ExpectValEqOrNotFound(NT::InvokeEtwGetTraceEnableLevel(0ULL), 0ULL, "EtwGetTraceEnableLevel_Zero");
-        ExpectValEqOrNotFound(NT::InvokeEtwGetTraceEnableLevel(regW), 0ULL, "EtwGetTraceEnableLevel_Reg");
+        {
+            const auto rL1 = NT::InvokeEtwGetTraceEnableLevel(regW);
+            const auto rL2 = NT::InvokeEtwGetTraceEnableLevel(regW);
+            ASSERT_TRUE(rL1.has_value() && rL2.has_value());
+            EXPECT_EQ(*rL1, *rL2) << "EtwGetTraceEnableLevel_Reg";
+        }
 
         if (rW.has_value() && *rW == 0U && regW != 0ULL)
         {

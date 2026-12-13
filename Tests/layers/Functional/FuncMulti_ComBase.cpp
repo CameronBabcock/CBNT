@@ -1071,10 +1071,6 @@ TEST(FuncMulti_ComBase, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInternalIrotRevoke(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<void**>(1U, 2U), arena.LayerArg<void**>(2U, 2U), arena.LayerArg<std::int32_t*>(3U, 2U)), 0x80080003ULL, false, 0x0U, "InternalIrotRevoke[null_first_out_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeInternalIsApartmentInitialized(), 0x1ULL, false, 0x0U, "InternalIsApartmentInitialized[zero_arg_idempotent]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeInternalIsProcessInitialized(), 0x1ULL, false, 0x0U, "InternalIsProcessInitialized[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInternalMarshalObjRef(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 29U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<void*>(5U, 2U)), 0x80004021ULL, false, 0x0U, "InternalMarshalObjRef[sized_scratch_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInternalMarshalObjRef(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<void*>(5U, 2U)), 0x80004021ULL, false, 0x0U, "InternalMarshalObjRef[invalid_handle_scratch]");
@@ -1152,10 +1148,6 @@ TEST(FuncMulti_ComBase, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_140(arena.LayerArg<void*>(0U, 35U), arena.LayerArg<void*>(1U, 35U)), 0x80070057ULL, false, 0x0U, "Ordinal_140[calib_typed_sized32]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_141(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "Ordinal_141[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_141(arena.LayerArg<void*>(0U, 0U)), 0x0ULL, false, 0x0U, "Ordinal_141[null_zero]");
-    arena.PrepareCall();
 #if defined(_M_AMD64) || defined(_M_ARM64)
     ExpectCalibratedOutcome(API::InvokeOrdinal_142(arena.LayerArg<std::uintptr_t>(0U, 26U)), 0x0ULL, false, 0x0U, "Ordinal_142[alt_flags_1]");
 #endif
@@ -1163,10 +1155,6 @@ TEST(FuncMulti_ComBase, Group_05)
 #if defined(_M_AMD64) || defined(_M_ARM64)
     ExpectCalibratedOutcome(API::InvokeOrdinal_142(arena.LayerArg<std::uintptr_t>(0U, 25U)), 0x0ULL, false, 0x0U, "Ordinal_142[alt_flags_invalid]");
 #endif
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_143(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uint32_t*>(1U, 0U), arena.LayerArg<void*>(2U, 2U)), 0x800706F4ULL, false, 0x0U, "Ordinal_143[opt_null_out]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_143(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uint32_t*>(1U, 2U), arena.LayerArg<void*>(2U, 2U)), 0x0ULL, false, 0x0U, "Ordinal_143[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_145(), 0x0ULL, false, 0x0U, "Ordinal_145[zero_arg_idempotent]");
     arena.PrepareCall();

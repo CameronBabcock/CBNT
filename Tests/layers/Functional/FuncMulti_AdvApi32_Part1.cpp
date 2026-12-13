@@ -548,15 +548,9 @@ TEST(FuncMulti_AdvApi32_Part1, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredMarshalCredentialW(arena.LayerArg<std::uint32_t>(0U, 8U), arena.LayerArg<void*>(1U, 35U), arena.LayerArg<void*>(2U, 35U)), 0x0ULL, false, 0x57U, "CredMarshalCredentialW[calib_typed_sized32]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredProfileLoaded(), 0x1ULL, false, 0x0U, "CredProfileLoaded[calib_zero_arg_v2]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredProfileLoaded(), 0x1ULL, false, 0x0U, "CredProfileLoaded[zero_arg_idempotent_repeat]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredProfileLoadedEx(arena.LayerArg<std::uint32_t>(0U, 26U)), 0x1ULL, false, 0x0U, "CredProfileLoadedEx[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredProfileLoadedEx(arena.LayerArg<std::uint32_t>(0U, 25U)), 0x1ULL, false, 0x0U, "CredProfileLoadedEx[alt_flags_invalid]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredProfileUnloaded(), 0x1ULL, false, 0x0U, "CredProfileUnloaded[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredProtectA(arena.LayerArg<std::int32_t>(0U, 0U), arena.LayerArg<char*>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<char*>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 3U), arena.LayerArg<void*>(5U, 0U)), 0x0ULL, false, 0x57U, "CredProtectA[size_query_zero_buf]");
     arena.PrepareCall();

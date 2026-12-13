@@ -442,7 +442,7 @@ TEST(Func_Cap2_Wave3, Ole32ProxyForwardersStublessAndUserMarshalRoundTrips)
         else
         {
             auto fn = std::bit_cast<TStublessCallAlt>(*r);
-            EXPECT_EQ(fn(&target, static_cast<std::uintptr_t>(0x1234U)), static_cast<std::int32_t>(0x800706C2U));
+            EXPECT_EQ(fn(&target, static_cast<std::uintptr_t>(0x0FADE004U)), static_cast<std::int32_t>(0x800706C2U));
         }
 #else
         static_cast<void>(target);

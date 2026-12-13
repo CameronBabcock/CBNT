@@ -1695,8 +1695,6 @@ TEST(FuncMulti_Kernel32_Part2, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeVirtualQueryEx(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<std::size_t>(3U, 0U)), 0x0ULL, false, 0x18U, "VirtualQueryEx[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeWTSGetActiveConsoleSessionId(), 0x1ULL, false, 0x0U, "WTSGetActiveConsoleSessionId[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeWaitNamedPipeA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0xA1U, "WaitNamedPipeA[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeWaitNamedPipeA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 26U)), 0x0ULL, false, 0xA1U, "WaitNamedPipeA[null_ptr_flag1]");

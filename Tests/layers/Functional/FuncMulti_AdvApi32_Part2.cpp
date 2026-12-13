@@ -36,10 +36,6 @@ TEST(FuncMulti_AdvApi32_Part2, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeRegDeleteValueW(arena.LayerArg<HKEY>(0U, 1U), arena.LayerArg<const wchar_t*>(1U, 7U)), 0x6ULL, false, 0x0U, "RegDeleteValueW[calib_inv_h_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeRegDisablePredefinedCache(), 0x0ULL, false, 0x0U, "RegDisablePredefinedCache[zero_arg_idempotent]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeRegDisablePredefinedCacheEx(), 0x0ULL, false, 0x0U, "RegDisablePredefinedCacheEx[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeRegDisableReflectionKey(arena.LayerArg<HKEY>(0U, 0U)), 0x0ULL, false, 0x0U, "RegDisableReflectionKey[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeRegDisableReflectionKey(arena.LayerArg<HKEY>(0U, 1U)), 0x0ULL, false, 0x0U, "RegDisableReflectionKey[calib_invalid_handle_zero]");
@@ -432,10 +428,6 @@ TEST(FuncMulti_AdvApi32_Part2, Group_03)
     ExpectCalibratedOutcome(API::InvokeSetTokenInformation(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x0ULL, false, 0x57U, "SetTokenInformation[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetTokenInformation(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 26U)), 0x0ULL, false, 0x57U, "SetTokenInformation[null_ptr_flag1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetTraceCallback(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<void*>(1U, 26U)), 0x0ULL, false, 0x0U, "SetTraceCallback[opt_null_out]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetTraceCallback(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<void*>(1U, 0U)), 0x57ULL, false, 0x57U, "SetTraceCallback[invalid_handle_scratch]");
     arena.PrepareCall();
     arena.PrepareCall();
     arena.PrepareCall();

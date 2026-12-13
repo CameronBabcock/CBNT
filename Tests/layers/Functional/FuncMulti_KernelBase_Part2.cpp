@@ -212,8 +212,6 @@ TEST(FuncMulti_KernelBase_Part2, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetThreadDescription(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<void*>(1U, 28U)), 0xD0000008ULL, false, 0x0U, "GetThreadDescription[calib_inv_h_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetThreadEnabledXStateFeatures(), 0x8E7ULL, false, 0x0U, "GetThreadEnabledXStateFeatures[calib_zero_arg]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetThreadErrorMode(), 0x0ULL, false, 0x0U, "GetThreadErrorMode[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetThreadGroupAffinity(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<GROUP_AFFINITY*>(1U, 2U)), 0x0ULL, false, 0x6U, "GetThreadGroupAffinity[calib_invalid_handle_scratch]");

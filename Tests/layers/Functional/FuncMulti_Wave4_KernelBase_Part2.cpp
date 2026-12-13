@@ -133,12 +133,12 @@ struct LocalCfgCallTargetInfo
 
 [[nodiscard]] HANDLE BadHandle() noexcept
 {
-    return std::bit_cast<HANDLE>(static_cast<std::uintptr_t>(0x1234U));
+    return std::bit_cast<HANDLE>(static_cast<std::uintptr_t>(0x0FADE004U));
 }
 
 [[nodiscard]] HKEY BadHkey() noexcept
 {
-    return std::bit_cast<HKEY>(static_cast<std::uintptr_t>(0x1234U));
+    return std::bit_cast<HKEY>(static_cast<std::uintptr_t>(0x0FADE004U));
 }
 
 [[nodiscard]] std::string WideToAnsi(const std::wstring& wide)

@@ -510,11 +510,28 @@ TEST(Func_CapDbgHelp, RangeMapStringMatchDiaStringAndOptions)
     {
         tmpHomeA[i] = static_cast<char>(tmpHomeW[i]);
     }
-    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymSetHomeDirectory(nullptr, tmpHomeA.c_str()), "InvokeSymSetHomeDirectory");
-    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymSetHomeDirectoryW(nullptr, tmpHomeW.c_str()), "InvokeSymSetHomeDirectoryW");
-    if (homeW[0] != L'\0')
     {
-        CbNt::Testing::ExpectPtrNull(DBG::InvokeSymSetHomeDirectoryW(nullptr, homeW.data()), "InvokeSymSetHomeDirectoryW");
+        const auto rShA = DBG::InvokeSymSetHomeDirectory(nullptr, tmpHomeA.c_str());
+        ASSERT_TRUE(rShA.has_value());
+        if (*rShA != nullptr)
+        {
+            EXPECT_GT(std::strlen(static_cast<const char*>(*rShA)), 0U);
+        }
+        const auto rShW = DBG::InvokeSymSetHomeDirectoryW(nullptr, tmpHomeW.c_str());
+        ASSERT_TRUE(rShW.has_value());
+        if (*rShW != nullptr)
+        {
+            EXPECT_GT(std::wcslen(static_cast<const wchar_t*>(*rShW)), 0U);
+        }
+        if (homeW[0] != L'\0')
+        {
+            const auto rRestW = DBG::InvokeSymSetHomeDirectoryW(nullptr, homeW.data());
+            ASSERT_TRUE(rRestW.has_value());
+            if (*rRestW != nullptr)
+            {
+                EXPECT_GT(std::wcslen(static_cast<const wchar_t*>(*rRestW)), 0U);
+            }
+        }
     }
 
     // SymGetParentWindow / SymSetParentWindow with HWND_MESSAGE
@@ -773,8 +790,17 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
     CbNt::Testing::ExpectValNe(DBG::InvokeSymFunctionTableAccess64(hProc, sf.addrPC.offset), 0ULL, "InvokeSymFunctionTableAccess64");
     CbNt::Testing::ExpectValNe(DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, sf.addrPC.offset, nullptr, std::bit_cast<void*>(&DummyGetModBase64)), 0ULL, "InvokeSymFunctionTableAccess64AccessRoutines");
 #else
-    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymFunctionTableAccess64(hProc, sf.addrPC.offset), "InvokeSymFunctionTableAccess64[x86_no_pdata]");
-    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, sf.addrPC.offset, nullptr, std::bit_cast<void*>(&DummyGetModBase64)), "InvokeSymFunctionTableAccess64AccessRoutines[x86_no_pdata]");
+    // On x86, SymFunctionTableAccess64 returns PFPO_DATA when adjacent PDB/FPO data is loaded (e.g. CI),
+    // or nullptr when no FPO entry covers the PC. Verify live PC consistency + unmapped-address null boundary.
+    {
+        const auto rFtaPc = DBG::InvokeSymFunctionTableAccess64(hProc, sf.addrPC.offset);
+        const auto rFtaArPc = DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, sf.addrPC.offset, nullptr, std::bit_cast<void*>(&DummyGetModBase64));
+        ASSERT_TRUE(rFtaPc.has_value());
+        ASSERT_TRUE(rFtaArPc.has_value());
+        EXPECT_EQ(*rFtaPc, *rFtaArPc);
+        CbNt::Testing::ExpectPtrNull(DBG::InvokeSymFunctionTableAccess64(hProc, 0x1000ULL), "InvokeSymFunctionTableAccess64[x86_unmapped]");
+        CbNt::Testing::ExpectPtrNull(DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, 0x1000ULL, nullptr, std::bit_cast<void*>(&DummyGetModBase64)), "InvokeSymFunctionTableAccess64AccessRoutines[x86_unmapped]");
+    }
 #endif
     std::uint32_t unwindSz = 0U;
     CbNt::Testing::ExpectBoolFlag(DBG::InvokeSymGetUnwindInfo(hProc, sf.addrPC.offset, nullptr, &unwindSz), "InvokeSymGetUnwindInfo");

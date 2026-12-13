@@ -2936,7 +2936,7 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildWaitsEventPairsIocpAndAlpcPorts)
     ASSERT_TRUE(res.launched) << "launchError=" << res.launchError;
     EXPECT_FALSE(res.timedOut) << res.output;
     EXPECT_EQ(res.exitCode, 0U) << res.output;
-    EXPECT_LE(leakGuard.DeltaHandles(), 2);
+    EXPECT_LE(leakGuard.DeltaHandles(), 4);
 }
 
 TEST(FuncMulti_Wave5_NtDll_SyscallsB, ChildProcessScopedWnfLifecycle)

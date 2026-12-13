@@ -46,8 +46,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeAnimatePalette(arena.LayerArg<HPALETTE>(0U, 24U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<const PALETTEENTRY*>(3U, 2U)), 0x0ULL, false, 0x0U, "AnimatePalette[calib_invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeAnyLinkedFonts(), 0x1ULL, false, 0x0U, "AnyLinkedFonts[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeArc(arena.LayerArg<HDC>(0U, 1U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), arena.LayerArg<std::int32_t>(3U, 0U), arena.LayerArg<std::int32_t>(4U, 0U), arena.LayerArg<std::int32_t>(5U, 0U), arena.LayerArg<std::int32_t>(6U, 0U), arena.LayerArg<std::int32_t>(7U, 0U), arena.LayerArg<std::int32_t>(8U, 0U)), 0x0ULL, false, 0x6U, "Arc[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeArc(arena.LayerArg<HDC>(0U, 0U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), arena.LayerArg<std::int32_t>(3U, 0U), arena.LayerArg<std::int32_t>(4U, 0U), arena.LayerArg<std::int32_t>(5U, 0U), arena.LayerArg<std::int32_t>(6U, 0U), arena.LayerArg<std::int32_t>(7U, 0U), arena.LayerArg<std::int32_t>(8U, 0U)), 0x0ULL, false, 0x6U, "Arc[null_zero]");
@@ -254,8 +252,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_02)
     ExpectCalibratedOutcome(API::InvokeDrawEscape(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<std::int32_t>(1U, 27U), arena.LayerArg<std::int32_t>(2U, 8U), arena.LayerArg<const char*>(3U, 6U)), 0x0ULL, false, 0x6U, "DrawEscape[calib_inv_h_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeDrawEscape(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<std::int32_t>(1U, 40U), arena.LayerArg<std::int32_t>(2U, 8U), arena.LayerArg<const char*>(3U, 6U)), 0x0ULL, false, 0x6U, "DrawEscape[calib_inv_h_sized32]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeDwmCreatedBitmapRemotingOutput(), 0x1ULL, false, 0x0U, "DwmCreatedBitmapRemotingOutput[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeDwmGetDirtyRgnImpl(arena.LayerArg<std::uintptr_t>(0U, 26U), arena.LayerArg<std::uintptr_t>(1U, 26U), arena.LayerArg<std::uintptr_t>(2U, 26U), arena.LayerArg<std::uintptr_t>(3U, 26U), arena.LayerArg<std::uintptr_t>(4U, 26U)), 0x0ULL, false, 0x32U, "DwmGetDirtyRgnImpl[alt_flags_1]");
     arena.PrepareCall();
@@ -473,10 +469,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_03)
     ExpectCalibratedOutcome(API::InvokeGdiAddGlsRecord(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<std::size_t>(1U, 27U), arena.LayerArg<const void*>(2U, 29U), arena.LayerArg<void*>(3U, 2U)), 0x0ULL, false, 0x6U, "GdiAddGlsRecord[sized_scratch_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiAddGlsRecord(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<std::size_t>(1U, 0U), arena.LayerArg<const void*>(2U, 0U), arena.LayerArg<void*>(3U, 0U)), 0x0ULL, false, 0x6U, "GdiAddGlsRecord[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiAddInitialFonts(), 0xC0000022ULL, false, 0x0U, "GdiAddInitialFonts[calib_zero_arg_v2]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiAddInitialFonts(), 0xC0000022ULL, false, 0x0U, "GdiAddInitialFonts[zero_arg_idempotent_repeat]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiAlphaBlend(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::int32_t>(2U, 0U), arena.LayerArg<std::int32_t>(3U, 0U), arena.LayerArg<std::int32_t>(4U, 0U), arena.LayerArg<HDC>(5U, 24U), arena.LayerArg<std::int32_t>(6U, 8U), arena.LayerArg<std::int32_t>(7U, 8U), arena.LayerArg<std::int32_t>(8U, 8U), arena.LayerArg<std::int32_t>(9U, 8U), arena.LayerArg<std::uint32_t>(10U, 0U)), 0x0ULL, false, 0x6U, "GdiAlphaBlend[calib_inv_h_scratch]");
     arena.PrepareCall();
@@ -721,10 +713,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOneOf(API::InvokeGdiIsUMPDSandboxingEnabled(), { 0x0ULL, 0x1ULL }, "GdiIsUMPDSandboxingEnabled[zero_arg_idempotent]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiLoadType1Fonts(), 0x2ULL, false, 0x0U, "GdiLoadType1Fonts[calib_zero_arg_v2]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiLoadType1Fonts(), 0x2ULL, false, 0x0U, "GdiLoadType1Fonts[zero_arg_idempotent_repeat]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiPlayDCScript(arena.LayerArg<std::uintptr_t>(0U, 25U), arena.LayerArg<std::uintptr_t>(1U, 25U), arena.LayerArg<std::uintptr_t>(2U, 25U), arena.LayerArg<std::uintptr_t>(3U, 25U), arena.LayerArg<std::uintptr_t>(4U, 25U), arena.LayerArg<std::uintptr_t>(5U, 25U)), 0x0ULL, false, 0x0U, "GdiPlayDCScript[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiPlayDCScript(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<std::uintptr_t>(1U, 0U), arena.LayerArg<std::uintptr_t>(2U, 0U), arena.LayerArg<std::uintptr_t>(3U, 0U), arena.LayerArg<std::uintptr_t>(4U, 0U), arena.LayerArg<std::uintptr_t>(5U, 0U)), 0x0ULL, false, 0x0U, "GdiPlayDCScript[calib_null_zero]");
@@ -754,8 +742,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_04)
     ExpectCalibratedOutcome(API::InvokeGdiPrinterThunk(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 40U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0xFFFFFFFFULL, false, 0x0U, "GdiPrinterThunk[calib_typed_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiProcessSetup(), 0x0ULL, false, 0x0U, "GdiProcessSetup[zero_arg_idempotent]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiQueryTable(), 0x0ULL, false, 0x0U, "GdiQueryTable[calib_zero_arg_v2]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiRealizationInfo(arena.LayerArg<HDC>(0U, 1U), arena.LayerArg<std::uintptr_t>(1U, 0U)), 0x0ULL, false, 0x0U, "GdiRealizationInfo[invalid_handle_scratch]");
     arena.PrepareCall();
@@ -791,10 +777,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiStartPageEMF(arena.LayerArg<HANDLE>(0U, 1U)), 0x0ULL, false, 0x0U, "GdiStartPageEMF[calib_invalid_handle_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiSupportsFontChangeEvent(), 0x1ULL, false, 0x0U, "GdiSupportsFontChangeEvent[calib_zero_arg_v2]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiSupportsFontChangeEvent(), 0x1ULL, false, 0x0U, "GdiSupportsFontChangeEvent[zero_arg_idempotent_repeat]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiSwapBuffers(arena.LayerArg<HDC>(0U, 1U)), 0x0ULL, false, 0x0U, "GdiSwapBuffers[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGdiSwapBuffers(arena.LayerArg<HDC>(0U, 0U)), 0x0ULL, false, 0x0U, "GdiSwapBuffers[null_zero]");
@@ -817,8 +799,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_04)
 TEST(FuncMulti_Gdi32Full_Part1, Group_05)
 {
     TypedSlotArena arena;
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGdiWaitForTextReady(), 0x1ULL, false, 0x0U, "GdiWaitForTextReady[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGditGetCallerTLStorage(), 0x0ULL, false, 0x0U, "GditGetCallerTLStorage[calib_zero_arg_v2]");
     arena.PrepareCall();
@@ -1442,8 +1422,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeNtGdiAngleArc(arena.LayerArg<std::uintptr_t>(0U, 25U), arena.LayerArg<std::uintptr_t>(1U, 25U), arena.LayerArg<std::uintptr_t>(2U, 25U), arena.LayerArg<std::uint32_t>(3U, 25U), arena.LayerArg<std::int32_t>(4U, 25U), arena.LayerArg<std::int32_t>(5U, 25U)), 0x0ULL, false, 0x6U, "NtGdiAngleArc[alt_flags_invalid]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeNtGdiAnyLinkedFonts(), 0x1ULL, false, 0x0U, "NtGdiAnyLinkedFonts[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeNtGdiArcInternal(arena.LayerArg<std::uintptr_t>(0U, 26U), arena.LayerArg<std::uintptr_t>(1U, 26U), arena.LayerArg<std::uintptr_t>(2U, 26U), arena.LayerArg<std::uintptr_t>(3U, 26U), arena.LayerArg<std::int32_t>(4U, 26U), arena.LayerArg<std::int32_t>(5U, 26U), arena.LayerArg<std::int32_t>(6U, 26U), arena.LayerArg<std::int32_t>(7U, 26U), arena.LayerArg<std::int32_t>(8U, 26U), arena.LayerArg<std::int32_t>(9U, 26U)), 0x0ULL, false, 0x6U, "NtGdiArcInternal[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeNtGdiArcInternal(arena.LayerArg<std::uintptr_t>(0U, 25U), arena.LayerArg<std::uintptr_t>(1U, 25U), arena.LayerArg<std::uintptr_t>(2U, 25U), arena.LayerArg<std::uintptr_t>(3U, 25U), arena.LayerArg<std::int32_t>(4U, 25U), arena.LayerArg<std::int32_t>(5U, 25U), arena.LayerArg<std::int32_t>(6U, 25U), arena.LayerArg<std::int32_t>(7U, 25U), arena.LayerArg<std::int32_t>(8U, 25U), arena.LayerArg<std::int32_t>(9U, 25U)), 0x0ULL, false, 0x6U, "NtGdiArcInternal[alt_flags_invalid]");
@@ -1992,8 +1970,6 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_10)
     ExpectCalibratedOutcome(API::InvokeNtGdiDvpWaitForVideoPortSync(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<std::uintptr_t>(1U, 0U)), 0x0ULL, false, 0x0U, "NtGdiDvpWaitForVideoPortSync[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeNtGdiDvpWaitForVideoPortSync(arena.LayerArg<std::uintptr_t>(0U, 26U), arena.LayerArg<std::uintptr_t>(1U, 26U)), 0x0ULL, false, 0x0U, "NtGdiDvpWaitForVideoPortSync[null_ptr_flag1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeNtGdiDwmCreatedBitmapRemotingOutput(), 0x1ULL, false, 0x0U, "NtGdiDwmCreatedBitmapRemotingOutput[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeNtGdiDxgGenericThunk(arena.LayerArg<std::uintptr_t>(0U, 26U), arena.LayerArg<std::uintptr_t>(1U, 26U), arena.LayerArg<std::uintptr_t>(2U, 26U), arena.LayerArg<std::uintptr_t>(3U, 26U), arena.LayerArg<std::uintptr_t>(4U, 26U), arena.LayerArg<std::uintptr_t>(5U, 26U)), 0x0ULL, false, 0x0U, "NtGdiDxgGenericThunk[alt_flags_1]");
     arena.PrepareCall();

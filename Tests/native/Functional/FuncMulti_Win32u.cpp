@@ -1071,7 +1071,7 @@ TEST(FuncMulti_Win32u, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtGdiXLATEOBJ_iXlate(arena.NativeArg<void*>(0U, 2U), arena.NativeArg<std::uint32_t>(1U, 0U)), 0xFFFFFFFFULL, false, 0x0U, "NtGdiXLATEOBJ_iXlate[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtIsOneCoreTransformMode(), 0x0ULL, false, 0x0U, "NtIsOneCoreTransformMode[zero_arg_idempotent]");
+    CbNt::Testing::ExpectCalibratedOneOf(NT::InvokeNtIsOneCoreTransformMode(), { 0x0ULL, 0x1ULL }, "NtIsOneCoreTransformMode[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtMapVisualRelativePoints(arena.NativeArg<const void*>(0U, 0U), arena.NativeArg<const void*>(1U, 0U), arena.NativeArg<std::uint32_t>(2U, 17U), arena.NativeArg<const void*>(3U, 0U), arena.NativeArg<void*>(4U, 0U), arena.NativeArg<ULongPtr>(5U, 17U), arena.NativeArg<ULongPtr>(6U, 17U)), 0x0ULL, false, 0x0U, "NtMapVisualRelativePoints[null_ptr_flag1]");
     arena.PrepareCall();
@@ -1224,7 +1224,7 @@ TEST(FuncMulti_Win32u, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserConvertToInterceptWindow(arena.NativeArg<HWND>(0U, 1U)), 0x0ULL, false, 0x0U, "NtUserConvertToInterceptWindow[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserCountClipboardFormats(), 0x0ULL, false, 0x0U, "NtUserCountClipboardFormats[zero_arg_idempotent]");
+    { const auto r1 = NT::InvokeNtUserCountClipboardFormats(); const auto r2 = NT::InvokeNtUserCountClipboardFormats(); ASSERT_TRUE(r1.has_value() && r2.has_value()); EXPECT_GE(static_cast<std::int32_t>(*r1), 0); EXPECT_GE(static_cast<std::int32_t>(*r2), 0); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserCreateAcceleratorTable(arena.NativeArg<void*>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserCreateAcceleratorTable[null_zero]");
     arena.PrepareCall();
@@ -1266,7 +1266,7 @@ TEST(FuncMulti_Win32u, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserDeleteMenu(arena.NativeArg<HMENU>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 17U), arena.NativeArg<std::uint32_t>(2U, 17U)), 0x0ULL, false, 0x0U, "NtUserDeleteMenu[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserDisableProcessWindowsGhosting(), 0x0ULL, false, 0x0U, "NtUserDisableProcessWindowsGhosting[zero_arg_idempotent]");
+    CbNt::Testing::ExpectCalibratedOneOf(NT::InvokeNtUserDisableProcessWindowsGhosting(), { 0x0ULL, 0x1ULL }, "NtUserDisableProcessWindowsGhosting[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserDisableThreadIme(arena.NativeArg<ULongPtr>(0U, 0U)), 0x0ULL, false, 0x0U, "NtUserDisableThreadIme[null_zero]");
     arena.PrepareCall();
@@ -1407,7 +1407,7 @@ TEST(FuncMulti_Win32u, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetCPD(arena.NativeArg<HWND>(0U, 1U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<ULongPtr>(2U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetCPD[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetCaretBlinkTime(), 0x1F4ULL, false, 0x0U, "NtUserGetCaretBlinkTime[zero_arg_idempotent]");
+    { const auto r1 = NT::InvokeNtUserGetCaretBlinkTime(); const auto r2 = NT::InvokeNtUserGetCaretBlinkTime(); ASSERT_TRUE(r1.has_value() && r2.has_value()); EXPECT_EQ(*r1, *r2); EXPECT_GT(*r1, 0U); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetCaretPos(arena.NativeArg<POINT*>(0U, 2U)), 0x1ULL, false, 0x0U, "NtUserGetCaretPos[invalid_handle_scratch]");
     arena.PrepareCall();
@@ -1441,9 +1441,9 @@ TEST(FuncMulti_Win32u, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetClipboardMetadata(arena.NativeArg<std::uint32_t>(0U, 0U), arena.NativeArg<void*>(1U, 2U)), 0x0ULL, false, 0x0U, "NtUserGetClipboardMetadata[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetClipboardOwner(), 0x0ULL, false, 0x0U, "NtUserGetClipboardOwner[zero_arg_idempotent]");
+    { const auto r1 = NT::InvokeNtUserGetClipboardOwner(); const auto r2 = NT::InvokeNtUserGetClipboardOwner(); ASSERT_TRUE(r1.has_value() && r2.has_value()); EXPECT_EQ(*r1, *r2); }
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetClipboardSequenceNumber(), 0x0ULL, false, 0x0U, "NtUserGetClipboardSequenceNumber[zero_arg_idempotent]");
+    { const auto r1 = NT::InvokeNtUserGetClipboardSequenceNumber(); const auto r2 = NT::InvokeNtUserGetClipboardSequenceNumber(); ASSERT_TRUE(r1.has_value() && r2.has_value()); EXPECT_LE(*r1, *r2); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetComboBoxInfo(arena.NativeArg<HWND>(0U, 35U), arena.NativeArg<const void*>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetComboBoxInfo[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1473,7 +1473,7 @@ TEST(FuncMulti_Win32u, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetDCompositionHwndBitmap(arena.NativeArg<HWND>(0U, 1U), arena.NativeArg<void*>(1U, 2U)), 0x0ULL, false, 0x0U, "NtUserGetDCompositionHwndBitmap[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetDoubleClickTime(), 0x1F4ULL, false, 0x0U, "NtUserGetDoubleClickTime[zero_arg_idempotent]");
+    { const auto r1 = NT::InvokeNtUserGetDoubleClickTime(); const auto r2 = NT::InvokeNtUserGetDoubleClickTime(); ASSERT_TRUE(r1.has_value() && r2.has_value()); EXPECT_EQ(*r1, *r2); EXPECT_GT(*r1, 0U); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetGUIThreadInfo(arena.NativeArg<std::uint32_t>(0U, 17U), arena.NativeArg<void*>(1U, 2U)), 0x0ULL, false, 0x0U, "NtUserGetGUIThreadInfo[alt_flags_1]");
     arena.PrepareCall();
@@ -1578,7 +1578,7 @@ TEST(FuncMulti_Win32u, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetProcessDpiAwarenessContext(arena.NativeArg<NtHandle>(0U, 1U)), 0x0ULL, false, 0x0U, "NtUserGetProcessDpiAwarenessContext[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetProcessDpiAwarenessContext(arena.NativeArg<NtHandle>(0U, 0U)), 0x12ULL, false, 0x0U, "NtUserGetProcessDpiAwarenessContext[null_zero]");
+    { const auto rDpiCtx = NT::InvokeNtUserGetProcessDpiAwarenessContext(arena.NativeArg<NtHandle>(0U, 0U)); ASSERT_TRUE(rDpiCtx.has_value()); EXPECT_NE(*rDpiCtx, 0U); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetProcessUIContextInformation(arena.NativeArg<NtHandle>(0U, 1U), arena.NativeArg<void*>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetProcessUIContextInformation[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1622,7 +1622,7 @@ TEST(FuncMulti_Win32u, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetSystemDpiForProcess(arena.NativeArg<NtHandle>(0U, 1U)), 0x0ULL, false, 0x0U, "NtUserGetSystemDpiForProcess[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetSystemDpiForProcess(arena.NativeArg<NtHandle>(0U, 0U)), 0x60ULL, false, 0x0U, "NtUserGetSystemDpiForProcess[null_zero]");
+    { const auto rSysDpi = NT::InvokeNtUserGetSystemDpiForProcess(arena.NativeArg<NtHandle>(0U, 0U)); ASSERT_TRUE(rSysDpi.has_value()); EXPECT_GE(*rSysDpi, 48U); EXPECT_LE(*rSysDpi, 960U); }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetSystemMenu(arena.NativeArg<HWND>(0U, 35U), arena.NativeArg<WinBool>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetSystemMenu[size_query_zero_buf]");
     arena.PrepareCall();

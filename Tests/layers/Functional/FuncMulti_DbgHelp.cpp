@@ -92,8 +92,6 @@ TEST(FuncMulti_DbgHelp, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeFindFileInSearchPath(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<const char*>(1U, 4U), arena.LayerArg<const char*>(2U, 4U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<std::uint32_t>(5U, 0U), arena.LayerArg<char*>(6U, 2U)), 0x0ULL, false, 0x57U, "FindFileInSearchPath[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetSymLoadError(), 0x0ULL, false, 0x0U, "GetSymLoadError[calib_zero_arg]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetTimestampForLoadedLibrary(arena.LayerArg<HMODULE>(0U, 51U)), 0x0ULL, false, 0x490U, "GetTimestampForLoadedLibrary[size_query_zero_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetTimestampForLoadedLibrary(arena.LayerArg<HMODULE>(0U, 1U)), 0x0ULL, false, 0x1E7U, "GetTimestampForLoadedLibrary[calib_invalid_handle_zero]");
@@ -585,8 +583,6 @@ TEST(FuncMulti_DbgHelp, Group_03)
     ExpectCalibratedOutcome(API::InvokeSymGetOmaps(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint64_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint64_t*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<std::uint64_t*>(5U, 0U)), 0x0ULL, false, 0x57U, "SymGetOmaps[size_query_zero_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSymGetOmaps(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint64_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<std::uint64_t*>(3U, 2U), arena.LayerArg<void*>(4U, 2U), arena.LayerArg<std::uint64_t*>(5U, 2U)), 0x0ULL, false, 0x6U, "SymGetOmaps[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSymGetOptions(), 0x2ULL, false, 0x0U, "SymGetOptions[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSymGetScope(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint64_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<void*>(3U, 0U)), 0x0ULL, false, 0x6U, "SymGetScope[size_query_zero_buf]");
     arena.PrepareCall();

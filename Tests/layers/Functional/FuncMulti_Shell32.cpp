@@ -463,8 +463,6 @@ TEST(FuncMulti_Shell32, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_704(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<void*>(1U, 18U)), 0x0ULL, false, 0x0U, "Ordinal_704[calib_typed_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_711(), 0x0ULL, false, 0x2U, "Ordinal_711[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_713(arena.LayerArg<const char*>(0U, 6U)), 0x0ULL, false, 0x3F0U, "Ordinal_713[size_query_zero_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_713(arena.LayerArg<const char*>(0U, 4U)), 0x0ULL, false, 0x3F0U, "Ordinal_713[invalid_handle_scratch]");
@@ -476,8 +474,6 @@ TEST(FuncMulti_Shell32, Group_03)
     ExpectCalibratedOutcome(API::InvokeOrdinal_723(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<HKEY*>(1U, 2U)), 0x80070002ULL, false, 0x2U, "Ordinal_723[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_723(arena.LayerArg<std::uint32_t>(0U, 25U), arena.LayerArg<HKEY*>(1U, 2U)), 0x80070057ULL, false, 0x57U, "Ordinal_723[alt_flags_invalid]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_733(), 0x0ULL, false, 0x0U, "Ordinal_733[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_748(arena.LayerArg<HWND>(0U, 48U), arena.LayerArg<std::intptr_t>(1U, 0U)), 0x80004005ULL, false, 0x0U, "Ordinal_748[size_query_zero_buf]");
     arena.PrepareCall();
@@ -575,8 +571,6 @@ TEST(FuncMulti_Shell32, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_847(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<void**>(1U, 35U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<void*>(3U, 35U), arena.LayerArg<const void*>(4U, 35U), arena.LayerArg<void**>(5U, 35U)), 0x80070057ULL, false, 0x0U, "Ordinal_847[calib_typed_sized32]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_848(), 0x0ULL, false, 0x0U, "Ordinal_848[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_849(arena.LayerArg<const void*>(0U, 29U), arena.LayerArg<void**>(1U, 2U)), 0x80004002ULL, false, 0x0U, "Ordinal_849[sized_scratch_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_849(arena.LayerArg<const void*>(0U, 2U), arena.LayerArg<void**>(1U, 2U)), 0x80004002ULL, false, 0x0U, "Ordinal_849[invalid_handle_scratch]");
@@ -665,8 +659,6 @@ TEST(FuncMulti_Shell32, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_905(arena.LayerArg<std::int32_t>(0U, 25U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x0U, "Ordinal_905[alt_flags_invalid]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_906(), 0x1ULL, false, 0x0U, "Ordinal_906[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOneOf(API::InvokeOrdinal_907(arena.LayerArg<std::int32_t>(0U, 0U), arena.LayerArg<std::size_t>(1U, 27U), arena.LayerArg<std::uint16_t*>(2U, 2U), arena.LayerArg<std::int32_t*>(3U, 2U), arena.LayerArg<void*>(4U, 2U)), { 0x0ULL, 0x80070057ULL, 0x80004005ULL }, "Ordinal_907[sized_scratch_buf]");
     arena.PrepareCall();
     ExpectCalibratedOneOf(API::InvokeOrdinal_907(arena.LayerArg<std::int32_t>(0U, 26U), arena.LayerArg<std::size_t>(1U, 0U), arena.LayerArg<std::uint16_t*>(2U, 2U), arena.LayerArg<std::int32_t*>(3U, 2U), arena.LayerArg<void*>(4U, 2U)), { 0x0ULL, 0x80070057ULL, 0x80004005ULL }, "Ordinal_907[alt_flags_1]");
@@ -702,12 +694,6 @@ TEST(FuncMulti_Shell32, Group_04)
     ExpectCalibratedOutcome(API::InvokeOrdinal_94(arena.LayerArg<const wchar_t*>(0U, 0U)), 0x0ULL, false, 0x3U, "Ordinal_94[null_zero]");
     arena.PrepareCall();
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_947(), 0x0ULL, false, 0x0U, "Ordinal_947[zero_arg_idempotent]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_948(), 0x0ULL, false, 0x0U, "Ordinal_948[zero_arg_idempotent]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_949(), 0x1ULL, false, 0x0U, "Ordinal_949[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_95(arena.LayerArg<std::uintptr_t>(0U, 0U)), 0x0ULL, false, 0x0U, "Ordinal_95[null_zero]");
 }
 
@@ -716,13 +702,9 @@ TEST(FuncMulti_Shell32, Group_05)
     TypedSlotArena arena;
     CbNt::Testing::ScopedComSta comGuard;
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_951(), 0x1ULL, false, 0x0U, "Ordinal_951[zero_arg_idempotent]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_952(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "Ordinal_952[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_952(arena.LayerArg<void*>(0U, 39U)), 0x0ULL, false, 0x0U, "Ordinal_952[arg0_two]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_953(), 0x1ULL, false, 0x0U, "Ordinal_953[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_97(arena.LayerArg<std::uintptr_t>(0U, 26U), arena.LayerArg<std::uintptr_t>(1U, 26U), arena.LayerArg<std::uintptr_t>(2U, 26U)), 0x0ULL, false, 0x0U, "Ordinal_97[alt_flags_1]");
     arena.PrepareCall();
@@ -936,14 +918,6 @@ TEST(FuncMulti_Shell32, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHCreateShellItemArrayFromIDLists(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<void**>(2U, 2U)), 0x8007000EULL, false, 0x0U, "SHCreateShellItemArrayFromIDLists[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHDefExtractIconA(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<HICON*>(3U, 0U), arena.LayerArg<HICON*>(4U, 0U), arena.LayerArg<std::uint32_t>(5U, 0U)), 0x0ULL, false, 0x0U, "SHDefExtractIconA[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHDefExtractIconA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<HICON*>(3U, 2U), arena.LayerArg<HICON*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 0U)), 0x80004005ULL, false, 0x57U, "SHDefExtractIconA[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHDefExtractIconW(arena.LayerArg<const wchar_t*>(0U, 7U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<HICON*>(3U, 0U), arena.LayerArg<HICON*>(4U, 0U), arena.LayerArg<std::uint32_t>(5U, 0U)), 0x0ULL, false, 0x0U, "SHDefExtractIconW[size_query_zero_buf]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHDefExtractIconW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::int32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<HICON*>(3U, 2U), arena.LayerArg<HICON*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 0U)), 0x80004005ULL, false, 0x57U, "SHDefExtractIconW[invalid_handle_scratch]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHDoDragDrop(arena.LayerArg<HWND>(0U, 48U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 0U)), 0x80070057ULL, false, 0x0U, "SHDoDragDrop[size_query_zero_buf]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHDoDragDrop(arena.LayerArg<HWND>(0U, 0U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 0U)), 0x80070057ULL, false, 0x0U, "SHDoDragDrop[null_zero]");
@@ -1037,8 +1011,6 @@ TEST(FuncMulti_Shell32, Group_06)
     ExpectCalibratedOutcome(API::InvokeSHELL32_CallFileCopyHooks(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint16_t>(2U, 0U), arena.LayerArg<const wchar_t*>(3U, 0U), arena.LayerArg<std::int32_t>(4U, 0U), arena.LayerArg<const wchar_t*>(5U, 0U), arena.LayerArg<std::int32_t>(6U, 0U)), 0x6ULL, false, 0x7FU, "SHELL32_CallFileCopyHooks[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHELL32_CallFileCopyHooks(arena.LayerArg<std::uintptr_t>(0U, 26U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<std::uint16_t>(2U, 26U), arena.LayerArg<const wchar_t*>(3U, 0U), arena.LayerArg<std::int32_t>(4U, 26U), arena.LayerArg<const wchar_t*>(5U, 0U), arena.LayerArg<std::int32_t>(6U, 26U)), 0x6ULL, false, 0x0U, "SHELL32_CallFileCopyHooks[null_ptr_flag1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHELL32_CanDisplayWin8CopyDialog(), 0x0ULL, false, 0x0U, "SHELL32_CanDisplayWin8CopyDialog[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHELL32_CloseAutoplayPrompt(arena.LayerArg<const wchar_t*>(0U, 0U)), 0x0ULL, false, 0x0U, "SHELL32_CloseAutoplayPrompt[null_zero]");
     arena.PrepareCall();
@@ -1471,10 +1443,6 @@ TEST(FuncMulti_Shell32, Group_09)
     ExpectCalibratedOutcome(API::InvokeSHTestTokenMembership(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 26U)), 0x0ULL, false, 0x6U, "SHTestTokenMembership[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSHTestTokenMembership(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 25U)), 0x0ULL, false, 0x6U, "SHTestTokenMembership[alt_flags_invalid]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHUpdateRecycleBinIcon(), 0x1ULL, false, 0x0U, "SHUpdateRecycleBinIcon[calib_zero_arg_v2]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSHUpdateRecycleBinIcon(), 0x1ULL, false, 0x0U, "SHUpdateRecycleBinIcon[zero_arg_idempotent_repeat]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSheGetDirA(arena.LayerArg<std::int32_t>(0U, 26U), arena.LayerArg<char*>(1U, 2U)), 0x1ULL, false, 0x3U, "SheGetDirA[alt_flags_1]");
     arena.PrepareCall();

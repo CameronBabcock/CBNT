@@ -279,7 +279,7 @@ int ChildWave3AdvApi32RaiiIsolated()
     ChildOutcomeTracker v;
 
     // 1. RegConnectRegistryA/W/ExA/ExW — local machine (nullptr) positive RAII + fast-fail bogus HKEY (0x1234 -> 6)
-    const HKEY kBadHkey = std::bit_cast<HKEY>(static_cast<std::uintptr_t>(0x1234U));
+    const HKEY kBadHkey = std::bit_cast<HKEY>(static_cast<std::uintptr_t>(0x0FADE004U));
     {
         HKEY hConn = nullptr;
         v.VerifyEq(ADV::InvokeRegConnectRegistryA(nullptr, HKEY_LOCAL_MACHINE, &hConn), 0ULL, "RegConnectRegistryA[local_hklm]");
