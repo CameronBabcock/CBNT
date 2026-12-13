@@ -6,13 +6,13 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 
 | Status | Verification Tier | Exports | Notes |
 | :---: | :--- | ---: | :--- |
-| `[x]` | **RAII Functional Round-Trip Verified (`Func_*`)** | **11,104** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, and all 176 retired stubs/tombstones |
-| `[x]` | **Child-Process Isolated (`--child-exec`)** | **1,741** | Isolated subprocess workers verifying exact exit code / signal / global state / failfast without polluting parent state |
-| `[x]` | **Enum Upper-Bound Drift Swept** | **69** *(69 enums)* | Live probes above cataloged `NtEnums.h` & Win32 SDK bounds emitting `enum_bound_alerts` |
-| `[x]` | **Live Multi-Mode Calibrated (`2-4` vectors)** | **4,399** | Cross-process 2-pass verified (`11,684` extra layer mode GTests + `7,304` native mode GTests) |
-| `[x]` | **Live Single-Mode Calibrated** | **1,173** | Deterministic return & `GetLastError()` / `NTSTATUS` contract verified live |
-| **`[x]`** | **Total Live-Invoked End-to-End Exports** | **`18,417`** (`97.74%`) | **`100.00%`** of all callable non-destructive Build-26100 exports across all 22 DLLs |
-| **`[~]`** | **Strict Per-Symbol Hard-Barrier Allowlist (PE + Dual-Arch ABI Verified)** | **`425`** (`2.26%`) | `264` dead `SHUNIMPL` forwarders + `51` Build-26340-only + `84` explicit destructive/non-C-ABI symbols (`<= 150` cap) |
+| `[x]` | **RAII & Multi-Mode Functional Verified (`Func_*` / `FuncMulti_*`)** | **15,355** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, all 175 Build-26100 retired stubs/tombstones, and >= 2 live calling modes for every parameterized export |
+| `[x]` | **Child-Process Isolated (`--child-exec`)** | **3,062** | Isolated subprocess workers verifying exact exit code / signal / global state / Low-IL privilege boundaries / failfast without polluting parent state |
+| `[x]` | **Enum Upper-Bound Drift Swept** | **62** *(69 enums)* | Live probes above cataloged `NtEnums.h` & Win32 SDK bounds emitting `enum_bound_alerts` |
+| `[x]` | **Tier-2-Only Multi-Mode Calibrated** | **0** | `0` remaining (100% promoted into `Func_*` / `FuncMulti_*` C++23 functional suites) |
+| `[x]` | **Tier-2-Only Single-Mode Calibrated** | **0** | `0` remaining (`0` single-mode parameterized exports across all 22 DLLs) |
+| **`[x]`** | **Total Live-Invoked End-to-End Exports** | **`18,417`** (`97.74%`) | **`100.00%`** of all callable non-destructive Build-26100 exports across all 22 DLLs (`0` Tier-2-only, `0` single-mode parameterized) |
+| **`[~]`** | **Strict Per-Symbol Hard-Barrier Allowlist (PE + Dual-Arch ABI Verified)** | **`425`** (`2.26%`) | `264` dead `SHUNIMPL` forwarders + `77` Build-26340-only + `84` explicit destructive/non-C-ABI symbols (`<= 84` allowlist / `<= 425` total cap) |
 | — | **Total Audited User-Mode Exports** | **`18,842 / 18,842`** (`100.00%`) | Zero auto-bucketing; zero unexplained omissions; zero fake passes |
 
 ## Strict Hard-Barrier Breakdown (`0` Auto-Bucketed, `0` Catch-All Skips)
@@ -27,28 +27,28 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 
 | DLL | Total | `[x]` RAII Functional | `[x]` Child-Iso | `[x]` Multi-Mode | `[x]` Single/Enum | `[x]` Total Live | `[~]` Strict Allowlist |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `ntdll.dll` | 2,523 | 1,342 | 99 | 772 | 263 | **2,476** | 47 |
-| `win32u.dll` | 1,555 | 546 | 7 | 869 | 102 | **1,524** | 31 |
-| `kernelbase.dll` | 2,037 | 862 | 377 | 630 | 161 | **2,030** | 7 |
-| `kernel32.dll` | 1,698 | 940 | 220 | 399 | 126 | **1,685** | 13 |
-| `user32.dll` | 1,211 | 588 | 42 | 511 | 53 | **1,194** | 17 |
-| `advapi32.dll` | 854 | 551 | 48 | 189 | 53 | **841** | 13 |
-| `sechost.dll` | 246 | 149 | 23 | 57 | 12 | **241** | 5 |
-| `bcrypt.dll` | 60 | 52 | 0 | 6 | 0 | **58** | 2 |
-| `crypt32.dll` | 307 | 244 | 1 | 51 | 11 | **307** | 0 |
-| `ole32.dll` | 557 | 355 | 55 | 46 | 101 | **557** | 0 |
-| `ucrtbase.dll` | 2,484 | 2,189 | 294 | 0 | 1 | **2,484** | 0 |
-| `ws2_32.dll` | 196 | 162 | 8 | 10 | 16 | **196** | 0 |
-| `rpcrt4.dll` | 557 | 438 | 63 | 30 | 23 | **554** | 3 |
-| `combase.dll` | 608 | 350 | 111 | 55 | 89 | **605** | 3 |
-| `ncrypt.dll` | 162 | 118 | 0 | 38 | 0 | **156** | 6 |
-| `dbghelp.dll` | 268 | 234 | 23 | 11 | 0 | **268** | 0 |
-| `gdi32full.dll` | 1,017 | 664 | 12 | 309 | 32 | **1,017** | 0 |
-| `cfgmgr32.dll` | 283 | 206 | 2 | 62 | 13 | **283** | 0 |
-| `dnsapi.dll` | 353 | 124 | 148 | 46 | 32 | **350** | 3 |
-| `winhttp.dll` | 92 | 72 | 2 | 10 | 7 | **91** | 1 |
-| `shlwapi.dll` | 931 | 552 | 47 | 187 | 21 | **807** | 124 |
-| `shell32.dll` | 843 | 366 | 159 | 111 | 57 | **693** | 150 |
+| `ntdll.dll` | 2,523 | 1,755 | 721 | 0 | 0 | **2,476** | 47 |
+| `win32u.dll` | 1,555 | 1,328 | 196 | 0 | 0 | **1,524** | 31 |
+| `kernelbase.dll` | 2,037 | 1,570 | 460 | 0 | 0 | **2,030** | 7 |
+| `kernel32.dll` | 1,698 | 1,346 | 339 | 0 | 0 | **1,685** | 13 |
+| `user32.dll` | 1,211 | 1,080 | 114 | 0 | 0 | **1,194** | 17 |
+| `advapi32.dll` | 854 | 769 | 72 | 0 | 0 | **841** | 13 |
+| `sechost.dll` | 246 | 217 | 24 | 0 | 0 | **241** | 5 |
+| `bcrypt.dll` | 60 | 58 | 0 | 0 | 0 | **58** | 2 |
+| `crypt32.dll` | 307 | 306 | 1 | 0 | 0 | **307** | 0 |
+| `ole32.dll` | 557 | 500 | 57 | 0 | 0 | **557** | 0 |
+| `ucrtbase.dll` | 2,484 | 2,063 | 421 | 0 | 0 | **2,484** | 0 |
+| `ws2_32.dll` | 196 | 171 | 25 | 0 | 0 | **196** | 0 |
+| `rpcrt4.dll` | 557 | 472 | 82 | 0 | 0 | **554** | 3 |
+| `combase.dll` | 608 | 489 | 116 | 0 | 0 | **605** | 3 |
+| `ncrypt.dll` | 162 | 156 | 0 | 0 | 0 | **156** | 6 |
+| `dbghelp.dll` | 268 | 245 | 23 | 0 | 0 | **268** | 0 |
+| `gdi32full.dll` | 1,017 | 992 | 25 | 0 | 0 | **1,017** | 0 |
+| `cfgmgr32.dll` | 283 | 277 | 6 | 0 | 0 | **283** | 0 |
+| `dnsapi.dll` | 353 | 186 | 164 | 0 | 0 | **350** | 3 |
+| `winhttp.dll` | 92 | 83 | 8 | 0 | 0 | **91** | 1 |
+| `shlwapi.dll` | 931 | 760 | 47 | 0 | 0 | **807** | 124 |
+| `shell32.dll` | 843 | 532 | 161 | 0 | 0 | **693** | 150 |
 
 ## Explicit Destructive / Non-C-ABI Per-Symbol Allowlist (84 / 150 Cap)
 

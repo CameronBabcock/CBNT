@@ -315,7 +315,7 @@ int main(int argc, char** argv)
         {
             std::setvbuf(stdout, nullptr, _IONBF, 0U);
             std::setvbuf(stderr, nullptr, _IONBF, 0U);
-            ::testing::GTEST_FLAG(filter) = "Func_*";
+            ::testing::GTEST_FLAG(filter) = "Func_*:FuncMulti_*";
         }
         else if (mode == "per-function")
         {

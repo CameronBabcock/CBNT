@@ -44,13 +44,7 @@ namespace CFG = CbNt::Layers::CfgMgr32;
 namespace OLE = CbNt::Layers::Ole32;
 namespace T = CbNt::Testing;
 
-struct LocalGuid
-{
-    std::uint32_t data1;
-    std::uint16_t data2;
-    std::uint16_t data3;
-    std::uint8_t data4[8];
-};
+using LocalGuid = GUID;
 
 struct LocalIUnknown
 {
@@ -555,9 +549,9 @@ TEST(Func_ShellDbgCfg, ShlwApiPathUrlStringStreamColorRegistryAndAssoc)
         void* s2 = SHLW::InvokeSHCreateMemStream(nullptr, 0U).value();
         ASSERT_NE(s1, nullptr);
         ASSERT_NE(s2, nullptr);
-        std::uint64_t stSize = 0U;
+        ULARGE_INTEGER stSize{};
         EXPECT_EQ(SHLW::InvokeIStream_Size(s1, &stSize).value(), S_OK);
-        EXPECT_EQ(stSize, 8U);
+        EXPECT_EQ(stSize.QuadPart, 8ULL);
         EXPECT_EQ(SHLW::InvokeIStream_Copy(s1, s2, 8U).value(), S_OK);
         EXPECT_EQ(SHLW::InvokeIStream_Reset(s2).value(), S_OK);
         std::uint8_t sOut[8]{};
@@ -628,7 +622,8 @@ TEST(Func_ShellDbgCfg, ShlwApiPathUrlStringStreamColorRegistryAndAssoc)
         wchar_t langBuf[128]{};
         std::uint32_t langLen = 128U;
         CbNt::Testing::ExpectValEq(SHLW::InvokeGetAcceptLanguagesW(langBuf, &langLen), 0ULL, "InvokeGetAcceptLanguagesW");
-        EXPECT_NE(SHLW::InvokeIsOS(29U /* OS_WINDOWS */).value(), 0);
+        EXPECT_NE(SHLW::InvokeIsOS(1U /* OS_NT */).value(), 0);
+        CbNt::Testing::ExpectBoolFlag(SHLW::InvokeIsOS(29U /* OS_ANYSERVER */), "InvokeIsOS_AnyServer");
     }
 
     EXPECT_LE(leakGuard.DeltaHandles(), 64);

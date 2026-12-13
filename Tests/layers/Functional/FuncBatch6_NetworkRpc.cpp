@@ -204,13 +204,7 @@ struct LocalWinHttpIeProxyConfig
 constexpr std::int32_t kRpcSOk = 0;
 constexpr std::uint32_t kRpcCOptCallTimeout = 12U;
 
-struct LocalUuid
-{
-    std::uint32_t data1;
-    std::uint16_t data2;
-    std::uint16_t data3;
-    std::uint8_t data4[8];
-};
+using LocalUuid = GUID;
 
 struct LocalRpcProtseqVector
 {

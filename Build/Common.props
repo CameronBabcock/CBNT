@@ -21,6 +21,6 @@
 
   <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="ConfigurationRelease">
     <UseDebugLibraries>false</UseDebugLibraries>
-    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <WholeProgramOptimization Condition="!$(MSBuildProjectName.EndsWith('.Tests')) and '$(MSBuildProjectName)' != 'GoogleTest' and '$(MSBuildProjectName)' != 'CBNT.TestCommon'">true</WholeProgramOptimization>
   </PropertyGroup>
 </Project>

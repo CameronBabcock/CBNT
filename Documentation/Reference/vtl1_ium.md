@@ -49,8 +49,8 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureDevice` (SSN `0x08000002`): tr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param1 storage. |
-| 1 | `param2` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param2 storage. |
+| 0 | `contextBuffer` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing context buffer storage. |
+| 1 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -70,12 +70,12 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureSection` (SSN `0x08000003`): t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param1 storage. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param3. |
+| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 | 3 | `PageProtection` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying page protection. |
-| 4 | `param5` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param5. |
-| 5 | `param6` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param6. |
+| 4 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 5 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER`
@@ -95,13 +95,13 @@ VTL1 trustlet syscall stub `iumdll!IumCreateSecureSectionSpecifyPages` (SSN `0x0
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param1 storage. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
+| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 | 2 | `BugCheckParameter3` | `struct _RTL_BALANCED_NODE*` | `in` | `8/4B` | Pointer (`struct _RTL_BALANCED_NODE*`) referencing bug check parameter3 storage. |
-| 3 | `param4` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param4. |
+| 3 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 4 | `PageProtection` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying page protection. |
-| 5 | `param6` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param6. |
-| 6 | `param7` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param7. |
+| 5 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
+| 6 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
@@ -121,7 +121,7 @@ VTL1 trustlet syscall stub `iumdll!IumCrypto` (SSN `0x08000005`): transitions in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -143,12 +143,12 @@ VTL1 trustlet syscall stub `iumdll!IumDmaMapMemory` (SSN `0x08000006`): transiti
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in, opt` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
 | 1 | `hObject2` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param4. |
-| 4 | `param5` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param5. |
-| 5 | `param6` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param6 storage. |
+| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 3 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
+| 4 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 5 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 | 6 | `Address` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing address storage. |
-| 7 | `param8` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param8 storage. |
+| 7 | `contextBuffer` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing context buffer storage. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_1`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_ACCESS_DENIED`
@@ -185,8 +185,8 @@ VTL1 trustlet syscall stub `iumdll!IumFlushSecureSectionBuffers` (SSN `0x0800000
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `param2` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
+| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_ACCESS_DENIED`
@@ -207,8 +207,8 @@ VTL1 trustlet syscall stub `iumdll!IumGetDmaEnabler` (SSN `0x08000009`): transit
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param3 storage. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
@@ -228,7 +228,7 @@ VTL1 trustlet syscall stub `iumdll!IumGetExposedSecureSection` (SSN `0x0800000A`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param1 storage. |
+| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 | 1 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
@@ -249,8 +249,8 @@ VTL1 trustlet syscall stub `iumdll!IumGetIdk` (SSN `0x0800000B`): transitions in
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param1. |
-| 1 | `param2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing param2 storage. |
+| 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 1 | `contextBuffer` | `void*` | `inout, opt` | `8/4B` | Pointer (`void*`) referencing context buffer storage. |
 | 2 | `Address` | `SIZE_T*` | `out, opt` | `8/4B` | Pointer (`SIZE_T*`) to caller-supplied storage receiving address on output. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
@@ -272,11 +272,11 @@ VTL1 trustlet syscall stub `iumdll!IumMapSecureIo` (SSN `0x0800000C`): transitio
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `param2` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param2. |
-| 2 | `param3` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param3. |
-| 3 | `param4` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param4. |
-| 4 | `param5` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param5. |
-| 5 | `param6` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param6 storage. |
+| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 2 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
+| 3 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 4 | `optionValueExtra` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value extra. |
+| 5 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -312,8 +312,8 @@ VTL1 trustlet syscall stub `iumdll!IumOpenSecureSection` (SSN `0x0800000E`): tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param1 storage. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
+| 0 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -333,7 +333,7 @@ VTL1 trustlet syscall stub `iumdll!IumPostMailbox` (SSN `0x0800000F`): transitio
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param1. |
+| 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 1 | `Src` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying src input data. |
 | 2 | `Size` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of size. |
 
@@ -355,9 +355,9 @@ VTL1 trustlet syscall stub `iumdll!IumProtectSecureIo` (SSN `0x08000010`): trans
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `ULONGLONG*` | `in` | `8/4B` | Pointer (`ULONGLONG*`) referencing param1 storage. |
+| 0 | `outValue64` | `ULONGLONG*` | `out` | `8/4B` | Pointer (`ULONGLONG*`) to caller-supplied storage receiving out value64 on output. |
 | 1 | `pValue` | `const ULONGLONG*` | `in` | `8/4B` | Read-only pointer (`const ULONGLONG*`) supplying value input data. |
-| 2 | `param3` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param3. |
+| 2 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
@@ -378,8 +378,8 @@ VTL1 trustlet syscall stub `iumdll!IumQuerySecureDeviceInformation` (SSN `0x0800
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `param2` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param2. |
-| 2 | `param3` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param3 storage. |
+| 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 | 3 | `Address` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing address storage. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
@@ -400,9 +400,9 @@ VTL1 trustlet syscall stub `iumdll!IumSecureStorageGet` (SSN `0x08000012`): tran
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param1. |
+| 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 1 | `Address` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing address storage. |
-| 2 | `param3` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param3 storage. |
+| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`
@@ -422,9 +422,9 @@ VTL1 trustlet syscall stub `iumdll!IumSecureStoragePut` (SSN `0x08000013`): tran
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param1. |
+| 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 1 | `Src` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying src input data. |
-| 2 | `param3` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param3. |
+| 2 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -445,8 +445,8 @@ VTL1 trustlet syscall stub `iumdll!IumSetDmaTargetProperties` (SSN `0x08000014`)
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param3. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -466,7 +466,7 @@ VTL1 trustlet syscall stub `iumdll!IumSetPolicyExtension` (SSN `0x08000015`): tr
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param1. |
+| 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_SUPPORTED`, `STATUS_ALREADY_COMPLETE`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -486,7 +486,7 @@ VTL1 trustlet syscall stub `iumdll!IumUnmapSecureIo` (SSN `0x08000016`): transit
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param1. |
+| 0 | `contextValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying context value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -507,7 +507,7 @@ VTL1 trustlet syscall stub `iumdll!IumUpdateSecureDeviceState` (SSN `0x08000017`
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hObject` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target object. |
-| 1 | `param2` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param2. |
+| 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
 
 - **Returns:** `NTSTATUS` (VTL1 syscall status).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -542,13 +542,13 @@ VTL1 trustlet base runtime export `iumbase!AssignMemoryToSocDomain` (PDB-verifie
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param3. |
-| 3 | `param4` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param4. |
-| 4 | `param5` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param5. |
-| 5 | `param6` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param6. |
-| 6 | `param7` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param7. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
+| 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
+| 5 | `valueAlt` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value alt. |
+| 6 | `valueAux` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value aux. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -582,7 +582,7 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureDevice` (PDB-verified, ar
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -601,11 +601,11 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureSection` (PDB-verified, a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param2. |
-| 2 | `param3` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param5. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 2 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
+| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PARAMETER`
@@ -624,12 +624,12 @@ VTL1 trustlet base runtime export `iumbase!CreateSecureSectionSpecifyPages` (PDB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param3. |
-| 3 | `param4` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param4. |
-| 4 | `param5` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param5. |
-| 5 | `param6` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param6. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 3 | `valueSecondary` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value secondary. |
+| 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
+| 5 | `valueAlt` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value alt. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_INVALID_PARAMETER_7`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
@@ -648,12 +648,12 @@ VTL1 trustlet base runtime export `iumbase!DecryptData` (PDB-verified, arity `6`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param5 storage. |
-| 5 | `param6` | `UINT32*` | `in` | `8/4B` | Pointer (`UINT32*`) referencing param6 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
+| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 5 | `outValue` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -672,11 +672,11 @@ VTL1 trustlet base runtime export `iumbase!DecryptISKBoundData` (PDB-verified, a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param5 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
+| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -695,13 +695,13 @@ VTL1 trustlet base runtime export `iumbase!DmaMapMemory` (PDB-verified, arity `7
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param5. |
-| 5 | `param6` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param6. |
-| 6 | `param7` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param7. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
+| 4 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 5 | `optionValueAlt` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value alt. |
+| 6 | `optionValueAux` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value aux. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_1`, `STATUS_UNSUCCESSFUL`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_2`, `STATUS_ACCESS_DENIED`
@@ -735,14 +735,14 @@ VTL1 trustlet base runtime export `iumbase!EncryptData` (PDB-verified, arity `8`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param5. |
-| 5 | `param6` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param6. |
-| 6 | `param7` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param7 storage. |
-| 7 | `param8` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying param8. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
+| 4 | `optionValueAlt` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value alt. |
+| 5 | `optionValueAux` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value aux. |
+| 6 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 7 | `value` | `USHORT` | `in` | `2/2B` | Value parameter (`USHORT`) specifying value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -776,8 +776,8 @@ VTL1 trustlet base runtime export `iumbase!GetDmaEnabler` (PDB-verified, arity `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_FOUND`, `STATUS_UNSUCCESSFUL`
@@ -796,7 +796,7 @@ VTL1 trustlet base runtime export `iumbase!GetExposedSecureSection` (PDB-verifie
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -815,7 +815,7 @@ VTL1 trustlet base runtime export `iumbase!GetFipsModeFromIumKernelState` (PDB-v
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
@@ -834,8 +834,8 @@ VTL1 trustlet base runtime export `iumbase!GetSecureIdentityKey` (PDB-verified, 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64*` | `in` | `8/4B` | Pointer (`INT64*`) referencing param2 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -854,8 +854,8 @@ VTL1 trustlet base runtime export `iumbase!GetSecureIdentitySigningKey` (PDB-ver
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64*` | `in` | `8/4B` | Pointer (`INT64*`) referencing param2 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_INVALID_PARAMETER`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_FOUND`, `STATUS_ACCESS_DENIED`
@@ -874,9 +874,9 @@ VTL1 trustlet base runtime export `iumbase!GetSeedFromIumKernelState` (PDB-verif
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param3 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`
@@ -895,15 +895,15 @@ VTL1 trustlet base runtime export `iumbase!GetSignedReport` (PDB-verified, arity
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param1. |
-| 1 | `param2` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param5. |
-| 5 | `param6` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param6. |
-| 6 | `param7` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param7. |
-| 7 | `param8` | `INT64*` | `in` | `8/4B` | Pointer (`INT64*`) referencing param8 storage. |
-| 8 | `param9` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param9. |
+| 0 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 1 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
+| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 4 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
+| 5 | `optionValueAlt` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value alt. |
+| 6 | `optionValueAux` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value aux. |
+| 7 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
+| 8 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -922,7 +922,7 @@ VTL1 trustlet base runtime export `iumbase!GetTaggedData` (PDB-verified, arity `
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -941,7 +941,7 @@ VTL1 trustlet base runtime export `iumbase!GetTaggedDataSize` (PDB-verified, ari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -960,8 +960,8 @@ VTL1 trustlet base runtime export `iumbase!GetTpmBindingInfo` (PDB-verified, ari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64*` | `in` | `8/4B` | Pointer (`INT64*`) referencing param2 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -995,11 +995,11 @@ VTL1 trustlet base runtime export `iumbase!MapSecureIo` (PDB-verified, arity `5`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param5. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 4 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_ACCESS_DENIED`
@@ -1033,7 +1033,7 @@ VTL1 trustlet base runtime export `iumbase!OpenSecureSection` (PDB-verified, ari
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1067,8 +1067,8 @@ VTL1 trustlet base runtime export `iumbase!ProtectSecureIo` (PDB-verified, arity
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_3`, `STATUS_ACCESS_DENIED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_INVALID_PARAMETER`
@@ -1087,9 +1087,9 @@ VTL1 trustlet base runtime export `iumbase!QuerySecureDeviceInformation` (PDB-ve
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_ACCESS_DENIED`
@@ -1153,8 +1153,8 @@ VTL1 trustlet base runtime export `iumbase!SetDmaTargetProperties` (PDB-verified
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -1218,11 +1218,11 @@ VTL1 trustlet base runtime export `iumbase!VbsVmSysCall` (PDB-verified, arity `5
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param5 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 3 | `optionValueExtra` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value extra. |
+| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1241,9 +1241,9 @@ VTL1 trustlet base runtime export `iumbase!VerifyEnclaveAttestationReport` (PDB-
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param3. |
+| 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_SUCCESS`, `STATUS_INVALID_SYSTEM_SERVICE`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1490,10 +1490,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciBuildAttestationReport` (PDB 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `unsigned int*` | `in` | `8/4B` | Pointer (`unsigned int*`) referencing param4 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 3 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_1`, `STATUS_INTEGER_OVERFLOW`, `STATUS_BUFFER_TOO_SMALL`
@@ -1512,8 +1512,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciCompareSigningLevels` (PDB sy
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param1. |
-| 1 | `param2` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param2. |
+| 0 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
+| 1 | `valueSecondary` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1532,10 +1532,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciCreateCodeCatalog` (PDB symbo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `UINT8*` | `in` | `8/4B` | Pointer (`UINT8*`) referencing param1 storage. |
-| 1 | `param2` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param2. |
-| 2 | `param3` | `LARGE_INTEGER` | `in` | `8/8B` | Value parameter (`LARGE_INTEGER`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
+| 0 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
+| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 2 | `largeInteger` | `LARGE_INTEGER` | `in` | `8/8B` | Value parameter (`LARGE_INTEGER`) specifying large integer. |
+| 3 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`
@@ -1555,11 +1555,11 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciCreateSecureImage` (PDB symbo
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Src` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying src input data. |
-| 1 | `param2` | `DWORD` | `in` | `4/4B` | Value parameter (`DWORD`) specifying param2. |
-| 2 | `param3` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param3. |
-| 3 | `param4` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param4. |
-| 4 | `param5` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param5. |
-| 5 | `param6` | `INT64*` | `in` | `8/4B` | Pointer (`INT64*`) referencing param6 storage. |
+| 1 | `flags` | `DWORD` | `in` | `4/4B` | Bitmask or mode selector (`DWORD`) controlling flags behavior. |
+| 2 | `value` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value. |
+| 3 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
+| 4 | `valueExtra` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value extra. |
+| 5 | `outValue64` | `INT64*` | `out` | `8/4B` | Pointer (`INT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NO_MEMORY`, `STATUS_INVALID_IMAGE_HASH`
@@ -1578,8 +1578,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFinalizeSecureImageHash` (PDB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `__m128i*` | `in` | `8/4B` | Pointer (`__m128i*`) referencing param1 storage. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
+| 0 | `m128i` | `__m128i*` | `in` | `8/4B` | Pointer (`__m128i*`) referencing m128i storage. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1598,16 +1598,16 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFinishImageValidation` (PDB s
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param4. |
-| 4 | `param5` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param5. |
-| 5 | `param6` | `UINT8*` | `in` | `8/4B` | Pointer (`UINT8*`) referencing param6 storage. |
-| 6 | `param7` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param7 storage. |
-| 7 | `param8` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param8 storage. |
-| 8 | `param9` | `unsigned int*` | `in` | `8/4B` | Pointer (`unsigned int*`) referencing param9 storage. |
-| 9 | `param10` | `UINT32*` | `in` | `8/4B` | Pointer (`UINT32*`) referencing param10 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 3 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 4 | `valueSecondary` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying value secondary. |
+| 5 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
+| 6 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 7 | `outValue64Secondary` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 secondary on output. |
+| 8 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
+| 9 | `outValueSecondary` | `UINT32*` | `out` | `8/4B` | Pointer (`UINT32*`) to caller-supplied storage receiving out value secondary on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SYSTEM_INTEGRITY_POLICY_VIOLATION`, `STATUS_RETRY`, `STATUS_NO_MEMORY`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_IMAGE_HASH`
@@ -1626,7 +1626,7 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciFreeImageContext` (PDB symbol
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1645,9 +1645,9 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciInitialize` (PDB symbol `Skci
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `int*` | `in` | `8/4B` | Pointer (`int*`) referencing param2 storage. |
-| 2 | `param3` | `UINT8*` | `in` | `8/4B` | Pointer (`UINT8*`) referencing param3 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `outValue` | `int*` | `out` | `8/4B` | Pointer (`int*`) to caller-supplied storage receiving out value on output. |
+| 2 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_2`, `STATUS_SECUREBOOT_NOT_ENABLED`, `STATUS_REVISION_MISMATCH`
@@ -1666,10 +1666,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciMatchHotPatch` (PDB symbol `S
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param1. |
-| 1 | `param2` | `size_t` | `in` | `4/4B` | Value parameter (`size_t`) specifying param2. |
+| 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 1 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
 | 2 | `Buf1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying buf1 input data. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
+| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`
@@ -1688,11 +1688,11 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryImageAttestationData` (P
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param2. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 | 2 | `pUnicodeString` | `UNICODE_STRING*` | `out, opt` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string. |
 | 3 | `pUnicodeString2` | `UNICODE_STRING*` | `out, opt` | `8/4B` | Pointer to `UNICODE_STRING` describing the unicode string2. |
-| 4 | `param5` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param5 storage. |
+| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_NOT_FOUND`
@@ -1711,8 +1711,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryImageAuthorID` (PDB symb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing param2 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `oWORD` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing o word storage. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -1731,8 +1731,8 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryImageUniqueID` (PDB symb
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing param2 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `oWORD` | `_OWORD*` | `in` | `8/4B` | Pointer (`_OWORD*`) referencing o word storage. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_ACCESS_DENIED`
@@ -1751,10 +1751,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciQueryInformation` (PDB symbol
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `size_t*` | `in` | `8/4B` | Pointer (`size_t*`) referencing param2 storage. |
-| 2 | `param3` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param3. |
-| 3 | `param4` | `unsigned int*` | `in` | `8/4B` | Pointer (`unsigned int*`) referencing param4 storage. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `outValue64` | `size_t*` | `out` | `8/4B` | Pointer (`size_t*`) to caller-supplied storage receiving out value64 on output. |
+| 2 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 3 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_INFO_CLASS`
@@ -1773,9 +1773,9 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciSetCodeIntegrityPolicy` (PDB 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param1. |
-| 1 | `param2` | `unsigned int*` | `in` | `8/4B` | Pointer (`unsigned int*`) referencing param2 storage. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
+| 0 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 1 | `outValue` | `unsigned int*` | `out` | `8/4B` | Pointer (`unsigned int*`) to caller-supplied storage receiving out value on output. |
+| 2 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_NOT_SUPPORTED`
@@ -1794,13 +1794,13 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciTransferVersionResource` (PDB
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying param2. |
-| 2 | `param3` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying param3 input data. |
-| 3 | `param4` | `size_t` | `in` | `4/4B` | Value parameter (`size_t`) specifying param4. |
-| 4 | `param5` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param5. |
-| 5 | `param6` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param6. |
-| 6 | `param7` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param7. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `value` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying value. |
+| 2 | `inputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
+| 3 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
+| 4 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 5 | `valueSecondary` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value secondary. |
+| 6 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_DEVICE_STATE`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PARAMETER_2`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_PARAMETER_7`, `STATUS_NO_MEMORY`, `STATUS_NOT_FOUND`, `STATUS_SYSTEM_INTEGRITY_POLICY_VIOLATION`
@@ -1819,10 +1819,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateAmeCertChain` (PDB sy
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `UINT8*` | `in` | `8/4B` | Pointer (`UINT8*`) referencing param1 storage. |
-| 1 | `param2` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param2. |
-| 2 | `param3` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param3 storage. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
+| 0 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
+| 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
+| 2 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_IMAGE_HASH`
@@ -1841,12 +1841,12 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateCertChain` (PDB symbo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `UINT8*` | `in` | `8/4B` | Pointer (`UINT8*`) referencing param1 storage. |
-| 1 | `param2` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying param2. |
+| 0 | `outputData` | `UINT8*` | `out` | `8/4B` | Pointer (`UINT8*`) to caller-supplied storage receiving output data on output. |
+| 1 | `value` | `unsigned int` | `in` | `4/4B` | Value parameter (`unsigned int`) specifying value. |
 | 2 | `String1` | `const UNICODE_STRING*` | `in, opt` | `8/4B` | Read-only pointer (`const UNICODE_STRING*`) supplying string1 input data. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `UINT64*` | `in` | `8/4B` | Pointer (`UINT64*`) referencing param5 storage. |
-| 5 | `param6` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param6. |
+| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 4 | `outValue64` | `UINT64*` | `out` | `8/4B` | Pointer (`UINT64*`) to caller-supplied storage receiving out value64 on output. |
+| 5 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER_5`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_IMAGE_HASH`
@@ -1865,10 +1865,10 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateDynamicCodePages` (PD
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `__m128i*` | `in` | `8/4B` | Pointer (`__m128i*`) referencing param1 storage. |
-| 1 | `param2` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param2. |
-| 2 | `param3` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param3. |
-| 3 | `param4` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param4. |
+| 0 | `m128i` | `__m128i*` | `in` | `8/4B` | Pointer (`__m128i*`) referencing m128i storage. |
+| 1 | `optionValue` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value. |
+| 2 | `optionValueSecondary` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value secondary. |
+| 3 | `optionValueExtra` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value extra. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_VALID_IMAGE_HASH`
@@ -1887,11 +1887,11 @@ VTL1 Secure Kernel Code Integrity export `skci!SkciValidateImageData` (PDB symbo
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param1. |
-| 1 | `param2` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying param2 input data. |
-| 2 | `param3` | `size_t` | `in` | `4/4B` | Value parameter (`size_t`) specifying param3. |
-| 3 | `param4` | `INT64` | `in` | `8/8B` | Value parameter (`INT64`) specifying param4. |
-| 4 | `param5` | `ULONGLONG` | `in` | `8/8B` | Value parameter (`ULONGLONG`) specifying param5. |
+| 0 | `contextValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying context value. |
+| 1 | `inputBytes` | `const UCHAR*` | `in` | `8/4B` | Read-only pointer (`const UCHAR*`) supplying input bytes input data. |
+| 2 | `byteCount` | `size_t` | `in` | `4/4B` | Count or size value (`size_t`) specifying the extent of byte count. |
+| 3 | `optionValue` | `INT64` | `in, opt` | `8/8B` | Value parameter (`INT64`) specifying option value. |
+| 4 | `optionValueSecondary` | `ULONGLONG` | `in, opt` | `8/8B` | Value parameter (`ULONGLONG`) specifying option value secondary. |
 
 - **Returns:** `NTSTATUS / BOOL`.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_5`, `STATUS_NOT_SUPPORTED`, `STATUS_SECTION_NOT_EXTENDED`

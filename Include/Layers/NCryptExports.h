@@ -1413,13 +1413,13 @@ using TFnNCryptEnumAlgorithms = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hProvi
     return (*fn)(hProvider, dwAlgOperations, pdwAlgCount, ppAlgList, dwFlags);
 }
 /// @brief Dynamic wrapper for `NCryptEnumKeys` (ord=77 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnNCryptEnumKeys = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hProvider, const wchar_t* pszScope, void** ppKeyName, void* ppEnumState, std::uint32_t dwFlags);
+using TFnNCryptEnumKeys = std::int32_t(CBNT_WINAPI*)(std::uintptr_t hProvider, const wchar_t* pszScope, void** ppKeyName, void** ppEnumState, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnNCryptEnumKeys, LoadError> ResolveNCryptEnumKeys() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNCryptEnumKeys>(s_cache, ModuleName, "NCryptEnumKeys");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptEnumKeys(std::uintptr_t hProvider, const wchar_t* pszScope, void** ppKeyName, void* ppEnumState, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNCryptEnumKeys(std::uintptr_t hProvider, const wchar_t* pszScope, void** ppKeyName, void** ppEnumState, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveNCryptEnumKeys();
     if (!fn)
@@ -1973,20 +1973,20 @@ using TFnSslChangeNotify = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, st
     return (*fn)(unused1, unused2);
 }
 /// @brief Exact x86 ABI verified via OneCore.Lib:_SslCombineKeys@24. Exact-width types verified against SysWOW64 ret 24 & Build 26340 decomp (Rule-0). (ord=112 | minBuild=26340 | abi=decomp_oracle_verified)
-using TFnSslCombineKeys = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t param, std::uintptr_t contextValue, void* context, std::int32_t value);
+using TFnSslCombineKeys = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSslCombineKeys, LoadError> ResolveSslCombineKeys() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSslCombineKeys>(s_cache, ModuleName, "SslCombineKeys");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslCombineKeys(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t param, std::uintptr_t contextValue, void* context, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSslCombineKeys(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context, std::int32_t value) noexcept
 {
     const auto fn = ResolveSslCombineKeys();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outValue, wordValue, param, contextValue, context, value);
+    return (*fn)(outValue, wordValue, contextValue, contextValue2, context, value);
 }
 /// @brief Official MicrosoftDocs/win32 SecCNG/sslcomputeclientauthhash.md (32B stdcall). (ord=113 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
 using TFnSslComputeClientAuthHash = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, std::uintptr_t masterKey, std::uintptr_t handshakeHash, const wchar_t* algId, std::uint8_t* output, std::uint32_t outputBytes, std::uint32_t* resultBytes, std::uint32_t flags);
@@ -2228,7 +2228,7 @@ using TFnSslEnumEccCurves = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvide
     }
     return (*fn)(sslProvider, outCurveCount, outCurves, flags);
 }
-/// @brief CNG SSL provider vtable[52] dispatch (16B stdcall, ncryptsslp!SslpEnumGroups: outGroups before outGroupCount). (ord=128 | minBuild=26340 | abi=manual_oracle_verified)
+/// @brief CNG SSL provider vtable[52] dispatch (16B stdcall, Build 26340 ncrypt.dll). (ord=128 | minBuild=26340 | abi=manual_oracle_verified)
 using TFnSslEnumGroups = std::int32_t(CBNT_WINAPI*)(std::uintptr_t sslProvider, void** outGroups, std::uint32_t* outGroupCount, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnSslEnumGroups, LoadError> ResolveSslEnumGroups() noexcept
 {

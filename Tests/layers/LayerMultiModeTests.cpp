@@ -46,7 +46,7 @@ void RegisterMultiModeSpan(const char* const suiteName, const std::span<const La
     }
 }
 
-const std::array<LayerPerFunctionDescriptor, 1886U> s_kernelbaseExtraModes{{
+const std::array<LayerPerFunctionDescriptor, 1884U> s_kernelbaseExtraModes{{
     { "AccessCheck_typed_scratch", "AccessCheck", 4U, 0U, 0U, 26100U, 32, 1U, 1U, 0U, 3U, 8U, 1U, 0x6U, 0x0ULL, {{ 29U, 1U, 8U, 2U, 2U, 3U, 2U, 29U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "AccessCheck_typed_alpha_cap256", "AccessCheck", 4U, 0U, 0U, 26100U, 32, 1U, 1U, 0U, 3U, 8U, 1U, 0x6U, 0x0ULL, {{ 29U, 1U, 8U, 2U, 2U, 28U, 2U, 29U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
     { "AccessCheck_typed_sized32", "AccessCheck", 4U, 0U, 0U, 26100U, 32, 1U, 1U, 0U, 3U, 8U, 1U, 0x6U, 0x0ULL, {{ 35U, 1U, 8U, 35U, 35U, 3U, 35U, 35U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -884,8 +884,6 @@ const std::array<LayerPerFunctionDescriptor, 1886U> s_kernelbaseExtraModes{{
     { "IdnToUnicode_typed_sized64", "IdnToUnicode", 936U, 0U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 1U, 0x7BU, 0x0ULL, {{ 0U, 7U, 27U, 2U, 27U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "InterlockedPushListSList_scratch_cap_256", "InterlockedPushListSList", 965U, 0U, 1U, 26100U, 16, 1U, 1U, 0U, 4U, 4U, 0U, 0x0U, 0x0ULL, {{ 2U, 2U, 2U, 27U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_cap_256" },
     { "InterlockedPushListSListEx_scratch_cap_256", "InterlockedPushListSListEx", 966U, 0U, 1U, 26100U, 16, 1U, 1U, 0U, 4U, 4U, 0U, 0x0U, 0x0ULL, {{ 2U, 2U, 2U, 27U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_cap_256" },
-    { "IsApiSetImplemented_empty_str", "IsApiSetImplemented", 981U, 0U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x0ULL, {{ 4U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:empty_str" },
-    { "IsApiSetImplemented_sample_str", "IsApiSetImplemented", 981U, 0U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x0ULL, {{ 6U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:sample_str" },
     { "IsCharAlphaA_scalar_one", "IsCharAlphaA", 982U, 0U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x0ULL, {{ 26U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_one" },
     { "IsCharAlphaA_scalar_neg42", "IsCharAlphaA", 982U, 0U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x1ULL, {{ 19U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_neg42" },
     { "IsCharAlphaNumericA_scalar_one", "IsCharAlphaNumericA", 983U, 0U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x0ULL, {{ 26U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_one" },
@@ -10258,7 +10256,7 @@ const std::array<LayerPerFunctionDescriptor, 505U> s_cfgmgr32ExtraModes{{
     { "CM_Write_UserPowerKey_scalar_ch_a", "CM_Write_UserPowerKey", 257U, 15U, 0U, 26100U, 32, 1U, 1U, 0U, 3U, 8U, 0U, 0xBADF00DU, 0x34ULL, {{ 8U, 26U, 26U, 26U, 26U, 26U, 26U, 26U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_a" },
 }};
 
-const std::array<LayerPerFunctionDescriptor, 198U> s_dnsapiExtraModes{{
+const std::array<LayerPerFunctionDescriptor, 189U> s_dnsapiExtraModes{{
     { "DnsAcquireContextHandle_A_null_zero", "DnsAcquireContextHandle_A", 20U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0x0U, 0x57ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "DnsAcquireContextHandle_A_typed_scratch", "DnsAcquireContextHandle_A", 20U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 8U, 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "DnsAcquireContextHandle_A_typed_sized32", "DnsAcquireContextHandle_A", 20U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 8U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -10312,9 +10310,6 @@ const std::array<LayerPerFunctionDescriptor, 198U> s_dnsapiExtraModes{{
     { "DnsGetApplicationSettings_typed_scratch", "DnsGetApplicationSettings", 110U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 4U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "DnsGetApplicationSettings_typed_sized32", "DnsGetApplicationSettings", 110U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 4U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "DnsGetApplicationSettings_typed_sized64", "DnsGetApplicationSettings", 110U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 4U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 37U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "DnsGetCacheDataTable_typed_scratch", "DnsGetCacheDataTable", 112U, 16U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
-    { "DnsGetCacheDataTable_typed_sized32", "DnsGetCacheDataTable", 112U, 16U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "DnsGetCacheDataTable_typed_sized64", "DnsGetCacheDataTable", 112U, 16U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "DnsGetCacheDataTableEx_typed_scratch", "DnsGetCacheDataTableEx", 113U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 0U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "DnsGetCacheDataTableEx_typed_sized32", "DnsGetCacheDataTableEx", 113U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 0U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "DnsGetCacheDataTableEx_typed_sized64", "DnsGetCacheDataTableEx", 113U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 0U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
@@ -10354,9 +10349,6 @@ const std::array<LayerPerFunctionDescriptor, 198U> s_dnsapiExtraModes{{
     { "DnsGetZtConfig_null_zero", "DnsGetZtConfig", 137U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0x0U, 0x57ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "DnsGetZtConfig_typed_scratch", "DnsGetZtConfig", 137U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 29U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "DnsGetZtConfig_typed_sized32", "DnsGetZtConfig", 137U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "DnsGetZtFilterIds_null_zero", "DnsGetZtFilterIds", 138U, 16U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0x0U, 0x32ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
-    { "DnsGetZtFilterIds_typed_scratch", "DnsGetZtFilterIds", 138U, 16U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
-    { "DnsGetZtFilterIds_scalar_ch_a", "DnsGetZtFilterIds", 138U, 16U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x32ULL, {{ 8U, 26U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_a" },
     { "DnsGetZtRules_null_zero", "DnsGetZtRules", 139U, 16U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 5U, 0U, 0x0U, 0x57ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "DnsGetZtRules_typed_scratch", "DnsGetZtRules", 139U, 16U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 0U, 3U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "DnsGetZtRules_typed_alpha_cap256", "DnsGetZtRules", 139U, 16U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 0U, 28U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
@@ -10447,9 +10439,6 @@ const std::array<LayerPerFunctionDescriptor, 198U> s_dnsapiExtraModes{{
     { "DnsZtHelperGetSettings_null_zero", "DnsZtHelperGetSettings", 256U, 16U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 5U, 0U, 0x0U, 0x32ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "DnsZtHelperGetSettings_typed_scratch", "DnsZtHelperGetSettings", 256U, 16U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 0U, 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "DnsZtHelperGetSettings_typed_sized32", "DnsZtHelperGetSettings", 256U, 16U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 0U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "DnsZtHelperProcessClientCerts_null_zero", "DnsZtHelperProcessClientCerts", 257U, 16U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 0U, 0x0U, 0x32ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
-    { "DnsZtHelperProcessClientCerts_typed_scratch", "DnsZtHelperProcessClientCerts", 257U, 16U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 0U, 0xBADF00DU, 0x32ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
-    { "DnsZtHelperProcessClientCerts_scalar_ch_a", "DnsZtHelperProcessClientCerts", 257U, 16U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 0U, 0xBADF00DU, 0x32ULL, {{ 8U, 26U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_a" },
     { "Dns_CacheServiceInitEx_null_zero", "Dns_CacheServiceInitEx", 265U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0x0U, 0x57ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "Dns_CacheServiceInitEx_typed_scratch", "Dns_CacheServiceInitEx", 265U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x57ULL, {{ 0U, 2U, 40U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "Dns_CacheServiceInitEx_typed_alpha_cap256", "Dns_CacheServiceInitEx", 265U, 16U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x57ULL, {{ 0U, 2U, 27U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },

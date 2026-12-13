@@ -2782,24 +2782,24 @@ using TFnNtGdiDdDDIGetCachedHybridQueryValue = NtStatus(CBNT_NTAPI*)(void* getCa
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIGetContextInProcessSchedulingPriority` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x11F2, `sa=0`).
-/// @param param1 [in,out] Source type `D3DKMT_GETCONTEXTINPROCESSSCHEDULINGPRIORITY*`.
+/// @param schedulingPriority [in,out] Source type `D3DKMT_GETCONTEXTINPROCESSSCHEDULINGPRIORITY*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkGetContextInProcessSchedulingPriority` (0x1D9740), ordinal 265, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIGetContextInProcessSchedulingPriority = NtStatus(CBNT_NTAPI*)(void* param1);
+using TFnNtGdiDdDDIGetContextInProcessSchedulingPriority = NtStatus(CBNT_NTAPI*)(void* schedulingPriority);
 /// @brief Dynamically resolves `NtGdiDdDDIGetContextInProcessSchedulingPriority` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIGetContextInProcessSchedulingPriority, NativeError> ResolveNtGdiDdDDIGetContextInProcessSchedulingPriority() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIGetContextInProcessSchedulingPriority>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIGetContextInProcessSchedulingPriority");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetContextInProcessSchedulingPriority(void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetContextInProcessSchedulingPriority(void* schedulingPriority) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIGetContextInProcessSchedulingPriority();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(schedulingPriority);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIGetContextSchedulingPriority` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x11F3, `sa=0`).
@@ -3014,24 +3014,24 @@ using TFnNtGdiDdDDIGetPresentHistory = NtStatus(CBNT_NTAPI*)(void* getPresentHis
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIGetPresentQueueEvent` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x11FD, `sa=0`).
 /// @param adapter [in] Source type `D3DKMT_HANDLE`.
-/// @param param2 [in,out] Source type `HANDLE*`.
+/// @param eventHandleOut [in,out] Source type `HANDLE*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `win32kfull.sys!NtGdiDdDDIGetPresentQueueEvent` (0x345050), ordinal 276, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIGetPresentQueueEvent = NtStatus(CBNT_NTAPI*)(D3dKmtHandle adapter, NtHandle* param2);
+using TFnNtGdiDdDDIGetPresentQueueEvent = NtStatus(CBNT_NTAPI*)(D3dKmtHandle adapter, NtHandle* eventHandleOut);
 /// @brief Dynamically resolves `NtGdiDdDDIGetPresentQueueEvent` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIGetPresentQueueEvent, NativeError> ResolveNtGdiDdDDIGetPresentQueueEvent() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIGetPresentQueueEvent>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIGetPresentQueueEvent");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetPresentQueueEvent(D3dKmtHandle adapter, NtHandle* param2) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetPresentQueueEvent(D3dKmtHandle adapter, NtHandle* eventHandleOut) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIGetPresentQueueEvent();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(adapter, param2);
+    return (*fn)(adapter, eventHandleOut);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIGetProcessDeviceRemovalSupport` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x11FE, `sa=0`).
@@ -3077,46 +3077,46 @@ using TFnNtGdiDdDDIGetProcessSchedulingPriorityBand = NtStatus(CBNT_NTAPI*)(cons
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIGetProcessSchedulingPriorityClass` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1200, `sa=0`).
-/// @param param1 [in] Source type `HANDLE`.
-/// @param param2 [out,optional] Source type `D3DKMT_SCHEDULINGPRIORITYCLASS*`.
+/// @param processHandle [in] Source type `HANDLE`.
+/// @param priorityClassOut [out,optional] Source type `D3DKMT_SCHEDULINGPRIORITYCLASS*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkGetProcessSchedulingPriorityClass` (0x413FE0), ordinal 279, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIGetProcessSchedulingPriorityClass = NtStatus(CBNT_NTAPI*)(NtHandle param1, void* param2);
+using TFnNtGdiDdDDIGetProcessSchedulingPriorityClass = NtStatus(CBNT_NTAPI*)(NtHandle processHandle, void* priorityClassOut);
 /// @brief Dynamically resolves `NtGdiDdDDIGetProcessSchedulingPriorityClass` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIGetProcessSchedulingPriorityClass, NativeError> ResolveNtGdiDdDDIGetProcessSchedulingPriorityClass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIGetProcessSchedulingPriorityClass>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIGetProcessSchedulingPriorityClass");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetProcessSchedulingPriorityClass(NtHandle param1, void* param2) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetProcessSchedulingPriorityClass(NtHandle processHandle, void* priorityClassOut) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIGetProcessSchedulingPriorityClass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1, param2);
+    return (*fn)(processHandle, priorityClassOut);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIGetResourcePresentPrivateDriverData` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1201, `sa=0`).
-/// @param param1 [in,out] Source type `D3DDDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA*`.
+/// @param privateDriverData [in,out] Source type `D3DDDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkGetResourcePresentPrivateDriverData` (0x352840), ordinal 280, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIGetResourcePresentPrivateDriverData = NtStatus(CBNT_NTAPI*)(void* param1);
+using TFnNtGdiDdDDIGetResourcePresentPrivateDriverData = NtStatus(CBNT_NTAPI*)(void* privateDriverData);
 /// @brief Dynamically resolves `NtGdiDdDDIGetResourcePresentPrivateDriverData` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIGetResourcePresentPrivateDriverData, NativeError> ResolveNtGdiDdDDIGetResourcePresentPrivateDriverData() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIGetResourcePresentPrivateDriverData>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIGetResourcePresentPrivateDriverData");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetResourcePresentPrivateDriverData(void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIGetResourcePresentPrivateDriverData(void* privateDriverData) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIGetResourcePresentPrivateDriverData();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(privateDriverData);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIGetRuntimeData` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1202, `sa=0`).
@@ -4255,24 +4255,24 @@ using TFnNtGdiDdDDIQueryProcessOfferInfo = NtStatus(CBNT_NTAPI*)(void* queryProc
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIQueryProtectedSessionInfoFromNtHandle` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1237, `sa=0`).
-/// @param param1 [in,out] Source type `D3DKMT_QUERYPROTECTEDSESSIONINFOFROMNTHANDLE*`.
+/// @param protectedSessionInfo [in,out] Source type `D3DKMT_QUERYPROTECTEDSESSIONINFOFROMNTHANDLE*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkQueryProtectedSessionInfoFromNtHandle` (0x213100), ordinal 334, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle = NtStatus(CBNT_NTAPI*)(void* param1);
+using TFnNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle = NtStatus(CBNT_NTAPI*)(void* protectedSessionInfo);
 /// @brief Dynamically resolves `NtGdiDdDDIQueryProtectedSessionInfoFromNtHandle` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle, NativeError> ResolveNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIQueryProtectedSessionInfoFromNtHandle");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle(void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle(void* protectedSessionInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIQueryProtectedSessionInfoFromNtHandle();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(protectedSessionInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIQueryProtectedSessionStatus` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1238, `sa=0`).
@@ -4297,24 +4297,24 @@ using TFnNtGdiDdDDIQueryProtectedSessionStatus = NtStatus(CBNT_NTAPI*)(void* que
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1239, `sa=0`).
-/// @param param1 [in,out] Source type `D3DKMT_QUERYREMOTEVIDPNSOURCEFROMGDIDISPLAYNAME*`.
+/// @param remoteVidPnSourceInfo [in,out] Source type `D3DKMT_QUERYREMOTEVIDPNSOURCEFROMGDIDISPLAYNAME*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkQueryRemoteVidPnSourceFromGdiDisplayName` (0x74560), ordinal 336, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName = NtStatus(CBNT_NTAPI*)(void* param1);
+using TFnNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName = NtStatus(CBNT_NTAPI*)(void* remoteVidPnSourceInfo);
 /// @brief Dynamically resolves `NtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName, NativeError> ResolveNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName(void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName(void* remoteVidPnSourceInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIQueryRemoteVidPnSourceFromGdiDisplayName();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(remoteVidPnSourceInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIQueryResourceInfo` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x123A, `sa=0`).
@@ -4507,24 +4507,24 @@ using TFnNtGdiDdDDIReleaseKeyedMutex2 = NtStatus(CBNT_NTAPI*)(void* releaseKeyed
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIReleaseProcessVidPnSourceOwners` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1243, `sa=0`).
-/// @param param1 [in] Source type `HANDLE`.
+/// @param processHandle [in] Source type `HANDLE`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkReleaseProcessVidPnSourceOwners` (0x210310), ordinal 346, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIReleaseProcessVidPnSourceOwners = NtStatus(CBNT_NTAPI*)(NtHandle param1);
+using TFnNtGdiDdDDIReleaseProcessVidPnSourceOwners = NtStatus(CBNT_NTAPI*)(NtHandle processHandle);
 /// @brief Dynamically resolves `NtGdiDdDDIReleaseProcessVidPnSourceOwners` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIReleaseProcessVidPnSourceOwners, NativeError> ResolveNtGdiDdDDIReleaseProcessVidPnSourceOwners() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIReleaseProcessVidPnSourceOwners>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIReleaseProcessVidPnSourceOwners");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIReleaseProcessVidPnSourceOwners(NtHandle param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIReleaseProcessVidPnSourceOwners(NtHandle processHandle) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIReleaseProcessVidPnSourceOwners();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(processHandle);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIReleaseSwapChain` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x1244, `sa=0`).
@@ -4633,24 +4633,24 @@ using TFnNtGdiDdDDISetAllocationPriority = NtStatus(CBNT_NTAPI*)(const void* set
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISetContextInProcessSchedulingPriority` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1249, `sa=0`).
-/// @param param1 [in] Source type `CONST D3DKMT_SETCONTEXTINPROCESSSCHEDULINGPRIORITY*`.
+/// @param schedulingPriority [in] Source type `CONST D3DKMT_SETCONTEXTINPROCESSSCHEDULINGPRIORITY*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkSetContextInProcessSchedulingPriority` (0x3EB670), ordinal 352, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDISetContextInProcessSchedulingPriority = NtStatus(CBNT_NTAPI*)(const void* param1);
+using TFnNtGdiDdDDISetContextInProcessSchedulingPriority = NtStatus(CBNT_NTAPI*)(const void* schedulingPriority);
 /// @brief Dynamically resolves `NtGdiDdDDISetContextInProcessSchedulingPriority` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDISetContextInProcessSchedulingPriority, NativeError> ResolveNtGdiDdDDISetContextInProcessSchedulingPriority() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDISetContextInProcessSchedulingPriority>(s_cache, ModuleNames::Win32u, "NtGdiDdDDISetContextInProcessSchedulingPriority");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISetContextInProcessSchedulingPriority(const void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISetContextInProcessSchedulingPriority(const void* schedulingPriority) noexcept
 {
     const auto fn = ResolveNtGdiDdDDISetContextInProcessSchedulingPriority();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(schedulingPriority);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISetContextSchedulingPriority` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x124A, `sa=0`).
@@ -4864,25 +4864,25 @@ using TFnNtGdiDdDDISetProcessSchedulingPriorityBand = NtStatus(CBNT_NTAPI*)(cons
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISetProcessSchedulingPriorityClass` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1254, `sa=0`).
-/// @param param1 [in] Source type `HANDLE`.
-/// @param param2 [in] Source type `D3DKMT_SCHEDULINGPRIORITYCLASS`.
+/// @param processHandle [in] Source type `HANDLE`.
+/// @param priorityClass [in] Source type `D3DKMT_SCHEDULINGPRIORITYCLASS`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkSetProcessSchedulingPriorityClass` (0x195670), ordinal 363, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDISetProcessSchedulingPriorityClass = NtStatus(CBNT_NTAPI*)(NtHandle param1, std::uint32_t param2);
+using TFnNtGdiDdDDISetProcessSchedulingPriorityClass = NtStatus(CBNT_NTAPI*)(NtHandle processHandle, std::uint32_t priorityClass);
 /// @brief Dynamically resolves `NtGdiDdDDISetProcessSchedulingPriorityClass` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDISetProcessSchedulingPriorityClass, NativeError> ResolveNtGdiDdDDISetProcessSchedulingPriorityClass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDISetProcessSchedulingPriorityClass>(s_cache, ModuleNames::Win32u, "NtGdiDdDDISetProcessSchedulingPriorityClass");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISetProcessSchedulingPriorityClass(NtHandle param1, std::uint32_t param2) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISetProcessSchedulingPriorityClass(NtHandle processHandle, std::uint32_t priorityClass) noexcept
 {
     const auto fn = ResolveNtGdiDdDDISetProcessSchedulingPriorityClass();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1, param2);
+    return (*fn)(processHandle, priorityClass);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISetQueuedLimit` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1255, `sa=0`).
@@ -5131,66 +5131,66 @@ using TFnNtGdiDdDDISignalSynchronizationObject = NtStatus(CBNT_NTAPI*)(const voi
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISignalSynchronizationObjectFromCpu` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1260, `sa=0`).
-/// @param param1 [in] Source type `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMCPU*`.
+/// @param signalSyncInfo [in] Source type `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMCPU*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkSignalSynchronizationObjectFromCpu` (0x33F960), ordinal 375, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDISignalSynchronizationObjectFromCpu = NtStatus(CBNT_NTAPI*)(const void* param1);
+using TFnNtGdiDdDDISignalSynchronizationObjectFromCpu = NtStatus(CBNT_NTAPI*)(const void* signalSyncInfo);
 /// @brief Dynamically resolves `NtGdiDdDDISignalSynchronizationObjectFromCpu` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDISignalSynchronizationObjectFromCpu, NativeError> ResolveNtGdiDdDDISignalSynchronizationObjectFromCpu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDISignalSynchronizationObjectFromCpu>(s_cache, ModuleNames::Win32u, "NtGdiDdDDISignalSynchronizationObjectFromCpu");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISignalSynchronizationObjectFromCpu(const void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISignalSynchronizationObjectFromCpu(const void* signalSyncInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDISignalSynchronizationObjectFromCpu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(signalSyncInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISignalSynchronizationObjectFromGpu` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1261, `sa=0`).
-/// @param param1 [in] Source type `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU*`.
+/// @param signalSyncInfo [in] Source type `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkSignalSynchronizationObjectFromGpu` (0x2EF330), ordinal 376, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDISignalSynchronizationObjectFromGpu = NtStatus(CBNT_NTAPI*)(const void* param1);
+using TFnNtGdiDdDDISignalSynchronizationObjectFromGpu = NtStatus(CBNT_NTAPI*)(const void* signalSyncInfo);
 /// @brief Dynamically resolves `NtGdiDdDDISignalSynchronizationObjectFromGpu` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDISignalSynchronizationObjectFromGpu, NativeError> ResolveNtGdiDdDDISignalSynchronizationObjectFromGpu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDISignalSynchronizationObjectFromGpu>(s_cache, ModuleNames::Win32u, "NtGdiDdDDISignalSynchronizationObjectFromGpu");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISignalSynchronizationObjectFromGpu(const void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISignalSynchronizationObjectFromGpu(const void* signalSyncInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDISignalSynchronizationObjectFromGpu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(signalSyncInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISignalSynchronizationObjectFromGpu2` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1262, `sa=0`).
-/// @param param1 [in] Source type `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU2*`.
+/// @param signalSyncInfo [in] Source type `CONST D3DKMT_SIGNALSYNCHRONIZATIONOBJECTFROMGPU2*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkSignalSynchronizationObjectFromGpu2` (0x2EF350), ordinal 377, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDISignalSynchronizationObjectFromGpu2 = NtStatus(CBNT_NTAPI*)(const void* param1);
+using TFnNtGdiDdDDISignalSynchronizationObjectFromGpu2 = NtStatus(CBNT_NTAPI*)(const void* signalSyncInfo);
 /// @brief Dynamically resolves `NtGdiDdDDISignalSynchronizationObjectFromGpu2` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDISignalSynchronizationObjectFromGpu2, NativeError> ResolveNtGdiDdDDISignalSynchronizationObjectFromGpu2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDISignalSynchronizationObjectFromGpu2>(s_cache, ModuleNames::Win32u, "NtGdiDdDDISignalSynchronizationObjectFromGpu2");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISignalSynchronizationObjectFromGpu2(const void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISignalSynchronizationObjectFromGpu2(const void* signalSyncInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDISignalSynchronizationObjectFromGpu2();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(signalSyncInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISubmitCommand` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1263, `sa=0`).
@@ -5257,24 +5257,24 @@ using TFnNtGdiDdDDISubmitSignalSyncObjectsToHwQueue = NtStatus(CBNT_NTAPI*)(cons
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDISubmitWaitForSyncObjectsToHwQueue` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1266, `sa=0`).
-/// @param param1 [in] Source type `CONST D3DKMT_SUBMITWAITFORSYNCOBJECTSTOHWQUEUE*`.
+/// @param submitWaitInfo [in] Source type `CONST D3DKMT_SUBMITWAITFORSYNCOBJECTSTOHWQUEUE*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkSubmitWaitForSyncObjectsToHwQueue` (0x34CEC0), ordinal 381, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue = NtStatus(CBNT_NTAPI*)(const void* param1);
+using TFnNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue = NtStatus(CBNT_NTAPI*)(const void* submitWaitInfo);
 /// @brief Dynamically resolves `NtGdiDdDDISubmitWaitForSyncObjectsToHwQueue` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue, NativeError> ResolveNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue>(s_cache, ModuleNames::Win32u, "NtGdiDdDDISubmitWaitForSyncObjectsToHwQueue");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue(const void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue(const void* submitWaitInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDISubmitWaitForSyncObjectsToHwQueue();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(submitWaitInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDITrimProcessCommitment` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1267, `sa=0`).
@@ -5467,45 +5467,45 @@ using TFnNtGdiDdDDIWaitForSynchronizationObject = NtStatus(CBNT_NTAPI*)(const vo
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIWaitForSynchronizationObjectFromCpu` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1270, `sa=0`).
-/// @param param1 [in] Source type `CONST D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMCPU*`.
+/// @param waitSyncInfo [in] Source type `CONST D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMCPU*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkWaitForSynchronizationObjectFromCpu` (0x34A300), ordinal 391, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIWaitForSynchronizationObjectFromCpu = NtStatus(CBNT_NTAPI*)(const void* param1);
+using TFnNtGdiDdDDIWaitForSynchronizationObjectFromCpu = NtStatus(CBNT_NTAPI*)(const void* waitSyncInfo);
 /// @brief Dynamically resolves `NtGdiDdDDIWaitForSynchronizationObjectFromCpu` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIWaitForSynchronizationObjectFromCpu, NativeError> ResolveNtGdiDdDDIWaitForSynchronizationObjectFromCpu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIWaitForSynchronizationObjectFromCpu>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIWaitForSynchronizationObjectFromCpu");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIWaitForSynchronizationObjectFromCpu(const void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIWaitForSynchronizationObjectFromCpu(const void* waitSyncInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIWaitForSynchronizationObjectFromCpu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(waitSyncInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIWaitForSynchronizationObjectFromGpu` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1271, `sa=0`).
-/// @param param1 [in] Source type `CONST D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMGPU*`.
+/// @param waitSyncInfo [in] Source type `CONST D3DKMT_WAITFORSYNCHRONIZATIONOBJECTFROMGPU*`.
 /// @return `NtStatus`
 /// @note Kernel stub: `dxgkrnl.sys!DxgkWaitForSynchronizationObjectFromGpu` (0x2F0E90), ordinal 392, source `sdk_header:shared/d3dkmthk.h`.
-using TFnNtGdiDdDDIWaitForSynchronizationObjectFromGpu = NtStatus(CBNT_NTAPI*)(const void* param1);
+using TFnNtGdiDdDDIWaitForSynchronizationObjectFromGpu = NtStatus(CBNT_NTAPI*)(const void* waitSyncInfo);
 /// @brief Dynamically resolves `NtGdiDdDDIWaitForSynchronizationObjectFromGpu` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiDdDDIWaitForSynchronizationObjectFromGpu, NativeError> ResolveNtGdiDdDDIWaitForSynchronizationObjectFromGpu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiDdDDIWaitForSynchronizationObjectFromGpu>(s_cache, ModuleNames::Win32u, "NtGdiDdDDIWaitForSynchronizationObjectFromGpu");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIWaitForSynchronizationObjectFromGpu(const void* param1) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeNtGdiDdDDIWaitForSynchronizationObjectFromGpu(const void* waitSyncInfo) noexcept
 {
     const auto fn = ResolveNtGdiDdDDIWaitForSynchronizationObjectFromGpu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(waitSyncInfo);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiDdDDIWaitForVerticalBlankEvent` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1272, `sa=0`).

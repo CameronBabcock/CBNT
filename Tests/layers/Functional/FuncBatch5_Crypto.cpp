@@ -498,9 +498,17 @@ TEST(Func_Crypto_NCryptAndCrypt32, EphemeralNCryptKeysAndCrypt32CertsDpapiPfxPkc
         std::uint8_t secret[] = "CBNT_DPAPI_SECRET_123";
         LocalCryptoBlob inBlob{ 21U, secret };
         LocalCryptoBlob encBlob{}, decBlob{};
-        ASSERT_NE(C32::InvokeCryptProtectData(&inBlob, L"CbNtTest", nullptr, nullptr, nullptr, kCryptProtectUiForbidden, &encBlob).value(), 0);
+        constexpr std::uint32_t kCryptProtectLocalMachine = 0x00000004U;
+        std::uint32_t dpapiFlags = kCryptProtectUiForbidden;
+        auto rProt = C32::InvokeCryptProtectData(&inBlob, L"CbNtTest", nullptr, nullptr, nullptr, dpapiFlags, &encBlob);
+        if (!rProt.has_value() || *rProt == 0)
+        {
+            dpapiFlags |= kCryptProtectLocalMachine;
+            rProt = C32::InvokeCryptProtectData(&inBlob, L"CbNtTest", nullptr, nullptr, nullptr, dpapiFlags, &encBlob);
+        }
+        ASSERT_NE(rProt.value(), 0);
         wchar_t* descOut = nullptr;
-        ASSERT_NE(C32::InvokeCryptUnprotectData(&encBlob, &descOut, nullptr, nullptr, nullptr, kCryptProtectUiForbidden, &decBlob).value(), 0);
+        ASSERT_NE(C32::InvokeCryptUnprotectData(&encBlob, &descOut, nullptr, nullptr, nullptr, dpapiFlags, &decBlob).value(), 0);
         EXPECT_EQ(decBlob.cbData, 21U);
         EXPECT_EQ(std::memcmp(decBlob.pbData, secret, 21U), 0);
         ::LocalFree(encBlob.pbData);

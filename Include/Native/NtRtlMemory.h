@@ -4865,24 +4865,24 @@ using TFnRtlZeroHeap = NtStatus(CBNT_NTAPI*)(void* heap, ULongPtr parameter);
 }
 
 /// @brief Exported ntdll routine `RtlZeroMemory` (SDK-verified, ordinal 1699, RVA 0x100F10).
-/// @param param1 [in] Source type `Config`.
-/// @param param2 [in] Source type `sizeof(CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG)`.
+/// @param destination [out] Source type `PVOID`.
+/// @param length [in] Source type `SIZE_T`.
 /// @return `NtStatus`.
-using TFnRtlZeroMemory = NtStatus(CBNT_NTAPI*)(ULongPtr param1, ULongPtr param2);
+using TFnRtlZeroMemory = NtStatus(CBNT_NTAPI*)(void* destination, SizeT length);
 /// @brief Dynamically resolves `RtlZeroMemory` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlZeroMemory, NativeError> ResolveRtlZeroMemory() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnRtlZeroMemory>(s_cache, ModuleNames::NtDll, "RtlZeroMemory");
 }
-[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlZeroMemory(ULongPtr param1, ULongPtr param2) noexcept
+[[nodiscard]] inline std::expected<NtStatus, NativeError> InvokeRtlZeroMemory(void* destination, SizeT length) noexcept
 {
     const auto fn = ResolveRtlZeroMemory();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1, param2);
+    return (*fn)(destination, length);
 }
 
 /// @brief Exported ntdll routine `RtlpNotOwnerCriticalSection` (clean-room binary inference, ordinal 1725, RVA 0x1D2B0).

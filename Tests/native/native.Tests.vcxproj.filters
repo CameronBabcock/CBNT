@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Header Files">
@@ -44,6 +44,19 @@
     <ClCompile Include="NativeMultiModeTests.cpp">
       <Filter>Source Files\Family Tests</Filter>
     </ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_RtlC.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_RtlA.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_RtlB.cpp">
+      <Filter>Source Files\Functional</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_LdrTpEtwCrt.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_SyscallsB.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_NtDll_SyscallsA.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_DxgkDComp.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_UserB.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Wave5_Win32u_GdiUserA.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_NtDll.cpp"><Filter>Functional</Filter></ClCompile>
+    <ClCompile Include="Functional\FuncMulti_Win32u.cpp"><Filter>Functional</Filter></ClCompile>
     <ClCompile Include="Functional\FuncBatch3_NtDll_SyscallsAndZwTwins.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

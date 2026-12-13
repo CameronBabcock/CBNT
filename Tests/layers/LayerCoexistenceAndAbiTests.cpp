@@ -13089,7 +13089,7 @@ static_assert(kCheckExport<ShlwApi::TFnOrdinal_52,7U,false,28>(ShlwApi::kExports
 static_assert(kCheckExport<ShlwApi::TFnOrdinal_53,1U,false,4>(ShlwApi::kExports[41U]));
 static_assert(kCheckExport<ShlwApi::TFnOrdinal_54,4U,false,16>(ShlwApi::kExports[42U]));
 static_assert(kCheckExport<ShlwApi::TFnOrdinal_55,12U,false,48>(ShlwApi::kExports[43U]));
-static_assert(kCheckExport<ShlwApi::TFnOrdinal_56,0U,false,0>(ShlwApi::kExports[44U]));
+static_assert(kCheckExport<ShlwApi::TFnOrdinal_56,4U,false,16>(ShlwApi::kExports[44U]));
 static_assert(kCheckExport<ShlwApi::TFnOrdinal_57,1U,false,4>(ShlwApi::kExports[45U]));
 static_assert(kCheckExport<ShlwApi::TFnOrdinal_58,5U,false,20>(ShlwApi::kExports[46U]));
 static_assert(kCheckExport<ShlwApi::TFnOrdinal_59,5U,false,20>(ShlwApi::kExports[47U]));

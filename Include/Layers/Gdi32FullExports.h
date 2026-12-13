@@ -1067,52 +1067,52 @@ using TFnOrdinal_1000 = std::int32_t(CBNT_WINAPI*)(HANDLE logicalSurface, HANDLE
     return (*fn)(logicalSurface, eventHandle, signalValue, flags);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=1001 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
-using TFnOrdinal_1001 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param, std::int32_t value);
+using TFnOrdinal_1001 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnOrdinal_1001, LoadError> ResolveOrdinal_1001() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_1001>(s_cache, ModuleName, 1001U);
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1001(std::uintptr_t param, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1001(std::uintptr_t contextValue, std::int32_t value) noexcept
 {
     const auto fn = ResolveOrdinal_1001();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, value);
+    return (*fn)(contextValue, value);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=1002 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
-using TFnOrdinal_1002 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param, std::uintptr_t contextValue);
+using TFnOrdinal_1002 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2);
 [[nodiscard]] inline std::expected<TFnOrdinal_1002, LoadError> ResolveOrdinal_1002() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_1002>(s_cache, ModuleName, 1002U);
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1002(std::uintptr_t param, std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1002(std::uintptr_t contextValue, std::uintptr_t contextValue2) noexcept
 {
     const auto fn = ResolveOrdinal_1002();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, contextValue);
+    return (*fn)(contextValue, contextValue2);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=1003 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
-using TFnOrdinal_1003 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param, std::uintptr_t contextValue);
+using TFnOrdinal_1003 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2);
 [[nodiscard]] inline std::expected<TFnOrdinal_1003, LoadError> ResolveOrdinal_1003() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_1003>(s_cache, ModuleName, 1003U);
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1003(std::uintptr_t param, std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1003(std::uintptr_t contextValue, std::uintptr_t contextValue2) noexcept
 {
     const auto fn = ResolveOrdinal_1003();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, contextValue);
+    return (*fn)(contextValue, contextValue2);
 }
 /// @brief Zero-arg stdcall verified by SysWOW64 ret 0 & Build 26340 disassembly. (ord=1005 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B)
 using TFnOrdinal_1005 = std::uintptr_t(CBNT_WINAPI*)();
@@ -1131,20 +1131,20 @@ using TFnOrdinal_1005 = std::uintptr_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=1006 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
-using TFnOrdinal_1006 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param, std::uintptr_t contextValue);
+using TFnOrdinal_1006 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2);
 [[nodiscard]] inline std::expected<TFnOrdinal_1006, LoadError> ResolveOrdinal_1006() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_1006>(s_cache, ModuleName, 1006U);
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1006(std::uintptr_t param, std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1006(std::uintptr_t contextValue, std::uintptr_t contextValue2) noexcept
 {
     const auto fn = ResolveOrdinal_1006();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, contextValue);
+    return (*fn)(contextValue, contextValue2);
 }
 /// @brief RSDS gdi32full.pdb DwmHLSurfGetDirtyRgn + SysWOW64 ret 0x28 (40B stdcall with 8B updateId). (ord=1007 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=40B)
 using TFnOrdinal_1007 = std::int32_t(CBNT_WINAPI*)(HANDLE logicalSurface, std::uint64_t updateId, HRGN* outDirtyRgn, HRGN* outAlphaRgn, HRGN* outClipRgn, std::uint64_t* outTimestamp, std::uint32_t* outFlags, std::uint32_t* outState, std::uint32_t* outCount);
@@ -1163,36 +1163,36 @@ using TFnOrdinal_1007 = std::int32_t(CBNT_WINAPI*)(HANDLE logicalSurface, std::u
     return (*fn)(logicalSurface, updateId, outDirtyRgn, outAlphaRgn, outClipRgn, outTimestamp, outFlags, outState, outCount);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=1009 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnOrdinal_1009 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param);
+using TFnOrdinal_1009 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnOrdinal_1009, LoadError> ResolveOrdinal_1009() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_1009>(s_cache, ModuleName, 1009U);
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1009(std::uintptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1009(std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveOrdinal_1009();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param);
+    return (*fn)(contextValue);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=1010 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnOrdinal_1010 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param);
+using TFnOrdinal_1010 = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnOrdinal_1010, LoadError> ResolveOrdinal_1010() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_1010>(s_cache, ModuleName, 1010U);
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1010(std::uintptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeOrdinal_1010(std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveOrdinal_1010();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param);
+    return (*fn)(contextValue);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=1013 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
 using TFnOrdinal_1013 = std::uintptr_t(CBNT_WINAPI*)(std::int32_t value);
@@ -1355,13 +1355,13 @@ using TFnAngleArc = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int
     return (*fn)(hdc, x, y, r, startAngle, sweepAngle);
 }
 /// @brief Dynamic wrapper for `AnimatePalette` (ord=1064 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnAnimatePalette = std::int32_t(CBNT_WINAPI*)(HPALETTE hPal, std::uint32_t iStartIndex, std::uint32_t cEntries, const void* ppe);
+using TFnAnimatePalette = std::int32_t(CBNT_WINAPI*)(HPALETTE hPal, std::uint32_t iStartIndex, std::uint32_t cEntries, const PALETTEENTRY* ppe);
 [[nodiscard]] inline std::expected<TFnAnimatePalette, LoadError> ResolveAnimatePalette() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAnimatePalette>(s_cache, ModuleName, "AnimatePalette");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAnimatePalette(HPALETTE hPal, std::uint32_t iStartIndex, std::uint32_t cEntries, const void* ppe) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAnimatePalette(HPALETTE hPal, std::uint32_t iStartIndex, std::uint32_t cEntries, const PALETTEENTRY* ppe) noexcept
 {
     const auto fn = ResolveAnimatePalette();
     if (!fn)
@@ -1659,13 +1659,13 @@ using TFnColorMatchToTarget = std::int32_t(CBNT_WINAPI*)(HDC hdc, HDC hdcTarget,
     return (*fn)(hdc, hdcTarget, action);
 }
 /// @brief Dynamic wrapper for `CombineTransform` (ord=1083 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCombineTransform = std::int32_t(CBNT_WINAPI*)(void* xformOut, const void* xform1, const void* xform2);
+using TFnCombineTransform = std::int32_t(CBNT_WINAPI*)(XFORM* xformOut, const XFORM* xform1, const XFORM* xform2);
 [[nodiscard]] inline std::expected<TFnCombineTransform, LoadError> ResolveCombineTransform() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCombineTransform>(s_cache, ModuleName, "CombineTransform");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCombineTransform(void* xformOut, const void* xform1, const void* xform2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCombineTransform(XFORM* xformOut, const XFORM* xform1, const XFORM* xform2) noexcept
 {
     const auto fn = ResolveCombineTransform();
     if (!fn)
@@ -1787,36 +1787,36 @@ using TFnCreateBrushIndirect = HBRUSH(CBNT_WINAPI*)(const void* plbrush);
     return (*fn)(plbrush);
 }
 /// @brief Dynamic wrapper for `CreateColorSpaceA` (ord=1091 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCreateColorSpaceA = HCOLORSPACE(CBNT_WINAPI*)(void* logColorSpace);
+using TFnCreateColorSpaceA = HCOLORSPACE(CBNT_WINAPI*)(void* lcs);
 [[nodiscard]] inline std::expected<TFnCreateColorSpaceA, LoadError> ResolveCreateColorSpaceA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateColorSpaceA>(s_cache, ModuleName, "CreateColorSpaceA");
 }
-[[nodiscard]] inline std::expected<HCOLORSPACE, LoadError> InvokeCreateColorSpaceA(void* logColorSpace) noexcept
+[[nodiscard]] inline std::expected<HCOLORSPACE, LoadError> InvokeCreateColorSpaceA(void* lcs) noexcept
 {
     const auto fn = ResolveCreateColorSpaceA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(logColorSpace);
+    return (*fn)(lcs);
 }
 /// @brief Dynamic wrapper for `CreateColorSpaceW` (ord=1092 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCreateColorSpaceW = HCOLORSPACE(CBNT_WINAPI*)(void* logColorSpace);
+using TFnCreateColorSpaceW = HCOLORSPACE(CBNT_WINAPI*)(void* lcs);
 [[nodiscard]] inline std::expected<TFnCreateColorSpaceW, LoadError> ResolveCreateColorSpaceW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateColorSpaceW>(s_cache, ModuleName, "CreateColorSpaceW");
 }
-[[nodiscard]] inline std::expected<HCOLORSPACE, LoadError> InvokeCreateColorSpaceW(void* logColorSpace) noexcept
+[[nodiscard]] inline std::expected<HCOLORSPACE, LoadError> InvokeCreateColorSpaceW(void* lcs) noexcept
 {
     const auto fn = ResolveCreateColorSpaceW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(logColorSpace);
+    return (*fn)(lcs);
 }
 /// @brief Dynamic wrapper for `CreateCompatibleBitmap` (ord=1093 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
 using TFnCreateCompatibleBitmap = HBITMAP(CBNT_WINAPI*)(HDC hdc, std::int32_t cx, std::int32_t cy);
@@ -1851,13 +1851,13 @@ using TFnCreateCompatibleDC = HDC(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `CreateDCA` (ord=1095 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateDCA = HDC(CBNT_WINAPI*)(const char* pwszDriver, const char* pwszDevice, const char* pszPort, const void* pdm);
+using TFnCreateDCA = HDC(CBNT_WINAPI*)(const char* pwszDriver, const char* pwszDevice, const char* pszPort, const DEVMODEA* pdm);
 [[nodiscard]] inline std::expected<TFnCreateDCA, LoadError> ResolveCreateDCA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDCA>(s_cache, ModuleName, "CreateDCA");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateDCA(const char* pwszDriver, const char* pwszDevice, const char* pszPort, const void* pdm) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateDCA(const char* pwszDriver, const char* pwszDevice, const char* pszPort, const DEVMODEA* pdm) noexcept
 {
     const auto fn = ResolveCreateDCA();
     if (!fn)
@@ -1899,13 +1899,13 @@ using TFnCreateDCExW = std::uint64_t*(CBNT_WINAPI*)(wchar_t* string1, wchar_t* w
     return (*fn)(string1, wideBuffer, sourceString, inputBuffer, ch);
 }
 /// @brief Dynamic wrapper for `CreateDCW` (ord=1097 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=GDI32.CreateDCW).
-using TFnCreateDCW = HDC(CBNT_WINAPI*)(const wchar_t* pwszDriver, const wchar_t* pwszDevice, const wchar_t* pszPort, const void* pdm);
+using TFnCreateDCW = HDC(CBNT_WINAPI*)(const wchar_t* pwszDriver, const wchar_t* pwszDevice, const wchar_t* pszPort, const DEVMODEW* pdm);
 [[nodiscard]] inline std::expected<TFnCreateDCW, LoadError> ResolveCreateDCW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDCW>(s_cache, ModuleName, "CreateDCW");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateDCW(const wchar_t* pwszDriver, const wchar_t* pwszDevice, const wchar_t* pszPort, const void* pdm) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateDCW(const wchar_t* pwszDriver, const wchar_t* pwszDevice, const wchar_t* pszPort, const DEVMODEW* pdm) noexcept
 {
     const auto fn = ResolveCreateDCW();
     if (!fn)
@@ -1947,13 +1947,13 @@ using TFnCreateDIBPatternBrushPt = HBRUSH(CBNT_WINAPI*)(const void* packedDIB, s
     return (*fn)(packedDIB, iUsage);
 }
 /// @brief Dynamic wrapper for `CreateDIBSection` (ord=1100 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
-using TFnCreateDIBSection = HBITMAP(CBNT_WINAPI*)(HDC hdc, const void* bitmapInfo, std::uint32_t usage, void** ppvBits, HANDLE hSection, std::uint32_t offset);
+using TFnCreateDIBSection = HBITMAP(CBNT_WINAPI*)(HDC hdc, const BITMAPINFO* bitmapInfo, std::uint32_t usage, void** ppvBits, HANDLE hSection, std::uint32_t offset);
 [[nodiscard]] inline std::expected<TFnCreateDIBSection, LoadError> ResolveCreateDIBSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDIBSection>(s_cache, ModuleName, "CreateDIBSection");
 }
-[[nodiscard]] inline std::expected<HBITMAP, LoadError> InvokeCreateDIBSection(HDC hdc, const void* bitmapInfo, std::uint32_t usage, void** ppvBits, HANDLE hSection, std::uint32_t offset) noexcept
+[[nodiscard]] inline std::expected<HBITMAP, LoadError> InvokeCreateDIBSection(HDC hdc, const BITMAPINFO* bitmapInfo, std::uint32_t usage, void** ppvBits, HANDLE hSection, std::uint32_t offset) noexcept
 {
     const auto fn = ResolveCreateDIBSection();
     if (!fn)
@@ -1963,13 +1963,13 @@ using TFnCreateDIBSection = HBITMAP(CBNT_WINAPI*)(HDC hdc, const void* bitmapInf
     return (*fn)(hdc, bitmapInfo, usage, ppvBits, hSection, offset);
 }
 /// @brief Dynamic wrapper for `CreateDIBitmap` (ord=1101 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCreateDIBitmap = HBITMAP(CBNT_WINAPI*)(HDC hdc, const void* pbmih, std::uint32_t flInit, const void* pjBits, const void* pbmi, std::uint32_t iUsage);
+using TFnCreateDIBitmap = HBITMAP(CBNT_WINAPI*)(HDC hdc, const void* pbmih, std::uint32_t flInit, const void* pjBits, const BITMAPINFO* pbmi, std::uint32_t iUsage);
 [[nodiscard]] inline std::expected<TFnCreateDIBitmap, LoadError> ResolveCreateDIBitmap() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDIBitmap>(s_cache, ModuleName, "CreateDIBitmap");
 }
-[[nodiscard]] inline std::expected<HBITMAP, LoadError> InvokeCreateDIBitmap(HDC hdc, const void* pbmih, std::uint32_t flInit, const void* pjBits, const void* pbmi, std::uint32_t iUsage) noexcept
+[[nodiscard]] inline std::expected<HBITMAP, LoadError> InvokeCreateDIBitmap(HDC hdc, const void* pbmih, std::uint32_t flInit, const void* pjBits, const BITMAPINFO* pbmi, std::uint32_t iUsage) noexcept
 {
     const auto fn = ResolveCreateDIBitmap();
     if (!fn)
@@ -2027,13 +2027,13 @@ using TFnCreateEllipticRgn = HRGN(CBNT_WINAPI*)(std::int32_t x1, std::int32_t y1
     return (*fn)(x1, y1, x2, y2);
 }
 /// @brief Dynamic wrapper for `CreateEllipticRgnIndirect` (ord=1105 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCreateEllipticRgnIndirect = HRGN(CBNT_WINAPI*)(const void* rect);
+using TFnCreateEllipticRgnIndirect = HRGN(CBNT_WINAPI*)(const RECT* rect);
 [[nodiscard]] inline std::expected<TFnCreateEllipticRgnIndirect, LoadError> ResolveCreateEllipticRgnIndirect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateEllipticRgnIndirect>(s_cache, ModuleName, "CreateEllipticRgnIndirect");
 }
-[[nodiscard]] inline std::expected<HRGN, LoadError> InvokeCreateEllipticRgnIndirect(const void* rect) noexcept
+[[nodiscard]] inline std::expected<HRGN, LoadError> InvokeCreateEllipticRgnIndirect(const RECT* rect) noexcept
 {
     const auto fn = ResolveCreateEllipticRgnIndirect();
     if (!fn)
@@ -2043,13 +2043,13 @@ using TFnCreateEllipticRgnIndirect = HRGN(CBNT_WINAPI*)(const void* rect);
     return (*fn)(rect);
 }
 /// @brief Dynamic wrapper for `CreateEnhMetaFileA` (ord=1106 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateEnhMetaFileA = HDC(CBNT_WINAPI*)(HDC hdc, const char* filename, const void* rect, const char* desc);
+using TFnCreateEnhMetaFileA = HDC(CBNT_WINAPI*)(HDC hdc, const char* filename, const RECT* rect, const char* desc);
 [[nodiscard]] inline std::expected<TFnCreateEnhMetaFileA, LoadError> ResolveCreateEnhMetaFileA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateEnhMetaFileA>(s_cache, ModuleName, "CreateEnhMetaFileA");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateEnhMetaFileA(HDC hdc, const char* filename, const void* rect, const char* desc) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateEnhMetaFileA(HDC hdc, const char* filename, const RECT* rect, const char* desc) noexcept
 {
     const auto fn = ResolveCreateEnhMetaFileA();
     if (!fn)
@@ -2059,13 +2059,13 @@ using TFnCreateEnhMetaFileA = HDC(CBNT_WINAPI*)(HDC hdc, const char* filename, c
     return (*fn)(hdc, filename, rect, desc);
 }
 /// @brief Dynamic wrapper for `CreateEnhMetaFileW` (ord=1107 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateEnhMetaFileW = HDC(CBNT_WINAPI*)(HDC hdc, const wchar_t* filename, const void* rect, const wchar_t* desc);
+using TFnCreateEnhMetaFileW = HDC(CBNT_WINAPI*)(HDC hdc, const wchar_t* filename, const RECT* rect, const wchar_t* desc);
 [[nodiscard]] inline std::expected<TFnCreateEnhMetaFileW, LoadError> ResolveCreateEnhMetaFileW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateEnhMetaFileW>(s_cache, ModuleName, "CreateEnhMetaFileW");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateEnhMetaFileW(HDC hdc, const wchar_t* filename, const void* rect, const wchar_t* desc) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateEnhMetaFileW(HDC hdc, const wchar_t* filename, const RECT* rect, const wchar_t* desc) noexcept
 {
     const auto fn = ResolveCreateEnhMetaFileW();
     if (!fn)
@@ -2091,13 +2091,13 @@ using TFnCreateFontA = HFONT(CBNT_WINAPI*)(std::int32_t cHeight, std::int32_t cW
     return (*fn)(cHeight, cWidth, cEscapement, cOrientation, cWeight, bItalic, bUnderline, bStrikeOut, iCharSet, iOutPrecision, iClipPrecision, iQuality, iPitchAndFamily, pszFaceName);
 }
 /// @brief Dynamic wrapper for `CreateFontIndirectA` (ord=1109 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCreateFontIndirectA = HFONT(CBNT_WINAPI*)(const void* logFont);
+using TFnCreateFontIndirectA = HFONT(CBNT_WINAPI*)(const LOGFONTA* logFont);
 [[nodiscard]] inline std::expected<TFnCreateFontIndirectA, LoadError> ResolveCreateFontIndirectA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFontIndirectA>(s_cache, ModuleName, "CreateFontIndirectA");
 }
-[[nodiscard]] inline std::expected<HFONT, LoadError> InvokeCreateFontIndirectA(const void* logFont) noexcept
+[[nodiscard]] inline std::expected<HFONT, LoadError> InvokeCreateFontIndirectA(const LOGFONTA* logFont) noexcept
 {
     const auto fn = ResolveCreateFontIndirectA();
     if (!fn)
@@ -2139,13 +2139,13 @@ using TFnCreateFontIndirectExW = HFONT(CBNT_WINAPI*)(const void* inputBuffer);
     return (*fn)(inputBuffer);
 }
 /// @brief Dynamic wrapper for `CreateFontIndirectW` (ord=1112 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCreateFontIndirectW = HFONT(CBNT_WINAPI*)(const void* logFont);
+using TFnCreateFontIndirectW = HFONT(CBNT_WINAPI*)(const LOGFONTW* logFont);
 [[nodiscard]] inline std::expected<TFnCreateFontIndirectW, LoadError> ResolveCreateFontIndirectW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFontIndirectW>(s_cache, ModuleName, "CreateFontIndirectW");
 }
-[[nodiscard]] inline std::expected<HFONT, LoadError> InvokeCreateFontIndirectW(const void* logFont) noexcept
+[[nodiscard]] inline std::expected<HFONT, LoadError> InvokeCreateFontIndirectW(const LOGFONTW* logFont) noexcept
 {
     const auto fn = ResolveCreateFontIndirectW();
     if (!fn)
@@ -2219,13 +2219,13 @@ using TFnCreateHatchBrush = HBRUSH(CBNT_WINAPI*)(std::int32_t iHatch, std::uint3
     return (*fn)(iHatch, color);
 }
 /// @brief Dynamic wrapper for `CreateICA` (ord=1117 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateICA = HDC(CBNT_WINAPI*)(const char* pszDriver, const char* pszDevice, const char* pszPort, const void* pdm);
+using TFnCreateICA = HDC(CBNT_WINAPI*)(const char* pszDriver, const char* pszDevice, const char* pszPort, const DEVMODEA* pdm);
 [[nodiscard]] inline std::expected<TFnCreateICA, LoadError> ResolveCreateICA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateICA>(s_cache, ModuleName, "CreateICA");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateICA(const char* pszDriver, const char* pszDevice, const char* pszPort, const void* pdm) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateICA(const char* pszDriver, const char* pszDevice, const char* pszPort, const DEVMODEA* pdm) noexcept
 {
     const auto fn = ResolveCreateICA();
     if (!fn)
@@ -2235,13 +2235,13 @@ using TFnCreateICA = HDC(CBNT_WINAPI*)(const char* pszDriver, const char* pszDev
     return (*fn)(pszDriver, pszDevice, pszPort, pdm);
 }
 /// @brief Dynamic wrapper for `CreateICW` (ord=1118 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=GDI32.CreateICW).
-using TFnCreateICW = HDC(CBNT_WINAPI*)(const wchar_t* pszDriver, const wchar_t* pszDevice, const wchar_t* pszPort, const void* pdm);
+using TFnCreateICW = HDC(CBNT_WINAPI*)(const wchar_t* pszDriver, const wchar_t* pszDevice, const wchar_t* pszPort, const DEVMODEW* pdm);
 [[nodiscard]] inline std::expected<TFnCreateICW, LoadError> ResolveCreateICW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateICW>(s_cache, ModuleName, "CreateICW");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateICW(const wchar_t* pszDriver, const wchar_t* pszDevice, const wchar_t* pszPort, const void* pdm) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeCreateICW(const wchar_t* pszDriver, const wchar_t* pszDevice, const wchar_t* pszPort, const DEVMODEW* pdm) noexcept
 {
     const auto fn = ResolveCreateICW();
     if (!fn)
@@ -2347,13 +2347,13 @@ using TFnCreatePenIndirect = HPEN(CBNT_WINAPI*)(const void* plpen);
     return (*fn)(plpen);
 }
 /// @brief Dynamic wrapper for `CreatePolyPolygonRgn` (ord=1125 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreatePolyPolygonRgn = HRGN(CBNT_WINAPI*)(const void* pptl, const std::int32_t* pc, std::int32_t cPoly, std::int32_t iMode);
+using TFnCreatePolyPolygonRgn = HRGN(CBNT_WINAPI*)(const POINT* pptl, const std::int32_t* pc, std::int32_t cPoly, std::int32_t iMode);
 [[nodiscard]] inline std::expected<TFnCreatePolyPolygonRgn, LoadError> ResolveCreatePolyPolygonRgn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreatePolyPolygonRgn>(s_cache, ModuleName, "CreatePolyPolygonRgn");
 }
-[[nodiscard]] inline std::expected<HRGN, LoadError> InvokeCreatePolyPolygonRgn(const void* pptl, const std::int32_t* pc, std::int32_t cPoly, std::int32_t iMode) noexcept
+[[nodiscard]] inline std::expected<HRGN, LoadError> InvokeCreatePolyPolygonRgn(const POINT* pptl, const std::int32_t* pc, std::int32_t cPoly, std::int32_t iMode) noexcept
 {
     const auto fn = ResolveCreatePolyPolygonRgn();
     if (!fn)
@@ -2475,13 +2475,13 @@ using TFnCreateSolidBrush = HBRUSH(CBNT_WINAPI*)(std::uint32_t color);
     return (*fn)(color);
 }
 /// @brief Dynamic wrapper for `DPtoLP` (ord=1133 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDPtoLP = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point, std::int32_t c);
+using TFnDPtoLP = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* point, std::int32_t c);
 [[nodiscard]] inline std::expected<TFnDPtoLP, LoadError> ResolveDPtoLP() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDPtoLP>(s_cache, ModuleName, "DPtoLP");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDPtoLP(HDC hdc, void* point, std::int32_t c) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDPtoLP(HDC hdc, POINT* point, std::int32_t c) noexcept
 {
     const auto fn = ResolveDPtoLP();
     if (!fn)
@@ -2555,20 +2555,20 @@ using TFnDeleteEnhMetaFile = std::int32_t(CBNT_WINAPI*)(HENHMETAFILE hmf);
     return (*fn)(hmf);
 }
 /// @brief Dynamic wrapper for `DeleteFont` (ord=1011 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnDeleteFont = std::int32_t(CBNT_WINAPI*)(void* context);
+using TFnDeleteFont = std::int32_t(CBNT_WINAPI*)(void* hfont);
 [[nodiscard]] inline std::expected<TFnDeleteFont, LoadError> ResolveDeleteFont() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDeleteFont>(s_cache, ModuleName, "DeleteFont");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeleteFont(void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeleteFont(void* hfont) noexcept
 {
     const auto fn = ResolveDeleteFont();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(hfont);
 }
 /// @brief Dynamic wrapper for `DeleteMetaFile` (ord=1138 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnDeleteMetaFile = std::int32_t(CBNT_WINAPI*)(HMETAFILE hmf);
@@ -3104,20 +3104,20 @@ using TFnEngQueryEMFInfo = std::int32_t(CBNT_WINAPI*)(void* hdev, void* pEMFInfo
     return (*fn)(hdev, pEMFInfo);
 }
 /// @brief Dynamic wrapper for `EngQueryLocalTime` (ord=1167 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnEngQueryLocalTime = void(CBNT_WINAPI*)(void* context);
+using TFnEngQueryLocalTime = void(CBNT_WINAPI*)(void* objectContext);
 [[nodiscard]] inline std::expected<TFnEngQueryLocalTime, LoadError> ResolveEngQueryLocalTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEngQueryLocalTime>(s_cache, ModuleName, "EngQueryLocalTime");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeEngQueryLocalTime(void* context) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeEngQueryLocalTime(void* objectContext) noexcept
 {
     const auto fn = ResolveEngQueryLocalTime();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context);
+    (*fn)(objectContext);
     return {};
 }
 /// @brief Dynamic wrapper for `EngReleaseSemaphore` (ord=1168 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
@@ -3171,20 +3171,20 @@ using TFnEngWideCharToMultiByte = std::int32_t(CBNT_WINAPI*)(std::uint32_t codeP
     return (*fn)(codePage, wideCharString, bytesInWideCharString, multiByteString, bytesInMultiByteString);
 }
 /// @brief Dynamic wrapper for `EnumEnhMetaFile` (ord=1171 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnEnumEnhMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HENHMETAFILE hmf, void* proc, void* param, const void* rect);
+using TFnEnumEnhMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HENHMETAFILE hmf, void* proc, void* context, const RECT* rect);
 [[nodiscard]] inline std::expected<TFnEnumEnhMetaFile, LoadError> ResolveEnumEnhMetaFile() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnumEnhMetaFile>(s_cache, ModuleName, "EnumEnhMetaFile");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumEnhMetaFile(HDC hdc, HENHMETAFILE hmf, void* proc, void* param, const void* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumEnhMetaFile(HDC hdc, HENHMETAFILE hmf, void* proc, void* context, const RECT* rect) noexcept
 {
     const auto fn = ResolveEnumEnhMetaFile();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, hmf, proc, param, rect);
+    return (*fn)(hdc, hmf, proc, context, rect);
 }
 /// @brief Dynamic wrapper for `EnumFontFamiliesA` (ord=1172 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnEnumFontFamiliesA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* logfont, void* proc, std::intptr_t lParam);
@@ -3203,13 +3203,13 @@ using TFnEnumFontFamiliesA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* log
     return (*fn)(hdc, logfont, proc, lParam);
 }
 /// @brief Dynamic wrapper for `EnumFontFamiliesExA` (ord=1173 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnEnumFontFamiliesExA = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags);
+using TFnEnumFontFamiliesExA = std::int32_t(CBNT_WINAPI*)(HDC hdc, LOGFONTA* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnEnumFontFamiliesExA, LoadError> ResolveEnumFontFamiliesExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnumFontFamiliesExA>(s_cache, ModuleName, "EnumFontFamiliesExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumFontFamiliesExA(HDC hdc, void* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumFontFamiliesExA(HDC hdc, LOGFONTA* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveEnumFontFamiliesExA();
     if (!fn)
@@ -3219,13 +3219,13 @@ using TFnEnumFontFamiliesExA = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* logfont
     return (*fn)(hdc, logfont, proc, lParam, dwFlags);
 }
 /// @brief Dynamic wrapper for `EnumFontFamiliesExW` (ord=1174 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnEnumFontFamiliesExW = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags);
+using TFnEnumFontFamiliesExW = std::int32_t(CBNT_WINAPI*)(HDC hdc, LOGFONTW* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnEnumFontFamiliesExW, LoadError> ResolveEnumFontFamiliesExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnumFontFamiliesExW>(s_cache, ModuleName, "EnumFontFamiliesExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumFontFamiliesExW(HDC hdc, void* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumFontFamiliesExW(HDC hdc, LOGFONTW* logfont, void* proc, std::intptr_t lParam, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveEnumFontFamiliesExW();
     if (!fn)
@@ -3283,52 +3283,52 @@ using TFnEnumFontsW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* logfont
     return (*fn)(hdc, logfont, proc, lParam);
 }
 /// @brief Dynamic wrapper for `EnumICMProfilesA` (ord=1178 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnEnumICMProfilesA = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* proc, std::intptr_t param);
+using TFnEnumICMProfilesA = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* proc, std::intptr_t signedParam);
 [[nodiscard]] inline std::expected<TFnEnumICMProfilesA, LoadError> ResolveEnumICMProfilesA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnumICMProfilesA>(s_cache, ModuleName, "EnumICMProfilesA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumICMProfilesA(HDC hdc, void* proc, std::intptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumICMProfilesA(HDC hdc, void* proc, std::intptr_t signedParam) noexcept
 {
     const auto fn = ResolveEnumICMProfilesA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, proc, param);
+    return (*fn)(hdc, proc, signedParam);
 }
 /// @brief Dynamic wrapper for `EnumICMProfilesW` (ord=1179 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnEnumICMProfilesW = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* proc, std::intptr_t param);
+using TFnEnumICMProfilesW = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* proc, std::intptr_t signedParam);
 [[nodiscard]] inline std::expected<TFnEnumICMProfilesW, LoadError> ResolveEnumICMProfilesW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnumICMProfilesW>(s_cache, ModuleName, "EnumICMProfilesW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumICMProfilesW(HDC hdc, void* proc, std::intptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumICMProfilesW(HDC hdc, void* proc, std::intptr_t signedParam) noexcept
 {
     const auto fn = ResolveEnumICMProfilesW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, proc, param);
+    return (*fn)(hdc, proc, signedParam);
 }
 /// @brief Dynamic wrapper for `EnumMetaFile` (ord=1180 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnEnumMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HMETAFILE hmf, void* proc, std::intptr_t param);
+using TFnEnumMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HMETAFILE hmf, void* proc, std::intptr_t signedParam);
 [[nodiscard]] inline std::expected<TFnEnumMetaFile, LoadError> ResolveEnumMetaFile() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnumMetaFile>(s_cache, ModuleName, "EnumMetaFile");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumMetaFile(HDC hdc, HMETAFILE hmf, void* proc, std::intptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnumMetaFile(HDC hdc, HMETAFILE hmf, void* proc, std::intptr_t signedParam) noexcept
 {
     const auto fn = ResolveEnumMetaFile();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, hmf, proc, param);
+    return (*fn)(hdc, hmf, proc, signedParam);
 }
 /// @brief Dynamic wrapper for `EnumObjects` (ord=1181 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnEnumObjects = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t nType, void* func, std::intptr_t lParam);
@@ -3475,13 +3475,13 @@ using TFnExtSelectClipRgnImpl = std::int32_t(CBNT_WINAPI*)(HDC hdc, HRGN hrgn, s
     return (*fn)(hdc, hrgn, flags);
 }
 /// @brief Dynamic wrapper for `ExtTextOutA` (ord=1188 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnExtTextOutA = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const void* rect, const char* string, std::uint32_t c, const std::int32_t* dx);
+using TFnExtTextOutA = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const RECT* rect, const char* string, std::uint32_t c, const std::int32_t* dx);
 [[nodiscard]] inline std::expected<TFnExtTextOutA, LoadError> ResolveExtTextOutA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnExtTextOutA>(s_cache, ModuleName, "ExtTextOutA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeExtTextOutA(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const void* rect, const char* string, std::uint32_t c, const std::int32_t* dx) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeExtTextOutA(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const RECT* rect, const char* string, std::uint32_t c, const std::int32_t* dx) noexcept
 {
     const auto fn = ResolveExtTextOutA();
     if (!fn)
@@ -3507,13 +3507,13 @@ using TFnExtTextOutAImpl = std::int32_t(CBNT_WINAPI*)(void* context, std::int32_
     return (*fn)(context, value, value2, flags, inputBuffer, text, flags2, inputInts);
 }
 /// @brief Dynamic wrapper for `ExtTextOutW` (ord=1189 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnExtTextOutW = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const void* rect, const wchar_t* string, std::uint32_t c, const std::int32_t* dx);
+using TFnExtTextOutW = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const RECT* rect, const wchar_t* string, std::uint32_t c, const std::int32_t* dx);
 [[nodiscard]] inline std::expected<TFnExtTextOutW, LoadError> ResolveExtTextOutW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnExtTextOutW>(s_cache, ModuleName, "ExtTextOutW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeExtTextOutW(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const void* rect, const wchar_t* string, std::uint32_t c, const std::int32_t* dx) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeExtTextOutW(HDC hdc, std::int32_t x, std::int32_t y, std::uint32_t options, const RECT* rect, const wchar_t* string, std::uint32_t c, const std::int32_t* dx) noexcept
 {
     const auto fn = ResolveExtTextOutW();
     if (!fn)
@@ -3587,13 +3587,13 @@ using TFnFillRgn = std::int32_t(CBNT_WINAPI*)(HDC hdc, HRGN hrgn, HBRUSH hbr);
     return (*fn)(hdc, hrgn, hbr);
 }
 /// @brief Dynamic wrapper for `FixBrushOrgEx` (ord=1193 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnFixBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* ptl);
+using TFnFixBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, POINT* ptl);
 [[nodiscard]] inline std::expected<TFnFixBrushOrgEx, LoadError> ResolveFixBrushOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFixBrushOrgEx>(s_cache, ModuleName, "FixBrushOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFixBrushOrgEx(HDC hdc, std::int32_t x, std::int32_t y, void* ptl) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFixBrushOrgEx(HDC hdc, std::int32_t x, std::int32_t y, POINT* ptl) noexcept
 {
     const auto fn = ResolveFixBrushOrgEx();
     if (!fn)
@@ -4036,20 +4036,20 @@ using TFnGdiCurrentProcessSplWow64 = void(CBNT_WINAPI*)();
     return {};
 }
 /// @brief Dynamic wrapper for `GdiDeleteLocalDC` (ord=1027 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnGdiDeleteLocalDC = std::int32_t(CBNT_WINAPI*)(void* context);
+using TFnGdiDeleteLocalDC = std::int32_t(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnGdiDeleteLocalDC, LoadError> ResolveGdiDeleteLocalDC() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGdiDeleteLocalDC>(s_cache, ModuleName, "GdiDeleteLocalDC");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiDeleteLocalDC(void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiDeleteLocalDC(void* targetObject) noexcept
 {
     const auto fn = ResolveGdiDeleteLocalDC();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(targetObject);
 }
 /// @brief Dynamic wrapper for `GdiDeleteSpoolFileHandle` (ord=1215 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGdiDeleteSpoolFileHandle = std::int32_t(CBNT_WINAPI*)(HANDLE spoolFileHandle);
@@ -4615,13 +4615,13 @@ using TFnGdiGetPageHandle = HANDLE(CBNT_WINAPI*)(HANDLE spoolFileHandle, std::ui
     return (*fn)(spoolFileHandle, page, pdwPageType);
 }
 /// @brief Dynamic wrapper for `GdiGetSpoolFileHandle` (ord=1247 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGdiGetSpoolFileHandle = HANDLE(CBNT_WINAPI*)(wchar_t* pwszPrinterName, void* pDevmode, wchar_t* pwszDocName);
+using TFnGdiGetSpoolFileHandle = HANDLE(CBNT_WINAPI*)(wchar_t* pwszPrinterName, DEVMODEW* pDevmode, wchar_t* pwszDocName);
 [[nodiscard]] inline std::expected<TFnGdiGetSpoolFileHandle, LoadError> ResolveGdiGetSpoolFileHandle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGdiGetSpoolFileHandle>(s_cache, ModuleName, "GdiGetSpoolFileHandle");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeGdiGetSpoolFileHandle(wchar_t* pwszPrinterName, void* pDevmode, wchar_t* pwszDocName) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeGdiGetSpoolFileHandle(wchar_t* pwszPrinterName, DEVMODEW* pDevmode, wchar_t* pwszDocName) noexcept
 {
     const auto fn = ResolveGdiGetSpoolFileHandle();
     if (!fn)
@@ -4839,13 +4839,13 @@ using TFnGdiPlayJournal = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std
     return (*fn)(unused1, unused2, unused3, unused4, unused5);
 }
 /// @brief Dynamic wrapper for `GdiPlayPageEMF` (ord=1259 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnGdiPlayPageEMF = std::int32_t(CBNT_WINAPI*)(HANDLE spoolFileHandle, HANDLE hemf, void* prectDocument, void* prectBorder, void* prectClip);
+using TFnGdiPlayPageEMF = std::int32_t(CBNT_WINAPI*)(HANDLE spoolFileHandle, HANDLE hemf, RECT* prectDocument, RECT* prectBorder, RECT* prectClip);
 [[nodiscard]] inline std::expected<TFnGdiPlayPageEMF, LoadError> ResolveGdiPlayPageEMF() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGdiPlayPageEMF>(s_cache, ModuleName, "GdiPlayPageEMF");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiPlayPageEMF(HANDLE spoolFileHandle, HANDLE hemf, void* prectDocument, void* prectBorder, void* prectClip) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiPlayPageEMF(HANDLE spoolFileHandle, HANDLE hemf, RECT* prectDocument, RECT* prectBorder, RECT* prectClip) noexcept
 {
     const auto fn = ResolveGdiPlayPageEMF();
     if (!fn)
@@ -4951,20 +4951,20 @@ using TFnGdiRealizationInfo = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uintptr_t
     return (*fn)(hdc, contextValue);
 }
 /// @brief Dynamic wrapper for `GdiReleaseLocalDC` (ord=1034 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnGdiReleaseLocalDC = std::int32_t(CBNT_WINAPI*)(void* context);
+using TFnGdiReleaseLocalDC = std::int32_t(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnGdiReleaseLocalDC, LoadError> ResolveGdiReleaseLocalDC() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGdiReleaseLocalDC>(s_cache, ModuleName, "GdiReleaseLocalDC");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiReleaseLocalDC(void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiReleaseLocalDC(void* targetObject) noexcept
 {
     const auto fn = ResolveGdiReleaseLocalDC();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(targetObject);
 }
 /// @brief Dynamic wrapper for `GdiResetDCEMF` (ord=1265 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnGdiResetDCEMF = std::int32_t(CBNT_WINAPI*)(HANDLE spoolFileHandle, void* pCurrDM);
@@ -4983,20 +4983,20 @@ using TFnGdiResetDCEMF = std::int32_t(CBNT_WINAPI*)(HANDLE spoolFileHandle, void
     return (*fn)(spoolFileHandle, pCurrDM);
 }
 /// @brief Dynamic wrapper for `GdiSetAttrs` (ord=1035 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnGdiSetAttrs = std::int32_t(CBNT_WINAPI*)(void* context);
+using TFnGdiSetAttrs = std::int32_t(CBNT_WINAPI*)(void* objectContext);
 [[nodiscard]] inline std::expected<TFnGdiSetAttrs, LoadError> ResolveGdiSetAttrs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGdiSetAttrs>(s_cache, ModuleName, "GdiSetAttrs");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiSetAttrs(void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGdiSetAttrs(void* objectContext) noexcept
 {
     const auto fn = ResolveGdiSetAttrs();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(objectContext);
 }
 /// @brief Dynamic wrapper for `GdiSetBatchLimit` (ord=1266 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGdiSetBatchLimit = std::uint32_t(CBNT_WINAPI*)(std::uint32_t dw);
@@ -5257,13 +5257,13 @@ using TFnGetArcDirection = std::int32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `GetAspectRatioFilterEx` (ord=1281 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetAspectRatioFilterEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* size);
+using TFnGetAspectRatioFilterEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, SIZE* size);
 [[nodiscard]] inline std::expected<TFnGetAspectRatioFilterEx, LoadError> ResolveGetAspectRatioFilterEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAspectRatioFilterEx>(s_cache, ModuleName, "GetAspectRatioFilterEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAspectRatioFilterEx(HDC hdc, void* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAspectRatioFilterEx(HDC hdc, SIZE* size) noexcept
 {
     const auto fn = ResolveGetAspectRatioFilterEx();
     if (!fn)
@@ -5305,13 +5305,13 @@ using TFnGetBitmapBits = std::int32_t(CBNT_WINAPI*)(HBITMAP hbit, std::int32_t c
     return (*fn)(hbit, cb, bits);
 }
 /// @brief Dynamic wrapper for `GetBitmapDimensionEx` (ord=1284 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetBitmapDimensionEx = std::int32_t(CBNT_WINAPI*)(HBITMAP hbit, void* size);
+using TFnGetBitmapDimensionEx = std::int32_t(CBNT_WINAPI*)(HBITMAP hbit, SIZE* size);
 [[nodiscard]] inline std::expected<TFnGetBitmapDimensionEx, LoadError> ResolveGetBitmapDimensionEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetBitmapDimensionEx>(s_cache, ModuleName, "GetBitmapDimensionEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetBitmapDimensionEx(HBITMAP hbit, void* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetBitmapDimensionEx(HBITMAP hbit, SIZE* size) noexcept
 {
     const auto fn = ResolveGetBitmapDimensionEx();
     if (!fn)
@@ -5353,13 +5353,13 @@ using TFnGetBkMode = std::int32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `GetBoundsRect` (ord=1287 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetBoundsRect = std::uint32_t(CBNT_WINAPI*)(HDC hdc, void* rect, std::uint32_t flags);
+using TFnGetBoundsRect = std::uint32_t(CBNT_WINAPI*)(HDC hdc, RECT* rect, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnGetBoundsRect, LoadError> ResolveGetBoundsRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetBoundsRect>(s_cache, ModuleName, "GetBoundsRect");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetBoundsRect(HDC hdc, void* rect, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetBoundsRect(HDC hdc, RECT* rect, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveGetBoundsRect();
     if (!fn)
@@ -5385,13 +5385,13 @@ using TFnGetBrushAttributes = std::int32_t(CBNT_WINAPI*)(std::int32_t value);
     return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `GetBrushOrgEx` (ord=1289 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point);
+using TFnGetBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* point);
 [[nodiscard]] inline std::expected<TFnGetBrushOrgEx, LoadError> ResolveGetBrushOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetBrushOrgEx>(s_cache, ModuleName, "GetBrushOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetBrushOrgEx(HDC hdc, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetBrushOrgEx(HDC hdc, POINT* point) noexcept
 {
     const auto fn = ResolveGetBrushOrgEx();
     if (!fn)
@@ -5401,36 +5401,36 @@ using TFnGetBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point);
     return (*fn)(hdc, point);
 }
 /// @brief Dynamic wrapper for `GetCharABCWidthsA` (ord=1290 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetCharABCWidthsA = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* context);
+using TFnGetCharABCWidthsA = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* abc);
 [[nodiscard]] inline std::expected<TFnGetCharABCWidthsA, LoadError> ResolveGetCharABCWidthsA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCharABCWidthsA>(s_cache, ModuleName, "GetCharABCWidthsA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsA(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsA(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* abc) noexcept
 {
     const auto fn = ResolveGetCharABCWidthsA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, wFirst, wLast, context);
+    return (*fn)(hdc, wFirst, wLast, abc);
 }
 /// @brief Dynamic wrapper for `GetCharABCWidthsFloatA` (ord=1291 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetCharABCWidthsFloatA = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* context);
+using TFnGetCharABCWidthsFloatA = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* abc);
 [[nodiscard]] inline std::expected<TFnGetCharABCWidthsFloatA, LoadError> ResolveGetCharABCWidthsFloatA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCharABCWidthsFloatA>(s_cache, ModuleName, "GetCharABCWidthsFloatA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsFloatA(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsFloatA(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* abc) noexcept
 {
     const auto fn = ResolveGetCharABCWidthsFloatA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, iFirst, iLast, context);
+    return (*fn)(hdc, iFirst, iLast, abc);
 }
 /// @brief Verified via wgdi32full.pdb `_GetCharABCWidthsFloatI@20` (5x4B = 20B). (ord=1292 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=20B)
 using TFnGetCharABCWidthsFloatI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t firstGlyph, std::uint32_t count, const std::uint16_t* glyphIndices, void* abcFloat);
@@ -5449,20 +5449,20 @@ using TFnGetCharABCWidthsFloatI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint3
     return (*fn)(hdc, firstGlyph, count, glyphIndices, abcFloat);
 }
 /// @brief Dynamic wrapper for `GetCharABCWidthsFloatW` (ord=1293 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetCharABCWidthsFloatW = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* context);
+using TFnGetCharABCWidthsFloatW = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* abc);
 [[nodiscard]] inline std::expected<TFnGetCharABCWidthsFloatW, LoadError> ResolveGetCharABCWidthsFloatW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCharABCWidthsFloatW>(s_cache, ModuleName, "GetCharABCWidthsFloatW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsFloatW(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsFloatW(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, void* abc) noexcept
 {
     const auto fn = ResolveGetCharABCWidthsFloatW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, iFirst, iLast, context);
+    return (*fn)(hdc, iFirst, iLast, abc);
 }
 /// @brief Dynamic wrapper for `GetCharABCWidthsI` (ord=1294 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnGetCharABCWidthsI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t giFirst, std::uint32_t cgi, std::uint16_t* pgi, void* pabc);
@@ -5481,20 +5481,20 @@ using TFnGetCharABCWidthsI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t g
     return (*fn)(hdc, giFirst, cgi, pgi, pabc);
 }
 /// @brief Dynamic wrapper for `GetCharABCWidthsW` (ord=1295 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetCharABCWidthsW = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* context);
+using TFnGetCharABCWidthsW = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* abc);
 [[nodiscard]] inline std::expected<TFnGetCharABCWidthsW, LoadError> ResolveGetCharABCWidthsW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCharABCWidthsW>(s_cache, ModuleName, "GetCharABCWidthsW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsW(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCharABCWidthsW(HDC hdc, std::uint32_t wFirst, std::uint32_t wLast, void* abc) noexcept
 {
     const auto fn = ResolveGetCharABCWidthsW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, wFirst, wLast, context);
+    return (*fn)(hdc, wFirst, wLast, abc);
 }
 /// @brief Dynamic wrapper for `GetCharWidth32A` (ord=1296 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnGetCharWidth32A = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t iFirst, std::uint32_t iLast, std::int32_t* buffer);
@@ -5641,13 +5641,13 @@ using TFnGetCharacterPlacementW = std::uint32_t(CBNT_WINAPI*)(HDC hdc, const wch
     return (*fn)(hdc, string, nCount, nMexExtent, results, dwFlags);
 }
 /// @brief Dynamic wrapper for `GetClipBox` (ord=1305 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetClipBox = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* rect);
+using TFnGetClipBox = std::int32_t(CBNT_WINAPI*)(HDC hdc, RECT* rect);
 [[nodiscard]] inline std::expected<TFnGetClipBox, LoadError> ResolveGetClipBox() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClipBox>(s_cache, ModuleName, "GetClipBox");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClipBox(HDC hdc, void* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClipBox(HDC hdc, RECT* rect) noexcept
 {
     const auto fn = ResolveGetClipBox();
     if (!fn)
@@ -5705,20 +5705,20 @@ using TFnGetCodePage = std::uint32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `GetColorAdjustment` (ord=1308 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetColorAdjustment = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* colorAdjustment);
+using TFnGetColorAdjustment = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* ca);
 [[nodiscard]] inline std::expected<TFnGetColorAdjustment, LoadError> ResolveGetColorAdjustment() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetColorAdjustment>(s_cache, ModuleName, "GetColorAdjustment");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetColorAdjustment(HDC hdc, const void* colorAdjustment) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetColorAdjustment(HDC hdc, const void* ca) noexcept
 {
     const auto fn = ResolveGetColorAdjustment();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, colorAdjustment);
+    return (*fn)(hdc, ca);
 }
 /// @brief Dynamic wrapper for `GetColorSpace` (ord=1309 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetColorSpace = HCOLORSPACE(CBNT_WINAPI*)(HDC hdc);
@@ -5753,13 +5753,13 @@ using TFnGetCurrentObject = HGDIOBJ(CBNT_WINAPI*)(HDC hdc, std::uint32_t type);
     return (*fn)(hdc, type);
 }
 /// @brief Dynamic wrapper for `GetCurrentPositionEx` (ord=1311 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetCurrentPositionEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point);
+using TFnGetCurrentPositionEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* point);
 [[nodiscard]] inline std::expected<TFnGetCurrentPositionEx, LoadError> ResolveGetCurrentPositionEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCurrentPositionEx>(s_cache, ModuleName, "GetCurrentPositionEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCurrentPositionEx(HDC hdc, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCurrentPositionEx(HDC hdc, POINT* point) noexcept
 {
     const auto fn = ResolveGetCurrentPositionEx();
     if (!fn)
@@ -5801,13 +5801,13 @@ using TFnGetDCDpiScaleValue = std::uintptr_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `GetDCOrgEx` (ord=1314 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetDCOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point);
+using TFnGetDCOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* point);
 [[nodiscard]] inline std::expected<TFnGetDCOrgEx, LoadError> ResolveGetDCOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDCOrgEx>(s_cache, ModuleName, "GetDCOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDCOrgEx(HDC hdc, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDCOrgEx(HDC hdc, POINT* point) noexcept
 {
     const auto fn = ResolveGetDCOrgEx();
     if (!fn)
@@ -6025,13 +6025,13 @@ using TFnGetEnhMetaFileHeader = std::uint32_t(CBNT_WINAPI*)(HENHMETAFILE hemf, s
     return (*fn)(hemf, nSize, enhMetaHeader);
 }
 /// @brief Dynamic wrapper for `GetEnhMetaFilePaletteEntries` (ord=1328 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetEnhMetaFilePaletteEntries = std::uint32_t(CBNT_WINAPI*)(HENHMETAFILE hemf, std::uint32_t nNumEntries, void* paletteEntries);
+using TFnGetEnhMetaFilePaletteEntries = std::uint32_t(CBNT_WINAPI*)(HENHMETAFILE hemf, std::uint32_t nNumEntries, PALETTEENTRY* paletteEntries);
 [[nodiscard]] inline std::expected<TFnGetEnhMetaFilePaletteEntries, LoadError> ResolveGetEnhMetaFilePaletteEntries() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetEnhMetaFilePaletteEntries>(s_cache, ModuleName, "GetEnhMetaFilePaletteEntries");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetEnhMetaFilePaletteEntries(HENHMETAFILE hemf, std::uint32_t nNumEntries, void* paletteEntries) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetEnhMetaFilePaletteEntries(HENHMETAFILE hemf, std::uint32_t nNumEntries, PALETTEENTRY* paletteEntries) noexcept
 {
     const auto fn = ResolveGetEnhMetaFilePaletteEntries();
     if (!fn)
@@ -6105,20 +6105,20 @@ using TFnGetFontData = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t dwTabl
     return (*fn)(hdc, dwTable, dwOffset, pvBuffer, cjBuffer);
 }
 /// @brief Dynamic wrapper for `GetFontDataImpl` (ord=1038 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=20B).
-using TFnGetFontDataImpl = std::uint32_t(CBNT_WINAPI*)(void* context, std::uint32_t flags, std::uint32_t flags2, void* context2, std::uint32_t flags3);
+using TFnGetFontDataImpl = std::uint32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t flags3);
 [[nodiscard]] inline std::expected<TFnGetFontDataImpl, LoadError> ResolveGetFontDataImpl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFontDataImpl>(s_cache, ModuleName, "GetFontDataImpl");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFontDataImpl(void* context, std::uint32_t flags, std::uint32_t flags2, void* context2, std::uint32_t flags3) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFontDataImpl(void* objectContext, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t flags3) noexcept
 {
     const auto fn = ResolveGetFontDataImpl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags, flags2, context2, flags3);
+    return (*fn)(objectContext, flags, flags2, context, flags3);
 }
 /// @brief SysWOW64 lea eax,[ebp+10h] passed to NtGdiGetFontFileData proves 8B fileOffset (24B stdcall). (ord=1333 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=24B)
 using TFnGetFontFileData = std::int32_t(CBNT_WINAPI*)(std::uint32_t fileCollectionId, std::uint32_t fileIndex, std::uint64_t fileOffset, void* buffer, std::uint32_t bufferBytes);
@@ -6201,20 +6201,20 @@ using TFnGetFontResourceInfoW = std::uintptr_t(CBNT_WINAPI*)(wchar_t* fileName, 
     return (*fn)(fileName, outValue, context, value);
 }
 /// @brief Dynamic wrapper for `GetFontUnicodeRanges` (ord=1338 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetFontUnicodeRanges = std::uint32_t(CBNT_WINAPI*)(HDC hdc, void* glyphSet);
+using TFnGetFontUnicodeRanges = std::uint32_t(CBNT_WINAPI*)(HDC hdc, void* gs);
 [[nodiscard]] inline std::expected<TFnGetFontUnicodeRanges, LoadError> ResolveGetFontUnicodeRanges() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFontUnicodeRanges>(s_cache, ModuleName, "GetFontUnicodeRanges");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFontUnicodeRanges(HDC hdc, void* glyphSet) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFontUnicodeRanges(HDC hdc, void* gs) noexcept
 {
     const auto fn = ResolveGetFontUnicodeRanges();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, glyphSet);
+    return (*fn)(hdc, gs);
 }
 /// @brief Dynamic wrapper for `GetGlyphIndicesA` (ord=1339 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnGetGlyphIndicesA = std::uint32_t(CBNT_WINAPI*)(HDC hdc, const char* str, std::int32_t c, std::uint16_t* pgi, std::uint32_t fl);
@@ -6249,52 +6249,52 @@ using TFnGetGlyphIndicesW = std::uint32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* 
     return (*fn)(hdc, str, c, pgi, fl);
 }
 /// @brief Dynamic wrapper for `GetGlyphOutlineA` (ord=1341 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnGetGlyphOutlineA = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, void* glyphMetrics, std::uint32_t cjBuffer, void* pvBuffer, const void* matrix);
+using TFnGetGlyphOutlineA = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, GLYPHMETRICS* gm, std::uint32_t cjBuffer, void* pvBuffer, const MAT2* matrix);
 [[nodiscard]] inline std::expected<TFnGetGlyphOutlineA, LoadError> ResolveGetGlyphOutlineA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetGlyphOutlineA>(s_cache, ModuleName, "GetGlyphOutlineA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetGlyphOutlineA(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, void* glyphMetrics, std::uint32_t cjBuffer, void* pvBuffer, const void* matrix) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetGlyphOutlineA(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, GLYPHMETRICS* gm, std::uint32_t cjBuffer, void* pvBuffer, const MAT2* matrix) noexcept
 {
     const auto fn = ResolveGetGlyphOutlineA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, uChar, fuFormat, glyphMetrics, cjBuffer, pvBuffer, matrix);
+    return (*fn)(hdc, uChar, fuFormat, gm, cjBuffer, pvBuffer, matrix);
 }
 /// @brief Dynamic wrapper for `GetGlyphOutlineW` (ord=1342 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnGetGlyphOutlineW = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, void* glyphMetrics, std::uint32_t cjBuffer, void* pvBuffer, const void* matrix);
+using TFnGetGlyphOutlineW = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, GLYPHMETRICS* gm, std::uint32_t cjBuffer, void* pvBuffer, const MAT2* matrix);
 [[nodiscard]] inline std::expected<TFnGetGlyphOutlineW, LoadError> ResolveGetGlyphOutlineW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetGlyphOutlineW>(s_cache, ModuleName, "GetGlyphOutlineW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetGlyphOutlineW(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, void* glyphMetrics, std::uint32_t cjBuffer, void* pvBuffer, const void* matrix) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetGlyphOutlineW(HDC hdc, std::uint32_t uChar, std::uint32_t fuFormat, GLYPHMETRICS* gm, std::uint32_t cjBuffer, void* pvBuffer, const MAT2* matrix) noexcept
 {
     const auto fn = ResolveGetGlyphOutlineW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, uChar, fuFormat, glyphMetrics, cjBuffer, pvBuffer, matrix);
+    return (*fn)(hdc, uChar, fuFormat, gm, cjBuffer, pvBuffer, matrix);
 }
 /// @brief Dynamic wrapper for `GetGlyphOutlineWow` (ord=1039 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=28B).
-using TFnGetGlyphOutlineWow = std::uint32_t(CBNT_WINAPI*)(void* context, std::uint32_t flags, std::uint32_t flags2, void* context2, std::uint32_t flags3, void* context3, const void* inputBuffer);
+using TFnGetGlyphOutlineWow = std::uint32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t flags3, void* context2, const void* inputBuffer);
 [[nodiscard]] inline std::expected<TFnGetGlyphOutlineWow, LoadError> ResolveGetGlyphOutlineWow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetGlyphOutlineWow>(s_cache, ModuleName, "GetGlyphOutlineWow");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetGlyphOutlineWow(void* context, std::uint32_t flags, std::uint32_t flags2, void* context2, std::uint32_t flags3, void* context3, const void* inputBuffer) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetGlyphOutlineWow(void* objectContext, std::uint32_t flags, std::uint32_t flags2, void* context, std::uint32_t flags3, void* context2, const void* inputBuffer) noexcept
 {
     const auto fn = ResolveGetGlyphOutlineWow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags, flags2, context2, flags3, context3, inputBuffer);
+    return (*fn)(objectContext, flags, flags2, context, flags3, context2, inputBuffer);
 }
 /// @brief Dynamic wrapper for `GetGraphicsMode` (ord=1343 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetGraphicsMode = std::int32_t(CBNT_WINAPI*)(HDC hdc);
@@ -6313,20 +6313,20 @@ using TFnGetGraphicsMode = std::int32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=1344 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnGetHFONT = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param);
+using TFnGetHFONT = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnGetHFONT, LoadError> ResolveGetHFONT() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetHFONT>(s_cache, ModuleName, "GetHFONT");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeGetHFONT(std::uintptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeGetHFONT(std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveGetHFONT();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param);
+    return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `GetICMProfileA` (ord=1345 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnGetICMProfileA = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t* pBufSize, char* pszFilename);
@@ -6649,13 +6649,13 @@ using TFnGetOutlineTextMetricsW = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint
     return (*fn)(hdc, cjCopy, potm);
 }
 /// @brief Dynamic wrapper for `GetPaletteEntries` (ord=1365 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetPaletteEntries = std::uint32_t(CBNT_WINAPI*)(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, void* pPalEntries);
+using TFnGetPaletteEntries = std::uint32_t(CBNT_WINAPI*)(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, PALETTEENTRY* pPalEntries);
 [[nodiscard]] inline std::expected<TFnGetPaletteEntries, LoadError> ResolveGetPaletteEntries() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetPaletteEntries>(s_cache, ModuleName, "GetPaletteEntries");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetPaletteEntries(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, void* pPalEntries) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetPaletteEntries(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, PALETTEENTRY* pPalEntries) noexcept
 {
     const auto fn = ResolveGetPaletteEntries();
     if (!fn)
@@ -6665,13 +6665,13 @@ using TFnGetPaletteEntries = std::uint32_t(CBNT_WINAPI*)(HPALETTE hpal, std::uin
     return (*fn)(hpal, iStart, cEntries, pPalEntries);
 }
 /// @brief Dynamic wrapper for `GetPath` (ord=1366 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetPath = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* apt, std::uint8_t* aj, std::int32_t cpt);
+using TFnGetPath = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* apt, std::uint8_t* aj, std::int32_t cpt);
 [[nodiscard]] inline std::expected<TFnGetPath, LoadError> ResolveGetPath() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetPath>(s_cache, ModuleName, "GetPath");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetPath(HDC hdc, void* apt, std::uint8_t* aj, std::int32_t cpt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetPath(HDC hdc, POINT* apt, std::uint8_t* aj, std::int32_t cpt) noexcept
 {
     const auto fn = ResolveGetPath();
     if (!fn)
@@ -6777,20 +6777,20 @@ using TFnGetRandomRgn = std::int32_t(CBNT_WINAPI*)(HDC hdc, HRGN hrgn, std::int3
     return (*fn)(hdc, hrgn, i);
 }
 /// @brief Dynamic wrapper for `GetRasterizerCaps` (ord=1373 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetRasterizerCaps = std::int32_t(CBNT_WINAPI*)(void* rasterStatus, std::uint32_t cjBytes);
+using TFnGetRasterizerCaps = std::int32_t(CBNT_WINAPI*)(void* raststat, std::uint32_t cjBytes);
 [[nodiscard]] inline std::expected<TFnGetRasterizerCaps, LoadError> ResolveGetRasterizerCaps() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetRasterizerCaps>(s_cache, ModuleName, "GetRasterizerCaps");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetRasterizerCaps(void* rasterStatus, std::uint32_t cjBytes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetRasterizerCaps(void* raststat, std::uint32_t cjBytes) noexcept
 {
     const auto fn = ResolveGetRasterizerCaps();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(rasterStatus, cjBytes);
+    return (*fn)(raststat, cjBytes);
 }
 /// @brief Dynamic wrapper for `GetRegionData` (ord=1374 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
 using TFnGetRegionData = std::uint32_t(CBNT_WINAPI*)(HRGN hrgn, std::uint32_t nCount, void* rgnData);
@@ -6825,13 +6825,13 @@ using TFnGetRelAbs = std::int32_t(CBNT_WINAPI*)(HDC deviceContext, std::uint32_t
     return (*fn)(deviceContext, reserved);
 }
 /// @brief Dynamic wrapper for `GetRgnBox` (ord=1376 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetRgnBox = std::int32_t(CBNT_WINAPI*)(HRGN hrgn, void* rect);
+using TFnGetRgnBox = std::int32_t(CBNT_WINAPI*)(HRGN hrgn, RECT* rect);
 [[nodiscard]] inline std::expected<TFnGetRgnBox, LoadError> ResolveGetRgnBox() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetRgnBox>(s_cache, ModuleName, "GetRgnBox");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetRgnBox(HRGN hrgn, void* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetRgnBox(HRGN hrgn, RECT* rect) noexcept
 {
     const auto fn = ResolveGetRgnBox();
     if (!fn)
@@ -6889,13 +6889,13 @@ using TFnGetStringBitmapA = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextV
     return (*fn)(contextValue, multiByteStr, cbMultiByte, flags, contextValue2);
 }
 /// @brief Dynamic wrapper for `GetSystemPaletteEntries` (ord=1380 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetSystemPaletteEntries = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t iStart, std::uint32_t cEntries, void* pPalEntries);
+using TFnGetSystemPaletteEntries = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t iStart, std::uint32_t cEntries, PALETTEENTRY* pPalEntries);
 [[nodiscard]] inline std::expected<TFnGetSystemPaletteEntries, LoadError> ResolveGetSystemPaletteEntries() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSystemPaletteEntries>(s_cache, ModuleName, "GetSystemPaletteEntries");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetSystemPaletteEntries(HDC hdc, std::uint32_t iStart, std::uint32_t cEntries, void* pPalEntries) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetSystemPaletteEntries(HDC hdc, std::uint32_t iStart, std::uint32_t cEntries, PALETTEENTRY* pPalEntries) noexcept
 {
     const auto fn = ResolveGetSystemPaletteEntries();
     if (!fn)
@@ -7001,13 +7001,13 @@ using TFnGetTextColor = std::uint32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `GetTextExtentExPointA` (ord=1387 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnGetTextExtentExPointA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, void* size);
+using TFnGetTextExtentExPointA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, SIZE* size);
 [[nodiscard]] inline std::expected<TFnGetTextExtentExPointA, LoadError> ResolveGetTextExtentExPointA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentExPointA>(s_cache, ModuleName, "GetTextExtentExPointA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentExPointA(HDC hdc, const char* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, void* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentExPointA(HDC hdc, const char* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, SIZE* size) noexcept
 {
     const auto fn = ResolveGetTextExtentExPointA();
     if (!fn)
@@ -7017,13 +7017,13 @@ using TFnGetTextExtentExPointA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char*
     return (*fn)(hdc, string, cchString, nMaxExtent, fit, dx, size);
 }
 /// @brief Dynamic wrapper for `GetTextExtentExPointI` (ord=1388 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnGetTextExtentExPointI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint16_t* string, std::int32_t cwchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, void* size);
+using TFnGetTextExtentExPointI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint16_t* string, std::int32_t cwchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, SIZE* size);
 [[nodiscard]] inline std::expected<TFnGetTextExtentExPointI, LoadError> ResolveGetTextExtentExPointI() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentExPointI>(s_cache, ModuleName, "GetTextExtentExPointI");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentExPointI(HDC hdc, std::uint16_t* string, std::int32_t cwchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, void* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentExPointI(HDC hdc, std::uint16_t* string, std::int32_t cwchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, SIZE* size) noexcept
 {
     const auto fn = ResolveGetTextExtentExPointI();
     if (!fn)
@@ -7033,13 +7033,13 @@ using TFnGetTextExtentExPointI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint16
     return (*fn)(hdc, string, cwchString, nMaxExtent, fit, dx, size);
 }
 /// @brief Dynamic wrapper for `GetTextExtentExPointW` (ord=1389 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnGetTextExtentExPointW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, void* size);
+using TFnGetTextExtentExPointW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, SIZE* size);
 [[nodiscard]] inline std::expected<TFnGetTextExtentExPointW, LoadError> ResolveGetTextExtentExPointW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentExPointW>(s_cache, ModuleName, "GetTextExtentExPointW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentExPointW(HDC hdc, const wchar_t* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, void* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentExPointW(HDC hdc, const wchar_t* string, std::int32_t cchString, std::int32_t nMaxExtent, std::int32_t* fit, std::int32_t* dx, SIZE* size) noexcept
 {
     const auto fn = ResolveGetTextExtentExPointW();
     if (!fn)
@@ -7049,29 +7049,29 @@ using TFnGetTextExtentExPointW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar
     return (*fn)(hdc, string, cchString, nMaxExtent, fit, dx, size);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 28 & Build 26340 decomp (Rule-0). (ord=1390 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=28B)
-using TFnGetTextExtentExPointWPri = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6);
+using TFnGetTextExtentExPointWPri = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue22, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6);
 [[nodiscard]] inline std::expected<TFnGetTextExtentExPointWPri, LoadError> ResolveGetTextExtentExPointWPri() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentExPointWPri>(s_cache, ModuleName, "GetTextExtentExPointWPri");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeGetTextExtentExPointWPri(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeGetTextExtentExPointWPri(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue22, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uintptr_t contextValue6) noexcept
 {
     const auto fn = ResolveGetTextExtentExPointWPri();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, contextValue, contextValue2, contextValue3, contextValue4, contextValue5, contextValue6);
+    return (*fn)(contextValue, contextValue2, contextValue22, contextValue3, contextValue4, contextValue5, contextValue6);
 }
 /// @brief Dynamic wrapper for `GetTextExtentPoint32A` (ord=1391 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetTextExtentPoint32A = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* string, std::int32_t c, void* psizl);
+using TFnGetTextExtentPoint32A = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* string, std::int32_t c, SIZE* psizl);
 [[nodiscard]] inline std::expected<TFnGetTextExtentPoint32A, LoadError> ResolveGetTextExtentPoint32A() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentPoint32A>(s_cache, ModuleName, "GetTextExtentPoint32A");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPoint32A(HDC hdc, const char* string, std::int32_t c, void* psizl) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPoint32A(HDC hdc, const char* string, std::int32_t c, SIZE* psizl) noexcept
 {
     const auto fn = ResolveGetTextExtentPoint32A();
     if (!fn)
@@ -7081,13 +7081,13 @@ using TFnGetTextExtentPoint32A = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char*
     return (*fn)(hdc, string, c, psizl);
 }
 /// @brief Dynamic wrapper for `GetTextExtentPoint32W` (ord=1392 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetTextExtentPoint32W = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* string, std::int32_t c, void* psizl);
+using TFnGetTextExtentPoint32W = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* string, std::int32_t c, SIZE* psizl);
 [[nodiscard]] inline std::expected<TFnGetTextExtentPoint32W, LoadError> ResolveGetTextExtentPoint32W() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentPoint32W>(s_cache, ModuleName, "GetTextExtentPoint32W");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPoint32W(HDC hdc, const wchar_t* string, std::int32_t c, void* psizl) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPoint32W(HDC hdc, const wchar_t* string, std::int32_t c, SIZE* psizl) noexcept
 {
     const auto fn = ResolveGetTextExtentPoint32W();
     if (!fn)
@@ -7097,13 +7097,13 @@ using TFnGetTextExtentPoint32W = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar
     return (*fn)(hdc, string, c, psizl);
 }
 /// @brief Dynamic wrapper for `GetTextExtentPointA` (ord=1393 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetTextExtentPointA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* string, std::int32_t c, void* str);
+using TFnGetTextExtentPointA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* string, std::int32_t c, SIZE* str);
 [[nodiscard]] inline std::expected<TFnGetTextExtentPointA, LoadError> ResolveGetTextExtentPointA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentPointA>(s_cache, ModuleName, "GetTextExtentPointA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPointA(HDC hdc, const char* string, std::int32_t c, void* str) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPointA(HDC hdc, const char* string, std::int32_t c, SIZE* str) noexcept
 {
     const auto fn = ResolveGetTextExtentPointA();
     if (!fn)
@@ -7113,13 +7113,13 @@ using TFnGetTextExtentPointA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const char* s
     return (*fn)(hdc, string, c, str);
 }
 /// @brief Dynamic wrapper for `GetTextExtentPointI` (ord=1394 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetTextExtentPointI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint16_t* pgiIn, std::int32_t cgi, void* psize);
+using TFnGetTextExtentPointI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint16_t* pgiIn, std::int32_t cgi, SIZE* psize);
 [[nodiscard]] inline std::expected<TFnGetTextExtentPointI, LoadError> ResolveGetTextExtentPointI() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentPointI>(s_cache, ModuleName, "GetTextExtentPointI");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPointI(HDC hdc, std::uint16_t* pgiIn, std::int32_t cgi, void* psize) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPointI(HDC hdc, std::uint16_t* pgiIn, std::int32_t cgi, SIZE* psize) noexcept
 {
     const auto fn = ResolveGetTextExtentPointI();
     if (!fn)
@@ -7129,13 +7129,13 @@ using TFnGetTextExtentPointI = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint16_t
     return (*fn)(hdc, pgiIn, cgi, psize);
 }
 /// @brief Dynamic wrapper for `GetTextExtentPointW` (ord=1395 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetTextExtentPointW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* string, std::int32_t c, void* str);
+using TFnGetTextExtentPointW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const wchar_t* string, std::int32_t c, SIZE* str);
 [[nodiscard]] inline std::expected<TFnGetTextExtentPointW, LoadError> ResolveGetTextExtentPointW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextExtentPointW>(s_cache, ModuleName, "GetTextExtentPointW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPointW(HDC hdc, const wchar_t* string, std::int32_t c, void* str) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextExtentPointW(HDC hdc, const wchar_t* string, std::int32_t c, SIZE* str) noexcept
 {
     const auto fn = ResolveGetTextExtentPointW();
     if (!fn)
@@ -7193,13 +7193,13 @@ using TFnGetTextFaceW = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t c, wcha
     return (*fn)(hdc, c, name);
 }
 /// @brief Dynamic wrapper for `GetTextMetricsA` (ord=1399 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetTextMetricsA = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* textMetric);
+using TFnGetTextMetricsA = std::int32_t(CBNT_WINAPI*)(HDC hdc, TEXTMETRICA* textMetric);
 [[nodiscard]] inline std::expected<TFnGetTextMetricsA, LoadError> ResolveGetTextMetricsA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextMetricsA>(s_cache, ModuleName, "GetTextMetricsA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextMetricsA(HDC hdc, void* textMetric) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextMetricsA(HDC hdc, TEXTMETRICA* textMetric) noexcept
 {
     const auto fn = ResolveGetTextMetricsA();
     if (!fn)
@@ -7209,29 +7209,29 @@ using TFnGetTextMetricsA = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* textMetric)
     return (*fn)(hdc, textMetric);
 }
 /// @brief Dynamic wrapper for `GetTextMetricsAImpl` (ord=1040 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=8B).
-using TFnGetTextMetricsAImpl = std::int32_t(CBNT_WINAPI*)(void* context, void* context2);
+using TFnGetTextMetricsAImpl = std::int32_t(CBNT_WINAPI*)(void* objectContext, void* context);
 [[nodiscard]] inline std::expected<TFnGetTextMetricsAImpl, LoadError> ResolveGetTextMetricsAImpl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextMetricsAImpl>(s_cache, ModuleName, "GetTextMetricsAImpl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextMetricsAImpl(void* context, void* context2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextMetricsAImpl(void* objectContext, void* context) noexcept
 {
     const auto fn = ResolveGetTextMetricsAImpl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, context2);
+    return (*fn)(objectContext, context);
 }
 /// @brief Dynamic wrapper for `GetTextMetricsW` (ord=1400 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetTextMetricsW = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* textMetric);
+using TFnGetTextMetricsW = std::int32_t(CBNT_WINAPI*)(HDC hdc, TEXTMETRICW* textMetric);
 [[nodiscard]] inline std::expected<TFnGetTextMetricsW, LoadError> ResolveGetTextMetricsW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTextMetricsW>(s_cache, ModuleName, "GetTextMetricsW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextMetricsW(HDC hdc, void* textMetric) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTextMetricsW(HDC hdc, TEXTMETRICW* textMetric) noexcept
 {
     const auto fn = ResolveGetTextMetricsW();
     if (!fn)
@@ -7257,13 +7257,13 @@ using TFnGetTransform = std::int32_t(CBNT_WINAPI*)(HDC deviceContext, std::uint3
     return (*fn)(deviceContext, flags, context);
 }
 /// @brief Dynamic wrapper for `GetViewportExtEx` (ord=1402 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* size);
+using TFnGetViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, SIZE* size);
 [[nodiscard]] inline std::expected<TFnGetViewportExtEx, LoadError> ResolveGetViewportExtEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetViewportExtEx>(s_cache, ModuleName, "GetViewportExtEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetViewportExtEx(HDC hdc, void* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetViewportExtEx(HDC hdc, SIZE* size) noexcept
 {
     const auto fn = ResolveGetViewportExtEx();
     if (!fn)
@@ -7273,13 +7273,13 @@ using TFnGetViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* size);
     return (*fn)(hdc, size);
 }
 /// @brief Dynamic wrapper for `GetViewportOrgEx` (ord=1403 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetViewportOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point);
+using TFnGetViewportOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* point);
 [[nodiscard]] inline std::expected<TFnGetViewportOrgEx, LoadError> ResolveGetViewportOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetViewportOrgEx>(s_cache, ModuleName, "GetViewportOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetViewportOrgEx(HDC hdc, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetViewportOrgEx(HDC hdc, POINT* point) noexcept
 {
     const auto fn = ResolveGetViewportOrgEx();
     if (!fn)
@@ -7305,13 +7305,13 @@ using TFnGetWinMetaFileBits = std::uint32_t(CBNT_WINAPI*)(HENHMETAFILE hemf, std
     return (*fn)(hemf, cbData16, pData16, iMapMode, hdcRef);
 }
 /// @brief Dynamic wrapper for `GetWindowExtEx` (ord=1405 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* size);
+using TFnGetWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, SIZE* size);
 [[nodiscard]] inline std::expected<TFnGetWindowExtEx, LoadError> ResolveGetWindowExtEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowExtEx>(s_cache, ModuleName, "GetWindowExtEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowExtEx(HDC hdc, void* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowExtEx(HDC hdc, SIZE* size) noexcept
 {
     const auto fn = ResolveGetWindowExtEx();
     if (!fn)
@@ -7321,13 +7321,13 @@ using TFnGetWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* size);
     return (*fn)(hdc, size);
 }
 /// @brief Dynamic wrapper for `GetWindowOrgEx` (ord=1406 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point);
+using TFnGetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* point);
 [[nodiscard]] inline std::expected<TFnGetWindowOrgEx, LoadError> ResolveGetWindowOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowOrgEx>(s_cache, ModuleName, "GetWindowOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowOrgEx(HDC hdc, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowOrgEx(HDC hdc, POINT* point) noexcept
 {
     const auto fn = ResolveGetWindowOrgEx();
     if (!fn)
@@ -7337,13 +7337,13 @@ using TFnGetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point);
     return (*fn)(hdc, point);
 }
 /// @brief Dynamic wrapper for `GetWorldTransform` (ord=1407 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWorldTransform = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* xform);
+using TFnGetWorldTransform = std::int32_t(CBNT_WINAPI*)(HDC hdc, XFORM* xform);
 [[nodiscard]] inline std::expected<TFnGetWorldTransform, LoadError> ResolveGetWorldTransform() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWorldTransform>(s_cache, ModuleName, "GetWorldTransform");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWorldTransform(HDC hdc, void* xform) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWorldTransform(HDC hdc, XFORM* xform) noexcept
 {
     const auto fn = ResolveGetWorldTransform();
     if (!fn)
@@ -7369,20 +7369,20 @@ using TFnIcmDeleteLocalDC = std::uintptr_t(CBNT_WINAPI*)(HDC hdc, std::uintptr_t
     return (*fn)(hdc, contextValue, baseAddress);
 }
 /// @brief Dynamic wrapper for `IcmReleaseCachedColorSpace` (ord=1409 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
-using TFnIcmReleaseCachedColorSpace = std::uintptr_t(CBNT_WINAPI*)(void* context);
+using TFnIcmReleaseCachedColorSpace = std::uintptr_t(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnIcmReleaseCachedColorSpace, LoadError> ResolveIcmReleaseCachedColorSpace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIcmReleaseCachedColorSpace>(s_cache, ModuleName, "IcmReleaseCachedColorSpace");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeIcmReleaseCachedColorSpace(void* context) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeIcmReleaseCachedColorSpace(void* targetObject) noexcept
 {
     const auto fn = ResolveIcmReleaseCachedColorSpace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(targetObject);
 }
 /// @brief Dynamic wrapper for `InternalDeleteDC` (ord=1410 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnInternalDeleteDC = std::int32_t(CBNT_WINAPI*)(HDC hdc);
@@ -7481,13 +7481,13 @@ using TFnIsValidEnhMetaRecordOffExt = std::int32_t(CBNT_WINAPI*)(void* context, 
     return (*fn)(context, context2, flags, bitmapBitsSizeSpecificHeight);
 }
 /// @brief Dynamic wrapper for `LPtoDP` (ord=1416 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnLPtoDP = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* point, std::int32_t c);
+using TFnLPtoDP = std::int32_t(CBNT_WINAPI*)(HDC hdc, POINT* point, std::int32_t c);
 [[nodiscard]] inline std::expected<TFnLPtoDP, LoadError> ResolveLPtoDP() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLPtoDP>(s_cache, ModuleName, "LPtoDP");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLPtoDP(HDC hdc, void* point, std::int32_t c) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLPtoDP(HDC hdc, POINT* point, std::int32_t c) noexcept
 {
     const auto fn = ResolveLPtoDP();
     if (!fn)
@@ -7690,20 +7690,20 @@ using TFnLpkUseGDIWidthCache = std::int32_t(CBNT_WINAPI*)(HDC deviceContext, cha
     return (*fn)(deviceContext, buffer, cchWideChar, shortValue, value);
 }
 /// @brief Dynamic wrapper for `MF_DeleteObjectHelper` (ord=1042 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnMF_DeleteObjectHelper = std::int32_t(CBNT_WINAPI*)(void* context);
+using TFnMF_DeleteObjectHelper = std::int32_t(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnMF_DeleteObjectHelper, LoadError> ResolveMF_DeleteObjectHelper() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMF_DeleteObjectHelper>(s_cache, ModuleName, "MF_DeleteObjectHelper");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMF_DeleteObjectHelper(void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMF_DeleteObjectHelper(void* targetObject) noexcept
 {
     const auto fn = ResolveMF_DeleteObjectHelper();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(targetObject);
 }
 /// @brief Dynamic wrapper for `MaskBlt` (ord=1428 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
 using TFnMaskBlt = std::int32_t(CBNT_WINAPI*)(HDC hdcDest, std::int32_t xDest, std::int32_t yDest, std::int32_t width, std::int32_t height, HDC hdcSrc, std::int32_t xSrc, std::int32_t ySrc, HBITMAP hbmMask, std::int32_t xMask, std::int32_t yMask, std::uint32_t rop);
@@ -7786,13 +7786,13 @@ using TFnModerncoreGdiInit = std::uintptr_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `ModifyWorldTransform` (ord=1433 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnModifyWorldTransform = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* xform, std::uint32_t mode);
+using TFnModifyWorldTransform = std::int32_t(CBNT_WINAPI*)(HDC hdc, const XFORM* xform, std::uint32_t mode);
 [[nodiscard]] inline std::expected<TFnModifyWorldTransform, LoadError> ResolveModifyWorldTransform() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnModifyWorldTransform>(s_cache, ModuleName, "ModifyWorldTransform");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModifyWorldTransform(HDC hdc, const void* xform, std::uint32_t mode) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModifyWorldTransform(HDC hdc, const XFORM* xform, std::uint32_t mode) noexcept
 {
     const auto fn = ResolveModifyWorldTransform();
     if (!fn)
@@ -7802,13 +7802,13 @@ using TFnModifyWorldTransform = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* 
     return (*fn)(hdc, xform, mode);
 }
 /// @brief Dynamic wrapper for `MoveToEx` (ord=1434 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnMoveToEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* point);
+using TFnMoveToEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, POINT* point);
 [[nodiscard]] inline std::expected<TFnMoveToEx, LoadError> ResolveMoveToEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMoveToEx>(s_cache, ModuleName, "MoveToEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMoveToEx(HDC hdc, std::int32_t x, std::int32_t y, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMoveToEx(HDC hdc, std::int32_t x, std::int32_t y, POINT* point) noexcept
 {
     const auto fn = ResolveMoveToEx();
     if (!fn)
@@ -11883,20 +11883,20 @@ using TFnNtGdiGetFontResourceInfoInternalW = std::uintptr_t(CBNT_WINAPI*)(const 
     return (*fn)(string, length, value, length2, outputPointer, destination, value2);
 }
 /// @brief Direct win32u!NtGdiGetFontUnicodeRanges syscall wrapper (exact x86_bytes=8). (ord=1689 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
-using TFnNtGdiGetFontUnicodeRanges = std::uint32_t(CBNT_WINAPI*)(HDC hdc, void* glyphSet);
+using TFnNtGdiGetFontUnicodeRanges = std::uint32_t(CBNT_WINAPI*)(HDC hdc, void* gs);
 [[nodiscard]] inline std::expected<TFnNtGdiGetFontUnicodeRanges, LoadError> ResolveNtGdiGetFontUnicodeRanges() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNtGdiGetFontUnicodeRanges>(s_cache, ModuleName, "NtGdiGetFontUnicodeRanges");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeNtGdiGetFontUnicodeRanges(HDC hdc, void* glyphSet) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeNtGdiGetFontUnicodeRanges(HDC hdc, void* gs) noexcept
 {
     const auto fn = ResolveNtGdiGetFontUnicodeRanges();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, glyphSet);
+    return (*fn)(hdc, gs);
 }
 /// @brief Dynamic wrapper for `NtGdiGetGlyphIndicesW` (ord=1690 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
 using TFnNtGdiGetGlyphIndicesW = std::uint32_t(CBNT_WINAPI*)(HDC deviceContext, const wchar_t* wideText, std::int32_t value, std::uint16_t* outputWords, std::uint32_t flags);
@@ -12235,20 +12235,20 @@ using TFnNtGdiGetRandomRgn = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t context
     return (*fn)(contextValue, contextValue2, value);
 }
 /// @brief Dynamic wrapper for `NtGdiGetRasterizerCaps` (ord=1711 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnNtGdiGetRasterizerCaps = std::int32_t(CBNT_WINAPI*)(void* context, std::uint32_t flags);
+using TFnNtGdiGetRasterizerCaps = std::int32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnNtGdiGetRasterizerCaps, LoadError> ResolveNtGdiGetRasterizerCaps() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnNtGdiGetRasterizerCaps>(s_cache, ModuleName, "NtGdiGetRasterizerCaps");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNtGdiGetRasterizerCaps(void* context, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeNtGdiGetRasterizerCaps(void* objectContext, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveNtGdiGetRasterizerCaps();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags);
+    return (*fn)(objectContext, flags);
 }
 /// @brief Enriched via 103-DLL clean-room SSA caller propagation. Direct win32u!NtGdiGetRealizationInfo syscall wrapper (exact x86_bytes=8). (ord=1712 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
 using TFnNtGdiGetRealizationInfo = std::uintptr_t(CBNT_WINAPI*)(HDC dcHandle, void* outputBuffer);
@@ -14379,13 +14379,13 @@ using TFnOffsetClipRgn = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std
     return (*fn)(hdc, x, y);
 }
 /// @brief Dynamic wrapper for `OffsetViewportOrgEx` (ord=1845 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnOffsetViewportOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* point);
+using TFnOffsetViewportOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, POINT* point);
 [[nodiscard]] inline std::expected<TFnOffsetViewportOrgEx, LoadError> ResolveOffsetViewportOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnOffsetViewportOrgEx>(s_cache, ModuleName, "OffsetViewportOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOffsetViewportOrgEx(HDC hdc, std::int32_t x, std::int32_t y, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOffsetViewportOrgEx(HDC hdc, std::int32_t x, std::int32_t y, POINT* point) noexcept
 {
     const auto fn = ResolveOffsetViewportOrgEx();
     if (!fn)
@@ -14395,13 +14395,13 @@ using TFnOffsetViewportOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t 
     return (*fn)(hdc, x, y, point);
 }
 /// @brief Dynamic wrapper for `OffsetWindowOrgEx` (ord=1846 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnOffsetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* point);
+using TFnOffsetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, POINT* point);
 [[nodiscard]] inline std::expected<TFnOffsetWindowOrgEx, LoadError> ResolveOffsetWindowOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnOffsetWindowOrgEx>(s_cache, ModuleName, "OffsetWindowOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOffsetWindowOrgEx(HDC hdc, std::int32_t x, std::int32_t y, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOffsetWindowOrgEx(HDC hdc, std::int32_t x, std::int32_t y, POINT* point) noexcept
 {
     const auto fn = ResolveOffsetWindowOrgEx();
     if (!fn)
@@ -14475,13 +14475,13 @@ using TFnPie = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t left, std::int32
     return (*fn)(hdc, left, top, right, bottom, xr1, yr1, xr2, yr2);
 }
 /// @brief Dynamic wrapper for `PlayEnhMetaFile` (ord=1851 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnPlayEnhMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HENHMETAFILE hmf, const void* rect);
+using TFnPlayEnhMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HENHMETAFILE hmf, const RECT* rect);
 [[nodiscard]] inline std::expected<TFnPlayEnhMetaFile, LoadError> ResolvePlayEnhMetaFile() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPlayEnhMetaFile>(s_cache, ModuleName, "PlayEnhMetaFile");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlayEnhMetaFile(HDC hdc, HENHMETAFILE hmf, const void* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlayEnhMetaFile(HDC hdc, HENHMETAFILE hmf, const RECT* rect) noexcept
 {
     const auto fn = ResolvePlayEnhMetaFile();
     if (!fn)
@@ -14523,29 +14523,29 @@ using TFnPlayMetaFile = std::int32_t(CBNT_WINAPI*)(HDC hdc, HMETAFILE hmf);
     return (*fn)(hdc, hmf);
 }
 /// @brief Dynamic wrapper for `PlayMetaFileRecord` (ord=1854 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnPlayMetaFileRecord = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* handleTable, void* context, std::uint32_t noObjs);
+using TFnPlayMetaFileRecord = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* handleTable, void* mr, std::uint32_t noObjs);
 [[nodiscard]] inline std::expected<TFnPlayMetaFileRecord, LoadError> ResolvePlayMetaFileRecord() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPlayMetaFileRecord>(s_cache, ModuleName, "PlayMetaFileRecord");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlayMetaFileRecord(HDC hdc, void* handleTable, void* context, std::uint32_t noObjs) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlayMetaFileRecord(HDC hdc, void* handleTable, void* mr, std::uint32_t noObjs) noexcept
 {
     const auto fn = ResolvePlayMetaFileRecord();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, handleTable, context, noObjs);
+    return (*fn)(hdc, handleTable, mr, noObjs);
 }
 /// @brief Dynamic wrapper for `PlgBlt` (ord=1855 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnPlgBlt = std::int32_t(CBNT_WINAPI*)(HDC hdcDest, const void* point, HDC hdcSrc, std::int32_t xSrc, std::int32_t ySrc, std::int32_t width, std::int32_t height, HBITMAP hbmMask, std::int32_t xMask, std::int32_t yMask);
+using TFnPlgBlt = std::int32_t(CBNT_WINAPI*)(HDC hdcDest, const POINT* point, HDC hdcSrc, std::int32_t xSrc, std::int32_t ySrc, std::int32_t width, std::int32_t height, HBITMAP hbmMask, std::int32_t xMask, std::int32_t yMask);
 [[nodiscard]] inline std::expected<TFnPlgBlt, LoadError> ResolvePlgBlt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPlgBlt>(s_cache, ModuleName, "PlgBlt");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlgBlt(HDC hdcDest, const void* point, HDC hdcSrc, std::int32_t xSrc, std::int32_t ySrc, std::int32_t width, std::int32_t height, HBITMAP hbmMask, std::int32_t xMask, std::int32_t yMask) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePlgBlt(HDC hdcDest, const POINT* point, HDC hdcSrc, std::int32_t xSrc, std::int32_t ySrc, std::int32_t width, std::int32_t height, HBITMAP hbmMask, std::int32_t xMask, std::int32_t yMask) noexcept
 {
     const auto fn = ResolvePlgBlt();
     if (!fn)
@@ -14555,13 +14555,13 @@ using TFnPlgBlt = std::int32_t(CBNT_WINAPI*)(HDC hdcDest, const void* point, HDC
     return (*fn)(hdcDest, point, hdcSrc, xSrc, ySrc, width, height, hbmMask, xMask, yMask);
 }
 /// @brief Dynamic wrapper for `PolyBezier` (ord=1856 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnPolyBezier = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, std::uint32_t cpt);
+using TFnPolyBezier = std::int32_t(CBNT_WINAPI*)(HDC hdc, const POINT* apt, std::uint32_t cpt);
 [[nodiscard]] inline std::expected<TFnPolyBezier, LoadError> ResolvePolyBezier() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPolyBezier>(s_cache, ModuleName, "PolyBezier");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyBezier(HDC hdc, const void* apt, std::uint32_t cpt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyBezier(HDC hdc, const POINT* apt, std::uint32_t cpt) noexcept
 {
     const auto fn = ResolvePolyBezier();
     if (!fn)
@@ -14571,13 +14571,13 @@ using TFnPolyBezier = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, std::
     return (*fn)(hdc, apt, cpt);
 }
 /// @brief Dynamic wrapper for `PolyBezierTo` (ord=1857 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnPolyBezierTo = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, std::uint32_t cpt);
+using TFnPolyBezierTo = std::int32_t(CBNT_WINAPI*)(HDC hdc, const POINT* apt, std::uint32_t cpt);
 [[nodiscard]] inline std::expected<TFnPolyBezierTo, LoadError> ResolvePolyBezierTo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPolyBezierTo>(s_cache, ModuleName, "PolyBezierTo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyBezierTo(HDC hdc, const void* apt, std::uint32_t cpt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyBezierTo(HDC hdc, const POINT* apt, std::uint32_t cpt) noexcept
 {
     const auto fn = ResolvePolyBezierTo();
     if (!fn)
@@ -14635,13 +14635,13 @@ using TFnPolyPatBlt = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t rop, voi
     return (*fn)(hdc, rop, src, flags, value);
 }
 /// @brief Dynamic wrapper for `PolyPolygon` (ord=1861 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnPolyPolygon = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, const std::int32_t* asz, std::int32_t csz);
+using TFnPolyPolygon = std::int32_t(CBNT_WINAPI*)(HDC hdc, const POINT* apt, const std::int32_t* asz, std::int32_t csz);
 [[nodiscard]] inline std::expected<TFnPolyPolygon, LoadError> ResolvePolyPolygon() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPolyPolygon>(s_cache, ModuleName, "PolyPolygon");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyPolygon(HDC hdc, const void* apt, const std::int32_t* asz, std::int32_t csz) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyPolygon(HDC hdc, const POINT* apt, const std::int32_t* asz, std::int32_t csz) noexcept
 {
     const auto fn = ResolvePolyPolygon();
     if (!fn)
@@ -14651,13 +14651,13 @@ using TFnPolyPolygon = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, cons
     return (*fn)(hdc, apt, asz, csz);
 }
 /// @brief Dynamic wrapper for `PolyPolyline` (ord=1862 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnPolyPolyline = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, const std::uint32_t* asz, std::uint32_t csz);
+using TFnPolyPolyline = std::int32_t(CBNT_WINAPI*)(HDC hdc, const POINT* apt, const std::uint32_t* asz, std::uint32_t csz);
 [[nodiscard]] inline std::expected<TFnPolyPolyline, LoadError> ResolvePolyPolyline() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPolyPolyline>(s_cache, ModuleName, "PolyPolyline");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyPolyline(HDC hdc, const void* apt, const std::uint32_t* asz, std::uint32_t csz) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyPolyline(HDC hdc, const POINT* apt, const std::uint32_t* asz, std::uint32_t csz) noexcept
 {
     const auto fn = ResolvePolyPolyline();
     if (!fn)
@@ -14699,13 +14699,13 @@ using TFnPolyTextOutW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* ppt, std
     return (*fn)(hdc, ppt, nstrings);
 }
 /// @brief Dynamic wrapper for `Polygon` (ord=1865 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnPolygon = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, std::int32_t cpt);
+using TFnPolygon = std::int32_t(CBNT_WINAPI*)(HDC hdc, const POINT* apt, std::int32_t cpt);
 [[nodiscard]] inline std::expected<TFnPolygon, LoadError> ResolvePolygon() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPolygon>(s_cache, ModuleName, "Polygon");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolygon(HDC hdc, const void* apt, std::int32_t cpt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolygon(HDC hdc, const POINT* apt, std::int32_t cpt) noexcept
 {
     const auto fn = ResolvePolygon();
     if (!fn)
@@ -14715,13 +14715,13 @@ using TFnPolygon = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, std::int
     return (*fn)(hdc, apt, cpt);
 }
 /// @brief Dynamic wrapper for `Polyline` (ord=1866 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnPolyline = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* apt, std::int32_t cpt);
+using TFnPolyline = std::int32_t(CBNT_WINAPI*)(HDC hdc, const POINT* apt, std::int32_t cpt);
 [[nodiscard]] inline std::expected<TFnPolyline, LoadError> ResolvePolyline() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPolyline>(s_cache, ModuleName, "Polyline");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyline(HDC hdc, const void* apt, std::int32_t cpt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePolyline(HDC hdc, const POINT* apt, std::int32_t cpt) noexcept
 {
     const auto fn = ResolvePolyline();
     if (!fn)
@@ -14811,13 +14811,13 @@ using TFnRealizePalette = std::uint32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `RectVisible` (ord=1872 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRectVisible = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* rect);
+using TFnRectVisible = std::int32_t(CBNT_WINAPI*)(HDC hdc, const RECT* rect);
 [[nodiscard]] inline std::expected<TFnRectVisible, LoadError> ResolveRectVisible() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRectVisible>(s_cache, ModuleName, "RectVisible");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRectVisible(HDC hdc, const void* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRectVisible(HDC hdc, const RECT* rect) noexcept
 {
     const auto fn = ResolveRectVisible();
     if (!fn)
@@ -14955,13 +14955,13 @@ using TFnRemoveFontResourceWImpl = std::int32_t(CBNT_WINAPI*)(const wchar_t* nam
     return (*fn)(name);
 }
 /// @brief Dynamic wrapper for `ResetDCA` (ord=1880 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnResetDCA = HDC(CBNT_WINAPI*)(HDC hdc, const void* devMode);
+using TFnResetDCA = HDC(CBNT_WINAPI*)(HDC hdc, const DEVMODEA* devMode);
 [[nodiscard]] inline std::expected<TFnResetDCA, LoadError> ResolveResetDCA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnResetDCA>(s_cache, ModuleName, "ResetDCA");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeResetDCA(HDC hdc, const void* devMode) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeResetDCA(HDC hdc, const DEVMODEA* devMode) noexcept
 {
     const auto fn = ResolveResetDCA();
     if (!fn)
@@ -14971,20 +14971,20 @@ using TFnResetDCA = HDC(CBNT_WINAPI*)(HDC hdc, const void* devMode);
     return (*fn)(hdc, devMode);
 }
 /// @brief Dynamic wrapper for `ResetDCWImpl` (ord=1044 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=8B).
-using TFnResetDCWImpl = void*(CBNT_WINAPI*)(void* context, const void* inputBuffer);
+using TFnResetDCWImpl = void*(CBNT_WINAPI*)(void* objectContext, const void* inputBuffer);
 [[nodiscard]] inline std::expected<TFnResetDCWImpl, LoadError> ResolveResetDCWImpl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnResetDCWImpl>(s_cache, ModuleName, "ResetDCWImpl");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeResetDCWImpl(void* context, const void* inputBuffer) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeResetDCWImpl(void* objectContext, const void* inputBuffer) noexcept
 {
     const auto fn = ResolveResetDCWImpl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, inputBuffer);
+    return (*fn)(objectContext, inputBuffer);
 }
 /// @brief Dynamic wrapper for `ResizePalette` (ord=1881 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnResizePalette = std::int32_t(CBNT_WINAPI*)(HPALETTE hpal, std::uint32_t n);
@@ -15083,13 +15083,13 @@ using TFnSaveDCImpl = std::int32_t(CBNT_WINAPI*)(void* context);
     return (*fn)(context);
 }
 /// @brief Dynamic wrapper for `ScaleViewportExtEx` (ord=1885 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnScaleViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xn, std::int32_t dx, std::int32_t yn, std::int32_t yd, void* str);
+using TFnScaleViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xn, std::int32_t dx, std::int32_t yn, std::int32_t yd, SIZE* str);
 [[nodiscard]] inline std::expected<TFnScaleViewportExtEx, LoadError> ResolveScaleViewportExtEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScaleViewportExtEx>(s_cache, ModuleName, "ScaleViewportExtEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScaleViewportExtEx(HDC hdc, std::int32_t xn, std::int32_t dx, std::int32_t yn, std::int32_t yd, void* str) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScaleViewportExtEx(HDC hdc, std::int32_t xn, std::int32_t dx, std::int32_t yn, std::int32_t yd, SIZE* str) noexcept
 {
     const auto fn = ResolveScaleViewportExtEx();
     if (!fn)
@@ -15099,13 +15099,13 @@ using TFnScaleViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x
     return (*fn)(hdc, xn, dx, yn, yd, str);
 }
 /// @brief Dynamic wrapper for `ScaleWindowExtEx` (ord=1886 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnScaleWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xn, std::int32_t xd, std::int32_t yn, std::int32_t yd, void* str);
+using TFnScaleWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xn, std::int32_t xd, std::int32_t yn, std::int32_t yd, SIZE* str);
 [[nodiscard]] inline std::expected<TFnScaleWindowExtEx, LoadError> ResolveScaleWindowExtEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScaleWindowExtEx>(s_cache, ModuleName, "ScaleWindowExtEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScaleWindowExtEx(HDC hdc, std::int32_t xn, std::int32_t xd, std::int32_t yn, std::int32_t yd, void* str) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScaleWindowExtEx(HDC hdc, std::int32_t xn, std::int32_t xd, std::int32_t yn, std::int32_t yd, SIZE* str) noexcept
 {
     const auto fn = ResolveScaleWindowExtEx();
     if (!fn)
@@ -15611,13 +15611,13 @@ using TFnScriptStringGetOrder = std::int32_t(CBNT_WINAPI*)(void* ssa, std::uint3
     return (*fn)(ssa, puOrder);
 }
 /// @brief Official Win11 SDK um/usp10.h `ScriptStringOut` (`_ScriptStringOut@32`). (ord=1918 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=32B)
-using TFnScriptStringOut = std::int32_t(CBNT_WINAPI*)(void* ssa, std::int32_t x, std::int32_t y, std::uint32_t options, const void* rect, std::int32_t minSel, std::int32_t maxSel, std::int32_t disabled);
+using TFnScriptStringOut = std::int32_t(CBNT_WINAPI*)(void* ssa, std::int32_t x, std::int32_t y, std::uint32_t options, const RECT* rect, std::int32_t minSel, std::int32_t maxSel, std::int32_t disabled);
 [[nodiscard]] inline std::expected<TFnScriptStringOut, LoadError> ResolveScriptStringOut() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptStringOut>(s_cache, ModuleName, "ScriptStringOut");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptStringOut(void* ssa, std::int32_t x, std::int32_t y, std::uint32_t options, const void* rect, std::int32_t minSel, std::int32_t maxSel, std::int32_t disabled) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptStringOut(void* ssa, std::int32_t x, std::int32_t y, std::uint32_t options, const RECT* rect, std::int32_t minSel, std::int32_t maxSel, std::int32_t disabled) noexcept
 {
     const auto fn = ResolveScriptStringOut();
     if (!fn)
@@ -15723,13 +15723,13 @@ using TFnScriptSubstituteSingleGlyph = std::int32_t(CBNT_WINAPI*)(HDC hdc, void*
     return (*fn)(hdc, psc, psa, tagScript, tagLangSys, tagFeature, lParameter, wGlyphId, pwOutGlyphId);
 }
 /// @brief Dynamic wrapper for `ScriptTextOut` (ord=1925 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=56B).
-using TFnScriptTextOut = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const void* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset);
+using TFnScriptTextOut = std::int32_t(CBNT_WINAPI*)(HDC hdc, void* psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const RECT* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset);
 [[nodiscard]] inline std::expected<TFnScriptTextOut, LoadError> ResolveScriptTextOut() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScriptTextOut>(s_cache, ModuleName, "ScriptTextOut");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptTextOut(HDC hdc, void* psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const void* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScriptTextOut(HDC hdc, void* psc, std::int32_t x, std::int32_t y, std::uint32_t fuOptions, const RECT* rect, const void* psa, const wchar_t* pwcReserved, std::int32_t iReserved, const std::uint16_t* pwGlyphs, std::int32_t cGlyphs, const std::int32_t* piAdvance, const std::int32_t* piJustify, const std::uint64_t* pGoffset) noexcept
 {
     const auto fn = ResolveScriptTextOut();
     if (!fn)
@@ -15963,13 +15963,13 @@ using TFnSetBitmapBits = std::int32_t(CBNT_WINAPI*)(HBITMAP hbm, std::uint32_t c
     return (*fn)(hbm, cb, pvBits);
 }
 /// @brief Dynamic wrapper for `SetBitmapDimensionEx` (ord=1937 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetBitmapDimensionEx = std::int32_t(CBNT_WINAPI*)(HBITMAP hbm, std::int32_t w, std::int32_t h, void* str);
+using TFnSetBitmapDimensionEx = std::int32_t(CBNT_WINAPI*)(HBITMAP hbm, std::int32_t w, std::int32_t h, SIZE* str);
 [[nodiscard]] inline std::expected<TFnSetBitmapDimensionEx, LoadError> ResolveSetBitmapDimensionEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetBitmapDimensionEx>(s_cache, ModuleName, "SetBitmapDimensionEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetBitmapDimensionEx(HBITMAP hbm, std::int32_t w, std::int32_t h, void* str) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetBitmapDimensionEx(HBITMAP hbm, std::int32_t w, std::int32_t h, SIZE* str) noexcept
 {
     const auto fn = ResolveSetBitmapDimensionEx();
     if (!fn)
@@ -16027,13 +16027,13 @@ using TFnSetBkModeImpl = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t value)
     return (*fn)(hdc, value);
 }
 /// @brief Dynamic wrapper for `SetBoundsRect` (ord=1941 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetBoundsRect = std::uint32_t(CBNT_WINAPI*)(HDC hdc, const void* rect, std::uint32_t flags);
+using TFnSetBoundsRect = std::uint32_t(CBNT_WINAPI*)(HDC hdc, const RECT* rect, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnSetBoundsRect, LoadError> ResolveSetBoundsRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetBoundsRect>(s_cache, ModuleName, "SetBoundsRect");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSetBoundsRect(HDC hdc, const void* rect, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSetBoundsRect(HDC hdc, const RECT* rect, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveSetBoundsRect();
     if (!fn)
@@ -16059,13 +16059,13 @@ using TFnSetBrushAttributes = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contex
     return (*fn)(contextValue, value);
 }
 /// @brief Dynamic wrapper for `SetBrushOrgEx` (ord=1943 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* point);
+using TFnSetBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, POINT* point);
 [[nodiscard]] inline std::expected<TFnSetBrushOrgEx, LoadError> ResolveSetBrushOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetBrushOrgEx>(s_cache, ModuleName, "SetBrushOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetBrushOrgEx(HDC hdc, std::int32_t x, std::int32_t y, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetBrushOrgEx(HDC hdc, std::int32_t x, std::int32_t y, POINT* point) noexcept
 {
     const auto fn = ResolveSetBrushOrgEx();
     if (!fn)
@@ -16075,20 +16075,20 @@ using TFnSetBrushOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std
     return (*fn)(hdc, x, y, point);
 }
 /// @brief Dynamic wrapper for `SetColorAdjustment` (ord=1944 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetColorAdjustment = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* colorAdjustment);
+using TFnSetColorAdjustment = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* ca);
 [[nodiscard]] inline std::expected<TFnSetColorAdjustment, LoadError> ResolveSetColorAdjustment() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetColorAdjustment>(s_cache, ModuleName, "SetColorAdjustment");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetColorAdjustment(HDC hdc, const void* colorAdjustment) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetColorAdjustment(HDC hdc, const void* ca) noexcept
 {
     const auto fn = ResolveSetColorAdjustment();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, colorAdjustment);
+    return (*fn)(hdc, ca);
 }
 /// @brief Dynamic wrapper for `SetColorSpace` (ord=1945 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSetColorSpace = HCOLORSPACE(CBNT_WINAPI*)(HDC hdc, HCOLORSPACE hcs);
@@ -16155,13 +16155,13 @@ using TFnSetDIBColorTable = std::uint32_t(CBNT_WINAPI*)(HDC hdc, std::uint32_t i
     return (*fn)(hdc, iStart, cEntries, prgbq);
 }
 /// @brief Dynamic wrapper for `SetDIBits` (ord=1949 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnSetDIBits = std::int32_t(CBNT_WINAPI*)(HDC hdc, HBITMAP hbm, std::uint32_t start, std::uint32_t cLines, const void* bits, const void* bitmapInfo, std::uint32_t colorUse);
+using TFnSetDIBits = std::int32_t(CBNT_WINAPI*)(HDC hdc, HBITMAP hbm, std::uint32_t start, std::uint32_t cLines, const void* bits, const BITMAPINFO* bitmapInfo, std::uint32_t colorUse);
 [[nodiscard]] inline std::expected<TFnSetDIBits, LoadError> ResolveSetDIBits() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetDIBits>(s_cache, ModuleName, "SetDIBits");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDIBits(HDC hdc, HBITMAP hbm, std::uint32_t start, std::uint32_t cLines, const void* bits, const void* bitmapInfo, std::uint32_t colorUse) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDIBits(HDC hdc, HBITMAP hbm, std::uint32_t start, std::uint32_t cLines, const void* bits, const BITMAPINFO* bitmapInfo, std::uint32_t colorUse) noexcept
 {
     const auto fn = ResolveSetDIBits();
     if (!fn)
@@ -16171,13 +16171,13 @@ using TFnSetDIBits = std::int32_t(CBNT_WINAPI*)(HDC hdc, HBITMAP hbm, std::uint3
     return (*fn)(hdc, hbm, start, cLines, bits, bitmapInfo, colorUse);
 }
 /// @brief Dynamic wrapper for `SetDIBitsToDevice` (ord=1950 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
-using TFnSetDIBitsToDevice = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::uint32_t w, std::uint32_t h, std::int32_t xSrc, std::int32_t ySrc, std::uint32_t startScan, std::uint32_t cLines, const void* bits, const void* bitmapInfo, std::uint32_t colorUse);
+using TFnSetDIBitsToDevice = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::uint32_t w, std::uint32_t h, std::int32_t xSrc, std::int32_t ySrc, std::uint32_t startScan, std::uint32_t cLines, const void* bits, const BITMAPINFO* bitmapInfo, std::uint32_t colorUse);
 [[nodiscard]] inline std::expected<TFnSetDIBitsToDevice, LoadError> ResolveSetDIBitsToDevice() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetDIBitsToDevice>(s_cache, ModuleName, "SetDIBitsToDevice");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDIBitsToDevice(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::uint32_t w, std::uint32_t h, std::int32_t xSrc, std::int32_t ySrc, std::uint32_t startScan, std::uint32_t cLines, const void* bits, const void* bitmapInfo, std::uint32_t colorUse) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDIBitsToDevice(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::uint32_t w, std::uint32_t h, std::int32_t xSrc, std::int32_t ySrc, std::uint32_t startScan, std::uint32_t cLines, const void* bits, const BITMAPINFO* bitmapInfo, std::uint32_t colorUse) noexcept
 {
     const auto fn = ResolveSetDIBitsToDevice();
     if (!fn)
@@ -16251,20 +16251,20 @@ using TFnSetGraphicsMode = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t iMod
     return (*fn)(hdc, iMode);
 }
 /// @brief Dynamic wrapper for `SetICMModeImpl` (ord=1050 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=8B).
-using TFnSetICMModeImpl = std::int32_t(CBNT_WINAPI*)(void* context, std::int32_t value);
+using TFnSetICMModeImpl = std::int32_t(CBNT_WINAPI*)(void* objectContext, std::int32_t value);
 [[nodiscard]] inline std::expected<TFnSetICMModeImpl, LoadError> ResolveSetICMModeImpl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetICMModeImpl>(s_cache, ModuleName, "SetICMModeImpl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetICMModeImpl(void* context, std::int32_t value) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetICMModeImpl(void* objectContext, std::int32_t value) noexcept
 {
     const auto fn = ResolveSetICMModeImpl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, value);
+    return (*fn)(objectContext, value);
 }
 /// @brief Dynamic wrapper for `SetICMProfileA` (ord=1955 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSetICMProfileA = std::int32_t(CBNT_WINAPI*)(HDC hdc, char* fileName);
@@ -16411,13 +16411,13 @@ using TFnSetMiterLimitImpl = std::int32_t(CBNT_WINAPI*)(HDC hdc, float limit, fl
     return (*fn)(hdc, limit, oldLimit);
 }
 /// @brief Dynamic wrapper for `SetPaletteEntries` (ord=1964 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetPaletteEntries = std::uint32_t(CBNT_WINAPI*)(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, const void* pPalEntries);
+using TFnSetPaletteEntries = std::uint32_t(CBNT_WINAPI*)(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, const PALETTEENTRY* pPalEntries);
 [[nodiscard]] inline std::expected<TFnSetPaletteEntries, LoadError> ResolveSetPaletteEntries() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetPaletteEntries>(s_cache, ModuleName, "SetPaletteEntries");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSetPaletteEntries(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, const void* pPalEntries) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeSetPaletteEntries(HPALETTE hpal, std::uint32_t iStart, std::uint32_t cEntries, const PALETTEENTRY* pPalEntries) noexcept
 {
     const auto fn = ResolveSetPaletteEntries();
     if (!fn)
@@ -16683,13 +16683,13 @@ using TFnSetTextJustification = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t
     return (*fn)(hdc, extra, count);
 }
 /// @brief Dynamic wrapper for `SetViewportExtEx` (ord=1981 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* str);
+using TFnSetViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, SIZE* str);
 [[nodiscard]] inline std::expected<TFnSetViewportExtEx, LoadError> ResolveSetViewportExtEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetViewportExtEx>(s_cache, ModuleName, "SetViewportExtEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetViewportExtEx(HDC hdc, std::int32_t x, std::int32_t y, void* str) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetViewportExtEx(HDC hdc, std::int32_t x, std::int32_t y, SIZE* str) noexcept
 {
     const auto fn = ResolveSetViewportExtEx();
     if (!fn)
@@ -16699,13 +16699,13 @@ using TFnSetViewportExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, 
     return (*fn)(hdc, x, y, str);
 }
 /// @brief Dynamic wrapper for `SetViewportOrgEx` (ord=1982 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetViewportOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* point);
+using TFnSetViewportOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, POINT* point);
 [[nodiscard]] inline std::expected<TFnSetViewportOrgEx, LoadError> ResolveSetViewportOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetViewportOrgEx>(s_cache, ModuleName, "SetViewportOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetViewportOrgEx(HDC hdc, std::int32_t x, std::int32_t y, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetViewportOrgEx(HDC hdc, std::int32_t x, std::int32_t y, POINT* point) noexcept
 {
     const auto fn = ResolveSetViewportOrgEx();
     if (!fn)
@@ -16731,29 +16731,29 @@ using TFnSetVirtualResolution = std::uintptr_t(CBNT_WINAPI*)(HDC dcHandle, std::
     return (*fn)(dcHandle, enabled, enabled2, enabled3, enabled4);
 }
 /// @brief Dynamic wrapper for `SetWinMetaFileBits` (ord=1984 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetWinMetaFileBits = HENHMETAFILE(CBNT_WINAPI*)(std::uint32_t nSize, const std::uint8_t* meta16Data, HDC hdcRef, const void* inputBuffer);
+using TFnSetWinMetaFileBits = HENHMETAFILE(CBNT_WINAPI*)(std::uint32_t nSize, const std::uint8_t* meta16Data, HDC hdcRef, const void* mfp);
 [[nodiscard]] inline std::expected<TFnSetWinMetaFileBits, LoadError> ResolveSetWinMetaFileBits() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWinMetaFileBits>(s_cache, ModuleName, "SetWinMetaFileBits");
 }
-[[nodiscard]] inline std::expected<HENHMETAFILE, LoadError> InvokeSetWinMetaFileBits(std::uint32_t nSize, const std::uint8_t* meta16Data, HDC hdcRef, const void* inputBuffer) noexcept
+[[nodiscard]] inline std::expected<HENHMETAFILE, LoadError> InvokeSetWinMetaFileBits(std::uint32_t nSize, const std::uint8_t* meta16Data, HDC hdcRef, const void* mfp) noexcept
 {
     const auto fn = ResolveSetWinMetaFileBits();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(nSize, meta16Data, hdcRef, inputBuffer);
+    return (*fn)(nSize, meta16Data, hdcRef, mfp);
 }
 /// @brief Dynamic wrapper for `SetWindowExtEx` (ord=1985 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* str);
+using TFnSetWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, SIZE* str);
 [[nodiscard]] inline std::expected<TFnSetWindowExtEx, LoadError> ResolveSetWindowExtEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowExtEx>(s_cache, ModuleName, "SetWindowExtEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowExtEx(HDC hdc, std::int32_t x, std::int32_t y, void* str) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowExtEx(HDC hdc, std::int32_t x, std::int32_t y, SIZE* str) noexcept
 {
     const auto fn = ResolveSetWindowExtEx();
     if (!fn)
@@ -16763,13 +16763,13 @@ using TFnSetWindowExtEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, st
     return (*fn)(hdc, x, y, str);
 }
 /// @brief Dynamic wrapper for `SetWindowOrgEx` (ord=1986 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, void* point);
+using TFnSetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, std::int32_t y, POINT* point);
 [[nodiscard]] inline std::expected<TFnSetWindowOrgEx, LoadError> ResolveSetWindowOrgEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowOrgEx>(s_cache, ModuleName, "SetWindowOrgEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowOrgEx(HDC hdc, std::int32_t x, std::int32_t y, void* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowOrgEx(HDC hdc, std::int32_t x, std::int32_t y, POINT* point) noexcept
 {
     const auto fn = ResolveSetWindowOrgEx();
     if (!fn)
@@ -16779,13 +16779,13 @@ using TFnSetWindowOrgEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t x, st
     return (*fn)(hdc, x, y, point);
 }
 /// @brief Dynamic wrapper for `SetWorldTransform` (ord=1987 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetWorldTransform = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* xform);
+using TFnSetWorldTransform = std::int32_t(CBNT_WINAPI*)(HDC hdc, const XFORM* xform);
 [[nodiscard]] inline std::expected<TFnSetWorldTransform, LoadError> ResolveSetWorldTransform() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWorldTransform>(s_cache, ModuleName, "SetWorldTransform");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWorldTransform(HDC hdc, const void* xform) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWorldTransform(HDC hdc, const XFORM* xform) noexcept
 {
     const auto fn = ResolveSetWorldTransform();
     if (!fn)
@@ -16811,36 +16811,36 @@ using TFnSetWorldTransformImpl = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t hdc
     return (*fn)(hdc, xform);
 }
 /// @brief Dynamic wrapper for `StartDocA` (ord=1989 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnStartDocA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* docInfo);
+using TFnStartDocA = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* di);
 [[nodiscard]] inline std::expected<TFnStartDocA, LoadError> ResolveStartDocA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStartDocA>(s_cache, ModuleName, "StartDocA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStartDocA(HDC hdc, const void* docInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStartDocA(HDC hdc, const void* di) noexcept
 {
     const auto fn = ResolveStartDocA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, docInfo);
+    return (*fn)(hdc, di);
 }
 /// @brief Dynamic wrapper for `StartDocW` (ord=1990 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnStartDocW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* docInfo);
+using TFnStartDocW = std::int32_t(CBNT_WINAPI*)(HDC hdc, const void* di);
 [[nodiscard]] inline std::expected<TFnStartDocW, LoadError> ResolveStartDocW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStartDocW>(s_cache, ModuleName, "StartDocW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStartDocW(HDC hdc, const void* docInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStartDocW(HDC hdc, const void* di) noexcept
 {
     const auto fn = ResolveStartDocW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hdc, docInfo);
+    return (*fn)(hdc, di);
 }
 /// @brief Dynamic wrapper for `StartDocWImpl` (ord=1051 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=8B).
 using TFnStartDocWImpl = std::int32_t(CBNT_WINAPI*)(void* context, const void* inputBuffer);
@@ -16923,13 +16923,13 @@ using TFnStretchBlt = std::int32_t(CBNT_WINAPI*)(HDC hdcDest, std::int32_t xDest
     return (*fn)(hdcDest, xDest, yDest, wDest, hDest, hdcSrc, xSrc, ySrc, wSrc, hSrc, rop);
 }
 /// @brief Dynamic wrapper for `StretchDIBits` (ord=1993 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=52B).
-using TFnStretchDIBits = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::int32_t destWidth, std::int32_t destHeight, std::int32_t xSrc, std::int32_t ySrc, std::int32_t srcWidth, std::int32_t srcHeight, const void* bits, const void* bitmapInfo, std::uint32_t iUsage, std::uint32_t rop);
+using TFnStretchDIBits = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::int32_t destWidth, std::int32_t destHeight, std::int32_t xSrc, std::int32_t ySrc, std::int32_t srcWidth, std::int32_t srcHeight, const void* bits, const BITMAPINFO* bitmapInfo, std::uint32_t iUsage, std::uint32_t rop);
 [[nodiscard]] inline std::expected<TFnStretchDIBits, LoadError> ResolveStretchDIBits() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnStretchDIBits>(s_cache, ModuleName, "StretchDIBits");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStretchDIBits(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::int32_t destWidth, std::int32_t destHeight, std::int32_t xSrc, std::int32_t ySrc, std::int32_t srcWidth, std::int32_t srcHeight, const void* bits, const void* bitmapInfo, std::uint32_t iUsage, std::uint32_t rop) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeStretchDIBits(HDC hdc, std::int32_t xDest, std::int32_t yDest, std::int32_t destWidth, std::int32_t destHeight, std::int32_t xSrc, std::int32_t ySrc, std::int32_t srcWidth, std::int32_t srcHeight, const void* bits, const BITMAPINFO* bitmapInfo, std::uint32_t iUsage, std::uint32_t rop) noexcept
 {
     const auto fn = ResolveStretchDIBits();
     if (!fn)
@@ -17115,36 +17115,36 @@ using TFnUpdateColors = std::int32_t(CBNT_WINAPI*)(HDC hdc);
     return (*fn)(hdc);
 }
 /// @brief Dynamic wrapper for `UpdateICMRegKeyA` (ord=2005 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnUpdateICMRegKeyA = std::int32_t(CBNT_WINAPI*)(std::uint32_t reserved, char* buffer, char* fileName, std::uint32_t command);
+using TFnUpdateICMRegKeyA = std::int32_t(CBNT_WINAPI*)(std::uint32_t reserved, char* cmid, char* fileName, std::uint32_t command);
 [[nodiscard]] inline std::expected<TFnUpdateICMRegKeyA, LoadError> ResolveUpdateICMRegKeyA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnUpdateICMRegKeyA>(s_cache, ModuleName, "UpdateICMRegKeyA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUpdateICMRegKeyA(std::uint32_t reserved, char* buffer, char* fileName, std::uint32_t command) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUpdateICMRegKeyA(std::uint32_t reserved, char* cmid, char* fileName, std::uint32_t command) noexcept
 {
     const auto fn = ResolveUpdateICMRegKeyA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(reserved, buffer, fileName, command);
+    return (*fn)(reserved, cmid, fileName, command);
 }
 /// @brief Dynamic wrapper for `UpdateICMRegKeyW` (ord=2006 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnUpdateICMRegKeyW = std::int32_t(CBNT_WINAPI*)(std::uint32_t reserved, wchar_t* wideBuffer, wchar_t* fileName, std::uint32_t command);
+using TFnUpdateICMRegKeyW = std::int32_t(CBNT_WINAPI*)(std::uint32_t reserved, wchar_t* cmid, wchar_t* fileName, std::uint32_t command);
 [[nodiscard]] inline std::expected<TFnUpdateICMRegKeyW, LoadError> ResolveUpdateICMRegKeyW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnUpdateICMRegKeyW>(s_cache, ModuleName, "UpdateICMRegKeyW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUpdateICMRegKeyW(std::uint32_t reserved, wchar_t* wideBuffer, wchar_t* fileName, std::uint32_t command) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUpdateICMRegKeyW(std::uint32_t reserved, wchar_t* cmid, wchar_t* fileName, std::uint32_t command) noexcept
 {
     const auto fn = ResolveUpdateICMRegKeyW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(reserved, wideBuffer, fileName, command);
+    return (*fn)(reserved, cmid, fileName, command);
 }
 /// @brief Dynamic wrapper for `UspAllocCache` (ord=2007 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
 using TFnUspAllocCache = std::int32_t(CBNT_WINAPI*)(std::size_t dwBytes, std::uint64_t* outQword);

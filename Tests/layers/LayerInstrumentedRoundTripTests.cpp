@@ -717,7 +717,7 @@ TEST(Light_RoundTrip_UcrtBase, StdioFileSortMathAndOneCoreParity)
     ASSERT_TRUE(dir.Valid());
     const std::wstring fp = dir.ChildPath(L"crt_io.bin");
 
-    void* f = nullptr;
+    FILE* f = nullptr;
     ASSERT_EQ(UcrtBase::Invoke_wfopen_s(&f, fp.c_str(), L"w+b").value(), 0);
     ASSERT_NE(f, nullptr);
     constexpr std::string_view kData = "UCRT_FWRITE_FREAD_EXACT_123456";
@@ -1085,7 +1085,7 @@ TEST(Light_LayerEnumDrift, ExtendedWin32EnumUpperBounds)
         [](std::uint32_t ic, void* buf, std::uint32_t sz, std::uint32_t* gle, void* ctx) noexcept -> bool
         {
             ::SetLastError(0U);
-            const auto r = AdvApi32::InvokeGetAclInformation(ctx, buf, sz > 12U ? 12U : sz, ic);
+            const auto r = AdvApi32::InvokeGetAclInformation(static_cast<PACL>(ctx), buf, sz > 12U ? 12U : sz, ic);
             *gle = ::GetLastError();
             return r.has_value() && (*r != 0);
         }, acl.data()).probedCount;
@@ -1634,18 +1634,19 @@ TEST(Light_RoundTrip_UcrtCryptoComNetDeep, UcrtStringMathStdioCryptoCertComShlwA
     EXPECT_EQ(*std::bit_cast<const std::uint8_t*>(AdvApi32::InvokeGetSidSubAuthorityCount(pSid).value()), 1U);
     EXPECT_EQ(*std::bit_cast<const std::uint32_t*>(AdvApi32::InvokeGetSidSubAuthority(pSid, 0U).value()), static_cast<std::uint32_t>(SECURITY_BUILTIN_DOMAIN_RID));
 
-    std::array<std::uint8_t, 128U> aclBuf{};
-    EXPECT_NE(AdvApi32::InvokeInitializeAcl(aclBuf.data(), 128U, ACL_REVISION).value(), 0);
-    EXPECT_NE(AdvApi32::InvokeIsValidAcl(aclBuf.data()).value(), 0);
-    EXPECT_NE(AdvApi32::InvokeAddAccessAllowedAce(aclBuf.data(), ACL_REVISION, GENERIC_READ, pSid).value(), 0);
+    alignas(ACL) std::array<std::uint8_t, 128U> aclBuf{};
+    PACL pAcl = std::bit_cast<PACL>(aclBuf.data());
+    EXPECT_NE(AdvApi32::InvokeInitializeAcl(pAcl, 128U, ACL_REVISION).value(), 0);
+    EXPECT_NE(AdvApi32::InvokeIsValidAcl(pAcl).value(), 0);
+    EXPECT_NE(AdvApi32::InvokeAddAccessAllowedAce(pAcl, ACL_REVISION, GENERIC_READ, pSid).value(), 0);
     void* pAce = nullptr;
-    EXPECT_NE(AdvApi32::InvokeGetAce(aclBuf.data(), 0U, &pAce).value(), 0);
+    EXPECT_NE(AdvApi32::InvokeGetAce(pAcl, 0U, &pAce).value(), 0);
     EXPECT_NE(pAce, nullptr);
 
     SECURITY_DESCRIPTOR sd{};
     EXPECT_NE(AdvApi32::InvokeInitializeSecurityDescriptor(&sd, SECURITY_DESCRIPTOR_REVISION).value(), 0);
     EXPECT_NE(AdvApi32::InvokeIsValidSecurityDescriptor(&sd).value(), 0);
-    EXPECT_NE(AdvApi32::InvokeSetSecurityDescriptorDacl(&sd, 1, aclBuf.data(), 0).value(), 0);
+    EXPECT_NE(AdvApi32::InvokeSetSecurityDescriptorDacl(&sd, 1, pAcl, 0).value(), 0);
     std::int32_t daclPres = 0;
     std::int32_t daclDef = 0;
     void* daclPtr = nullptr;

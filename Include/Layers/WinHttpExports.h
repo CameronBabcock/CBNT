@@ -142,13 +142,13 @@ using TFnDllCanUnloadNow = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `DllGetClassObject` (ord=2 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDllGetClassObject = std::int32_t(CBNT_WINAPI*)(const void* rclsid, const void* riid, void* ppv);
+using TFnDllGetClassObject = std::int32_t(CBNT_WINAPI*)(const GUID* rclsid, const GUID* riid, void** ppv);
 [[nodiscard]] inline std::expected<TFnDllGetClassObject, LoadError> ResolveDllGetClassObject() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDllGetClassObject>(s_cache, ModuleName, "DllGetClassObject");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDllGetClassObject(const void* rclsid, const void* riid, void* ppv) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDllGetClassObject(const GUID* rclsid, const GUID* riid, void** ppv) noexcept
 {
     const auto fn = ResolveDllGetClassObject();
     if (!fn)
@@ -435,20 +435,20 @@ using TFnWinHttpConnectionGetProxyList = std::uint32_t(CBNT_WINAPI*)(const wchar
     return (*fn)(pwszConnectionName, pProxyList);
 }
 /// @brief Dynamic wrapper for `WinHttpConnectionOnlyConvert` (ord=20 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnWinHttpConnectionOnlyConvert = void*(CBNT_WINAPI*)(void* context, std::uintptr_t contextValue);
+using TFnWinHttpConnectionOnlyConvert = void*(CBNT_WINAPI*)(void* objectContext, std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnWinHttpConnectionOnlyConvert, LoadError> ResolveWinHttpConnectionOnlyConvert() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpConnectionOnlyConvert>(s_cache, ModuleName, "WinHttpConnectionOnlyConvert");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeWinHttpConnectionOnlyConvert(void* context, std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeWinHttpConnectionOnlyConvert(void* objectContext, std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveWinHttpConnectionOnlyConvert();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, contextValue);
+    return (*fn)(objectContext, contextValue);
 }
 /// @brief Verified via SysWOW64 [ebp+18h..+1Ch] & WPP_SF_qdi (24B stdcall with 8B flags). (ord=21 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=24B)
 using TFnWinHttpConnectionOnlyReceive = std::uint32_t(CBNT_WINAPI*)(void* connection, void* buffer, std::uint32_t bufferBytes, std::uint32_t* bytesRead, std::uint64_t flags);
@@ -823,20 +823,20 @@ using TFnWinHttpGetProxyForUrlEx2 = std::uint32_t(CBNT_WINAPI*)(void* hResolver,
     return (*fn)(hResolver, pcwszUrl, pAutoProxyOptions, cbInterfaceSelectionContext, pInterfaceSelectionContext, pContext);
 }
 /// @brief Dynamic wrapper for `WinHttpGetProxyForUrlHvsi` (ord=44 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=36B).
-using TFnWinHttpGetProxyForUrlHvsi = std::uint32_t(CBNT_WINAPI*)(void* context, std::uint16_t* outputWords, void* context2, void* context3, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t* outInt, void* context4, void** outPointer);
+using TFnWinHttpGetProxyForUrlHvsi = std::uint32_t(CBNT_WINAPI*)(void* objectContext, std::uint16_t* outputWords, void* context, void* context2, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t* outInt, void* context3, void** outPointer);
 [[nodiscard]] inline std::expected<TFnWinHttpGetProxyForUrlHvsi, LoadError> ResolveWinHttpGetProxyForUrlHvsi() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpGetProxyForUrlHvsi>(s_cache, ModuleName, "WinHttpGetProxyForUrlHvsi");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpGetProxyForUrlHvsi(void* context, std::uint16_t* outputWords, void* context2, void* context3, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t* outInt, void* context4, void** outPointer) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpGetProxyForUrlHvsi(void* objectContext, std::uint16_t* outputWords, void* context, void* context2, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t* outInt, void* context3, void** outPointer) noexcept
 {
     const auto fn = ResolveWinHttpGetProxyForUrlHvsi();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, outputWords, context2, context3, flags, outputBytes, outInt, context4, outPointer);
+    return (*fn)(objectContext, outputWords, context, context2, flags, outputBytes, outInt, context3, outPointer);
 }
 /// @brief Dynamic wrapper for `WinHttpGetProxyResult` (ord=45 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnWinHttpGetProxyResult = std::uint32_t(CBNT_WINAPI*)(void* hResolver, void* pProxyResult);
@@ -919,20 +919,20 @@ using TFnWinHttpGetProxySettingsVersion = std::uint32_t(CBNT_WINAPI*)(void* hSes
     return (*fn)(hSession, pdwProxySettingsVersion);
 }
 /// @brief Dynamic wrapper for `WinHttpGetTunnelSocket` (ord=50 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnWinHttpGetTunnelSocket = std::uintptr_t(CBNT_WINAPI*)(void* context, std::uint64_t* outQword, void** outPointer, std::uint32_t* outValue);
+using TFnWinHttpGetTunnelSocket = std::uintptr_t(CBNT_WINAPI*)(void* objectContext, std::uint64_t* outQword, void** outPointer, std::uint32_t* outValue);
 [[nodiscard]] inline std::expected<TFnWinHttpGetTunnelSocket, LoadError> ResolveWinHttpGetTunnelSocket() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpGetTunnelSocket>(s_cache, ModuleName, "WinHttpGetTunnelSocket");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeWinHttpGetTunnelSocket(void* context, std::uint64_t* outQword, void** outPointer, std::uint32_t* outValue) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeWinHttpGetTunnelSocket(void* objectContext, std::uint64_t* outQword, void** outPointer, std::uint32_t* outValue) noexcept
 {
     const auto fn = ResolveWinHttpGetTunnelSocket();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, outQword, outPointer, outValue);
+    return (*fn)(objectContext, outQword, outPointer, outValue);
 }
 /// @brief Dynamic wrapper for `WinHttpOpen` (ord=51 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnWinHttpOpen = void*(CBNT_WINAPI*)(const wchar_t* pszAgentW, std::uint32_t dwAccessType, const wchar_t* pszProxyW, const wchar_t* pszProxyBypassW, std::uint32_t dwFlags);
@@ -1063,13 +1063,13 @@ using TFnWinHttpQueryAuthSchemes = std::int32_t(CBNT_WINAPI*)(void* hRequest, st
     return (*fn)(hRequest, supportedSchemes, firstScheme, pdwAuthTarget);
 }
 /// @brief Dynamic wrapper for `WinHttpQueryConnectionGroup` (ord=59 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWinHttpQueryConnectionGroup = std::uint32_t(CBNT_WINAPI*)(void* hInternet, const void* pGuidConnection, std::uint64_t ullFlags, void* ppResult);
+using TFnWinHttpQueryConnectionGroup = std::uint32_t(CBNT_WINAPI*)(void* hInternet, const GUID* pGuidConnection, std::uint64_t ullFlags, void* ppResult);
 [[nodiscard]] inline std::expected<TFnWinHttpQueryConnectionGroup, LoadError> ResolveWinHttpQueryConnectionGroup() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpQueryConnectionGroup>(s_cache, ModuleName, "WinHttpQueryConnectionGroup");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpQueryConnectionGroup(void* hInternet, const void* pGuidConnection, std::uint64_t ullFlags, void* ppResult) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpQueryConnectionGroup(void* hInternet, const GUID* pGuidConnection, std::uint64_t ullFlags, void* ppResult) noexcept
 {
     const auto fn = ResolveWinHttpQueryConnectionGroup();
     if (!fn)
@@ -1191,20 +1191,20 @@ using TFnWinHttpReadProxySettings = std::uint32_t(CBNT_WINAPI*)(void* hSession, 
     return (*fn)(hSession, pcwszConnectionName, fFallBackToDefaultSettings, fSetAutoDiscoverForDefaultSettings, pdwSettingsVersion, pfDefaultSettingsAreReturned, pWinHttpProxySettings);
 }
 /// @brief Dynamic wrapper for `WinHttpReadProxySettingsHvsi` (ord=67 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B).
-using TFnWinHttpReadProxySettingsHvsi = std::uintptr_t(CBNT_WINAPI*)(void* context, const std::uint16_t* inputWords, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uint32_t* outValue, std::int32_t* outInt, void* context2);
+using TFnWinHttpReadProxySettingsHvsi = std::uintptr_t(CBNT_WINAPI*)(void* objectContext, const std::uint16_t* inputWords, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uint32_t* outValue, std::int32_t* outInt, void* context);
 [[nodiscard]] inline std::expected<TFnWinHttpReadProxySettingsHvsi, LoadError> ResolveWinHttpReadProxySettingsHvsi() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpReadProxySettingsHvsi>(s_cache, ModuleName, "WinHttpReadProxySettingsHvsi");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeWinHttpReadProxySettingsHvsi(void* context, const std::uint16_t* inputWords, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uint32_t* outValue, std::int32_t* outInt, void* context2) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeWinHttpReadProxySettingsHvsi(void* objectContext, const std::uint16_t* inputWords, std::int32_t value, std::int32_t value2, std::int32_t value3, std::uint32_t* outValue, std::int32_t* outInt, void* context) noexcept
 {
     const auto fn = ResolveWinHttpReadProxySettingsHvsi();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, inputWords, value, value2, value3, outValue, outInt, context2);
+    return (*fn)(objectContext, inputWords, value, value2, value3, outValue, outInt, context);
 }
 /// @brief Dynamic wrapper for `WinHttpReceiveResponse` (ord=68 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnWinHttpReceiveResponse = std::int32_t(CBNT_WINAPI*)(void* hRequest, void* reserved);
@@ -1223,20 +1223,20 @@ using TFnWinHttpReceiveResponse = std::int32_t(CBNT_WINAPI*)(void* hRequest, voi
     return (*fn)(hRequest, reserved);
 }
 /// @brief Dynamic wrapper for `WinHttpRefreshProxySettings` (ord=69 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnWinHttpRefreshProxySettings = std::uint32_t(CBNT_WINAPI*)(void* context, std::uint32_t flags, void* context2, void* context3);
+using TFnWinHttpRefreshProxySettings = std::uint32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t flags, void* context, void* context2);
 [[nodiscard]] inline std::expected<TFnWinHttpRefreshProxySettings, LoadError> ResolveWinHttpRefreshProxySettings() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpRefreshProxySettings>(s_cache, ModuleName, "WinHttpRefreshProxySettings");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpRefreshProxySettings(void* context, std::uint32_t flags, void* context2, void* context3) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpRefreshProxySettings(void* objectContext, std::uint32_t flags, void* context, void* context2) noexcept
 {
     const auto fn = ResolveWinHttpRefreshProxySettings();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags, context2, context3);
+    return (*fn)(objectContext, flags, context, context2);
 }
 /// @brief Dynamic wrapper for `WinHttpRegisterProxyChangeNotification` (ord=70 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnWinHttpRegisterProxyChangeNotification = std::uint32_t(CBNT_WINAPI*)(std::uint64_t ullFlags, void* pfnCallback, void* pvContext, void* hRegistration);
@@ -1432,13 +1432,13 @@ using TFnWinHttpSetTimeouts = std::int32_t(CBNT_WINAPI*)(void* hInternet, std::i
     return (*fn)(hInternet, nResolveTimeout, nConnectTimeout, nSendTimeout, nReceiveTimeout);
 }
 /// @brief Dynamic wrapper for `WinHttpTimeFromSystemTime` (ord=82 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWinHttpTimeFromSystemTime = std::int32_t(CBNT_WINAPI*)(const void* pst, wchar_t* pwszTime);
+using TFnWinHttpTimeFromSystemTime = std::int32_t(CBNT_WINAPI*)(const SYSTEMTIME* pst, wchar_t* pwszTime);
 [[nodiscard]] inline std::expected<TFnWinHttpTimeFromSystemTime, LoadError> ResolveWinHttpTimeFromSystemTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpTimeFromSystemTime>(s_cache, ModuleName, "WinHttpTimeFromSystemTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWinHttpTimeFromSystemTime(const void* pst, wchar_t* pwszTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWinHttpTimeFromSystemTime(const SYSTEMTIME* pst, wchar_t* pwszTime) noexcept
 {
     const auto fn = ResolveWinHttpTimeFromSystemTime();
     if (!fn)
@@ -1448,13 +1448,13 @@ using TFnWinHttpTimeFromSystemTime = std::int32_t(CBNT_WINAPI*)(const void* pst,
     return (*fn)(pst, pwszTime);
 }
 /// @brief Dynamic wrapper for `WinHttpTimeToSystemTime` (ord=83 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWinHttpTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const wchar_t* pwszTime, void* pst);
+using TFnWinHttpTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const wchar_t* pwszTime, SYSTEMTIME* pst);
 [[nodiscard]] inline std::expected<TFnWinHttpTimeToSystemTime, LoadError> ResolveWinHttpTimeToSystemTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpTimeToSystemTime>(s_cache, ModuleName, "WinHttpTimeToSystemTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWinHttpTimeToSystemTime(const wchar_t* pwszTime, void* pst) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWinHttpTimeToSystemTime(const wchar_t* pwszTime, SYSTEMTIME* pst) noexcept
 {
     const auto fn = ResolveWinHttpTimeToSystemTime();
     if (!fn)
@@ -1464,20 +1464,20 @@ using TFnWinHttpTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const wchar_t* pws
     return (*fn)(pwszTime, pst);
 }
 /// @brief Dynamic wrapper for `WinHttpUnregisterProxyChangeNotification` (ord=84 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnWinHttpUnregisterProxyChangeNotification = std::uint32_t(CBNT_WINAPI*)(void* context);
+using TFnWinHttpUnregisterProxyChangeNotification = std::uint32_t(CBNT_WINAPI*)(void* hRegistration);
 [[nodiscard]] inline std::expected<TFnWinHttpUnregisterProxyChangeNotification, LoadError> ResolveWinHttpUnregisterProxyChangeNotification() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWinHttpUnregisterProxyChangeNotification>(s_cache, ModuleName, "WinHttpUnregisterProxyChangeNotification");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpUnregisterProxyChangeNotification(void* context) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeWinHttpUnregisterProxyChangeNotification(void* hRegistration) noexcept
 {
     const auto fn = ResolveWinHttpUnregisterProxyChangeNotification();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(hRegistration);
 }
 /// @brief Dynamic wrapper for `WinHttpWebSocketClose` (ord=85 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnWinHttpWebSocketClose = std::uint32_t(CBNT_WINAPI*)(void* hWebSocket, std::uint16_t usStatus, void* pvReason, std::uint32_t dwReasonLength);

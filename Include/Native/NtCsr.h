@@ -14,7 +14,7 @@ namespace CbNt::Native
 /// @brief Exported ntdll routine `CsrAllocateCaptureBuffer` (clean-room binary inference, ordinal 31, RVA 0x69F80).
 /// @param size [in] Source type `SIZE_T`.
 /// @param size2 [in] Source type `SIZE_T`.
-/// @return `NtStatus`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`
 /// @note Win32 callers: `kernel32!BaseDllReadWriteIniFile`, `kernelbase!CompareStringA`, `kernelbase!CompareStringW`, `kernelbase!GetLocaleInfoHelper`, `kernelbase!GetStringTypeExW`, `kernelbase!GetUserOverrideString`

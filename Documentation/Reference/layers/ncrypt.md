@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `Forwarded` | **Ordinal:** `1` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptAddContextFunction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptaddcontextfunction)
 
-PE export forwarder to `BCRYPT.BCryptAddContextFunction`. [ BCryptAddContextFunction is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptAddContextFunction function adds a cryptographic function to the list of functions that are supported by an existing CNG context.
+[ BCryptAddContextFunction is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptAddContextFunction function adds a cryptographic function to the list of functions that are supported by an existing CNG context. (Forwarded directly from `ncrypt!BCryptAddContextFunction` to `BCRYPT.BCryptAddContextFunction`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptAddContextFunction`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptAddContextFunction`
@@ -35,20 +35,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `2` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `BCRYPT.BCryptAddContextFunctionProvider`
 
-PE export forwarder to `BCRYPT.BCryptAddContextFunctionProvider`: Adds context function provider; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Adds context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`. (Forwarded directly from `ncrypt!BCryptAddContextFunctionProvider` to `BCRYPT.BCryptAddContextFunctionProvider`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptAddContextFunctionProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptAddContextFunctionProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptAddContextFunctionProvider(std::int32_t arg1, const std::uint16_t* arg2, std::int32_t arg3, std::uint16_t* arg4, std::uint16_t* arg5, std::uint32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptAddContextFunctionProvider(std::int32_t value, const std::uint16_t* inputWords, std::int32_t value2, std::uint16_t* outputWords, std::uint16_t* outputWords2, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg4. |
-| 4 | `arg5` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg5. |
-| 5 | `arg6` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg6. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
+| 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -61,7 +61,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `3` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `BCRYPT.BCryptCloseAlgorithmProvider` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptclosealgorithmprovider)
 
-PE export forwarder to `BCRYPT.BCryptCloseAlgorithmProvider`. The BCryptCloseAlgorithmProvider function closes a CNG algorithm provider. Note: Callers targeting Windows 10 and later should consider using CNG Algorithm Pseudo-handles instead of opening and closing CNG algorithm providers. See remarks of the CNG Algorithm Pseudo-handle documentation for restrictions.
+The BCryptCloseAlgorithmProvider function closes a CNG algorithm provider. Note: Callers targeting Windows 10 and later should consider using CNG Algorithm Pseudo-handles instead of opening and closing CNG algorithm providers. See remarks of the CNG Algorithm Pseudo-handle documentation for restrictions. (Forwarded directly from `ncrypt!BCryptCloseAlgorithmProvider` to `BCRYPT.BCryptCloseAlgorithmProvider`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptCloseAlgorithmProvider`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptCloseAlgorithmProvider`
@@ -84,7 +84,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `4` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `BCRYPT.BCryptConfigureContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptconfigurecontext)
 
-PE export forwarder to `BCRYPT.BCryptConfigureContext`. [ BCryptConfigureContext is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptConfigureContext function sets the configuration information for an existing CNG context.
+[ BCryptConfigureContext is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptConfigureContext function sets the configuration information for an existing CNG context. (Forwarded directly from `ncrypt!BCryptConfigureContext` to `BCRYPT.BCryptConfigureContext`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptConfigureContext`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptConfigureContext`
@@ -107,7 +107,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `5` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptConfigureContextFunction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptconfigurecontextfunction)
 
-PE export forwarder to `BCRYPT.BCryptConfigureContextFunction`. [ BCryptConfigureContextFunction is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptConfigureContextFunction function sets the configuration information for the cryptographic function of an existing CNG context.
+[ BCryptConfigureContextFunction is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptConfigureContextFunction function sets the configuration information for the cryptographic function of an existing CNG context. (Forwarded directly from `ncrypt!BCryptConfigureContextFunction` to `BCRYPT.BCryptConfigureContextFunction`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptConfigureContextFunction`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptConfigureContextFunction`
@@ -132,7 +132,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `6` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `BCRYPT.BCryptCreateContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptcreatecontext)
 
-PE export forwarder to `BCRYPT.BCryptCreateContext`. [ BCryptCreateContext is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptCreateContext function creates a new CNG configuration context.
+[ BCryptCreateContext is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptCreateContext function creates a new CNG configuration context. (Forwarded directly from `ncrypt!BCryptCreateContext` to `BCRYPT.BCryptCreateContext`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptCreateContext`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptCreateContext`
@@ -155,7 +155,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `7` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptCreateHash` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptcreatehash)
 
-PE export forwarder to `BCRYPT.BCryptCreateHash`. The BCryptCreateHash function is called to create a hash or Message Authentication Code (MAC) object.
+The BCryptCreateHash function is called to create a hash or Message Authentication Code (MAC) object. (Forwarded directly from `ncrypt!BCryptCreateHash` to `BCRYPT.BCryptCreateHash`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptCreateHash`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `bcrypt!BCryptCreateHash`
@@ -183,7 +183,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `8` | **CC:** `stdcall` | **x86 stack:** `32B` | **Forwards to:** `BCRYPT.BCryptCreateMultiHash` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptcreatemultihash)
 
-PE export forwarder to `BCRYPT.BCryptCreateMultiHash`. The BCryptCreateMultiHash function creates a multi-hash state that allows for the parallel computation of multiple hash operations.
+The BCryptCreateMultiHash function creates a multi-hash state that allows for the parallel computation of multiple hash operations. (Forwarded directly from `ncrypt!BCryptCreateMultiHash` to `BCRYPT.BCryptCreateMultiHash`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptCreateMultiHash`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptCreateMultiHash`
@@ -211,7 +211,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `9` | **CC:** `stdcall` | **Forwards to:** `BCRYPT.BCryptDecapsulate` | **Min Build:** `26340` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdecapsulate)
 
-PE export forwarder to `BCRYPT.BCryptDecapsulate`. Performs the Decapsulation operation of a KEM algorithm, decrypting a ciphertext and returning the shared secret key.
+Performs the Decapsulation operation of a KEM algorithm, decrypting a ciphertext and returning the shared secret key. (Forwarded directly from `ncrypt!BCryptDecapsulate` to `BCRYPT.BCryptDecapsulate`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDecapsulate`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDecapsulate`
@@ -239,7 +239,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `10` | **CC:** `stdcall` | **x86 stack:** `40B` | **Forwards to:** `BCRYPT.BCryptDecrypt` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdecrypt)
 
-PE export forwarder to `BCRYPT.BCryptDecrypt`. The BCryptDecrypt function decrypts a block of data.
+The BCryptDecrypt function decrypts a block of data. (Forwarded directly from `ncrypt!BCryptDecrypt` to `BCRYPT.BCryptDecrypt`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDecrypt`; Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDecrypt`
@@ -270,7 +270,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `11` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `BCRYPT.BCryptDeleteContext` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdeletecontext)
 
-PE export forwarder to `BCRYPT.BCryptDeleteContext`. [ BCryptDeleteContext is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptDeleteContext function deletes an existing CNG configuration context.
+[ BCryptDeleteContext is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptDeleteContext function deletes an existing CNG configuration context. (Forwarded directly from `ncrypt!BCryptDeleteContext` to `BCRYPT.BCryptDeleteContext`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDeleteContext`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDeleteContext`
@@ -292,7 +292,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `12` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptDeriveKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptderivekey)
 
-PE export forwarder to `BCRYPT.BCryptDeriveKey`. The BCryptDeriveKey function derives a key from a BCRYPT_SECRET_HANDLE. This is typically done as part of a secret agreement procedure. For key derivation from a secret directly provided by the caller, see BCryptKeyDerivation.
+The BCryptDeriveKey function derives a key from a BCRYPT_SECRET_HANDLE. This is typically done as part of a secret agreement procedure. For key derivation from a secret directly provided by the caller, see BCryptKeyDerivation. (Forwarded directly from `ncrypt!BCryptDeriveKey` to `BCRYPT.BCryptDeriveKey`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDeriveKey`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDeriveKey`
@@ -320,7 +320,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `13` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptDeriveKeyCapi` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptderivekeycapi)
 
-PE export forwarder to `BCRYPT.BCryptDeriveKeyCapi`. The BCryptDeriveKeyCapi function derives a key from a hash value. This function is provided as a helper function to assist in migrating legacy Cryptography API (CAPI)–based applications to use Cryptography API: Next Generation (CNG).
+The BCryptDeriveKeyCapi function derives a key from a hash value. This function is provided as a helper function to assist in migrating legacy Cryptography API (CAPI)–based applications to use Cryptography API: Next Generation (CNG). (Forwarded directly from `ncrypt!BCryptDeriveKeyCapi` to `BCRYPT.BCryptDeriveKeyCapi`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDeriveKeyCapi`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDeriveKeyCapi`
@@ -346,7 +346,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `14` | **CC:** `stdcall` | **x86 stack:** `40B` | **Forwards to:** `BCRYPT.BCryptDeriveKeyPBKDF2` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptderivekeypbkdf2)
 
-PE export forwarder to `BCRYPT.BCryptDeriveKeyPBKDF2`. The BCryptDeriveKeyPBKDF2 function derives a key from a hash value by using the PBKDF2 key derivation algorithm as defined by RFC 2898 .
+The BCryptDeriveKeyPBKDF2 function derives a key from a hash value by using the PBKDF2 key derivation algorithm as defined by RFC 2898 . (Forwarded directly from `ncrypt!BCryptDeriveKeyPBKDF2` to `BCRYPT.BCryptDeriveKeyPBKDF2`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDeriveKeyPBKDF2`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDeriveKeyPBKDF2`
@@ -375,7 +375,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `15` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptDestroyHash` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroyhash)
 
-PE export forwarder to `BCRYPT.BCryptDestroyHash`. The BCryptDestroyHash function destroys a hash or Message Authentication Code (MAC) object.
+The BCryptDestroyHash function destroys a hash or Message Authentication Code (MAC) object. (Forwarded directly from `ncrypt!BCryptDestroyHash` to `BCRYPT.BCryptDestroyHash`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDestroyHash`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDestroyHash`
@@ -397,7 +397,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `16` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptDestroyKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroykey)
 
-PE export forwarder to `BCRYPT.BCryptDestroyKey`. The BCryptDestroyKey function destroys a key.
+The BCryptDestroyKey function destroys a key. (Forwarded directly from `ncrypt!BCryptDestroyKey` to `BCRYPT.BCryptDestroyKey`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDestroyKey`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDestroyKey`
@@ -418,7 +418,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `17` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptDestroySecret` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroysecret)
 
-PE export forwarder to `BCRYPT.BCryptDestroySecret`. The BCryptDestroySecret function destroys a secret agreement handle that was created by using the BCryptSecretAgreement function.
+The BCryptDestroySecret function destroys a secret agreement handle that was created by using the BCryptSecretAgreement function. (Forwarded directly from `ncrypt!BCryptDestroySecret` to `BCRYPT.BCryptDestroySecret`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDestroySecret`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDestroySecret`
@@ -439,7 +439,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `18` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptDuplicateHash` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatehash)
 
-PE export forwarder to `BCRYPT.BCryptDuplicateHash`. The BCryptDuplicateHash function duplicates an existing hash or Message Authentication Code (MAC) object. The duplicate object contains all state and data contained in the original object at the point of duplication.
+The BCryptDuplicateHash function duplicates an existing hash or Message Authentication Code (MAC) object. The duplicate object contains all state and data contained in the original object at the point of duplication. (Forwarded directly from `ncrypt!BCryptDuplicateHash` to `BCRYPT.BCryptDuplicateHash`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDuplicateHash`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `bcrypt!BCryptDuplicateHash`
@@ -465,7 +465,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `19` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptDuplicateKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptduplicatekey)
 
-PE export forwarder to `BCRYPT.BCryptDuplicateKey`. The BCryptDuplicateKey function creates a duplicate of a symmetric key .
+The BCryptDuplicateKey function creates a duplicate of a symmetric key . (Forwarded directly from `ncrypt!BCryptDuplicateKey` to `BCRYPT.BCryptDuplicateKey`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptDuplicateKey`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptDuplicateKey`
@@ -490,7 +490,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `20` | **CC:** `stdcall` | **Forwards to:** `BCRYPT.BCryptEncapsulate` | **Min Build:** `26340` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptencapsulate)
 
-PE export forwarder to `BCRYPT.BCryptEncapsulate`. Uses a key encapsulation mechanism (KEM) to generate a shared secret key and encrypt it to produce a KEM ciphertext.
+Uses a key encapsulation mechanism (KEM) to generate a shared secret key and encrypt it to produce a KEM ciphertext. (Forwarded directly from `ncrypt!BCryptEncapsulate` to `BCRYPT.BCryptEncapsulate`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEncapsulate`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEncapsulate`
@@ -520,7 +520,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `21` | **CC:** `stdcall` | **x86 stack:** `40B` | **Forwards to:** `BCRYPT.BCryptEncrypt` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptencrypt)
 
-PE export forwarder to `BCRYPT.BCryptEncrypt`. The BCryptEncrypt function encrypts a block of data.
+The BCryptEncrypt function encrypts a block of data. (Forwarded directly from `ncrypt!BCryptEncrypt` to `BCRYPT.BCryptEncrypt`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEncrypt`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEncrypt`
@@ -551,7 +551,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `22` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptEnumAlgorithms` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptenumalgorithms)
 
-PE export forwarder to `BCRYPT.BCryptEnumAlgorithms`. The BCryptEnumAlgorithms function gets a list of the registered algorithm identifiers.
+The BCryptEnumAlgorithms function gets a list of the registered algorithm identifiers. (Forwarded directly from `ncrypt!BCryptEnumAlgorithms` to `BCRYPT.BCryptEnumAlgorithms`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEnumAlgorithms`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEnumAlgorithms`
@@ -578,7 +578,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `23` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `BCRYPT.BCryptEnumContextFunctionProviders` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptenumcontextfunctionproviders)
 
-PE export forwarder to `BCRYPT.BCryptEnumContextFunctionProviders`. The BCryptEnumContextFunctionProviders function obtains the providers for the cryptographic functions for a context in the specified configuration table.
+The BCryptEnumContextFunctionProviders function obtains the providers for the cryptographic functions for a context in the specified configuration table. (Forwarded directly from `ncrypt!BCryptEnumContextFunctionProviders` to `BCRYPT.BCryptEnumContextFunctionProviders`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEnumContextFunctionProviders`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEnumContextFunctionProviders`
@@ -605,7 +605,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `24` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptEnumContextFunctions` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptenumcontextfunctions)
 
-PE export forwarder to `BCRYPT.BCryptEnumContextFunctions`. The BCryptEnumContextFunctions function obtains the cryptographic functions for a context in the specified configuration table.
+The BCryptEnumContextFunctions function obtains the cryptographic functions for a context in the specified configuration table. (Forwarded directly from `ncrypt!BCryptEnumContextFunctions` to `BCRYPT.BCryptEnumContextFunctions`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEnumContextFunctions`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEnumContextFunctions`
@@ -631,7 +631,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `25` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `BCRYPT.BCryptEnumContexts` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptenumcontexts)
 
-PE export forwarder to `BCRYPT.BCryptEnumContexts`. [ BCryptEnumContexts is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptEnumContexts function obtains the identifiers of the contexts in the specified configuration table.
+[ BCryptEnumContexts is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptEnumContexts function obtains the identifiers of the contexts in the specified configuration table. (Forwarded directly from `ncrypt!BCryptEnumContexts` to `BCRYPT.BCryptEnumContexts`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEnumContexts`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEnumContexts`
@@ -655,7 +655,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `26` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptEnumProviders` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptenumproviders)
 
-PE export forwarder to `BCRYPT.BCryptEnumProviders`. The BCryptEnumProviders function obtains all of the CNG providers that support a specified algorithm.
+The BCryptEnumProviders function obtains all of the CNG providers that support a specified algorithm. (Forwarded directly from `ncrypt!BCryptEnumProviders` to `BCRYPT.BCryptEnumProviders`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEnumProviders`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEnumProviders`
@@ -682,7 +682,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `27` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `BCRYPT.BCryptEnumRegisteredProviders` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptenumregisteredproviders)
 
-PE export forwarder to `BCRYPT.BCryptEnumRegisteredProviders`. The BCryptEnumRegisteredProviders function retrieves information about the registered providers.
+The BCryptEnumRegisteredProviders function retrieves information about the registered providers. (Forwarded directly from `ncrypt!BCryptEnumRegisteredProviders` to `BCRYPT.BCryptEnumRegisteredProviders`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptEnumRegisteredProviders`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptEnumRegisteredProviders`
@@ -705,7 +705,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `28` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptExportKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptexportkey)
 
-PE export forwarder to `BCRYPT.BCryptExportKey`. The BCryptExportKey function exports a key to a memory BLOB that can be persisted for later use.
+The BCryptExportKey function exports a key to a memory BLOB that can be persisted for later use. (Forwarded directly from `ncrypt!BCryptExportKey` to `BCRYPT.BCryptExportKey`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptExportKey`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptExportKey`
@@ -733,7 +733,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `29` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `BCRYPT.BCryptFinalizeKeyPair` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptfinalizekeypair)
 
-PE export forwarder to `BCRYPT.BCryptFinalizeKeyPair`. The BCryptFinalizeKeyPair function completes a public/private key pair . The key cannot be used until this function has been called. After this function has been called, the BCryptSetProperty function can no longer be used for this key.
+The BCryptFinalizeKeyPair function completes a public/private key pair . The key cannot be used until this function has been called. After this function has been called, the BCryptSetProperty function can no longer be used for this key. (Forwarded directly from `ncrypt!BCryptFinalizeKeyPair` to `BCRYPT.BCryptFinalizeKeyPair`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptFinalizeKeyPair`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptFinalizeKeyPair`
@@ -755,7 +755,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `30` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptFinishHash` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptfinishhash)
 
-PE export forwarder to `BCRYPT.BCryptFinishHash`. The BCryptFinishHash function retrieves the hash or Message Authentication Code (MAC) value for the data accumulated from prior calls to BCryptHashData.
+The BCryptFinishHash function retrieves the hash or Message Authentication Code (MAC) value for the data accumulated from prior calls to BCryptHashData. (Forwarded directly from `ncrypt!BCryptFinishHash` to `BCRYPT.BCryptFinishHash`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptFinishHash`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptFinishHash`
@@ -779,7 +779,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `31` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptFreeBuffer` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptfreebuffer)
 
-PE export forwarder to `BCRYPT.BCryptFreeBuffer`. The BCryptFreeBuffer function is used to free memory that was allocated by one of the CNG functions.
+The BCryptFreeBuffer function is used to free memory that was allocated by one of the CNG functions. (Forwarded directly from `ncrypt!BCryptFreeBuffer` to `BCRYPT.BCryptFreeBuffer`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptFreeBuffer`; Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptFreeBuffer`
@@ -800,7 +800,7 @@ if (auto res = CbNt::Layers::NCrypt::InvokeBCryptFreeBuffer(nullptr); !res.has_v
 
 **Kind:** `Forwarded` | **Ordinal:** `32` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptGenRandom` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgenrandom)
 
-PE export forwarder to `BCRYPT.BCryptGenRandom`. The BCryptGenRandom function generates a random number.
+The BCryptGenRandom function generates a random number. (Forwarded directly from `ncrypt!BCryptGenRandom` to `BCRYPT.BCryptGenRandom`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptGenRandom`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptGenRandom`
@@ -825,7 +825,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `33` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptGenerateKeyPair` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgeneratekeypair)
 
-PE export forwarder to `BCRYPT.BCryptGenerateKeyPair`. The BCryptGenerateKeyPair function creates an empty public/private key pair. After you create a key by using this function, you can use the BCryptSetProperty function to set its properties; however, the key cannot be used until the BCryptFinalizeKeyPair function is called.
+The BCryptGenerateKeyPair function creates an empty public/private key pair. After you create a key by using this function, you can use the BCryptSetProperty function to set its properties; however, the key cannot be used until the BCryptFinalizeKeyPair function is called. (Forwarded directly from `ncrypt!BCryptGenerateKeyPair` to `BCRYPT.BCryptGenerateKeyPair`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptGenerateKeyPair`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptGenerateKeyPair`
@@ -849,7 +849,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `34` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptGenerateSymmetricKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgeneratesymmetrickey)
 
-PE export forwarder to `BCRYPT.BCryptGenerateSymmetricKey`. The BCryptGenerateSymmetricKey function creates a key object for use with an algorithm which uses symmetric keys, using supplied secret key data.
+The BCryptGenerateSymmetricKey function creates a key object for use with an algorithm which uses symmetric keys, using supplied secret key data. (Forwarded directly from `ncrypt!BCryptGenerateSymmetricKey` to `BCRYPT.BCryptGenerateSymmetricKey`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptGenerateSymmetricKey`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `bcrypt!BCryptGenerateSymmetricKey`
@@ -877,7 +877,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `35` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptGetFipsAlgorithmMode` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgetfipsalgorithmmode)
 
-PE export forwarder to `BCRYPT.BCryptGetFipsAlgorithmMode`. The BCryptGetFipsAlgorithmMode function determines whether Federal Information Processing Standard (FIPS) compliance is enabled.
+The BCryptGetFipsAlgorithmMode function determines whether Federal Information Processing Standard (FIPS) compliance is enabled. (Forwarded directly from `ncrypt!BCryptGetFipsAlgorithmMode` to `BCRYPT.BCryptGetFipsAlgorithmMode`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptGetFipsAlgorithmMode`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptGetFipsAlgorithmMode`
@@ -899,7 +899,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `36` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `BCRYPT.BCryptGetProperty` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgetproperty)
 
-PE export forwarder to `BCRYPT.BCryptGetProperty`. The BCryptGetProperty function retrieves the value of a named property for a CNG object.
+The BCryptGetProperty function retrieves the value of a named property for a CNG object. (Forwarded directly from `ncrypt!BCryptGetProperty` to `BCRYPT.BCryptGetProperty`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptGetProperty`; Dispatches `switch (v20)` across 8 case(s) (incl. `1`, `3`, `4`, `5`, `7`, `8`); Checks flag/bitmask branch(es): `hObject & 0xF`.
 - **Direct Callees:** `bcrypt!BCryptGetProperty`
@@ -926,7 +926,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `37` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptHash` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcrypthash)
 
-PE export forwarder to `BCRYPT.BCryptHash`. Performs a single cryptographic hash or Message Authentication Code (MAC) computation. This is a convenience function that wraps calls to BCryptCreateHash, BCryptHashData, BCryptFinishHash, and BCryptDestroyHash.
+Performs a single cryptographic hash or Message Authentication Code (MAC) computation. This is a convenience function that wraps calls to BCryptCreateHash, BCryptHashData, BCryptFinishHash, and BCryptDestroyHash. (Forwarded directly from `ncrypt!BCryptHash` to `BCRYPT.BCryptHash`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptHash`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptHash`
@@ -954,7 +954,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `38` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptHashData` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcrypthashdata)
 
-PE export forwarder to `BCRYPT.BCryptHashData`. The BCryptHashData function appends data to an ongoing cryptographic hash or Message Authentication Code (MAC) computation.
+The BCryptHashData function appends data to an ongoing cryptographic hash or Message Authentication Code (MAC) computation. (Forwarded directly from `ncrypt!BCryptHashData` to `BCRYPT.BCryptHashData`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptHashData`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptHashData`
@@ -978,7 +978,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `39` | **CC:** `stdcall` | **x86 stack:** `36B` | **Forwards to:** `BCRYPT.BCryptImportKey` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptimportkey)
 
-PE export forwarder to `BCRYPT.BCryptImportKey`. The BCryptImportKey function imports a symmetric key from a key BLOB . The BCryptImportKeyPair function is used to import a public/private key pair .
+The BCryptImportKey function imports a symmetric key from a key BLOB . The BCryptImportKeyPair function is used to import a public/private key pair . (Forwarded directly from `ncrypt!BCryptImportKey` to `BCRYPT.BCryptImportKey`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptImportKey`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptImportKey`
@@ -1007,7 +1007,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `40` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptImportKeyPair` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptimportkeypair)
 
-PE export forwarder to `BCRYPT.BCryptImportKeyPair`. The BCryptImportKeyPair function imports a public/private key pair from a key BLOB. The BCryptImportKey function is used to import a symmetric key.
+The BCryptImportKeyPair function imports a public/private key pair from a key BLOB. The BCryptImportKey function is used to import a symmetric key. (Forwarded directly from `ncrypt!BCryptImportKeyPair` to `BCRYPT.BCryptImportKeyPair`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptImportKeyPair`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `bcrypt!BCryptImportKeyPair`
@@ -1035,7 +1035,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `41` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `BCRYPT.BCryptKeyDerivation` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptkeyderivation)
 
-PE export forwarder to `BCRYPT.BCryptKeyDerivation`. The BCryptKeyDerivation function derives a key by invoking a Key Derivation Function (KDF), with all parameters explicitly being provided. It is similar in functionality to BCryptDeriveKey but directly invokes a KDF algorithm, so does not require a BCRYPT_SECRET_HANDLE value as input.
+The BCryptKeyDerivation function derives a key by invoking a Key Derivation Function (KDF), with all parameters explicitly being provided. It is similar in functionality to BCryptDeriveKey but directly invokes a KDF algorithm, so does not require a BCRYPT_SECRET_HANDLE value as input. (Forwarded directly from `ncrypt!BCryptKeyDerivation` to `BCRYPT.BCryptKeyDerivation`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptKeyDerivation`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptKeyDerivation`
@@ -1062,7 +1062,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `42` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptOpenAlgorithmProvider` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptopenalgorithmprovider)
 
-PE export forwarder to `BCRYPT.BCryptOpenAlgorithmProvider`. The BCryptOpenAlgorithmProvider function loads and initializes a CNG algorithm provider. Note: Callers targeting Windows 10 and later should consider using CNG Algorithm Pseudo-handles instead of opening and closing CNG algorithm providers. See remarks of the CNG Algorithm Pseudo-handle documentation for restrictions.
+The BCryptOpenAlgorithmProvider function loads and initializes a CNG algorithm provider. Note: Callers targeting Windows 10 and later should consider using CNG Algorithm Pseudo-handles instead of opening and closing CNG algorithm providers. See remarks of the CNG Algorithm Pseudo-handle documentation for restrictions. (Forwarded directly from `ncrypt!BCryptOpenAlgorithmProvider` to `BCRYPT.BCryptOpenAlgorithmProvider`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptOpenAlgorithmProvider`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `AcquireSRWLockShared`.
 - **Direct Callees:** `bcrypt!BCryptOpenAlgorithmProvider`
@@ -1087,7 +1087,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `43` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptProcessMultiOperations` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptprocessmultioperations)
 
-PE export forwarder to `BCRYPT.BCryptProcessMultiOperations`. The BCryptProcessMultiOperations function processes a sequence of operations on a multi-object state.
+The BCryptProcessMultiOperations function processes a sequence of operations on a multi-object state. (Forwarded directly from `ncrypt!BCryptProcessMultiOperations` to `BCRYPT.BCryptProcessMultiOperations`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptProcessMultiOperations`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptProcessMultiOperations`
@@ -1112,7 +1112,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `44` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptQueryContextConfiguration` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptquerycontextconfiguration)
 
-PE export forwarder to `BCRYPT.BCryptQueryContextConfiguration`. [ BCryptQueryContextConfiguration is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptQueryContextConfiguration function retrieves the current configuration for the specified CNG context.
+[ BCryptQueryContextConfiguration is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptQueryContextConfiguration function retrieves the current configuration for the specified CNG context. (Forwarded directly from `ncrypt!BCryptQueryContextConfiguration` to `BCRYPT.BCryptQueryContextConfiguration`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptQueryContextConfiguration`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptQueryContextConfiguration`
@@ -1137,7 +1137,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `45` | **CC:** `stdcall` | **x86 stack:** `24B` | **Forwards to:** `BCRYPT.BCryptQueryContextFunctionConfiguration` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptquerycontextfunctionconfiguration)
 
-PE export forwarder to `BCRYPT.BCryptQueryContextFunctionConfiguration`. [ BCryptQueryContextFunctionConfiguration is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptQueryContextFunctionConfiguration function obtains the cryptographic function configuration information for an existing CNG context.
+[ BCryptQueryContextFunctionConfiguration is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptQueryContextFunctionConfiguration function obtains the cryptographic function configuration information for an existing CNG context. (Forwarded directly from `ncrypt!BCryptQueryContextFunctionConfiguration` to `BCRYPT.BCryptQueryContextFunctionConfiguration`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptQueryContextFunctionConfiguration`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptQueryContextFunctionConfiguration`
@@ -1164,7 +1164,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `46` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptQueryContextFunctionProperty` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptquerycontextfunctionproperty)
 
-PE export forwarder to `BCRYPT.BCryptQueryContextFunctionProperty`. The BCryptQueryContextFunctionProperty function obtains the value of a named property for a cryptographic function in an existing CNG context.
+The BCryptQueryContextFunctionProperty function obtains the value of a named property for a cryptographic function in an existing CNG context. (Forwarded directly from `ncrypt!BCryptQueryContextFunctionProperty` to `BCRYPT.BCryptQueryContextFunctionProperty`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptQueryContextFunctionProperty`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptQueryContextFunctionProperty`
@@ -1192,7 +1192,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `47` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptQueryProviderRegistration` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptqueryproviderregistration)
 
-PE export forwarder to `BCRYPT.BCryptQueryProviderRegistration`. The BCryptQueryProviderRegistration function retrieves information about a CNG provider.
+The BCryptQueryProviderRegistration function retrieves information about a CNG provider. (Forwarded directly from `ncrypt!BCryptQueryProviderRegistration` to `BCRYPT.BCryptQueryProviderRegistration`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptQueryProviderRegistration`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptQueryProviderRegistration`
@@ -1218,7 +1218,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `48` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptRegisterConfigChangeNotify` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptregisterconfigchangenotify)
 
-PE export forwarder to `BCRYPT.BCryptRegisterConfigChangeNotify`. [ BCryptRegisterConfigChangeNotify is deprecated beginning with Windows 10.] The BCryptRegisterConfigChangeNotify(HANDLE*) function creates a user mode CNG configuration change event handler.
+[ BCryptRegisterConfigChangeNotify is deprecated beginning with Windows 10.] The BCryptRegisterConfigChangeNotify(HANDLE*) function creates a user mode CNG configuration change event handler. (Forwarded directly from `ncrypt!BCryptRegisterConfigChangeNotify` to `BCRYPT.BCryptRegisterConfigChangeNotify`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptRegisterConfigChangeNotify`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `bcrypt!BCryptRegisterConfigChangeNotify`
@@ -1240,17 +1240,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `49` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `BCRYPT.BCryptRegisterProvider`
 
-PE export forwarder to `BCRYPT.BCryptRegisterProvider`: Registers provider; delegates to `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Registers provider within the CNG cryptographic; delegates to `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`. (Forwarded directly from `ncrypt!BCryptRegisterProvider` to `BCRYPT.BCryptRegisterProvider`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptRegisterProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptRegisterProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptRegisterProvider(const std::uint16_t* arg1, std::int32_t arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptRegisterProvider(const std::uint16_t* inputWords, std::int32_t value, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`
@@ -1263,7 +1263,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `50` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptRemoveContextFunction` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptremovecontextfunction)
 
-PE export forwarder to `BCRYPT.BCryptRemoveContextFunction`. [ BCryptRemoveContextFunction is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptRemoveContextFunction function removes a cryptographic function from the list of functions that are supported by an existing CNG context.
+[ BCryptRemoveContextFunction is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] The BCryptRemoveContextFunction function removes a cryptographic function from the list of functions that are supported by an existing CNG context. (Forwarded directly from `ncrypt!BCryptRemoveContextFunction` to `BCRYPT.BCryptRemoveContextFunction`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptRemoveContextFunction`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptRemoveContextFunction`
@@ -1287,19 +1287,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `51` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptRemoveContextFunctionProvider`
 
-PE export forwarder to `BCRYPT.BCryptRemoveContextFunctionProvider`: Removes context function provider; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Removes context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`. (Forwarded directly from `ncrypt!BCryptRemoveContextFunctionProvider` to `BCRYPT.BCryptRemoveContextFunctionProvider`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptRemoveContextFunctionProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptRemoveContextFunctionProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptRemoveContextFunctionProvider(std::int32_t arg1, const std::uint16_t* arg2, std::int32_t arg3, std::uint16_t* arg4, std::uint16_t* arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptRemoveContextFunctionProvider(std::int32_t value, const std::uint16_t* inputWords, std::int32_t value2, std::uint16_t* outputWords, std::uint16_t* outputWords2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg4. |
-| 4 | `arg5` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg5. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -1312,7 +1312,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `52` | **CC:** `stdcall` | **x86 stack:** `32B` | **Forwards to:** `BCRYPT.BCryptResolveProviders` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptresolveproviders)
 
-PE export forwarder to `BCRYPT.BCryptResolveProviders`. The BCryptResolveProviders function obtains a collection of all of the providers that meet the specified criteria.
+The BCryptResolveProviders function obtains a collection of all of the providers that meet the specified criteria. (Forwarded directly from `ncrypt!BCryptResolveProviders` to `BCRYPT.BCryptResolveProviders`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptResolveProviders`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `dwFlags & 0xFFFFFFFC`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `bcrypt!BCryptResolveProviders`
@@ -1342,7 +1342,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `53` | **CC:** `stdcall` | **x86 stack:** `16B` | **Forwards to:** `BCRYPT.BCryptSecretAgreement` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptsecretagreement)
 
-PE export forwarder to `BCRYPT.BCryptSecretAgreement`. The BCryptSecretAgreement function creates a secret agreement value from a private and a public key.
+The BCryptSecretAgreement function creates a secret agreement value from a private and a public key. (Forwarded directly from `ncrypt!BCryptSecretAgreement` to `BCRYPT.BCryptSecretAgreement`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptSecretAgreement`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `bcrypt!BCryptSecretAgreement`
@@ -1367,7 +1367,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `54` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptSetAuditingInterface`
 
-PE export forwarder to `BCRYPT.BCryptSetAuditingInterface`: Updates or configures auditing interface; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `kernelbase!PrivilegeCheck`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`.
+Updates or configures auditing interface within the CNG cryptographic; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `kernelbase!PrivilegeCheck`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`. (Forwarded directly from `ncrypt!BCryptSetAuditingInterface` to `BCRYPT.BCryptSetAuditingInterface`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptSetAuditingInterface`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptSetAuditingInterface`
@@ -1389,7 +1389,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `55` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptSetContextFunctionProperty` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptsetcontextfunctionproperty)
 
-PE export forwarder to `BCRYPT.BCryptSetContextFunctionProperty`. The BCryptSetContextFunctionProperty function sets the value of a named property for a cryptographic function in an existing CNG context.
+The BCryptSetContextFunctionProperty function sets the value of a named property for a cryptographic function in an existing CNG context. (Forwarded directly from `ncrypt!BCryptSetContextFunctionProperty` to `BCRYPT.BCryptSetContextFunctionProperty`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptSetContextFunctionProperty`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptSetContextFunctionProperty`
@@ -1416,7 +1416,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `56` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `BCRYPT.BCryptSetProperty` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptsetproperty)
 
-PE export forwarder to `BCRYPT.BCryptSetProperty`. The BCryptSetProperty function sets the value of a named property for a CNG object.
+The BCryptSetProperty function sets the value of a named property for a CNG object. (Forwarded directly from `ncrypt!BCryptSetProperty` to `BCRYPT.BCryptSetProperty`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptSetProperty`; Checks flag/bitmask branch(es): `hObject & 0xF`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptSetProperty`
@@ -1441,7 +1441,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `57` | **CC:** `stdcall` | **x86 stack:** `32B` | **Forwards to:** `BCRYPT.BCryptSignHash` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptsignhash)
 
-PE export forwarder to `BCRYPT.BCryptSignHash`. The BCryptSignHash function creates a signature over data to be signed.
+The BCryptSignHash function creates a signature over data to be signed. (Forwarded directly from `ncrypt!BCryptSignHash` to `BCRYPT.BCryptSignHash`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptSignHash`; Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptSignHash`
@@ -1470,7 +1470,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `58` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptUnregisterConfigChangeNotify` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptunregisterconfigchangenotify)
 
-PE export forwarder to `BCRYPT.BCryptUnregisterConfigChangeNotify`. The BCryptUnregisterConfigChangeNotify(HANDLE) function removes a user mode CNG configuration change event handler that was created by using the BCryptRegisterConfigChangeNotify(HANDLE*) function.
+The BCryptUnregisterConfigChangeNotify(HANDLE) function removes a user mode CNG configuration change event handler that was created by using the BCryptRegisterConfigChangeNotify(HANDLE*) function. (Forwarded directly from `ncrypt!BCryptUnregisterConfigChangeNotify` to `BCRYPT.BCryptUnregisterConfigChangeNotify`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptUnregisterConfigChangeNotify`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `bcrypt!BCryptUnregisterConfigChangeNotify`
@@ -1492,15 +1492,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `59` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `BCRYPT.BCryptUnregisterProvider`
 
-PE export forwarder to `BCRYPT.BCryptUnregisterProvider`: Unregisters provider; delegates to `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`.
+Unregisters provider within the CNG cryptographic; delegates to `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`. (Forwarded directly from `ncrypt!BCryptUnregisterProvider` to `BCRYPT.BCryptUnregisterProvider`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptUnregisterProvider`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptUnregisterProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptUnregisterProvider(const std::uint16_t* arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptUnregisterProvider(const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -1513,7 +1513,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `60` | **CC:** `stdcall` | **x86 stack:** `28B` | **Forwards to:** `BCRYPT.BCryptVerifySignature` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptverifysignature)
 
-PE export forwarder to `BCRYPT.BCryptVerifySignature`. The BCryptVerifySignature function verifies that the specified signature matches the specified data.
+The BCryptVerifySignature function verifies that the specified signature matches the specified data. (Forwarded directly from `ncrypt!BCryptVerifySignature` to `BCRYPT.BCryptVerifySignature`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `bcrypt!BCryptVerifySignature`; Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BCryptVerifySignature`
@@ -1540,7 +1540,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `61` | **RVA:** `0x1A910` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves isolation server interface.
+Retrieves isolation server interface within the CNG key storage; operates directly in `ncrypt.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Signature:** `std::int32_t CBNT_WINAPI GetIsolationServerInterface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
@@ -1562,7 +1562,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `62` | **RVA:** `0x1A910` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves key storage interface.
+Retrieves key storage interface within the CNG key storage; operates directly in `ncrypt.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Signature:** `std::int32_t CBNT_WINAPI GetKeyStorageInterface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
@@ -1584,7 +1584,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `63` | **RVA:** `0x1A910` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Retrieves s channel interface.
+Retrieves s channel interface within the CNG key storage; operates directly in `ncrypt.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Signature:** `std::int32_t CBNT_WINAPI GetSChannelInterface(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3)`
@@ -1606,7 +1606,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `64` | **RVA:** `0xA180` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Closes key protector; delegates to `ncrypt!UnloadProvider`, `ncrypt!MSCryptFree`.
+Closes key protector within the CNG key storage; delegates to `ncrypt!UnloadProvider`, `ncrypt!MSCryptFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -1651,7 +1651,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `66` | **RVA:** `0x13100` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncrypt/nf-ncrypt-ncryptcreateclaim)
 
-Creates a key attestation claim.
+Creates a key attestation claim. In `ncrypt.dll`, it accepts 8 parameter(s) (`hSubjectKey`, `hAuthorityKey`, `dwClaimType`, `pParameterList` (+4 more)); delegates to `ncrypt!ValidateClientKeyHandle`, `ncrypt!Feature_Key_Guard_Attestation__private_ReportUsageFallba`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Feature_Key_Guard_Attestation__private_featureState & 0x10`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ncrypt!ValidateClientKeyHandle`, `ncrypt!Feature_Key_Guard_Attestation__private_ReportUsageFallba`, `ncrypt!WPP_SF_PDD`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`
@@ -1736,7 +1736,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `69` | **RVA:** `0x1AC50` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Internal/undocumented `ncrypt.dll` routine implementing `NCrypt Decapsulate`; delegates to `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`; invoked by `crypt32!ICM_CNGImportKem`, `ncryptsslp!SslpExtractKemSharedKey`, `scksp!KspDecapsulateInternal`.
+Executes CNG key storage `decapsulate` operation in `ncrypt.dll`; delegates to `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`
@@ -1765,7 +1765,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `70` | **RVA:** `0x170C0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncrypt/nf-ncrypt-ncryptdecrypt)
 
-The NCryptDecrypt function decrypts a block of encrypted data.
+The NCryptDecrypt function decrypts a block of encrypted data. In `ncrypt.dll`, it accepts 8 parameter(s) (`hKey`, `pbInput`, `cbInput`, `pPaddingInfo` (+4 more)); delegates to `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`, `dwFlags & 0x13`, `dwFlags & 0x10`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!Feature_3913163067__private_IsEnabledDeviceUsageNoInline`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!CertInUseLog`, `ncrypt!NormalizeNteStatus`
@@ -1795,7 +1795,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `71` | **RVA:** `0x103D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncrypt/nf-ncrypt-ncryptdeletekey)
 
-The NCryptDeleteKey function deletes a CNG key.
+The NCryptDeleteKey function deletes a CNG key. In `ncrypt.dll`, it accepts 2 parameter(s) (`hKey`, `dwFlags`); delegates to `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!WPP_SF_sDsd`, `ncrypt!CertInUseMetadataCleanup`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!DereferenceProvider`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
@@ -1847,25 +1847,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `73` | **RVA:** `0x1BF60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Duplicates key protector handle; delegates to `ncrypt!DebugTraceError`.
+Duplicates key protector handle within the CNG key storage; delegates to `ncrypt!DebugTraceError`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!DebugTraceError`
 - **Callers (1 across corpus):** `ncrypt!CNG_DuplicateDescriptor`
-- **Signature:** `std::uint32_t CBNT_WINAPI NCryptDuplicateKeyProtectorHandle(std::uintptr_t arg1, std::int64_t* arg2, std::uintptr_t arg3)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NCryptDuplicateKeyProtectorHandle(std::uintptr_t contextValue, std::int64_t* outInt64, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`
 ```cpp
-std::int64_t arg2Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptDuplicateKeyProtectorHandle(0ULL, &arg2Val, 0ULL);
+std::int64_t outInt64Val{};
+const auto res = CbNt::Layers::NCrypt::InvokeNCryptDuplicateKeyProtectorHandle(0ULL, &outInt64Val, 0ULL);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -1873,7 +1873,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `74` | **RVA:** `0x1AE40` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Internal/undocumented `ncrypt.dll` routine implementing `NCrypt Encapsulate`; delegates to `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`; invoked by `ncryptsslp!SslpExtractKemSharedKey`, `scksp!KspEncapsulateInternal`.
+Executes CNG key storage `encapsulate` operation in `ncrypt.dll`; delegates to `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`
@@ -1904,7 +1904,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `75` | **RVA:** `0x10580` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncrypt/nf-ncrypt-ncryptencrypt)
 
-The NCryptEncrypt function encrypts a block of data.
+The NCryptEncrypt function encrypts a block of data. In `ncrypt.dll`, it accepts 8 parameter(s) (`hKey`, `pbInput`, `cbInput`, `pPaddingInfo` (+4 more)); delegates to `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!WPP_SF_sDsd`
@@ -1967,21 +1967,22 @@ The NCryptEnumKeys function obtains the names of the keys that are stored by the
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_PSD`, `ncrypt!ValidateAndReferenceProvider`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!NormalizeNteStatus`, `ncrypt!DereferenceProvider`, `ncrypt!WPP_SF_sDsd`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`
 - **Callers (31 across corpus):** `certenroll!myNCEnumKeys`, `certprop!I_ReaderListCngPopulateCredsViaContainerEnumeration`, `cngprovider!CCCNGProvider::_drr_NgKspLoad`, `crypt32!CNGFindContainerAndSetKeyProvInfo`, `cryptngc!<lambda_0cdd00fcf549bea2ee2c1016e52bb9ee>::operator(`, `cryptngc!I_NgcGetContainerDecryptionKeyName`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptEnumKeys(std::uintptr_t hProvider, const wchar_t* pszScope, void** ppKeyName, void* ppEnumState, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI NCryptEnumKeys(std::uintptr_t hProvider, const wchar_t* pszScope, void** ppKeyName, void** ppEnumState, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hProvider` | `std::uintptr_t` | `in` | `8/4B` | The handle of the key storage provider to enumerate the keys for. This handle is obtained with the NCryptOpenStorageProvider function. |
 | 1 | `pszScope` | `const wchar_t*` | `in, opt` | `8/4B` | This parameter is not currently used and must be NULL . |
 | 2 | `ppKeyName` | `void**` | `out` | `8/4B` | The address of a pointer to an NCryptKeyName structure that receives the name of the retrieved key. When the application has finished using this memory, free it by calling the NCryptFreeBuffer function. |
-| 3 | `ppEnumState` | `void*` | `inout` | `8/4B` | The address of a VOID pointer that receives enumeration state information that is used in subsequent calls to this function. |
+| 3 | `ppEnumState` | `void**` | `inout` | `8/4B` | The address of a VOID pointer that receives enumeration state information that is used in subsequent calls to this function. |
 | 4 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Flags that modify function behavior. This can be zero or a combination of one or more of the following values. |
 
 - **Returns:** Returns a status code that indicates the success or failure of the function. Possible return codes include, but are not limited to, the following.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `NTE_BAD_FLAGS`, `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `NTE_NO_MEMORY`, `NTE_NO_MORE_ITEMS`, `NTE_SILENT_CONTEXT`, `NTE_FAIL`, `STATUS_LONGJUMP`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_CANNOT_GRANT_REQUESTED_OPLOCK`, `STATUS_NO_DATA_DETECTED`, `STATUS_WAIT_2`
 ```cpp
 void* ppKeyNameOut = nullptr;
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptEnumKeys(0ULL, L"", &ppKeyNameOut, nullptr, 0U);
+void* ppEnumStateOut = nullptr;
+const auto res = CbNt::Layers::NCrypt::InvokeNCryptEnumKeys(0ULL, L"", &ppKeyNameOut, &ppEnumStateOut, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -2016,7 +2017,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `79` | **RVA:** `0x10E30` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncrypt/nf-ncrypt-ncryptexportkey)
 
-The NCryptExportKey function exports a CNG key to a memory BLOB.
+The NCryptExportKey function exports a CNG key to a memory BLOB. In `ncrypt.dll`, it accepts 8 parameter(s) (`hKey`, `hExportKey`, `pszBlobType`, `pParameterList` (+4 more)); delegates to `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `dwFlags & 0x40`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!WPP_SF_PPSD`, `ncrypt!ValidateClientKeyHandle`, `ncrypt!DebugTraceError`
@@ -2091,7 +2092,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `82` | **RVA:** `0x7660` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncrypt/nf-ncrypt-ncryptfreeobject)
 
-The NCryptFreeObject function frees a CNG key storage object.
+The NCryptFreeObject function frees a CNG key storage object. In `ncrypt.dll`, it accepts 1 parameter(s) (`hObject`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (*(UINT32 *)hObject)` across 3 case(s) (incl. `0x44440001`, `0x44440002`, `0x44440003`).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2327,19 +2328,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `91` | **RVA:** `0x17ED0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Opens a handle or reference to key protector; delegates to `ncrypt!Feature_1025999162__private_IsEnabledDeviceUsageNoInline`, `ncrypt!DebugTraceError`, `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Opens a handle or reference to key protector within the CNG key storage; delegates to `ncrypt!Feature_1025999162__private_IsEnabledDeviceUsageNoInline`, `ncrypt!DebugTraceError`, `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ncrypt!WPP_SF_qSD`, `ncrypt!Feature_1025999162__private_IsEnabledDeviceUsageNoInline`, `ncrypt!DebugTraceError`, `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`, `ntdll!memmove`, `ncrypt!LoadProviderEx`, `ncrypt!NCryptCloseKeyProtector`, `bcrypt!BCryptFreeBuffer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `ncrypt!CNG_OpenProtectionDescriptor`
-- **Signature:** `std::int32_t CBNT_WINAPI NCryptOpenKeyProtector(void* arg1, const wchar_t* pszFunction, std::uint32_t arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI NCryptOpenKeyProtector(void* context, const wchar_t* pszFunction, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `pszFunction` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying function. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_WAIT_2`, `STATUS_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
@@ -2378,29 +2379,29 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `93` | **RVA:** `0x13A00` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Changes protection for key; delegates to `ncrypt!EtwLogNCryptProtectKeyFailed`.
+Changes protection for key within the CNG key storage; delegates to `ncrypt!EtwLogNCryptProtectKeyFailed`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!EtwLogNCryptProtectKeyFailed`
 - **Callers (2 across corpus):** `ncrypt!I_AddRecipientsAndEncodeMessage`, `ncrypt!I_CreateAndCombinerRecipient`
-- **Signature:** `std::uint32_t CBNT_WINAPI NCryptProtectKey(std::uintptr_t arg1, const wchar_t** arg2, std::uint8_t* arg3, std::uint32_t arg4, void* pMemPara, HWND hWnd, std::uintptr_t arg7, std::uint32_t dwFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NCryptProtectKey(std::uintptr_t contextValue, const wchar_t** outWideText, std::uint8_t* outputBytes, std::uint32_t flags, void* pMemPara, HWND hWnd, std::uintptr_t contextValue2, std::uint32_t dwFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `const wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`const wchar_t**`) that receives the returned arg2. |
-| 2 | `arg3` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outWideText` | `const wchar_t**` | `out` | `8/4B` | Address of a pointer variable (`const wchar_t**`) that receives the returned out wide text. |
+| 2 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 4 | `pMemPara` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing mem para storage. |
 | 5 | `hWnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
-| 6 | `arg7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg7. |
+| 6 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 | 7 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
 ```cpp
-const wchar_t* arg2Out = nullptr;
-const auto res = CbNt::Layers::NCrypt::InvokeNCryptProtectKey(0ULL, &arg2Out, nullptr, 0U, nullptr, nullptr, 0ULL, 0U);
+const wchar_t* outWideTextOut = nullptr;
+const auto res = CbNt::Layers::NCrypt::InvokeNCryptProtectKey(0ULL, &outWideTextOut, nullptr, 0U, nullptr, nullptr, 0ULL, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -2520,7 +2521,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `98` | **RVA:** `0x1A920` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures auditing interface; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`.
+Updates or configures auditing interface within the CNG key storage; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `ncrypt!DebugTraceError`, `kernelbase!PrivilegeCheck`, `kernelbase!CloseHandle`
@@ -2754,22 +2755,22 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `107` | **RVA:** `0x13BA0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `NCrypt Unprotect Key`; delegates to `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptUnprotectKeyFailed`; invoked by `ncrypt!I_GetContentEncryptKey`, `ncrypt!I_UnprotectCombinerRecipientKey`.
+Removes protection from key within the CNG key storage; delegates to `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptUnprotectKeyFailed`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_qD`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptUnprotectKeyFailed`
 - **Callers (2 across corpus):** `ncrypt!I_GetContentEncryptKey`, `ncrypt!I_UnprotectCombinerRecipientKey`
-- **Signature:** `std::uint32_t CBNT_WINAPI NCryptUnprotectKey(std::uintptr_t arg1, std::uintptr_t arg2, void* arg3, HWND arg4, std::uintptr_t arg5, std::uintptr_t arg6, std::int32_t arg7)`
+- **Signature:** `std::uint32_t CBNT_WINAPI NCryptUnprotectKey(std::uintptr_t contextValue, std::uintptr_t contextValue2, void* context, HWND window, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg4. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`
@@ -2813,7 +2814,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `109` | **RVA:** `0x1B140` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ncrypt/nf-ncrypt-ncryptverifyclaim)
 
-Verifies a key attestation claim.
+Verifies a key attestation claim. In `ncrypt.dll`, it accepts 8 parameter(s) (`hSubjectKey`, `hAuthorityKey`, `dwClaimType`, `pParameterList` (+4 more)); delegates to `ncrypt!WPP_SF_PD`, `ncrypt!Feature_Key_Guard_Attestation__private_ReportUsageFallba`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Feature_Key_Guard_Attestation__private_featureState & 0x10`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ncrypt!WPP_SF_PD`, `ncrypt!Feature_Key_Guard_Attestation__private_ReportUsageFallba`, `ncrypt!ValidateClientKeyHandle`, `ntdll!memcmp`, `ncrypt!DebugTraceError`, `ncrypt!EtwLogNCryptOperationFailed`, `ncrypt!NormalizeNteStatus`
@@ -2870,7 +2871,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `111` | **RVA:** `0x19740` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslchangenotify)
 
-Not implemented and cannot be used.
+Not implemented and cannot be used. In `ncrypt.dll`, it accepts 2 parameter(s) (`unused1`, `unused2`); returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI SslChangeNotify(std::uintptr_t unused1, std::uintptr_t unused2)`
@@ -2891,20 +2892,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `112` | **RVA:** `0x19750` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Combine Keys`; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`; invoked by `schannel!HybridEphemeralKey::GenerateKeyHandle`.
+Combines keys within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!HybridEphemeralKey::GenerateKeyHandle`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCombineKeys(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t param, std::uintptr_t param2, void* context, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslCombineKeys(std::uint32_t* outValue, std::uint16_t wordValue, std::uintptr_t param, std::uintptr_t contextValue, void* context, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 | 1 | `wordValue` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying word value. |
 | 2 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 3 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
@@ -2920,7 +2921,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `113` | **RVA:** `0x111E0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcomputeclientauthhash)
 
-Computes a hash to use during certificate authentication.
+Computes a hash to use during certificate authentication. In `ncrypt.dll`, it accepts 8 parameter(s) (`sslProvider`, `masterKey`, `handshakeHash`, `algId` (+4 more)); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~47 decompiled lines.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!ValidateSslHashHandle`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`
@@ -3007,7 +3008,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `116` | **RVA:** `0x9840` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Computes session hash; delegates to `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`.
+Computes session hash within the Schannel/CNG TLS; delegates to `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
@@ -3043,22 +3044,22 @@ Retrieves a handle to the handshake hash that is used for client authentication.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CSsl3TlsContext::InitHandshakeHash`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCreateClientAuthHash(std::uintptr_t arg1, std::uint64_t* arg2, std::uintptr_t arg3, std::uint32_t arg4, std::uintptr_t arg5, std::int32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslCreateClientAuthHash(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uintptr_t contextValue3, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint64_t arg2Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslCreateClientAuthHash(0ULL, &arg2Val, 0ULL, 0U, 0ULL, 0);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslCreateClientAuthHash(0ULL, &outQwordVal, 0ULL, 0U, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3073,25 +3074,25 @@ Creates an ephemeral key for use during the authentication that occurs during th
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (6 across corpus):** `schannel!KemKeyFactory::ConstructTls13EphemeralKey`, `schannel!DhGetEphemKey`, `schannel!CSsl3TlsClientContext::EccGenerateClientExchangeValu`, `schannel!EccGetEphemKey`, `schannel!CSslCredential::GetSingleUseEcdheKeyInfo`, `schannel!CSsl3TlsServerContext::RsaGenerateServerExchangeValu`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCreateEphemeralKey(std::uintptr_t arg1, std::uint64_t* arg2, std::uintptr_t arg3, std::uint32_t arg4, std::uint8_t* arg5, std::int32_t arg6, std::uintptr_t arg7, std::int32_t arg8, std::int32_t arg9)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslCreateEphemeralKey(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::int32_t value2, std::int32_t value3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
-| 6 | `arg7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg7. |
-| 7 | `arg8` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg8. |
-| 8 | `arg9` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg9. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 8 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint64_t arg2Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslCreateEphemeralKey(0ULL, &arg2Val, 0ULL, 0U, nullptr, 0, 0ULL, 0, 0);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslCreateEphemeralKey(0ULL, &outQwordVal, 0ULL, 0U, nullptr, 0, 0ULL, 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3099,28 +3100,28 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `119` | **RVA:** `0x11E30` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslcreatehandshakehash)
 
-Obtains a hash handle that is used to hash handshake messages.
+Obtains a hash handle that is used to hash handshake messages. In `ncrypt.dll`, it accepts 5 parameter(s) (`contextValue`, `outQword`, `contextValue2`, `flags` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `schannel!CTls13ClientHandshake::GenerateBinderEntry`, `schannel!CSsl3TlsContext::InitHandshakeHash`, `schannel!CTls13ServerContext::VerifyBinder`
-- **Signature:** `std::int32_t CBNT_WINAPI SslCreateHandshakeHash(std::uintptr_t arg1, std::uint64_t* arg2, std::uintptr_t arg3, std::uint32_t arg4, std::int32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslCreateHandshakeHash(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uint32_t flags, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint64_t arg2Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslCreateHandshakeHash(0ULL, &arg2Val, 0ULL, 0U, 0);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslCreateHandshakeHash(0ULL, &outQwordVal, 0ULL, 0U, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3151,7 +3152,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `121` | **RVA:** `0x8080` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/ssldecryptpacket)
 
-Decrypts a single Secure Sockets Layer protocol (SSL) packet.
+Decrypts a single Secure Sockets Layer protocol (SSL) packet. In `ncrypt.dll`, it accepts 9 parameter(s) (`sslProvider`, `key`, `input`, `inputBytes` (+5 more)); delegates to `ncrypt!WPP_SF_sDsd`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (hr)` across 4 case(s) (incl. `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_DLL_NOT_FOUND`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`
@@ -3182,30 +3183,30 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `122` | **RVA:** `0x199B0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Derive Session Ticket Key`; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`; invoked by `schannel!CTlsSessionTicketManager::ConfigureSessionTicketKeys`.
+Derives session ticket key within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!CTlsSessionTicketManager::ConfigureSessionTicketKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslDeriveSessionTicketKey(std::uint32_t* arg1, std::uint32_t arg2, std::uintptr_t arg3, std::uint32_t arg4, std::uintptr_t arg5, std::int32_t arg6, void* arg7, std::int32_t arg8)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslDeriveSessionTicketKey(std::uint32_t* outValue, std::uint32_t flags, std::uintptr_t contextValue, std::uint32_t flags2, std::uintptr_t contextValue2, std::int32_t value, void* context, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
-| 6 | `arg7` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg7 storage. |
-| 7 | `arg8` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg8. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
+| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 6 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslDeriveSessionTicketKey(&arg1Val, 0U, 0ULL, 0U, 0ULL, 0, nullptr, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslDeriveSessionTicketKey(&outValueVal, 0U, 0ULL, 0U, 0ULL, 0, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3213,7 +3214,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `123` | **RVA:** `0x19B20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Duplicates transcript hash; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslHashHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`.
+Duplicates transcript hash within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslHashHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3240,7 +3241,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `124` | **RVA:** `0x6E40` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslencryptpacket)
 
-Encrypts a single Secure Sockets Layer protocol (SSL) packet.
+Encrypts a single Secure Sockets Layer protocol (SSL) packet. In `ncrypt.dll`, it accepts 10 parameter(s) (`sslProvider`, `key`, `input`, `inputBytes` (+6 more)); delegates to `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (hr)` across 14 case(s) (incl. `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`, `STATUS_INTERNAL_ERROR`, `STATUS_DLL_NOT_FOUND`, `1359`, `2`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`
@@ -3278,23 +3279,23 @@ Enumerates the cipher suites supported by a Secure Sockets Layer protocol (SSL) 
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!WPP_SF_sDsd`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!CCipherMill::LoadCipherTables`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEnumCipherSuites(std::uint32_t* arg1, std::uintptr_t arg2, std::uint64_t* arg3, std::uint64_t* arg4, std::int32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslEnumCipherSuites(std::uint32_t* outValue, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 3 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint64_t arg3Val{};
-std::uint64_t arg4Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslEnumCipherSuites(&arg1Val, 0ULL, &arg3Val, &arg4Val, 0);
+std::uint32_t outValueVal{};
+std::uint64_t outQwordVal{};
+std::uint64_t outQword2Val{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslEnumCipherSuites(&outValueVal, 0ULL, &outQwordVal, &outQword2Val, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3302,29 +3303,29 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `126` | **RVA:** `0x2000` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Enumerates cipher suites ex; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!NormalizeNteStatus`.
+Enumerates cipher suites ex within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!NormalizeNteStatus`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (1 across corpus):** `schannel!CCipherMill::LoadCipherTables`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEnumCipherSuitesEx(std::uint32_t* arg1, std::uintptr_t arg2, std::uint64_t* arg3, std::uint64_t* arg4, std::int32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslEnumCipherSuitesEx(std::uint32_t* outValue, std::uintptr_t contextValue, std::uint64_t* outQword, std::uint64_t* outQword2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 3 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint64_t arg3Val{};
-std::uint64_t arg4Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslEnumCipherSuitesEx(&arg1Val, 0ULL, &arg3Val, &arg4Val, 0);
+std::uint32_t outValueVal{};
+std::uint64_t outQwordVal{};
+std::uint64_t outQword2Val{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslEnumCipherSuitesEx(&outValueVal, 0ULL, &outQwordVal, &outQword2Val, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3332,7 +3333,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `127` | **RVA:** `0x1010` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Enumerates ecc curves; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!DebugTraceError`.
+Enumerates ecc curves within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!DebugTraceError`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -3360,26 +3361,26 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `128` | **RVA:** `0x19C90` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Enumerates groups; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
+Enumerates groups within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!MasterKeyExchangeInfo::Construct`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEnumGroups(std::uintptr_t sslProvider, std::uint32_t* outGroupCount, void** outGroups, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslEnumGroups(std::uintptr_t sslProvider, void** outGroups, std::uint32_t* outGroupCount, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `sslProvider` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying ssl provider. |
-| 1 | `outGroupCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out group count on output. |
-| 2 | `outGroups` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out groups. |
+| 1 | `outGroups` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out groups. |
+| 2 | `outGroupCount` | `std::uint32_t*` | `inout` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out group count on output. |
 | 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_BAD_FLAGS`, `S_OK`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`
 ```cpp
-std::uint32_t outGroupCountVal{};
 void* outGroupsOut = nullptr;
-const auto res = CbNt::Layers::NCrypt::InvokeSslEnumGroups(0ULL, &outGroupCountVal, &outGroupsOut, 0U);
+std::uint32_t outGroupCountVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslEnumGroups(0ULL, &outGroupsOut, &outGroupCountVal, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3393,19 +3394,19 @@ Returns an array of installed Secure Sockets Layer protocol (SSL) protocol provi
 - **Direct Callees:** `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ntdll!memmove`, `ncrypt!DebugTraceError`, `bcrypt!BCryptFreeBuffer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (1 across corpus):** `schannel!CCipherMill::LoadProviderList`
-- **Signature:** `std::int32_t CBNT_WINAPI SslEnumProtocolProviders(std::uint32_t* arg1, void* arg2, std::int32_t arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslEnumProtocolProviders(std::uint32_t* outValue, void* context, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslEnumProtocolProviders(&arg1Val, nullptr, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslEnumProtocolProviders(&outValueVal, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3413,30 +3414,30 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `130` | **RVA:** `0x129B0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Expand Binder Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::GenerateBinderData`.
+Expands binder key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateBinderData`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandBinderKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uint64_t* arg3, std::uintptr_t arg4, std::int32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandBinderKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExpandBinderKey(&arg1Val, &arg2Val, &arg3Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExpandBinderKey(&outValueVal, &outValue2Val, &outQwordVal, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3444,32 +3445,32 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `131` | **RVA:** `0x11930` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Expand Exporter Master Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::GenerateApplicationWriteKeys`.
+Expands exporter master key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateApplicationWriteKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandExporterMasterKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uint32_t* arg3, std::uint64_t* arg4, std::uintptr_t arg5, std::int32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandExporterMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint32_t arg3Val{};
-std::uint64_t arg4Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExpandExporterMasterKey(&arg1Val, &arg2Val, &arg3Val, &arg4Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint32_t outValue3Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExpandExporterMasterKey(&outValueVal, &outValue2Val, &outValue3Val, &outQwordVal, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3477,27 +3478,27 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `132` | **RVA:** `0x19DB0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Expand Next Gen Traffic Key`; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`; invoked by `schannel!UpdateTrafficSecretAndDeriveNewKey`.
+Expands next gen traffic key within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!UpdateTrafficSecretAndDeriveNewKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandNextGenTrafficKey(std::uint32_t* arg1, std::uintptr_t arg2, void* arg3, std::uintptr_t arg4, std::int32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandNextGenTrafficKey(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uintptr_t contextValue2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExpandNextGenTrafficKey(&arg1Val, 0ULL, nullptr, 0ULL, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExpandNextGenTrafficKey(&outValueVal, 0ULL, nullptr, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3505,32 +3506,32 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `133` | **RVA:** `0x90C0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Expand Pre Shared Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::GenerateBinderData`.
+Expands pre shared key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateBinderData`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandPreSharedKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uintptr_t arg3, std::uint32_t arg4, std::uint64_t* arg5, std::uintptr_t arg6, std::int32_t arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandPreSharedKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uintptr_t contextValue, std::uint32_t flags, std::uint64_t* outQword, std::uintptr_t contextValue2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint64_t arg5Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExpandPreSharedKey(&arg1Val, &arg2Val, 0ULL, 0U, &arg5Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExpandPreSharedKey(&outValueVal, &outValue2Val, 0ULL, 0U, &outQwordVal, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3538,32 +3539,32 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `134` | **RVA:** `0x11B80` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Expand Resumption Master Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13ServerContext::PrepareNextSessionTicket`, `schannel!CTls13ClientContext::ProcessHandshake`.
+Expands resumption master key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `schannel!CTls13ServerContext::PrepareNextSessionTicket`, `schannel!CTls13ClientContext::ProcessHandshake`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandResumptionMasterKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uint32_t* arg3, std::uint64_t* arg4, std::uintptr_t arg5, std::int32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandResumptionMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint32_t arg3Val{};
-std::uint64_t arg4Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExpandResumptionMasterKey(&arg1Val, &arg2Val, &arg3Val, &arg4Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint32_t outValue3Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExpandResumptionMasterKey(&outValueVal, &outValue2Val, &outValue3Val, &outQwordVal, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3571,34 +3572,34 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `135` | **RVA:** `0x9E30` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Expand Traffic Keys`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::ExpandTrafficAndWriteKeys`, `schannel!CTls13Context::GenerateApplicationWriteKeys`.
+Expands traffic keys within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `schannel!CTls13Context::ExpandTrafficAndWriteKeys`, `schannel!CTls13Context::GenerateApplicationWriteKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandTrafficKeys(std::uint32_t* arg1, std::uint32_t* arg2, std::uint32_t* arg3, std::uint64_t* arg4, std::uint64_t* arg5, std::uintptr_t arg6, std::int32_t arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandTrafficKeys(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint64_t* outQword, std::uint64_t* outQword2, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 3 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 4 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
+| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint32_t arg3Val{};
-std::uint64_t arg4Val{};
-std::uint64_t arg5Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExpandTrafficKeys(&arg1Val, &arg2Val, &arg3Val, &arg4Val, &arg5Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint32_t outValue3Val{};
+std::uint64_t outQwordVal{};
+std::uint64_t outQword2Val{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExpandTrafficKeys(&outValueVal, &outValue2Val, &outValue3Val, &outQwordVal, &outQword2Val, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3606,30 +3607,30 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `136` | **RVA:** `0x10180` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Expand Write Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::ExpandTrafficAndWriteKeys`, `schannel!CTls13Context::GenerateApplicationWriteKeys`, `schannel!UpdateTrafficSecretAndDeriveNewKey`.
+Expands write key within the Schannel/CNG TLS; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `schannel!CTls13Context::ExpandTrafficAndWriteKeys`, `schannel!CTls13Context::GenerateApplicationWriteKeys`, `schannel!UpdateTrafficSecretAndDeriveNewKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExpandWriteKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uint64_t* arg3, std::uintptr_t arg4, std::int32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExpandWriteKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExpandWriteKey(&arg1Val, &arg2Val, &arg3Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExpandWriteKey(&outValueVal, &outValue2Val, &outQwordVal, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3666,7 +3667,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `138` | **RVA:** `0x19F30` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslexportkeyingmaterial)
 
-Exports keying material per the RFC 5705 standard.
+Exports keying material per the RFC 5705 standard. In `ncrypt.dll`, it accepts 10 parameter(s) (`sslProvider`, `masterKey`, `label`, `randoms` (+6 more)); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
@@ -3697,32 +3698,32 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `139` | **RVA:** `0x11690` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Extract Early Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::GenerateBinderData`, `schannel!CTls13Context::GenerateHandshakeSecret`.
+Executes Schannel/CNG TLS `extract early key` operation in `ncrypt.dll`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `schannel!CTls13Context::GenerateBinderData`, `schannel!CTls13Context::GenerateHandshakeSecret`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExtractEarlyKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uint64_t* arg3, std::uint32_t arg4, std::uint8_t* arg5, std::uintptr_t arg6, std::int32_t arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExtractEarlyKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
+| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExtractEarlyKey(&arg1Val, &arg2Val, &arg3Val, 0U, nullptr, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExtractEarlyKey(&outValueVal, &outValue2Val, &outQwordVal, 0U, nullptr, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3730,34 +3731,34 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `140` | **RVA:** `0x11320` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Extract Handshake Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::GenerateHandshakeSecret`.
+Executes Schannel/CNG TLS `extract handshake key` operation in `ncrypt.dll`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateHandshakeSecret`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExtractHandshakeKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uint32_t* arg3, std::uint32_t* arg4, std::uint64_t* arg5, std::uintptr_t arg6, std::int32_t arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExtractHandshakeKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3, std::uint32_t* outValue4, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outValue3` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value3 on output. |
+| 3 | `outValue4` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value4 on output. |
+| 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 5 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint32_t arg3Val{};
-std::uint32_t arg4Val{};
-std::uint64_t arg5Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExtractHandshakeKey(&arg1Val, &arg2Val, &arg3Val, &arg4Val, &arg5Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint32_t outValue3Val{};
+std::uint32_t outValue4Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExtractHandshakeKey(&outValueVal, &outValue2Val, &outValue3Val, &outValue4Val, &outQwordVal, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3765,30 +3766,30 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `141` | **RVA:** `0x12640` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Extract Master Key`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `schannel!CTls13Context::GenerateApplicationWriteKeys`.
+Executes Schannel/CNG TLS `extract master key` operation in `ncrypt.dll`; delegates to `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `schannel!CTls13Context::GenerateApplicationWriteKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslExtractMasterKey(std::uint32_t* arg1, std::uint32_t* arg2, std::uint64_t* arg3, std::uintptr_t arg4, std::int32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslExtractMasterKey(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint64_t* outQword, std::uintptr_t contextValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `NTE_NO_MEMORY`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint32_t arg1Val{};
-std::uint32_t arg2Val{};
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslExtractMasterKey(&arg1Val, &arg2Val, &arg3Val, 0ULL, 0);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslExtractMasterKey(&outValueVal, &outValue2Val, &outQwordVal, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3820,19 +3821,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `143` | **RVA:** `0x6910` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslfreeobject)
 
-Frees a key, hash, or provider object.
+Frees a key, hash, or provider object. In `ncrypt.dll`, it accepts 2 parameter(s) (`baseAddress`, `contextValue`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (hr)` across 14 case(s) (incl. `2`, `3`, `5`, `8`, `14`, `87`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ncrypt!DebugTraceError`, `ncrypt!UnloadProvider`, `ntdll!memset`, `ncrypt!MSCryptFree`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DereferenceSslProvHandle`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (62 across corpus):** `schannel!CSessionCacheItem::~CSessionCacheItem`, `schannel!CSsl3TlsClientContext::~CSsl3TlsClientContext`, `schannel!CSslServerKey::~CSslServerKey`, `schannel!CTls13Context::~CTls13Context`, `schannel!CTls13ServerContext::~CTls13ServerContext`, `schannel!EphemeralKey::~EphemeralKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslFreeObject(std::int32_t* baseAddress, std::uintptr_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslFreeObject(std::int32_t* baseAddress, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `baseAddress` | `std::int32_t*` | `in, opt` | `8/4B` | Pointer (`std::int32_t*`) referencing base address storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `S_OK`, `ERROR_ARITHMETIC_OVERFLOW`, `NTE_NOT_FOUND`, `NTE_PERM`, `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `ERROR_DISK_FULL`, `NTE_BUFFER_TOO_SMALL`, `NTE_EXISTS`, `NTE_INTERNAL_ERROR`, `ERROR_INVALID_PASSWORDNAME`, `ERROR_CANCELLED`, `ERROR_INVALID_WINDOW_HANDLE`, `RO_E_CANNOT_ACTIVATE_UNIVERSAL_APPLICATION_SERVER`, `NTE_PROVIDER_DLL_FAIL`, `NTE_NOT_SUPPORTED`, `NTE_PROV_DLL_NOT_FOUND`, `NTE_BAD_SIGNATURE`, `STATUS_INVALID_HANDLE`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_DLL_NOT_FOUND`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NOT_SUPPORTED`
@@ -3846,33 +3847,33 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `144` | **RVA:** `0x41D0` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslgeneratemasterkey)
 
-Computes the Secure Sockets Layer protocol (SSL) master secret key.
+Computes the Secure Sockets Layer protocol (SSL) master secret key. In `ncrypt.dll`, it accepts 11 parameter(s) (`contextValue`, `outValue`, `contextValue2`, `context` (+7 more)); delegates to `ncrypt!ValidateSslKeyHandle`, `ncrypt!ValidateSslProvHandle`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslKeyHandle`, `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (4 across corpus):** `schannel!CSslContext::I_RsaGenerateClientExchangeValue`, `schannel!CSslContext::I_RsaGenerateEcdsaSignClientExchangeVal`, `schannel!MakeEccDhPskSessionKeysHelper`, `schannel!MakeRsaSessionKeysHelper`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGenerateMasterKey(std::uintptr_t arg1, std::uint32_t* arg2, std::uintptr_t arg3, void* arg4, std::uint8_t* arg5, std::int32_t arg6, std::uintptr_t arg7, std::uintptr_t arg8, std::int32_t arg9, std::uintptr_t arg10, std::int32_t arg11)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslGenerateMasterKey(std::uintptr_t contextValue, std::uint32_t* outValue, std::uintptr_t contextValue2, void* context, std::uint8_t* outputBytes, std::int32_t value, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::int32_t value2, std::uintptr_t contextValue5, std::int32_t value3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
-| 6 | `arg7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg7. |
-| 7 | `arg8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg8. |
-| 8 | `arg9` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg9. |
-| 9 | `arg10` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg10. |
-| 10 | `arg11` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg11. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 7 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 9 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 10 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
 ```cpp
-std::uint32_t arg2Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGenerateMasterKey(0ULL, &arg2Val, 0ULL, nullptr, nullptr, 0, 0ULL, 0ULL, 0, 0ULL, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslGenerateMasterKey(0ULL, &outValueVal, 0ULL, nullptr, nullptr, 0, 0ULL, 0ULL, 0, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3880,32 +3881,32 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `145` | **RVA:** `0x1A020` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Generate Pre Master Key`; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`; invoked by `schannel!CSslContext::I_RsaGenerateClientExchangeValue`, `schannel!CSslContext::I_RsaGenerateEcdsaSignClientExchangeVal`.
+Generates pre master key within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (2 across corpus):** `schannel!CSslContext::I_RsaGenerateClientExchangeValue`, `schannel!CSslContext::I_RsaGenerateEcdsaSignClientExchangeVal`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGeneratePreMasterKey(std::uint32_t* arg1, std::uintptr_t arg2, void* arg3, std::uint32_t arg4, std::uint8_t* arg5, std::uintptr_t arg6, std::uintptr_t arg7, std::int32_t arg8, std::uintptr_t arg9, std::int32_t arg10)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslGeneratePreMasterKey(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::uintptr_t contextValue4, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
-| 6 | `arg7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg7. |
-| 7 | `arg8` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg8. |
-| 8 | `arg9` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg9. |
-| 9 | `arg10` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg10. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
+| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 8 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 9 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_NOT_SUPPORTED`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGeneratePreMasterKey(&arg1Val, 0ULL, nullptr, 0U, nullptr, 0ULL, 0ULL, 0, 0ULL, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslGeneratePreMasterKey(&outValueVal, 0ULL, nullptr, 0U, nullptr, 0ULL, 0ULL, 0, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3919,22 +3920,22 @@ Generates a set of Secure Sockets Layer protocol (SSL) session keys.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (2 across corpus):** `schannel!MakeEccDhPskSessionKeysHelper`, `schannel!CSslContext::MakeSessionKeys`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGenerateSessionKeys(std::uint32_t* arg1, std::uintptr_t arg2, void* arg3, void* arg4, std::uintptr_t arg5, std::int32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslGenerateSessionKeys(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, void* context2, std::uintptr_t contextValue2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 4 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`, `STATUS_WAIT_2`, `STATUS_DEVICE_PAPER_EMPTY`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGenerateSessionKeys(&arg1Val, 0ULL, nullptr, nullptr, 0ULL, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslGenerateSessionKeys(&outValueVal, 0ULL, nullptr, nullptr, 0ULL, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -3998,28 +3999,28 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `149` | **RVA:** `0x1A1C0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslgetproviderproperty)
 
-Retrieves the value of a specified provider property.
+Retrieves the value of a specified provider property. In `ncrypt.dll`, it accepts 6 parameter(s) (`outValue`, `contextValue`, `contextValue2`, `contextValue3` (+2 more)); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptAddMemoryBuffer`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
-- **Signature:** `std::int32_t CBNT_WINAPI SslGetProviderProperty(std::uint32_t* arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::uintptr_t arg4, std::int64_t* arg5, std::int32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslGetProviderProperty(std::uint32_t* outValue, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int64_t* outInt64, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_FAIL`, `NTE_INVALID_PARAMETER`, `STATUS_LONGJUMP`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`
 ```cpp
-std::uint32_t arg1Val{};
-std::int64_t arg5Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslGetProviderProperty(&arg1Val, 0ULL, 0ULL, 0ULL, &arg5Val, 0);
+std::uint32_t outValueVal{};
+std::int64_t outInt64Val{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslGetProviderProperty(&outValueVal, 0ULL, 0ULL, 0ULL, &outInt64Val, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4027,7 +4028,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `150` | **RVA:** `0x1A3A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves session ticket protection header size; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
+Retrieves session ticket protection header size within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
@@ -4052,7 +4053,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `151` | **RVA:** `0x7270` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslhashhandshake)
 
-Returns a handle to the handshake hash.
+Returns a handle to the handshake hash. In `ncrypt.dll`, it accepts 5 parameter(s) (`sslProvider`, `handshakeHash`, `input`, `inputBytes` (+1 more)); delegates to `ncrypt!DebugTraceError`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (hr)` across 14 case(s) (incl. `2`, `3`, `5`, `8`, `14`, `87`); Checks flag/bitmask branch(es): `hr & 0x1FFF0000`.
 - **Direct Callees:** `ncrypt!DebugTraceError`
@@ -4085,22 +4086,22 @@ Imports a key into the Secure Sockets Layer protocol (SSL) protocol provider.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (11 across corpus):** `schannel!EccKeyFactory::ConstructPeerPublicKey`, `schannel!HybridKeyFactory::ConstructPeerPublicKey`, `schannel!KemKeyFactory::ConstructPeerPublicKey`, `schannel!CSessionCacheServerItem::Deserialize`, `schannel!CSslSerializeHelper::DeserializeContextWorker`, `schannel!CSsl3TlsContext::DhImportPeerPublicKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslImportKey(std::uintptr_t arg1, std::uint64_t* arg2, std::uintptr_t arg3, std::uintptr_t arg4, std::uint8_t* arg5, std::int32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslImportKey(std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uint8_t* outputBytes, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_NO_MEMORY`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-std::uint64_t arg2Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslImportKey(0ULL, &arg2Val, 0ULL, 0ULL, nullptr, 0);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslImportKey(0ULL, &outQwordVal, 0ULL, 0ULL, nullptr, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4114,25 +4115,25 @@ Performs a server-side Secure Sockets Layer protocol (SSL) key exchange operatio
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!NormalizeNteStatus`, `ncrypt!WPP_SF_sDsd`, `ncrypt!DebugTraceError`, `ncrypt!MSCryptFree`
 - **Callers (2 across corpus):** `schannel!CSslContext::I_RsaGenerateEcdsaSignServerMasterKey`, `schannel!CSslContext::I_RsaGenerateServerMasterKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SslImportMasterKey(std::uint32_t* arg1, std::uintptr_t arg2, void* arg3, std::uint32_t arg4, std::uint8_t* arg5, std::uintptr_t arg6, std::uintptr_t arg7, std::int32_t arg8, std::int32_t arg9)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslImportMasterKey(std::uint32_t* outValue, std::uintptr_t contextValue, void* context, std::uint32_t flags, std::uint8_t* outputBytes, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `std::uint8_t*` | `in` | `8/4B` | Pointer (`std::uint8_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg6. |
-| 6 | `arg7` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg7. |
-| 7 | `arg8` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg8. |
-| 8 | `arg9` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg9. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `outputBytes` | `std::uint8_t*` | `out` | `8/4B` | Pointer (`std::uint8_t*`) to caller-supplied storage receiving output bytes on output. |
+| 5 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 6 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 8 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslImportMasterKey(&arg1Val, 0ULL, nullptr, 0U, nullptr, 0ULL, 0ULL, 0, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslImportMasterKey(&outValueVal, 0ULL, nullptr, 0U, nullptr, 0ULL, 0ULL, 0, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4146,17 +4147,17 @@ Increments the reference count to a Secure Sockets Layer protocol (SSL) provider
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`
 - **Callers (4 across corpus):** `schannel!CCipherSuiteInfo::CCipherSuiteInfo`, `schannel!CSslSerializeHelper::DeserializeContextWorker`, `schannel!CCipherMill::GetAProvider`, `schannel!CCipherMill::ReferenceProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI SslIncrementProviderReferenceCount(std::uint32_t* arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslIncrementProviderReferenceCount(std::uint32_t* outValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `STATUS_INVALID_HANDLE`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslIncrementProviderReferenceCount(&arg1Val);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslIncrementProviderReferenceCount(&outValueVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4169,17 +4170,17 @@ Returns an NCRYPT\_SSL\_CIPHER\_LENGTHS structure that contains the header and t
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
 - **Callers (6 across corpus):** `schannel!CCipherMill::ChooseServerCipher`, `schannel!CSsl3TlsClientContext::DigestServerHello`, `schannel!QueryStreamSizes`, `schannel!CSslContext::SetCipherState`, `schannel!CCipherMill::SetServerHelloCipher`, `schannel!SpQueryStreamSizes`
-- **Signature:** `std::int32_t CBNT_WINAPI SslLookupCipherLengths(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::uintptr_t arg4, std::uintptr_t arg5, std::uint32_t arg6, std::int32_t arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslLookupCipherLengths(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uint32_t flags, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 6 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_NOT_SUPPORTED`, `NTE_INVALID_PARAMETER`, `NTE_INVALID_HANDLE`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
@@ -4197,16 +4198,16 @@ Retrieves the cipher suite information for a specified protocol, cipher suite, a
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`
 - **Callers (5 across corpus):** `schannel!QueryStreamSizes`, `schannel!SpQueryConnectionInfoEx`, `schannel!SpQueryKeyInfo`, `schannel!SpQueryStreamSizes`, `schannel!SpUserQueryContextAttributes`
-- **Signature:** `std::int32_t CBNT_WINAPI SslLookupCipherSuiteInfo(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::uintptr_t arg4, std::uintptr_t arg5, std::int32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslLookupCipherSuiteInfo(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
-| 4 | `arg5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 4 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_HANDLE`, `STATUS_LONGJUMP`
@@ -4219,26 +4220,26 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `157` | **RVA:** `0x15BD0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslopenprivatekey)
 
-Opens a handle to a private key.
+Opens a handle to a private key. In `ncrypt.dll`, it accepts 4 parameter(s) (`outValue`, `context`, `contextValue`, `flags`); delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!DebugTraceError`, `ncrypt!SafeAllocaAllocateFromHeap`, `ncrypt!MSCryptFree`, `ncrypt!NormalizeNteStatus`
 - **Callers (1 across corpus):** `schannel!CCipherMill::GetPrivateKeyFromProvider`
-- **Signature:** `std::int32_t CBNT_WINAPI SslOpenPrivateKey(std::uint32_t* arg1, void* arg2, std::uintptr_t arg3, std::uint32_t arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslOpenPrivateKey(std::uint32_t* outValue, void* context, std::uintptr_t contextValue, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_INVALID_PARAMETER`, `STATUS_DEVICE_PAPER_EMPTY`, `STATUS_WAIT_2`, `STATUS_LONGJUMP`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::NCrypt::InvokeSslOpenPrivateKey(&arg1Val, nullptr, 0ULL, 0U);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::NCrypt::InvokeSslOpenPrivateKey(&outValueVal, nullptr, 0ULL, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4252,19 +4253,19 @@ Opens a handle to the specified Secure Sockets Layer protocol (SSL) protocol pro
 - **Direct Callees:** `bcrypt!BCryptResolveProviders`, `ncrypt!SafeAllocaAllocateFromHeap`, `ntdll!memset`, `ncrypt!LoadProviderEx`, `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!MSCryptFree`, `ncrypt!DebugTraceError`, `ncrypt!UnloadProvider`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `schannel!CreateCachedSslProv`, `schannel!CCipherMill::LoadProviderList`
-- **Signature:** `std::int32_t CBNT_WINAPI SslOpenProvider(void** arg1, const wchar_t* pszProvider, std::uintptr_t arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SslOpenProvider(void** outPointer, const wchar_t* pszProvider, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
+| 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 | 1 | `pszProvider` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying provider. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_NO_MEMORY`, `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_OVERFLOW`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
 ```cpp
-void* arg1Out = nullptr;
-const auto res = CbNt::Layers::NCrypt::InvokeSslOpenProvider(&arg1Out, L"", 0ULL);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::NCrypt::InvokeSslOpenProvider(&outPointerOut, L"", 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4272,7 +4273,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `159` | **RVA:** `0x1A410` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Changes protection for session ticket; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
+Changes protection for session ticket within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`
@@ -4301,7 +4302,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `160` | **RVA:** `0x12C10` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccng/sslsignhash)
 
-Signs a hash by using the specified private key.
+Signs a hash by using the specified private key. In `ncrypt.dll`, it accepts 8 parameter(s) (`sslProvider`, `privateKey`, `hashValue`, `hashValueBytes` (+4 more)); delegates to `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!WPP_SF_sDsd`, `ncrypt!NormalizeNteStatus`, `ncrypt!DebugTraceError`
@@ -4331,7 +4332,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `161` | **RVA:** `0x1A4D0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `ncrypt.dll` routine implementing `Ssl Unprotect Session Ticket`; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`; invoked by `schannel!CTlsSessionTicketManager::UnprotectSessionTicket`.
+Removes protection from session ticket within the Schannel/CNG TLS; delegates to `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ncrypt!ValidateSslProvHandle`, `ncrypt!ValidateSslKeyHandle`, `ncrypt!DebugTraceError`, `ncrypt!NormalizeNteStatus`

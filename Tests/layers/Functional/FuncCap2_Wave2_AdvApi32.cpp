@@ -431,16 +431,17 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
     EXPECT_NE(secMask, 0U);
 
     // Real empty ACL + SetAclInformation + AddConditionalAce + GetAuditedPermissionsFromAclA/W
-    std::array<std::uint8_t, 128> aclBuf{};
-    ASSERT_NE(::InitializeAcl(std::bit_cast<PACL>(aclBuf.data()), 128U, ACL_REVISION_DS), 0);
+    alignas(ACL) std::array<std::uint8_t, 128> aclBuf{};
+    PACL pAcl = std::bit_cast<PACL>(aclBuf.data());
+    ASSERT_NE(::InitializeAcl(pAcl, 128U, ACL_REVISION_DS), 0);
     std::uint32_t aclRev = ACL_REVISION_DS;
-    EXPECT_NE(ADV::InvokeSetAclInformation(aclBuf.data(), &aclRev, sizeof(aclRev), 1U /*AclRevisionInformation*/).value_or(0), 0);
+    EXPECT_NE(ADV::InvokeSetAclInformation(pAcl, &aclRev, sizeof(aclRev), 1U /*AclRevisionInformation*/).value_or(0), 0);
     std::uint32_t condRet = 0U;
-    EXPECT_EQ(ADV::InvokeAddConditionalAce(aclBuf.data(), ACL_REVISION_DS, 0U, 9U, GENERIC_READ, nullptr, nullptr, &condRet).value_or(1), 0);
+    EXPECT_EQ(ADV::InvokeAddConditionalAce(pAcl, ACL_REVISION_DS, 0U, 9U, GENERIC_READ, nullptr, nullptr, &condRet).value_or(1), 0);
 
     std::uint32_t audSucc = 0U, audFail = 0U;
-    CbNt::Testing::ExpectValNe(ADV::InvokeGetAuditedPermissionsFromAclA(aclBuf.data(), nullptr, &audSucc, &audFail), 0ULL, "InvokeGetAuditedPermissionsFromAclA");
-    CbNt::Testing::ExpectValEq(ADV::InvokeGetAuditedPermissionsFromAclW(aclBuf.data(), nullptr, &audSucc, &audFail), 0ULL, "InvokeGetAuditedPermissionsFromAclW");
+    CbNt::Testing::ExpectValNe(ADV::InvokeGetAuditedPermissionsFromAclA(pAcl, nullptr, &audSucc, &audFail), 0ULL, "InvokeGetAuditedPermissionsFromAclA");
+    CbNt::Testing::ExpectValEq(ADV::InvokeGetAuditedPermissionsFromAclW(pAcl, nullptr, &audSucc, &audFail), 0ULL, "InvokeGetAuditedPermissionsFromAclW");
     EXPECT_EQ(ADV::InvokeFreeInheritedFromArray(nullptr, 0U, nullptr).value_or(1U), 0U);
     EXPECT_NE(ADV::InvokeGetInheritanceSourceA(nullptr, 1U, DACL_SECURITY_INFORMATION, 0, nullptr, 0U, nullptr, nullptr, &gm, nullptr).value_or(0U), 0U);
     EXPECT_NE(ADV::InvokeGetInheritanceSourceW(nullptr, 1U, DACL_SECURITY_INFORMATION, 0, nullptr, 0U, nullptr, nullptr, &gm, nullptr).value_or(0U), 0U);
@@ -573,7 +574,7 @@ TEST(Func_Cap2_Wave2, AdvApi32SecurityAclTokenSaferEfsEventLog)
 
     // EFS boundaries (all nonexistent file/null handles -> zero EFS mutation)
     EXPECT_NE(ADV::InvokeAddUsersToEncryptedFileEx(0U, 0U, 0U, 0U).value_or(0U), 0U);
-    EXPECT_TRUE(ADV::InvokeCloseEncryptedFileRaw(nullptr).has_value());
+    { void* efsInitCtx_w2 = nullptr; EXPECT_NE(ADV::InvokeOpenEncryptedFileRawW(L"Z:\\cbnt_none_efs_init.bin", 0U, &efsInitCtx_w2).value_or(0U), 0U); EXPECT_TRUE(ADV::InvokeCloseEncryptedFileRaw(nullptr).has_value()); }
     EXPECT_NE(ADV::InvokeEncryptedFileKeyInfo(0U, 0U, 0U).value_or(0U), 0U);
     CbNt::Testing::ExpectVoidAbiCall(ADV::InvokeFreeEncryptedFileKeyInfo(0U), "InvokeFreeEncryptedFileKeyInfo");
     EXPECT_TRUE(ADV::InvokeFreeEncryptedFileMetadata(nullptr).has_value());

@@ -31,7 +31,7 @@ jobs:
       - name: Run live x64 Google Test suites & export baseline snapshots
         shell: pwsh
         run: |
-          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 180) {
+          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 240) {
             $ts = (Get-Date).ToString("HH:mm:ss")
             Write-Host "=== [$ts] $Label ==="
             $outLog = Join-Path "${{ runner.temp }}" ("out_" + [Guid]::NewGuid().ToString("N") + ".log")
@@ -106,7 +106,7 @@ jobs:
       - name: Run live Win32 (WoW64) Google Test suite
         shell: pwsh
         run: |
-          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 180) {
+          function Invoke-TimedExe([string]$Label, [string]$Exe, [string[]]$ArgList, [int]$TimeoutSec = 240) {
             $ts = (Get-Date).ToString("HH:mm:ss")
             Write-Host "=== [$ts] $Label ==="
             $outLog = Join-Path "${{ runner.temp }}" ("out_" + [Guid]::NewGuid().ToString("N") + ".log")

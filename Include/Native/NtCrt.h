@@ -3731,25 +3731,18 @@ using TFnstrtoul = std::uint32_t(__cdecl*)(const char* string, char** endPtr, st
 }
 
 /// @brief Exported ntdll routine `swprintf` (PDB-IPI-verified, ordinal 2496, RVA 0x128790).
-/// @param wcharTconst [in,out] Source type `wchar_t*`.
-/// @param unsignedlonglong [in] Source type `ULONG64`.
-/// @param wcharTconst2 [in] Source type `wchar_t*`.
-/// @param unusedArg4 [in] Source type `VOID`.
+/// @param buffer [out] Source type `PWSTR`.
+/// @param format [in] Source type `PCWSTR`.
+/// @param optionalArg [in,optional] Source type `PVOID`.
 /// @return `std::int32_t`.
-using TFnswprintf = std::int32_t(__cdecl*)(
-    wchar_t* buffer,
-    const wchar_t* format,
-    void* optionalArg);
+using TFnswprintf = std::int32_t(__cdecl*)(wchar_t* buffer, const wchar_t* format, void* optionalArg);
 /// @brief Dynamically resolves `swprintf` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnswprintf, NativeError> Resolveswprintf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnswprintf>(s_cache, ModuleNames::NtDll, "swprintf");
 }
-[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswprintf(
-    wchar_t* buffer,
-    const wchar_t* format,
-    void* optionalArg) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, NativeError> Invokeswprintf(wchar_t* buffer, const wchar_t* format, void* optionalArg) noexcept
 {
     const auto fn = Resolveswprintf();
     if (!fn)

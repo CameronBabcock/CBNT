@@ -58,7 +58,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `12` | **RVA:** `0x318530` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_12`) in `shell32.dll`; delegates to `shcore!SHAnsiToUnicode`, `shell32!_StartNetConnectDisconnectDialog`.
+Starts net connection dialog a within the Windows Shell (ANSI narrow-character variant) (exported by ordinal `#12`; PDB symbol `SHStartNetConnectionDialogA`); delegates to `shcore!SHAnsiToUnicode`, `shell32!_StartNetConnectDisconnectDialog`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shell32!_StartNetConnectDisconnectDialog`
@@ -81,7 +81,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `15` | **RVA:** `0x23FB80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_15`) in `shell32.dll`; delegates to `windows.storage!ILGetDisplayName`.
+Retrieves display name within the Shell Item ID List (PIDL) (exported by ordinal `#15`; PDB symbol `ILGetDisplayName`); delegates to `windows.storage!ILGetDisplayName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILGetDisplayName`
@@ -102,9 +102,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_20`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `20` | **RVA:** `0x23FA80` | **CC:** `stdcall` | **x86 stack:** `4B`
+**Kind:** `OrdinalOnly` | **Ordinal:** `20` | **RVA:** `0x23FA80` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilclone)
 
-Undocumented ordinal-only routine (`Ordinal_20`) in `shell32.dll`; delegates to `windows.storage!ILClone`; invoked by `accessibilitycpl!CNavigateButton::Navigate`, `actioncentercpl!CNavigateButton::Navigate`, `autoplay!sub_18000CFC0`.
+Clones an ITEMIDLIST structure. (Exported by ordinal `#20` in `shell32.dll` as `ILClone`.)
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILClone`
@@ -113,9 +113,9 @@ Undocumented ordinal-only routine (`Ordinal_20`) in `shell32.dll`; delegates to 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pidl` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying pidl input data. |
+| 0 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUIDLIST_RELATIVE A pointer to the ITEMIDLIST structure to be cloned. |
 
-- **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Returns:** Type: PIDLIST_RELATIVE Returns a pointer to a copy of the ITEMIDLIST structure pointed to by pidl .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_20(nullptr);
@@ -142,7 +142,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `29` | **RVA:** `0x23FF60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_29`) in `shell32.dll`; delegates to `windows.storage!PathIsRoot`.
+Tests whether root within the Win32/Shell path utility (exported by ordinal `#29`; PDB symbol `PathIsRoot`); delegates to `windows.storage!PathIsRoot`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathIsRoot`
@@ -161,9 +161,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_30`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `30` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathBuildRootW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `30` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathBuildRootW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathbuildrootw)
 
-PE export forwarder to `shlwapi.PathBuildRootW`: Creates a root path from a given drive number.
+Creates a root path from a given drive number. (Forwarded directly from `shell32!Ordinal_30` to `shlwapi.PathBuildRootW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathBuildRootW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathBuildRootW`
@@ -171,10 +171,10 @@ PE export forwarder to `shlwapi.PathBuildRootW`: Creates a root path from a give
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszRoot` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for root. |
-| 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying drive. |
+| 0 | `pszRoot` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to the string that receives the constructed root path. This buffer must be at least four characters in size. |
+| 1 | `iDrive` | `std::int32_t` | `in` | `4/4B` | Type: int A variable of type int that indicates the desired drive number. It should be between 0 and 25. |
 
-- **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Returns:** Type: LPTSTR Returns the address of the constructed root path. If the call fails for any reason (for example, an invalid drive number), szRoot is returned unchanged.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 wchar_t pszRootBuf[64]{};
@@ -184,9 +184,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `shell32!Ordinal_31`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `31` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathFindExtensionW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `31` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathFindExtensionW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindextensionw)
 
-PE export forwarder to `shlwapi.PathFindExtensionW`: Searches a path for an extension.
+Searches a path for an extension. (Forwarded directly from `shell32!Ordinal_31` to `shlwapi.PathFindExtensionW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathFindExtensionW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathFindExtensionW`
@@ -194,9 +194,9 @@ PE export forwarder to `shlwapi.PathFindExtensionW`: Searches a path for an exte
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search, including the extension being searched for. |
 
-- **Returns:** `const wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Returns:** Type: PTSTR Returns the address of the "." that precedes the extension within pszPath if an extension is found, or the address of the terminating null character otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_31(L"");
@@ -205,9 +205,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `shell32!Ordinal_32`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `32` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathAddBackslashW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `32` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathAddBackslashW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathaddbackslashw)
 
-PE export forwarder to `shlwapi.PathAddBackslashW`: Adds a backslash to the end of a string to create the correct syntax for a path. If the source path already has a trailing backslash, no backslash will be added. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAddBackslash or PathCchAddBackslashEx function in its place.
+Adds a backslash to the end of a string to create the correct syntax for a path. If the source path already has a trailing backslash, no backslash will be added. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchAddBackslash or PathCchAddBackslashEx function in its place. (Forwarded directly from `shell32!Ordinal_32` to `shlwapi.PathAddBackslashW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathAddBackslashW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathAddBackslashW`
@@ -215,9 +215,9 @@ PE export forwarder to `shlwapi.PathAddBackslashW`: Adds a backslash to the end 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a buffer with a string that represents a path. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
 
-- **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Returns:** Type: LPTSTR A pointer that, when this function returns successfully, points to the new string's terminating null character. If the backslash could not be appended due to inadequate buffer size, this value is NULL .
 - **Possible Error / Status Codes:** `E_INVALIDARG`
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -227,9 +227,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `shell32!Ordinal_33`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `33` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathRemoveBlanksW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `33` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathRemoveBlanksW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveblanksw)
 
-PE export forwarder to `shlwapi.PathRemoveBlanksW`: Removes all leading and trailing spaces from a string.
+Removes all leading and trailing spaces from a string. (Forwarded directly from `shell32!Ordinal_33` to `shlwapi.PathRemoveBlanksW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathRemoveBlanksW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathRemoveBlanksW`
@@ -237,7 +237,7 @@ PE export forwarder to `shlwapi.PathRemoveBlanksW`: Removes all leading and trai
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH from which to strip all leading and trailing spaces. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -248,9 +248,9 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_33(pszPathBuf); !res.has_val
 
 ### `shell32!Ordinal_34`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `34` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathFindFileNameW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `34` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathFindFileNameW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindfilenamew)
 
-PE export forwarder to `shlwapi.PathFindFileNameW`: Searches a path for a file name.
+Searches a path for a file name. (Forwarded directly from `shell32!Ordinal_34` to `shlwapi.PathFindFileNameW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathFindFileNameW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathFindFileNameW`
@@ -258,9 +258,9 @@ PE export forwarder to `shlwapi.PathFindFileNameW`: Searches a path for a file n
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
 
-- **Returns:** `const wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Returns:** Type: PTSTR Returns a pointer to the address of the string if successful, or a pointer to the beginning of the path otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_34(L"");
@@ -271,7 +271,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `35` | **RVA:** `0x240040` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_35`) in `shell32.dll`; delegates to `windows.storage!PathRemoveFileSpec`.
+Removes file spec within the Win32/Shell path utility (exported by ordinal `#35`; PDB symbol `PathRemoveFileSpec`); delegates to `windows.storage!PathRemoveFileSpec`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathRemoveFileSpec`
@@ -293,7 +293,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `36` | **RVA:** `0x23FE60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_36`) in `shell32.dll`; delegates to `windows.storage!PathAppend`.
+Appends the target Win32/Shell path utility state or object (exported by ordinal `#36`; PDB symbol `PathAppend`); delegates to `windows.storage!PathAppend`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathAppend`
@@ -314,9 +314,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_37`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `37` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `shlwapi.PathCombineW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `37` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `shlwapi.PathCombineW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathcombinew)
 
-PE export forwarder to `shlwapi.PathCombineW`: Concatenates two strings that represent properly formed paths into one path; also concatenates any relative path elements. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchCombine or PathCchCombineEx function in its place.
+Concatenates two strings that represent properly formed paths into one path; also concatenates any relative path elements. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchCombine or PathCchCombineEx function in its place. (Forwarded directly from `shell32!Ordinal_37` to `shlwapi.PathCombineW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathCombineW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathCombineW`
@@ -325,11 +325,11 @@ PE export forwarder to `shlwapi.PathCombineW`: Concatenates two strings that rep
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszDest` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for dest. |
-| 1 | `pszDir` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying dir. |
-| 2 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying file. |
+| 0 | `pszDest` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a buffer that, when this function returns successfully, receives the combined path string. You must set the size of this buffer to MAX_PATH to ensure that it is large enough to hold the returned string. |
+| 1 | `pszDir` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the first path. This value can be NULL . |
+| 2 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the second path. This value can be NULL . |
 
-- **Returns:** `wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Returns:** Type: LPTSTR A pointer to a buffer that, when this function returns successfully, receives the concatenated path string. This is the same string pointed to by pszPathOut . If this function does not return successfully, this value is NULL .
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `RPC_E_SERVER_CANTUNMARSHAL_DATA`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
 wchar_t pszDestBuf[64]{};
@@ -339,9 +339,9 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 ### `shell32!Ordinal_38`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `38` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathStripPathW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `38` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathStripPathW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathstrippathw)
 
-PE export forwarder to `shlwapi.PathStripPathW`: Removes the path portion of a fully qualified path and file.
+Removes the path portion of a fully qualified path and file. (Forwarded directly from `shell32!Ordinal_38` to `shlwapi.PathStripPathW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathStripPathW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathStripPathW`
@@ -349,7 +349,7 @@ PE export forwarder to `shlwapi.PathStripPathW`: Removes the path portion of a f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path and file name. When this function returns successfully, the string contains only the file name, with the path removed. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -360,9 +360,9 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_38(pszPathBuf); !res.has_val
 
 ### `shell32!Ordinal_39`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `39` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathIsUNCW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `39` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathIsUNCW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisuncw)
 
-PE export forwarder to `shlwapi.PathIsUNCW`: Determines if a path string is a valid Universal Naming Convention (UNC) path, as opposed to a path based on a drive letter.
+Determines if a path string is a valid Universal Naming Convention (UNC) path, as opposed to a path based on a drive letter. (Forwarded directly from `shell32!Ordinal_39` to `shlwapi.PathIsUNCW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathIsUNCW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathIsUNCW`
@@ -370,9 +370,9 @@ PE export forwarder to `shlwapi.PathIsUNCW`: Determines if a path string is a va
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to validate. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns TRUE if the string is a valid UNC path; otherwise, FALSE .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_39(L"");
@@ -381,9 +381,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_40`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `40` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathIsRelativeW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `40` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathIsRelativeW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisrelativew)
 
-PE export forwarder to `shlwapi.PathIsRelativeW`: Searches a path and determines if it is relative.
+Searches a path and determines if it is relative. (Forwarded directly from `shell32!Ordinal_40` to `shlwapi.PathIsRelativeW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathIsRelativeW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathIsRelativeW`
@@ -391,9 +391,9 @@ PE export forwarder to `shlwapi.PathIsRelativeW`: Searches a path and determines
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to search. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns TRUE if the path is relative, or FALSE if it is absolute.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_40(L"");
@@ -404,7 +404,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `44` | **RVA:** `0x280410` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_44`) in `shell32.dll`; delegates to `shell32!CPL_SwitchToOrLaunch`.
+Executes COM runtime `ntrol run dll no fallback` operation in `shell32.dll` (exported by ordinal `#44`; PDB symbol `Control_RunDLLNoFallback`); delegates to `shell32!CPL_SwitchToOrLaunch`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!CPL_SwitchToOrLaunch`
@@ -428,7 +428,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `45` | **RVA:** `0x23FEA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_45`) in `shell32.dll`; delegates to `windows.storage!PathFileExists`.
+Executes Win32/Shell path utility `file exists` operation in `shell32.dll` (exported by ordinal `#45`; PDB symbol `PathFileExists`); delegates to `windows.storage!PathFileExists`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathFileExists`
@@ -448,9 +448,9 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `shell32!Ordinal_46`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `46` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathMatchSpecW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `46` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathMatchSpecW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathmatchspecw)
 
-PE export forwarder to `shlwapi.PathMatchSpecW`: Searches a string using a Microsoft MS-DOS wildcard match type.
+Searches a string using a Microsoft MS-DOS wildcard match type. (Forwarded directly from `shell32!Ordinal_46` to `shlwapi.PathMatchSpecW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathMatchSpecW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathMatchSpecW`
@@ -459,10 +459,10 @@ PE export forwarder to `shlwapi.PathMatchSpecW`: Searches a string using a Micro
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying file. |
-| 1 | `pszSpec` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying spec. |
+| 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated string that contains the path to be searched. |
+| 1 | `pszSpec` | `const wchar_t*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated string that contains the file type for which to search. For example, to test whether pszFile is a .doc file, pszSpec should be set to "*.doc". |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns TRUE if the string matches, or FALSE otherwise.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_46(L"", L"");
@@ -471,9 +471,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_48`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `48` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `shlwapi.PathSetDlgItemPathW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `48` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `shlwapi.PathSetDlgItemPathW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathsetdlgitempathw)
 
-PE export forwarder to `shlwapi.PathSetDlgItemPathW`: Sets the text of a child control in a window or dialog box, using PathCompactPath to ensure the path fits in the control.
+Sets the text of a child control in a window or dialog box, using PathCompactPath to ensure the path fits in the control. (Forwarded directly from `shell32!Ordinal_48` to `shlwapi.PathSetDlgItemPathW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathSetDlgItemPathW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!PathSetDlgItemPathW`
@@ -482,9 +482,9 @@ PE export forwarder to `shlwapi.PathSetDlgItemPathW`: Sets the text of a child c
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target dlg. |
-| 1 | `id` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying id. |
-| 2 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box or window. |
+| 1 | `id` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control. |
+| 2 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to set in the control. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -494,9 +494,9 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_48(nullptr, 0, L""); !res.ha
 
 ### `shell32!Ordinal_50`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathStripToRootW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `50` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathStripToRootW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathstriptorootw)
 
-PE export forwarder to `shlwapi.PathStripToRootW`: Removes all file and directory elements in a path except for the root information. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchStripToRoot function in its place.
+Removes all file and directory elements in a path except for the root information. Note Misuse of this function can lead to a buffer overrun. We recommend the use of the safer PathCchStripToRoot function in its place. (Forwarded directly from `shell32!Ordinal_50` to `shlwapi.PathStripToRootW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathStripToRootW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathStripToRootW`
@@ -504,9 +504,9 @@ PE export forwarder to `shlwapi.PathStripToRootW`: Removes all file and director
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path to be converted. When this function returns successfully, this string contains only the root information taken from that path. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns TRUE if a valid drive letter was found in the path, or FALSE otherwise.
 - **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `E_INVALIDARG`
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -516,9 +516,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_52`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `52` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathGetArgsW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `52` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathGetArgsW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetargsw)
 
-PE export forwarder to `shlwapi.PathGetArgsW`: Finds the command line arguments within a given path.
+Finds the command line arguments within a given path. (Forwarded directly from `shell32!Ordinal_52` to `shlwapi.PathGetArgsW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathGetArgsW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathGetArgsW`
@@ -526,9 +526,9 @@ PE export forwarder to `shlwapi.PathGetArgsW`: Finds the command line arguments 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PTSTR Pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
-- **Returns:** `const wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
+- **Returns:** Type: PTSTR Returns a pointer to a null-terminated string that contains the arguments portion of the path if successful. If there are no arguments in the path, the function returns a pointer to the end of the input string. If the function is given a NULL argument it returns NULL .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_52(L"");
@@ -555,7 +555,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `54` | **RVA:** `0x291F20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_54`) in `shell32.dll`; delegates to `shell32!CloseWindowsDialog`; invoked by `twinui.pcshell!CLauncherTipContextMenu::_ExecuteShutdownCommand`, `usercpl!sub_180063E50`, `windows.internal.shell.broker!sub_18004F610`.
+Executes Windows Shell namespace `logoff windows dialog` operation in `shell32.dll` (exported by ordinal `#54`; PDB symbol `LogoffWindowsDialog`); delegates to `shell32!CloseWindowsDialog`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!CloseWindowsDialog`
@@ -575,53 +575,53 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `shell32!Ordinal_55`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `55` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathQuoteSpacesW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `55` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathQuoteSpacesW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathquotespacesw)
 
-PE export forwarder to `shlwapi.PathQuoteSpacesW`: Searches a path for spaces. If spaces are found, the entire path is enclosed in quotation marks.
+Searches a path for spaces. If spaces are found, the entire path is enclosed in quotation marks. (Forwarded directly from `shell32!Ordinal_55` to `shlwapi.PathQuoteSpacesW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathQuoteSpacesW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathQuoteSpacesW`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_55(wchar_t* lpsz)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_55(wchar_t* str)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpsz` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for lpsz. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string that contains the path to search. The size of this buffer must be set to MAX_PATH to ensure that it is large enough to hold the returned string. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL TRUE if spaces were found; otherwise, FALSE .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-wchar_t lpszBuf[64]{};
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_55(lpszBuf);
+wchar_t strBuf[64]{};
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_55(strBuf);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
 ### `shell32!Ordinal_56`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `56` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathUnquoteSpacesW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `56` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathUnquoteSpacesW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathunquotespacesw)
 
-PE export forwarder to `shlwapi.PathUnquoteSpacesW`: Removes quotes from the beginning and end of a path.
+Removes quotes from the beginning and end of a path. (Forwarded directly from `shell32!Ordinal_56` to `shlwapi.PathUnquoteSpacesW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathUnquoteSpacesW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathUnquoteSpacesW`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_56(wchar_t* lpsz)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_56(wchar_t* str)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpsz` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for lpsz. |
+| 0 | `str` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the path. When the function returns successfully, points to the string with beginning and ending quotation marks removed. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** TRUE if the string gets unquoted; otherwise, FALSE .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-wchar_t lpszBuf[64]{};
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_56(lpszBuf);
+wchar_t strBuf[64]{};
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_56(strBuf);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
 ### `shell32!Ordinal_57`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `57` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathGetDriveNumberW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `57` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathGetDriveNumberW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathgetdrivenumberw)
 
-PE export forwarder to `shlwapi.PathGetDriveNumberW`: Searches a path for a drive letter within the range of 'A' to 'Z' and returns the corresponding drive number.
+Searches a path for a drive letter within the range of 'A' to 'Z' and returns the corresponding drive number. (Forwarded directly from `shell32!Ordinal_57` to `shlwapi.PathGetDriveNumberW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathGetDriveNumberW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathGetDriveNumberW`
@@ -629,9 +629,9 @@ PE export forwarder to `shlwapi.PathGetDriveNumberW`: Searches a path for a driv
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to be searched. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: int Returns 0 through 25 (corresponding to 'A' through 'Z') if the path has a drive letter, or -1 otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_57(L"");
@@ -642,17 +642,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `58` | **RVA:** `0x23FE40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_58`) in `shell32.dll`; delegates to `windows.storage!ParseField`.
+Parses field within the Windows Shell namespace (exported by ordinal `#58`; PDB symbol `ParseField`); delegates to `windows.storage!ParseField`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ParseField`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_58(std::uint16_t* param, std::int32_t value, std::uint16_t* param2, std::int32_t value2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_58(std::uint16_t* param, std::int32_t value, std::uint16_t* outputWords, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 2 | `param2` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param2. |
+| 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 | 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -666,7 +666,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `60` | **RVA:** `0x291EC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_60`) in `shell32.dll`; delegates to `windows.storage!SHTestTokenPrivilegeW`, `shell32!CloseWindowsDialog`.
+Executes Kernel Executive `it windows dialog` operation in `shell32.dll` (exported by ordinal `#60`; PDB symbol `ExitWindowsDialog`); delegates to `windows.storage!SHTestTokenPrivilegeW`, `shell32!CloseWindowsDialog`; checks `SeShutdownPrivilege`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `windows.storage!SHTestTokenPrivilegeW`, `shell32!CloseWindowsDialog`
@@ -688,20 +688,20 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `61` | **RVA:** `0x2BE030` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_61`) in `shell32.dll`; delegates to `shell32!SHCoInitialize`, `shell32!operator new`, `shell32!CRunDlg::CRunDlg`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
+Runs file dlg within the Windows Shell namespace (exported by ordinal `#61`; PDB symbol `RunFileDlg`); delegates to `shell32!SHCoInitialize`, `shell32!operator new`, `shell32!CRunDlg::CRunDlg`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `shell32!SHCoInitialize`, `shell32!operator new`, `shell32!CRunDlg::CRunDlg`, `shell32!TelemetryCorrelationVector::Increment`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!RunDialogLoggingTelemetry::RunDialog::StartActivityWithC`, `shell32!wil::unique_any_t<wil::details::unique_storage<wil::deta`, `windows.storage!IsUserAnAdmin`, `windows.storage!SHRestricted`, `windows.storage!IsLUAEnabled`
 - **Syscall Reach:** `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_61(HWND window, std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3, std::uintptr_t param4, std::int32_t value)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_61(HWND window, std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 | 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 3 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
-| 4 | `param4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param4. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 | 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -715,7 +715,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `65` | **RVA:** `0x23FD00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_65`) in `shell32.dll`; delegates to `windows.storage!tip2::details::merged_data<...>::enhance_reporting`.
+Invalidates drive type within the Windows Shell namespace (exported by ordinal `#65`; PDB symbol `InvalidateDriveType`); delegates to `windows.storage!tip2::details::merged_data<...>::enhance_reporting`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!tip2::details::merged_data<...>::enhance_reporting`
@@ -735,17 +735,17 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_65(0); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `69` | **RVA:** `0x240980` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_69`) in `shell32.dll`; delegates to `windows.storage!SHGetNetResource`.
+Retrieves net resource within the Windows Shell (exported by ordinal `#69`; PDB symbol `SHGetNetResource`); delegates to `windows.storage!SHGetNetResource`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetNetResource`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_69(HGLOBAL param, std::uint32_t flags, HLOCAL param2, std::uint32_t flags2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_69(HGLOBAL param, std::uint32_t flags, HLOCAL item, std::uint32_t flags2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `HGLOBAL` | `in` | `8/4B` | Value parameter (`HGLOBAL`) specifying param. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `param2` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying param2. |
+| 2 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 | 3 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -759,7 +759,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `70` | **RVA:** `0x242C30` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Wrapper in `shell32.dll` around `kernelbase!LocalAlloc` (allocates the specified number of bytes from the heap).
+Creates def class object within the Windows Shell (exported by ordinal `#70`; PDB symbol `SHCreateDefClassObject`); delegates to `kernelbase!LocalAlloc` (allocates the specified number of bytes from the heap); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`
@@ -787,16 +787,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `76` | **RVA:** `0x23F860` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_76`) in `shell32.dll`; delegates to `windows.storage!DragQueryInfo`.
+Executes Windows Shell namespace `drag query info` operation in `shell32.dll` (exported by ordinal `#76`; PDB symbol `DragQueryInfo`); delegates to `windows.storage!DragQueryInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!DragQueryInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_76(HGLOBAL param, std::uintptr_t param2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_76(HGLOBAL param, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `HGLOBAL` | `in` | `8/4B` | Value parameter (`HGLOBAL`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -905,7 +905,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `91` | **RVA:** `0x2406A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_91`) in `shell32.dll`; delegates to `windows.storage!SHFindComputer`.
+Searches for computer within the Windows Shell (exported by ordinal `#91`; PDB symbol `SHFindComputer`); delegates to `windows.storage!SHFindComputer`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHFindComputer`
@@ -943,7 +943,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `94` | **RVA:** `0x241200` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_94`) in `shell32.dll`; delegates to `windows.storage!Win32RemoveDirectory`.
+Executes Windows Shell namespace `win32 remove directory` operation in `shell32.dll` (exported by ordinal `#94`; PDB symbol `Win32RemoveDirectory`); delegates to `windows.storage!Win32RemoveDirectory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!Win32RemoveDirectory`
@@ -964,7 +964,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `95` | **RVA:** `0x240C80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_95`) in `shell32.dll`; delegates to `windows.storage!SHLogILFromFSIL`; invoked by `comdlg32!CKnownFoldersFilter::RedirectKnownFolder`, `explorerframe!CKnownFoldersFilter::RedirectKnownFolder`, `explorerframe!SHILTranslateGlobalEvent`.
+Logs il from fsil within the Windows Shell (exported by ordinal `#95`; PDB symbol `SHLogILFromFSIL`); delegates to `windows.storage!SHLogILFromFSIL`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHLogILFromFSIL`
@@ -1002,7 +1002,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `97` | **RVA:** `0x1C5E40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `CAutoPlayVerb` constant-return stub for `drag leave` in `shell32.dll` (exported by ordinal `#97`; PDB symbol `CAutoPlayVerb::DragLeave`) (accepts `3` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (9 across corpus):** `shell32!CExplorerBrowser::ContextSensitiveHelp`, `shell32!CDefView::EnableModeless`, `shell32!CPCSettingsFolder::InitNew`, `shell32!CRatingsControl::SetTextColor`, `windows.storage!CShellLink::_LoadFromPIF`
@@ -1025,7 +1025,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `99` | **RVA:** `0x240FA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_99`) in `shell32.dll`; delegates to `windows.storage!SetAppStartingCursor`.
+Executes Security Reference Monitor `t app starting cursor` operation in `shell32.dll` (exported by ordinal `#99`; PDB symbol `SetAppStartingCursor`); delegates to `windows.storage!SetAppStartingCursor`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SetAppStartingCursor`
@@ -1412,27 +1412,28 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 ### `shell32!Ordinal_128`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `128` | **RVA:** `0x5B530` | **CC:** `stdcall` | **x86 stack:** `12B`
+**Kind:** `OrdinalOnly` | **Ordinal:** `128` | **RVA:** `0x5B530` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-dllgetclassobject)
 
-Undocumented ordinal-only routine (`Ordinal_128`) in `shell32.dll`; delegates to `kernelbase!InitOnceExecuteOnce`, `shell32!Microsoft::WRL::Details::CreateClassFactory<Microsoft::W`, `shell32!Microsoft::WRL::Details::CreateClassFactory<Microsoft::W`, `shell32!Microsoft::WRL::Details::CreateClassFactory<Microsoft::W`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`; invoked by `shell32!LocalServerWrapper::RuntimeClassInitialize`, `shell32!TaskCondEval_COMCondition`, `shell32!_SetThreadID`.
+Retrieves the class object from a DLL object handler or object application. OLE does not provide this function. DLLs that support the OLE Component Object Model (COM) must implement DllGetClassObject in OLE object handlers or DLL applications. (Exported by ordinal `#128` in `shell32.dll` as `DllGetClassObject`.)
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`, `Interlocked Atomic`
 - **Direct Callees:** `kernelbase!InitOnceExecuteOnce`, `shell32!Microsoft::WRL::Details::CreateClassFactory<Microsoft::W`, `shell32!operator new`, `shell32!CInstClassFactory::Init`, `shell32!CInstClassFactory::`scalar deleting destructor'`, `shell32!==`, `shell32!IsEqualGUID`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (3 across corpus):** `shell32!LocalServerWrapper::RuntimeClassInitialize`, `shell32!TaskCondEval_COMCondition`, `shell32!_SetThreadID`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_128(const void* inputBuffer, const void* inputBuffer2, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_128(const GUID* inputBuffer, const GUID* inputBuffer2, void** context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
-| 1 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
-| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 0 | `inputBuffer` | `const GUID*` | `in` | `8/4B` | The CLSID that will associate the correct data and code. |
+| 1 | `inputBuffer2` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
+| 2 | `context` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `CLASS_E_CLASSNOTAVAILABLE`, `S_OK`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
+- **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
+- **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_128(nullptr, nullptr, nullptr);
+void* contextOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_128(nullptr, nullptr, &contextOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -1534,9 +1535,9 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 ### `shell32!Ordinal_145`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `145` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathFindOnPathW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `145` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathFindOnPathW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathfindonpathw)
 
-PE export forwarder to `shlwapi.PathFindOnPathW`: Searches for a file.
+Searches for a file. (Forwarded directly from `shell32!Ordinal_145` to `shlwapi.PathFindOnPathW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathFindOnPathW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathFindOnPathW`
@@ -1544,10 +1545,10 @@ PE export forwarder to `shlwapi.PathFindOnPathW`: Searches for a file.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
-| 1 | `ppszOtherDirs` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing ppsz other dirs storage. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains the file name for which to search. If the search is successful, this parameter is used to return the fully qualified path name. |
+| 1 | `ppszOtherDirs` | `void*` | `in, opt` | `8/4B` | Type: LPCTSTR* An optional, null-terminated array of directories to be searched first. This value can be NULL . |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns TRUE if successful, or FALSE otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -1605,9 +1606,9 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 ### `shell32!Ordinal_156`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `156` | **RVA:** `0x23FB60` | **CC:** `stdcall` | **x86 stack:** `4B`
+**Kind:** `OrdinalOnly` | **Ordinal:** `156` | **RVA:** `0x23FB60` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilfree)
 
-Undocumented ordinal-only routine (`Ordinal_156`) in `shell32.dll`; delegates to `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`; invoked by `accessibilitycpl!CNavigateButton::Navigate`, `accessibilitycpl!CControlPanelPage::Notify`, `acppage!CLayerUIPropPage::DisplayElevated`.
+Frees an ITEMIDLIST structure allocated by the Shell. (Exported by ordinal `#156` in `shell32.dll` as `ILFree`.)
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`
@@ -1616,7 +1617,7 @@ Undocumented ordinal-only routine (`Ordinal_156`) in `shell32.dll`; delegates to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 0 | `context` | `void*` | `in` | `8/4B` | Type: PIDLIST_RELATIVE A pointer to the ITEMIDLIST structure to be freed. This parameter can be NULL . |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -1642,9 +1643,9 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 ### `shell32!Ordinal_159`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `159` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathIsDirectoryW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `159` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathIsDirectoryW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisdirectoryw)
 
-PE export forwarder to `shlwapi.PathIsDirectoryW`: Verifies that a path is a valid directory.
+Verifies that a path is a valid directory. (Forwarded directly from `shell32!Ordinal_159` to `shlwapi.PathIsDirectoryW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathIsDirectoryW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!PathIsDirectoryW`
@@ -1653,9 +1654,9 @@ PE export forwarder to `shlwapi.PathIsDirectoryW`: Verifies that a path is a val
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the path to verify. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns (BOOL)FILE_ATTRIBUTE_DIRECTORY if the path is a valid directory; otherwise, FALSE .
 - **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_159(L"");
@@ -1666,7 +1667,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `160` | **RVA:** `0x240D20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_160`) in `shell32.dll`; delegates to `windows.storage!SHNetConnectionDialog`.
+Executes Windows Shell `net connection dialog` operation in `shell32.dll` (exported by ordinal `#160`; PDB symbol `SHNetConnectionDialog`); delegates to `windows.storage!SHNetConnectionDialog`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHNetConnectionDialog`
@@ -1737,20 +1738,20 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `172` | **RVA:** `0x240420` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_172`) in `shell32.dll`; delegates to `windows.storage!SHCreateLinks`; invoked by `netshell!HrCreateShortcutWithPath`, `prnfldr!sub_18002A440`.
+Creates links within the Windows Shell (exported by ordinal `#172`; PDB symbol `SHCreateLinks`); delegates to `windows.storage!SHCreateLinks`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateLinks`
 - **Callers (2 across corpus):** `netshell!HrCreateShortcutWithPath`, `prnfldr!sub_18002A440`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_172(std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3, std::uintptr_t param4, std::uintptr_t param5)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_172(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
-| 3 | `param4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param4. |
-| 4 | `param5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param5. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -1761,9 +1762,9 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `shell32!Ordinal_175`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `175` | **RVA:** `0x17DD50` | **CC:** `stdcall` | **x86 stack:** `16B`
+**Kind:** `OrdinalOnly` | **Ordinal:** `175` | **RVA:** `0x17DD50` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetspecialfolderpathw)
 
-Undocumented ordinal-only routine (`Ordinal_175`) in `shell32.dll`; delegates to `windows.storage!SHGetSpecialFolderPathW`; invoked by `acgenral!ShimLib::EnvironmentValues::Add_CSIDL`, `acspecfc!ShimLib::EnvironmentValues::Add_CSIDL`, `comdlg32!GetAppOpenDir`.
+[ SHGetSpecialFolderPath is not supported. Instead, use SHGetFolderPath .] Retrieves the path of a special folder, identified by its CSIDL . (Exported by ordinal `#175` in `shell32.dll` as `SHGetSpecialFolderPathW`.)
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetSpecialFolderPathW`
@@ -1772,12 +1773,12 @@ Undocumented ordinal-only routine (`Ordinal_175`) in `shell32.dll`; delegates to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
-| 1 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
-| 2 | `csidl` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying csidl. |
-| 3 | `fCreate` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying create. |
+| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND Reserved. |
+| 1 | `pszPath` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string that receives the drive and path of the specified folder. This buffer must be at least MAX_PATH characters in size. |
+| 2 | `csidl` | `std::int32_t` | `in` | `4/4B` | Type: int A CSIDL that identifies the folder of interest. If a virtual folder is specified, this function will fail. |
+| 3 | `fCreate` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the folder should be created if it does not already exist. If this value is nonzero, the folder is created. If this value is zero, the folder is not created. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL TRUE if successful; otherwise, FALSE .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 wchar_t pszPathBuf[64]{};
@@ -1805,7 +1806,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `181` | **RVA:** `0x2C8390` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_181`) in `shell32.dll`; delegates to `user32!SetTaskmanWindow`, `user32!RegisterShellHookWindow`, `user32!GetTaskmanWindow`, `user32!DeregisterShellHookWindow`; reaches syscall(s) `NtUserSetTaskmanWindow`, `NtUserRegisterShellHookWindow`, `NtUserGetThreadState`; invoked by `taskbar!CTaskBand::_HandleCreate`, `taskbar!CTaskBand::_HandleDestroy`.
+Registers shell hook within the Windows Shell namespace (exported by ordinal `#181`; PDB symbol `RegisterShellHook`); delegates to `user32!SetTaskmanWindow`, `user32!RegisterShellHookWindow`, `user32!GetTaskmanWindow`, `user32!DeregisterShellHookWindow`; reaches syscall(s) `NtUserSetTaskmanWindow`, `NtUserRegisterShellHookWindow`, `NtUserGetThreadState`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!SetTaskmanWindow`, `user32!RegisterShellHookWindow`, `user32!GetTaskmanWindow`, `user32!DeregisterShellHookWindow`
@@ -1829,7 +1830,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `184` | **RVA:** `0x23F540` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_184`) in `shell32.dll`; delegates to `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`.
+Executes Windows Shell namespace `arrange windows` operation in `shell32.dll` (exported by ordinal `#184`; PDB symbol `ArrangeWindows`); delegates to `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`
@@ -1870,7 +1871,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `186` | **RVA:** `0x23FBA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_186`) in `shell32.dll`; delegates to `windows.storage!ILGetDisplayNameEx`.
+Retrieves display name ex within the Shell Item ID List (PIDL) (exported by ordinal `#186`; PDB symbol `ILGetDisplayNameEx`); delegates to `windows.storage!ILGetDisplayNameEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILGetDisplayNameEx`
@@ -1911,7 +1912,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `188` | **RVA:** `0x1B4170` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_188`) in `shell32.dll`; delegates to `shell32!UnInitialiseDDE`.
+Executes Windows Shell namespace `shell dde init` operation in `shell32.dll` (exported by ordinal `#188`; PDB symbol `ShellDDEInit`); delegates to `shell32!UnInitialiseDDE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!UnInitialiseDDE`
@@ -1931,7 +1932,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_188(0); !res.has_value()) { 
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `194` | **RVA:** `0x2CF370` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_194`) in `shell32.dll`; delegates to `kernelbase!LocalAlloc`, `kernelbase!RegOpenKeyExW`, `advapi32!RegEnumKeyW`, `shcore!SHRegGetValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `display!AdvancedSettingSheetHelper`, `netplwiz!CUserlistPropertyPage::AddExtraUserPropPages`, `netplwiz!UsersRunDllW`.
+Creates prop sheet ext array ex within the Windows Shell (exported by ordinal `#194`; PDB symbol `SHCreatePropSheetExtArrayEx`); delegates to `kernelbase!LocalAlloc`, `kernelbase!RegOpenKeyExW`, `advapi32!RegEnumKeyW`, `shcore!SHRegGetValueW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!RegOpenKeyExW`, `advapi32!RegEnumKeyW`, `shcore!SHRegGetValueW`, `shell32!InitPropSheetExt`, `kernelbase!RegCloseKey`, `shell32!SHDestroyPropSheetExtArray`
@@ -1989,7 +1990,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `200` | **RVA:** `0xC5D70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_200`) in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CDesktopBrowser::CDesktopBrowser`, `ole32!OleInitialize`, `shell32!RegisterDesktopClass`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
+Creates desktop within the Windows Shell (exported by ordinal `#200`; PDB symbol `SHCreateDesktop`); delegates to `shell32!operator new`, `shell32!CDesktopBrowser::CDesktopBrowser`, `ole32!OleInitialize`, `shell32!RegisterDesktopClass`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CDesktopBrowser::CDesktopBrowser`, `ole32!OleInitialize`, `shell32!RegisterDesktopClass`, `shell32!IsBiDiLocalizedSystemEx`, `user32!GetSystemMetrics`, `shell32!SHFusionCreateWindowEx`, `user32!IsWindow`
@@ -2011,7 +2012,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `201` | **RVA:** `0x4CF210` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_201`) in `shell32.dll`; delegates to `user32!GetForegroundWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`, `user32!SetForegroundWindow`; reaches syscall(s) `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Executes Windows Shell `desktop message loop` operation in `shell32.dll` (exported by ordinal `#201`; PDB symbol `SHDesktopMessageLoop`); delegates to `user32!GetForegroundWindow`, `user32!GetWindowThreadProcessId`, `kernel32!GetCurrentProcessId`, `user32!SetForegroundWindow`; reaches syscall(s) `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2050,7 +2051,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `203` | **RVA:** `0x23F520` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_203`) in `shell32.dll`; delegates to `windows.storage!AddCommasExportW`.
+Adds commas export w within the Windows Shell namespace (UTF-16 wide-character variant) (exported by ordinal `#203`; PDB symbol `AddCommasExportW`); delegates to `windows.storage!AddCommasExportW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!AddCommasExportW`
@@ -2073,7 +2074,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `204` | **RVA:** `0x241180` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_204`) in `shell32.dll`; delegates to `windows.storage!ShortSizeFormatExportW`.
+Executes Windows Shell namespace `short size format export w` operation in `shell32.dll` (UTF-16 wide-character variant) (exported by ordinal `#204`; PDB symbol `ShortSizeFormatExportW`); delegates to `windows.storage!ShortSizeFormatExportW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShortSizeFormatExportW`
@@ -2096,7 +2097,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `205` | **RVA:** `0x25D330` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_205`) in `shell32.dll`; delegates to `windows.storage!ParsePrinterNameEx`, `ucrtbase!memset`, `ole32!CoInitialize`, `windows.storage!SHGetFileInfoW`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
+Executes Windows Shell namespace `printer load icons w` operation in `shell32.dll` (UTF-16 wide-character variant) (exported by ordinal `#205`; PDB symbol `Printer_LoadIconsW`); delegates to `windows.storage!ParsePrinterNameEx`, `ucrtbase!memset`, `ole32!CoInitialize`, `windows.storage!SHGetFileInfoW`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!ParsePrinterNameEx`, `ucrtbase!memset`, `ole32!CoInitialize`, `windows.storage!SHGetFileInfoW`, `combase!CoUninitialize`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`, `windows.storage!GetStockIcon`
@@ -2119,7 +2120,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_205(L"", nullptr, nullptr); 
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `206` | **RVA:** `0x4CF200` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_206`) in `shell32.dll`; delegates to `shell32!CDesktopBrowser::~CDesktopBrowser`, `shell32!operator delete`.
+Releases the target CDesktopBrowser state or object (exported by ordinal `#206`; PDB symbol `CDesktopBrowser::Release`); delegates to `shell32!CDesktopBrowser::~CDesktopBrowser`, `shell32!operator delete`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -2141,7 +2142,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `209` | **RVA:** `0x23FCA0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_209`) in `shell32.dll`; delegates to `windows.storage!Int64ToString`.
+Executes Windows Shell namespace `int64 to string` operation in `shell32.dll` (exported by ordinal `#209`; PDB symbol `Int64ToString`); delegates to `windows.storage!Int64ToString`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!Int64ToString`
@@ -2168,11 +2169,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `210` | **RVA:** `0x23FDE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_210`) in `shell32.dll`; delegates to `windows.storage!LargeIntegerToString`.
+Executes Windows Shell namespace `large integer to string` operation in `shell32.dll` (exported by ordinal `#210`; PDB symbol `LargeIntegerToString`); delegates to `windows.storage!LargeIntegerToString`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!LargeIntegerToString`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_210(std::int64_t* param, wchar_t* buffer, std::uint32_t flags, std::int32_t value, void* context, char param2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_210(std::int64_t* param, wchar_t* buffer, std::uint32_t flags, std::int32_t value, void* context, char ch)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -2181,7 +2182,7 @@ Undocumented ordinal-only routine (`Ordinal_210`) in `shell32.dll`; delegates to
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 5 | `param2` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying param2. |
+| 5 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -2196,7 +2197,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `211` | **RVA:** `0x25D550` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_211`) in `shell32.dll`.
+Retrieves frame layout definition within the CPublishedItemsFolder (exported by ordinal `#211`; PDB symbol `CPublishedItemsFolder::GetFrameLayoutDefinition`); operates directly in `shell32.dll` with `4` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_211(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4)`
@@ -2219,7 +2220,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `212` | **RVA:** `0x25D1D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_212`) in `shell32.dll`; delegates to `kernelbase!RegOpenKeyExW`, `windows.storage!ParsePrinterNameEx`, `shell32!SHGetUIObjectFromFullPIDL`, `shell32!DSA_Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `printui!TShellExtPages::bCreate`, `printui!TPrinterPropertySheetManager::bDisplaySecurityTab`.
+Executes Windows Shell namespace `printer add printer prop pages` operation in `shell32.dll` (exported by ordinal `#212`; PDB symbol `Printer_AddPrinterPropPages`); delegates to `kernelbase!RegOpenKeyExW`, `windows.storage!ParsePrinterNameEx`, `shell32!SHGetUIObjectFromFullPIDL`, `shell32!DSA_Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CLASSES_ROOT`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!RegOpenKeyExW`, `windows.storage!ParsePrinterNameEx`, `shell32!SHGetUIObjectFromFullPIDL`, `shell32!DSA_Create`, `shell32!_AddItemsFromKey`, `shell32!DCA_AppendClassSheetInfo`, `shell32!DSA_Destroy`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`, `kernelbase!RegCloseKey`
@@ -2243,20 +2244,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `213` | **RVA:** `0x25D570` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_213`) in `shell32.dll`; delegates to `combase!CoInitializeEx`, `windows.storage!ParsePrinterNameEx`, `combase!CoUninitialize`, `windows.storage!SHCloneSpecialIDList`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`; invoked by `printui!MSingletonWin::bRegisterWindow`.
+Executes Windows Shell namespace `printers register window w` operation in `shell32.dll` (UTF-16 wide-character variant) (exported by ordinal `#213`; PDB symbol `Printers_RegisterWindowW`); delegates to `combase!CoInitializeEx`, `windows.storage!ParsePrinterNameEx`, `combase!CoUninitialize`, `windows.storage!SHCloneSpecialIDList`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoInitializeEx`, `windows.storage!ParsePrinterNameEx`, `combase!CoUninitialize`, `windows.storage!SHCloneSpecialIDList`, `shell32!Stub_GetPosition`, `shell32!Stub_EnsureUniqueStubWithParent`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`
 - **Syscall Reach:** `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (1 across corpus):** `printui!MSingletonWin::bRegisterWindow`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_213(const wchar_t* text, std::int32_t value, std::uint64_t* param, HWND* param2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_213(const wchar_t* text, std::int32_t value, std::uint64_t* param, HWND* outWindow)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
-| 3 | `param2` | `HWND*` | `in` | `8/4B` | Pointer (`HWND*`) referencing param2 storage. |
+| 3 | `outWindow` | `HWND*` | `out` | `8/4B` | Pointer (`HWND*`) to caller-supplied storage receiving out window on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `S_FALSE`, `RPC_E_CHANGED_MODE`, `CO_E_NOTINITIALIZED`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
@@ -2270,7 +2271,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `214` | **RVA:** `0x25D6A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_214`) in `shell32.dll`; delegates to `user32!NtUserDestroyWindow_0`; invoked by `printui!MSingletonWin::~MSingletonWin`.
+Executes Windows Shell namespace `printers unregister window` operation in `shell32.dll` (exported by ordinal `#214`; PDB symbol `Printers_UnregisterWindow`); delegates to `user32!NtUserDestroyWindow_0`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `user32!NtUserDestroyWindow_0`
@@ -2291,9 +2292,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_215`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `215` | **RVA:** `0x30BE20` | **CC:** `stdcall` | **x86 stack:** `12B`
+**Kind:** `OrdinalOnly` | **Ordinal:** `215` | **RVA:** `0x30BE20` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shstartnetconnectiondialogw)
 
-Undocumented ordinal-only routine (`Ordinal_215`) in `shell32.dll`; delegates to `shell32!_StartNetConnectDisconnectDialog`; invoked by `dsuiext!sub_18000EB00`, `explorerframe!CShellBrowser::Exec`, `explorerframe!CFolderNetworkDrive::Invoke`.
+[ SHStartNetConnectionDialog is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] Displays a general browsing dialog box for a network resource connection. (Exported by ordinal `#215` in `shell32.dll` as `SHStartNetConnectionDialogW`.)
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!_StartNetConnectDisconnectDialog`
@@ -2302,12 +2303,12 @@ Undocumented ordinal-only routine (`Ordinal_215`) in `shell32.dll`; delegates to
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
-| 1 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
-| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window. |
+| 1 | `text` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated character string that specifies the remote network name. This value can be set to NULL . |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A bitfield that contains a set of flags that identify the type of resource that the dialog box is set to find. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
-- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
+- **Returns:** Type: HRESULT Always returns S_OK.
+- **Possible Error / Status Codes:** `S_OK`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_215(nullptr, L"", 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
@@ -2557,7 +2558,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `236` | **RVA:** `0x240F40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_236`) in `shell32.dll`; delegates to `windows.storage!SHTestTokenPrivilegeW`.
+Tests token privilege w within the Windows Shell (UTF-16 wide-character variant) (exported by ordinal `#236`; PDB symbol `SHTestTokenPrivilegeW`); delegates to `windows.storage!SHTestTokenPrivilegeW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHTestTokenPrivilegeW`
@@ -2579,7 +2580,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `237` | **RVA:** `0x240EC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_237`) in `shell32.dll`; delegates to `windows.storage!CQueueItem::AppliesTo`.
+Determines whether show wizards within the Windows Shell (exported by ordinal `#237`; PDB symbol `SHShouldShowWizards`); delegates to `windows.storage!CQueueItem::AppliesTo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CQueueItem::AppliesTo`
@@ -2600,7 +2601,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `241` | **RVA:** `0x240BC0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_241`) in `shell32.dll`; delegates to `windows.storage!SHGetUserDisplayName`.
+Retrieves user display name within the Windows Shell (exported by ordinal `#241`; PDB symbol `SHGetUserDisplayName`); delegates to `windows.storage!SHGetUserDisplayName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetUserDisplayName`
@@ -2656,7 +2657,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `244` | **RVA:** `0x240EA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_244`) in `shell32.dll`; delegates to `windows.storage!SHSettingsChanged`.
+Executes Windows Shell `settings changed` operation in `shell32.dll` (exported by ordinal `#244`; PDB symbol `SHSettingsChanged`); delegates to `windows.storage!SHSettingsChanged`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHSettingsChanged`
@@ -2723,9 +2724,9 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 ### `shell32!Ordinal_249`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `249` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathParseIconLocationW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `249` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathParseIconLocationW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathparseiconlocationw)
 
-PE export forwarder to `shlwapi.PathParseIconLocationW`: Parses a file location string that contains a file location and icon index, and returns separate values.
+Parses a file location string that contains a file location and icon index, and returns separate values. (Forwarded directly from `shell32!Ordinal_249` to `shlwapi.PathParseIconLocationW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathParseIconLocationW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathParseIconLocationW`
@@ -2733,9 +2734,9 @@ PE export forwarder to `shlwapi.PathParseIconLocationW`: Parses a file location 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszIconFile` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for icon file. |
+| 0 | `pszIconFile` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH that contains a file location string. It should be in the form " path , iconindex ". When the function returns, pszIconFile will point to the file's path. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: int Returns the valid icon index value.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 wchar_t pszIconFileBuf[64]{};
@@ -2745,9 +2746,9 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 ### `shell32!Ordinal_250`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `250` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathRemoveExtensionW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `250` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathRemoveExtensionW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveextensionw)
 
-PE export forwarder to `shlwapi.PathRemoveExtensionW`: Removes the file name extension from a path, if one is present. Note This function is deprecated. We recommend the use of the PathCchRemoveExtension in its place.
+Removes the file name extension from a path, if one is present. Note This function is deprecated. We recommend the use of the PathCchRemoveExtension in its place. (Forwarded directly from `shell32!Ordinal_250` to `shlwapi.PathRemoveExtensionW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathRemoveExtensionW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathRemoveExtensionW`
@@ -2755,7 +2756,7 @@ PE export forwarder to `shlwapi.PathRemoveExtensionW`: Removes the file name ext
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR A pointer to a null-terminated string of length MAX_PATH from which to remove the extension. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -2766,9 +2767,9 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_250(pszPathBuf); !res.has_va
 
 ### `shell32!Ordinal_251`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `251` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathRemoveArgsW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `251` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `shlwapi.PathRemoveArgsW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathremoveargsw)
 
-PE export forwarder to `shlwapi.PathRemoveArgsW`: Removes any arguments from a given path.
+Removes any arguments from a given path. (Forwarded directly from `shell32!Ordinal_251` to `shlwapi.PathRemoveArgsW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathRemoveArgsW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!PathRemoveArgsW`
@@ -2776,7 +2777,7 @@ PE export forwarder to `shlwapi.PathRemoveArgsW`: Removes any arguments from a g
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for path. |
+| 0 | `pszPath` | `wchar_t*` | `inout` | `8/4B` | Type: LPTSTR Pointer to a null-terminated string of length MAX_PATH that contains the path from which to remove arguments. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -2787,9 +2788,9 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_251(pszPathBuf); !res.has_va
 
 ### `shell32!Ordinal_252`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `252` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-url-l1-1-0.PathIsURLW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `252` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `api-ms-win-core-url-l1-1-0.PathIsURLW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathisurlw)
 
-PE export forwarder to `api-ms-win-core-url-l1-1-0.PathIsURLW`: Tests a given string to determine if it conforms to a valid URL format.
+Tests a given string to determine if it conforms to a valid URL format. (Forwarded directly from `shell32!Ordinal_252` to `api-ms-win-core-url-l1-1-0.PathIsURLW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `kernelbase!PathIsURLW`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!PathIsURLW`
@@ -2797,9 +2798,9 @@ PE export forwarder to `api-ms-win-core-url-l1-1-0.PathIsURLW`: Tests a given st
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
+| 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the URL path to validate. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns TRUE if pszPath has a valid URL format, or FALSE otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_252(L"");
@@ -2826,7 +2827,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `254` | **RVA:** `0x291EA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_254`) in `shell32.dll`; delegates to `shell32!CloseWindowsDialog`; invoked by `windows.internal.shell.broker!sub_18004FF3C`, `windows.internal.shell.broker!sub_1800523F0`.
+Disconnects windows dialog within the Windows Shell namespace (exported by ordinal `#254`; PDB symbol `DisconnectWindowsDialog`); delegates to `shell32!CloseWindowsDialog`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!CloseWindowsDialog`
@@ -2848,7 +2849,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `257` | **RVA:** `0x1C5E40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `CAutoPlayVerb` constant-return stub for `drag leave` in `shell32.dll` (exported by ordinal `#257`; PDB symbol `CAutoPlayVerb::DragLeave`) (accepts `1` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (9 across corpus):** `shell32!CExplorerBrowser::ContextSensitiveHelp`, `shell32!CDefView::EnableModeless`, `shell32!CPCSettingsFolder::InitNew`, `shell32!CRatingsControl::SetTextColor`, `windows.storage!CShellLink::_LoadFromPIF`
@@ -2869,7 +2870,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `258` | **RVA:** `0x2C62E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_258`) in `shell32.dll`; delegates to `shell32!InitCommonControlsEx`, `ucrtbase!memset`, `shell32!SHActivateContext`, `user32!GetClassInfoW`; reaches syscall(s) `NtUserGetClassInfoEx`, `NtQueryVirtualMemory`, `NtClose`; invoked by `aclui!DllMain`, `azroleui!sub_18001E690`, `cmdial32!sub_18001042C`.
+Links window register class within the Windows Shell namespace (exported by ordinal `#258`; PDB symbol `LinkWindow_RegisterClass`); delegates to `shell32!InitCommonControlsEx`, `ucrtbase!memset`, `shell32!SHActivateContext`, `user32!GetClassInfoW`; reaches syscall(s) `NtUserGetClassInfoEx`, `NtQueryVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `shell32!InitCommonControlsEx`, `ucrtbase!memset`, `shell32!SHActivateContext`, `user32!GetClassInfoW`, `shell32!SHDeactivateContext`, `user32!RegisterClassW`
@@ -2888,7 +2889,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `259` | **RVA:** `0x1B5330` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `CQueueItem` constant-return stub for `applies to` in `shell32.dll` (exported by ordinal `#259`; PDB symbol `CQueueItem::AppliesTo`) (accepts `1` ABI parameter(s)): returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Callers (11 across corpus):** `shell32!CDesktopWallpaper::AddRef`, `shell32!CSaveDialogPreviewMetadataInner::AddRef`, `shell32!CSearchPageText::AddRef`, `shell32!CElementWithSite::Release`, `shell32!CInfoBarHostModuleInner::Release`
@@ -2909,7 +2910,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `260` | **RVA:** `0x23F680` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_260`) in `shell32.dll`; delegates to `windows.storage!CreateInfoTipFromItem`.
+Creates info tip from item within the Windows Shell namespace (exported by ordinal `#260`; PDB symbol `CreateInfoTipFromItem`); delegates to `windows.storage!CreateInfoTipFromItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateInfoTipFromItem`
@@ -2936,7 +2937,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `261` | **RVA:** `0x30F740` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_261`) in `shell32.dll`; delegates to `shell32!SHGetUserPicturePathEx`.
+Retrieves user picture path within the Windows Shell (exported by ordinal `#261`; PDB symbol `SHGetUserPicturePath`); delegates to `shell32!SHGetUserPicturePathEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!SHGetUserPicturePathEx`
@@ -2962,7 +2963,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `262` | **RVA:** `0x30FA90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_262`) in `shell32.dll`; delegates to `shcore!SHWindowsPolicy`, `ucrtbase!memset`, `sspicli!GetUserNameExW`, `shell32!ResultFromLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `windows.ui.immersive!CUserTileStore::ResetUserTile`, `windows.ui.immersive!CUserTileStore::SetImageForUser`, `windows.ui.immersive!CUserTileStore::_SetImagesOnUserManagerAndCache`.
+Updates or configures user picture path within the Windows Shell (exported by ordinal `#262`; PDB symbol `SHSetUserPicturePath`); delegates to `shcore!SHWindowsPolicy`, `ucrtbase!memset`, `sspicli!GetUserNameExW`, `shell32!ResultFromLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shcore!SHWindowsPolicy`, `ucrtbase!memset`, `sspicli!GetUserNameExW`, `shell32!ResultFromLastError`, `shell32!_AccountName2PictureName`, `kernelbase!GetTempPathW`, `shlwapi!PathFileExistsAndAttributesW`, `kernelbase!PathCchAppend`, `shell32!StringCchCatW`, `kernel32!lstrcmpiWStub`
@@ -2989,21 +2990,21 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `264` | **RVA:** `0x23F6A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_264`) in `shell32.dll`; delegates to `windows.storage!CreateInfoTipFromItem2`; invoked by `msieftp!CFtpFolder::GetUIObjectOfHfpl`, `synccenter!CConflictFolder::GetUIObjectOf`, `synccenter!CSyncDelegateFolder::GetUIObjectOf`.
+Creates info tip from item2 within the Windows Shell namespace (exported by ordinal `#264`; PDB symbol `CreateInfoTipFromItem2`); delegates to `windows.storage!CreateInfoTipFromItem2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateInfoTipFromItem2`
 - **Callers (5 across corpus):** `msieftp!CFtpFolder::GetUIObjectOfHfpl`, `synccenter!CConflictFolder::GetUIObjectOf`, `synccenter!CSyncDelegateFolder::GetUIObjectOf`, `synccenter!CSyncHandlerFolder::GetUIObjectOf`, `synccenter!CSyncResultsFolder::GetUIObjectOf`
-- **Signature:** `const char* CBNT_WINAPI Ordinal_264(std::uintptr_t param, void* context, std::uintptr_t param2, std::uintptr_t param3, std::uintptr_t param4, std::uintptr_t param5)`
+- **Signature:** `const char* CBNT_WINAPI Ordinal_264(std::uintptr_t param, void* context, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 2 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 3 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
-| 4 | `param4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param4. |
-| 5 | `param5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param5. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 4 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 5 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -3016,11 +3017,11 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `265` | **RVA:** `0x240FE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_265`) in `shell32.dll`; delegates to `windows.storage!ShellExecCmdLine`.
+Executes Windows Shell namespace `shell exec cmd line` operation in `shell32.dll` (exported by ordinal `#265`; PDB symbol `ShellExecCmdLine`); delegates to `windows.storage!ShellExecCmdLine`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExecCmdLine`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_265(HWND window, wchar_t* buffer, const std::uint16_t* param, std::int32_t value, std::uintptr_t param2, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_265(HWND window, wchar_t* buffer, const std::uint16_t* param, std::int32_t value, std::uintptr_t contextValue, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3028,7 +3029,7 @@ Undocumented ordinal-only routine (`Ordinal_265`) in `shell32.dll`; delegates to
 | 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 2 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 4 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3043,11 +3044,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `266` | **RVA:** `0x241000` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_266`) in `shell32.dll`; delegates to `windows.storage!ShellExecPidl`.
+Executes Windows Shell namespace `shell exec pidl` operation in `shell32.dll` (exported by ordinal `#266`; PDB symbol `ShellExecPidl`); delegates to `windows.storage!ShellExecPidl`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExecPidl`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_266(HWND window, void* context, const std::uint16_t* param, std::int32_t value, std::uintptr_t param2, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_266(HWND window, void* context, const std::uint16_t* param, std::int32_t value, std::uintptr_t contextValue, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3055,7 +3056,7 @@ Undocumented ordinal-only routine (`Ordinal_266`) in `shell32.dll`; delegates to
 | 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 2 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 4 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -3069,17 +3070,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `270` | **RVA:** `0x240DE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_270`) in `shell32.dll`; delegates to `windows.storage!SHResolveUserNames`.
+Resolves user names within the Windows Shell (exported by ordinal `#270`; PDB symbol `SHResolveUserNames`); delegates to `windows.storage!SHResolveUserNames`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHResolveUserNames`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_270(const wchar_t* text, std::uint16_t* param, std::uintptr_t param2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_270(const wchar_t* text, std::uint16_t* param, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 1 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
-| 2 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -3092,7 +3093,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `271` | **RVA:** `0x3185D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_271`) in `shell32.dll`; delegates to `shell32!_StartNetConnectDisconnectDialog`.
+Starts net disconnection dialog within the Windows Shell (exported by ordinal `#271`; PDB symbol `SHStartNetDisconnectionDialog`); delegates to `shell32!_StartNetConnectDisconnectDialog`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!_StartNetConnectDisconnectDialog`
@@ -3272,9 +3273,9 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 ### `shell32!Ordinal_650`
 
-**Kind:** `OrdinalOnly` | **Ordinal:** `650` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathIsSameRootW`
+**Kind:** `OrdinalOnly` | **Ordinal:** `650` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `shlwapi.PathIsSameRootW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathissamerootw)
 
-PE export forwarder to `shlwapi.PathIsSameRootW`: Compares two paths to determine if they have a common root component.
+Compares two paths to determine if they have a common root component. (Forwarded directly from `shell32!Ordinal_650` to `shlwapi.PathIsSameRootW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!PathIsSameRootW`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shlwapi!PathIsSameRootW`
@@ -3283,10 +3284,10 @@ PE export forwarder to `shlwapi.PathIsSameRootW`: Compares two paths to determin
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pszPath1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path1. |
-| 1 | `pszPath2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path2. |
+| 0 | `pszPath1` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the first path to be compared. |
+| 1 | `pszPath2` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string of maximum length MAX_PATH that contains the second path to be compared. |
 
-- **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
+- **Returns:** Type: BOOL Returns TRUE if both strings have the same root component, or FALSE otherwise. If pszPath1 contains only the server and share, this function also returns FALSE .
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `STATUS_NO_MEMORY`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`
 ```cpp
 const auto res = CbNt::Layers::Shell32::InvokeOrdinal_650(L"", L"");
@@ -3297,7 +3298,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `651` | **RVA:** `0x23FE00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_651`) in `shell32.dll`; delegates to `windows.storage!OldReadCabinetState`.
+Executes Windows Shell namespace `old read cabinet state` operation in `shell32.dll` (exported by ordinal `#651`; PDB symbol `OldReadCabinetState`); delegates to `windows.storage!OldReadCabinetState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!OldReadCabinetState`
@@ -3335,7 +3336,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `660` | **RVA:** `0x23F9C0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_660`) in `shell32.dll`; delegates to `windows.storage!FileIconInit`.
+Executes Windows Shell namespace `file icon init` operation in `shell32.dll` (exported by ordinal `#660`; PDB symbol `FileIconInit`); delegates to `windows.storage!FileIconInit`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!FileIconInit`
@@ -3372,7 +3373,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `683` | **RVA:** `0x3185F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_683`) in `shell32.dll`.
+Parses display name within the CTasksFolder (exported by ordinal `#683`; PDB symbol `CTasksFolder::ParseDisplayName`); operates directly in `shell32.dll` with `6` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_683(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
@@ -3397,7 +3398,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `684` | **RVA:** `0x3185F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_684`) in `shell32.dll`.
+Parses display name within the CTasksFolder (exported by ordinal `#684`; PDB symbol `CTasksFolder::ParseDisplayName`); operates directly in `shell32.dll` with `6` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Signature:** `std::int32_t CBNT_WINAPI Ordinal_684(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6)`
@@ -3422,7 +3423,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `690` | **RVA:** `0x29F8F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_690`) in `shell32.dll`; delegates to `propsys!SHIsLegacyAnsiProperty`.
+Tests whether legacy ansi property within the Windows Shell (exported by ordinal `#690`; PDB symbol `SHIsLegacyAnsiProperty`); delegates to `propsys!SHIsLegacyAnsiProperty`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!SHIsLegacyAnsiProperty`
@@ -3478,7 +3479,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `702` | **RVA:** `0x86590` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_702`) in `shell32.dll`; delegates to `shell32!SHLoadPopupMenu`, `windows.storage!Shell_MergeMenus`, `user32!DestroyMenu`, `user32!LoadMenuW`; reaches syscall(s) `NtUserDestroyMenu`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `devicecenter!CDeviceCenterFolder::CallBack`, `fontext!CContextMenuCB::_MergeItemContextMenu`, `prnfldr!sub_18001EA20`.
+Executes Windows Shell namespace `c def folder menu merge menu` operation in `shell32.dll` (exported by ordinal `#702`; PDB symbol `CDefFolderMenu_MergeMenu`); delegates to `shell32!SHLoadPopupMenu`, `windows.storage!Shell_MergeMenus`, `user32!DestroyMenu`, `user32!LoadMenuW`; reaches syscall(s) `NtUserDestroyMenu`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHLoadPopupMenu`, `windows.storage!Shell_MergeMenus`, `user32!DestroyMenu`, `user32!LoadMenuW`, `shell32!_SHMergePopupMenus`
@@ -3504,7 +3505,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `703` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `SHLWAPI.#269`
 
-PE export forwarder `shell32!Ordinal_703` forwarding directly to `SHLWAPI.#269` (resolved host `shlwapi!#269`).
+Executes Shell lightweight utilities `#269` operation in `shlwapi.dll`; delegates to `shlwapi!#269`. (Forwarded directly from `shell32!Ordinal_703` to `SHLWAPI.#269`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!#269`.
 - **Direct Callees:** `shlwapi!#269`
@@ -3526,7 +3527,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `704` | **CC:** `stdcall` | **Forwards to:** `SHLWAPI.#270`
 
-PE export forwarder `shell32!Ordinal_704` forwarding directly to `SHLWAPI.#270` (resolved host `shlwapi!#270`).
+Executes Shell lightweight utilities `#270` operation in `shlwapi.dll`; delegates to `shlwapi!#270`. (Forwarded directly from `shell32!Ordinal_704` to `SHLWAPI.#270`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!#270`.
 - **Direct Callees:** `shlwapi!#270`
@@ -3580,7 +3581,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `711` | **RVA:** `0x23F620` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_711`) in `shell32.dll`; delegates to `windows.storage!CheckWinIniForAssocs`.
+Checks win ini for assocs within the Windows Shell namespace (exported by ordinal `#711`; PDB symbol `CheckWinIniForAssocs`); delegates to `windows.storage!CheckWinIniForAssocs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CheckWinIniForAssocs`
@@ -3613,7 +3614,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `713` | **RVA:** `0x23FFC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_713`) in `shell32.dll`; delegates to `windows.storage!PathIsTemporaryA`.
+Tests whether temporary a within the Win32/Shell path utility (ANSI narrow-character variant) (exported by ordinal `#713`; PDB symbol `PathIsTemporaryA`); delegates to `windows.storage!PathIsTemporaryA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathIsTemporaryA`
@@ -3634,7 +3635,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `714` | **RVA:** `0x23FFE0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_714`) in `shell32.dll`; delegates to `windows.storage!PathIsTemporaryW`.
+Tests whether temporary w within the Win32/Shell path utility (UTF-16 wide-character variant) (exported by ordinal `#714`; PDB symbol `PathIsTemporaryW`); delegates to `windows.storage!PathIsTemporaryW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathIsTemporaryW`
@@ -3735,7 +3736,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `723` | **RVA:** `0x240500` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_723`) in `shell32.dll`; delegates to `windows.storage!SHCreateSessionKey`.
+Creates session key within the Windows Shell (exported by ordinal `#723`; PDB symbol `SHCreateSessionKey`); delegates to `windows.storage!SHCreateSessionKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateSessionKey`
@@ -3837,7 +3838,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `733` | **RVA:** `0x1D62B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_733`) in `shell32.dll`; delegates to `shcore!SHQueueUserWorkItem`, `shell32!ResultFromKnownLastError`.
+Checks disk space within the Windows Shell namespace (exported by ordinal `#733`; PDB symbol `CheckDiskSpace`); delegates to `shcore!SHQueueUserWorkItem`, `shell32!ResultFromKnownLastError`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `shcore!SHQueueUserWorkItem`, `shell32!ResultFromKnownLastError`
@@ -3853,7 +3854,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_733(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `740` | **RVA:** `0x240320` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_740`) in `shell32.dll`; delegates to `windows.storage!SHCreateFileDataObject`; invoked by `photowiz!CPrintPhotosWizard::SetFileListArray`, `sendmail!CMailRecipient::v_DropHandler`, `twext!sub_180014EE0`.
+Creates file data object within the Windows Shell (exported by ordinal `#740`; PDB symbol `SHCreateFileDataObject`); delegates to `windows.storage!SHCreateFileDataObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateFileDataObject`
@@ -3881,7 +3882,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `744` | **RVA:** `0x15B710` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_744`) in `shell32.dll`; delegates to `shell32!Create_IEnumUICommandWithArray`; invoked by `cabview!CCabFolder::MessageSFVCB`, `netshell!CNCWebView::OnGetWebViewTasks`, `prnfldr!sub_18001C518`.
+Creates i enum ui command within the Windows Shell namespace (exported by ordinal `#744`; PDB symbol `Create_IEnumUICommand`); delegates to `shell32!Create_IEnumUICommandWithArray`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!Create_IEnumUICommandWithArray`
@@ -3923,7 +3924,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `748` | **RVA:** `0x315410` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Wrapper in `shell32.dll` around `user32!EnumChildWindows` (enumerates the child windows that belong to the specified parent window by passing the handle to each child window, in turn, to an application-defined callback function).
+Executes Windows Shell `limit input combo` operation in `shell32.dll` (exported by ordinal `#748`; PDB symbol `SHLimitInputCombo`); delegates to `user32!EnumChildWindows`; reaches syscall(s) `NtUserBuildHwndList`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `user32!EnumChildWindows`
@@ -3962,7 +3963,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `751` | **RVA:** `0x240F00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_751`) in `shell32.dll`; delegates to `windows.storage!SHSimulateDropOnClsid`.
+Executes Windows Shell `simulate drop on clsid` operation in `shell32.dll` (exported by ordinal `#751`; PDB symbol `SHSimulateDropOnClsid`); delegates to `windows.storage!SHSimulateDropOnClsid`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHSimulateDropOnClsid`
@@ -3986,11 +3987,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `752` | **RVA:** `0x240760` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_752`) in `shell32.dll`; delegates to `windows.storage!SHGetComputerDisplayName`.
+Retrieves computer display name within the Windows Shell (exported by ordinal `#752`; PDB symbol `SHGetComputerDisplayName`); delegates to `windows.storage!SHGetComputerDisplayName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetComputerDisplayName`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_752(const wchar_t* text, char* ansiBuffer, std::int32_t value, std::uint16_t* param, std::uintptr_t param2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_752(const wchar_t* text, char* ansiBuffer, std::int32_t value, std::uint16_t* param, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -3998,7 +3999,7 @@ Undocumented ordinal-only routine (`Ordinal_752`) in `shell32.dll`; delegates to
 | 1 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 | 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 3 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
-| 4 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 4 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -4012,7 +4013,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `753` | **RVA:** `0x1C8190` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_753`) in `shell32.dll`; delegates to `shcore!SHCreateThread`, `shell32!ResultFromLastError`; invoked by `shell32!CCDBurnFolder::CreateViewObject`.
+Checks staging area within the Windows Shell namespace (exported by ordinal `#753`; PDB symbol `CheckStagingArea`); delegates to `shcore!SHCreateThread`, `shell32!ResultFromLastError`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `shcore!SHCreateThread`, `shell32!ResultFromLastError`
@@ -4029,7 +4030,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_753(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `754` | **RVA:** `0x225ED0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_754`) in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CInputLimiter::SubclassEditControl`, `shell32!CInputLimiter::`scalar deleting destructor'`; invoked by `ntshrui!LimitInputEditChars`, `photowiz!CSelectTemplatePage::_OnInitDialog`, `shell32!SHLimitInputEditChars`.
+Executes Windows Shell `limit input edit with flags` operation in `shell32.dll` (exported by ordinal `#754`; PDB symbol `SHLimitInputEditWithFlags`); delegates to `shell32!operator new`, `shell32!CInputLimiter::SubclassEditControl`, `shell32!CInputLimiter::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CInputLimiter::SubclassEditControl`, `shell32!CInputLimiter::`scalar deleting destructor'`
@@ -4052,7 +4053,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `755` | **RVA:** `0x23FF20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_755`) in `shell32.dll`; delegates to `windows.storage!PathIsEqualOrSubFolder`.
+Tests whether equal or sub folder within the Win32/Shell path utility (exported by ordinal `#755`; PDB symbol `PathIsEqualOrSubFolder`); delegates to `windows.storage!PathIsEqualOrSubFolder`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathIsEqualOrSubFolder`
@@ -4091,7 +4092,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `757` | **RVA:** `0xC5AC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_757`) in `shell32.dll`; delegates to `ucrtbase!memset`, `shcore!StrRetToBufW`; invoked by `shell32!<lambda_4715020ae342f29745aa8c0f78df6bab>::operator(`, `shell32!COpenControlPanel::AdjustIDListToAllItemsView`, `shell32!CControlPanelItemListBase::AppendItem`.
+Displays name of w within the Windows Shell namespace (UTF-16 wide-character variant) (exported by ordinal `#757`; PDB symbol `DisplayNameOfW`); delegates to `ucrtbase!memset`, `shcore!StrRetToBufW`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `shcore!StrRetToBufW`
@@ -4118,7 +4119,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `758` | **RVA:** `0x72300` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_758`) in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CUndoManager::CUndoManager`, `kernelbase!QISearch`, `shell32!CUndoManager::Release`; invoked by `shell32!SHGetThreadUndoManager`.
+Creates thread undo manager within the Windows Shell (exported by ordinal `#758`; PDB symbol `SHCreateThreadUndoManager`); delegates to `shell32!operator new`, `shell32!CUndoManager::CUndoManager`, `kernelbase!QISearch`, `shell32!CUndoManager::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CUndoManager::CUndoManager`, `kernelbase!QISearch`, `shell32!CUndoManager::Release`
@@ -4142,7 +4143,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `759` | **RVA:** `0x71F00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_759`) in `shell32.dll`; delegates to `kernel32!TlsGetValue`, `shell32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `shell32!IsLowMICProcess`, `shell32!TryAcquireDesktopUndoManagerFromROT`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `shell32!CanDo`, `shell32!FOUndo_FileReallyDeleted`, `shell32!CUndoRedoCommand::GetToolTip`.
+Retrieves thread undo manager within the Windows Shell (exported by ordinal `#759`; PDB symbol `SHGetThreadUndoManager`); delegates to `kernel32!TlsGetValue`, `shell32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `shell32!IsLowMICProcess`, `shell32!TryAcquireDesktopUndoManagerFromROT`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!TlsGetValue`, `shell32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `shell32!IsLowMICProcess`, `shell32!TryAcquireDesktopUndoManagerFromROT`, `shell32!DelayAllocateTLS_AllocateInternal`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`, `shell32!SHCreateThreadUndoManager`, `kernelbase!QISearch`, `shell32!SHCreateLocalServer`
@@ -4167,18 +4168,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `760` | **RVA:** `0x25DF80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_760`) in `shell32.dll`; delegates to `windows.storage!STORAGE_SHConfirmOperation`; invoked by `zipfldr!CheckSameFileInZip`, `zipfldr!CreateArchiveImpl::ShowErrorPrompt`.
+Executes Windows Shell `confirm operation` operation in `shell32.dll` (exported by ordinal `#760`; PDB symbol `SHConfirmOperation`); delegates to `windows.storage!STORAGE_SHConfirmOperation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHConfirmOperation`
 - **Callers (2 across corpus):** `zipfldr!CheckSameFileInZip`, `zipfldr!CreateArchiveImpl::ShowErrorPrompt`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_760(std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_760(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -4191,7 +4192,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `761` | **RVA:** `0x2CF120` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_761`) in `shell32.dll`; delegates to `windows.storage!SHChangeNotifyDeregisterWindow`.
+Changes notify deregister window within the Windows Shell (exported by ordinal `#761`; PDB symbol `SHChangeNotifyDeregisterWindow`); delegates to `windows.storage!SHChangeNotifyDeregisterWindow`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHChangeNotifyDeregisterWindow`
@@ -4228,7 +4229,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `763` | **RVA:** `0x28B540` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_763`) in `shell32.dll`; delegates to `shell32!CreateEnumExplorerCommandFromDefArray`; invoked by `devicecenter!CViewCallback::_OnGetWebViewTasks`, `devicepairingfolder!CViewCallback::MessageSFVCB`, `fontext!CFontFolderViewCallback::MessageSFVCB`.
+Creates i enum ui command from def array within the Windows Shell namespace (exported by ordinal `#763`; PDB symbol `Create_IEnumUICommandFromDefArray`); delegates to `shell32!CreateEnumExplorerCommandFromDefArray`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!CreateEnumExplorerCommandFromDefArray`
@@ -4254,17 +4255,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `764` | **RVA:** `0x23F560` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_764`) in `shell32.dll`; delegates to `windows.storage!AssocCreateElement`; invoked by `sud!AssocElemCreateForClass`, `twinui!AssocElemCreateForClass`.
+Creates element within the Shell file-association (exported by ordinal `#764`; PDB symbol `AssocCreateElement`); delegates to `windows.storage!AssocCreateElement`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!AssocCreateElement`
 - **Callers (2 across corpus):** `sud!AssocElemCreateForClass`, `twinui!AssocElemCreateForClass`
-- **Signature:** `const char* CBNT_WINAPI Ordinal_764(std::uintptr_t param, std::uintptr_t param2, void* context)`
+- **Signature:** `const char* CBNT_WINAPI Ordinal_764(std::uintptr_t param, std::uintptr_t contextValue, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -4278,7 +4279,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `765` | **RVA:** `0x2385D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_765`) in `shell32.dll`; delegates to `windows.storage!SHCreateAssocHandler`.
+Creates assoc handler within the Windows Shell (exported by ordinal `#765`; PDB symbol `SHCreateAssocHandler`); delegates to `windows.storage!SHCreateAssocHandler`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateAssocHandler`
@@ -4319,7 +4320,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `767` | **RVA:** `0x23F580` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_767`) in `shell32.dll`; delegates to `windows.storage!CCustomPropertyBase::GetIndexedValue`.
+Creates list for classes within the Shell file-association (exported by ordinal `#767`; PDB symbol `AssocCreateListForClasses`); delegates to `windows.storage!CCustomPropertyBase::GetIndexedValue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CCustomPropertyBase::GetIndexedValue`
@@ -4344,7 +4345,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `777` | **RVA:** `0x240720` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_777`) in `shell32.dll`; delegates to `windows.storage!SHGetAssocKeys`.
+Retrieves assoc keys within the Windows Shell (exported by ordinal `#777`; PDB symbol `SHGetAssocKeys`); delegates to `windows.storage!SHGetAssocKeys`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetAssocKeys`
@@ -4367,7 +4368,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `778` | **RVA:** `0x23F5C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_778`) in `shell32.dll`; delegates to `windows.storage!AssocGetPropListForExt`.
+Retrieves prop list for ext within the Shell file-association (exported by ordinal `#778`; PDB symbol `AssocGetPropListForExt`); delegates to `windows.storage!AssocGetPropListForExt`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!AssocGetPropListForExt`
@@ -4392,7 +4393,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `779` | **RVA:** `0x23FD20` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_779`) in `shell32.dll`; delegates to `windows.storage!IsBlockedFromOpenWithBrowse`.
+Tests whether blocked from open with browse within the Windows Shell namespace (exported by ordinal `#779`; PDB symbol `IsBlockedFromOpenWithBrowse`); delegates to `windows.storage!IsBlockedFromOpenWithBrowse`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!IsBlockedFromOpenWithBrowse`
@@ -4413,7 +4414,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `781` | **RVA:** `0x240120` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_781`) in `shell32.dll`; delegates to `windows.storage!SHApplyPropertiesToItem`; invoked by `zipfldr!CZipTransfer::ApplyPropertiesToItem`.
+Applies properties to item within the Windows Shell (exported by ordinal `#781`; PDB symbol `SHApplyPropertiesToItem`); delegates to `windows.storage!SHApplyPropertiesToItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHApplyPropertiesToItem`
@@ -4439,13 +4440,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `782` | **RVA:** `0x2BE2C0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Undocumented ordinal-only routine (`Ordinal_782`) in `shell32.dll`; delegates to `kernelbase!LoadStringW`, `shell32!_GetFileNameFromBrowsePszOnly`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`; invoked by `shell32!CFolderCustomize::_HandleWMCommand`, `shell32!GetFileNameFromBrowse`.
+Retrieves file name from browse within the Windows Shell (exported by ordinal `#782`; PDB symbol `SHGetFileNameFromBrowse`); delegates to `kernelbase!LoadStringW`, `shell32!_GetFileNameFromBrowsePszOnly`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 1 loop(s) across ~50 decompiled lines.
 - **Direct Callees:** `kernelbase!LoadStringW`, `shell32!_GetFileNameFromBrowsePszOnly`
 - **Syscall Reach:** `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`, `NtOpenFile`, `NtOpenKey`, `NtQueryAttributesFile`, `NtQueryDefaultLocale`, `NtQueryPerformanceCounter`
 - **Callers (2 across corpus):** `shell32!CFolderCustomize::_HandleWMCommand`, `shell32!GetFileNameFromBrowse`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_782(HWND window, wchar_t* buffer, std::uint32_t flags, const wchar_t* text, const std::uint16_t* param, const std::uint16_t* param2, const std::uint16_t* param3, std::int32_t value)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_782(HWND window, wchar_t* buffer, std::uint32_t flags, const wchar_t* text, const std::uint16_t* param, const std::uint16_t* inputWords, const std::uint16_t* inputWords2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4454,8 +4455,8 @@ Undocumented ordinal-only routine (`Ordinal_782`) in `shell32.dll`; delegates to
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 4 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
-| 5 | `param2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param2. |
-| 6 | `param3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param3. |
+| 5 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 6 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
 | 7 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -4486,20 +4487,20 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `787` | **RVA:** `0x240CC0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Undocumented ordinal-only routine (`Ordinal_787`) in `shell32.dll`; delegates to `windows.storage!SHMapIDListToSystemImageListIndexAsync`.
+Maps id list to system image list index async within the Windows Shell (exported by ordinal `#787`; PDB symbol `SHMapIDListToSystemImageListIndexAsync`); delegates to `windows.storage!SHMapIDListToSystemImageListIndexAsync`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHMapIDListToSystemImageListIndexAsync`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_787(std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3, std::uintptr_t param4, std::uintptr_t param5, std::uintptr_t param6, std::int32_t* outStatus, std::int32_t* outStatus2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_787(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::int32_t* outStatus, std::int32_t* outStatus2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
-| 3 | `param4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param4. |
-| 4 | `param5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param5. |
-| 5 | `param6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param6. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
 | 6 | `outStatus` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status on output. |
 | 7 | `outStatus2` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out status2 on output. |
 
@@ -4516,17 +4517,17 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `788` | **RVA:** `0x2404C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_788`) in `shell32.dll`; delegates to `windows.storage!SHCreateRelatedItemFromIDList`.
+Creates related item from id list within the Windows Shell (exported by ordinal `#788`; PDB symbol `SHCreateRelatedItemFromIDList`); delegates to `windows.storage!SHCreateRelatedItemFromIDList`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateRelatedItemFromIDList`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_788(std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_788(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -4539,18 +4540,18 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `789` | **RVA:** `0x2404E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_789`) in `shell32.dll`; delegates to `windows.storage!SHCreateRelatedItemWithParent`.
+Creates related item with parent within the Windows Shell (exported by ordinal `#789`; PDB symbol `SHCreateRelatedItemWithParent`); delegates to `windows.storage!SHCreateRelatedItemWithParent`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateRelatedItemWithParent`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_789(void* context, std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_789(void* context, std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 3 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -4563,7 +4564,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `790` | **RVA:** `0x240CA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_790`) in `shell32.dll`; delegates to `windows.storage!SHMapIDListToSystemImageListIndex`.
+Maps id list to system image list index within the Windows Shell (exported by ordinal `#790`; PDB symbol `SHMapIDListToSystemImageListIndex`); delegates to `windows.storage!SHMapIDListToSystemImageListIndex`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHMapIDListToSystemImageListIndex`
@@ -4589,18 +4590,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `791` | **RVA:** `0x2404A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_791`) in `shell32.dll`; delegates to `windows.storage!SHCreateRelatedItem`; invoked by `twinui!CAppInstanceFolder::BindToObject`.
+Creates related item within the Windows Shell (exported by ordinal `#791`; PDB symbol `SHCreateRelatedItem`); delegates to `windows.storage!SHCreateRelatedItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateRelatedItem`
 - **Callers (1 across corpus):** `twinui!CAppInstanceFolder::BindToObject`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_791(void* context, std::uintptr_t param, std::uintptr_t param2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_791(void* context, std::uintptr_t param, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -4613,7 +4614,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `792` | **RVA:** `0x240CE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_792`) in `shell32.dll`; delegates to `windows.storage!SHMapIDListToSystemImageListIndexAsync2`.
+Maps id list to system image list index async2 within the Windows Shell (exported by ordinal `#792`; PDB symbol `SHMapIDListToSystemImageListIndexAsync2`); delegates to `windows.storage!SHMapIDListToSystemImageListIndexAsync2`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHMapIDListToSystemImageListIndexAsync2`
@@ -4638,13 +4639,13 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `810` | **RVA:** `0x30F770` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_810`) in `shell32.dll`; delegates to `ucrtbase!memset`, `windows.storage!SHGetFolderPathAndSubDirW`, `shell32!StringCchCopyW`, `sspicli!GetUserNameExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`; invoked by `shell32!SHGetDefaultUserPicture`, `shell32!SHGetUserPicturePath`, `shell32!SHSetUserPicturePath`.
+Retrieves user picture path ex within the Windows Shell (exported by ordinal `#810`; PDB symbol `SHGetUserPicturePathEx`); delegates to `ucrtbase!memset`, `windows.storage!SHGetFolderPathAndSubDirW`, `shell32!StringCchCopyW`, `sspicli!GetUserNameExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `windows.storage!SHGetFolderPathAndSubDirW`, `shell32!StringCchCopyW`, `sspicli!GetUserNameExW`, `combase!CoImpersonateClient`, `windows.storage!SHGetKnownFolderPath`, `combase!CoRevertToSelf`, `kernelbase!PathCchCombine`, `shell32!_AccountName2PictureName`, `kernelbase!PathCchAppend`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`, `NtOpenFile`, `NtProtectVirtualMemory`, `NtQueryAttributesFile`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (3 across corpus):** `shell32!SHGetDefaultUserPicture`, `shell32!SHGetUserPicturePath`, `shell32!SHSetUserPicturePath`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_810(wchar_t* buffer, std::int32_t value, const wchar_t* text, char* ansiBuffer, std::uintptr_t param, std::uint16_t* param2, std::uintptr_t param3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_810(wchar_t* buffer, std::int32_t value, const wchar_t* text, char* ansiBuffer, std::uintptr_t param, std::uint16_t* outputWords, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4653,8 +4654,8 @@ Undocumented ordinal-only routine (`Ordinal_810`) in `shell32.dll`; delegates to
 | 2 | `text` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying text. |
 | 3 | `ansiBuffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for ansi buffer. |
 | 4 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 5 | `param2` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param2. |
-| 6 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 5 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 6 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `E_INVALIDARG`, `RPC_E_CALL_COMPLETE`, `ERROR_INVALID_PARAMETER`, `ERROR_MORE_DATA`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_CRUNTIME_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `E_OUTOFMEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_BUFFER_OVERFLOW`, `STATUS_INVALID_PARAMETER_4`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`
@@ -4669,7 +4670,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `811` | **RVA:** `0x30F570` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_811`) in `shell32.dll`; delegates to `shell32!SHGetUserPicturePathEx`, `kernelbase!PathCchAppend`, `ucrtbase!memset`, `kernelbase!FindFirstFileW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Retrieves default user picture within the Windows Shell (exported by ordinal `#811`; PDB symbol `SHGetDefaultUserPicture`); delegates to `shell32!SHGetUserPicturePathEx`, `kernelbase!PathCchAppend`, `ucrtbase!memset`, `kernelbase!FindFirstFileW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHGetUserPicturePathEx`, `kernelbase!PathCchAppend`, `ucrtbase!memset`, `kernelbase!FindFirstFileW`, `kernelbase!GetTickCount`, `shell32!PathIsDotOrDotDotW`, `ntdll!RtlRandomEx`, `kernelbase!PathRemoveFileSpecW`, `kernelbase!FindNextFileW`, `kernelbase!FindClose`
@@ -4693,7 +4694,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `812` | **RVA:** `0x541D10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_812`) in `shell32.dll`; delegates to `shell32!SHCoInitialize`, `shell32!_GetAccountProps`, `shell32!IPropertyStore_GetString`, `combase!CoUninitialize`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
+Executes Windows Shell `user get password hint` operation in `shell32.dll` (exported by ordinal `#812`; PDB symbol `SHUserGetPasswordHint`); delegates to `shell32!SHCoInitialize`, `shell32!_GetAccountProps`, `shell32!IPropertyStore_GetString`, `combase!CoUninitialize`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHCoInitialize`, `shell32!_GetAccountProps`, `shell32!IPropertyStore_GetString`, `combase!CoUninitialize`
@@ -4716,17 +4717,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `813` | **RVA:** `0x541DB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_813`) in `shell32.dll`; delegates to `shell32!SHCoInitialize`, `shell32!_GetAccountProps`, `shell32!IPropertyStore_SetString`, `combase!CoUninitialize`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
+Executes Windows Shell `user set password hint` operation in `shell32.dll` (exported by ordinal `#813`; PDB symbol `SHUserSetPasswordHint`); delegates to `shell32!SHCoInitialize`, `shell32!_GetAccountProps`, `shell32!IPropertyStore_SetString`, `combase!CoUninitialize`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHCoInitialize`, `shell32!_GetAccountProps`, `shell32!IPropertyStore_SetString`, `combase!CoUninitialize`
 - **Syscall Reach:** `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_813(std::uint16_t* param, std::uintptr_t param2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_813(std::uint16_t* param, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `RPC_S_STRING_TOO_LONG`, `S_OK`, `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
@@ -4739,31 +4740,31 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `814` | **RVA:** `0x1890E0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Undocumented ordinal-only routine (`Ordinal_814`) in `shell32.dll`; invoked by `shell32!CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition`, `shell32!ExpandWordWheelLeafCondition`, `shell32!SHCreateLeafCondition`.
+Performs `shell32` `sh create leaf condition ex` operation in `shell32.dll` (exported by ordinal `#814`; PDB symbol `SHCreateLeafConditionEx`); invoked by `shell32!CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition`, `shell32!ExpandWordWheelLeafCondition`, `shell32!SHCreateLeafCondition`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
 - **Callers (7 across corpus):** `shell32!CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition`, `shell32!ExpandWordWheelLeafCondition`, `shell32!SHCreateLeafCondition`, `shell32!CDefView::_CreateAttribCondition`, `shell32!_GetWholePropertyCondition`, `shell32!CCommonPlaceFolder::_QueryLinks`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_814(const void* arg1, std::int32_t arg2, const void* arg3, const std::uint16_t* arg4, const std::uint16_t* arg5, void* arg6, void* arg7, void* arg8, void* arg9, const void* arg10, void** arg11)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_814(const void* inputBuffer, std::int32_t value, const void* inputBuffer2, const std::uint16_t* inputWords, const std::uint16_t* inputWords2, void* context, void* context2, void* context3, void* context4, const void* inputBuffer3, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg1 input data. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg3 input data. |
-| 3 | `arg4` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg4. |
-| 4 | `arg5` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg5. |
-| 5 | `arg6` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg6 storage. |
-| 6 | `arg7` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg7 storage. |
-| 7 | `arg8` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg8 storage. |
-| 8 | `arg9` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg9 storage. |
-| 9 | `arg10` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg10 input data. |
-| 10 | `arg11` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg11. |
+| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
+| 3 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 4 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 7 | `context3` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context3 storage. |
+| 8 | `context4` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context4 storage. |
+| 9 | `inputBuffer3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer3 input data. |
+| 10 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg11Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_814(nullptr, 0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &arg11Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_814(nullptr, 0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4771,7 +4772,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `815` | **RVA:** `0x18F790` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_815`) in `shell32.dll`; invoked by `shell32!CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition`, `shell32!ExpandWordWheelAndOrCondition`, `shell32!ExpandWordWheelLeafCondition`.
+Performs `shell32` `sh create and or condition ex` operation in `shell32.dll` (exported by ordinal `#815`; PDB symbol `SHCreateAndOrConditionEx`); invoked by `shell32!CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition`, `shell32!ExpandWordWheelAndOrCondition`, `shell32!ExpandWordWheelLeafCondition`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Callers (5 across corpus):** `shell32!CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition`, `shell32!ExpandWordWheelAndOrCondition`, `shell32!ExpandWordWheelLeafCondition`, `shell32!CSuggestFilterWorker::_RemoveKeysFromCondition`, `shell32!SHCreateAndOrCondition`
@@ -4797,7 +4798,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `816` | **RVA:** `0x53F790` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_816`) in `shell32.dll`; delegates to `combase!CoCreateInstance`, `shell32!SHCreateAndOrConditionEx`; invoked by `shell32!SHCombineMultipleFilterConditions`.
+Creates and or condition within the Windows Shell (exported by ordinal `#816`; PDB symbol `SHCreateAndOrCondition`); delegates to `combase!CoCreateInstance`, `shell32!SHCreateAndOrConditionEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `combase!CoCreateInstance`, `shell32!SHCreateAndOrConditionEx`
@@ -4823,27 +4824,27 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `817` | **RVA:** `0x53FB30` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_817`) in `shell32.dll`; delegates to `combase!CoCreateInstance`, `shell32!SHCreateLeafConditionEx`; invoked by `shell32!CPCSettingsFolder::ParseDisplayName`, `shell32!CScopeDialog::_CreateVirtualFolderRootItem`, `shell32!CPCSettingsFolder::_SetCondition`.
+Performs `shell32` `sh create leaf condition` operation in `shell32.dll` (exported by ordinal `#817`; PDB symbol `SHCreateLeafCondition`); delegates to `combase!CoCreateInstance`, `shell32!SHCreateLeafConditionEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `combase!CoCreateInstance`, `shell32!SHCreateLeafConditionEx`
 - **Callers (4 across corpus):** `shell32!CPCSettingsFolder::ParseDisplayName`, `shell32!CScopeDialog::_CreateVirtualFolderRootItem`, `shell32!CPCSettingsFolder::_SetCondition`, `shell32!CreateFilterConditionFromPropertyValue`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_817(const void* arg1, std::int32_t arg2, const void* arg3, const std::uint16_t* arg4, const void* arg5, void** arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_817(const void* inputBuffer, std::int32_t value, const void* inputBuffer2, const std::uint16_t* inputWords, const void* inputBuffer3, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg1 input data. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg3 input data. |
-| 3 | `arg4` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg4. |
-| 4 | `arg5` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg5 input data. |
-| 5 | `arg6` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg6. |
+| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
+| 3 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 4 | `inputBuffer3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer3 input data. |
+| 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
-void* arg6Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_817(nullptr, 0, nullptr, nullptr, nullptr, &arg6Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_817(nullptr, 0, nullptr, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4851,27 +4852,27 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `818` | **RVA:** `0x53E9B0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_818`) in `shell32.dll`; delegates to `shell32!wil::details::heap_allocator::allocate`, `shell32!CFilterCondition::_Initialize`, `kernelbase!QISearch`, `shell32!CFilterCondition::Release`.
+Performs `CFilterCondition` `s create instance` operation in `shell32.dll` (exported by ordinal `#818`; PDB symbol `CFilterCondition::s_CreateInstance`); delegates to `shell32!wil::details::heap_allocator::allocate`, `shell32!CFilterCondition::_Initialize`, `kernelbase!QISearch`, `shell32!CFilterCondition::Release`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!wil::details::heap_allocator::allocate`, `shell32!CFilterCondition::_Initialize`, `kernelbase!QISearch`, `shell32!CFilterCondition::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_818(const std::uint16_t* arg1, const std::uint16_t* arg2, const void* arg3, std::uint32_t arg4, void* arg5, const void* arg6, void** arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_818(const std::uint16_t* inputWords, const std::uint16_t* inputWords2, const void* inputBuffer, std::uint32_t flags, void* context, const void* inputBuffer2, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg3 input data. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
-| 5 | `arg6` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg6 input data. |
-| 6 | `arg7` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg7. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 5 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
+| 6 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`, `E_POINTER`
 ```cpp
-void* arg7Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_818(nullptr, nullptr, nullptr, 0U, nullptr, nullptr, &arg7Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_818(nullptr, nullptr, nullptr, 0U, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4879,24 +4880,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `819` | **RVA:** `0x53E9C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_819`) in `shell32.dll`; delegates to `shell32!CFilterCondition::s_CreateInstance`, `shell32!IUnknown_LoadFromStream`; invoked by `shell32!CFilterCondition::Load`, `shell32!SHGetFiltersFromIDList`.
+Performs `shell32` `sh load filter from stream` operation in `shell32.dll` (exported by ordinal `#819`; PDB symbol `SHLoadFilterFromStream`); delegates to `shell32!CFilterCondition::s_CreateInstance`, `shell32!IUnknown_LoadFromStream`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Direct Callees:** `shell32!CFilterCondition::s_CreateInstance`, `shell32!IUnknown_LoadFromStream`
 - **Callers (2 across corpus):** `shell32!CFilterCondition::Load`, `shell32!SHGetFiltersFromIDList`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_819(void* arg1, const void* arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_819(void* context, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg2 input data. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_819(nullptr, nullptr, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_819(nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -4952,18 +4953,18 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `823` | **RVA:** `0x240840` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_823`) in `shell32.dll`; delegates to `windows.storage!SHGetFolderTypeDescription`; invoked by `explorerframe!GetBrowserSettingsPropertyBag`, `explorerframe!GetLayoutDefinitionFromItem`, `explorerframe!SQM::GetSQMIDForFolderTypeKind`.
+Retrieves folder type description within the Windows Shell (exported by ordinal `#823`; PDB symbol `SHGetFolderTypeDescription`); delegates to `windows.storage!SHGetFolderTypeDescription`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetFolderTypeDescription`
 - **Callers (13 across corpus):** `explorerframe!GetBrowserSettingsPropertyBag`, `explorerframe!GetLayoutDefinitionFromItem`, `explorerframe!SQM::GetSQMIDForFolderTypeKind`, `explorerframe!GetTopViewSubKey`, `explorerframe!SaveTopView`, `explorerframe!CSuggestPopup::_AddPerFolderSuggestedProperties`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_823(std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_823(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -4976,17 +4977,17 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `824` | **RVA:** `0x240860` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_824`) in `shell32.dll`; delegates to `windows.storage!SHGetFolderTypeFromCanonicalName`; invoked by `explorerframe!GetShellFolderTypeFromItem`, `searchfolder!CStartMenuLibraryResultSetManager::s_AlterSortColumn`.
+Retrieves folder type from canonical name within the Windows Shell (exported by ordinal `#824`; PDB symbol `SHGetFolderTypeFromCanonicalName`); delegates to `windows.storage!SHGetFolderTypeFromCanonicalName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetFolderTypeFromCanonicalName`
 - **Callers (2 across corpus):** `explorerframe!GetShellFolderTypeFromItem`, `searchfolder!CStartMenuLibraryResultSetManager::s_AlterSortColumn`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_824(std::uintptr_t param, std::uintptr_t param2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_824(std::uintptr_t param, std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -4999,7 +5000,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `825` | **RVA:** `0x1C870` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_825`) in `shell32.dll`; delegates to `combase!CoCreateInstance`, `shell32!CEnumerableObjectCollection::CreateInstance`, `shell32!CEnumerableObjectCollection::AddObject`; invoked by `shell32!LibraryQueryFolder::CreateFilterCondition`, `shell32!GetImageFileExtensionFilterCondition`, `shell32!CDefView::_BuildConditionForCollection`.
+Performs `shell32` `sh combine multiple conditions` operation in `shell32.dll` (exported by ordinal `#825`; PDB symbol `SHCombineMultipleConditions`); delegates to `combase!CoCreateInstance`, `shell32!CEnumerableObjectCollection::CreateInstance`, `shell32!CEnumerableObjectCollection::AddObject`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoCreateInstance`, `shell32!CEnumerableObjectCollection::CreateInstance`, `shell32!CEnumerableObjectCollection::AddObject`
@@ -5059,7 +5060,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `828` | **RVA:** `0x271410` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_828`) in `shell32.dll`; delegates to `gdi32!GetTextExtentPointWStub`, `user32!GetSysColor`, `gdi32!SetBkColorStub`, `gdi32!SetTextColor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `shell32!CListViewHost::_ViewSubclassWndProc`, `stobject!Power_Notify`.
+Draws menu item within the Windows Shell namespace (exported by ordinal `#828`; PDB symbol `DrawMenuItem`); delegates to `gdi32!GetTextExtentPointWStub`, `user32!GetSysColor`, `gdi32!SetBkColorStub`, `gdi32!SetTextColor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `gdi32!GetTextExtentPointWStub`, `user32!GetSysColor`, `gdi32!SetBkColorStub`, `gdi32!SetTextColor`, `user32!GetSysColorBrush`, `user32!FillRect`, `shell32!ImageList_GetIconSize`, `shell32!ImageList_Draw`, `windows.storage!Global_WindowsStorage_Untyped_rgshil`, `user32!DrawTextW`
@@ -5085,7 +5086,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_828(0LL, L"", 0, nullptr, 0)
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `829` | **RVA:** `0x271800` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_829`) in `shell32.dll`; delegates to `shell32!MeasureMenuItemText`, `shell32!ImageList_GetIconSize`, `windows.storage!Global_WindowsStorage_Untyped_rgshil`; invoked by `explorerframe!CListViewPopup::_MeasureMenu`, `stobject!Power_Notify`.
+Measures menu item within the Windows Shell namespace (exported by ordinal `#829`; PDB symbol `MeasureMenuItem`); delegates to `shell32!MeasureMenuItemText`, `shell32!ImageList_GetIconSize`, `windows.storage!Global_WindowsStorage_Untyped_rgshil`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!MeasureMenuItemText`, `shell32!ImageList_GetIconSize`, `windows.storage!Global_WindowsStorage_Untyped_rgshil`
@@ -5110,7 +5111,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `830` | **RVA:** `0x2FE8F0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_830`) in `shell32.dll`; invoked by `shell32!ExpandWordWheelNotCondition`, `shell32!CDefView::_CreateAttribCondition`.
+Creates not condition ex within the Windows Shell (exported by ordinal `#830`; PDB symbol `SHCreateNotConditionEx`); invoked by `shell32!ExpandWordWheelNotCondition`, `shell32!CDefView::_CreateAttribCondition`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Callers (2 across corpus):** `shell32!ExpandWordWheelNotCondition`, `shell32!CDefView::_CreateAttribCondition`
@@ -5135,17 +5136,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `831` | **RVA:** `0x240360` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_831`) in `shell32.dll`; delegates to `windows.storage!SHCreateFilterFromFullText`.
+Creates filter from full text within the Windows Shell (exported by ordinal `#831`; PDB symbol `SHCreateFilterFromFullText`); delegates to `windows.storage!SHCreateFilterFromFullText`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateFilterFromFullText`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_831(void* context, const std::uint16_t* param, const std::uint16_t* param2, void* context2, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_831(void* context, const std::uint16_t* param, const std::uint16_t* inputWords, void* context2, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
-| 2 | `param2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param2. |
+| 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 | 3 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 4 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -5177,7 +5178,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `833` | **RVA:** `0x29F910` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_833`) in `shell32.dll`; delegates to `windows.storage!SHKnownFolderFromCSIDL`.
+Executes Windows Shell `known folder from csidl` operation in `shell32.dll` (exported by ordinal `#833`; PDB symbol `SHKnownFolderFromCSIDL`); delegates to `windows.storage!SHKnownFolderFromCSIDL`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHKnownFolderFromCSIDL`
@@ -5295,7 +5296,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `840` | **RVA:** `0x23FEE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_840`) in `shell32.dll`; delegates to `windows.storage!PathGetPathDisplayName`.
+Retrieves path display name within the Win32/Shell path utility (exported by ordinal `#840`; PDB symbol `PathGetPathDisplayName`); delegates to `windows.storage!PathGetPathDisplayName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathGetPathDisplayName`
@@ -5367,7 +5368,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `844` | **RVA:** `0x240460` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_844`) in `shell32.dll`; delegates to `windows.storage!SHCreateNotCondition`.
+Creates not condition within the Windows Shell (exported by ordinal `#844`; PDB symbol `SHCreateNotCondition`); delegates to `windows.storage!SHCreateNotCondition`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateNotCondition`
@@ -5390,7 +5391,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `845` | **RVA:** `0x53F080` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Undocumented ordinal-only routine (`Ordinal_845`) in `shell32.dll`; delegates to `combase!CoCreateInstance`, `shell32!SemanticTypeIsNamedEntity`, `shell32!WritePropVariantForNamedEntity`, `shell32!StringCchCopyW`; invoked by `shell32!_CreateDateTimeConditionRange`.
+Creates condition range within the Windows Shell namespace (exported by ordinal `#845`; PDB symbol `CreateConditionRange`); delegates to `combase!CoCreateInstance`, `shell32!SemanticTypeIsNamedEntity`, `shell32!WritePropVariantForNamedEntity`, `shell32!StringCchCopyW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoCreateInstance`, `shell32!SemanticTypeIsNamedEntity`, `shell32!WritePropVariantForNamedEntity`, `shell32!StringCchCopyW`, `shell32!SHCreateLeafConditionEx`, `shell32!SHCombineMultipleConditionsEx`
@@ -5420,7 +5421,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `847` | **RVA:** `0x1CC20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_847`) in `shell32.dll`; delegates to `shell32!CEnumerableObjectCollection::CreateInstance`, `shell32!CEnumerableObjectCollection::AddObject`; invoked by `shell32!CPCSettingsFolder::_SetCondition`, `shell32!CreateConditionRange`.
+Performs `shell32` `sh combine multiple conditions ex` operation in `shell32.dll` (exported by ordinal `#847`; PDB symbol `SHCombineMultipleConditionsEx`); delegates to `shell32!CEnumerableObjectCollection::CreateInstance`, `shell32!CEnumerableObjectCollection::AddObject`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CEnumerableObjectCollection::CreateInstance`, `shell32!CEnumerableObjectCollection::AddObject`
@@ -5449,7 +5450,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `848` | **RVA:** `0x2409E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_848`) in `shell32.dll`; delegates to `windows.storage!SHGetNoAssocIconIndex`.
+Retrieves no assoc icon index within the Windows Shell (exported by ordinal `#848`; PDB symbol `SHGetNoAssocIconIndex`); delegates to `windows.storage!SHGetNoAssocIconIndex`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetNoAssocIconIndex`
@@ -5466,22 +5467,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `849` | **RVA:** `0x1AA640` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Wrapper in `shell32.dll` around `combase!CoCreateInstance` (creates and default-initializes a single object of the class associated with a specified CLSID).
+Performs `shell32` `sh create condition factory` operation in `shell32.dll` (exported by ordinal `#849`; PDB symbol `SHCreateConditionFactory`); delegates to `combase!CoCreateInstance` (creates and default-initializes a single object of the class associated with a specified CLSID).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `combase!CoCreateInstance`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_849(const void* arg1, void** arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_849(const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg1 input data. |
-| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
-void* arg2Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_849(nullptr, &arg2Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_849(nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -5489,7 +5490,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `850` | **RVA:** `0x23FE80` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_850`) in `shell32.dll`; delegates to `windows.storage!PathComparePaths`; invoked by `comdlg32!PiiSafeShellitemParsingNameProperties::FindLocalDisk`, `comdlg32!FireInsideOutsideSQMDataPoint`, `comdlg32!PiiSafeFolderList::ReturnMatchingKnownFolder`.
+Compares paths within the Win32/Shell path utility (exported by ordinal `#850`; PDB symbol `PathComparePaths`); delegates to `windows.storage!PathComparePaths`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathComparePaths`
@@ -5513,18 +5514,18 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `851` | **RVA:** `0x240B80` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_851`) in `shell32.dll`; delegates to `windows.storage!SHGetTopViewDescription`; invoked by `explorerframe!GetBrowserSettingsPropertyBag`, `explorerframe!SQM::GetSQMIDForTopView`, `explorerframe!GetTopViewSubKey`.
+Retrieves top view description within the Windows Shell (exported by ordinal `#851`; PDB symbol `SHGetTopViewDescription`); delegates to `windows.storage!SHGetTopViewDescription`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetTopViewDescription`
 - **Callers (7 across corpus):** `explorerframe!GetBrowserSettingsPropertyBag`, `explorerframe!SQM::GetSQMIDForTopView`, `explorerframe!GetTopViewSubKey`, `explorerframe!LoadTopView`, `explorerframe!SaveTopView`, `explorerframe!CPerfTrackProvider::_FireTopViewStopEvents`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_851(std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_851(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -5553,7 +5554,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `853` | **RVA:** `0x240A20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_853`) in `shell32.dll`; delegates to `windows.storage!SHGetPathFromIDListAlloc`.
+Retrieves path from id list alloc within the Windows Shell (exported by ordinal `#853`; PDB symbol `SHGetPathFromIDListAlloc`); delegates to `windows.storage!SHGetPathFromIDListAlloc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetPathFromIDListAlloc`
@@ -5640,7 +5641,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `859` | **RVA:** `0x32F290` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `Windows Shell namespace` constant-return stub for `wpc install state` in `shell32.dll` (exported by ordinal `#859`; PDB symbol `WPC_InstallState`) (accepts `1` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (1 across corpus):** `sud!CSudCplHubPage::_InitNavPane`
@@ -5662,7 +5663,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `860` | **RVA:** `0x240780` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_860`) in `shell32.dll`; delegates to `windows.storage!SHGetCorrectOwnerSid`.
+Retrieves correct owner sid within the Windows Shell (exported by ordinal `#860`; PDB symbol `SHGetCorrectOwnerSid`); delegates to `windows.storage!SHGetCorrectOwnerSid`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetCorrectOwnerSid`
@@ -5702,7 +5703,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `862` | **RVA:** `0x240200` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_862`) in `shell32.dll`; delegates to `windows.storage!SHCompareIDsFull`; invoked by `explorerframe!ILRootedCompare`.
+Compares i ds full within the Windows Shell (exported by ordinal `#862`; PDB symbol `SHCompareIDsFull`); delegates to `windows.storage!SHCompareIDsFull`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCompareIDsFull`
@@ -5744,7 +5745,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `864` | **RVA:** `0x2BF420` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_864`) in `shell32.dll`; delegates to `shell32!SHStampIcon`, `shell32!wil::details::in1diag3::Return_Hr`; invoked by `diagcpl!DcpListView::BuildImageList`.
+Executes Windows Shell namespace `stamp icon for elevation` operation in `shell32.dll` (exported by ordinal `#864`; PDB symbol `StampIconForElevation`); delegates to `shell32!SHStampIcon`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!SHStampIcon`, `shell32!wil::details::in1diag3::Return_Hr`
@@ -5768,7 +5769,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `865` | **RVA:** `0x23FD60` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_865`) in `shell32.dll`; delegates to `windows.storage!IsElevationRequired`.
+Tests whether elevation required within the Windows Shell namespace (exported by ordinal `#865`; PDB symbol `IsElevationRequired`); delegates to `windows.storage!IsElevationRequired`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!IsElevationRequired`
@@ -5789,21 +5790,21 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `866` | **RVA:** `0x240640` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_866`) in `shell32.dll`; delegates to `windows.storage!SHExtCoCreateInstance`; invoked by `explorerframe!InitURLSearchHooks`, `explorerframe!_GetInfoBandBS`, `explorerframe!CInternetToolbar::_GetPersistedBand`.
+Executes Windows Shell `ext co create instance` operation in `shell32.dll` (exported by ordinal `#866`; PDB symbol `SHExtCoCreateInstance`); delegates to `windows.storage!SHExtCoCreateInstance`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHExtCoCreateInstance`
 - **Callers (13 across corpus):** `explorerframe!InitURLSearchHooks`, `explorerframe!_GetInfoBandBS`, `explorerframe!CInternetToolbar::_GetPersistedBand`, `explorerframe!CBandSiteMenu::_ToggleComCatBand`, `lockappbroker!SHExtCoCreateFromRegKey`, `packager!CPackage::_ActivateEmbeddedFile`
-- **Signature:** `const char* CBNT_WINAPI Ordinal_866(std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3, std::uintptr_t param4, std::uintptr_t param5, std::uintptr_t param6)`
+- **Signature:** `const char* CBNT_WINAPI Ordinal_866(std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
-| 3 | `param4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param4. |
-| 4 | `param5` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param5. |
-| 5 | `param6` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param6. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 4 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
+| 5 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -5864,7 +5865,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `870` | **RVA:** `0x1D89D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_870`) in `shell32.dll`; delegates to `kernel32!TlsGetValue`, `kernel32!TlsSetValueStub`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `explorerframe!CExplorerFrame::FrameMessagePump`.
+Performs `shell32` `dui shell32 start defer uninitialization` operation in `shell32.dll` (exported by ordinal `#870`; PDB symbol `DUI_Shell32_StartDeferUninitialization`); delegates to `kernel32!TlsGetValue`, `kernel32!TlsSetValueStub`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `AcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5883,7 +5884,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_870(); !res.has_value()) { /
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `871` | **RVA:** `0x249910` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_871`) in `shell32.dll`; delegates to `kernel32!TlsGetValue`, `kernel32!TlsSetValueStub`, `ntdll!RtlAcquireSRWLockExclusive`, `shell32!_DUI_ShellStyleSheet_UninitThreadIfPossible`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `explorerframe!CExplorerFrame::FrameMessagePump`.
+Performs `shell32` `dui shell32 end defer uninitialization` operation in `shell32.dll` (exported by ordinal `#871`; PDB symbol `DUI_Shell32_EndDeferUninitialization`); delegates to `kernel32!TlsGetValue`, `kernel32!TlsSetValueStub`, `ntdll!RtlAcquireSRWLockExclusive`, `shell32!_DUI_ShellStyleSheet_UninitThreadIfPossible`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `AcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `AcquireSRWLockExclusive`, `SRW Lock`
@@ -5918,19 +5919,19 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `873` | **RVA:** `0x240C00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_873`) in `shell32.dll`; delegates to `windows.storage!SHIconIndexFromPIDL`; invoked by `explorerframe!CBreadcrumbBar::ComputeIconIndexForPidl`, `explorerframe!CNscIconTask::_Extract`.
+Executes Windows Shell `icon index from pidl` operation in `shell32.dll` (exported by ordinal `#873`; PDB symbol `SHIconIndexFromPIDL`); delegates to `windows.storage!SHIconIndexFromPIDL`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHIconIndexFromPIDL`
 - **Callers (2 across corpus):** `explorerframe!CBreadcrumbBar::ComputeIconIndexForPidl`, `explorerframe!CNscIconTask::_Extract`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_873(void* context, std::uintptr_t param, std::uintptr_t param2, std::uintptr_t param3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_873(void* context, std::uintptr_t param, std::uintptr_t contextValue, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 2 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 3 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -5943,7 +5944,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `874` | **RVA:** `0x222E40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_874`) in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CEnumAny<...>::CEnumAny<...>`, `shell32!CEnumUITasks::InitTasks`, `kernelbase!QISearch`; invoked by `shell32!CCommandFolder::_AppendRightSideCommands`, `shell32!LegacyEnumSpecialTasksByType`, `shell32!SHELL32_LegacyEnumTasks`.
+Executes Windows Shell namespace `legacy enum tasks` operation in `shell32.dll` (exported by ordinal `#874`; PDB symbol `LegacyEnumTasks`); delegates to `shell32!operator new`, `shell32!CEnumAny<...>::CEnumAny<...>`, `shell32!CEnumUITasks::InitTasks`, `kernelbase!QISearch`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CEnumAny<...>::CEnumAny<...>`, `shell32!CEnumUITasks::InitTasks`, `kernelbase!QISearch`, `shell32!CEnumAny<IEnumUICommand,IUICommand * __ptr64>::Release`
@@ -5969,7 +5970,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `875` | **RVA:** `0x18F430` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_875`) in `shell32.dll`; delegates to `shell32!LegacyEnumTasks`; invoked by `shell32!CFSFolderViewCB::OnGetWebViewTasks`, `shell32!CPublishedItemsFolderViewCB::RealMessage`, `shell32!CCommandFolder::_EnumFolderCommandsForCFD`.
+Executes Windows Shell namespace `legacy enum special tasks by type` operation in `shell32.dll` (exported by ordinal `#875`; PDB symbol `LegacyEnumSpecialTasksByType`); delegates to `shell32!LegacyEnumTasks`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `shell32!LegacyEnumTasks`
@@ -5993,7 +5994,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `876` | **RVA:** `0x22A300` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_876`) in `shell32.dll`; delegates to `shell32!DPA_Create`, `shell32!EnumOpenTasks`, `shell32!CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned`, `shell32!GetCanonicalCommand`; invoked by `shell32!CFSFolderViewCB::OnGetWebViewTasks`, `shell32!CPublishedItemsFolderViewCB::RealMessage`, `shell32!SHELL32_EnumCommonTasks`.
+Enumerates common tasks within the Windows Shell namespace (exported by ordinal `#876`; PDB symbol `EnumCommonTasks`); delegates to `shell32!DPA_Create`, `shell32!EnumOpenTasks`, `shell32!CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned`, `shell32!GetCanonicalCommand`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!DPA_Create`, `shell32!EnumOpenTasks`, `shell32!CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned`, `shell32!GetCanonicalCommand`, `shell32!Create_IEnumUICommandWithArray`, `shell32!DPA_DestroyCallback`
@@ -6017,7 +6018,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `877` | **RVA:** `0x2B2A10` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_877`) in `shell32.dll`; delegates to `shell32!Create_IUICommandEx`, `shell32!Create_IEnumUICommandWithArray`.
+Executes Windows Shell namespace `place tasks under header` operation in `shell32.dll` (exported by ordinal `#877`; PDB symbol `PlaceTasksUnderHeader`); delegates to `shell32!Create_IUICommandEx`, `shell32!Create_IEnumUICommandWithArray`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `shell32!Create_IUICommandEx`, `shell32!Create_IEnumUICommandWithArray`
@@ -6042,7 +6043,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `878` | **RVA:** `0xB62E0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_878`) in `shell32.dll`; delegates to `shell32!==`.
+Retrieves data index from folder type within the Windows Shell namespace (exported by ordinal `#878`; PDB symbol `GetDataIndexFromFolderType`); delegates to `shell32!==`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!==`
@@ -6067,7 +6068,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `880` | **RVA:** `0x23F640` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_880`) in `shell32.dll`; delegates to `windows.storage!CreateAutoListParser`; invoked by `searchfolder!CreateXmlDomDocumentFromStream`.
+Creates auto list parser within the Windows Shell namespace (exported by ordinal `#880`; PDB symbol `CreateAutoListParser`); delegates to `windows.storage!CreateAutoListParser`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateAutoListParser`
@@ -6090,7 +6091,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `881` | **RVA:** `0x17A8E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_881`) in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CSHEnumClassesOfCategories::CSHEnumClassesOfCategories`, `shell32!CSHEnumClassesOfCategories::Initialize`, `shell32!CSHEnumClassesOfCategories::Release`; invoked by `explorerframe!SHEnumClassesImplementingCATID`, `shdocvw!CAttachmentServices::_OpAntiVirus`.
+Enumerates classes of categories within the Windows Shell (exported by ordinal `#881`; PDB symbol `SHEnumClassesOfCategories`); delegates to `shell32!operator new`, `shell32!CSHEnumClassesOfCategories::CSHEnumClassesOfCategories`, `shell32!CSHEnumClassesOfCategories::Initialize`, `shell32!CSHEnumClassesOfCategories::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CSHEnumClassesOfCategories::CSHEnumClassesOfCategories`, `shell32!CSHEnumClassesOfCategories::Initialize`, `shell32!CSHEnumClassesOfCategories::Release`
@@ -6117,7 +6118,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `882` | **RVA:** `0x193130` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_882`) in `shell32.dll`; delegates to `shell32!_WriteClassesOfCategories`, `kernelbase!SetEvent`, `shell32!std::make_shared<CComCatCacheTask>`, `shell32!CComCatCacheTask::Initialize`; reaches syscall(s) `NtSetEvent`; invoked by `explorerframe!CBandSiteMenu::LoadFromComCat`, `shdocvw!CAttachmentServices::_OpAntiVirus`.
+Writes classes of categories within the Windows Shell (exported by ordinal `#882`; PDB symbol `SHWriteClassesOfCategories`); delegates to `shell32!_WriteClassesOfCategories`, `kernelbase!SetEvent`, `shell32!std::make_shared<CComCatCacheTask>`, `shell32!CComCatCacheTask::Initialize`; reaches syscall(s) `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`, `Interlocked Atomic`
@@ -6147,24 +6148,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `883` | **RVA:** `0x53DF40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_883`) in `shell32.dll`; delegates to `shell32!PrepareStringForDisplayUTF8W`, `shell32!SHCleanupUrlForDisplay`.
+Prepares url for display utf8 w within the shell32 (exported by ordinal `#883`; PDB symbol `PrepareURLForDisplayUTF8W`); delegates to `shell32!PrepareStringForDisplayUTF8W`, `shell32!SHCleanupUrlForDisplay`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `shell32!PrepareStringForDisplayUTF8W`, `shell32!SHCleanupUrlForDisplay`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_883(const std::uint16_t* arg1, std::uint16_t* arg2, std::uint32_t* arg3, std::int32_t arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_883(const std::uint16_t* inputWords, std::uint16_t* outputWords, std::uint32_t* outValue, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg2. |
-| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 2 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint32_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_883(nullptr, nullptr, &arg3Val, 0);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_883(nullptr, nullptr, &outValueVal, 0);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -6172,7 +6173,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `884` | **RVA:** `0x291880` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_884`) in `shell32.dll`; delegates to `windows.storage!SHBindToParent`, `shell32!_SetPreferredDropEffect`, `combase!CoCreateInstance`, `shell32!SHDoDragDrop`; invoked by `explorerframe!CAddressList::_OnDragBeginW`, `explorerframe!CBreadcrumbBar::_OnDragOut`, `explorerframe!CShellBrowser::_OnSysMenuClick`.
+Executes Windows Shell `do drag drop with preferred effect` operation in `shell32.dll` (exported by ordinal `#884`; PDB symbol `SHDoDragDropWithPreferredEffect`); delegates to `windows.storage!SHBindToParent`, `shell32!_SetPreferredDropEffect`, `combase!CoCreateInstance`, `shell32!SHDoDragDrop`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!SHBindToParent`, `shell32!_SetPreferredDropEffect`, `combase!CoCreateInstance`, `shell32!SHDoDragDrop`
@@ -6199,7 +6200,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `885` | **RVA:** `0x12D650` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_885`) in `shell32.dll`; delegates to `shell32!LogonOptimizationPermitted`, `shell32!RunInstallUninstallStubsWorker`.
+Runs install uninstall stubs within the Windows Shell namespace (exported by ordinal `#885`; PDB symbol `RunInstallUninstallStubs`); delegates to `shell32!LogonOptimizationPermitted`, `shell32!RunInstallUninstallStubsWorker`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `shell32!McGenEventWrite_EtwEventWriteTransfer`, `shell32!LogonOptimizationPermitted`, `shell32!RunInstallUninstallStubsWorker`
@@ -6219,7 +6220,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_885(nullptr); !res.has_value
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `886` | **RVA:** `0x240C40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_886`) in `shell32.dll`; delegates to `windows.storage!SHLaunchSearch`.
+Launches search within the Windows Shell (exported by ordinal `#886`; PDB symbol `SHLaunchSearch`); delegates to `windows.storage!SHLaunchSearch`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHLaunchSearch`
@@ -6242,7 +6243,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `887` | **RVA:** `0x240660` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_887`) in `shell32.dll`; delegates to `windows.storage!SHExtCoCreateInstanceCheckCategory`.
+Executes Windows Shell `ext co create instance check category` operation in `shell32.dll` (exported by ordinal `#887`; PDB symbol `SHExtCoCreateInstanceCheckCategory`); delegates to `windows.storage!SHExtCoCreateInstanceCheckCategory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHExtCoCreateInstanceCheckCategory`
@@ -6270,7 +6271,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `888` | **RVA:** `0x1D5F70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_888`) in `shell32.dll`; delegates to `shell32!_GetProcFromComCtl32`, `user32!SendMessageW`, `shell32!RemoveWindowSubclass`, `shell32!CInputLimiter::`scalar deleting destructor'`; reaches syscall(s) `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `explorerframe!CInplaceRename::~CInplaceRename`, `explorerframe!CInplaceRename::_EndEdit`.
+Executes Windows Shell `limit input end subclass` operation in `shell32.dll` (exported by ordinal `#888`; PDB symbol `SHLimitInputEndSubclass`); delegates to `shell32!_GetProcFromComCtl32`, `user32!SendMessageW`, `shell32!RemoveWindowSubclass`, `shell32!CInputLimiter::`scalar deleting destructor'`; reaches syscall(s) `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!_GetProcFromComCtl32`, `user32!SendMessageW`, `shell32!RemoveWindowSubclass`, `shell32!CInputLimiter::`scalar deleting destructor'`
@@ -6325,7 +6326,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `891` | **RVA:** `0x2C82F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_891`) in `shell32.dll`; delegates to `windows.storage!SHGetIDListFromObject`, `shell32!EnumShellBrowsers`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`; invoked by `shell32!CommitLibraryChanges`.
+Refreshes browser layout within the Windows Shell namespace (exported by ordinal `#891`; PDB symbol `RefreshBrowserLayout`); delegates to `windows.storage!SHGetIDListFromObject`, `shell32!EnumShellBrowsers`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `windows.storage!SHGetIDListFromObject`, `shell32!EnumShellBrowsers`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`
@@ -6363,7 +6364,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `893` | **RVA:** `0x141140` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_893`) in `shell32.dll`; delegates to `shell32!SHGetPropertyStoreForWindow`, `shell32!CWindowPropStore::SetValue`, `combase!PropVariantClear`, `shell32!IsEqualGUID`; invoked by `bwcontexthandler!_BWPropsDlgProc`, `devicecenter!_CleanupPageData`, `devicecenter!_GeneralPropsDlgProc`.
+Executes Security Reference Monitor `t window relaunch properties` operation in `shell32.dll` (exported by ordinal `#893`; PDB symbol `SetWindowRelaunchProperties`); delegates to `shell32!SHGetPropertyStoreForWindow`, `shell32!CWindowPropStore::SetValue`, `combase!PropVariantClear`, `shell32!IsEqualGUID`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHGetPropertyStoreForWindow`, `shell32!CWindowPropStore::SetValue`, `combase!PropVariantClear`, `shell32!IsEqualGUID`, `shell32!InitPropVariantFromString`
@@ -6390,12 +6391,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `894` | **RVA:** `0x25DF40` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_894`) in `shell32.dll`; delegates to `windows.storage!STORAGE_MakeDestinationItem`; invoked by `taskbar!CTaskBand::CanPinDestinationToTarget`, `twinui.pcshell!CPinnedList::_GetPinnableInfoImpl`.
+Constructs destination item within the Windows Shell namespace (exported by ordinal `#894`; PDB symbol `MakeDestinationItem`); delegates to `windows.storage!STORAGE_MakeDestinationItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_MakeDestinationItem`
 - **Callers (2 across corpus):** `taskbar!CTaskBand::CanPinDestinationToTarget`, `twinui.pcshell!CPinnedList::_GetPinnableInfoImpl`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_894(void* context, void* context2, const std::uint16_t* param, std::int32_t value, const std::uint16_t* param2, std::uint32_t flags, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_894(void* context, void* context2, const std::uint16_t* param, std::int32_t value, const std::uint16_t* inputWords, std::uint32_t flags, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6403,7 +6404,7 @@ Undocumented ordinal-only routine (`Ordinal_894`) in `shell32.dll`; delegates to
 | 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 2 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
 | 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 4 | `param2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param2. |
+| 4 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 | 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 6 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
@@ -6419,7 +6420,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `895` | **RVA:** `0xD7940` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_895`) in `shell32.dll`; delegates to `shell32!GetAppPathFromShortcut`; invoked by `searchfolder!CStartMenuChapteredRowset::_GetLinkTarget`, `taskbar!CTaskBand::_GetTargetInfo`, `taskflowdataengine!Windows::Internal::Shell::TaskFlow::DataEngine::Shel`.
+Retrieves app path from link within the Windows Shell namespace (exported by ordinal `#895`; PDB symbol `GetAppPathFromLink`); delegates to `shell32!GetAppPathFromShortcut`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `shell32!GetAppPathFromShortcut`
@@ -6444,7 +6445,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `896` | **RVA:** `0x25DE40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_896`) in `shell32.dll`; delegates to `windows.storage!STORAGE_ClearDestinationsForAllApps`.
+Clears destinations for all apps within the Windows Shell namespace (exported by ordinal `#896`; PDB symbol `ClearDestinationsForAllApps`); delegates to `windows.storage!STORAGE_ClearDestinationsForAllApps`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_ClearDestinationsForAllApps`
@@ -6465,7 +6466,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `897` | **RVA:** `0x31B4D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_897`) in `shell32.dll`; delegates to `shell32!GetViewAndTopViewKey`, `windows.storage!SHGetTopViewDescription`, `shell32!ViewEqualsViewSettings`, `shell32!IUnknown_QueryObject`; invoked by `explorerframe!SaveTopView`, `shell32!SaveTopView`.
+Saves top view settings within the Windows Shell namespace (exported by ordinal `#897`; PDB symbol `SaveTopViewSettings`); delegates to `shell32!GetViewAndTopViewKey`, `windows.storage!SHGetTopViewDescription`, `shell32!ViewEqualsViewSettings`, `shell32!IUnknown_QueryObject`.
 
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 0 loop(s) across ~96 decompiled lines.
 - **Direct Callees:** `shell32!GetViewAndTopViewKey`, `windows.storage!SHGetTopViewDescription`, `shell32!ViewEqualsViewSettings`, `shell32!IUnknown_QueryObject`, `shell32!ChangesMatchPrimaryKey`, `shell32!SaveChanges_ViewModeAndIconSize`, `shell32!SaveChanges_VisibleColumns`, `shell32!ViewHasTransientGrouping`, `shell32!ViewEqualsViewSettings_Grouping`, `shell32!SaveChanges_Stacking`
@@ -6489,21 +6490,21 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `898` | **RVA:** `0x240440` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_898`) in `shell32.dll`; delegates to `windows.storage!SHCreateLinksEx`; invoked by `searchfolder!CDBFolderBgMenuCB::_CreateFavorite`.
+Creates links ex within the Windows Shell (exported by ordinal `#898`; PDB symbol `SHCreateLinksEx`); delegates to `windows.storage!SHCreateLinksEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateLinksEx`
 - **Callers (1 across corpus):** `searchfolder!CDBFolderBgMenuCB::_CreateFavorite`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_898(std::uintptr_t param, std::uintptr_t param2, wchar_t* buffer, std::uintptr_t param3, std::int32_t value, std::uintptr_t param4, std::int32_t value2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Ordinal_898(std::uintptr_t param, std::uintptr_t contextValue, wchar_t* buffer, std::uintptr_t contextValue2, std::int32_t value, std::uintptr_t contextValue3, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
-| 3 | `param3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param3. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 | 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
-| 5 | `param4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param4. |
+| 5 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
 | 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uintptr_t`.
@@ -6518,7 +6519,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `899` | **RVA:** `0x240FC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_899`) in `shell32.dll`; delegates to `windows.storage!SetExplorerServerMode`.
+Executes Security Reference Monitor `t explorer server mode` operation in `shell32.dll` (exported by ordinal `#899`; PDB symbol `SetExplorerServerMode`); delegates to `windows.storage!SetExplorerServerMode`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SetExplorerServerMode`
@@ -6539,25 +6540,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `900` | **RVA:** `0x198A50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_900`) in `shell32.dll`; invoked by `explorerframe!CShellBrowser::OnNavigationResult`, `explorerframe!CPersistExplorerFrame::_GetFrameStatePropertyBag`, `shell32!SHELL32_GetAppIDRoot`.
+Retrieves app id root within the Windows Shell namespace (exported by ordinal `#900`; PDB symbol `GetAppIDRoot`); invoked by `explorerframe!CShellBrowser::OnNavigationResult`, `explorerframe!CPersistExplorerFrame::_GetFrameStatePropertyBag`, `shell32!SHELL32_GetAppIDRoot`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 1 loop(s) across ~58 decompiled lines.
 - **Callers (3 across corpus):** `explorerframe!CShellBrowser::OnNavigationResult`, `explorerframe!CPersistExplorerFrame::_GetFrameStatePropertyBag`, `shell32!SHELL32_GetAppIDRoot`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_900(std::uint64_t* param, std::uintptr_t param2, std::uint64_t* param3, std::uintptr_t param4)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_900(std::uint64_t* param, std::uintptr_t contextValue, std::uint64_t* outQword, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param storage. |
-| 1 | `param2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param2. |
-| 2 | `param3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param3 storage. |
-| 3 | `param4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying param4. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
 std::uint64_t paramVal{};
-std::uint64_t param3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_900(&paramVal, 0ULL, &param3Val, 0ULL);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_900(&paramVal, 0ULL, &outQwordVal, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -6565,18 +6566,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `901` | **RVA:** `0x104A00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_901`) in `shell32.dll`; delegates to `user32!GetShellWindow`, `user32!SendMessageW`, `user32!PostMessageW`, `shell32!ResultFromKnownLastError`; reaches syscall(s) `NtUserGetThreadState`, `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`; invoked by `settingshandlers_nt!SystemSettings::Personalization::ColorSingleton::set`, `shell32!CSlideshowWorker::~CSlideshowWorker`, `shell32!CSlideshowWorker::StartupWorkItem`.
+Updates wallpaper transition within the shell32 (exported by ordinal `#901`; PDB symbol `UpdateWallpaperTransition`); delegates to `user32!GetShellWindow`, `user32!SendMessageW`, `user32!PostMessageW`, `shell32!ResultFromKnownLastError`; reaches syscall(s) `NtUserGetThreadState`, `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!GetShellWindow`, `user32!SendMessageW`, `user32!PostMessageW`, `shell32!ResultFromKnownLastError`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (17 across corpus):** `settingshandlers_nt!SystemSettings::Personalization::ColorSingleton::set`, `shell32!CSlideshowWorker::~CSlideshowWorker`, `shell32!CSlideshowWorker::StartupWorkItem`, `shell32!CSlideshowWorker::TickWorkItem`, `shell32!CSlideshowWorker::_IsCurrentWallpaperInFileSource`, `shell32!CActiveDesktop::_SaveSettings`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_901(std::uint32_t arg1, std::int32_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_901(std::uint32_t flags, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`, `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_QUOTA`, `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -6605,7 +6606,7 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `903` | **RVA:** `0x1E2010` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Undocumented ordinal-only routine (`Ordinal_903`) in `shell32.dll`; delegates to `windows.storage!STORAGE_AddItemToRecentDocs`; invoked by `comdlg32!CFileOpenSave::_PostProcess`.
+Adds item to recent docs within the Windows Shell namespace (exported by ordinal `#903`; PDB symbol `AddItemToRecentDocs`); delegates to `windows.storage!STORAGE_AddItemToRecentDocs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_AddItemToRecentDocs`
@@ -6635,7 +6636,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `904` | **RVA:** `0x29FA10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_904`) in `shell32.dll`; delegates to `windows.storage!SetThreadFlags`.
+Executes Security Reference Monitor `t thread flags` operation in `shell32.dll` (exported by ordinal `#904`; PDB symbol `SetThreadFlags`); delegates to `windows.storage!SetThreadFlags`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SetThreadFlags`
@@ -6657,7 +6658,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `905` | **RVA:** `0x29F870` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_905`) in `shell32.dll`; delegates to `windows.storage!GetThreadFlags`.
+Retrieves thread flags within the Windows Shell namespace (exported by ordinal `#905`; PDB symbol `GetThreadFlags`); delegates to `windows.storage!GetThreadFlags`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!GetThreadFlags`
@@ -6680,7 +6681,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `906` | **RVA:** `0x23FA40` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_906`) in `shell32.dll`; delegates to `windows.storage!FreeThreadIconCache`.
+Releases thread icon cache within the Windows Shell namespace (exported by ordinal `#906`; PDB symbol `FreeThreadIconCache`); delegates to `windows.storage!FreeThreadIconCache`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!FreeThreadIconCache`
@@ -6697,7 +6698,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `907` | **RVA:** `0xC8890` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_907`) in `shell32.dll`; delegates to `shell32!IconCacheReady`, `shell32!CIconCache::GetIconResourceInfoGivenILIndex`; invoked by `windows.ui.fileexplorer!winrt::WindowsUdk::UI::Shell::implementation::FileEx`.
+Retrieves icon resource info given il index within the Windows Shell namespace (exported by ordinal `#907`; PDB symbol `GetIconResourceInfoGivenILIndex`); delegates to `shell32!IconCacheReady`, `shell32!CIconCache::GetIconResourceInfoGivenILIndex`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `shell32!IconCacheReady`, `shell32!CIconCache::GetIconResourceInfoGivenILIndex`
@@ -6740,17 +6741,17 @@ const bool retired = (desc != nullptr) && CbNt::Layers::IsRetiredForwarder(*desc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `910` | **RVA:** `0x23F660` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_910`) in `shell32.dll`; delegates to `windows.storage!CreateDateGroupDescription`.
+Creates date group description within the Windows Shell namespace (exported by ordinal `#910`; PDB symbol `CreateDateGroupDescription`); delegates to `windows.storage!CreateDateGroupDescription`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateDateGroupDescription`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_910(const void* propertyKey, std::uint32_t flags, const void* reserved, const GUID* iid, void** outGroupDesc)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_910(std::uint32_t flags, const FILETIME* startFileTime, const FILETIME* endFileTime, const GUID* iid, void** outGroupDesc)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `propertyKey` | `const void*` | `in, opt` | `8/4B` | Read-only pointer (`const void*`) supplying property key input data. |
-| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
-| 2 | `reserved` | `const void*` | `in, opt` | `8/4B` | Reserved ABI parameter (`const void*`); ignored by the retired stub. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `startFileTime` | `const FILETIME*` | `in` | `8/4B` | Read-only pointer (`const FILETIME*`) supplying start file time input data. |
+| 2 | `endFileTime` | `const FILETIME*` | `in` | `8/4B` | Read-only pointer (`const FILETIME*`) supplying end file time input data. |
 | 3 | `iid` | `const GUID*` | `in` | `8/4B` | Read-only pointer (`const GUID*`) supplying iid input data. |
 | 4 | `outGroupDesc` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out group desc. |
 
@@ -6758,7 +6759,7 @@ Undocumented ordinal-only routine (`Ordinal_910`) in `shell32.dll`; delegates to
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 void* outGroupDescOut = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_910(nullptr, 0U, nullptr, nullptr, &outGroupDescOut);
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_910(0U, nullptr, nullptr, nullptr, &outGroupDescOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -6766,17 +6767,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `911` | **RVA:** `0x23F500` | **CC:** `stdcall`
 
-Undocumented ordinal-only routine (`Ordinal_911`) in `shell32.dll`; delegates to `windows.storage!UpdateAutoListInitFromTopViewDesc`.
+Updates auto list init from top view desc within the shell32 (exported by ordinal `#911`; PDB symbol `UpdateAutoListInitFromTopViewDesc`); delegates to `windows.storage!UpdateAutoListInitFromTopViewDesc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!UpdateAutoListInitFromTopViewDesc`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_911(void* arg1, void* arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_911(void* objectContext, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -6789,12 +6790,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `912` | **RVA:** `0x28AAE0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_912`) in `shell32.dll`; delegates to `shell32!operator new`, `ucrtbase!memset`, `shell32!CTryHarderItem::CTryHarderItem`, `shell32!CTryHarderItemInternet::Init`; invoked by `explorerframe!CSearchSendToInternetCommand::_Initialize`, `shell32!CDefView::_AddTryHarderInternetSearch`, `shell32!CTryHarderFactory::_AddTryHarderPinnedOpenSearch`.
+Creates try harder item internet within the Windows Shell namespace (exported by ordinal `#912`; PDB symbol `CreateTryHarderItemInternet`); delegates to `shell32!operator new`, `ucrtbase!memset`, `shell32!CTryHarderItem::CTryHarderItem`, `shell32!CTryHarderItemInternet::Init`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `ucrtbase!memset`, `shell32!CTryHarderItem::CTryHarderItem`, `shell32!CTryHarderItemInternet::Init`
 - **Callers (3 across corpus):** `explorerframe!CSearchSendToInternetCommand::_Initialize`, `shell32!CDefView::_AddTryHarderInternetSearch`, `shell32!CTryHarderFactory::_AddTryHarderPinnedOpenSearch`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_912(std::uint32_t flags, const std::uint16_t* param, wchar_t* buffer, void* context, std::uint64_t* param2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_912(std::uint32_t flags, const std::uint16_t* param, wchar_t* buffer, void* context, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -6802,14 +6803,14 @@ Undocumented ordinal-only routine (`Ordinal_912`) in `shell32.dll`; delegates to
 | 1 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
 | 2 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
 | 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
-| 4 | `param2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param2 storage. |
+| 4 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
 wchar_t bufferBuf[64]{};
-std::uint64_t param2Val{};
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_912(0U, nullptr, bufferBuf, nullptr, &param2Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_912(0U, nullptr, bufferBuf, nullptr, &outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -6817,7 +6818,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `913` | **RVA:** `0x23F6E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_913`) in `shell32.dll`; delegates to `windows.storage!CreateUniqueName`.
+Creates unique name within the Windows Shell namespace (exported by ordinal `#913`; PDB symbol `CreateUniqueName`); delegates to `windows.storage!CreateUniqueName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateUniqueName`
@@ -6843,22 +6844,22 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `914` | **RVA:** `0x23F3E0` | **CC:** `stdcall`
 
-Undocumented ordinal-only routine (`Ordinal_914`) in `shell32.dll`; delegates to `windows.storage!CreateSortColumnArrayFromListDesc`.
+Creates sort column array from list desc within the shell32 (exported by ordinal `#914`; PDB symbol `CreateSortColumnArrayFromListDesc`); delegates to `windows.storage!CreateSortColumnArrayFromListDesc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateSortColumnArrayFromListDesc`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_914(void* arg1, void** arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_914(void* context, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg2Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeOrdinal_914(nullptr, &arg2Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeOrdinal_914(nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -6866,7 +6867,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `915` | **RVA:** `0xBD5D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_915`) in `shell32.dll`; delegates to `shell32!IsLowMICProcess`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`; invoked by `shell32!CDesktopBrowser::RegisterWindow`, `shell32!SHELL32_SHCreateLocalServer`, `shell32!SHGetThreadUndoManager`.
+Creates local server within the Windows Shell (exported by ordinal `#915`; PDB symbol `SHCreateLocalServer`); delegates to `shell32!IsLowMICProcess`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `shell32!IsLowMICProcess`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`
@@ -6891,7 +6892,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `916` | **RVA:** `0x1AB0A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_916`) in `shell32.dll`; delegates to `kernelbase!LoadLibraryExW`, `kernelbase!GetProcAddress`, `shell32!wil::details::in1diag3::Return_GetLastError`, `shell32!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`; invoked by `developeroptionssettingshandlers!SystemSettings::DeveloperOptions::IsAdminUser`, `edptask!BitLockerToast::ShouldShowToast`, `efsext!BitLockerNotificationActivator::Invoke`.
+Retrieves settings environment instance within the Windows Shell namespace (exported by ordinal `#916`; PDB symbol `GetSettingsEnvironmentInstance`); delegates to `kernelbase!LoadLibraryExW`, `kernelbase!GetProcAddress`, `shell32!wil::details::in1diag3::Return_GetLastError`, `shell32!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LoadLibraryExW`, `kernelbase!GetProcAddress`, `shell32!wil::details::in1diag3::Return_GetLastError`, `shell32!wil::details::in1diag3::Return_Hr`, `kernelbase!FreeLibrary`, `shell32!wil::details::unique_storage<wil::details::resource_poli`
@@ -6915,7 +6916,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `922` | **RVA:** `0x240DA0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_922`) in `shell32.dll`; delegates to `windows.storage!SHQueryShellFolderValue`.
+Queries shell folder value within the Windows Shell (exported by ordinal `#922`; PDB symbol `SHQueryShellFolderValue`); delegates to `windows.storage!SHQueryShellFolderValue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHQueryShellFolderValue`
@@ -6937,7 +6938,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `923` | **RVA:** `0x1D7110` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_923`) in `shell32.dll`; delegates to `windows.storage!STORAGE_GetShellItemFromStorageItem`; invoked by `developeroptionssettingshandlers!SystemSettings::DeveloperOptions::InvokePickerCommon`, `settingshandlers_nt!SystemSettings::Personalization::InvokePickerCommon`, `settingshandlers_nt!SystemSettings::DataModel::CAccountImageSingleton::_`.
+Retrieves shell item from storage item within the Windows Shell namespace (exported by ordinal `#923`; PDB symbol `GetShellItemFromStorageItem`); delegates to `windows.storage!STORAGE_GetShellItemFromStorageItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_GetShellItemFromStorageItem`
@@ -6961,7 +6962,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `924` | **RVA:** `0x25DE00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_924`) in `shell32.dll`; delegates to `windows.storage!STORAGE_CStorageItem_GetValidatedStorageItem`; invoked by `settingshandlers_nt!SystemSettings::DataModel::CAccountImageSingleton::_`, `twinui!CStorageLibraryUI::RequestRemoveFolderAsync`, `twinui!CFileOpenPickerUIBase::_GetValidatedItem`.
+Executes Windows Shell namespace `c storage item get validated storage item` operation in `shell32.dll` (exported by ordinal `#924`; PDB symbol `CStorageItem_GetValidatedStorageItem`); delegates to `windows.storage!STORAGE_CStorageItem_GetValidatedStorageItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_CStorageItem_GetValidatedStorageItem`
@@ -6985,7 +6986,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `927` | **RVA:** `0x2402A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_927`) in `shell32.dll`; delegates to `windows.storage!SHCreateDelegatingTransfer`.
+Creates delegating transfer within the Windows Shell (exported by ordinal `#927`; PDB symbol `SHCreateDelegatingTransfer`); delegates to `windows.storage!SHCreateDelegatingTransfer`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateDelegatingTransfer`
@@ -7011,7 +7012,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `928` | **RVA:** `0x2405A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_928`) in `shell32.dll`; delegates to `windows.storage!SHCreateTransferFallback`.
+Creates transfer fallback within the Windows Shell (exported by ordinal `#928`; PDB symbol `SHCreateTransferFallback`); delegates to `windows.storage!SHCreateTransferFallback`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateTransferFallback`
@@ -7035,7 +7036,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `930` | **RVA:** `0x23FEC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_930`) in `shell32.dll`; delegates to `windows.storage!PathFileExistsForUniqueName`.
+Executes Win32/Shell path utility `file exists for unique name` operation in `shell32.dll` (exported by ordinal `#930`; PDB symbol `PathFileExistsForUniqueName`); delegates to `windows.storage!PathFileExistsForUniqueName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathFileExistsForUniqueName`
@@ -7056,7 +7057,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `932` | **RVA:** `0x25E040` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_932`) in `shell32.dll`; delegates to `windows.storage!STORAGE_SHValidateMSUri`.
+Validates ms uri within the Windows Shell (exported by ordinal `#932`; PDB symbol `SHValidateMSUri`); delegates to `windows.storage!STORAGE_SHValidateMSUri`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHValidateMSUri`
@@ -7077,16 +7078,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `933` | **RVA:** `0x25DFE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_933`) in `shell32.dll`; delegates to `windows.storage!STORAGE_SHGetPathFromMsUri`.
+Retrieves path from ms uri within the Windows Shell (exported by ordinal `#933`; PDB symbol `SHGetPathFromMsUri`); delegates to `windows.storage!STORAGE_SHGetPathFromMsUri`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHGetPathFromMsUri`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_933(const std::uint16_t* param, const std::uint16_t* param2, void** outPointer)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_933(const std::uint16_t* param, const std::uint16_t* inputWords, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param. |
-| 1 | `param2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying param2. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 | 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -7101,7 +7102,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `938` | **RVA:** `0x2CF100` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_938`) in `shell32.dll`; delegates to `windows.storage!SCNSystemInitialize`.
+Executes Windows Shell namespace `scn system initialize` operation in `shell32.dll` (exported by ordinal `#938`; PDB symbol `SCNSystemInitialize`); delegates to `windows.storage!SCNSystemInitialize`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SCNSystemInitialize`
@@ -7118,7 +7119,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `939` | **RVA:** `0x19D8E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_939`) in `shell32.dll`; delegates to `shell32!CreatePerfectIconList`; invoked by `explorerframe!CNscTree::OnQIUpdateCloudStateIcon`, `explorerframe!CBreadcrumbBar::RefreshImagelist`, `explorerframe!NscCloudStateIconManager::SetCloudStateIcon`.
+Creates icon image list within the Windows Shell (exported by ordinal `#939`; PDB symbol `SHCreateIconImageList`); delegates to `shell32!CreatePerfectIconList`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!CreatePerfectIconList`
@@ -7143,7 +7144,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `940` | **RVA:** `0x25DF60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_940`) in `shell32.dll`; delegates to `windows.storage!STORAGE_SHAddToRecentDocsEx`; invoked by `twinui!ScreenShooter::_SaveToFile`.
+Adds to recent docs ex within the Windows Shell (exported by ordinal `#940`; PDB symbol `SHAddToRecentDocsEx`); delegates to `windows.storage!STORAGE_SHAddToRecentDocsEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHAddToRecentDocsEx`
@@ -7166,7 +7167,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_940(nullptr, nullptr, 0); !r
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `943` | **RVA:** `0xA7F30` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_943`) in `shell32.dll`; delegates to `shell32!CDesktopWatermark::s_WantWatermark`.
+Executes Windows Shell namespace `does desktop have watermark text` operation in `shell32.dll` (exported by ordinal `#943`; PDB symbol `DoesDesktopHaveWatermarkText`); delegates to `shell32!CDesktopWatermark::s_WantWatermark`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!CDesktopWatermark::s_WantWatermark`
@@ -7183,7 +7184,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `944` | **RVA:** `0x318060` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_944`) in `shell32.dll`; delegates to `combase!CoCreateInstance`, `shell32!InitVariantFromIDList`, `shell32!operator new`, `shell32!CWaitForWindow::CWaitForWindow`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `shdocvw!SHGetIDispatchForFolder`, `shell32!CExecuteOpenSearchDescription::Execute`, `shell32!SHOpenOrGetFolderView`.
+Opens a handle or reference to or get web browser app within the Windows Shell (exported by ordinal `#944`; PDB symbol `SHOpenOrGetWebBrowserApp`); delegates to `combase!CoCreateInstance`, `shell32!InitVariantFromIDList`, `shell32!operator new`, `shell32!CWaitForWindow::CWaitForWindow`; reaches syscall(s) `NtCreateEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoCreateInstance`, `shell32!InitVariantFromIDList`, `shell32!operator new`, `shell32!CWaitForWindow::CWaitForWindow`, `kernelbase!CreateEventW`, `shlwapi!ConnectToConnectionPoint`, `shell32!ResultFromKnownLastError`, `ucrtbase!memset`, `windows.storage!ShellExecuteExW`, `shell32!CWaitForWindow::WaitForWindowToOpen`
@@ -7209,7 +7210,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `945` | **RVA:** `0x2CE8D0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Undocumented ordinal-only routine (`Ordinal_945`) in `shell32.dll`; delegates to `shell32!Windows::Internal::NativeString<Windows::Internal::CoTas`, `shell32!wil::details::in1diag3::Return_Hr`, `shell32!IsEduModeEnabled`, `shell32!IsRestrictedItemInSearch`; invoked by `explorerframe!CShellBrowser::_NavigateToPidl`, `shell32!CExplorerBrowser::_BrowseToView`.
+Reports navigation restriction within the Windows Shell namespace (exported by ordinal `#945`; PDB symbol `ReportNavigationRestriction`); delegates to `shell32!Windows::Internal::NativeString<Windows::Internal::CoTas`, `shell32!wil::details::in1diag3::Return_Hr`, `shell32!IsEduModeEnabled`, `shell32!IsRestrictedItemInSearch`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!Windows::Internal::NativeString<Windows::Internal::CoTas`, `shell32!wil::details::in1diag3::Return_Hr`, `shell32!IsEduModeEnabled`, `shell32!IsRestrictedItemInSearch`, `shell32!wil::com_ptr_t<...>::~com_ptr_t<...>`, `shell32!TestHook_SimpleShellMessageBox`
@@ -7232,7 +7233,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `946` | **RVA:** `0x240920` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_946`) in `shell32.dll`; delegates to `windows.storage!SHGetLocalizedNameAlloc`.
+Retrieves localized name alloc within the Windows Shell (exported by ordinal `#946`; PDB symbol `SHGetLocalizedNameAlloc`); delegates to `windows.storage!SHGetLocalizedNameAlloc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetLocalizedNameAlloc`
@@ -7257,7 +7258,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `947` | **RVA:** `0x2727E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_947`) in `shell32.dll`; delegates to `shell32!NamespaceRestrictionOptionEnabled`; invoked by `explorerframe!ShouldShowThisPCAndNetworkOptionBeVisible`.
+Shows this pc option enabled within the Windows Shell namespace (exported by ordinal `#947`; PDB symbol `ShowThisPCOptionEnabled`); delegates to `shell32!NamespaceRestrictionOptionEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!NamespaceRestrictionOptionEnabled`
@@ -7275,7 +7276,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `948` | **RVA:** `0x2727C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_948`) in `shell32.dll`; delegates to `shell32!NamespaceRestrictionOptionEnabled`; invoked by `explorerframe!ShouldShowThisPCAndNetworkOptionBeVisible`.
+Shows network option enabled within the Windows Shell namespace (exported by ordinal `#948`; PDB symbol `ShowNetworkOptionEnabled`); delegates to `shell32!NamespaceRestrictionOptionEnabled`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!NamespaceRestrictionOptionEnabled`
@@ -7293,7 +7294,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `949` | **RVA:** `0x272790` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_949`) in `shell32.dll`; delegates to `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`.
+Determines whether nav pane context menu show this pc option within the Windows Shell namespace (exported by ordinal `#949`; PDB symbol `ShouldNavPaneContextMenuShowThisPCOption`); delegates to `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`
@@ -7310,7 +7311,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `950` | **RVA:** `0x272740` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_950`) in `shell32.dll`; delegates to `shell32!SetNavPaneContextMenuOption`.
+Executes Security Reference Monitor `t nav pane context menu show this pc option` operation in `shell32.dll` (exported by ordinal `#950`; PDB symbol `SetNavPaneContextMenuShowThisPCOption`); delegates to `shell32!SetNavPaneContextMenuOption`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!SetNavPaneContextMenuOption`
@@ -7331,7 +7332,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `951` | **RVA:** `0x272760` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_951`) in `shell32.dll`; delegates to `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`.
+Determines whether nav pane context menu show network option within the Windows Shell namespace (exported by ordinal `#951`; PDB symbol `ShouldNavPaneContextMenuShowNetworkOption`); delegates to `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`
@@ -7348,7 +7349,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `952` | **RVA:** `0x272720` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Undocumented ordinal-only routine (`Ordinal_952`) in `shell32.dll`; delegates to `shell32!SetNavPaneContextMenuOption`.
+Executes Security Reference Monitor `t nav pane context menu show network option` operation in `shell32.dll` (exported by ordinal `#952`; PDB symbol `SetNavPaneContextMenuShowNetworkOption`); delegates to `shell32!SetNavPaneContextMenuOption`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!SetNavPaneContextMenuOption`
@@ -7369,7 +7370,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `953` | **RVA:** `0x2724C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_953`) in `shell32.dll`; delegates to `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`, `shell32!NamespaceRestrictionOptionEnabled`; invoked by `shell32!FolderOptionsDlgProc`.
+Checks whether launch to this pc option within the Windows Shell namespace (exported by ordinal `#953`; PDB symbol `CanLaunchToThisPCOption`); delegates to `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`, `shell32!NamespaceRestrictionOptionEnabled`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `shell32!ShouldNavPaneContextMenuShowOptionAsChecked`, `shell32!NamespaceRestrictionOptionEnabled`
@@ -7387,7 +7388,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `970` | **RVA:** `0x240080` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_970`) in `shell32.dll`; delegates to `windows.storage!PathSeperateArgs`.
+Executes Win32/Shell path utility `seperate args` operation in `shell32.dll` (exported by ordinal `#970`; PDB symbol `PathSeperateArgs`); delegates to `windows.storage!PathSeperateArgs`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathSeperateArgs`
@@ -7414,7 +7415,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `971` | **RVA:** `0x23F5E0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_971`) in `shell32.dll`; delegates to `windows.storage!BuildUniqueLinkName`.
+Constructs unique link name within the Windows Shell namespace (exported by ordinal `#971`; PDB symbol `BuildUniqueLinkName`); delegates to `windows.storage!BuildUniqueLinkName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!BuildUniqueLinkName`
@@ -7440,7 +7441,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `972` | **RVA:** `0x23F6C0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_972`) in `shell32.dll`; delegates to `windows.storage!CreateLinkFromItem`.
+Creates link from item within the Windows Shell namespace (exported by ordinal `#972`; PDB symbol `CreateLinkFromItem`); delegates to `windows.storage!CreateLinkFromItem`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateLinkFromItem`
@@ -7467,7 +7468,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2000` | **RVA:** `0x2CEB60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Undocumented ordinal-only routine (`Ordinal_2000`) in `shell32.dll`; delegates to `ucrtbase!memset`, `kernelbase!LoadLibraryW`, `kernelbase!GetProcAddress`, `shell32!TaskDialogIndirect`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`; invoked by `comdlg32!CFileValidate::ShowFileRestrictionPrompt`, `shell32!ReportNavigationRestriction`.
+Tests hook simple shell message box within the Windows Shell namespace (exported by ordinal `#2000`; PDB symbol `TestHook_SimpleShellMessageBox`); delegates to `ucrtbase!memset`, `kernelbase!LoadLibraryW`, `kernelbase!GetProcAddress`, `shell32!TaskDialogIndirect`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `kernelbase!LoadLibraryW`, `kernelbase!GetProcAddress`, `shell32!TaskDialogIndirect`, `shell32!wil::details::unique_storage<wil::details::resource_poli`
@@ -7493,7 +7494,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2001` | **RVA:** `0x3299C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_2001`) in `shell32.dll`; delegates to `shell32!CallerIdentity::CheckCallerCapability`, `shell32!wil::details::in1diag3::Return_Hr`; invoked by `shell32!ApplicationDefaultCategoriesImpl::SetDefaultApplicat`.
+Tests hook ensure application defaults capability within the Windows Shell namespace (exported by ordinal `#2001`; PDB symbol `TestHook_EnsureApplicationDefaultsCapability`); delegates to `shell32!CallerIdentity::CheckCallerCapability`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!CallerIdentity::CheckCallerCapability`, `shell32!wil::details::in1diag3::Return_Hr`
@@ -7511,7 +7512,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `2002` | **RVA:** `0x191AD0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Undocumented ordinal-only routine (`Ordinal_2002`) in `shell32.dll`; invoked by `shell32!_ProcessDetach`.
+Executes Windows Shell namespace `icon overlay manager terminate` operation in `shell32.dll` (exported by ordinal `#2002`; PDB symbol `IconOverlayManagerTerminate`); invoked by `shell32!_ProcessDetach`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -7528,7 +7529,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOrdinal_2002(); !res.has_value()) { 
 
 **Kind:** `Function` | **Ordinal:** `255` | **RVA:** `0x263A40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `App Compat Run DLLW`; delegates to `shell32!StringCchCopyW`, `kernelbase!PathGetArgsW`, `shlwapi!PathRemoveArgsW`, `kernelbase!StrCmpICW`.
+Executes Windows Shell namespace `app compat run dllw` operation in `shell32.dll`; delegates to `shell32!StringCchCopyW`, `kernelbase!PathGetArgsW`, `shlwapi!PathRemoveArgsW`, `kernelbase!StrCmpICW`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `shell32!StringCchCopyW`, `kernelbase!PathGetArgsW`, `shlwapi!PathRemoveArgsW`, `kernelbase!StrCmpICW`, `shell32!SHFusionDialogBoxParam`
@@ -7556,13 +7557,13 @@ Retrieves an object that implements an IQueryAssociations interface.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!AssocCreateForClasses`
 - **Callers (15 across corpus):** `appresolver!sub_180039F58`, `cscui!CKnownFoldersFolder::GetUIObjectOf`, `cscui!CMappedDrivesFolder::GetUIObjectOf`, `cscui!CRootFolder::GetUIObjectOf`, `cscui!CCscItemFolder::_GetAssociationsForClass`, `devicecenter!CDeviceCenterFolder::_GetQueryAssociations`
-- **Signature:** `std::int32_t CBNT_WINAPI AssocCreateForClasses(const void* rgClasses, std::uint32_t cClasses, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI AssocCreateForClasses(const void* rgClasses, std::uint32_t cClasses, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rgClasses` | `const void*` | `in` | `8/4B` | Type: const ASSOCIATIONELEMENT * A pointer to an array of ASSOCIATIONELEMENT structures. |
 | 1 | `cClasses` | `std::uint32_t` | `in` | `4/4B` | Type: ULONG The number of elements in the array pointed to by rgClasses . |
-| 2 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Reference to the desired IID, normally IID_IQueryAssociations. |
+| 2 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the desired IID, normally IID_IQueryAssociations. |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . This is normally IQueryAssociations . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -7577,24 +7578,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `267` | **RVA:** `0x23F5A0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Assoc Elem Create For Key`; delegates to `windows.storage!AssocElemCreateForKey`.
+Executes Shell file-association `elem create for key` operation in `shell32.dll`; delegates to `windows.storage!AssocElemCreateForKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!AssocElemCreateForKey`
-- **Signature:** `const char* CBNT_WINAPI AssocElemCreateForKey(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, void** arg4)`
+- **Signature:** `const char* CBNT_WINAPI AssocElemCreateForKey(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeAssocElemCreateForKey(0ULL, 0ULL, 0ULL, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeAssocElemCreateForKey(0ULL, 0ULL, 0ULL, &outPointerOut);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -7629,7 +7630,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `701` | **RVA:** `0x2712A0` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-cdeffoldermenu_create2)
 
-Creates a context menu for a selected group of file folder objects.
+Creates a context menu for a selected group of file folder objects. In `shell32.dll`, it accepts 9 parameter(s) (`pidlFolder`, `hwnd`, `cidl`, `apidl` (+5 more)); delegates to `shell32!operator new`, `shell32!CContextMenuCBImpl::CContextMenuCBImpl`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CContextMenuCBImpl::CContextMenuCBImpl`, `shell32!SHELL32_CDefFolderMenu_Create2Ex`
@@ -7686,24 +7687,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `937` | **RVA:** `0x25DE20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `CStorage Item Get Validated Storage Item Object`; delegates to `windows.storage!STORAGE_CStorageItem_GetValidatedStorageItemObject`.
+Executes Windows Shell namespace `c storage item get validated storage item object` operation in `shell32.dll`; delegates to `windows.storage!STORAGE_CStorageItem_GetValidatedStorageItemObject`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_CStorageItem_GetValidatedStorageItemObject`
-- **Signature:** `std::int32_t CBNT_WINAPI CStorageItem_GetValidatedStorageItemObject(void* arg1, const std::uint16_t* arg2, void* arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI CStorageItem_GetValidatedStorageItemObject(void* objectContext, const std::uint16_t* inputWords, void* context, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCStorageItem_GetValidatedStorageItemObject(nullptr, nullptr, nullptr, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCStorageItem_GetValidatedStorageItemObject(nullptr, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -7711,23 +7712,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `269` | **RVA:** `0x271C40` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Calls file copy hook; delegates to `shell32!DPA_Create`, `shell32!DPA_InsertPtr`, `shell32!CallCopyHooks`.
+Calls file copy hook within the Windows Shell namespace; delegates to `shell32!DPA_Create`, `shell32!DPA_InsertPtr`, `shell32!CallCopyHooks`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!DPA_Create`, `shell32!DPA_InsertPtr`, `shell32!CallCopyHooks`
 - **Callers (1 across corpus):** `windows.storage!CFileOperation::CallCopyHook`
-- **Signature:** `std::uint32_t CBNT_WINAPI CallFileCopyHook(void* p, std::uintptr_t arg2, std::uint32_t arg3, std::uint16_t arg4, const wchar_t* pwszSrc, std::int32_t arg6, const wchar_t* arg7, std::int32_t arg8)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CallFileCopyHook(void* p, std::uintptr_t contextValue, std::uint32_t flags, std::uint16_t codeUnit, const wchar_t* pwszSrc, std::int32_t value, const wchar_t* wideText, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `p` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing p storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg4. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 3 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 | 4 | `pwszSrc` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz src. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
-| 6 | `arg7` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg7. |
-| 7 | `arg8` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg8. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 6 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
+| 7 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -7740,22 +7741,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `272` | **RVA:** `0x23F600` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Checks escapes w; delegates to `windows.storage!CheckEscapesW`.
+Checks escapes w within the Windows Shell namespace (UTF-16 wide-character variant); delegates to `windows.storage!CheckEscapesW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CheckEscapesW`
-- **Signature:** `void CBNT_WINAPI CheckEscapesW(char* arg1, std::uint32_t arg2)`
+- **Signature:** `void CBNT_WINAPI CheckEscapesW(char* buffer, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 0 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-    char arg1Buf[64]{};
-if (auto res = CbNt::Layers::Shell32::InvokeCheckEscapesW(arg1Buf, 0U); !res.has_value()) { /* handle load error */ }
+    char bufferBuf[64]{};
+if (auto res = CbNt::Layers::Shell32::InvokeCheckEscapesW(bufferBuf, 0U); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `shell32!CommandLineToArgvW`
@@ -7786,19 +7787,19 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `274` | **RVA:** `0x280360` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Control Run DLL`; delegates to `shcore!SHAnsiToUnicode`, `shell32!Control_RunDLLW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes COM runtime `ntrol run dll` operation in `shell32.dll`; delegates to `shcore!SHAnsiToUnicode`, `shell32!Control_RunDLLW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shell32!Control_RunDLLW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI Control_RunDLL(HWND arg1, HINSTANCE arg2, const char* pszSrc, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI Control_RunDLL(HWND window, HINSTANCE instance, const char* pszSrc, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target arg2. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 | 2 | `pszSrc` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying src. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `S_OK`, `INVALID_HANDLE_VALUE`, `ERROR_CALL_NOT_IMPLEMENTED`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
@@ -7810,19 +7811,19 @@ if (auto res = CbNt::Layers::Shell32::InvokeControl_RunDLL(nullptr, nullptr, "",
 
 **Kind:** `Function` | **Ordinal:** `275` | **RVA:** `0x280360` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Control Run DLLA`; delegates to `shcore!SHAnsiToUnicode`, `shell32!Control_RunDLLW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes COM runtime `ntrol run dlla` operation in `shell32.dll`; delegates to `shcore!SHAnsiToUnicode`, `shell32!Control_RunDLLW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shell32!Control_RunDLLW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI Control_RunDLLA(HWND arg1, HINSTANCE arg2, const char* pszSrc, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI Control_RunDLLA(HWND window, HINSTANCE instance, const char* pszSrc, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target arg2. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 | 2 | `pszSrc` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying src. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `S_OK`, `INVALID_HANDLE_VALUE`, `ERROR_CALL_NOT_IMPLEMENTED`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
@@ -7834,18 +7835,18 @@ if (auto res = CbNt::Layers::Shell32::InvokeControl_RunDLLA(nullptr, nullptr, ""
 
 **Kind:** `Function` | **Ordinal:** `276` | **RVA:** `0x2803E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Control Run DLLAs User W`; delegates to `shell32!CPL_SwitchToOrLaunch`.
+Executes COM runtime `ntrol run dll as user w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `shell32!CPL_SwitchToOrLaunch`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!CPL_SwitchToOrLaunch`
-- **Signature:** `std::uintptr_t CBNT_WINAPI Control_RunDLLAsUserW(HWND arg1, HINSTANCE arg2, std::uint16_t* arg3, std::int32_t arg4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI Control_RunDLLAsUserW(HWND window, HINSTANCE instance, std::uint16_t* outputWords, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target arg2. |
-| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
+| 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -7858,21 +7859,21 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `277` | **RVA:** `0x280440` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Control Run DLLW`; delegates to `shell32!CPL_SwitchToOrLaunch`, `shell32!_GetIsAmd64CplOnArm64Host`, `shell32!IsOS_OS_WOW6432`, `kernelbase!GetSystemDirectoryW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `shell32!Control_RunDLL`.
+Executes COM runtime `ntrol run dllw` operation in `shell32.dll`; delegates to `shell32!CPL_SwitchToOrLaunch`, `shell32!_GetIsAmd64CplOnArm64Host`, `shell32!IsOS_OS_WOW6432`, `kernelbase!GetSystemDirectoryW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `WaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Acquires synchronization primitive(s): `WaitForSingleObject`.
 - **Synchronization / Locks:** `WaitForSingleObject`, `Event / Wait`
 - **Direct Callees:** `shell32!CPL_SwitchToOrLaunch`, `shell32!_GetIsAmd64CplOnArm64Host`, `shell32!IsOS_OS_WOW6432`, `kernelbase!GetSystemDirectoryW`, `shell32!StringCchCatW`, `kernelbase!Wow64DisableWow64FsRedirection`, `ucrtbase!memset`, `shell32!Amd64AttributeList::Build`, `kernel32!CreateProcessWStub`, `kernelbase!WaitForSingleObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `shell32!Control_RunDLL`
-- **Signature:** `void CBNT_WINAPI Control_RunDLLW(HWND arg1, HINSTANCE arg2, std::uint16_t* pwszDst, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI Control_RunDLLW(HWND window, HINSTANCE instance, std::uint16_t* pwszDst, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target arg2. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `instance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
 | 2 | `pwszDst` | `std::uint16_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for pwsz dst. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `S_OK`, `INVALID_HANDLE_VALUE`, `ERROR_CALL_NOT_IMPLEMENTED`, `WAIT_ABANDONED`, `WAIT_OBJECT_0`, `WAIT_TIMEOUT`, `WAIT_FAILED`, `WAIT_IO_COMPLETION`, `ERROR_ALERTED`, `ERROR_SXS_CORRUPT_ACTIVATION_STACK`, `ERROR_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_ALERTED`, `STATUS_SXS_CORRUPT_ACTIVATION_STACK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
@@ -7884,25 +7885,25 @@ if (auto res = CbNt::Layers::Shell32::InvokeControl_RunDLLW(nullptr, nullptr, nu
 
 **Kind:** `Function` | **Ordinal:** `935` | **RVA:** `0x25DE60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates storage item from path full trust caller; delegates to `windows.storage!CreateStorageItemFromPath_FullTrustCaller`.
+Creates storage item from path full trust caller within the Windows Shell namespace; delegates to `windows.storage!CreateStorageItemFromPath_FullTrustCaller`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateStorageItemFromPath_FullTrustCaller`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromPath_FullTrustCaller(wchar_t* arg1, std::uint32_t arg2, const void* arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromPath_FullTrustCaller(wchar_t* wideBuffer, std::uint32_t flags, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg3 input data. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-wchar_t arg1Buf[64]{};
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromPath_FullTrustCaller(arg1Buf, 0U, nullptr, &arg4Out);
+wchar_t wideBufferBuf[64]{};
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromPath_FullTrustCaller(wideBufferBuf, 0U, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -7910,26 +7911,26 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `936` | **RVA:** `0x25DE80` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates storage item from path full trust caller for package; delegates to `windows.storage!STORAGE_CreateStorageItemFromPath_FullTrustCaller_ForPac`.
+Creates storage item from path full trust caller for package within the Windows Shell namespace; delegates to `windows.storage!STORAGE_CreateStorageItemFromPath_FullTrustCaller_ForPac`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_CreateStorageItemFromPath_FullTrustCaller_ForPac`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromPath_FullTrustCaller_ForPackage(wchar_t* arg1, std::uint32_t arg2, const std::uint16_t* arg3, const void* arg4, void** arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromPath_FullTrustCaller_ForPackage(wchar_t* wideBuffer, std::uint32_t flags, const std::uint16_t* inputWords, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg4 input data. |
-| 4 | `arg5` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg5. |
+| 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 3 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 4 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-wchar_t arg1Buf[64]{};
-void* arg5Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromPath_FullTrustCaller_ForPackage(arg1Buf, 0U, nullptr, nullptr, &arg5Out);
+wchar_t wideBufferBuf[64]{};
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromPath_FullTrustCaller_ForPackage(wideBufferBuf, 0U, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -7937,24 +7938,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `920` | **RVA:** `0x25DEA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates storage item from path partial trust caller; delegates to `windows.storage!STORAGE_CreateStorageItemFromPath_PartialTrustCaller`.
+Creates storage item from path partial trust caller within the Windows Shell namespace; delegates to `windows.storage!STORAGE_CreateStorageItemFromPath_PartialTrustCaller`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_CreateStorageItemFromPath_PartialTrustCaller`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromPath_PartialTrustCaller(const std::uint16_t* arg1, std::uint32_t arg2, void* arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromPath_PartialTrustCaller(const std::uint16_t* inputWords, std::uint32_t flags, void* context, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromPath_PartialTrustCaller(nullptr, 0U, nullptr, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromPath_PartialTrustCaller(nullptr, 0U, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -7962,25 +7963,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `921` | **RVA:** `0x25DEC0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates storage item from shell item full trust caller; delegates to `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller`.
+Creates storage item from shell item full trust caller within the Windows Shell namespace; delegates to `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller`
 - **Callers (9 across corpus):** `comdlg32!<lambda_4b50cbc92ce91be65a4a4157d0ad0946>::operator(`, `ntshrui!CreateStorageItemVectorFromShellItemArray`, `settingshandlers_nt!SystemSettings::Personalization::CLockScreenBackgrou`, `starttiledata!winrt::WindowsInternal::Shell::JumpList::Broker::imp`, `windows.applicationmodel.datatransfer!CreateStorageItemVectorFromShellItemArray`, `windows.applicationmodel.datatransfer!_CreateStorageItemVectorFromHdropImpl<<lambda_3def79`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller(void* arg1, std::int32_t arg2, const void* arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller(void* context, std::int32_t value, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg3 input data. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller(nullptr, 0, nullptr, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller(nullptr, 0, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -7988,26 +7989,26 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `925` | **RVA:** `0x1A3E10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Creates storage item from shell item full trust caller for package; delegates to `windows.storage!CreateStorageItemFromShellItem_FullTrustCaller_ForPackag`.
+Creates storage item from shell item full trust caller for package within the Windows Shell namespace; delegates to `windows.storage!CreateStorageItemFromShellItem_FullTrustCaller_ForPackag`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CreateStorageItemFromShellItem_FullTrustCaller_ForPackag`
 - **Callers (8 across corpus):** `windows.applicationmodel.datatransfer!CreateStorageItemVectorFromShellItemArray`, `windows.applicationmodel!Windows::ApplicationModel::PackageServer::CreateStor`, `windows.applicationmodel!Windows::ApplicationModel::PackageServer::GetPackage`, `windows.cortana.desktop!sub_18000CDD0`, `windows.cortana.desktop!sub_1800119A0`, `windows.cortana.desktop!sub_1800274AC`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller_ForPackage(void* arg1, std::int32_t arg2, const std::uint16_t* arg3, const void* arg4, void** arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller_ForPackage(void* context, std::int32_t value, const std::uint16_t* inputWords, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg4 input data. |
-| 4 | `arg5` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg5. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 3 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 4 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg5Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_ForPackage(nullptr, 0, nullptr, nullptr, &arg5Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_ForPackage(nullptr, 0, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -8015,27 +8016,27 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `929` | **RVA:** `0x25DEE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Creates storage item from shell item full trust caller for package with process handle; delegates to `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller_F`.
+Creates storage item from shell item full trust caller for package with process handle within the Windows Shell namespace; delegates to `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller_F`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller_F`
 - **Callers (1 across corpus):** `windows.ui.immersive!_GetAccountPicture`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller_ForPackage_WithProcessHandle(void* arg1, std::int32_t arg2, std::uintptr_t arg3, HANDLE arg4, void* arg5, void** arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller_ForPackage_WithProcessHandle(void* context, std::int32_t value, std::uintptr_t contextValue, HANDLE handle, void* context2, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target arg4. |
-| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
-| 5 | `arg6` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg6. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
+| 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg6Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_ForPackage_WithProcessHandle(nullptr, 0, 0ULL, nullptr, nullptr, &arg6Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_ForPackage_WithProcessHandle(nullptr, 0, 0ULL, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -8043,25 +8044,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `931` | **RVA:** `0x25DF00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates storage item from shell item full trust caller use implicit flags and package; delegates to `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller_U`.
+Creates storage item from shell item full trust caller use implicit flags and package within the Windows Shell namespace; delegates to `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller_U`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_CreateStorageItemFromShellItem_FullTrustCaller_U`
 - **Callers (4 across corpus):** `ntshrui!CreateStorageItemVectorFromShellItemArray`, `twinui!CAppInstanceView::StartFileUpdate`, `windows.applicationmodel.datatransfer!CreateStorageItemVectorFromShellItemArray`, `windows.system.launcher!CreateStorageItemVectorFromShellItemArray`
-- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller_UseImplicitFlagsAndPackage(void* arg1, std::int32_t arg2, const void* arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI CreateStorageItemFromShellItem_FullTrustCaller_UseImplicitFlagsAndPackage(void* context, std::int32_t value, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg3 input data. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_UseImplicitFlagsAndPackage(nullptr, 0, nullptr, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeCreateStorageItemFromShellItem_FullTrustCaller_UseImplicitFlagsAndPackage(nullptr, 0, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -8074,13 +8075,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`
 - **Callers (3 across corpus):** `explorerframe!CDelegateDropTarget::DragOver`, `ieframe!CDelegateDropTarget::DragOver`, `printui!CPrintQueueDT::DragOver`
-- **Signature:** `std::int32_t CBNT_WINAPI DAD_AutoScroll(HWND hwnd, void* pad, const void* pptNow)`
+- **Signature:** `std::int32_t CBNT_WINAPI DAD_AutoScroll(HWND hwnd, void* pad, const POINT* pptNow)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window being scrolled. |
 | 1 | `pad` | `void*` | `in` | `8/4B` | Type: AUTO_SCROLL_DATA * A pointer to the AUTO_SCROLL_DATA structure. |
-| 2 | `pptNow` | `const void*` | `in` | `8/4B` | Type: const POINT * A pointer to the current scroll coordinates. |
+| 2 | `pptNow` | `const POINT*` | `in` | `8/4B` | Type: const POINT * A pointer to the current scroll coordinates. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -8185,12 +8186,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CQueueItem::AppliesTo`
 - **Callers (2 across corpus):** `explorerframe!CDelegateDropTarget::Drop`, `ieframe!CDelegateDropTarget::Drop`
-- **Signature:** `std::int32_t CBNT_WINAPI DAD_SetDragImage(void* him, void* pptOffset)`
+- **Signature:** `std::int32_t CBNT_WINAPI DAD_SetDragImage(void* him, POINT* pptOffset)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `him` | `void*` | `in` | `8/4B` | Type: HIMAGELIST A handle to an image list. This parameter uses the zero index in the ImageList. |
-| 1 | `pptOffset` | `void*` | `in` | `8/4B` | Type: POINT * A pointer to the coordinates used as the hot spot for dragging the image. The coordinates are relative to upper-left corner of the image. |
+| 1 | `pptOffset` | `POINT*` | `in` | `8/4B` | Type: POINT * A pointer to the coordinates used as the hot spot for dragging the image. The coordinates are relative to upper-left corner of the image. |
 
 - **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -8244,23 +8245,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `279` | **RVA:** `0x2928E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `Dll Get Activation Factory`; delegates to `shell32!Microsoft::WRL::Module<1,Microsoft::WRL::Details::Defaul`, `shell32!Microsoft::WRL::Details::GetActivationFactory<5>`.
+Executes Windows Shell namespace `dll get activation factory` operation in `shell32.dll`; delegates to `shell32!Microsoft::WRL::Module<1,Microsoft::WRL::Details::Defaul`, `shell32!Microsoft::WRL::Details::GetActivationFactory<5>`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!Microsoft::WRL::Module<1,Microsoft::WRL::Details::Defaul`, `shell32!Microsoft::WRL::Details::GetActivationFactory<5>`
-- **Signature:** `std::int32_t CBNT_WINAPI DllGetActivationFactory(std::uint32_t* ppFactory, void** arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI DllGetActivationFactory(std::uint32_t* ppFactory, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ppFactory` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing factory storage. |
-| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+| 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::uint32_t ppFactoryVal{};
-void* arg2Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeDllGetActivationFactory(&ppFactoryVal, &arg2Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeDllGetActivationFactory(&ppFactoryVal, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -8275,18 +8276,19 @@ Retrieves the class object from a DLL object handler or object application. OLE 
 - **Direct Callees:** `kernelbase!InitOnceExecuteOnce`, `shell32!Microsoft::WRL::Details::CreateClassFactory<Microsoft::W`, `shell32!operator new`, `shell32!CInstClassFactory::Init`, `shell32!CInstClassFactory::`scalar deleting destructor'`, `shell32!==`, `shell32!IsEqualGUID`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (3 across corpus):** `shell32!LocalServerWrapper::RuntimeClassInitialize`, `shell32!TaskCondEval_COMCondition`, `shell32!_SetThreadID`
-- **Signature:** `std::int32_t CBNT_WINAPI DllGetClassObject(const void* rclsid, const void* riid, void* ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI DllGetClassObject(const GUID* rclsid, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rclsid` | `const void*` | `in` | `8/4B` | The CLSID that will associate the correct data and code. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
-| 2 | `ppv` | `void*` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
+| 0 | `rclsid` | `const GUID*` | `in` | `8/4B` | The CLSID that will associate the correct data and code. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | A reference to the identifier of the interface that the caller is to use to communicate with the class object. Usually, this is IID_IClassFactory (defined in the OLE headers as the interface identifier for IClassFactory ). |
+| 2 | `ppv` | `void**` | `out` | `8/4B` | The address of a pointer variable that receives the interface pointer requested in riid. Upon successful return, * ppv contains the requested interface pointer. If an error occurs, the interface pointer is NULL . |
 
 - **Returns:** This function can return the standard return values E_INVALIDARG, E_OUTOFMEMORY, and E_UNEXPECTED, as well as the following values.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `S_OK`, `CLASS_E_CLASSNOTAVAILABLE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
 ```cpp
-const auto res = CbNt::Layers::Shell32::InvokeDllGetClassObject(nullptr, nullptr, nullptr);
+void* ppvOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeDllGetClassObject(nullptr, nullptr, &ppvOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -8294,21 +8296,21 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `281` | **RVA:** `0x29CA70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `Dll Get Version`; delegates to `ucrtbase!memmove`, `ucrtbase!memset`, `shell32!RtlGetVersionResource`.
+Executes Windows Shell namespace `dll get version` operation in `shell32.dll`; delegates to `ucrtbase!memmove`, `ucrtbase!memset`, `shell32!RtlGetVersionResource`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memmove`, `ucrtbase!memset`, `shell32!RtlGetVersionResource`
-- **Signature:** `std::int32_t CBNT_WINAPI DllGetVersion(std::uint32_t* arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI DllGetVersion(std::uint32_t* outValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg1 storage. |
+| 0 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `S_OK`
 ```cpp
-std::uint32_t arg1Val{};
-const auto res = CbNt::Layers::Shell32::InvokeDllGetVersion(&arg1Val);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::Shell32::InvokeDllGetVersion(&outValueVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -8316,7 +8318,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `282` | **RVA:** `0x29CB40` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-dllinstall)
 
-Handles installation and setup for a DLL.
+Handles installation and setup for a DLL. In `shell32.dll`, it accepts 2 parameter(s) (`bInstall`, `pszCmdLine`); transitions via `NtClose`, `NtOpenKey`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlGetNtProductType`, `kernelbase!StrCmpICW`, `shell32!_UpdateSIDsOnLibraries`, `user32!GetSystemMetrics`, `shlwapi!SKGetValueW`, `windows.storage!SHGetSetSettings`, `kernelbase!RegOpenKeyExW`, `kernelbase!RegQueryValueExW`, `shell32!IsBiDiLocalizedSystemEx`, `user32!SystemParametersInfoW`
@@ -8420,7 +8422,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `287` | **RVA:** `0x23F7C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-dragacceptfiles)
 
-Registers whether a window accepts dropped files.
+Registers whether a window accepts dropped files. In `shell32.dll`, it accepts 2 parameter(s) (`hWnd`, `fAccept`); delegates to `windows.storage!DragAcceptFiles`; returns `void`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!DragAcceptFiles`
@@ -8463,7 +8465,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeDragFinish(nullptr); !res.has_value(
 
 **Kind:** `Function` | **Ordinal:** `289` | **RVA:** `0x23F800` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Drag Query File`; delegates to `windows.storage!DragQueryFileA`; invoked by `hlink!HrCreateHlinkFromCfHDROP`, `mfc140!CFrameWnd::OnDropFiles`, `mfc140!CRichEditView::OnDropFiles`.
+Executes Windows Shell namespace `drag query file` operation in `shell32.dll`; delegates to `windows.storage!DragQueryFileA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!DragQueryFileA`
@@ -8515,26 +8517,26 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `291` | **RVA:** `0x23F820` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `shell32.dll` routine implementing `Drag Query File Aor W`; delegates to `windows.storage!DragQueryFileAorW`.
+Executes Windows Shell namespace `drag query file aor w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `windows.storage!DragQueryFileAorW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!DragQueryFileAorW`
-- **Signature:** `std::uint32_t CBNT_WINAPI DragQueryFileAorW(HGLOBAL hMem, std::uint32_t arg2, char* arg3, std::size_t arg4, std::int32_t arg5, std::int32_t arg6)`
+- **Signature:** `std::uint32_t CBNT_WINAPI DragQueryFileAorW(HGLOBAL hMem, std::uint32_t flags, char* buffer, std::size_t count, std::int32_t value, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hMem` | `HGLOBAL` | `in` | `8/4B` | Value parameter (`HGLOBAL`) specifying mem. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg3. |
-| 3 | `arg4` | `std::size_t` | `in` | `8/4B` | Value parameter (`std::size_t`) specifying arg4. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
+| 3 | `count` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of count. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 5 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-char arg3Buf[64]{};
-const auto res = CbNt::Layers::Shell32::InvokeDragQueryFileAorW(nullptr, 0U, arg3Buf, 0ULL, 0, 0);
+char bufferBuf[64]{};
+const auto res = CbNt::Layers::Shell32::InvokeDragQueryFileAorW(nullptr, 0U, bufferBuf, 0ULL, 0, 0);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -8572,12 +8574,12 @@ Retrieves the position of the mouse pointer at the time a file was dropped durin
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!DragQueryPoint`
-- **Signature:** `std::int32_t CBNT_WINAPI DragQueryPoint(void* hDrop, void* ppt)`
+- **Signature:** `std::int32_t CBNT_WINAPI DragQueryPoint(void* hDrop, POINT* ppt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hDrop` | `void*` | `in` | `8/4B` | Type: HDROP Handle of the drop structure that describes the dropped file. |
-| 1 | `ppt` | `void*` | `out` | `8/4B` | Type: POINT * Pointer to a POINT structure that, when this function returns successfully, receives the coordinates of the mouse pointer at the time the file was dropped. |
+| 1 | `ppt` | `POINT*` | `out` | `8/4B` | Type: POINT * Pointer to a POINT structure that, when this function returns successfully, receives the coordinates of the mouse pointer at the time the file was dropped. |
 
 - **Returns:** Type: BOOL TRUE if the drop occurred in the client area of the window; otherwise FALSE .
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -8612,7 +8614,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `294` | **RVA:** `0x23F8A0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-duplicateicon)
 
-Creates a duplicate of a specified icon.
+Creates a duplicate of a specified icon. In `shell32.dll`, it accepts 2 parameter(s) (`hInst`, `hIcon`); delegates to `windows.storage!DuplicateIcon`; returns `HICON`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!DuplicateIcon`
@@ -8759,7 +8761,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `300` | **RVA:** `0x23F960` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `shell32.dll` routine implementing `Extract Icon Ex`; delegates to `windows.storage!ExtractIconExA`.
+Executes Kernel Executive `tract icon ex` operation in `shell32.dll`; delegates to `windows.storage!ExtractIconExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ExtractIconExA`
@@ -8788,14 +8790,14 @@ The ExtractIconEx function creates an array of handles to large or small icons e
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ExtractIconExA`
-- **Signature:** `std::uint32_t CBNT_WINAPI ExtractIconExA(const char* file, std::int32_t nIconIndex, void* phiconLarge, void* phiconSmall, std::uint32_t nIcons)`
+- **Signature:** `std::uint32_t CBNT_WINAPI ExtractIconExA(const char* file, std::int32_t nIconIndex, HICON* phiconLarge, HICON* phiconSmall, std::uint32_t nIcons)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `file` | `const char*` | `in` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the name of an executable file, DLL, or icon file from which icons will be extracted. |
 | 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
-| 2 | `phiconLarge` | `void*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the large icons extracted from the file. If this parameter is NULL , no large icons are extracted from the file. |
-| 3 | `phiconSmall` | `void*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the small icons extracted from the file. If this parameter is NULL , no small icons are extracted from the file. |
+| 2 | `phiconLarge` | `HICON*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the large icons extracted from the file. If this parameter is NULL , no large icons are extracted from the file. |
+| 3 | `phiconSmall` | `HICON*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the small icons extracted from the file. If this parameter is NULL , no small icons are extracted from the file. |
 | 4 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of icons to extract from the file. |
 
 - **Returns:** Type: UINT If the *nIconIndex* parameter is -1 and both the *phiconLarge* and *phiconSmall* parameters are NULL, then the return value is the number of icons contained in the specified file.
@@ -8814,14 +8816,14 @@ The ExtractIconEx function creates an array of handles to large or small icons e
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ExtractIconExW`
 - **Callers (32 across corpus):** `appraiser!GetIconFromBinary`, `appresolver!sub_18002CEF0`, `cbdhsvc!<lambda_14e8690497fe1d10a2a5515d667e9e2a>::operator(`, `firewallcontrolpanel!GetAppDisplayInfoFromPath`, `firewallcontrolpanel!ProcessDisplayInfoFromPath`, `firewallux!GetAppDisplayInfoFromPath`
-- **Signature:** `std::uint32_t CBNT_WINAPI ExtractIconExW(const wchar_t* file, std::int32_t nIconIndex, void* phiconLarge, void* phiconSmall, std::uint32_t nIcons)`
+- **Signature:** `std::uint32_t CBNT_WINAPI ExtractIconExW(const wchar_t* file, std::int32_t nIconIndex, HICON* phiconLarge, HICON* phiconSmall, std::uint32_t nIcons)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `file` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR Pointer to a null-terminated string that specifies the name of an executable file, DLL, or icon file from which icons will be extracted. |
 | 1 | `nIconIndex` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the zero-based index of the first icon to extract. For example, if this value is zero, the function extracts the first icon in the specified file. |
-| 2 | `phiconLarge` | `void*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the large icons extracted from the file. If this parameter is NULL , no large icons are extracted from the file. |
-| 3 | `phiconSmall` | `void*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the small icons extracted from the file. If this parameter is NULL , no small icons are extracted from the file. |
+| 2 | `phiconLarge` | `HICON*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the large icons extracted from the file. If this parameter is NULL , no large icons are extracted from the file. |
+| 3 | `phiconSmall` | `HICON*` | `out` | `8/4B` | Type: HICON* Pointer to an array of icon handles that receives handles to the small icons extracted from the file. If this parameter is NULL , no small icons are extracted from the file. |
 | 4 | `nIcons` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of icons to extract from the file. |
 
 - **Returns:** Type: UINT If the *nIconIndex* parameter is -1 and both the *phiconLarge* and *phiconSmall* parameters are NULL, then the return value is the number of icons contained in the specified file.
@@ -8908,7 +8910,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `306` | **RVA:** `0x23FA20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Releases icon list; delegates to `windows.storage!tip2::details::merged_data<...>::enhance_reporting`.
+Releases icon list within the Windows Shell namespace; delegates to `windows.storage!tip2::details::merged_data<...>::enhance_reporting`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!tip2::details::merged_data<...>::enhance_reporting`
@@ -8979,22 +8981,22 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `919` | **RVA:** `0x25DF20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves system persisted storage item list; delegates to `windows.storage!STORAGE_GetSystemPersistedStorageItemList`.
+Retrieves system persisted storage item list within the Windows Shell namespace; delegates to `windows.storage!STORAGE_GetSystemPersistedStorageItemList`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_GetSystemPersistedStorageItemList`
-- **Signature:** `std::int32_t CBNT_WINAPI GetSystemPersistedStorageItemList(std::uintptr_t arg1, std::uint64_t* arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetSystemPersistedStorageItemList(std::uintptr_t contextValue, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg2 storage. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint64_t arg2Val{};
-const auto res = CbNt::Layers::Shell32::InvokeGetSystemPersistedStorageItemList(0ULL, &arg2Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeGetSystemPersistedStorageItemList(0ULL, &outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -9025,7 +9027,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `18` | **RVA:** `0x23FA80` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilclone)
 
-Clones an ITEMIDLIST structure.
+Clones an ITEMIDLIST structure. In `shell32.dll`, it accepts 1 parameter(s) (`pidl`); delegates to `windows.storage!ILClone`; returns `void*`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILClone`
@@ -9047,7 +9049,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `19` | **RVA:** `0x23FAA0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilclonefirst)
 
-Clones the first SHITEMID structure in an ITEMIDLIST structure.
+Clones the first SHITEMID structure in an ITEMIDLIST structure. In `shell32.dll`, it accepts 1 parameter(s) (`pidl`); delegates to `windows.storage!ILCloneFirst`; returns `void*`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILCloneFirst`
@@ -9069,7 +9071,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `25` | **RVA:** `0x23FAC0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilcombine)
 
-Combines two ITEMIDLIST structures.
+Combines two ITEMIDLIST structures. In `shell32.dll`, it accepts 2 parameter(s) (`pidl1`, `pidl2`); delegates to `windows.storage!ILCombine`; returns `void*`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILCombine`
@@ -9202,7 +9204,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `155` | **RVA:** `0x23FB60` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilfree)
 
-Frees an ITEMIDLIST structure allocated by the Shell.
+Frees an ITEMIDLIST structure allocated by the Shell. In `shell32.dll`, it accepts 1 parameter(s) (`pidl`); delegates to `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`; returns `void`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`
@@ -9223,7 +9225,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeILFree(nullptr); !res.has_value()) {
 
 **Kind:** `Function` | **Ordinal:** `153` | **RVA:** `0x23FBC0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilgetnext)
 
-Retrieves the next SHITEMID structure in an ITEMIDLIST structure.
+Retrieves the next SHITEMID structure in an ITEMIDLIST structure. In `shell32.dll`, it accepts 1 parameter(s) (`pidl`); delegates to `windows.storage!ILGetNext`; returns `void*`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILGetNext`
@@ -9245,7 +9247,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `152` | **RVA:** `0x23FBE0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilgetsize)
 
-Returns the size, in bytes, of an ITEMIDLIST structure.
+Returns the size, in bytes, of an ITEMIDLIST structure. In `shell32.dll`, it accepts 1 parameter(s) (`pidl`); delegates to `windows.storage!ILGetSize`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILGetSize`
@@ -9337,7 +9339,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `17` | **RVA:** `0x23FC60` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilremovelastid)
 
-Removes the last SHITEMID structure from an ITEMIDLIST structure.
+Removes the last SHITEMID structure from an ITEMIDLIST structure. In `shell32.dll`, it accepts 1 parameter(s) (`pidl`); delegates to `windows.storage!ILRemoveLastID`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILRemoveLastID`
@@ -9359,7 +9361,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `27` | **RVA:** `0x23FC80` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-ilsavetostream)
 
-Saves an ITEMIDLIST structure to a stream.
+Saves an ITEMIDLIST structure to a stream. In `shell32.dll`, it accepts 2 parameter(s) (`pstm`, `pidl`); delegates to `windows.storage!ILSaveToStream`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ILSaveToStream`
@@ -9382,7 +9384,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `308` | **RVA:** `0x1CED40` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-initnetworkaddresscontrol)
 
-Initializes the network address control window class.
+Initializes the network address control window class. In `shell32.dll`, it takes no parameters; transitions via `NtUserGetClassInfoEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `user32!GetClassInfoW`, `user32!RegisterClassW`, `kernelbase!GetLastError`
@@ -9401,7 +9403,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `309` | **RVA:** `0x23FCC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `Internal Extract Icon List A`; delegates to `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`.
+Executes Windows Shell namespace `internal extract icon list a` operation in `shell32.dll` (ANSI narrow-character variant); delegates to `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`
@@ -9425,7 +9427,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `310` | **RVA:** `0x23FCE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `Internal Extract Icon List W`; delegates to `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`.
+Executes Windows Shell namespace `internal extract icon list w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!Windows::Storage::UserDataPathsStatics::InternalGetTrust`
@@ -9449,7 +9451,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `942` | **RVA:** `0x23FD40` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether desktop explorer process; delegates to `windows.storage!IsDesktopExplorerProcess`.
+Tests whether desktop explorer process within the Windows Shell namespace; delegates to `windows.storage!IsDesktopExplorerProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!IsDesktopExplorerProcess`
@@ -9467,7 +9469,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `119` | **RVA:** `0x23FD80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether lfn drive; delegates to `windows.storage!CQueueItem::AppliesTo`.
+Tests whether lfn drive within the Windows Shell namespace; delegates to `windows.storage!CQueueItem::AppliesTo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CQueueItem::AppliesTo`
@@ -9488,7 +9490,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `41` | **RVA:** `0x23FDA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether lfn drive a; delegates to `windows.storage!CQueueItem::AppliesTo`.
+Tests whether lfn drive a within the Windows Shell namespace (ANSI narrow-character variant); delegates to `windows.storage!CQueueItem::AppliesTo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CQueueItem::AppliesTo`
@@ -9509,7 +9511,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `42` | **RVA:** `0x23FD80` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Tests whether lfn drive w; delegates to `windows.storage!CQueueItem::AppliesTo`.
+Tests whether lfn drive w within the Windows Shell namespace (UTF-16 wide-character variant); delegates to `windows.storage!CQueueItem::AppliesTo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!CQueueItem::AppliesTo`
@@ -9552,7 +9554,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `941` | **RVA:** `0x23FDC0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Tests whether process an explorer; delegates to `windows.storage!IsProcessAnExplorer`.
+Tests whether process an explorer within the Windows Shell namespace; delegates to `windows.storage!IsProcessAnExplorer`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!IsProcessAnExplorer`
@@ -9589,7 +9591,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `311` | **RVA:** `0x247660` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Launch MSHelp Run DLLW`; delegates to `combase!CoInitializeEx`, `combase!CoCreateInstance`, `oleaut32!SysAllocString`, `oleaut32!SysFreeString`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
+Launches ms help run dllw within the Windows Shell namespace; delegates to `combase!CoInitializeEx`, `combase!CoCreateInstance`, `oleaut32!SysAllocString`, `oleaut32!SysFreeString`; reaches syscall(s) `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `combase!CoInitializeEx`, `combase!CoCreateInstance`, `oleaut32!SysAllocString`, `oleaut32!SysFreeString`, `combase!CoUninitialize`
@@ -9613,18 +9615,18 @@ if (auto res = CbNt::Layers::Shell32::InvokeLaunchMSHelp_RunDLLW(nullptr, nullpt
 
 **Kind:** `Function` | **Ordinal:** `81` | **RVA:** `0x20EEB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to as run dll.
+Opens a handle or reference to as run dll within the Windows Shell namespace; invoked by `shell32!CISFBand::`vector deleting destructor'`, `shell32!CMenuSFToolbar::`vector deleting destructor'`, `shell32!CPerfTrackProvider::`vector deleting destructor'`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Callers (23 across corpus):** `shell32!CISFBand::`vector deleting destructor'`, `shell32!CMenuSFToolbar::`vector deleting destructor'`, `shell32!CPerfTrackProvider::`vector deleting destructor'`, `shell32!CQuickLinks::`vector deleting destructor'`, `shell32!Gdiplus::Bitmap::`scalar deleting destructor'`, `shell32!CMenuStaticToolbar::`scalar deleting destructor'`
-- **Signature:** `void CBNT_WINAPI OpenAs_RunDLL(const std::uint16_t* arg1, const std::uint16_t* arg2, std::int32_t arg3, void* arg4)`
+- **Signature:** `void CBNT_WINAPI OpenAs_RunDLL(const std::uint16_t* inputWords, const std::uint16_t* inputWords2, std::int32_t value, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -9636,18 +9638,18 @@ if (auto res = CbNt::Layers::Shell32::InvokeOpenAs_RunDLL(nullptr, nullptr, 0, n
 
 **Kind:** `Function` | **Ordinal:** `125` | **RVA:** `0x20EEB0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to as run dlla.
+Opens a handle or reference to as run dlla within the Windows Shell namespace; invoked by `shell32!CISFBand::`vector deleting destructor'`, `shell32!CMenuSFToolbar::`vector deleting destructor'`, `shell32!CPerfTrackProvider::`vector deleting destructor'`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Callers (23 across corpus):** `shell32!CISFBand::`vector deleting destructor'`, `shell32!CMenuSFToolbar::`vector deleting destructor'`, `shell32!CPerfTrackProvider::`vector deleting destructor'`, `shell32!CQuickLinks::`vector deleting destructor'`, `shell32!Gdiplus::Bitmap::`scalar deleting destructor'`, `shell32!CMenuStaticToolbar::`scalar deleting destructor'`
-- **Signature:** `void CBNT_WINAPI OpenAs_RunDLLA(const std::uint16_t* arg1, const std::uint16_t* arg2, std::int32_t arg3, void* arg4)`
+- **Signature:** `void CBNT_WINAPI OpenAs_RunDLLA(const std::uint16_t* inputWords, const std::uint16_t* inputWords2, std::int32_t value, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -9659,19 +9661,19 @@ if (auto res = CbNt::Layers::Shell32::InvokeOpenAs_RunDLLA(nullptr, nullptr, 0, 
 
 **Kind:** `Function` | **Ordinal:** `133` | **RVA:** `0x24AAE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to as run dllw; delegates to `user32!SetProcessDPIAware`, `shell32!SHCoInitialize`, `shcore!SHCreateThreadRef`, `shcore!SHSetThreadRef`; reaches syscall(s) `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Opens a handle or reference to as run dllw within the Windows Shell namespace; delegates to `user32!SetProcessDPIAware`, `shell32!SHCoInitialize`, `shcore!SHCreateThreadRef`, `shcore!SHSetThreadRef`; reaches syscall(s) `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `user32!SetProcessDPIAware`, `shell32!SHCoInitialize`, `shcore!SHCreateThreadRef`, `shcore!SHSetThreadRef`, `shcore!SetProcessReference`, `kernelbase!PathIsURLW`, `shell32!_OpenWithDialogImmersive`, `shell32!CThreadRefHost::WaitForRefs`, `combase!CoUninitialize`
 - **Syscall Reach:** `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
-- **Signature:** `void CBNT_WINAPI OpenAs_RunDLLW(void* arg1, void* arg2, const std::uint16_t* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI OpenAs_RunDLLW(void* context, void* context2, const std::uint16_t* inputWords, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -9708,7 +9710,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `312` | **RVA:** `0x4D47C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Options Run DLL`; delegates to `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntA`, `user32!PostMessageW`; reaches syscall(s) `NtUserPostMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Executes Windows Shell namespace `options run dll` operation in `shell32.dll`; delegates to `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntA`, `user32!PostMessageW`; reaches syscall(s) `NtUserPostMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntA`, `user32!PostMessageW`
@@ -9732,7 +9734,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOptions_RunDLL(nullptr, nullptr, "",
 
 **Kind:** `Function` | **Ordinal:** `313` | **RVA:** `0x4D47C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Options Run DLLA`; delegates to `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntA`, `user32!PostMessageW`; reaches syscall(s) `NtUserPostMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Executes Windows Shell namespace `options run dlla` operation in `shell32.dll`; delegates to `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntA`, `user32!PostMessageW`; reaches syscall(s) `NtUserPostMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntA`, `user32!PostMessageW`
@@ -9756,7 +9758,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeOptions_RunDLLA(nullptr, nullptr, ""
 
 **Kind:** `Function` | **Ordinal:** `314` | **RVA:** `0x4D4820` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Options Run DLLW`; delegates to `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntW`, `user32!PostMessageW`; reaches syscall(s) `NtUserPostMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Executes Windows Shell namespace `options run dllw` operation in `shell32.dll`; delegates to `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntW`, `user32!PostMessageW`; reaches syscall(s) `NtUserPostMessage`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!GetShellWindowAndAllowSetForeground`, `kernelbase!StrToIntW`, `user32!PostMessageW`
@@ -9893,7 +9895,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `47` | **RVA:** `0x240000` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-pathmakeuniquename)
 
-Creates a unique path name from a template.
+Creates a unique path name from a template. In `shell32.dll`, it accepts 5 parameter(s) (`pszUniqueName`, `cchMax`, `pszTemplate`, `pszLongPlate` (+1 more)); delegates to `windows.storage!PathMakeUniqueName`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathMakeUniqueName`
@@ -9920,7 +9922,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `49` | **RVA:** `0x240020` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `Path Qualify`; delegates to `windows.storage!PathQualify`.
+Executes Win32/Shell path utility `qualify` operation in `shell32.dll`; delegates to `windows.storage!PathQualify`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathQualify`
@@ -9966,7 +9968,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `75` | **RVA:** `0x2400A0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-pathyetanothermakeuniquename)
 
-Creates a unique filename based on an existing filename.
+Creates a unique filename based on an existing filename. In `shell32.dll`, it accepts 4 parameter(s) (`pszUniqueName`, `pszPath`, `pszShort`, `pszFileSpec`); delegates to `windows.storage!PathYetAnotherMakeUniqueName`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!PathYetAnotherMakeUniqueName`
@@ -10115,19 +10117,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `135` | **RVA:** `0x24EE30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Prepares disc for burn run dll w; delegates to `shell32!SHCoInitialize`, `windows.storage!SHRestricted`, `shcore!CommandLineToArgvWStub`, `kernelbase!PathGetDriveNumberW`; reaches syscall(s) `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Prepares disc for burn run dll w within the Windows Shell namespace (UTF-16 wide-character variant); delegates to `shell32!SHCoInitialize`, `windows.storage!SHRestricted`, `shcore!CommandLineToArgvWStub`, `kernelbase!PathGetDriveNumberW`; reaches syscall(s) `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHCoInitialize`, `windows.storage!SHRestricted`, `shcore!CommandLineToArgvWStub`, `kernelbase!PathGetDriveNumberW`, `shell32!_GetVolumeNameForDriveIndex`, `shell32!CCDBurn::_StagingAreaHasFiles`, `shcore!SHGetValueW`, `user32!SetProcessDPIAware`, `shell32!CUdfFormatter::ShowPrepareDiscDialog`, `windows.storage!ShellExecuteW`
 - **Syscall Reach:** `NtUserSetProcessDpiAwarenessContext`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
-- **Signature:** `void CBNT_WINAPI PrepareDiscForBurnRunDllW(void* arg1, void* arg2, std::uint16_t* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI PrepareDiscForBurnRunDllW(void* context, void* context2, std::uint16_t* outputWords, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -10139,20 +10141,20 @@ if (auto res = CbNt::Layers::Shell32::InvokePrepareDiscForBurnRunDllW(nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `138` | **RVA:** `0x25C880` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Printers Get Command Run DLL`; delegates to `ole32!OleInitialize`, `kernelbase!MultiByteToWideChar`, `shell32!_AllocArray<unsigned short,CTLocalAllocPolicy>`, `shell32!PrintersGetCommand_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`; invoked by `usercpl!sub_180031054`, `usercpl!sub_1800351BC`.
+Executes Windows Shell namespace `printers get command run dll` operation in `shell32.dll`; delegates to `ole32!OleInitialize`, `kernelbase!MultiByteToWideChar`, `shell32!_AllocArray<unsigned short,CTLocalAllocPolicy>`, `shell32!PrintersGetCommand_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ole32!OleInitialize`, `kernelbase!MultiByteToWideChar`, `shell32!_AllocArray<unsigned short,CTLocalAllocPolicy>`, `shell32!PrintersGetCommand_RunDLL_Common`, `kernelbase!LocalFree`, `ole32!OleUninitialize`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (2 across corpus):** `usercpl!sub_180031054`, `usercpl!sub_1800351BC`
-- **Signature:** `void CBNT_WINAPI PrintersGetCommand_RunDLL(void* arg1, void* arg2, const char* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI PrintersGetCommand_RunDLL(void* objectContext, void* context, const char* text, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `OLE_E_WRONGCOMPOBJ`, `RPC_E_CHANGED_MODE`, `CO_E_OLE1DDE_DISABLED`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -10164,20 +10166,20 @@ if (auto res = CbNt::Layers::Shell32::InvokePrintersGetCommand_RunDLL(nullptr, n
 
 **Kind:** `Function` | **Ordinal:** `139` | **RVA:** `0x25C880` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Printers Get Command Run DLLA`; delegates to `ole32!OleInitialize`, `kernelbase!MultiByteToWideChar`, `shell32!_AllocArray<unsigned short,CTLocalAllocPolicy>`, `shell32!PrintersGetCommand_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`; invoked by `usercpl!sub_180031054`, `usercpl!sub_1800351BC`.
+Executes Windows Shell namespace `printers get command run dlla` operation in `shell32.dll`; delegates to `ole32!OleInitialize`, `kernelbase!MultiByteToWideChar`, `shell32!_AllocArray<unsigned short,CTLocalAllocPolicy>`, `shell32!PrintersGetCommand_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ole32!OleInitialize`, `kernelbase!MultiByteToWideChar`, `shell32!_AllocArray<unsigned short,CTLocalAllocPolicy>`, `shell32!PrintersGetCommand_RunDLL_Common`, `kernelbase!LocalFree`, `ole32!OleUninitialize`
 - **Syscall Reach:** `NtAlertThreadByThreadId`, `NtWaitForAlertByThreadId`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtRaiseException`
 - **Callers (2 across corpus):** `usercpl!sub_180031054`, `usercpl!sub_1800351BC`
-- **Signature:** `void CBNT_WINAPI PrintersGetCommand_RunDLLA(void* arg1, void* arg2, const char* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI PrintersGetCommand_RunDLLA(void* objectContext, void* context, const char* text, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `OLE_E_WRONGCOMPOBJ`, `RPC_E_CHANGED_MODE`, `CO_E_OLE1DDE_DISABLED`, `E_INVALIDARG`, `E_OUTOFMEMORY`, `E_UNEXPECTED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `STATUS_INVALID_PARAMETER_2`, `STATUS_UNSUCCESSFUL`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_OWNER`, `STATUS_OBJECT_NAME_COLLISION`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`
@@ -10189,18 +10191,18 @@ if (auto res = CbNt::Layers::Shell32::InvokePrintersGetCommand_RunDLLA(nullptr, 
 
 **Kind:** `Function` | **Ordinal:** `150` | **RVA:** `0x25C970` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Printers Get Command Run DLLW`; delegates to `kernelbase!StrChrW`, `kernelbase!StrToIntW`, `kernel32!lstrlenWStub`, `shell32!SHInvokePrinterCommandW`.
+Executes Windows Shell namespace `printers get command run dllw` operation in `shell32.dll`; delegates to `kernelbase!StrChrW`, `kernelbase!StrToIntW`, `kernel32!lstrlenWStub`, `shell32!SHInvokePrinterCommandW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!StrChrW`, `kernelbase!StrToIntW`, `kernel32!lstrlenWStub`, `shell32!SHInvokePrinterCommandW`
-- **Signature:** `void CBNT_WINAPI PrintersGetCommand_RunDLLW(void* arg1, void* arg2, std::uint16_t* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI PrintersGetCommand_RunDLLW(void* objectContext, void* context, std::uint16_t* outputWords, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -10258,33 +10260,33 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `199` | **RVA:** `0x23F480` | **CC:** `stdcall`
 
-Internal/undocumented `shell32.dll` routine implementing `Real Shell Execute A`; delegates to `windows.storage!RealShellExecuteW`; invoked by `dxp!sub_180017790`, `prnfldr!sub_180002460`, `sdshext!sub_180008E00`.
+Executes Windows Shell namespace `real shell execute a` operation in `shell32.dll` (ANSI narrow-character variant); delegates to `windows.storage!RealShellExecuteW`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!RealShellExecuteW`
 - **Callers (3 across corpus):** `dxp!sub_180017790`, `prnfldr!sub_180002460`, `sdshext!sub_180008E00`
-- **Signature:** `void* CBNT_WINAPI RealShellExecuteA(void* arg1, const char* arg2, const char* arg3, const char* arg4, const char* arg5, char* arg6, const char* arg7, char* arg8, std::uint16_t arg9, void** arg10)`
+- **Signature:** `void* CBNT_WINAPI RealShellExecuteA(void* context, const char* text, const char* text2, const char* text3, const char* text4, char* buffer, const char* text5, char* buffer2, std::uint16_t codeUnit, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg2. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg4. |
-| 4 | `arg5` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg5. |
-| 5 | `arg6` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg6. |
-| 6 | `arg7` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg7. |
-| 7 | `arg8` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg8. |
-| 8 | `arg9` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg9. |
-| 9 | `arg10` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg10. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 2 | `text2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text2. |
+| 3 | `text3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text3. |
+| 4 | `text4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text4. |
+| 5 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
+| 6 | `text5` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text5. |
+| 7 | `buffer2` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer2. |
+| 8 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
+| 9 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-char arg6Buf[64]{};
-char arg8Buf[64]{};
-void* arg10Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteA(nullptr, "", "", "", "", arg6Buf, "", arg8Buf, 0U, &arg10Out);
+char bufferBuf[64]{};
+char buffer2Buf[64]{};
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteA(nullptr, "", "", "", "", bufferBuf, "", buffer2Buf, 0U, &outPointerOut);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -10292,34 +10294,34 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `207` | **RVA:** `0x23F4A0` | **CC:** `stdcall`
 
-Internal/undocumented `shell32.dll` routine implementing `Real Shell Execute Ex A`; delegates to `windows.storage!RealShellExecuteW`; invoked by `dxp!sub_180019C1C`, `legacysystemsettings!sub_180007AF4`.
+Executes Windows Shell namespace `real shell execute ex a` operation in `shell32.dll` (ANSI narrow-character variant); delegates to `windows.storage!RealShellExecuteW`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!RealShellExecuteW`
 - **Callers (2 across corpus):** `dxp!sub_180019C1C`, `legacysystemsettings!sub_180007AF4`
-- **Signature:** `void* CBNT_WINAPI RealShellExecuteExA(void* arg1, const char* arg2, const char* arg3, const char* arg4, const char* arg5, char* arg6, const char* arg7, char* arg8, std::uint16_t arg9, void** arg10, std::uint32_t arg11)`
+- **Signature:** `void* CBNT_WINAPI RealShellExecuteExA(void* context, const char* text, const char* text2, const char* text3, const char* text4, char* buffer, const char* text5, char* buffer2, std::uint16_t codeUnit, void** outPointer, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg2. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg4. |
-| 4 | `arg5` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg5. |
-| 5 | `arg6` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg6. |
-| 6 | `arg7` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg7. |
-| 7 | `arg8` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg8. |
-| 8 | `arg9` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg9. |
-| 9 | `arg10` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg10. |
-| 10 | `arg11` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg11. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 2 | `text2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text2. |
+| 3 | `text3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text3. |
+| 4 | `text4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text4. |
+| 5 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
+| 6 | `text5` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text5. |
+| 7 | `buffer2` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer2. |
+| 8 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
+| 9 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+| 10 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-char arg6Buf[64]{};
-char arg8Buf[64]{};
-void* arg10Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteExA(nullptr, "", "", "", "", arg6Buf, "", arg8Buf, 0U, &arg10Out, 0U);
+char bufferBuf[64]{};
+char buffer2Buf[64]{};
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteExA(nullptr, "", "", "", "", bufferBuf, "", buffer2Buf, 0U, &outPointerOut, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -10327,31 +10329,31 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `208` | **RVA:** `0x23F4C0` | **CC:** `stdcall`
 
-Internal/undocumented `shell32.dll` routine implementing `Real Shell Execute Ex W`; delegates to `windows.storage!RealShellExecuteW`.
+Executes Windows Shell namespace `real shell execute ex w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `windows.storage!RealShellExecuteW`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!RealShellExecuteW`
-- **Signature:** `void* CBNT_WINAPI RealShellExecuteExW(void* arg1, const std::uint16_t* arg2, const std::uint16_t* arg3, const std::uint16_t* arg4, const std::uint16_t* arg5, std::uint16_t* arg6, const std::uint16_t* arg7, std::uint16_t* arg8, std::uint16_t arg9, void** arg10, std::uint32_t arg11)`
+- **Signature:** `void* CBNT_WINAPI RealShellExecuteExW(void* context, const std::uint16_t* inputWords, const std::uint16_t* inputWords2, const std::uint16_t* inputWords3, const std::uint16_t* inputWords4, std::uint16_t* outputWords, const std::uint16_t* inputWords5, std::uint16_t* outputWords2, std::uint16_t codeUnit, void** outPointer, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg4. |
-| 4 | `arg5` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg5. |
-| 5 | `arg6` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg6. |
-| 6 | `arg7` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg7. |
-| 7 | `arg8` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg8. |
-| 8 | `arg9` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg9. |
-| 9 | `arg10` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg10. |
-| 10 | `arg11` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg11. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 3 | `inputWords3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words3. |
+| 4 | `inputWords4` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words4. |
+| 5 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 6 | `inputWords5` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words5. |
+| 7 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
+| 8 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
+| 9 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+| 10 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg10Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteExW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &arg10Out, 0U);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteExW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &outPointerOut, 0U);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -10359,30 +10361,30 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `226` | **RVA:** `0x23F4E0` | **CC:** `stdcall`
 
-Internal/undocumented `shell32.dll` routine implementing `Real Shell Execute W`; delegates to `windows.storage!RealShellExecuteW`.
+Executes Windows Shell namespace `real shell execute w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `windows.storage!RealShellExecuteW`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!RealShellExecuteW`
-- **Signature:** `void* CBNT_WINAPI RealShellExecuteW(void* arg1, const std::uint16_t* arg2, const std::uint16_t* arg3, const std::uint16_t* arg4, const std::uint16_t* arg5, std::uint16_t* arg6, const std::uint16_t* arg7, std::uint16_t* arg8, std::uint16_t arg9, void** arg10)`
+- **Signature:** `void* CBNT_WINAPI RealShellExecuteW(void* context, const std::uint16_t* inputWords, const std::uint16_t* inputWords2, const std::uint16_t* inputWords3, const std::uint16_t* inputWords4, std::uint16_t* outputWords, const std::uint16_t* inputWords5, std::uint16_t* outputWords2, std::uint16_t codeUnit, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg4. |
-| 4 | `arg5` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg5. |
-| 5 | `arg6` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg6. |
-| 6 | `arg7` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg7. |
-| 7 | `arg8` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg8. |
-| 8 | `arg9` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg9. |
-| 9 | `arg10` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg10. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 3 | `inputWords3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words3. |
+| 4 | `inputWords4` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words4. |
+| 5 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 6 | `inputWords5` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words5. |
+| 7 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
+| 8 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
+| 9 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg10Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &arg10Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeRealShellExecuteW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, &outPointerOut);
 if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
@@ -10390,18 +10392,18 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `315` | **RVA:** `0x2451B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `Regenerate User Environment`; delegates to `shell32!_alloca_probe`, `ntdll!RtlCreateEnvironment`, `shell32!CopyVariableToUserEnvironment`, `kernel32!GetComputerNameW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`; invoked by `explorerframe!CExplorerFrame::v_WndProc`, `shell32!CDesktopBrowser::_OnSystemParametersChanged`, `shell32!SHELL32_RegenerateUserEnvironment`.
+Executes Windows Shell namespace `regenerate user environment` operation in `shell32.dll`; delegates to `shell32!_alloca_probe`, `ntdll!RtlCreateEnvironment`, `shell32!CopyVariableToUserEnvironment`, `kernel32!GetComputerNameW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER`; Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlCreateEnvironment`, `shell32!CopyVariableToUserEnvironment`, `kernel32!GetComputerNameW`, `shell32!SetUserEnvironmentVariable`, `shell32!GetUserNameAndDomain`, `kernelbase!LocalFree`, `kernelbase!RegOpenKeyExW`, `shcore!SHQueryValueExW`, `kernelbase!SHExpandEnvironmentStringsW`, `kernelbase!RegCloseKey`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`
 - **Callers (4 across corpus):** `explorerframe!CExplorerFrame::v_WndProc`, `shell32!CDesktopBrowser::_OnSystemParametersChanged`, `shell32!SHELL32_RegenerateUserEnvironment`, `windows.cortana.desktop!sub_18004D18C`
-- **Signature:** `std::int32_t CBNT_WINAPI RegenerateUserEnvironment(void* arg1, std::int32_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI RegenerateUserEnvironment(void* context, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_BUFFER_OVERFLOW`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`
@@ -10463,18 +10465,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `316` | **RVA:** `0x248940` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Runs as new user run dllw; delegates to `ucrtbase!memset`, `shell32!GetParameter`, `windows.storage!ShellExecuteExW`.
+Runs as new user run dllw within the Windows Shell namespace; delegates to `ucrtbase!memset`, `shell32!GetParameter`, `windows.storage!ShellExecuteExW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `shell32!GetParameter`, `windows.storage!ShellExecuteExW`
-- **Signature:** `std::int32_t CBNT_WINAPI RunAsNewUser_RunDLLW(std::uintptr_t arg1, std::uintptr_t arg2, const wchar_t* name, std::int32_t arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI RunAsNewUser_RunDLLW(std::uintptr_t contextValue, std::uintptr_t contextValue2, const wchar_t* name, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 | 2 | `name` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying name. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -10514,12 +10516,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~33 decompiled lines.
 - **Callers (8 across corpus):** `display!AdvancedSettingSheetHelper`, `iscsicpl!LaunchiSCSIDialog`, `netplwiz!CUserlistPropertyPage::AddExtraUserPropPages`, `netplwiz!UsersRunDllW`, `srchadmin!CAdvancedOptions::Show`, `wpdshext!_DoDevicePropertySheet`
-- **Signature:** `std::uint32_t CBNT_WINAPI SHAddFromPropSheetExtArray(void* hpsxa, void* lpfnAddPage, std::intptr_t lParam)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SHAddFromPropSheetExtArray(void* hpsxa, void* addPage, std::intptr_t lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hpsxa` | `void*` | `in` | `8/4B` | Type: HPSXA The array of property sheet handlers returned by SHCreatePropSheetExtArray . |
-| 1 | `lpfnAddPage` | `void*` | `in` | `8/4B` | Type: LPFNADDPROPSHEETPAGE A pointer to an AddPropSheetPageProc callback function. It is called once for each property sheet handler. The callback function then returns the information needed to add a page to the handler's property sheet. |
+| 1 | `addPage` | `void*` | `in` | `8/4B` | Type: LPFNADDPROPSHEETPAGE A pointer to an AddPropSheetPageProc callback function. It is called once for each property sheet handler. The callback function then returns the information needed to add a page to the handler's property sheet. |
 | 2 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM A pointer to application-defined data. This data is passed to the callback function specified by lpfnAddPage . |
 
 - **Returns:** Type: UINT Returns the number of pages actually added.
@@ -10577,7 +10579,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `319` | **RVA:** `0x35050` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shappbarmessage)
 
-Sends an appbar message to the system.
+Sends an appbar message to the system. In `shell32.dll`, it accepts 2 parameter(s) (`dwMessage`, `pData`); transitions via `NtUserFindWindowEx`, `NtAlertThreadByThreadIdEx`; returns `std::uintptr_t`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `user32!FindWindowW`, `user32!GetWindowThreadProcessId`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `user32!GetPropW`, `shell32!StringCchPrintfW`, `user32!SendMessageW`, `shell32!wil::ActivityBase<...>::Destroy`, `shell32!wil::details::ThreadFailureCallbackHolder::StopWatching`, `shell32!wil::details::shared_object<wil::ActivityBase<...>::Acti`, `shell32!wil::ActivityBase<...>::ActivityData<...>::~ActivityData`
@@ -10630,12 +10632,12 @@ Gets an enumeration interface that provides access to handlers associated with a
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHAssocEnumHandlersForProtocolByApplication`
-- **Signature:** `std::int32_t CBNT_WINAPI SHAssocEnumHandlersForProtocolByApplication(const wchar_t* protocol, const void* riid, void** enumHandlers)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHAssocEnumHandlersForProtocolByApplication(const wchar_t* protocol, const GUID* riid, void** enumHandlers)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `protocol` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR Pointer to a string that specifies the protocol. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through enumHandlers , typically IID_IEnumAssocHandlers. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through enumHandlers , typically IID_IEnumAssocHandlers. |
 | 2 | `enumHandlers` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . This is typically IEnumAssocHandlers . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -10655,13 +10657,13 @@ Given a Shell namespace item specified in the form of a folder, and an item iden
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHBindToFolderIDListParent`
 - **Callers (30 across corpus):** `comdlg32!CPrintDialog::~CPrintDialog`, `comdlg32!DisplayNameOfAsString`, `comdlg32!CAsyncParser::FindNamesInView`, `cscui!CIDArray::GetItemPath`, `cscui!CCscItemFolder::_BindToUncPath`, `cscui!CSyncItem::_ShellItemGetObject`
-- **Signature:** `std::int32_t CBNT_WINAPI SHBindToFolderIDListParent(void* psfRoot, const void* pidl, const void* riid, void** ppv, void* ppidlLast)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHBindToFolderIDListParent(void* psfRoot, const void* pidl, const GUID* riid, void** ppv, void* ppidlLast)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psfRoot` | `void*` | `in, opt` | `8/4B` | Type: IShellFolder * A pointer to a Shell folder object. If psfRoot is NULL , indicates that the IDList passed is relative to the desktop. |
 | 1 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUIDLIST_RELATIVE A PIDL to bind to, relative to psfRoot . If psfRoot is NULL , this is an absolute IDList relative to the desktop folder. |
-| 2 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Reference to the desired interface ID. This is typically IID_IShellFolder or IID_IShellFolder2, but can be anything supported by the target folder. |
+| 2 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the desired interface ID. This is typically IID_IShellFolder or IID_IShellFolder2, but can be anything supported by the target folder. |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid . This is typically IShellFolder or IShellFolder2 , but can be anything supported by the target folder. |
 | 4 | `ppidlLast` | `void*` | `out, opt` | `8/4B` | Type: PCUITEMID_CHILD* A pointer to the last ID of the pidl parameter, and is a child ID relative to the parent folder returned in ppv . This value can be NULL . |
 
@@ -10682,14 +10684,14 @@ Extends the SHBindToFolderIDListParent function by allowing the caller to specif
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHBindToFolderIDListParentEx`
 - **Callers (28 across corpus):** `comdlg32!SHGetAttributesWithBindCtx`, `comdlg32!SHGetNameAndFlagsW`, `cscui!_GetAttributesFromFolderAndIDList`, `explorerframe!GetRealIDL`, `explorerframe!CNscEnumTask::InternalResumeRT`, `explorerframe!CNscPlusTask::InternalResumeRT`
-- **Signature:** `std::int32_t CBNT_WINAPI SHBindToFolderIDListParentEx(void* psfRoot, const void* pidl, void* ppbc, const void* riid, void** ppv, void* ppidlLast)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHBindToFolderIDListParentEx(void* psfRoot, const void* pidl, void* ppbc, const GUID* riid, void** ppv, void* ppidlLast)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psfRoot` | `void*` | `in, opt` | `8/4B` | Type: IShellFolder * A pointer to a Shell folder object. If psfRoot is NULL , indicates that the IDList passed is relative to the desktop. |
 | 1 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUIDLIST_RELATIVE A PIDL to bind to, relative to psfRoot . If psfRoot is NULL , this is an absolute IDList relative to the desktop folder. |
 | 2 | `ppbc` | `void*` | `in, opt` | `8/4B` | Type: IBindCtx * A pointer to IBindCtx interface on a bind context object to be used during this operation. |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Reference to the desired interface ID. This is typically IID_IShellFolder or IID_IShellFolder2, but can be anything supported by the target folder. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the desired interface ID. This is typically IID_IShellFolder or IID_IShellFolder2, but can be anything supported by the target folder. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid . This is typically IShellFolder or IShellFolder2 , but can be anything supported by the target folder. |
 | 5 | `ppidlLast` | `void*` | `out, opt` | `8/4B` | Type: PCUITEMID_CHILD* A pointer to the last ID of the pidl parameter, and is a child ID relative to the parent folder returned in ppv . This value can be NULL . |
 
@@ -10710,14 +10712,14 @@ Retrieves and binds to a specified object by using the Shell namespace IShellFol
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHBindToObject`
 - **Callers (119 across corpus):** `accessibilitycpl!CNavigateButton::Navigate`, `actioncentercpl!CNavigateButton::Navigate`, `autoplay!sub_18000CFC0`, `cabview!CCabObj::Load`, `cabview!CCabExtract::_DoDragDrop`, `comdlg32!CPrintDialog::CreatePrintBrowser`
-- **Signature:** `std::int32_t CBNT_WINAPI SHBindToObject(void* psf, const void* pidl, void* pbc, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHBindToObject(void* psf, const void* pidl, void* pbc, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psf` | `void*` | `in` | `8/4B` | Type: IShellFolder * A pointer to IShellFolder . This parameter can be NULL . If psf is NULL , this indicates parameter pidl is relative to the desktop. In this case, pidl must specify an absolute ITEMIDLIST . |
 | 1 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUIDLIST_RELATIVE A pointer to a constant ITEMIDLIST to bind to that is relative to psf . If psf is NULL , this is an absolute ITEMIDLIST relative to the desktop folder. |
 | 2 | `pbc` | `void*` | `in, opt` | `8/4B` | Type: IBindCtx * A pointer to IBindCtx interface on a bind context object to be used during this operation. |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Identifier of the interface to return. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Identifier of the interface to return. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer as specified in riid to the bound object. If an error occurs, contains a NULL pointer. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -10737,12 +10739,12 @@ Takes a pointer to a fully qualified item identifier list (PIDL), and returns a 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHBindToParent`
 - **Callers (139 across corpus):** `cabview!SHGetNameAndFlagsW`, `certmgr!sub_1800A3B30`, `comdlg32!FileExplorerTelemetryDesktop::GetParsingName`, `comdlg32!CLookinDropdown::Init`, `comdlg32!SHGetNameAndFlagsW`, `comdlg32!_GetDriveLetter`
-- **Signature:** `std::int32_t CBNT_WINAPI SHBindToParent(const void* pidl, const void* riid, void** ppv, void* ppidlLast)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHBindToParent(const void* pidl, const GUID* riid, void** ppv, void* ppidlLast)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCIDLIST_ABSOLUTE The item's PIDL. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID The REFIID of one of the interfaces exposed by the item's parent object. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID The REFIID of one of the interfaces exposed by the item's parent object. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Type: VOID A pointer to the interface specified by riid . You must release the object when you are finished. |
 | 3 | `ppidlLast` | `void*` | `out` | `8/4B` | Type: PCUITEMID_CHILD* The item's PIDL relative to the parent folder. This PIDL can be used with many of the methods supported by the parent folder's interfaces. |
 
@@ -10758,17 +10760,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `326` | **RVA:** `0x2D42D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHBrowse For Folder`; delegates to `shell32!SHCoInitialize`, `windows.storage!SHChangeNotifyRegisterThread`, `windows.storage!ConvertStrings`, `shell32!wil::details::FeatureImpl<...>::ReportUsage`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `mfc140!CShellManager::BrowseForFolder`, `mfc140d!CShellManager::BrowseForFolder`.
+Executes Windows Shell `browse for folder` operation in `shell32.dll`; delegates to `shell32!SHCoInitialize`, `windows.storage!SHChangeNotifyRegisterThread`, `windows.storage!ConvertStrings`, `shell32!wil::details::FeatureImpl<...>::ReportUsage`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ulFlags & 0x40`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!SHCoInitialize`, `windows.storage!SHChangeNotifyRegisterThread`, `windows.storage!ConvertStrings`, `shell32!wil::details::FeatureImpl<...>::ReportUsage`, `windows.storage!TryBrokerSHBrowseForFolder`, `user32!LoadCursorW`, `user32!SetCursorStub`, `windows.storage!SHGetSetSettings`, `shell32!SHBrowseForFolder2`, `shell32!`anonymous namespace'::TextScaleDialogTemplate`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `mfc140!CShellManager::BrowseForFolder`, `mfc140d!CShellManager::BrowseForFolder`
-- **Signature:** `void* CBNT_WINAPI SHBrowseForFolder(void* lpbi)`
+- **Signature:** `void* CBNT_WINAPI SHBrowseForFolder(void* bitmapInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpbi` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing lpbi storage. |
+| 0 | `bitmapInfo` | `void*` | `inout` | `8/4B` | Pointer (`void*`) referencing bitmap info storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -10787,11 +10789,11 @@ Displays a dialog box that enables the user to select a Shell folder.
 - **Direct Callees:** `shell32!SHCoInitialize`, `windows.storage!SHChangeNotifyRegisterThread`, `windows.storage!ConvertStrings`, `shell32!wil::details::FeatureImpl<...>::ReportUsage`, `windows.storage!TryBrokerSHBrowseForFolder`, `user32!LoadCursorW`, `user32!SetCursorStub`, `windows.storage!SHGetSetSettings`, `shell32!SHBrowseForFolder2`, `shell32!`anonymous namespace'::TextScaleDialogTemplate`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `mfc140!CShellManager::BrowseForFolder`, `mfc140d!CShellManager::BrowseForFolder`
-- **Signature:** `void* CBNT_WINAPI SHBrowseForFolderA(void* lpbi)`
+- **Signature:** `void* CBNT_WINAPI SHBrowseForFolderA(void* bitmapInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpbi` | `void*` | `in` | `8/4B` | Type: LPBROWSEINFO A pointer to a BROWSEINFO structure that contains information used to display the dialog box. |
+| 0 | `bitmapInfo` | `void*` | `in` | `8/4B` | Type: LPBROWSEINFO A pointer to a BROWSEINFO structure that contains information used to display the dialog box. |
 
 - **Returns:** Type: PIDLIST_ABSOLUTE Returns a PIDL that specifies the location of the selected folder relative to the root of the namespace.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -10810,11 +10812,11 @@ Displays a dialog box that enables the user to select a Shell folder.
 - **Direct Callees:** `shell32!SHCoInitialize`, `windows.storage!SHChangeNotifyRegisterThread`, `shell32!wil::details::FeatureImpl<...>::ReportUsage`, `windows.storage!TryBrokerSHBrowseForFolder`, `user32!LoadCursorW`, `user32!SetCursorStub`, `windows.storage!SHGetSetSettings`, `shell32!SHBrowseForFolder2`, `shell32!`anonymous namespace'::TextScaleDialogTemplate`, `shell32!SHFusionDialogBoxIndirectParam`
 - **Syscall Reach:** `NtQuerySystemInformation`, `NtRaiseHardError`, `NtRaiseException`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`
 - **Callers (29 across corpus):** `appmgr!sub_180031D50`, `appverifui!OpenBrowseDirectory`, `azroleui!sub_18002EDF0`, `cabview!CCabExtractCB::CabExtractNotify`, `certmgr!sub_1800A3B30`, `comuid!sub_18000C660`
-- **Signature:** `void* CBNT_WINAPI SHBrowseForFolderW(void* lpbi)`
+- **Signature:** `void* CBNT_WINAPI SHBrowseForFolderW(void* bitmapInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpbi` | `void*` | `in` | `8/4B` | Type: LPBROWSEINFO A pointer to a BROWSEINFO structure that contains information used to display the dialog box. |
+| 0 | `bitmapInfo` | `void*` | `in` | `8/4B` | Type: LPBROWSEINFO A pointer to a BROWSEINFO structure that contains information used to display the dialog box. |
 
 - **Returns:** Type: PIDLIST_ABSOLUTE Returns a PIDL that specifies the location of the selected folder relative to the root of the namespace.
 - **Possible Error / Status Codes:** `S_OK`, `S_FALSE`, `ERROR_POSSIBLE_DEADLOCK`, `ERROR_ACCESS_DENIED`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `STATUS_FAIL_FAST_EXCEPTION`, `STATUS_TIMEOUT`, `STATUS_SUCCESS`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_INSUFFICIENT_RESOURCES`
@@ -10832,12 +10834,12 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCLSIDFromString`
 - **Callers (19 across corpus):** `explorerframe!GetShellFolderTypeFromRegistry`, `explorerframe!InitURLSearchHooks`, `explorerframe!LoadTopView`, `explorerframe!SaveTopView`, `ieframe!CInstClassFactory::CreateInstance`, `ieframe!CSecurityBand::RecordPageActionBlocked`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCLSIDFromString(const wchar_t* psz, void* pclsid)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCLSIDFromString(const wchar_t* psz, GUID* pclsid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psz` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A Unicode string that contains the CLSID in the format, {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx} . |
-| 1 | `pclsid` | `void*` | `out` | `8/4B` | Type: CLSID* A pointer to a CLSID value that, when this function returns successfully, receives the converted string as a CLSID. |
+| 1 | `pclsid` | `GUID*` | `out` | `8/4B` | Type: CLSID* A pointer to a CLSID value that, when this function returns successfully, receives the converted string as a CLSID. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`
@@ -10877,7 +10879,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `645` | **RVA:** `0x1AFC60` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shchangenotification_unlock)
 
-Unlocks shared memory for a change notification.
+Unlocks shared memory for a change notification. In `shell32.dll`, it accepts 1 parameter(s) (`hLock`); delegates to `windows.storage!SHChangeNotification_Unlock`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHChangeNotification_Unlock`
@@ -10972,7 +10974,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `330` | **RVA:** `0x1D23A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj/nf-shlobj-shchangenotifyregisterthread)
 
-Enables asynchronous register and deregister of a thread.
+Enables asynchronous register and deregister of a thread. In `shell32.dll`, it accepts 1 parameter(s) (`status`); delegates to `windows.storage!SHChangeNotifyRegisterThread`; returns `void`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHChangeNotifyRegisterThread`
@@ -10993,7 +10995,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHChangeNotifyRegisterThread(0U); !r
 
 **Kind:** `Function` | **Ordinal:** `331` | **RVA:** `0x2CF140` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHChange Notify Suspend Resume`; delegates to `windows.storage!SHChangeNotifySuspendResume`; invoked by `efsadu!EfsUIUtilpEncryptDirectory`, `efsext!EfsPlatform_SuspendNotificationsAndEncryptFile`, `zipfldr!CopyThreadProc`.
+Changes notify suspend resume within the Windows Shell; delegates to `windows.storage!SHChangeNotifySuspendResume`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHChangeNotifySuspendResume`
@@ -11042,18 +11044,18 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `102` | **CC:** `stdcall` | **x86 stack:** `20B` | **Forwards to:** `api-ms-win-shell-shellcom-l1-1-0.SHCoCreateInstance` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shcocreateinstance)
 
-PE export forwarder to `api-ms-win-shell-shellcom-l1-1-0.SHCoCreateInstance`. [ SHCoCreateInstance is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions. Instead, use CoCreateInstance .] Creates Component Object Model (COM) objects that are implemented in Shell32.dll.
+[ SHCoCreateInstance is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions. Instead, use CoCreateInstance .] Creates Component Object Model (COM) objects that are implemented in Shell32.dll. (Forwarded directly from `shell32!SHCoCreateInstance` to `api-ms-win-shell-shellcom-l1-1-0.SHCoCreateInstance`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `kernelbase!SHCoCreateInstance`; Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `kernelbase!SHCoCreateInstance`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCoCreateInstance(const wchar_t* pszCLSID, const void* pclsid, void* pUnkOuter, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCoCreateInstance(const wchar_t* pszCLSID, const GUID* pclsid, void* pUnkOuter, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszCLSID` | `const wchar_t*` | `in, opt` | `8/4B` | Type: PCWSTR A pointer to a string to convert to a CLSID. If NULL , pclsid is used as the CLSID. |
-| 1 | `pclsid` | `const void*` | `in, opt` | `8/4B` | Type: const CLSID* The CLSID to create. |
+| 1 | `pclsid` | `const GUID*` | `in, opt` | `8/4B` | Type: const CLSID* The CLSID to create. |
 | 2 | `pUnkOuter` | `void*` | `in, opt` | `8/4B` | Type: IUnknown * A pointer to outer IUnknown . Used for aggregation. |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv . |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv . |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns successfully, receives the interface pointer requested in riid . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11068,7 +11070,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `332` | **CC:** `stdcall` | **Forwards to:** `ext-ms-win-shell32-shellcom-l1-1-0.SHCoCreateInstanceWorker`
 
-PE export forwarder `shell32!SHCoCreateInstanceWorker` forwarding directly to `ext-ms-win-shell32-shellcom-l1-1-0.SHCoCreateInstanceWorker` (resolved host `windows.storage!SHCoCreateInstanceWorker`).
+Executes Windows Shell `co create instance worker` operation in `windows.storage.dll`; delegates to `windows.storage!SHCoCreateInstanceWorker`. (Forwarded directly from `shell32!SHCoCreateInstanceWorker` to `ext-ms-win-shell32-shellcom-l1-1-0.SHCoCreateInstanceWorker`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `windows.storage!SHCoCreateInstanceWorker`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!SHCoCreateInstanceWorker`
@@ -11099,11 +11101,11 @@ Creates an IApplicationAssociationRegistration object based on the stock impleme
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateAssociationRegistration`
 - **Callers (16 across corpus):** `rdpcorets!VerifyDocAllowed`, `smartactionplatform!SmartActionPlatform::AppEntityActionManager::Populat`, `tspubwmi!FindExtensionOwnedByApp`, `tsworkspace!sub_180056F1C`, `tsworkspace!sub_180058A88`, `twinui!SyncActionProtocolSettings`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateAssociationRegistration(const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateAssociationRegistration(const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the requested interface. |
+| 0 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the requested interface. |
 | 1 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the address of a pointer to the IApplicationAssociationRegistration object. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11118,32 +11120,32 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `334` | **RVA:** `0x2D6AA0` | **CC:** `stdcall` | **x86 stack:** `44B`
 
-Creates category enum; delegates to `shell32!CCategoryEnum_CreateInstance`, `shcore!IUnknown_SetSite`.
+Creates category enum within the Windows Shell; delegates to `shell32!CCategoryEnum_CreateInstance`, `shcore!IUnknown_SetSite`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~42 decompiled lines.
 - **Direct Callees:** `shell32!CCategoryEnum_CreateInstance`, `shcore!IUnknown_SetSite`
 - **Callers (3 across corpus):** `windows.storage!CFilterCreationTask::_ComputeOrFiltersFromView`, `windows.storage!CEnumTask::_CreateStackItems`, `windows.storage!CViewFilters::_GetSiblingEnum`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateCategoryEnum(std::uintptr_t arg1, std::uintptr_t arg2, std::uintptr_t arg3, std::int32_t arg4, std::int32_t arg5, std::int32_t arg6, std::int32_t arg7, std::uintptr_t arg8, void* punkSite, std::uintptr_t arg10, std::uint64_t* arg11)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateCategoryEnum(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::int32_t value, std::int32_t value2, std::int32_t value3, std::int32_t value4, std::uintptr_t contextValue4, void* punkSite, std::uintptr_t contextValue5, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
-| 7 | `arg8` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg8. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `contextValue3` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value3. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 4 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 5 | `value3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value3. |
+| 6 | `value4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value4. |
+| 7 | `contextValue4` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value4. |
 | 8 | `punkSite` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing punk site storage. |
-| 9 | `arg10` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg10. |
-| 10 | `arg11` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg11 storage. |
+| 9 | `contextValue5` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value5. |
+| 10 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint64_t arg11Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHCreateCategoryEnum(0ULL, 0ULL, 0ULL, 0, 0, 0, 0, 0ULL, nullptr, 0ULL, &arg11Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHCreateCategoryEnum(0ULL, 0ULL, 0ULL, 0, 0, 0, 0, 0ULL, nullptr, 0ULL, &outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -11151,12 +11153,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `335` | **RVA:** `0x240240` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shcreatedataobject)
 
-Creates a data object in a parent folder.
+Creates a data object in a parent folder. In `shell32.dll`, it accepts 6 parameter(s) (`pidlFolder`, `cidl`, `apidl`, `pdtInner` (+2 more)); delegates to `windows.storage!SHCreateDataObject`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateDataObject`
 - **Callers (16 across corpus):** `cscui!CCscItemFolder::GetUIObjectOf`, `cscui!CKnownFoldersFolder::GetUIObjectOf`, `cscui!CMappedDrivesFolder::GetUIObjectOf`, `cscui!CRootFolder::GetUIObjectOf`, `devicecenter!CDeviceCenterFolder::GetUIObjectOf`, `devicepairingfolder!CBluewireFolder::GetUIObjectOf`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDataObject(const void* pidlFolder, std::uint32_t cidl, const void* apidl, void* pdtInner, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDataObject(const void* pidlFolder, std::uint32_t cidl, const void* apidl, void* pdtInner, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -11164,7 +11166,7 @@ Creates a data object in a parent folder.
 | 1 | `cidl` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The number of file objects or subfolders specified in the apidl parameter. |
 | 2 | `apidl` | `const void*` | `in, opt` | `8/4B` | Type: PCUITEMID_CHILD_ARRAY An array of pointers to constant ITEMIDLIST structures, each of which uniquely identifies a file object or subfolder relative to the parent folder. |
 | 3 | `pdtInner` | `void*` | `in, opt` | `8/4B` | Type: IDataObject * A pointer to interface IDataObject . This parameter can be NULL . |
-| 4 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv . This must be IID_IDataObject. |
+| 4 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv . This must be IID_IDataObject. |
 | 5 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns successfully, contains the IDataObject interface pointer requested in riid . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11184,12 +11186,12 @@ Creates an object that represents the Shell's default context menu implementatio
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CDefFolderMenu::CDefFolderMenu`, `shell32!CDefFolderMenu::Initialize`, `kernelbase!QISearch`, `shell32!CDefFolderMenu::Release`
 - **Callers (60 across corpus):** `appresolver!sub_18002EEF0`, `castingshellext!GetContextMenuForContentDirectoryFolder`, `castingshellext!GetContextMenuForMediaServerFolder`, `cscui!CscMenu_CreateDefaultContextMenu`, `devicecenter!CDeviceCenterFolder::CreateViewObject`, `devicecenter!CDelegateFolderBase::GetUIObjectOf`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDefaultContextMenu(const void* pdcm, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDefaultContextMenu(const void* pdcm, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pdcm` | `const void*` | `in` | `8/4B` | Type: const DEFCONTEXTMENU * A pointer to a constant DEFCONTEXTMENU structure. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Reference to the interface ID of the interface on which to base the object. This is typically the IID of IContextMenu , IContextMenu2 , or IContextMenu3 . |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the interface ID of the interface on which to base the object. This is typically the IID of IContextMenu , IContextMenu2 , or IContextMenu3 . |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11209,11 +11211,11 @@ Creates a standard icon extractor, whose defaults can be further configured via 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateDefaultExtractIcon`
 - **Callers (20 across corpus):** `castingshellext!GetExtractIconForContentDirectoryFolder`, `castingshellext!GetExtractIconForMediaServerFolder`, `cscui!CRootFolder::_GetUIObjectOf_ExtractIcon`, `devicecenter!CDelegateFolderBaseNoUI::GetUIObjectOf`, `devicecenter!CDeviceCenterFolder::GetUIObjectOf`, `devicepairingfolder!CBluewireFolder::GetUIObjectOf`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDefaultExtractIcon(const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDefaultExtractIcon(const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to interface ID. |
+| 0 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to interface ID. |
 | 1 | `ppv` | `void**` | `out` | `8/4B` | Type: void The address of IDefaultExtractIconInit interface pointer. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11279,13 +11281,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateDirectoryExAStub`
 - **Callers (1 across corpus):** `msoert2!HrCreateDirectoryIfDoesntExist`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDirectoryExA(HWND hwnd, const char* pszPath, const void* psa)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDirectoryExA(HWND hwnd, const char* pszPath, const SECURITY_ATTRIBUTES* psa)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to a parent window. This parameter can be set to NULL if no user interface will be displayed. |
 | 1 | `pszPath` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string specifying the fully qualified path of the directory. This string is of maximum length of 248 characters, including the terminating null character. |
-| 2 | `psa` | `const void*` | `in, opt` | `8/4B` | Type: const SECURITY_ATTRIBUTES * A pointer to a SECURITY_ATTRIBUTES structure with the directory's security attribute. Set this parameter to NULL if no security attributes need to be set. |
+| 2 | `psa` | `const SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | Type: const SECURITY_ATTRIBUTES * A pointer to a SECURITY_ATTRIBUTES structure with the directory's security attribute. Set this parameter to NULL if no security attributes need to be set. |
 
 - **Returns:** Type: int Returns ERROR_SUCCESS if successful. If the operation fails, other error codes can be returned, including those listed here. For values not specifically listed, see System Error Codes .
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_PATHNAME`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_PATH_NOT_FOUND`, `ERROR_FILE_EXISTS`, `ERROR_ALREADY_EXISTS`, `ERROR_CANCELLED`
@@ -11303,13 +11305,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHCreateDirectoryExWWorker`
 - **Callers (45 across corpus):** `appventvirtualization!AppV::Client::Container::VirtualRegistryConfiguratio`, `appventvirtualization!file::copy`, `appventvirtualization!AppV::Client::Virtualization::PackageConfigManagerIm`, `appvorchestration!sub_18001E980`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDirectoryExW(HWND hwnd, const wchar_t* pszPath, const void* psa)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDirectoryExW(HWND hwnd, const wchar_t* pszPath, const SECURITY_ATTRIBUTES* psa)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to a parent window. This parameter can be set to NULL if no user interface will be displayed. |
 | 1 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string specifying the fully qualified path of the directory. This string is of maximum length of 248 characters, including the terminating null character. |
-| 2 | `psa` | `const void*` | `in, opt` | `8/4B` | Type: const SECURITY_ATTRIBUTES * A pointer to a SECURITY_ATTRIBUTES structure with the directory's security attribute. Set this parameter to NULL if no security attributes need to be set. |
+| 2 | `psa` | `const SECURITY_ATTRIBUTES*` | `in, opt` | `8/4B` | Type: const SECURITY_ATTRIBUTES * A pointer to a SECURITY_ATTRIBUTES structure with the directory's security attribute. Set this parameter to NULL if no security attributes need to be set. |
 
 - **Returns:** Type: int Returns ERROR_SUCCESS if successful. If the operation fails, other error codes can be returned, including those listed here. For values not specifically listed, see System Error Codes .
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_PATHNAME`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_PATH_NOT_FOUND`, `ERROR_FILE_EXISTS`, `ERROR_ALREADY_EXISTS`, `ERROR_CANCELLED`
@@ -11322,25 +11324,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `341` | **RVA:** `0x13C5B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Creates drv ext icon; delegates to `shell32!operator new`, `shell32!CExtractIconBase::CExtractIconBase`, `kernelbase!StrDupW`, `shell32!CExtractIconBase::QueryInterface`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Creates drv ext icon within the Windows Shell; delegates to `shell32!operator new`, `shell32!CExtractIconBase::CExtractIconBase`, `kernelbase!StrDupW`, `shell32!CExtractIconBase::QueryInterface`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CExtractIconBase::CExtractIconBase`, `kernelbase!StrDupW`, `shell32!CExtractIconBase::QueryInterface`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (1 across corpus):** `windows.storage!CDrivesFolder::GetUIObjectOf`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDrvExtIcon(const wchar_t* pszSrch, void* arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateDrvExtIcon(const wchar_t* pszSrch, void* context, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszSrch` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying srch. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHCreateDrvExtIcon(L"", nullptr, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHCreateDrvExtIcon(L"", nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -11353,13 +11355,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateFileExtractIconW`
 - **Callers (8 across corpus):** `cabview!CCabFolder::GetUIObjectOf`, `fhshl!CFhFolder::GetUIObjectOf`, `sdshext!sub_180008E00`, `windows.internal.shell.broker!sub_18000A280`, `windows.internal.shell.broker!sub_18000BD70`, `wpdshext!CContentFolder::GetUIObjectOf`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateFileExtractIconW(const wchar_t* pszFile, std::uint32_t dwFileAttributes, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateFileExtractIconW(const wchar_t* pszFile, std::uint32_t dwFileAttributes, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated string that specifies the file system object. The buffer must not exceed MAX_PATH characters in length. |
 | 1 | `dwFileAttributes` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD A combination of one or more file attribute flags (FILE_ATTRIBUTE_* values as defined in Winnt.h) that specify the type of object. |
-| 2 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Reference to the desired interface ID of the icon extractor interface to create. This must be either IID_IExtractIconA or IID_IExtractIconW. |
+| 2 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the desired interface ID of the icon extractor interface to create. This must be either IID_IExtractIconA or IID_IExtractIconW. |
 | 3 | `ppv` | `void**` | `in` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid . This is typically IExtractIcon . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11379,12 +11381,12 @@ Creates and initializes a Shell item object from a pointer to an item identifier
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateItemFromIDList`
 - **Callers (190 across corpus):** `aeinv!OrphanFileFinder::GetTargetDirectoryFromShortcut`, `bwcontexthandler!_AddPagesHandler`, `comdlg32!PiiSafeShellitemParsingNameProperties::PiiSafeShelli`, `comdlg32!<...>::operator()`, `comdlg32!ConvertIDListEnumMode`, `comdlg32!SyncProviderTelemetryHelpers::GetFilePath`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemFromIDList(const void* pidl, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemFromIDList(const void* pidl, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCIDLIST_ABSOLUTE The source PIDL. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the requested interface. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the requested interface. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid. This will typically be IShellItem or IShellItem2 . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11399,18 +11401,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `343` | **RVA:** `0x2403A0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateitemfromparsingname)
 
-Creates and initializes a Shell item object from a parsing name.
+Creates and initializes a Shell item object from a parsing name. In `shell32.dll`, it accepts 4 parameter(s) (`pszPath`, `pbc`, `riid`, `ppv`); delegates to `windows.storage!SHCreateItemFromParsingName`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateItemFromParsingName`
 - **Callers (150 across corpus):** `aeinv!OrphanFileFinder::GetApplicationFilesFromShortcut`, `appventsubsystems64!vshell::utils::map_shell_item`, `appventsubsystems64!appv::shell::shell_item::set_path`, `appventvirtualization!files::delete_root`, `btpanui!LaunchDeviceCenter`, `cloudrestorelauncher!BackgroundBackupRestoreHandler::ComputePictureDetail`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemFromParsingName(const wchar_t* pszPath, void* pbc, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemFromParsingName(const wchar_t* pszPath, void* pbc, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a display name. |
 | 1 | `pbc` | `void*` | `in, opt` | `8/4B` | Type: IBindCtx * Optional. A pointer to a bind context used to pass parameters as inputs and outputs to the parsing function. |
-| 2 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv , typically IID_IShellItem or IID_IShellItem2 . |
+| 2 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv , typically IID_IShellItem or IID_IShellItem2 . |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns successfully, contains the interface pointer requested in riid . This is typically IShellItem or IShellItem2 . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11430,14 +11432,14 @@ Creates and initializes a Shell item object from a relative parsing name.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateItemFromRelativeName`
 - **Callers (12 across corpus):** `playlistfolder!CPlaylistDocument::Save`, `printwsdahost!PrintDialog::CDcaTools::HostDCA`, `settingshandlers_nt!_MapExtensionToAppItem`, `twinui!CFilePickerController::GetSaveDialogResults`, `twinui!_MapExtensionToAppItem`, `twinui!CCachedFileUpdateManager::_SetInitialLocation`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemFromRelativeName(void* psiParent, const wchar_t* pszName, void* pbc, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemFromRelativeName(void* psiParent, const wchar_t* pszName, void* pbc, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psiParent` | `void*` | `in` | `8/4B` | Type: IShellItem * A pointer to the parent Shell item. |
 | 1 | `pszName` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null-terminated, Unicode string that specifies a display name that is relative to the psiParent . |
 | 2 | `pbc` | `void*` | `in` | `8/4B` | Type: IBindCtx * A pointer to a bind context that controls the parsing operation. This parameter can be NULL . |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to an interface ID. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to an interface ID. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid. This will usually be IShellItem or IShellItem2 . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11457,14 +11459,14 @@ Creates a Shell item object for a single file that exists inside a known folder.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateItemInKnownFolder`
 - **Callers (122 across corpus):** `appresolver!sub_180006FE0`, `appresolver!sub_18003BA84`, `appresolver!sub_18007BA7C`, `appresolver!sub_18007C018`, `appresolver!sub_180082920`, `comdlg32!CFileValidate::SetItems`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemInKnownFolder(const void* kfid, std::uint32_t dwKFFlags, const wchar_t* pszItem, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemInKnownFolder(const void* kfid, std::uint32_t dwKFFlags, const wchar_t* pszItem, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `kfid` | `const void*` | `in` | `8/4B` | Type: REFKNOWNFOLDERID A reference to the KNOWNFOLDERID , a GUID that identifies the folder that contains the item. |
 | 1 | `dwKFFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD Flags that specify special options in the object retrieval. This value can be 0; otherwise, one or more of the KNOWN_FOLDER_FLAG values. |
 | 2 | `pszItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: PCWSTR A pointer to a null-terminated buffer that contains the file name of the new item as a Unicode string. This parameter can also be NULL . In this case, an IShellItem that represents the known folder itself is created. |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface that represents the item, retrieved through ppv . This value is typically IID_IShellItem or IID_IShellItem2. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface that represents the item, retrieved through ppv . This value is typically IID_IShellItem or IID_IShellItem2. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns successfully, contains the interface pointer requested in riid . This is typically IShellItem or IShellItem2 . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11479,19 +11481,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `346` | **RVA:** `0x240400` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateitemwithparent)
 
-Create a Shell item, given a parent folder and a child item ID.
+Create a Shell item, given a parent folder and a child item ID. In `shell32.dll`, it accepts 5 parameter(s) (`pidlParent`, `psfParent`, `pidl`, `riid` (+1 more)); delegates to `windows.storage!SHCreateItemWithParent`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateItemWithParent`
 - **Callers (47 across corpus):** `comdlg32!CItemAncestorIterator::Next`, `comdlg32!SHCreateOriginalItemBindCtx`, `comdlg32!CFileOpenSave::ShouldShow`, `comdlg32!CFileOpenSave::_EnumItemObjects`, `comdlg32!CLookinDropdown::_UpdateLevel`, `comdlg32!CFileOpenSave::s_SelFocusEnumCB`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemWithParent(const void* pidlParent, void* psfParent, const void* pidl, const void* riid, void** ppvItem)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateItemWithParent(const void* pidlParent, void* psfParent, const void* pidl, const GUID* riid, void** ppvItem)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pidlParent` | `const void*` | `in` | `8/4B` | Type: PCIDLIST_ABSOLUTE The IDList of the parent folder of the item being created; the IDList of psfParent . This parameter can be NULL , if psfParent is specified. |
 | 1 | `psfParent` | `void*` | `in` | `8/4B` | Type: IShellFolder * A pointer to IShellFolder interface that specifies the shell data source of the child item specified by the pidl .This parameter can be NULL , if pidlParent is specified. |
 | 2 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCUITEMID_CHILD A child item ID relative to its parent folder specified by psfParent or pidlParent . |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to an interface ID. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to an interface ID. |
 | 4 | `ppvItem` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid. This will typically be IShellItem or IShellItem2 . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11506,7 +11508,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `347` | **RVA:** `0x1C38C0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Creates local server run dll; delegates to `shlwapi!GUIDFromStringA`, `shell32!_CreateDesktopLocalServer`.
+Creates local server run dll within the Windows Shell; delegates to `shlwapi!GUIDFromStringA`, `shell32!_CreateDesktopLocalServer`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~11 decompiled lines.
 - **Direct Callees:** `shlwapi!GUIDFromStringA`, `shell32!_CreateDesktopLocalServer`
@@ -11671,7 +11673,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `351` | **RVA:** `0x1C3CE0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateshellitemarray)
 
-Creates a Shell item array object.
+Creates a Shell item array object. In `shell32.dll`, it accepts 5 parameter(s) (`pidlParent`, `psf`, `cidl`, `ppidl` (+1 more)); delegates to `windows.storage!STORAGE_SHCreateShellItemArray`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHCreateShellItemArray`
@@ -11698,17 +11700,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `352` | **RVA:** `0x1C5060` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateshellitemarrayfromdataobject)
 
-Creates a Shell item array object from a data object.
+Creates a Shell item array object from a data object. In `shell32.dll`, it accepts 3 parameter(s) (`pdo`, `riid`, `ppv`); delegates to `windows.storage!STORAGE_SHCreateShellItemArrayFromDataObject`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHCreateShellItemArrayFromDataObject`
 - **Callers (21 across corpus):** `comdlg32!CFileOpenSave::_EnumItemObjects`, `console!ConsolePropertySheetHandler::_ShouldAddPropertySheet`, `cscui!CContextMenuExt::QueryContextMenu`, `devicecenter!GetFirstItemInDataObject`, `devicecenter!GetPidlFromDataObject`, `dxp!sub_180019538`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateShellItemArrayFromDataObject(void* pdo, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateShellItemArrayFromDataObject(void* pdo, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pdo` | `void*` | `in` | `8/4B` | Type: IDataObject * A pointer to IDataObject interface. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the desired interface ID. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the desired interface ID. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . This is typically IShellItemArray . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11748,17 +11750,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `354` | **RVA:** `0x240560` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shcreateshellitemarrayfromshellitem)
 
-Creates an array of one element from a single Shell item.
+Creates an array of one element from a single Shell item. In `shell32.dll`, it accepts 3 parameter(s) (`psi`, `riid`, `ppv`); delegates to `windows.storage!SHCreateShellItemArrayFromShellItem`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHCreateShellItemArrayFromShellItem`
 - **Callers (24 across corpus):** `appresolver!sub_1800549FC`, `comdlg32!IUnknown_GetSelectedItemArrayOrFolder`, `comdlg32!CFileOpenSave::_GetItems`, `comdlg32!CFileOpenSave::_ResolveFolderPath`, `cscui!GetContainedLocationsFromSite`, `deviceelementsource!DeviceContainerTile::_OnGetAppDescription`
-- **Signature:** `std::int32_t CBNT_WINAPI SHCreateShellItemArrayFromShellItem(void* psi, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHCreateShellItemArrayFromShellItem(void* psi, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psi` | `void*` | `in` | `8/4B` | Type: IShellItem * Pointer to IShellItem object that represents the item. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv , typically IID_IShellItemArray. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv , typically IID_IShellItemArray. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . This is typically a pointer to an IShellItemArray . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -11798,19 +11800,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `3` | **RVA:** `0x2405C0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shdefextracticona)
 
-Provides a default handler to extract an icon from a file.
+Provides a default handler to extract an icon from a file. In `shell32.dll`, it accepts 6 parameter(s) (`pszIconFile`, `iIndex`, `uFlags`, `phiconLarge` (+2 more)); delegates to `windows.storage!SHDefExtractIconA`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHDefExtractIconA`
-- **Signature:** `std::int32_t CBNT_WINAPI SHDefExtractIconA(const char* pszIconFile, std::int32_t iIndex, std::uint32_t uFlags, void* phiconLarge, void* phiconSmall, std::uint32_t nIconSize)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHDefExtractIconA(const char* pszIconFile, std::int32_t iIndex, std::uint32_t uFlags, HICON* phiconLarge, HICON* phiconSmall, std::uint32_t nIconSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszIconFile` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated buffer that contains the path and name of the file from which the icon is extracted. |
 | 1 | `iIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The location of the icon within the file named in pszIconFile . If this is a positive number, it refers to the zero-based position of the icon in the file. |
 | 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A flag that controls the icon extraction. GIL_SIMULATEDOC Overlays the extracted icon on the default document icon to create the final icon. This icon can be used when no more appropriate icon can be found or retrieved. |
-| 3 | `phiconLarge` | `void*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the large version of the icon specified in the LOWORD of nIconSize . This value can be NULL . |
-| 4 | `phiconSmall` | `void*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the small version of the icon specified in the HIWORD of nIconSize . |
+| 3 | `phiconLarge` | `HICON*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the large version of the icon specified in the LOWORD of nIconSize . This value can be NULL . |
+| 4 | `phiconSmall` | `HICON*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the small version of the icon specified in the HIWORD of nIconSize . |
 | 5 | `nIconSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A value that contains the large icon size in its LOWORD and the small icon size in its HIWORD . Size is measured in pixels. Pass 0 to specify default large and small sizes. |
 
 - **Returns:** Type: HRESULT This function can return one of these values.
@@ -11824,20 +11826,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `6` | **RVA:** `0x2405E0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shdefextracticonw)
 
-Provides a default handler to extract an icon from a file.
+Provides a default handler to extract an icon from a file. In `shell32.dll`, it accepts 6 parameter(s) (`pszIconFile`, `iIndex`, `uFlags`, `phiconLarge` (+2 more)); delegates to `windows.storage!SHDefExtractIconW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHDefExtractIconW`
 - **Callers (37 across corpus):** `aclui!CDUIDialog<...>::OnInitDialog`, `aclui!CAdvancedSecurityDialog::OnInitDialog`, `aclui!CPermPage::OnOpenEditor`, `aclui!EditSecurity`, `audiohandlers!sub_180060740`
-- **Signature:** `std::int32_t CBNT_WINAPI SHDefExtractIconW(const wchar_t* pszIconFile, std::int32_t iIndex, std::uint32_t uFlags, void* phiconLarge, void* phiconSmall, std::uint32_t nIconSize)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHDefExtractIconW(const wchar_t* pszIconFile, std::int32_t iIndex, std::uint32_t uFlags, HICON* phiconLarge, HICON* phiconSmall, std::uint32_t nIconSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszIconFile` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A pointer to a null-terminated buffer that contains the path and name of the file from which the icon is extracted. |
 | 1 | `iIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The location of the icon within the file named in pszIconFile . If this is a positive number, it refers to the zero-based position of the icon in the file. |
 | 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A flag that controls the icon extraction. GIL_SIMULATEDOC Overlays the extracted icon on the default document icon to create the final icon. This icon can be used when no more appropriate icon can be found or retrieved. |
-| 3 | `phiconLarge` | `void*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the large version of the icon specified in the LOWORD of nIconSize . This value can be NULL . |
-| 4 | `phiconSmall` | `void*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the small version of the icon specified in the HIWORD of nIconSize . |
+| 3 | `phiconLarge` | `HICON*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the large version of the icon specified in the LOWORD of nIconSize . This value can be NULL . |
+| 4 | `phiconSmall` | `HICON*` | `out, opt` | `8/4B` | Type: HICON* A pointer to an HICON that, when this function returns successfully, receives the handle of the small version of the icon specified in the HIWORD of nIconSize . |
 | 5 | `nIconSize` | `std::uint32_t` | `in` | `4/4B` | Type: UINT A value that contains the large icon size in its LOWORD and the small icon size in its HIWORD . |
 
 - **Returns:** Type: HRESULT This function can return one of these values.
@@ -11900,25 +11902,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `355` | **RVA:** `0xC98C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Add To Back Icon Table`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::AddToBackIconTable`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `windows.storage!Shell_GetStockImageIndex`, `windows.storage!_GetILIndexGivenPXIcon`, `windows.storage!SHAddIconsToCache`.
+Executes Windows Shell `ell32 add to back icon table` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::AddToBackIconTable`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::AddToBackIconTable`, `ntdll!RtlLeaveCriticalSection`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (4 across corpus):** `windows.storage!Shell_GetStockImageIndex`, `windows.storage!_GetILIndexGivenPXIcon`, `windows.storage!SHAddIconsToCache`, `windows.storage!Shell_GetCachedImageIndexW`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_AddToBackIconTable(void* arg1, std::int32_t* arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_AddToBackIconTable(void* context, std::int32_t* outInt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
 ```cpp
-std::int32_t arg2Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_AddToBackIconTable(nullptr, &arg2Val);
+std::int32_t outIntVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_AddToBackIconTable(nullptr, &outIntVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -11926,20 +11928,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `356` | **RVA:** `0x1CFDD0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Add To Front Icon Table`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::AddToIconTable`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 add to front icon table` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::AddToIconTable`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::AddToIconTable`, `ntdll!RtlLeaveCriticalSection`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_AddToFrontIconTable(const std::uint16_t* arg1, std::int32_t arg2, std::uint32_t arg3, std::int32_t arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_AddToFrontIconTable(const std::uint16_t* inputWords, std::int32_t value, std::uint32_t flags, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -11952,19 +11954,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `357` | **RVA:** `0x1B4020` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Are All Items Available`; delegates to `shell32!AreAllItemsAvailable`; invoked by `explorerframe!VerifyAndDownloadCloudItem`, `windows.storage!CDownloadedItemsCache::DownloadItemsIfNeeded`, `windows.storage!CInvokeCreateProcessVerb::ProcessCommandTemplate`.
+Executes Windows Shell `ell32 are all items available` operation in `shell32.dll`; delegates to `shell32!AreAllItemsAvailable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!AreAllItemsAvailable`
 - **Callers (3 across corpus):** `explorerframe!VerifyAndDownloadCloudItem`, `windows.storage!CDownloadedItemsCache::DownloadItemsIfNeeded`, `windows.storage!CInvokeCreateProcessVerb::ProcessCommandTemplate`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_AreAllItemsAvailable(std::int32_t arg1, HWND arg2, void* arg3, void* arg4)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_AreAllItemsAvailable(std::int32_t value, HWND window, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
-| 1 | `arg2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 1 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -11977,23 +11979,23 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `358` | **RVA:** `0x30B640` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CCommon Places Folder Create Instance`; delegates to `shell32!operator new`, `shell32!CCommonPlaceFolder::CCommonPlaceFolder`.
+Executes Windows Shell `ell32 c common places folder create instance` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CCommonPlaceFolder::CCommonPlaceFolder`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CCommonPlaceFolder::CCommonPlaceFolder`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CCommonPlacesFolder_CreateInstance(std::uintptr_t arg1, std::uintptr_t arg2, std::uint64_t* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CCommonPlacesFolder_CreateInstance(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CCommonPlacesFolder_CreateInstance(0ULL, 0ULL, &arg3Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CCommonPlacesFolder_CreateInstance(0ULL, 0ULL, &outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12001,15 +12003,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `359` | **RVA:** `0x30B650` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Close Session`; delegates to `shell32!SHTraceSQMCount`, `shell32!operator new`, `shcore!SHCreateThread`, `shell32!CCloseSession::`scalar deleting destructor'`.
+Executes Windows Shell `ell32 cd burn close session` operation in `shell32.dll`; delegates to `shell32!SHTraceSQMCount`, `shell32!operator new`, `shcore!SHCreateThread`, `shell32!CCloseSession::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHTraceSQMCount`, `shell32!operator new`, `shcore!SHCreateThread`, `shell32!CCloseSession::`scalar deleting destructor'`
-- **Signature:** `void CBNT_WINAPI SHELL32_CDBurn_CloseSession(std::int32_t arg1)`
+- **Signature:** `void CBNT_WINAPI SHELL32_CDBurn_CloseSession(std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -12021,15 +12023,15 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_CloseSession(0); !res
 
 **Kind:** `Function` | **Ordinal:** `360` | **RVA:** `0x30B660` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Drive Supported For Data Burn`; delegates to `shell32!CCDBurn::_GetCachedDriveInfo`.
+Executes Windows Shell `ell32 cd burn drive supported for data burn` operation in `shell32.dll`; delegates to `shell32!CCDBurn::_GetCachedDriveInfo`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `shell32!CCDBurn::_GetCachedDriveInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_DriveSupportedForDataBurn(const std::uint16_t* arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_DriveSupportedForDataBurn(const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -12042,15 +12044,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `361` | **RVA:** `0x30B670` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Erase`; delegates to `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::DriveSupportsBurning`, `shell32!CCDBurn::InitNew`.
+Executes Windows Shell `ell32 cd burn erase` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::DriveSupportsBurning`, `shell32!CCDBurn::InitNew`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::DriveSupportsBurning`, `shell32!CCDBurn::InitNew`, `propsys!PSPropertyBag_WriteBOOL`, `shell32!CCDBurn::_ShowWizardOnSeparateThread`, `shell32!CCDBurn::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_Erase(std::uint32_t arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_Erase(std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
@@ -12063,24 +12065,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `362` | **RVA:** `0x1D9A60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Get CDInfo`; delegates to `shell32!CCDBurn::_GetCachedDriveInfo`, `shell32!CCDBurn::_GetCachedMediaInfo`.
+Executes Windows Shell `ell32 cd burn get cd info` operation in `shell32.dll`; delegates to `shell32!CCDBurn::_GetCachedDriveInfo`, `shell32!CCDBurn::_GetCachedMediaInfo`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Direct Callees:** `shell32!CCDBurn::_GetCachedDriveInfo`, `shell32!CCDBurn::_GetCachedMediaInfo`, `shell32!WPP_SF_Sd`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_GetCDInfo(const std::uint16_t* arg1, std::uint32_t* arg2, std::uint32_t* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_GetCDInfo(const std::uint16_t* inputWords, std::uint32_t* outValue, std::uint32_t* outValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg3 storage. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 2 | `outValue2` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value2 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-std::uint32_t arg2Val{};
-std::uint32_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetCDInfo(nullptr, &arg2Val, &arg3Val);
+std::uint32_t outValueVal{};
+std::uint32_t outValue2Val{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetCDInfo(nullptr, &outValueVal, &outValue2Val);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12088,24 +12090,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `363` | **RVA:** `0x21DB50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Get Live FSDisc Info`; delegates to `windows.storage!SHRestricted`, `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::DriveSupportsBurning`.
+Executes Windows Shell `ell32 cd burn get live fs disc info` operation in `shell32.dll`; delegates to `windows.storage!SHRestricted`, `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::DriveSupportsBurning`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!SHRestricted`, `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::DriveSupportsBurning`, `shell32!CCDBurn::_GetTaskInfo`, `shell32!CCDBurn::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_GetLiveFSDiscInfo(std::uint32_t arg1, std::int32_t* arg2, std::int32_t* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_GetLiveFSDiscInfo(std::uint32_t flags, std::int32_t* outInt, std::int32_t* outInt2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
-| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg3 storage. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
+| 2 | `outInt2` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int2 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_ACCESSDENIED`, `E_OUTOFMEMORY`
 ```cpp
-std::int32_t arg2Val{};
-std::int32_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetLiveFSDiscInfo(0U, &arg2Val, &arg3Val);
+std::int32_t outIntVal{};
+std::int32_t outInt2Val{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetLiveFSDiscInfo(0U, &outIntVal, &outInt2Val);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12113,23 +12115,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `364` | **RVA:** `0x1CE230` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Get Staging Path Or Normal Path`; delegates to `windows.storage!GetTargetItemFromMergedFolderItem`.
+Executes Windows Shell `ell32 cd burn get staging path or normal path` operation in `shell32.dll`; delegates to `windows.storage!GetTargetItemFromMergedFolderItem`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `windows.storage!GetTargetItemFromMergedFolderItem`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_GetStagingPathOrNormalPath(std::int64_t* param, std::uint64_t* param2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_GetStagingPathOrNormalPath(std::int64_t* param, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `param` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing param storage. |
-| 1 | `param2` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing param2 storage. |
+| 1 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 std::int64_t paramVal{};
-std::uint64_t param2Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetStagingPathOrNormalPath(&paramVal, &param2Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetStagingPathOrNormalPath(&paramVal, &outQwordVal);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -12137,28 +12139,28 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `365` | **RVA:** `0x30B680` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Get Task Info`; delegates to `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::_GetTaskInfo`, `shell32!CCDBurn::Release`.
+Executes Windows Shell `ell32 cd burn get task info` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::_GetTaskInfo`, `shell32!CCDBurn::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CCDBurn::CCDBurn`, `shell32!CCDBurn::_GetTaskInfo`, `shell32!CCDBurn::Release`, `shell32!wil::com_ptr_t<...>::~com_ptr_t<...>`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_GetTaskInfo(std::uint32_t arg1, std::int32_t* arg2, std::int32_t* arg3, std::int32_t* arg4, std::int32_t* arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_GetTaskInfo(std::uint32_t flags, std::int32_t* outInt, std::int32_t* outInt2, std::int32_t* outInt3, std::int32_t* outInt4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
-| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
-| 2 | `arg3` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg5 storage. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
+| 2 | `outInt2` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int2 on output. |
+| 3 | `outInt3` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int3 on output. |
+| 4 | `outInt4` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int4 on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`
 ```cpp
-std::int32_t arg2Val{};
-std::int32_t arg3Val{};
-std::int32_t arg4Val{};
-std::int32_t arg5Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetTaskInfo(0U, &arg2Val, &arg3Val, &arg4Val, &arg5Val);
+std::int32_t outIntVal{};
+std::int32_t outInt2Val{};
+std::int32_t outInt3Val{};
+std::int32_t outInt4Val{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_GetTaskInfo(0U, &outIntVal, &outInt2Val, &outInt3Val, &outInt4Val);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12166,15 +12168,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `366` | **RVA:** `0x30B690` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Is Blank Disc`; delegates to `shell32!CCDBurn::_GetCachedMediaInfo`.
+Executes Windows Shell `ell32 cd burn is blank disc` operation in `shell32.dll`; delegates to `shell32!CCDBurn::_GetCachedMediaInfo`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `shell32!CCDBurn::_GetCachedMediaInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_IsBlankDisc(const std::uint16_t* arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_IsBlankDisc(const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `S_OK`
@@ -12187,15 +12189,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `367` | **RVA:** `0x30B6A0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Is Blank Disc2`; delegates to `shell32!_GetVolumeNameForDriveIndex`, `shell32!CDBurn_IsBlankDisc`.
+Executes Windows Shell `ell32 cd burn is blank disc2` operation in `shell32.dll`; delegates to `shell32!_GetVolumeNameForDriveIndex`, `shell32!CDBurn_IsBlankDisc`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `shell32!_GetVolumeNameForDriveIndex`, `shell32!CDBurn_IsBlankDisc`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_IsBlankDisc2(std::uintptr_t arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDBurn_IsBlankDisc2(std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -12208,29 +12210,29 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `368` | **RVA:** `0x30B700` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn Is Live FS`; delegates to `shell32!_GetVolumeNameForDriveIndex`, `shell32!CDBurn_IsLiveFS`.
+Executes Windows Shell `ell32 cd burn is live fs` operation in `shell32.dll`; delegates to `shell32!_GetVolumeNameForDriveIndex`, `shell32!CDBurn_IsLiveFS`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~11 decompiled lines.
 - **Direct Callees:** `shell32!_GetVolumeNameForDriveIndex`, `shell32!CDBurn_IsLiveFS`
-- **Signature:** `void CBNT_WINAPI SHELL32_CDBurn_IsLiveFS(std::uintptr_t arg1, std::int32_t* arg2)`
+- **Signature:** `void CBNT_WINAPI SHELL32_CDBurn_IsLiveFS(std::uintptr_t contextValue, std::int32_t* outInt)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg2 storage. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-    std::int32_t arg2Val{};
-if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_IsLiveFS(0ULL, &arg2Val); !res.has_value()) { /* handle load error */ }
+    std::int32_t outIntVal{};
+if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDBurn_IsLiveFS(0ULL, &outIntVal); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `shell32!SHELL32_CDBurn_OnDeviceChange`
 
 **Kind:** `Function` | **Ordinal:** `369` | **RVA:** `0x30B710` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn On Device Change`; delegates to `shell32!FileExplorerTelemetry::CDRomAdd<...>`, `shell32!CDBurn_OnDeviceAdded`, `shell32!CDBurn_OnMediaChange`, `shell32!FileExplorerTelemetry::CDRomRemove<...>`.
+Executes Windows Shell `ell32 cd burn on device change` operation in `shell32.dll`; delegates to `shell32!FileExplorerTelemetry::CDRomAdd<...>`, `shell32!CDBurn_OnDeviceAdded`, `shell32!CDBurn_OnMediaChange`, `shell32!FileExplorerTelemetry::CDRomRemove<...>`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!FileExplorerTelemetry::CDRomAdd<...>`, `shell32!CDBurn_OnDeviceAdded`, `shell32!CDBurn_OnMediaChange`, `shell32!FileExplorerTelemetry::CDRomRemove<...>`, `shell32!CCDBurn::_PruneRemovedDevices`, `shell32!CCDBurn::_IsDefaultBurnerValid`
@@ -12252,7 +12254,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `370` | **RVA:** `0x30B720` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn On Eject`; delegates to `shell32!CCDBurn::_GetCachedDriveInfoForDriveIndex`, `shell32!CCDBurn::_DumpDiscInfo`; invoked by `windows.storage!CDrivesFolder::CallBack`.
+Executes Windows Shell `ell32 cd burn on eject` operation in `shell32.dll`; delegates to `shell32!CCDBurn::_GetCachedDriveInfoForDriveIndex`, `shell32!CCDBurn::_DumpDiscInfo`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `shell32!CCDBurn::_GetCachedDriveInfoForDriveIndex`, `shell32!CCDBurn::_DumpDiscInfo`
@@ -12275,16 +12277,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `371` | **RVA:** `0x30B7A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDBurn On Media Change`; delegates to `kernelbase!PathGetDriveNumberW`, `shell32!CCDBurn::_GetCachedDriveInfoForDriveIndex`, `shell32!CCDBurn::_HandleBookkeeping`, `shell32!CCDBurn::_DumpDiscInfo`.
+Executes Windows Shell `ell32 cd burn on media change` operation in `shell32.dll`; delegates to `kernelbase!PathGetDriveNumberW`, `shell32!CCDBurn::_GetCachedDriveInfoForDriveIndex`, `shell32!CCDBurn::_HandleBookkeeping`, `shell32!CCDBurn::_DumpDiscInfo`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!WPP_SF_DS`, `kernelbase!PathGetDriveNumberW`, `shell32!CCDBurn::_GetCachedDriveInfoForDriveIndex`, `shell32!CCDBurn::_HandleBookkeeping`, `shell32!CCDBurn::_DumpDiscInfo`, `shell32!WPP_SF_d`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_OnMediaChange(std::int32_t arg1, const std::uint16_t* arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDBurn_OnMediaChange(std::int32_t value, const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -12297,7 +12299,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `372` | **RVA:** `0x30B7B0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Wrapper in `shell32.dll` around `shell32!CDefFolderMenu_Create2` (creates a context menu for a selected group of file folder objects).
+Executes Windows Shell `ell32 c def folder menu create2` operation in `shell32.dll`; delegates to `shell32!CDefFolderMenu_Create2` (creates a context menu for a selected group of file folder objects).
 
 - **Internal Behavior / Modes:** Straight-line execution (~16 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!CDefFolderMenu_Create2`
@@ -12328,12 +12330,12 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `373` | **RVA:** `0x1AA450` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Wrapper in `shell32.dll` around `shell32!SHCreateDefaultContextMenu` (creates an object that represents the Shell's default context menu implementation).
+Executes Windows Shell `ell32 c def folder menu create2 ex` operation in `shell32.dll`; delegates to `shell32!SHCreateDefaultContextMenu` (creates an object that represents the Shell's default context menu implementation).
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!SHCreateDefaultContextMenu`
 - **Callers (7 across corpus):** `shell32!CAppSuggestedLocationsFolder::CreateViewObject`, `shell32!CCommonPlaceFolder::CreateViewObject`, `shell32!CNetFolderUI::CreateViewObject`, `shell32!CDefFolderMenu_Create2`, `shell32!CDrivesContextMenu_Create`, `windows.storage!CDesktopFolder::CreateViewObject`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDefFolderMenu_Create2Ex(const void* pidlFolder, HWND hwnd, std::uint32_t cidl, void* apidl, void* psf, void* arg6, std::uint32_t nKeys, const HKEY* ahkeys, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDefFolderMenu_Create2Ex(const void* pidlFolder, HWND hwnd, std::uint32_t cidl, void* apidl, void* psf, void* context, std::uint32_t nKeys, const HKEY* ahkeys, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -12342,7 +12344,7 @@ Wrapper in `shell32.dll` around `shell32!SHCreateDefaultContextMenu` (creates an
 | 2 | `cidl` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying cidl. |
 | 3 | `apidl` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing apidl storage. |
 | 4 | `psf` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing psf storage. |
-| 5 | `arg6` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg6 storage. |
+| 5 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 6 | `nKeys` | `std::uint32_t` | `in, opt` | `4/4B` | Value parameter (`std::uint32_t`) specifying keys. |
 | 7 | `ahkeys` | `const HKEY*` | `in, opt` | `8/4B` | Read-only pointer (`const HKEY*`) supplying ahkeys input data. |
 | 8 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
@@ -12359,18 +12361,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `374` | **RVA:** `0x1DEBA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDef Folder Menu Merge Menu`; delegates to `shell32!SHLoadPopupMenu`, `windows.storage!Shell_MergeMenus`, `user32!DestroyMenu`, `user32!LoadMenuW`; reaches syscall(s) `NtUserDestroyMenu`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `devicecenter!CDeviceCenterFolder::CallBack`, `fontext!CContextMenuCB::_MergeItemContextMenu`, `prnfldr!sub_18001EA20`.
+Executes Windows Shell `ell32 c def folder menu merge menu` operation in `shell32.dll`; delegates to `shell32!SHLoadPopupMenu`, `windows.storage!Shell_MergeMenus`, `user32!DestroyMenu`, `user32!LoadMenuW`; reaches syscall(s) `NtUserDestroyMenu`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHLoadPopupMenu`, `windows.storage!Shell_MergeMenus`, `user32!DestroyMenu`, `user32!LoadMenuW`, `shell32!_SHMergePopupMenus`
 - **Syscall Reach:** `NtUserDestroyMenu`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (23 across corpus):** `devicecenter!CDeviceCenterFolder::CallBack`, `fontext!CContextMenuCB::_MergeItemContextMenu`, `prnfldr!sub_18001EA20`, `prnfldr!sub_180022A1C`, `prnfldr!sub_180023270`, `searchfolder!CDBFolderBgMenuCB::CallBack`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDefFolderMenu_MergeMenu(HINSTANCE hInstance, std::int32_t arg2, std::int32_t menuName, std::intptr_t lParam)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDefFolderMenu_MergeMenu(HINSTANCE hInstance, std::int32_t value, std::int32_t menuName, std::intptr_t lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hInstance` | `HINSTANCE` | `in` | `8/4B` | Handle (`HINSTANCE`) identifying the target instance. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `menuName` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying menu name. |
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Value parameter (`std::intptr_t`) specifying param. |
 
@@ -12385,18 +12387,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `375` | **RVA:** `0x30B810` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDrives Context Menu Create`; delegates to `shell32!operator new`, `shell32!CObjectWithSite::CObjectWithSite`, `windows.storage!ILClone`, `shell32!SHELL32_CDefFolderMenu_Create2Ex`.
+Executes Windows Shell `ell32 c drives context menu create` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CObjectWithSite::CObjectWithSite`, `windows.storage!ILClone`, `shell32!SHELL32_CDefFolderMenu_Create2Ex`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CObjectWithSite::CObjectWithSite`, `windows.storage!ILClone`, `shell32!SHELL32_CDefFolderMenu_Create2Ex`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDrivesContextMenu_Create(void* psf, const void* pidl, HWND hwnd, std::uintptr_t arg4, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDrivesContextMenu_Create(void* psf, const void* pidl, HWND hwnd, std::uintptr_t contextValue, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psf` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing psf storage. |
 | 1 | `pidl` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying pidl input data. |
 | 2 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
+| 3 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -12411,23 +12413,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `376` | **RVA:** `0x1D3D50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDrives Drop Target Create`; delegates to `shell32!operator new`, `shell32!CIDLDropTarget::CIDLDropTarget`, `shell32!CIDLDropTarget::_Init`.
+Executes Windows Shell `ell32 c drives drop target create` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CIDLDropTarget::CIDLDropTarget`, `shell32!CIDLDropTarget::_Init`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CIDLDropTarget::CIDLDropTarget`, `shell32!CIDLDropTarget::_Init`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDrivesDropTarget_Create(HWND arg1, const void* arg2, std::uint64_t* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CDrivesDropTarget_Create(HWND window, const void* inputBuffer, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg2 input data. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDrivesDropTarget_Create(nullptr, nullptr, &arg3Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDrivesDropTarget_Create(nullptr, nullptr, &outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12435,23 +12437,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `377` | **RVA:** `0x30B820` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CDrives Create SFVCB`; delegates to `shell32!operator new`, `shell32!CDrivesViewCallback::CDrivesViewCallback`; invoked by `windows.storage!CDrivesFolder::CreateViewObject`.
+Executes Windows Shell `ell32 c drives create sfvcb` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CDrivesViewCallback::CDrivesViewCallback`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CDrivesViewCallback::CDrivesViewCallback`
 - **Callers (1 across corpus):** `windows.storage!CDrivesFolder::CreateViewObject`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDrives_CreateSFVCB(void* arg1, void** arg2)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CDrives_CreateSFVCB(void* context, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
-void* arg2Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDrives_CreateSFVCB(nullptr, &arg2Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CDrives_CreateSFVCB(nullptr, &outPointerOut);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -12459,23 +12461,23 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `378` | **RVA:** `0x1C2180` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CFSDrop Target Create Instance`; delegates to `shell32!operator new`, `shell32!CFSDropTarget::CFSDropTarget`.
+Executes Windows Shell `ell32 cfs drop target create instance` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CFSDropTarget::CFSDropTarget`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CFSDropTarget::CFSDropTarget`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CFSDropTarget_CreateInstance(void* arg1, HWND arg2, std::int64_t* arg3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CFSDropTarget_CreateInstance(void* objectContext, HWND window, std::int64_t* outInt64)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg2. |
-| 2 | `arg3` | `std::int64_t*` | `in` | `8/4B` | Pointer (`std::int64_t*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 2 | `outInt64` | `std::int64_t*` | `out` | `8/4B` | Pointer (`std::int64_t*`) to caller-supplied storage receiving out int64 on output. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
-std::int64_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CFSDropTarget_CreateInstance(nullptr, nullptr, &arg3Val);
+std::int64_t outInt64Val{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CFSDropTarget_CreateInstance(nullptr, nullptr, &outInt64Val);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -12483,22 +12485,22 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `379` | **RVA:** `0x1D4A60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CFSFolder Callback Create`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!operator new`, `shell32!CFSFolderViewCB::CFSFolderViewCB`, `shell32!wil::details::in1diag3::Return_Hr`.
+Executes Windows Shell `ell32 cfs folder callback create` operation in `shell32.dll`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!operator new`, `shell32!CFSFolderViewCB::CFSFolderViewCB`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!operator new`, `shell32!CFSFolderViewCB::CFSFolderViewCB`, `shell32!wil::details::in1diag3::Return_Hr`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CFSFolderCallback_Create(void* callback1, void** arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CFSFolderCallback_Create(void* callback1, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `callback1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback1 storage. |
-| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+| 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`
 ```cpp
-void* arg2Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CFSFolderCallback_Create(nullptr, &arg2Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CFSFolderCallback_Create(nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12506,23 +12508,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `380` | **RVA:** `0x2A6570` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `Windows Shell` constant-return stub for `ell32 c fill properties task create instance` in `shell32.dll` (accepts `4` ABI parameter(s)): returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CFillPropertiesTask_CreateInstance(void* arg1, std::uintptr_t arg2, std::uintptr_t arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CFillPropertiesTask_CreateInstance(void* context, std::uintptr_t contextValue, std::uintptr_t contextValue2, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CFillPropertiesTask_CreateInstance(nullptr, 0ULL, 0ULL, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CFillPropertiesTask_CreateInstance(nullptr, 0ULL, 0ULL, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12530,16 +12532,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `381` | **RVA:** `0x30B880` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CLibrary Drop Target Create Instance`; delegates to `shell32!operator new`, `shell32!CIDLDropTarget::CIDLDropTarget`, `kernelbase!QISearch`, `shell32!CAdvancedDlgEventListener::Release`.
+Executes Windows Shell `ell32 c library drop target create instance` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CIDLDropTarget::CIDLDropTarget`, `kernelbase!QISearch`, `shell32!CAdvancedDlgEventListener::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CIDLDropTarget::CIDLDropTarget`, `kernelbase!QISearch`, `shell32!CAdvancedDlgEventListener::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CLibraryDropTarget_CreateInstance(HWND arg1, std::uintptr_t arg2, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CLibraryDropTarget_CreateInstance(HWND window, std::uintptr_t contextValue, const void* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 | 2 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
@@ -12579,24 +12581,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `383` | **RVA:** `0x30B890` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CLocation Folder UI Create Instance`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!wil::details::in1diag3::Return_Hr`.
+Executes Windows Shell `ell32 c location folder ui create instance` operation in `shell32.dll`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!wil::details::in1diag3::Return_Hr`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CLocationFolderUI_CreateInstance(void* arg1, void* arg2, const void* arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CLocationFolderUI_CreateInstance(void* context, void* context2, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg3 input data. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CLocationFolderUI_CreateInstance(nullptr, nullptr, nullptr, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CLocationFolderUI_CreateInstance(nullptr, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12604,29 +12606,29 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `384` | **RVA:** `0x30B8A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CMount Point Do Autorun`; delegates to `shell32!CMountPoint::GetMountPoint`, `shell32!operator new`, `shell32!CAutoPlayParams::Init`, `shell32!CAutoPlayParams::PromptUser`.
+Executes Windows Shell `ell32 c mount point do autorun` operation in `shell32.dll`; delegates to `shell32!CMountPoint::GetMountPoint`, `shell32!operator new`, `shell32!CAutoPlayParams::Init`, `shell32!CAutoPlayParams::PromptUser`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CMountPoint::GetMountPoint`, `shell32!operator new`, `shell32!CAutoPlayParams::Init`, `shell32!CAutoPlayParams::PromptUser`, `shell32!CAutoPlayParams::DoAutorun`, `shell32!CAutoPlayParams::Release`, `shell32!CMountPoint::Release`
-- **Signature:** `void CBNT_WINAPI SHELL32_CMountPoint_DoAutorun(wchar_t* arg1, std::int32_t arg2)`
+- **Signature:** `void CBNT_WINAPI SHELL32_CMountPoint_DoAutorun(wchar_t* wideBuffer, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
 ```cpp
-    wchar_t arg1Buf[64]{};
-if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_CMountPoint_DoAutorun(arg1Buf, 0); !res.has_value()) { /* handle load error */ }
+    wchar_t wideBufferBuf[64]{};
+if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_CMountPoint_DoAutorun(wideBufferBuf, 0); !res.has_value()) { /* handle load error */ }
 ```
 
 ### `shell32!SHELL32_CMountPoint_DoAutorunPrompt`
 
 **Kind:** `Function` | **Ordinal:** `385` | **RVA:** `0x30B8B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CMount Point Do Autorun Prompt`; delegates to `shcore!SHCreateThread`; invoked by `windows.storage!CChangeNotify::s_WndProc`.
+Executes Windows Shell `ell32 c mount point do autorun prompt` operation in `shell32.dll`; delegates to `shcore!SHCreateThread`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shcore!SHCreateThread`
@@ -12648,15 +12650,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `386` | **RVA:** `0x1D99F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CMount Point Is Auto Run Drive And Enabled By Policy`; delegates to `kernelbase!PathGetDriveNumberW`, `windows.storage!SHRestricted`.
+Executes Windows Shell `ell32 c mount point is auto run drive and enabled by policy` operation in `shell32.dll`; delegates to `kernelbase!PathGetDriveNumberW`, `windows.storage!SHRestricted`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
 - **Direct Callees:** `kernelbase!PathGetDriveNumberW`, `windows.storage!SHRestricted`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CMountPoint_IsAutoRunDriveAndEnabledByPolicy(const wchar_t* arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CMountPoint_IsAutoRunDriveAndEnabledByPolicy(const wchar_t* wideText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -12669,16 +12671,16 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `387` | **RVA:** `0x30B8E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CMount Point Process Auto Run File`; delegates to `shell32!CMtPtLocal::CanUseVolume`, `shell32!StringCchCopyW`, `shell32!StringCchCatW`, `shell32!IsPathSafeForAutoplay`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
+Executes Windows Shell `ell32 c mount point process auto run file` operation in `shell32.dll`; delegates to `shell32!CMtPtLocal::CanUseVolume`, `shell32!StringCchCopyW`, `shell32!StringCchCatW`, `shell32!IsPathSafeForAutoplay`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CMtPtLocal::CanUseVolume`, `shell32!StringCchCopyW`, `shell32!StringCchCatW`, `shell32!IsPathSafeForAutoplay`, `kernelbase!SetErrorMode`, `shlwapi!PathFileExistsAndAttributesW`, `kernel32!WritePrivateProfileStringW`, `kernel32!GetPrivateProfileStringW`, `kernelbase!StrCmpICW`, `shell32!CMountPoint::_QualifyCommandToDrive`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CMountPoint_ProcessAutoRunFile(void* arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CMountPoint_ProcessAutoRunFile(void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_DATA`, `ERROR_BAD_EXE_FORMAT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
@@ -12691,16 +12693,16 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `388` | **RVA:** `0x30B8F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CMount Point Want Autorun UI`; delegates to `kernelbase!PathGetDriveNumberW`, `windows.storage!Global_WindowsStorage_Untyped_MountPoint`, `shell32!wil::unique_any_t<wil::details::unique_storage<wil::deta`, `kernelbase!RegCreateKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Executes Windows Shell `ell32 c mount point want autorun ui` operation in `shell32.dll`; delegates to `kernelbase!PathGetDriveNumberW`, `windows.storage!Global_WindowsStorage_Untyped_MountPoint`, `shell32!wil::unique_any_t<wil::details::unique_storage<wil::deta`, `kernelbase!RegCreateKeyExW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `kernelbase!PathGetDriveNumberW`, `windows.storage!Global_WindowsStorage_Untyped_MountPoint`, `shell32!wil::unique_any_t<wil::details::unique_storage<wil::deta`, `kernelbase!RegCreateKeyExW`, `shell32!SHRegSetBOOL`, `shell32!wil::details::unique_storage<wil::details::resource_poli`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
-- **Signature:** `void CBNT_WINAPI SHELL32_CMountPoint_WantAutorunUI(const std::uint16_t* arg1)`
+- **Signature:** `void CBNT_WINAPI SHELL32_CMountPoint_WantAutorunUI(const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_BADKEY`, `ERROR_NOACCESS`, `ERROR_MORE_DATA`, `ERROR_NO_MORE_FILES`, `ERROR_WAKE_SYSTEM_DEBUGGER`, `STATUS_SINGLE_STEP`, `STATUS_GUARD_PAGE_VIOLATION`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_BREAKPOINT`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MORE_FILES`, `STATUS_WAKE_SYSTEM_DEBUGGER`, `STATUS_THREAD_IS_TERMINATING`
@@ -12712,16 +12714,16 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_CMountPoint_WantAutorunUI(nu
 
 **Kind:** `Function` | **Ordinal:** `389` | **RVA:** `0x30B900` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CMount Point Want Autorun UIGet Ready`; delegates to `windows.storage!Global_WindowsStorage_Untyped_MountPoint`; invoked by `windows.storage!SHNetConnectionDialog`.
+Executes Windows Shell `ell32 c mount point want autorun ui get ready` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_Untyped_MountPoint`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!Global_WindowsStorage_Untyped_MountPoint`
 - **Callers (1 across corpus):** `windows.storage!SHNetConnectionDialog`
-- **Signature:** `void* CBNT_WINAPI SHELL32_CMountPoint_WantAutorunUIGetReady(std::int32_t arg1)`
+- **Signature:** `void* CBNT_WINAPI SHELL32_CMountPoint_WantAutorunUIGetReady(std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -12734,24 +12736,24 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `390` | **RVA:** `0x17F50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CNet Folder UI Create Instance`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`; invoked by `windows.storage!CNetFolder::_GetUIHandler`.
+Executes Windows Shell `ell32 c net folder ui create instance` operation in `shell32.dll`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `shell32!Microsoft::WRL::Details::RuntimeClassBaseT<...>::AsIID<M`, `shell32!wil::details::in1diag3::Return_Hr`
 - **Callers (1 across corpus):** `windows.storage!CNetFolder::_GetUIHandler`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CNetFolderUI_CreateInstance(void* arg1, void* arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CNetFolderUI_CreateInstance(void* context, void* context2, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CNetFolderUI_CreateInstance(nullptr, nullptr, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CNetFolderUI_CreateInstance(nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12759,7 +12761,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `391` | **RVA:** `0x21DB40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CPL Category Id Array From Variant`; delegates to `shell32!ExtractAppletCategories`, `propsys!InitVariantFromInt32Array`.
+Executes Windows Shell `ell32 cpl category id array from variant` operation in `shell32.dll`; delegates to `shell32!ExtractAppletCategories`, `propsys!InitVariantFromInt32Array`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `shell32!ExtractAppletCategories`, `propsys!InitVariantFromInt32Array`
@@ -12781,17 +12783,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `392` | **RVA:** `0x30B960` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CPL Is Legacy Canonical Name Listed Under Key`; delegates to `shell32!CPL_IsLegacyCanonicalNameListedUnderKey`; invoked by `windows.storage!CPL_IsLegacyCanonicalNameListedUnderKey`.
+Executes Windows Shell `ell32 cpl is legacy canonical name listed under key` operation in `shell32.dll`; delegates to `shell32!CPL_IsLegacyCanonicalNameListedUnderKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!CPL_IsLegacyCanonicalNameListedUnderKey`
 - **Callers (1 across corpus):** `windows.storage!CPL_IsLegacyCanonicalNameListedUnderKey`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CPL_IsLegacyCanonicalNameListedUnderKey(const wchar_t* string2, const std::uint16_t* arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CPL_IsLegacyCanonicalNameListedUnderKey(const wchar_t* string2, const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string2. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -12804,23 +12806,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `393` | **RVA:** `0x30B980` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CPL Modify Wow Display Name`; delegates to `kernelbase!LoadStringW`, `shell32!StringCchCopyW`, `shell32!StringCchPrintfW`, `shell32!ResultFromKnownLastError`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Executes Windows Shell `ell32 cpl modify wow display name` operation in `shell32.dll`; delegates to `kernelbase!LoadStringW`, `shell32!StringCchCopyW`, `shell32!StringCchPrintfW`, `shell32!ResultFromKnownLastError`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `kernelbase!LoadStringW`, `shell32!StringCchCopyW`, `shell32!StringCchPrintfW`, `shell32!ResultFromKnownLastError`
 - **Syscall Reach:** `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`, `NtOpenFile`, `NtOpenKey`, `NtQueryAttributesFile`, `NtQueryDefaultLocale`, `NtQueryPerformanceCounter`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CPL_ModifyWowDisplayName(char* arg1, std::uint32_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CPL_ModifyWowDisplayName(char* buffer, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 0 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `ERROR_NOT_SUPPORTED`, `ERROR_RESOURCE_DATA_NOT_FOUND`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_ACCESS_DENIED`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_IMAGE_FORMAT`, `STATUS_NOT_SUPPORTED`, `STATUS_RESOURCE_DATA_NOT_FOUND`, `STATUS_NOT_IMPLEMENTED`, `STATUS_INVALID_VIEW_SIZE`, `STATUS_INVALID_PARAMETER_2`, `STATUS_INVALID_PARAMETER_3`
 ```cpp
-char arg1Buf[64]{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CPL_ModifyWowDisplayName(arg1Buf, 0U);
+char bufferBuf[64]{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CPL_ModifyWowDisplayName(bufferBuf, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12828,23 +12830,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `394` | **RVA:** `0x30B990` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CRecent Docs Context Menu Create Instance`; delegates to `shell32!operator new`, `shell32!CContextMenuExtensionImpl::CContextMenuExtensionImpl`.
+Executes Windows Shell `ell32 c recent docs context menu create instance` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CContextMenuExtensionImpl::CContextMenuExtensionImpl`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CContextMenuExtensionImpl::CContextMenuExtensionImpl`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CRecentDocsContextMenu_CreateInstance(std::uintptr_t arg1, const void* arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CRecentDocsContextMenu_CreateInstance(std::uintptr_t contextValue, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg2 input data. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CRecentDocsContextMenu_CreateInstance(0ULL, nullptr, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CRecentDocsContextMenu_CreateInstance(0ULL, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12852,24 +12854,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `395` | **RVA:** `0x30B9A0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 CTransfer Confirmation Create Instance`; delegates to `shell32!operator new`, `shell32!CTransferConfirmationProxy::CTransferConfirmationProxy`, `shell32!ATL::CComObject<...>::`scalar deleting destructor'`.
+Executes Windows Shell `ell32 c transfer confirmation create instance` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CTransferConfirmationProxy::CTransferConfirmationProxy`, `shell32!ATL::CComObject<...>::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
 - **Direct Callees:** `shell32!operator new`, `shell32!CTransferConfirmationProxy::CTransferConfirmationProxy`, `shell32!ATL::CComObject<...>::`scalar deleting destructor'`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CTransferConfirmation_CreateInstance(void* arg1, const void* arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CTransferConfirmation_CreateInstance(void* context, const void* inputBuffer, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg2 input data. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_POINTER`, `E_OUTOFMEMORY`, `S_OK`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CTransferConfirmation_CreateInstance(nullptr, nullptr, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CTransferConfirmation_CreateInstance(nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -12877,22 +12879,22 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `396` | **RVA:** `0x1A9390` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Call File Copy Hooks`; delegates to `shell32!CallCopyHooks`; invoked by `windows.storage!CFileOperation::CopyHooks`.
+Executes Windows Shell `ell32 call file copy hooks` operation in `shell32.dll`; delegates to `shell32!CallCopyHooks`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~23 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!CallCopyHooks`
 - **Callers (1 across corpus):** `windows.storage!CFileOperation::CopyHooks`
-- **Signature:** `std::uint32_t CBNT_WINAPI SHELL32_CallFileCopyHooks(std::uintptr_t arg1, std::uint32_t arg2, std::uint16_t arg3, const wchar_t* pwszSrc, std::int32_t arg5, const wchar_t* arg6, std::int32_t arg7)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SHELL32_CallFileCopyHooks(std::uintptr_t contextValue, std::uint32_t flags, std::uint16_t codeUnit, const wchar_t* pwszSrc, std::int32_t value, const wchar_t* wideText, std::int32_t value2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying arg3. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `codeUnit` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying code unit. |
 | 3 | `pwszSrc` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying pwsz src. |
-| 4 | `arg5` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg5. |
-| 5 | `arg6` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg6. |
-| 6 | `arg7` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg7. |
+| 4 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 5 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
+| 6 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -12905,7 +12907,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `397` | **RVA:** `0x19AA40` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Can Display Win8 Copy Dialog`; delegates to `shell32!CopyTileAnimationUtils::CanDisplayWin8CopyDialog`; invoked by `windows.storage!CFileOperation::_StartProgress`.
+Executes Windows Shell `ell32 can display win8 copy dialog` operation in `shell32.dll`; delegates to `shell32!CopyTileAnimationUtils::CanDisplayWin8CopyDialog`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `shell32!CopyTileAnimationUtils::CanDisplayWin8CopyDialog`
@@ -12923,7 +12925,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `398` | **RVA:** `0x1C9D90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Close Autoplay Prompt`; delegates to `shell32!CCritSecDelayInitBase::Enter`, `shell32!CAutoplayDeviceDataManager::GetDeviceData`, `shell32!CAutoplayDeviceData::GetUI`, `shell32!CAutoplayDeviceData::Release`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`; invoked by `shell32!CMountPoint::OnMediaRemoval`, `shell32!CMountPoint::OnMountPointRemoval`, `shell32!CMountPoint::_EventProc`.
+Executes Windows Shell `ell32 close autoplay prompt` operation in `shell32.dll`; delegates to `shell32!CCritSecDelayInitBase::Enter`, `shell32!CAutoplayDeviceDataManager::GetDeviceData`, `shell32!CAutoplayDeviceData::GetUI`, `shell32!CAutoplayDeviceData::Release`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~29 decompiled lines.
 - **Synchronization / Locks:** `Critical Section`
@@ -12946,7 +12948,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_CloseAutoplayPrompt(L""); !r
 
 **Kind:** `Function` | **Ordinal:** `399` | **RVA:** `0x30B9B0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Wrapper in `shell32.dll` around `advapi32!CommandLineFromMsiDescriptor` (internal/undocumented `advapi32.dll` routine implementing `Command Line From Msi Descriptor`; delegates to `advapi32!LoadUser32Funcs`, `kernelbase!lstrcmpW`, `kernelbase!RegOpenKeyExW`, `advapi32!_DebugMsg`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `combase!CComClassInfo::GetPathFromDarwinDescriptor`, `rpcss!CComClassInfo::GetPathFromDarwinDescriptor`, `shell32!SHELL32_CommandLineFromMsiDescriptor`).
+Executes Windows Shell `ell32 command line from msi descriptor` operation in `shell32.dll`; delegates to `advapi32!CommandLineFromMsiDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `advapi32!CommandLineFromMsiDescriptor`
@@ -12974,15 +12976,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `400` | **RVA:** `0x1C5E40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `Windows Shell` constant-return stub for `ell32 copy secondary tiles` in `shell32.dll` (accepts `1` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (9 across corpus):** `shell32!CExplorerBrowser::ContextSensitiveHelp`, `shell32!CDefView::EnableModeless`, `shell32!CPCSettingsFolder::InitNew`, `shell32!CRatingsControl::SetTextColor`, `windows.storage!CShellLink::_LoadFromPIF`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CopySecondaryTiles(void* arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_CopySecondaryTiles(void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
@@ -12995,15 +12997,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `401` | **RVA:** `0x22A570` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create Confirmation Interrupt`; delegates to `shell32!operator new`, `shell32!CConfirmationInterrupt::_Initialize`, `kernelbase!QISearch`, `shell32!CConfirmationInterrupt::Release`.
+Executes Windows Shell `ell32 create confirmation interrupt` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CConfirmationInterrupt::_Initialize`, `kernelbase!QISearch`, `shell32!CConfirmationInterrupt::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CConfirmationInterrupt::_Initialize`, `kernelbase!QISearch`, `shell32!CConfirmationInterrupt::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateConfirmationInterrupt(const void* arg1, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateConfirmationInterrupt(const void* inputBuffer, const void* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg1 input data. |
+| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
 | 1 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
@@ -13019,17 +13021,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `402` | **RVA:** `0x30B9D0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create Conflict Interrupt`; delegates to `shell32!operator new`, `shell32!CConflictInterrupt::_Initialize`, `kernelbase!QISearch`, `shell32!CConflictInterrupt::Release`.
+Executes Windows Shell `ell32 create conflict interrupt` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CConflictInterrupt::_Initialize`, `kernelbase!QISearch`, `shell32!CConflictInterrupt::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CConflictInterrupt::_Initialize`, `kernelbase!QISearch`, `shell32!CConflictInterrupt::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateConflictInterrupt(const void* arg1, void* arg2, void* arg3, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateConflictInterrupt(const void* inputBuffer, void* context, void* context2, const void* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg1 input data. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 | 3 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
@@ -13045,7 +13047,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `403` | **RVA:** `0x30B9E0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create Default Operation Data Provider`; delegates to `shell32!operator new`, `ntdll!RtlInitializeCriticalSection`, `shell32!COperationDataProvider::QueryInterface`, `shell32!COperationDataProvider::Release`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`; invoked by `windows.storage!COperationStatusBroker::InitializeFromProgressInterf`.
+Executes Windows Shell `ell32 create default operation data provider` operation in `shell32.dll`; delegates to `shell32!operator new`, `ntdll!RtlInitializeCriticalSection`, `shell32!COperationDataProvider::QueryInterface`, `shell32!COperationDataProvider::Release`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `ntdll!RtlInitializeCriticalSection`, `shell32!COperationDataProvider::QueryInterface`, `shell32!COperationDataProvider::Release`
@@ -13070,18 +13072,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `404` | **RVA:** `0x30BAC0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create File Folder Context Menu`; delegates to `shell32!operator new`, `shell32!CDefBackgroundMenuCB::CDefBackgroundMenuCB`, `shell32!SetAssociationInfoForBackgroundMenu`, `shell32!SHCreateDefaultContextMenu`.
+Executes Windows Shell `ell32 create file folder context menu` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CDefBackgroundMenuCB::CDefBackgroundMenuCB`, `shell32!SetAssociationInfoForBackgroundMenu`, `shell32!SHCreateDefaultContextMenu`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CDefBackgroundMenuCB::CDefBackgroundMenuCB`, `shell32!SetAssociationInfoForBackgroundMenu`, `shell32!SHCreateDefaultContextMenu`, `shell32!SafeRelease<IViewSettings>`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateFileFolderContextMenu(void* arg1, const void* arg2, HWND arg3, const void* arg4, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateFileFolderContextMenu(void* context, const void* inputBuffer, HWND window, const void* inputBuffer2, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg2 input data. |
-| 2 | `arg3` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg3. |
-| 3 | `arg4` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg4 input data. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 2 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 3 | `inputBuffer2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer2 input data. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -13096,23 +13098,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `405` | **RVA:** `0x1A0C10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create Link Info W`; delegates to `linkinfo!CreateLinkInfoW`; invoked by `windows.storage!CShellLink::_GetLinkInfo`.
+Executes Windows Shell `ell32 create link info w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `linkinfo!CreateLinkInfoW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `linkinfo!CreateLinkInfoW`
 - **Callers (1 across corpus):** `windows.storage!CShellLink::_GetLinkInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateLinkInfoW(const std::uint16_t* arg1, void** arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateLinkInfoW(const std::uint16_t* inputWords, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg2Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CreateLinkInfoW(nullptr, &arg2Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CreateLinkInfoW(nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13120,23 +13122,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `406` | **RVA:** `0x1CB610` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create Qos Recorder`; invoked by `shell32!CNewItemSubCommand::GetToolTip`.
+Executes Windows Shell `ell32 create qos recorder` operation in `shell32.dll`; invoked by `shell32!CNewItemSubCommand::GetToolTip`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `shell32!CNewItemSubCommand::GetToolTip`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateQosRecorder(void* arg1, void* arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateQosRecorder(void* context, void* context2, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_NOTIMPL`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CreateQosRecorder(nullptr, nullptr, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CreateQosRecorder(nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13144,24 +13146,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `407` | **RVA:** `0x30BAD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create Share Point View`; delegates to `shell32!operator new`, `shell32!CSharePointView::CSharePointView`, `shell32!CSharePointView::Initialize`, `kernelbase!QISearch`.
+Executes Windows Shell `ell32 create share point view` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CSharePointView::CSharePointView`, `shell32!CSharePointView::Initialize`, `kernelbase!QISearch`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CSharePointView::CSharePointView`, `shell32!CSharePointView::Initialize`, `kernelbase!QISearch`, `shell32!CSharePointView::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateSharePointView(wchar_t* arg1, void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_CreateSharePointView(wchar_t* wideBuffer, void* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
+| 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
 | 1 | `riid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing riid storage. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`, `E_POINTER`
 ```cpp
-wchar_t arg1Buf[64]{};
+wchar_t wideBufferBuf[64]{};
 void* ppvOut = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CreateSharePointView(arg1Buf, nullptr, &ppvOut);
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_CreateSharePointView(wideBufferBuf, nullptr, &ppvOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13169,18 +13171,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `408` | **RVA:** `0x30BAE0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Create IEnum UICommand`; delegates to `shell32!Create_IEnumUICommandWithArray`; invoked by `cabview!CCabFolder::MessageSFVCB`, `netshell!CNCWebView::OnGetWebViewTasks`, `prnfldr!sub_18001C518`.
+Executes Windows Shell `ell32 create i enum ui command` operation in `shell32.dll`; delegates to `shell32!Create_IEnumUICommandWithArray`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!Create_IEnumUICommandWithArray`
 - **Callers (16 across corpus):** `cabview!CCabFolder::MessageSFVCB`, `netshell!CNCWebView::OnGetWebViewTasks`, `prnfldr!sub_18001C518`, `shell32!EnumCDBurnTasks`, `shell32!CBitBucketViewCB::RealMessage`, `shell32!CCDBurnFolderViewCB::RealMessage`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_Create_IEnumUICommand(void* arg1, const void* arg2, std::uint32_t arg3, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_Create_IEnumUICommand(void* context, const void* inputBuffer, std::uint32_t flags, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg2 input data. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -13195,16 +13197,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `409` | **RVA:** `0x1AA4E0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Destroy Link Info`; delegates to `linkinfo!DestroyLinkInfo`; invoked by `windows.storage!CShellLink::_GetLinkInfo`.
+Executes Windows Shell `ell32 destroy link info` operation in `shell32.dll`; delegates to `linkinfo!DestroyLinkInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `linkinfo!DestroyLinkInfo`
 - **Callers (1 across corpus):** `windows.storage!CShellLink::_GetLinkInfo`
-- **Signature:** `HLOCAL CBNT_WINAPI SHELL32_DestroyLinkInfo(HLOCAL arg1)`
+- **Signature:** `HLOCAL CBNT_WINAPI SHELL32_DestroyLinkInfo(HLOCAL item)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying arg1. |
+| 0 | `item` | `HLOCAL` | `in` | `8/4B` | Value parameter (`HLOCAL`) specifying item. |
 
 - **Returns:** Returns `HLOCAL`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -13217,15 +13219,15 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `410` | **RVA:** `0x30BAF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Encrypt Directory`; delegates to `shell32!CFilePropSheetPage_Create`, `shell32!CFilePropSheetPage::GetFolderContentsInfo`, `shell32!CFilePropSheetPage::ApplyRecursiveFolderAttribs`, `shell32!CFolderContentsInfo::Release`.
+Executes Windows Shell `ell32 encrypt directory` operation in `shell32.dll`; delegates to `shell32!CFilePropSheetPage_Create`, `shell32!CFilePropSheetPage::GetFolderContentsInfo`, `shell32!CFilePropSheetPage::ApplyRecursiveFolderAttribs`, `shell32!CFolderContentsInfo::Release`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~30 decompiled lines.
 - **Direct Callees:** `shell32!CFilePropSheetPage_Create`, `shell32!CFilePropSheetPage::GetFolderContentsInfo`, `shell32!CFilePropSheetPage::ApplyRecursiveFolderAttribs`, `shell32!CFolderContentsInfo::Release`, `shell32!CFilePropSheetPage::Release`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_EncryptDirectory(const std::uint16_t* arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_EncryptDirectory(const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -13238,17 +13240,17 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `411` | **RVA:** `0x30BB00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Wrapper in `shell32.dll` around `advapi32!EncryptedFileKeyInfo` (internal/undocumented `advapi32.dll` routine implementing `Encrypted File Key Info`; delegates to `advapi32!LoadAndInitFeClient`, `kernel32!GetLastError`; invoked by `shell32!SHELL32_EncryptedFileKeyInfo`).
+Executes Windows Shell `ell32 encrypted file key info` operation in `shell32.dll`; delegates to `advapi32!EncryptedFileKeyInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `advapi32!EncryptedFileKeyInfo`
-- **Signature:** `std::uint32_t CBNT_WINAPI SHELL32_EncryptedFileKeyInfo(std::uintptr_t arg1, std::uint32_t arg2, std::uintptr_t arg3)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SHELL32_EncryptedFileKeyInfo(std::uintptr_t contextValue, std::uint32_t flags, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`
@@ -13261,16 +13263,16 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `412` | **RVA:** `0x30BB20` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Enum Common Tasks`; delegates to `shell32!DPA_Create`, `shell32!EnumOpenTasks`, `shell32!CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned`, `shell32!GetCanonicalCommand`; invoked by `shell32!CFSFolderViewCB::OnGetWebViewTasks`, `shell32!CPublishedItemsFolderViewCB::RealMessage`, `shell32!SHELL32_EnumCommonTasks`.
+Executes Windows Shell `ell32 enum common tasks` operation in `shell32.dll`; delegates to `shell32!DPA_Create`, `shell32!EnumOpenTasks`, `shell32!CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned`, `shell32!GetCanonicalCommand`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!DPA_Create`, `shell32!EnumOpenTasks`, `shell32!CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned`, `shell32!GetCanonicalCommand`, `shell32!Create_IEnumUICommandWithArray`, `shell32!DPA_DestroyCallback`
 - **Callers (3 across corpus):** `shell32!CFSFolderViewCB::OnGetWebViewTasks`, `shell32!CPublishedItemsFolderViewCB::RealMessage`, `shell32!SHELL32_EnumCommonTasks`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_EnumCommonTasks(void* arg1, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_EnumCommonTasks(void* context, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 1 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -13285,15 +13287,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `413` | **RVA:** `0x30BB30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Wrapper in `shell32.dll` around `advapi32!FreeEncryptedFileKeyInfo` (releases encrypted file key info).
+Executes Windows Shell `ell32 free encrypted file key info` operation in `shell32.dll`; delegates to `advapi32!FreeEncryptedFileKeyInfo` (releases encrypted file key info within the Win32 Advanced Security/Registry; invoked by `shell32!SHELL32_FreeEncryptedFileKeyInfo`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `advapi32!FreeEncryptedFileKeyInfo`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_FreeEncryptedFileKeyInfo(std::uintptr_t arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_FreeEncryptedFileKeyInfo(std::uintptr_t contextValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -13306,24 +13308,24 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `414` | **RVA:** `0x30BB50` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Generate App ID`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CoCreateInstance`, `shell32!wil::details::in1diag3::Return_Hr`.
+Executes Windows Shell `ell32 generate app id` operation in `shell32.dll`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CoCreateInstance`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `combase!CoCreateInstance`, `shell32!wil::details::in1diag3::Return_Hr`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GenerateAppID(const std::uint16_t* arg1, const std::uint16_t* arg2, const std::uint16_t* arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GenerateAppID(const std::uint16_t* inputWords, const std::uint16_t* inputWords2, const std::uint16_t* inputWords3, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 2 | `inputWords3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words3. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GenerateAppID(nullptr, nullptr, nullptr, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GenerateAppID(nullptr, nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13331,25 +13333,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `415` | **RVA:** `0x30BB60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get App IDRoot`; invoked by `explorerframe!CShellBrowser::OnNavigationResult`, `explorerframe!CPersistExplorerFrame::_GetFrameStatePropertyBag`, `shell32!SHELL32_GetAppIDRoot`.
+Executes Windows Shell `ell32 get app id root` operation in `shell32.dll`; invoked by `explorerframe!CShellBrowser::OnNavigationResult`, `explorerframe!CPersistExplorerFrame::_GetFrameStatePropertyBag`, `shell32!SHELL32_GetAppIDRoot`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 1 loop(s) across ~58 decompiled lines.
 - **Callers (3 across corpus):** `explorerframe!CShellBrowser::OnNavigationResult`, `explorerframe!CPersistExplorerFrame::_GetFrameStatePropertyBag`, `shell32!SHELL32_GetAppIDRoot`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetAppIDRoot(std::uint64_t* arg1, std::uintptr_t arg2, std::uint64_t* arg3, std::uintptr_t arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetAppIDRoot(std::uint64_t* outQword, std::uintptr_t contextValue, std::uint64_t* outQword2, std::uintptr_t contextValue2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg4. |
+| 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `outQword2` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword2 on output. |
+| 3 | `contextValue2` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value2. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
-std::uint64_t arg1Val{};
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetAppIDRoot(&arg1Val, 0ULL, &arg3Val, 0ULL);
+std::uint64_t outQwordVal{};
+std::uint64_t outQword2Val{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetAppIDRoot(&outQwordVal, 0ULL, &outQword2Val, 0ULL);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13357,15 +13359,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `416` | **RVA:** `0x30BB70` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get Command Provider For Folder Type`; delegates to `windows.storage!GetCommandProviderForFolderType`.
+Executes Windows Shell `ell32 get command provider for folder type` operation in `shell32.dll`; delegates to `windows.storage!GetCommandProviderForFolderType`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!GetCommandProviderForFolderType`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetCommandProviderForFolderType(void* arg1, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetCommandProviderForFolderType(void* objectContext, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
 | 1 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -13380,7 +13382,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `417` | **RVA:** `0x1D7130` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get DPIAdjusted Logical Size`; delegates to `shell32!IsHighDPI`, `shell32!SHLogicalToPhysicalDPI`, `shell32!SHPhysicalToLogicalDPI`, `kernel32!MulDiv`.
+Executes Windows Shell `ell32 get dpi adjusted logical size` operation in `shell32.dll`; delegates to `shell32!IsHighDPI`, `shell32!SHLogicalToPhysicalDPI`, `shell32!SHPhysicalToLogicalDPI`, `kernel32!MulDiv`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!IsHighDPI`, `shell32!SHLogicalToPhysicalDPI`, `shell32!SHPhysicalToLogicalDPI`, `kernel32!MulDiv`, `ucrtbase!_o_ceilf`
@@ -13403,16 +13405,16 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `418` | **RVA:** `0x30BB90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get Disk Cleanup Path`; delegates to `shlwapi!SKGetValueW`.
+Executes Windows Shell `ell32 get disk cleanup path` operation in `shell32.dll`; delegates to `shlwapi!SKGetValueW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shlwapi!SKGetValueW`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetDiskCleanupPath(std::uint16_t* arg1, std::int32_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetDiskCleanupPath(std::uint16_t* outputWords, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -13425,7 +13427,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `419` | **RVA:** `0x30BBA0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get File Name From Browse`; delegates to `shell32!SHGetFileNameFromBrowse`; invoked by `packager!PackWiz_SelectFileDlgProc`, `shell32!BrowseForIconFile`, `shell32!SHELL32_GetFileNameFromBrowse`.
+Executes Windows Shell `ell32 get file name from browse` operation in `shell32.dll`; delegates to `shell32!SHGetFileNameFromBrowse`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!SHGetFileNameFromBrowse`
@@ -13454,22 +13456,22 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `420` | **RVA:** `0x102810` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get Icon Overlay Manager`; delegates to `shell32!IconOverlayManagerInit`; invoked by `windows.storage!GetLinkOverlayIndex`, `windows.storage!CFSFolder::GetOverlayIndex`, `windows.storage!CGetFileOrIconInfo::Init`.
+Executes Windows Shell `ell32 get icon overlay manager` operation in `shell32.dll`; delegates to `shell32!IconOverlayManagerInit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!IconOverlayManagerInit`
 - **Callers (6 across corpus):** `windows.storage!GetLinkOverlayIndex`, `windows.storage!CFSFolder::GetOverlayIndex`, `windows.storage!CGetFileOrIconInfo::Init`, `windows.storage!CDrivesFolder::_GetIconOverlayInfo`, `windows.storage!CNetFolder::_GetIconOverlayInfo`, `windows.storage!CFSFolder::_GetOverlayInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetIconOverlayManager(std::uint64_t* arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetIconOverlayManager(std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg1 storage. |
+| 0 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`, `S_OK`
 ```cpp
-std::uint64_t arg1Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetIconOverlayManager(&arg1Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetIconOverlayManager(&outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13477,23 +13479,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `421` | **RVA:** `0x30BBB0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get Link Info Data`; delegates to `linkinfo!GetLinkInfoData`.
+Executes Windows Shell `ell32 get link info data` operation in `shell32.dll`; delegates to `linkinfo!GetLinkInfoData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `linkinfo!GetLinkInfoData`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_GetLinkInfoData(void* arg1, std::int32_t arg2, char** arg3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_GetLinkInfoData(void* objectContext, std::int32_t value, char** outBuffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned arg3. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `outBuffer` | `char**` | `out` | `8/4B` | Address of a pointer variable (`char**`) that receives the returned out buffer. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-char* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetLinkInfoData(nullptr, 0, &arg3Out);
+char* outBufferOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetLinkInfoData(nullptr, 0, &outBufferOut);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -13501,7 +13503,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `422` | **RVA:** `0x30BBD0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get Rating Bucket`; delegates to `shell32!_GetRatingBucketIndex`; invoked by `windows.storage!CRatingsCategorizer::OnGetCategoryDescription`.
+Executes Windows Shell `ell32 get rating bucket` operation in `shell32.dll`; delegates to `shell32!_GetRatingBucketIndex`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!_GetRatingBucketIndex`
@@ -13525,7 +13527,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `423` | **RVA:** `0x30BC00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `Windows Shell` constant-return stub for `ell32 get sqmable file name` in `shell32.dll` (accepts `3` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetSqmableFileName(const wchar_t* fileName, wchar_t* outBuffer, std::uint32_t bufferChars)`
@@ -13548,24 +13550,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `424` | **RVA:** `0x30BC10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get Thumbnail Adorner From Factory`; delegates to `shell32!GetThumbnailAdornerFromFactory`; invoked by `windows.storage!CShellItem::GetAdornedBitmap`.
+Executes Windows Shell `ell32 get thumbnail adorner from factory` operation in `shell32.dll`; delegates to `shell32!GetThumbnailAdornerFromFactory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `shell32!GetThumbnailAdornerFromFactory`
 - **Callers (1 across corpus):** `windows.storage!CShellItem::GetAdornedBitmap`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetThumbnailAdornerFromFactory(void* arg1, std::int32_t arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetThumbnailAdornerFromFactory(void* objectContext, std::int32_t value, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetThumbnailAdornerFromFactory(nullptr, 0, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetThumbnailAdornerFromFactory(nullptr, 0, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13573,25 +13575,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `425` | **RVA:** `0xB9100` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Get Thumbnail Adorner From Factory2`; delegates to `windows.storage!SHCreateItemWithParent`, `shell32!GetThumbnailAdornerFromFactory`; invoked by `windows.storage!CImageManager::_GetThumbnailAdornerForItem`.
+Executes Windows Shell `ell32 get thumbnail adorner from factory2` operation in `shell32.dll`; delegates to `windows.storage!SHCreateItemWithParent`, `shell32!GetThumbnailAdornerFromFactory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!SHCreateItemWithParent`, `shell32!GetThumbnailAdornerFromFactory`
 - **Callers (1 across corpus):** `windows.storage!CImageManager::_GetThumbnailAdornerForItem`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetThumbnailAdornerFromFactory2(void* psfParent, const void* pidl, std::int32_t arg3, void** arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_GetThumbnailAdornerFromFactory2(void* psfParent, const void* pidl, std::int32_t value, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psfParent` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing psf parent storage. |
 | 1 | `pidl` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying pidl input data. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetThumbnailAdornerFromFactory2(nullptr, nullptr, 0, &arg4Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_GetThumbnailAdornerFromFactory2(nullptr, nullptr, 0, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13599,19 +13601,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `426` | **RVA:** `0x30BC20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Handle Unrecognized File System`; delegates to `shell32!CMountPoint::GetLocalMountPoint`, `shell32!CMtPtLocal::IsBitLockerLocked`, `shell32!CMountPoint::Release`, `shell32!_GetIsLocalUnsupportedFileSystem`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 handle unrecognized file system` operation in `shell32.dll`; delegates to `shell32!CMountPoint::GetLocalMountPoint`, `shell32!CMtPtLocal::IsBitLockerLocked`, `shell32!CMountPoint::Release`, `shell32!_GetIsLocalUnsupportedFileSystem`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CMountPoint::GetLocalMountPoint`, `shell32!CMtPtLocal::IsBitLockerLocked`, `shell32!CMountPoint::Release`, `shell32!_GetIsLocalUnsupportedFileSystem`, `shcore!PathBuildRootW`, `shell32!WPP_SF_S`, `shell32!MessageBoxHelper::ShellMessageBoxTextScaled<unsigned sho`, `shell32!StringCchCopyW`, `shell32!CMountPoint::IsDriveLetter`, `kernelbase!GetVolumeInformationW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_HandleUnrecognizedFileSystem(HWND hwnd, void* arg2, char arg3, void* arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_HandleUnrecognizedFileSystem(HWND hwnd, void* context, char ch, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying arg3. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `ch` | `char` | `in` | `1/1B` | Value parameter (`char`) specifying ch. |
+| 3 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_FALSE`, `E_FAIL`, `S_OK`, `ERROR_DIR_NOT_ROOT`, `ERROR_PATH_NOT_FOUND`, `ERROR_INVALID_NAME`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_INVALID_PARAMETER`, `ERROR_BAD_EXE_FORMAT`, `STATUS_OBJECT_NAME_INVALID`, `STATUS_INVALID_PARAMETER_1`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REPARSE_POINT_NOT_RESOLVED`
@@ -13624,7 +13626,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `427` | **RVA:** `0x22A780` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Cache Create`; delegates to `shell32!operator new`, `shell32!CIconCache::Initialize`, `shell32!CIconCache::Release`, `windows.storage!Global_WindowsStorage_csIconCache`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 icon cache create` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CIconCache::Initialize`, `shell32!CIconCache::Release`, `windows.storage!Global_WindowsStorage_csIconCache`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -13643,7 +13645,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `428` | **RVA:** `0x1C7E40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Cache Destroy`; delegates to `shell32!CIconCache::Detach`, `shell32!CIconCache::Release`.
+Executes Windows Shell `ell32 icon cache destroy` operation in `shell32.dll`; delegates to `shell32!CIconCache::Detach`, `shell32!CIconCache::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CIconCache::Detach`, `shell32!CIconCache::Release`
@@ -13664,7 +13666,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `429` | **RVA:** `0x1D9A50` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Cache Handle Association Changed`; delegates to `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!IconCacheTelemetry::HandleAssociationChange::StartActivi`, `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 icon cache handle association changed` operation in `shell32.dll`; delegates to `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!IconCacheTelemetry::HandleAssociationChange::StartActivi`, `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -13682,16 +13684,16 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_IconCacheHandleAssociationCh
 
 **Kind:** `Function` | **Ordinal:** `430` | **RVA:** `0x30BC30` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Cache Restore`; delegates to `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!IconCacheTelemetry::LoadCache::StartActivity`, `user32!GetSystemMetrics`, `shell32!GetIconCachePath`; reaches syscall(s) `NtUserLoadUserApiHook`.
+Executes Windows Shell `ell32 icon cache restore` operation in `shell32.dll`; delegates to `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!IconCacheTelemetry::LoadCache::StartActivity`, `user32!GetSystemMetrics`, `shell32!GetIconCachePath`; reaches syscall(s) `NtUserLoadUserApiHook`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!IconCacheTelemetry::LoadCache::StartActivity`, `user32!GetSystemMetrics`, `shell32!GetIconCachePath`, `shcore!SHCreateStreamOnFileW`, `ucrtbase!memset`, `shcore!IStream_Read`, `shell32!_ValidateIconCacheHeader`, `shell32!CIconCache::ReadLocations`, `shell32!CIconCache::SetImageListSize`
 - **Syscall Reach:** `NtUserLoadUserApiHook`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_IconCacheRestore(std::uint32_t arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_IconCacheRestore(std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
@@ -13704,7 +13706,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `431` | **RVA:** `0x1C23D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Cache About To Extract Icons`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `kernel32!GetCurrentThreadId`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 icon cache about to extract icons` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `kernel32!GetCurrentThreadId`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -13722,7 +13724,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_IconCache_AboutToExtractIcon
 
 **Kind:** `Function` | **Ordinal:** `432` | **RVA:** `0x1B5A20` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Cache Done Extracting Icons`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `kernel32!GetCurrentThreadId`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 icon cache done extracting icons` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `kernel32!GetCurrentThreadId`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -13740,7 +13742,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_IconCache_DoneExtractingIcon
 
 **Kind:** `Function` | **Ordinal:** `433` | **RVA:** `0x143F00` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Cache Expand Env And Search Path`; delegates to `kernelbase!SHExpandEnvironmentStringsW`, `kernelbase!SearchPathW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`; invoked by `windows.storage!CShellLink::_IsIconPathAllowed`, `windows.storage!SHPrivateExtractIcons`.
+Executes Windows Shell `ell32 icon cache expand env and search path` operation in `shell32.dll`; delegates to `kernelbase!SHExpandEnvironmentStringsW`, `kernelbase!SearchPathW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `kernelbase!SHExpandEnvironmentStringsW`, `kernelbase!SearchPathW`
@@ -13766,26 +13768,26 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `434` | **RVA:** `0x12B790` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Wrapper in `shell32.dll` around `kernel32!GetCurrentThreadId` (retrieves the thread identifier of the calling thread).
+Executes Windows Shell `ell32 icon cache remember recently extracted icons w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `kernel32!GetCurrentThreadId` (retrieves the thread identifier of the calling thread).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentThreadId`
 - **Callers (2 across corpus):** `windows.storage!SHDefExtractIconW`, `windows.storage!SHPrivateExtractIcons`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_IconCache_RememberRecentlyExtractedIconsW(std::uintptr_t arg1, std::uint32_t arg2, std::int32_t arg3, void** arg4, std::uint32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_IconCache_RememberRecentlyExtractedIconsW(std::uintptr_t contextValue, std::uint32_t flags, std::int32_t value, void** outPointer, std::uint32_t flags2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg4. |
-| 4 | `arg5` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg5. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 3 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+| 4 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg4Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_IconCache_RememberRecentlyExtractedIconsW(0ULL, 0U, 0, &arg4Out, 0U);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_IconCache_RememberRecentlyExtractedIconsW(0ULL, 0U, 0, &outPointerOut, 0U);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13793,7 +13795,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `435` | **RVA:** `0x1896F0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Icon Overlay Manager Init`; delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `windows.storage!_IsSHILInited`, `shell32!CDSA_Base<FSIconOverlay>::Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Executes Windows Shell `ell32 icon overlay manager init` operation in `shell32.dll`; delegates to `kernelbase!GetProcessHeap`, `ntdll!RtlAllocateHeap`, `windows.storage!_IsSHILInited`, `shell32!CDSA_Base<FSIconOverlay>::Create`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -13812,7 +13814,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `436` | **RVA:** `0x1B5330` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `Windows Shell` constant-return stub for `ell32 is get keyboard layout present` in `shell32.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Callers (11 across corpus):** `shell32!CDesktopWallpaper::AddRef`, `shell32!CSaveDialogPreviewMetadataInner::AddRef`, `shell32!CSearchPageText::AddRef`, `shell32!CElementWithSite::Release`, `shell32!CInfoBarHostModuleInner::Release`
@@ -13829,7 +13831,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `437` | **RVA:** `0x15C0F0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Is System Upgrade In Progress`; delegates to `shell32!QueryRegValue`; invoked by `windows.storage!SHGetUserDisplayName`.
+Executes Windows Shell `ell32 is system upgrade in progress` operation in `shell32.dll`; delegates to `shell32!QueryRegValue`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `shell32!QueryRegValue`
@@ -13847,7 +13849,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `438` | **RVA:** `0x136AF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Is Valid Link Info`; delegates to `linkinfo!IsValidLinkInfo`; invoked by `windows.storage!LinkInfo_LoadFromStream`.
+Executes Windows Shell `ell32 is valid link info` operation in `shell32.dll`; delegates to `linkinfo!IsValidLinkInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `linkinfo!IsValidLinkInfo`
@@ -13869,16 +13871,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `439` | **RVA:** `0x30BC40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Legacy Enum Special Tasks By Type`; delegates to `shell32!LegacyEnumTasks`; invoked by `shell32!CFSFolderViewCB::OnGetWebViewTasks`, `shell32!CPublishedItemsFolderViewCB::RealMessage`, `shell32!CCommandFolder::_EnumFolderCommandsForCFD`.
+Executes Windows Shell `ell32 legacy enum special tasks by type` operation in `shell32.dll`; delegates to `shell32!LegacyEnumTasks`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `shell32!LegacyEnumTasks`
 - **Callers (4 across corpus):** `shell32!CFSFolderViewCB::OnGetWebViewTasks`, `shell32!CPublishedItemsFolderViewCB::RealMessage`, `shell32!CCommandFolder::_EnumFolderCommandsForCFD`, `shell32!SHELL32_LegacyEnumSpecialTasksByType`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_LegacyEnumSpecialTasksByType(std::int32_t arg1, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_LegacyEnumSpecialTasksByType(std::int32_t value, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -13893,25 +13895,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `440` | **RVA:** `0x30BC50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Legacy Enum Tasks`; delegates to `shell32!operator new`, `shell32!CEnumAny<...>::CEnumAny<...>`, `shell32!CEnumUITasks::InitTasks`, `kernelbase!QISearch`; invoked by `shell32!CCommandFolder::_AppendRightSideCommands`, `shell32!LegacyEnumSpecialTasksByType`, `shell32!SHELL32_LegacyEnumTasks`.
+Executes Windows Shell `ell32 legacy enum tasks` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CEnumAny<...>::CEnumAny<...>`, `shell32!CEnumUITasks::InitTasks`, `kernelbase!QISearch`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CEnumAny<...>::CEnumAny<...>`, `shell32!CEnumUITasks::InitTasks`, `kernelbase!QISearch`, `shell32!CEnumAny<IEnumUICommand,IUICommand * __ptr64>::Release`
 - **Callers (3 across corpus):** `shell32!CCommandFolder::_AppendRightSideCommands`, `shell32!LegacyEnumSpecialTasksByType`, `shell32!SHELL32_LegacyEnumTasks`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_LegacyEnumTasks(void** arg1, std::uint32_t arg2, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_LegacyEnumTasks(void** outPointer, std::uint32_t flags, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 0 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_OUTOFMEMORY`, `S_OK`, `E_NOINTERFACE`, `E_POINTER`
 ```cpp
-void* arg1Out = nullptr;
+void* outPointerOut = nullptr;
 void* ppvOut = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_LegacyEnumTasks(&arg1Out, 0U, &ppvOut);
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_LegacyEnumTasks(&outPointerOut, 0U, &ppvOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -13919,20 +13921,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `441` | **RVA:** `0x1133F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Lookup Back Icon Index`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `windows.storage!Global_WindowsStorage_fEndInitialized`, `windows.storage!Global_WindowsStorage_dwThreadInitializing`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `shell32!CFSIconOverlayManager::_GetImageIndex`, `windows.storage!CFSFolder::GetIconOf`, `windows.storage!Shell_GetStockImageIndex`.
+Executes Windows Shell `ell32 lookup back icon index` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `windows.storage!Global_WindowsStorage_fEndInitialized`, `windows.storage!Global_WindowsStorage_dwThreadInitializing`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `windows.storage!Global_WindowsStorage_fEndInitialized`, `windows.storage!Global_WindowsStorage_dwThreadInitializing`, `kernel32!GetCurrentThreadId`, `ntdll!RtlLeaveCriticalSection`, `shell32!CIconCache::LookupBackIconIndex`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (10 across corpus):** `shell32!CFSIconOverlayManager::_GetImageIndex`, `windows.storage!CFSFolder::GetIconOf`, `windows.storage!Shell_GetStockImageIndex`, `windows.storage!CFileExtension::_EnsureIconIndex`, `windows.storage!_GetILIndexGivenPXIcon`, `windows.storage!CFSFolderExtractIcon::_GetIconLocationW`
-- **Signature:** `HANDLE CBNT_WINAPI SHELL32_LookupBackIconIndex(const std::uint16_t* arg1, std::uint32_t arg2, std::uint32_t arg3)`
+- **Signature:** `HANDLE CBNT_WINAPI SHELL32_LookupBackIconIndex(const std::uint16_t* inputWords, std::uint32_t flags, std::uint32_t flags2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -13945,20 +13947,20 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `442` | **RVA:** `0xC99F0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Lookup Front Icon Index`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::LookupFrontIconIndex`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `windows.storage!CFSFolder::GetIconOf`.
+Executes Windows Shell `ell32 lookup front icon index` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::LookupFrontIconIndex`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CIconCache::LookupFrontIconIndex`, `ntdll!RtlLeaveCriticalSection`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
 - **Callers (1 across corpus):** `windows.storage!CFSFolder::GetIconOf`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_LookupFrontIconIndex(const std::uint16_t* arg1, std::uint32_t arg2, std::uint32_t arg3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_LookupFrontIconIndex(const std::uint16_t* inputWords, std::uint32_t flags, std::uint32_t flags2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -13971,7 +13973,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `443` | **RVA:** `0x30BC60` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Normalize Rating`; delegates to `shell32!_GetRatingBucketIndex`; invoked by `windows.storage!CRatingsCategorizer::OnGetItemCategory`.
+Executes Windows Shell `ell32 normalize rating` operation in `shell32.dll`; delegates to `shell32!_GetRatingBucketIndex`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!_GetRatingBucketIndex`
@@ -13995,19 +13997,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `444` | **RVA:** `0x1D7160` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Notify Link Tracking Service Of Move`; delegates to `ntdll!RtlDosPathNameToNtPathName_U_WithStatus`, `shell32!SHDuplicateHandle`, `shell32!BasepNotifyTrackingService`, `shell32!ResultFromWin32FromStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 notify link tracking service of move` operation in `shell32.dll`; delegates to `ntdll!RtlDosPathNameToNtPathName_U_WithStatus`, `shell32!SHDuplicateHandle`, `shell32!BasepNotifyTrackingService`, `shell32!ResultFromWin32FromStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U_WithStatus`, `shell32!SHDuplicateHandle`, `shell32!BasepNotifyTrackingService`, `shell32!ResultFromWin32FromStatus`, `kernelbase!CloseHandle`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_NotifyLinkTrackingServiceOfMove(HANDLE hSourceHandle, const wchar_t* dosFileName, HANDLE arg3, const wchar_t* arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_NotifyLinkTrackingServiceOfMove(HANDLE hSourceHandle, const wchar_t* dosFileName, HANDLE handle, const wchar_t* wideText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hSourceHandle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target source handle. |
 | 1 | `dosFileName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying dos file name. |
-| 2 | `arg3` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target arg3. |
-| 3 | `arg4` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg4. |
+| 2 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
+| 3 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_INVALID_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `STATUS_NAME_TOO_LONG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -14020,7 +14022,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `445` | **RVA:** `0x243D40` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Pif Mgr Close Properties`; invoked by `windows.storage!CShellLink::_LoadFromPIF`, `windows.storage!CShellLink::_SaveAsPIF`.
+Executes Windows Shell `ell32 pif mgr close properties` operation in `shell32.dll`; invoked by `windows.storage!CShellLink::_LoadFromPIF`, `windows.storage!CShellLink::_SaveAsPIF`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `windows.storage!CShellLink::_LoadFromPIF`, `windows.storage!CShellLink::_SaveAsPIF`
@@ -14042,7 +14044,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `446` | **RVA:** `0x1C5E40` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `Windows Shell` constant-return stub for `ell32 pif mgr get properties` in `shell32.dll` (accepts `5` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (9 across corpus):** `shell32!CExplorerBrowser::ContextSensitiveHelp`, `shell32!CDefView::EnableModeless`, `shell32!CPCSettingsFolder::InitNew`, `shell32!CRatingsControl::SetTextColor`, `windows.storage!CShellLink::_LoadFromPIF`
@@ -14067,7 +14069,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `447` | **RVA:** `0x1C5E40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `Windows Shell` constant-return stub for `ell32 pif mgr open properties` in `shell32.dll` (accepts `4` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (9 across corpus):** `shell32!CExplorerBrowser::ContextSensitiveHelp`, `shell32!CDefView::EnableModeless`, `shell32!CPCSettingsFolder::InitNew`, `shell32!CRatingsControl::SetTextColor`, `windows.storage!CShellLink::_LoadFromPIF`
@@ -14091,7 +14093,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `448` | **RVA:** `0x1C5E40` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `Windows Shell` constant-return stub for `ell32 pif mgr set properties` in `shell32.dll` (accepts `5` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (9 across corpus):** `shell32!CExplorerBrowser::ContextSensitiveHelp`, `shell32!CDefView::EnableModeless`, `shell32!CPCSettingsFolder::InitNew`, `shell32!CRatingsControl::SetTextColor`, `windows.storage!CShellLink::_LoadFromPIF`
@@ -14116,18 +14118,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `449` | **RVA:** `0x30BCA0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Printers Create Bind Info`; delegates to `shell32!operator new`, `shell32!CPrintersBindInfo::CPrintersBindInfo`, `kernelbase!QISearch`, `shell32!CPrintersBindInfo::Release`.
+Executes Windows Shell `ell32 printers create bind info` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CPrintersBindInfo::CPrintersBindInfo`, `kernelbase!QISearch`, `shell32!CPrintersBindInfo::Release`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CPrintersBindInfo::CPrintersBindInfo`, `kernelbase!QISearch`, `shell32!CPrintersBindInfo::Release`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_Printers_CreateBindInfo(const wchar_t* pszName, std::int32_t arg2, std::int32_t arg3, void* arg4, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_Printers_CreateBindInfo(const wchar_t* pszName, std::int32_t value, std::int32_t value2, void* context, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying name. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -14142,16 +14144,16 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `450` | **RVA:** `0x30BCB0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Printjob Get Pidl`; delegates to `windows.storage!ParsePrinterNameEx`, `windows.storage!ILCombine`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`.
+Executes Windows Shell `ell32 printjob get pidl` operation in `shell32.dll`; delegates to `windows.storage!ParsePrinterNameEx`, `windows.storage!ILCombine`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!ParsePrinterNameEx`, `windows.storage!ILCombine`, `windows.storage!HashTable_CoTaskMemFreeCB<CSimplePointerArrayCoTaskMem<V`
-- **Signature:** `void* CBNT_WINAPI SHELL32_Printjob_GetPidl(const wchar_t* arg1, void* arg2)`
+- **Signature:** `void* CBNT_WINAPI SHELL32_Printjob_GetPidl(const wchar_t* wideText, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+| 0 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `void*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -14164,15 +14166,15 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `451` | **RVA:** `0x30BCC0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Purge System Icon`; delegates to `shell32!IsExemptFromPurging`, `shell32!_BlindPurgeSystemIcon`.
+Executes Windows Shell `ell32 purge system icon` operation in `shell32.dll`; delegates to `shell32!IsExemptFromPurging`, `shell32!_BlindPurgeSystemIcon`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `shell32!IsExemptFromPurging`, `shell32!_BlindPurgeSystemIcon`
-- **Signature:** `void CBNT_WINAPI SHELL32_PurgeSystemIcon(std::uint32_t arg1)`
+- **Signature:** `void CBNT_WINAPI SHELL32_PurgeSystemIcon(std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -14184,7 +14186,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHELL32_PurgeSystemIcon(0U); !res.ha
 
 **Kind:** `Function` | **Ordinal:** `452` | **RVA:** `0x30BCD0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Refresh Overlay Images`; delegates to `shell32!IconOverlayManagerInit`, `shell32!CFSIconOverlayManager::RefreshOverlayImages`.
+Executes Windows Shell `ell32 refresh overlay images` operation in `shell32.dll`; delegates to `shell32!IconOverlayManagerInit`, `shell32!CFSIconOverlayManager::RefreshOverlayImages`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `shell32!IconOverlayManagerInit`, `shell32!CFSIconOverlayManager::RefreshOverlayImages`
@@ -14201,18 +14203,18 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `453` | **RVA:** `0x30BCE0` | **CC:** `stdcall` | **Min Build:** `26340`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Regenerate User Environment`; delegates to `shell32!_alloca_probe`, `ntdll!RtlCreateEnvironment`, `shell32!CopyVariableToUserEnvironment`, `kernel32!GetComputerNameW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`; invoked by `explorerframe!CExplorerFrame::v_WndProc`, `shell32!CDesktopBrowser::_OnSystemParametersChanged`, `shell32!SHELL32_RegenerateUserEnvironment`.
+Executes Windows Shell `ell32 regenerate user environment` operation in `shell32.dll`; delegates to `shell32!_alloca_probe`, `ntdll!RtlCreateEnvironment`, `shell32!CopyVariableToUserEnvironment`, `kernel32!GetComputerNameW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_LOCAL_MACHINE`, `HKEY_CURRENT_USER`; Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlCreateEnvironment`, `shell32!CopyVariableToUserEnvironment`, `kernel32!GetComputerNameW`, `shell32!SetUserEnvironmentVariable`, `shell32!GetUserNameAndDomain`, `kernelbase!LocalFree`, `kernelbase!RegOpenKeyExW`, `shcore!SHQueryValueExW`, `kernelbase!SHExpandEnvironmentStringsW`, `kernelbase!RegCloseKey`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`
 - **Callers (4 across corpus):** `explorerframe!CExplorerFrame::v_WndProc`, `shell32!CDesktopBrowser::_OnSystemParametersChanged`, `shell32!SHELL32_RegenerateUserEnvironment`, `windows.cortana.desktop!sub_18004D18C`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_RegenerateUserEnvironment(void* arg1, std::int32_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_RegenerateUserEnvironment(void* context, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `ERROR_BUFFER_OVERFLOW`, `ERROR_FILE_NOT_FOUND`, `ERROR_MORE_DATA`, `ERROR_ACCESS_DENIED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_SUCCESS`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_BUFFER_OVERFLOW`, `STATUS_ACCESS_DENIED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_UNSUCCESSFUL`, `STATUS_VARIABLE_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`
@@ -14225,28 +14227,28 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `454` | **RVA:** `0x1CCEC0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Resolve Link Info W`; delegates to `linkinfo!ResolveLinkInfoW`; invoked by `windows.storage!CShellLink::_ResolveLinkInfo`.
+Executes Windows Shell `ell32 resolve link info w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `linkinfo!ResolveLinkInfoW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `linkinfo!ResolveLinkInfoW`
 - **Callers (1 across corpus):** `windows.storage!CShellLink::_ResolveLinkInfo`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_ResolveLinkInfoW(void* arg1, const std::uint16_t* arg2, std::uintptr_t arg3, HWND arg4, std::uint32_t* arg5, void** arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_ResolveLinkInfoW(void* context, const std::uint16_t* inputWords, std::uintptr_t contextValue, HWND window, std::uint32_t* outValue, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg3. |
-| 3 | `arg4` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg4. |
-| 4 | `arg5` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg5 storage. |
-| 5 | `arg6` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg6. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 3 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 4 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 5 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint32_t arg5Val{};
-void* arg6Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_ResolveLinkInfoW(nullptr, nullptr, 0ULL, nullptr, &arg5Val, &arg6Out);
+std::uint32_t outValueVal{};
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_ResolveLinkInfoW(nullptr, nullptr, 0ULL, nullptr, &outValueVal, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14254,19 +14256,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `455` | **RVA:** `0x1CD930` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHAdd Sparse Icon`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CRecoveryTable::ConvertGILtoRE`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 sh add sparse icon` operation in `shell32.dll`; delegates to `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CRecoveryTable::ConvertGILtoRE`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `EnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `windows.storage!Global_WindowsStorage_csIconCache`, `ntdll!RtlEnterCriticalSection`, `shell32!IconCacheReady`, `shell32!CRecoveryTable::ConvertGILtoRE`, `shell32!CIconCache::AddSparseIcon`, `ntdll!RtlLeaveCriticalSection`
 - **Syscall Reach:** `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`, `NtWaitForAlertByThreadId`, `NtWaitForSingleObject`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_SHAddSparseIcon(const void* arg1, std::int32_t arg2, std::int16_t arg3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_SHAddSparseIcon(const void* inputBuffer, std::int32_t value, std::int16_t shortValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying arg1 input data. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying arg3. |
+| 0 | `inputBuffer` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying input buffer input data. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `shortValue` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying short value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_BAD_TOKEN_TYPE`, `STATUS_NOT_IMPLEMENTED`, `STATUS_THREAD_IS_TERMINATING`
@@ -14279,23 +14281,23 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `456` | **RVA:** `0x30BCF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHCreate By Value Operation Interrupt`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`.
+Executes Windows Shell `ell32 sh create by value operation interrupt` operation in `shell32.dll`; delegates to `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~60 decompiled lines.
 - **Direct Callees:** `shell32!Microsoft::WRL::ComPtr<Windows::Foundation::Collections:`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHCreateByValueOperationInterrupt(void* callback1, std::uintptr_t arg2, std::uint64_t* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHCreateByValueOperationInterrupt(void* callback1, std::uintptr_t contextValue, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `callback1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing callback1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`
 ```cpp
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_SHCreateByValueOperationInterrupt(nullptr, 0ULL, &arg3Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_SHCreateByValueOperationInterrupt(nullptr, 0ULL, &outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14303,7 +14305,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `457` | **RVA:** `0x1C24D0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHCreate Default Context Menu`; delegates to `shell32!operator new`, `shell32!CDefFolderMenu::CDefFolderMenu`, `shell32!CDefFolderMenu::Initialize`, `kernelbase!QISearch`; invoked by `appresolver!sub_18002EEF0`, `castingshellext!GetContextMenuForContentDirectoryFolder`, `castingshellext!GetContextMenuForMediaServerFolder`.
+Executes Windows Shell `ell32 sh create default context menu` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CDefFolderMenu::CDefFolderMenu`, `shell32!CDefFolderMenu::Initialize`, `kernelbase!QISearch`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CDefFolderMenu::CDefFolderMenu`, `shell32!CDefFolderMenu::Initialize`, `kernelbase!QISearch`, `shell32!CDefFolderMenu::Release`
@@ -14328,17 +14330,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `458` | **RVA:** `0x30BD00` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHCreate Local Server`; delegates to `shell32!IsLowMICProcess`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`; invoked by `shell32!CDesktopBrowser::RegisterWindow`, `shell32!SHELL32_SHCreateLocalServer`, `shell32!SHGetThreadUndoManager`.
+Executes Windows Shell `ell32 sh create local server` operation in `shell32.dll`; delegates to `shell32!IsLowMICProcess`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `shell32!IsLowMICProcess`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`
 - **Callers (3 across corpus):** `shell32!CDesktopBrowser::RegisterWindow`, `shell32!SHELL32_SHCreateLocalServer`, `shell32!SHGetThreadUndoManager`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHCreateLocalServer(void* rclsid, std::int32_t arg2, const void* riid, void* ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHCreateLocalServer(void* rclsid, std::int32_t value, const void* riid, void* ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rclsid` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing rclsid storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 2 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 3 | `ppv` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving ppv on output. |
 
@@ -14353,7 +14355,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `459` | **RVA:** `0x1D4E90` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHCreate Shell Folder View`; delegates to `shell32!operator new`, `shell32!CDefView::CDefView`, `shell32!CDefView::Init`, `shell32!CDefView::QueryInterface`; invoked by `cabview!CCabFolder::CreateViewObject`, `castingshellext!CreateViewObjectForContentDirectoryFolder`, `castingshellext!CreateViewObjectForMediaServerFolder`.
+Executes Windows Shell `ell32 sh create shell folder view` operation in `shell32.dll`; delegates to `shell32!operator new`, `shell32!CDefView::CDefView`, `shell32!CDefView::Init`, `shell32!CDefView::QueryInterface`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!operator new`, `shell32!CDefView::CDefView`, `shell32!CDefView::Init`, `shell32!CDefView::QueryInterface`, `shell32!CDefView::Release`
@@ -14377,7 +14379,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `460` | **RVA:** `0x30BD10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Wrapper in `shell32.dll` around `advapi32!DuplicateEncryptionInfoFile` (copies the EFS metadata from one file or directory to another).
+Executes Windows Shell `ell32 sh duplicate encryption info file` operation in `shell32.dll`; delegates to `advapi32!DuplicateEncryptionInfoFile` (copies the EFS metadata from one file or directory to another).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `advapi32!DuplicateEncryptionInfoFile`
@@ -14403,19 +14405,19 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `461` | **RVA:** `0x30BD30` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHEncrypt File`; delegates to `shell32!CEfsUtil::CanEncrypt`, `shell32!CEfsUtil::SmartcardCredsNeededError`, `shell32!CEfsUtil::EnsureEncryptFileWillSucceed`, `shell32!CEfsUtil::IsPinRequired`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Executes Windows Shell `ell32 sh encrypt file` operation in `shell32.dll`; delegates to `shell32!CEfsUtil::CanEncrypt`, `shell32!CEfsUtil::SmartcardCredsNeededError`, `shell32!CEfsUtil::EnsureEncryptFileWillSucceed`, `shell32!CEfsUtil::IsPinRequired`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CEfsUtil::CanEncrypt`, `shell32!CEfsUtil::SmartcardCredsNeededError`, `shell32!CEfsUtil::EnsureEncryptFileWillSucceed`, `shell32!CEfsUtil::IsPinRequired`, `shell32!CEfsUtil::SetPinOnFile`, `advapi32!EncryptFileW`, `advapi32!DecryptFileW`, `kernelbase!GetLastError`, `kernelbase!GetFileAttributesW`, `shell32!SHIsSystemFileEncryptable`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHEncryptFile(const wchar_t* pszPath, std::int32_t arg2, std::int32_t arg3, HWND arg4)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHEncryptFile(const wchar_t* pszPath, std::int32_t value, std::int32_t value2, HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying path. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg4. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 3 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `NTE_SILENT_CONTEXT`, `ERROR_FILE_READ_ONLY`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `WAIT_IO_COMPLETION`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NO_MEMORY`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
@@ -14428,7 +14430,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `462` | **RVA:** `0x30BD40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHFormat Drive Async`; delegates to `kernelbase!LocalAlloc`, `shcore!SHCreateThread`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Executes Windows Shell `ell32 sh format drive async` operation in `shell32.dll`; delegates to `kernelbase!LocalAlloc`, `shcore!SHCreateThread`, `kernelbase!LocalFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `shcore!SHCreateThread`, `kernelbase!LocalFree`
@@ -14453,18 +14455,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `463` | **RVA:** `0x230E10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHGet Thread Undo Manager`; delegates to `kernel32!TlsGetValue`, `shell32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `shell32!IsLowMICProcess`, `shell32!TryAcquireDesktopUndoManagerFromROT`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `shell32!CanDo`, `shell32!FOUndo_FileReallyDeleted`, `shell32!CUndoRedoCommand::GetToolTip`.
+Executes Windows Shell `ell32 sh get thread undo manager` operation in `shell32.dll`; delegates to `kernel32!TlsGetValue`, `shell32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `shell32!IsLowMICProcess`, `shell32!TryAcquireDesktopUndoManagerFromROT`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!TlsGetValue`, `shell32!wil::details::FeatureImpl<...>::__private_IsEnabled`, `shell32!IsLowMICProcess`, `shell32!TryAcquireDesktopUndoManagerFromROT`, `shell32!DelayAllocateTLS_AllocateInternal`, `shell32!_CreateDesktopLocalServer`, `combase!CoCreateInstance`, `shell32!SHCreateThreadUndoManager`, `kernelbase!QISearch`, `shell32!SHCreateLocalServer`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (6 across corpus):** `shell32!CanDo`, `shell32!FOUndo_FileReallyDeleted`, `shell32!CUndoRedoCommand::GetToolTip`, `shell32!GetUndoRedoText`, `shell32!_UndoThread`, `shell32!SHELL32_SHGetThreadUndoManager`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHGetThreadUndoManager(void** ppv, std::int32_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHGetThreadUndoManager(void** ppv, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ppv` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 1 | `value` | `std::int32_t` | `in, opt` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `E_FAIL`, `E_ACCESSDENIED`, `ERROR_SUCCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `S_OK`, `REGDB_E_CLASSNOTREG`, `STATUS_INVALID_PARAMETER`, `STATUS_PENDING`, `STATUS_BUFFER_OVERFLOW`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
@@ -14478,7 +14480,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `464` | **RVA:** `0x30BD50` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHGet User Name W`; delegates to `windows.storage!SHGetUserNameW`.
+Executes Windows Shell `ell32 sh get user name w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `windows.storage!SHGetUserNameW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetUserNameW`
@@ -14501,7 +14503,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `465` | **RVA:** `0x30BD70` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHIs Virtual Device`; delegates to `shell32!GetDiskInformation`, `combase!CoTaskMemFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `shell32!CMtPtLocal::IsVirtualDevice`, `windows.storage!CMtPtLocal::IsVirtualDevice`.
+Executes Windows Shell `ell32 sh is virtual device` operation in `shell32.dll`; delegates to `shell32!GetDiskInformation`, `combase!CoTaskMemFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `shell32!GetDiskInformation`, `combase!CoTaskMemFree`
@@ -14524,17 +14526,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `466` | **RVA:** `0x30BDE0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHLaunch Prop Sheet`; delegates to `shell32!LaunchPropSheetOnSTAThread`, `shell32!wil::details::in1diag3::Return_Hr`.
+Executes Windows Shell `ell32 sh launch prop sheet` operation in `shell32.dll`; delegates to `shell32!LaunchPropSheetOnSTAThread`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!LaunchPropSheetOnSTAThread`, `shell32!wil::details::in1diag3::Return_Hr`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHLaunchPropSheet(void* pdtobj, const std::uint16_t* arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHLaunchPropSheet(void* pdtobj, const std::uint16_t* inputWords, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pdtobj` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pdtobj storage. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`
@@ -14547,7 +14549,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `467` | **RVA:** `0x30BDF0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHLog ILFrom FSIL`; delegates to `windows.storage!SHLogILFromFSIL`.
+Executes Windows Shell `ell32 sh log il from fsil` operation in `shell32.dll`; delegates to `windows.storage!SHLogILFromFSIL`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHLogILFromFSIL`
@@ -14568,7 +14570,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `468` | **RVA:** `0x30BE10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHOpen With Dialog`; delegates to `shell32!GetCurrentProcessName`, `shell32!GetOpenWithExtension`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!OpenWithTelemetry::SHOpenWithDialogActivity::StartActivi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `ieframe!CBrowserFrame::_ExecBrowserFrame`, `ieframe!CAttachmentServices::_ShellExecute`, `shell32!SHELL32_SHOpenWithDialog`.
+Executes Windows Shell `ell32 sh open with dialog` operation in `shell32.dll`; delegates to `shell32!GetCurrentProcessName`, `shell32!GetOpenWithExtension`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!OpenWithTelemetry::SHOpenWithDialogActivity::StartActivi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!GetCurrentProcessName`, `shell32!GetOpenWithExtension`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!OpenWithTelemetry::SHOpenWithDialogActivity::StartActivi`, `shell32!OpenWithTelemetry::SHOpenWithDialogToSetDefaultActivity:`, `shell32!ShowSetDefaultMessage`, `shell32!wil::ActivityBase<...>::Stop`, `kernelbase!UrlIsW`, `shell32!Windows::Internal::NativeString<Windows::Internal::CoTas`, `shell32!_OpenWithDialogImmersive`
@@ -14592,7 +14594,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `469` | **RVA:** `0x30BE20` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHStart Net Connection Dialog W`; delegates to `shell32!_StartNetConnectDisconnectDialog`; invoked by `dsuiext!sub_18000EB00`, `explorerframe!CShellBrowser::Exec`, `explorerframe!CFolderNetworkDrive::Invoke`.
+Executes Windows Shell `ell32 sh start net connection dialog w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `shell32!_StartNetConnectDisconnectDialog`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!_StartNetConnectDisconnectDialog`
@@ -14616,24 +14618,24 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `470` | **RVA:** `0x2B2AC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 SHUICommand From GUID`; delegates to `shell32!_FindTask`, `shell32!CreateExplorerCommandFromDef`, `shell32!_CreateCommandObject`, `shell32!CreateExplorerCommandFromUICommand`; invoked by `windows.storage!CExplorerCommandEnumerator::Next`.
+Executes Windows Shell `ell32 shui command from guid` operation in `shell32.dll`; delegates to `shell32!_FindTask`, `shell32!CreateExplorerCommandFromDef`, `shell32!_CreateCommandObject`, `shell32!CreateExplorerCommandFromUICommand`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!_FindTask`, `shell32!CreateExplorerCommandFromDef`, `shell32!_CreateCommandObject`, `shell32!CreateExplorerCommandFromUICommand`
 - **Callers (1 across corpus):** `windows.storage!CExplorerCommandEnumerator::Next`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHUICommandFromGUID(void* arg1, std::uintptr_t arg2, std::uint64_t* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SHUICommandFromGUID(void* context, std::uintptr_t contextValue, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_SHUICommandFromGUID(nullptr, 0ULL, &arg3Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_SHUICommandFromGUID(nullptr, 0ULL, &outQwordVal);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14641,7 +14643,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `471` | **RVA:** `0x4D6650` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Send To Menu Invoke Targeted Command`; delegates to `shell32!CSendToMenu::CreateWrappedMenu`, `shell32!CSendToMenu::InvokeVerbOnWrappedMenu`, `shell32!CSendToMenu::ReleaseWrappedMenu`; invoked by `windows.storage!RegDataDrivenCommand::_TryInvokeOnSendTo`, `windows.ui.fileexplorer!SendToSubCommand::Invoke`.
+Executes Windows Shell `ell32 send to menu invoke targeted command` operation in `shell32.dll`; delegates to `shell32!CSendToMenu::CreateWrappedMenu`, `shell32!CSendToMenu::InvokeVerbOnWrappedMenu`, `shell32!CSendToMenu::ReleaseWrappedMenu`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `shell32!CSendToMenu::CreateWrappedMenu`, `shell32!CSendToMenu::InvokeVerbOnWrappedMenu`, `shell32!CSendToMenu::ReleaseWrappedMenu`
@@ -14666,7 +14668,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `472` | **RVA:** `0x11EB60` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Send To Menu Verify Targeted Command`; delegates to `shell32!CSendToMenu::CreateWrappedMenu`, `shell32!CSendToMenu::_FindVerbOnWrappedMenu`, `shell32!CSendToMenu::ReleaseWrappedMenu`; invoked by `windows.storage!RegDataDrivenCommand::CheckIsVerbOnSendToMenu`.
+Executes Windows Shell `ell32 send to menu verify targeted command` operation in `shell32.dll`; delegates to `shell32!CSendToMenu::CreateWrappedMenu`, `shell32!CSendToMenu::_FindVerbOnWrappedMenu`, `shell32!CSendToMenu::ReleaseWrappedMenu`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CSendToMenu::CreateWrappedMenu`, `shell32!CSendToMenu::_FindVerbOnWrappedMenu`, `shell32!CSendToMenu::ReleaseWrappedMenu`
@@ -14692,15 +14694,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `473` | **RVA:** `0x30BE40` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Show Hide Icon Only On Desktop`; delegates to `shell32!IsEqualGUID`, `shlwapi!SHStringFromGUIDW`, `shell32!StringCchPrintfW`, `shcore!SHSetValueW`.
+Executes Windows Shell `ell32 show hide icon only on desktop` operation in `shell32.dll`; delegates to `shell32!IsEqualGUID`, `shlwapi!SHStringFromGUIDW`, `shell32!StringCchPrintfW`, `shcore!SHSetValueW`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `HKEY_CURRENT_USER`.
 - **Direct Callees:** `shell32!IsEqualGUID`, `shlwapi!SHStringFromGUIDW`, `shell32!StringCchPrintfW`, `shcore!SHSetValueW`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_ShowHideIconOnlyOnDesktop(void* arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_ShowHideIconOnlyOnDesktop(void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`
@@ -14713,23 +14715,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `474` | **RVA:** `0x30BE50` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Simple Rating To Filter Condition`; delegates to `shell32!_GetRatingBucketIndex`, `combase!CoCreateInstance`, `ucrtbase!memset`, `shell32!StringCchPrintfW`.
+Executes Windows Shell `ell32 simple rating to filter condition` operation in `shell32.dll`; delegates to `shell32!_GetRatingBucketIndex`, `combase!CoCreateInstance`, `ucrtbase!memset`, `shell32!StringCchPrintfW`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~94 decompiled lines.
 - **Direct Callees:** `shell32!_GetRatingBucketIndex`, `combase!CoCreateInstance`, `ucrtbase!memset`, `shell32!StringCchPrintfW`, `propsys!PSFormatForDisplay`, `shell32!CFilterCondition::s_CreateInstance`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SimpleRatingToFilterCondition(std::uint32_t arg1, std::uint32_t arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_SimpleRatingToFilterCondition(std::uint32_t flags, std::uint32_t flags2, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 1 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`, `REGDB_E_CLASSNOTREG`, `CLASS_E_NOAGGREGATION`, `E_NOINTERFACE`, `E_POINTER`, `E_ACCESSDENIED`, `E_INVALIDARG`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_SimpleRatingToFilterCondition(0U, 0U, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_SimpleRatingToFilterCondition(0U, 0U, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14737,17 +14739,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `475` | **RVA:** `0x231C90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Stamp Icon For File`; delegates to `shell32!CRecoveryTable::ConvertGILtoRE`, `shell32!ApplyIconStamp`, `shell32!wil::details::in1diag3::Return_Hr`.
+Executes Windows Shell `ell32 stamp icon for file` operation in `shell32.dll`; delegates to `shell32!CRecoveryTable::ConvertGILtoRE`, `shell32!ApplyIconStamp`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!CRecoveryTable::ConvertGILtoRE`, `shell32!ApplyIconStamp`, `shell32!wil::details::in1diag3::Return_Hr`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_StampIconForFile(std::int16_t arg1, HICON arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_StampIconForFile(std::int16_t shortValue, HICON icon, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying arg1. |
-| 1 | `arg2` | `HICON` | `in` | `8/4B` | Handle (`HICON`) identifying the target arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `shortValue` | `std::int16_t` | `in` | `2/2B` | Value parameter (`std::int16_t`) specifying short value. |
+| 1 | `icon` | `HICON` | `in` | `8/4B` | Handle (`HICON`) identifying the target icon. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `S_OK`
@@ -14760,15 +14762,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `476` | **RVA:** `0x19A4F0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Suspend Undo`; invoked by `windows.storage!CFileOperation::FinishOperations`, `windows.storage!CFileOperation::StartOperations`.
+Executes Windows Shell `ell32 suspend undo` operation in `shell32.dll`; invoked by `windows.storage!CFileOperation::FinishOperations`, `windows.storage!CFileOperation::StartOperations`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `windows.storage!CFileOperation::FinishOperations`, `windows.storage!CFileOperation::StartOperations`
-- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_SuspendUndo(std::int32_t arg1)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI SHELL32_SuspendUndo(std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
@@ -14781,25 +14783,25 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `477` | **RVA:** `0x30BE60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Try Virtual Disc Image Drive Eject`; delegates to `shell32!GetDiskInformation`, `shell32!EjectDiscImageWithElevation`, `combase!CoTaskMemFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `shell32!CMtPtLocal::_TryVirtualDiscImageDriveEject`, `windows.storage!CMtPtLocal::_TryVirtualDiscImageDriveEject`.
+Executes Windows Shell `ell32 try virtual disc image drive eject` operation in `shell32.dll`; delegates to `shell32!GetDiskInformation`, `shell32!EjectDiscImageWithElevation`, `combase!CoTaskMemFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!GetDiskInformation`, `shell32!EjectDiscImageWithElevation`, `combase!CoTaskMemFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (2 across corpus):** `shell32!CMtPtLocal::_TryVirtualDiscImageDriveEject`, `windows.storage!CMtPtLocal::_TryVirtualDiscImageDriveEject`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_TryVirtualDiscImageDriveEject(void* arg1, HWND arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_TryVirtualDiscImageDriveEject(void* context, HWND window, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg2. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_TryVirtualDiscImageDriveEject(nullptr, nullptr, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_TryVirtualDiscImageDriveEject(nullptr, nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14807,23 +14809,23 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `478` | **RVA:** `0x1C67C0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHELL32 Verify Safer Trust`; delegates to `windows.storage!VerifySaferTrust`; invoked by `windows.storage!CInvokeCreateProcessVerb::GetAlternativeUserTokenFro`.
+Executes Windows Shell `ell32 verify safer trust` operation in `shell32.dll`; delegates to `windows.storage!VerifySaferTrust`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!VerifySaferTrust`
 - **Callers (1 across corpus):** `windows.storage!CInvokeCreateProcessVerb::GetAlternativeUserTokenFro`
-- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_VerifySaferTrust(const std::uint16_t* arg1, void** arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHELL32_VerifySaferTrust(const std::uint16_t* inputWords, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg2. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-void* arg2Out = nullptr;
-const auto res = CbNt::Layers::Shell32::InvokeSHELL32_VerifySaferTrust(nullptr, &arg2Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::Shell32::InvokeSHELL32_VerifySaferTrust(nullptr, &outPointerOut);
 if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 ```
 
@@ -14831,7 +14833,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `479` | **RVA:** `0x30C940` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebina)
 
-Empties the Recycle Bin on the specified drive.
+Empties the Recycle Bin on the specified drive. In `shell32.dll`, it accepts 3 parameter(s) (`hwnd`, `pszRootPath`, `dwFlags`); transitions via `NtQuerySystemInformation`, `NtRaiseHardError`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `shcore!SHAnsiToUnicode`, `shell32!SHEmptyRecycleBinW`
@@ -14855,7 +14857,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `480` | **RVA:** `0x30C9E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw)
 
-Empties the Recycle Bin on the specified drive.
+Empties the Recycle Bin on the specified drive. In `shell32.dll`, it accepts 3 parameter(s) (`hwnd`, `pszRootPath`, `dwFlags`); transitions via `NtQuerySystemInformation`, `NtRaiseHardError`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!SHCoInitialize`, `shell32!BBPurgeAll`, `combase!CoUninitialize`
@@ -14880,17 +14882,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `481` | **RVA:** `0x1A44A0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Enables service object; delegates to `shell32!_TrayLoadInProc`.
+Enables service object within the Windows Shell; delegates to `shell32!_TrayLoadInProc`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `shell32!_TrayLoadInProc`
 - **Callers (4 across corpus):** `hcproviders!pfnwk`, `hcproviders!sub_180003E20`, `stobject!CDirtyShutdownReason::Start`, `windows.cloudstore!Windows::Internal::Storage::Cloud::CloudStore::Ensur`
-- **Signature:** `std::int32_t CBNT_WINAPI SHEnableServiceObject(void* arg1, std::int32_t arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHEnableServiceObject(void* context, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -14903,7 +14905,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `482` | **RVA:** `0x240600` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shenumerateunreadmailaccountsw)
 
-Enumerates the user accounts that have unread email.
+Enumerates the user accounts that have unread email. In `shell32.dll`, it accepts 4 parameter(s) (`hKeyUser`, `dwIndex`, `pszMailAddress`, `cchMailAddress`); delegates to `windows.storage!SHEnumerateUnreadMailAccountsW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHEnumerateUnreadMailAccountsW`
@@ -14954,20 +14956,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `484` | **RVA:** `0x30DFD0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Executes error message box; delegates to `shell32!_ExecuteModernErrorDialog`, `windows.storage!IsDesktopBandWindow`, `shell32!_ExecErrorMsgBox`.
+Executes error message box within the Windows Shell; delegates to `shell32!_ExecuteModernErrorDialog`, `windows.storage!IsDesktopBandWindow`, `shell32!_ExecErrorMsgBox`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Error & 0x1FFF0000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!_ExecuteModernErrorDialog`, `windows.storage!IsDesktopBandWindow`, `shell32!_ExecErrorMsgBox`
 - **Callers (3 across corpus):** `shell32!CRegistryVerbsContextMenu::InvokeCommand`, `shell32!SHRunDLLProcessEx`, `windows.storage!CShellExecute::_TryErrorMsgBox`
-- **Signature:** `void CBNT_WINAPI SHExecuteErrorMessageBox(std::int32_t arg1, HWND hwnd, std::uint32_t error, const std::uint16_t* arg4, const std::uint16_t* arg5)`
+- **Signature:** `void CBNT_WINAPI SHExecuteErrorMessageBox(std::int32_t value, HWND hwnd, std::uint32_t error, const std::uint16_t* inputWords, const std::uint16_t* inputWords2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
 | 2 | `error` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying error. |
-| 3 | `arg4` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg4. |
-| 4 | `arg5` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg5. |
+| 3 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 4 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_EXE_MACHINE_TYPE_MISMATCH`, `REGDB_E_CLASSNOTREG`
@@ -14979,30 +14981,30 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHExecuteErrorMessageBox(0, nullptr,
 
 **Kind:** `Function` | **Ordinal:** `485` | **RVA:** `0x240680` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHExtract Icons W`; delegates to `windows.storage!SHExtractIconsW`; invoked by `devicepairing!GetIconFromPath`, `inputswitch!ModeTile::CreateAndInitialize`, `inputswitch!CIMEConsentUX::_GetIMEIcon`.
+Executes Windows Shell `extract icons w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `windows.storage!SHExtractIconsW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHExtractIconsW`
 - **Callers (6 across corpus):** `devicepairing!GetIconFromPath`, `inputswitch!ModeTile::CreateAndInitialize`, `inputswitch!CIMEConsentUX::_GetIMEIcon`, `inputswitch!CUACIndicatorUI::_UpdateLangIndicator`, `mstask!TS_ExtractIconEx`, `windows.ui.logon!LogonUX::InputSwitchViewModel::IMEIcon::[LogonUX::__`
-- **Signature:** `std::uint32_t CBNT_WINAPI SHExtractIconsW(wchar_t* arg1, std::uint32_t arg2, std::int32_t arg3, std::int32_t arg4, void* arg5, std::uint32_t* arg6, std::uint32_t arg7, std::uint32_t arg8)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SHExtractIconsW(wchar_t* wideBuffer, std::uint32_t flags, std::int32_t value, std::int32_t value2, void* context, std::uint32_t* outValue, std::uint32_t flags2, std::uint32_t flags3)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
-| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg6 storage. |
-| 6 | `arg7` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg7. |
-| 7 | `arg8` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg8. |
+| 0 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 3 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 6 | `flags2` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags2 behavior. |
+| 7 | `flags3` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags3 behavior. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-wchar_t arg1Buf[64]{};
-std::uint32_t arg6Val{};
-const auto res = CbNt::Layers::Shell32::InvokeSHExtractIconsW(arg1Buf, 0U, 0, 0, nullptr, &arg6Val, 0U, 0U);
+wchar_t wideBufferBuf[64]{};
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::Shell32::InvokeSHExtractIconsW(wideBufferBuf, 0U, 0, 0, nullptr, &outValueVal, 0U, 0U);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -15010,7 +15012,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `486` | **RVA:** `0x25DFA0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHFile Operation`; delegates to `windows.storage!STORAGE_SHFileOperationA`; invoked by `cmcfg32!sub_1800032C4`.
+Executes Windows Shell `file operation` operation in `shell32.dll`; delegates to `windows.storage!STORAGE_SHFileOperationA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!STORAGE_SHFileOperationA`
@@ -15235,7 +15237,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `491` | **RVA:** `0x2407A0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetdatafromidlista)
 
-Retrieves extended property data from a relative identifier list.
+Retrieves extended property data from a relative identifier list. In `shell32.dll`, it accepts 5 parameter(s) (`psf`, `pidl`, `nFormat`, `pv` (+1 more)); delegates to `windows.storage!SHGetDataFromIDListA`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetDataFromIDListA`
@@ -15260,7 +15262,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `492` | **RVA:** `0x2407C0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetdatafromidlistw)
 
-Retrieves extended property data from a relative identifier list.
+Retrieves extended property data from a relative identifier list. In `shell32.dll`, it accepts 5 parameter(s) (`psf`, `pidl`, `nFormat`, `pv` (+1 more)); delegates to `windows.storage!SHGetDataFromIDListW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetDataFromIDListW`
@@ -15309,7 +15311,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `494` | **RVA:** `0x2407E0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves disk free space a; delegates to `windows.storage!SHGetDiskFreeSpaceExA`.
+Retrieves disk free space a within the Windows Shell (ANSI narrow-character variant); delegates to `windows.storage!SHGetDiskFreeSpaceExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetDiskFreeSpaceExA`
@@ -15333,18 +15335,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `495` | **RVA:** `0x2407E0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetdiskfreespaceexa)
 
-Retrieves disk space information for a disk volume.
+Retrieves disk space information for a disk volume. In `shell32.dll`, it accepts 4 parameter(s) (`pszDirectoryName`, `pulFreeBytesAvailableToCaller`, `pulTotalNumberOfBytes`, `pulTotalNumberOfFreeBytes`); delegates to `windows.storage!SHGetDiskFreeSpaceExA`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetDiskFreeSpaceExA`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetDiskFreeSpaceExA(const char* pszDirectoryName, void* pulFreeBytesAvailableToCaller, void* pulTotalNumberOfBytes, void* pulTotalNumberOfFreeBytes)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetDiskFreeSpaceExA(const char* pszDirectoryName, ULARGE_INTEGER* pulFreeBytesAvailableToCaller, ULARGE_INTEGER* pulTotalNumberOfBytes, ULARGE_INTEGER* pulTotalNumberOfFreeBytes)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszDirectoryName` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string that specifies the volume for which size information is retrieved. This can be a drive letter, UNC name, or the path of a folder. You cannot use NULL to represent the current drive. |
-| 1 | `pulFreeBytesAvailableToCaller` | `void*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes on the volume available to the calling application. If the operating system implements per-user quotas, this value may be less than the total number of free bytes on the volume. |
-| 2 | `pulTotalNumberOfBytes` | `void*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the total size of the volume, in bytes. |
-| 3 | `pulTotalNumberOfFreeBytes` | `void*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes of free space on the volume. |
+| 1 | `pulFreeBytesAvailableToCaller` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes on the volume available to the calling application. If the operating system implements per-user quotas, this value may be less than the total number of free bytes on the volume. |
+| 2 | `pulTotalNumberOfBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the total size of the volume, in bytes. |
+| 3 | `pulTotalNumberOfFreeBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes of free space on the volume. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, FALSE otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -15357,18 +15359,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `496` | **RVA:** `0x240800` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetdiskfreespaceexw)
 
-Retrieves disk space information for a disk volume.
+Retrieves disk space information for a disk volume. In `shell32.dll`, it accepts 4 parameter(s) (`pszDirectoryName`, `pulFreeBytesAvailableToCaller`, `pulTotalNumberOfBytes`, `pulTotalNumberOfFreeBytes`); delegates to `windows.storage!SHGetDiskFreeSpaceExW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetDiskFreeSpaceExW`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetDiskFreeSpaceExW(const wchar_t* pszDirectoryName, void* pulFreeBytesAvailableToCaller, void* pulTotalNumberOfBytes, void* pulTotalNumberOfFreeBytes)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetDiskFreeSpaceExW(const wchar_t* pszDirectoryName, ULARGE_INTEGER* pulFreeBytesAvailableToCaller, ULARGE_INTEGER* pulTotalNumberOfBytes, ULARGE_INTEGER* pulTotalNumberOfFreeBytes)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszDirectoryName` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string that specifies the volume for which size information is retrieved. This can be a drive letter, UNC name, or the path of a folder. You cannot use NULL to represent the current drive. |
-| 1 | `pulFreeBytesAvailableToCaller` | `void*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes on the volume available to the calling application. If the operating system implements per-user quotas, this value may be less than the total number of free bytes on the volume. |
-| 2 | `pulTotalNumberOfBytes` | `void*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the total size of the volume, in bytes. |
-| 3 | `pulTotalNumberOfFreeBytes` | `void*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes of free space on the volume. |
+| 1 | `pulFreeBytesAvailableToCaller` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes on the volume available to the calling application. If the operating system implements per-user quotas, this value may be less than the total number of free bytes on the volume. |
+| 2 | `pulTotalNumberOfBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the total size of the volume, in bytes. |
+| 3 | `pulTotalNumberOfFreeBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Type: ULARGE_INTEGER * Pointer to a value that receives the number of bytes of free space on the volume. |
 
 - **Returns:** Type: BOOL Returns TRUE if successful, FALSE otherwise.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -15381,7 +15383,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `497` | **RVA:** `0x314C70` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetdrivemedia)
 
-Returns the type of media that is in the given drive.
+Returns the type of media that is in the given drive. In `shell32.dll`, it accepts 2 parameter(s) (`pszDrive`, `pdwMediaContent`); delegates to `shell32!CMountPoint::GetMountPoint`, `shell32!CMountPoint::GetLocalMountPoint`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CMountPoint::GetMountPoint`, `shell32!CMountPoint::GetLocalMountPoint`, `shell32!CMtPtLocal::CanUseVolume`, `shell32!CMountPoint::Release`
@@ -15405,7 +15407,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `498` | **RVA:** `0x240820` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves file info; delegates to `windows.storage!SHGetFileInfoA`.
+Retrieves file info within the Windows Shell; delegates to `windows.storage!SHGetFileInfoA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetFileInfoA`
@@ -15591,20 +15593,20 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `505` | **RVA:** `0x1ABBF0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves folder path ex; delegates to `windows.storage!SHGetFolderPathEx`.
+Retrieves folder path ex within the Windows Shell; delegates to `windows.storage!SHGetFolderPathEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetFolderPathEx`
 - **Callers (42 across corpus):** `acgenral!NS_RedirectShortCut::IsRedirectionRequired`, `acgenral!NS_RedirectShortCut::SwitchDesktopOrQuickStartMenu`, `cscsvc!ConflictStore_GetStorePath`, `explorerframe!CISFMenuCallback::Initialize`, `fdeploy!sub_180007204`, `fdeploy!sub_18000F020`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetFolderPathEx(void* arg1, std::int32_t arg2, HANDLE arg3, std::uint16_t* arg4, std::uint32_t arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetFolderPathEx(void* objectContext, std::int32_t value, HANDLE handle, std::uint16_t* outputWords, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target arg3. |
-| 3 | `arg4` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg4. |
-| 4 | `arg5` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg5. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `handle` | `HANDLE` | `in` | `8/4B` | Handle (`HANDLE`) identifying the target handle. |
+| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -15667,7 +15669,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `508` | **RVA:** `0x2C5EA0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgeticonoverlayindexa)
 
-Returns the index of the overlay icon in the system image list.
+Returns the index of the overlay icon in the system image list. In `shell32.dll`, it accepts 2 parameter(s) (`pszIconPath`, `iIconIndex`); delegates to `shcore!SHAnsiToUnicode`, `shell32!SHGetIconOverlayIndexW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shcore!SHAnsiToUnicode`, `shell32!SHGetIconOverlayIndexW`
@@ -15689,7 +15691,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `509` | **RVA:** `0x1026C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgeticonoverlayindexw)
 
-Returns the index of the overlay icon in the system image list.
+Returns the index of the overlay icon in the system image list. In `shell32.dll`, it accepts 2 parameter(s) (`pszIconPath`, `iIconIndex`); delegates to `windows.storage!Shell_GetCachedImageIndexW`, `shell32!IconOverlayManagerInit`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (iIconIndex)` across 2 case(s) (incl. `268435454`, `268435455`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `windows.storage!Shell_GetCachedImageIndexW`, `shell32!IconOverlayManagerInit`, `shell32!CFSIconOverlayManager::OverlayIndexFromImageIndex`
@@ -15712,17 +15714,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `727` | **RVA:** `0x2408A0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetimagelist)
 
-Retrieves an image list.
+Retrieves an image list. In `shell32.dll`, it accepts 3 parameter(s) (`iImageList`, `riid`, `ppvObj`); delegates to `windows.storage!SHGetImageList`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetImageList`
 - **Callers (33 across corpus):** `bwcontexthandler!GetIconFromItem`, `devicecenter!CreateBitmapFromIcon`, `devicecenter!GetIconFromItem`, `explorerframe!UITryHarderButton::SetItem`, `explorerframe!CNscTree::_ExpandingIconsDSAUpdate`, `explorerframe!CreateBitmapFromIcon`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetImageList(std::int32_t iImageList, const void* riid, void** ppvObj)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetImageList(std::int32_t iImageList, const GUID* riid, void** ppvObj)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `iImageList` | `std::int32_t` | `in` | `4/4B` | Type: int The image type contained in the list. One of the following values: \| Value \| Description \| \|---\|---\| \| SHIL_LARGE (0x0) \| 32x32 pixels at 96 DPI; scales with DPI via SM_CXICON / SM_CYICON. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Reference to the image list interface identifier, normally IID_IImageList. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the image list interface identifier, normally IID_IImageList. |
 | 2 | `ppvObj` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . This is typically IImageList . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -15786,17 +15788,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `512` | **RVA:** `0x2408E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shgetitemfromobject)
 
-Retrieves an IShellItem for an object.
+Retrieves an IShellItem for an object. In `shell32.dll`, it accepts 3 parameter(s) (`punk`, `riid`, `ppv`); delegates to `windows.storage!SHGetItemFromObject`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetItemFromObject`
 - **Callers (10 across corpus):** `bthpancontexthandler!sub_18000F740`, `bwcontexthandler!CBWContextHandler::Initialize`, `cscui!_GetContextMenuFromView`, `explorerframe!GetIdentityFolder`, `explorerframe!CGenericTabsetHandler::s_UpdateLocationAsSelectionTa`, `fdprint!sub_1800161B0`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetItemFromObject(void* punk, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetItemFromObject(void* punk, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `punk` | `void*` | `in` | `8/4B` | Type: IUnknown * A pointer to the IUnknown of the object. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID Reference to the desired IID. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID Reference to the desired IID. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . This is typically IShellItem or a related interface. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -15811,7 +15813,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `513` | **RVA:** `0x1C7090` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderidlist)
 
-Retrieves the path of a known folder as an ITEMIDLIST structure.
+Retrieves the path of a known folder as an ITEMIDLIST structure. In `shell32.dll`, it accepts 4 parameter(s) (`rfid`, `dwFlags`, `hToken`, `ppidl`); delegates to `windows.storage!SHGetKnownFolderIDList`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetKnownFolderIDList`
@@ -15836,19 +15838,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `514` | **RVA:** `0x1E1A60` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderitem)
 
-Retrieves an IShellItem object that represents a known folder.
+Retrieves an IShellItem object that represents a known folder. In `shell32.dll`, it accepts 5 parameter(s) (`rfid`, `flags`, `hToken`, `riid` (+1 more)); delegates to `windows.storage!SHGetKnownFolderItem`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetKnownFolderItem`
 - **Callers (33 across corpus):** `comdlg32!CFileOpenSave::GetStartingFolder`, `comdlg32!CFileOpenSave::SetFolderPrivate`, `comdlg32!CFileOpenSave::_IsAllowedPlace`, `comdlg32!CFileOpenSave::_MapFolderToPreferredLocation`, `configureexpandedstorage!Windows::Internal::Storage::_CreateDirectoryAndSetLo`, `explorerframe!GetRibbonModeForLocation`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetKnownFolderItem(const void* rfid, std::uint32_t flags, HANDLE hToken, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetKnownFolderItem(const void* rfid, std::uint32_t flags, HANDLE hToken, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `rfid` | `const void*` | `in` | `8/4B` | Type: REFKNOWNFOLDERID A reference to the KNOWNFOLDERID , a GUID that identifies the folder that contains the item. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: KNOWN_FOLDER_FLAG Flags that specify special options used in the retrieval of the known folder IShellItem . This value can be KF_FLAG_DEFAULT ; otherwise, one or more of the KNOWN_FOLDER_FLAG values. |
 | 2 | `hToken` | `HANDLE` | `in` | `8/4B` | Type: HANDLE An access token used to represent a particular user. This parameter is usually set to NULL , in which case the function tries to access the current user's instance of the folder. |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface that represents the item, usually IID_IShellItem or IID_IShellItem2. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface that represents the item, usually IID_IShellItem or IID_IShellItem2. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful, or an error value otherwise, including the following:
@@ -15888,7 +15890,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `516` | **RVA:** `0x240900` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetlocalizedname)
 
-Retrieves the localized name of a file in a Shell folder.
+Retrieves the localized name of a file in a Shell folder. In `shell32.dll`, it accepts 4 parameter(s) (`pszPath`, `pszResModule`, `cch`, `pidsRes`); delegates to `windows.storage!SHGetLocalizedName`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetLocalizedName`
@@ -15938,7 +15940,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `518` | **RVA:** `0x240960` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shgetnamefromidlist)
 
-Retrieves the display name of an item identified by its IDList.
+Retrieves the display name of an item identified by its IDList. In `shell32.dll`, it accepts 3 parameter(s) (`pidl`, `sigdnName`, `ppszName`); delegates to `windows.storage!SHGetNameFromIDList`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetNameFromIDList`
@@ -15962,7 +15964,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `519` | **RVA:** `0x2409A0` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves new link info; delegates to `windows.storage!SHGetNewLinkInfoA`.
+Retrieves new link info within the Windows Shell; delegates to `windows.storage!SHGetNewLinkInfoA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetNewLinkInfoA`
@@ -16043,7 +16045,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `527` | **RVA:** `0x240A00` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Retrieves path from id list; delegates to `windows.storage!SHGetPathFromIDListA`.
+Retrieves path from id list within the Windows Shell; delegates to `windows.storage!SHGetPathFromIDListA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetPathFromIDListA`
@@ -16067,7 +16069,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `528` | **RVA:** `0x240A00` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetpathfromidlista)
 
-Converts an item identifier list to a file system path.
+Converts an item identifier list to a file system path. In `shell32.dll`, it accepts 2 parameter(s) (`pidl`, `pszPath`); delegates to `windows.storage!SHGetPathFromIDListA`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetPathFromIDListA`
@@ -16117,7 +16119,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `530` | **RVA:** `0x240A60` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetpathfromidlistw)
 
-Converts an item identifier list to a file system path.
+Converts an item identifier list to a file system path. In `shell32.dll`, it accepts 2 parameter(s) (`pidl`, `pszPath`); delegates to `windows.storage!SHGetPathFromIDListW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetPathFromIDListW`
@@ -16146,12 +16148,12 @@ Retrieves an object that represents a specific window's collection of properties
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!CWindowPropStore_CreateInstance`, `shell32!CWindowPropStore::SetWindow`, `shell32!CWindowPropStore::QueryInterface`, `shell32!CWindowPropStore::Release`
 - **Callers (30 across corpus):** `appinstallerprompt.desktop!StartAddress`, `appinstallerprompt.desktop!sub_180004C3C`, `applicationframe!sub_1800066E0`, `appresolver!sub_180009E40`, `appresolver!sub_18000F440`, `dsui!sub_18000BC50`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetPropertyStoreForWindow(HWND hwnd, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetPropertyStoreForWindow(HWND hwnd, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose properties are being retrieved. |
-| 1 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the property store object to retrieve through ppv . This is typically IID_IPropertyStore. |
+| 1 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the property store object to retrieve through ppv . This is typically IID_IPropertyStore. |
 | 2 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid . This is typically IPropertyStore . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -16171,13 +16173,13 @@ Retrieves an object that supports IPropertyStore or related interfaces from a po
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetPropertyStoreFromIDList`
 - **Callers (1 across corpus):** `twinui!_GetFastPropertyStore`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetPropertyStoreFromIDList(const void* pidl, std::uint32_t flags, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetPropertyStoreFromIDList(const void* pidl, std::uint32_t flags, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pidl` | `const void*` | `in` | `8/4B` | Type: PCIDLIST_ABSOLUTE A pointer to an item ID list. |
 | 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: GETPROPERTYSTOREFLAGS One or more values from the GETPROPERTYSTOREFLAGS constants. This parameter can also be NULL . |
-| 2 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the desired interface ID. |
+| 2 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the desired interface ID. |
 | 3 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid . This is typically IPropertyStore or a related interface. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -16192,18 +16194,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `533` | **RVA:** `0x240AA0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-shgetpropertystorefromparsingname)
 
-Returns a property store for an item, given a path or parsing name.
+Returns a property store for an item, given a path or parsing name. In `shell32.dll`, it accepts 5 parameter(s) (`pszPath`, `pbc`, `flags`, `riid` (+1 more)); delegates to `windows.storage!SHGetPropertyStoreFromParsingName`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetPropertyStoreFromParsingName`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetPropertyStoreFromParsingName(const wchar_t* pszPath, void* pbc, std::uint32_t flags, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetPropertyStoreFromParsingName(const wchar_t* pszPath, void* pbc, std::uint32_t flags, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszPath` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR A pointer to a null-terminated Unicode string that specifies the item path. |
 | 1 | `pbc` | `void*` | `in, opt` | `8/4B` | Type: IBindCtx * A pointer to a IBindCtx object, which provides access to a bind context. This value can be NULL . |
 | 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: GETPROPERTYSTOREFLAGS One or more values from the GETPROPERTYSTOREFLAGS constants. This parameter can also be NULL . |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the desired interface ID. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the desired interface ID. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this function returns, contains the interface pointer requested in riid . This is typically IPropertyStore or a related interface. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -16270,11 +16272,11 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetSetSettings`
 - **Callers (33 across corpus):** `actioncenter!OpenControlPanel`, `comdlg32!CFileOpenSave::CFileOpenSave`, `developeroptionssettingshandlers!SystemSettings::DeveloperOptions::ShellValueManager<`, `developeroptionssettingshandlers!SystemSettings::DeveloperOptions::DevModeSettingsFil`
-- **Signature:** `void CBNT_WINAPI SHGetSetSettings(void* lpss, std::uint32_t dwMask, std::int32_t bSet)`
+- **Signature:** `void CBNT_WINAPI SHGetSetSettings(void* stateStruct, std::uint32_t dwMask, std::int32_t bSet)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpss` | `void*` | `inout` | `8/4B` | Type: LPSHELLSTATE A pointer to a SHELLSTATE structure that provides or receives the Shell state settings. |
+| 0 | `stateStruct` | `void*` | `inout` | `8/4B` | Type: LPSHELLSTATE A pointer to a SHELLSTATE structure that provides or receives the Shell state settings. |
 | 1 | `dwMask` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD One or more of the SSF flags that indicate which settings should be set or retrieved. |
 | 2 | `bSet` | `std::int32_t` | `in` | `4/4B` | Type: BOOL TRUE to indicate that the contents of lpss should be used to set the Shell settings, FALSE to indicate that the Shell settings should be retrieved to lpss . |
 
@@ -16288,7 +16290,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHGetSetSettings(nullptr, 0U, 0); !r
 
 **Kind:** `Function` | **Ordinal:** `534` | **RVA:** `0x240B20` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetsettings)
 
-Retrieves the current Shell option settings.
+Retrieves the current Shell option settings. In `shell32.dll`, it accepts 2 parameter(s) (`psfs`, `dwMask`); delegates to `windows.storage!SHGetSettings`; returns `void`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetSettings`
@@ -16386,7 +16388,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `538` | **RVA:** `0x240B40` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetstockiconinfo)
 
-Retrieves information about system-defined Shell icons.
+Retrieves information about system-defined Shell icons. In `shell32.dll`, it accepts 3 parameter(s) (`siid`, `uFlags`, `psii`); delegates to `windows.storage!SHGetStockIconInfo`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetStockIconInfo`
@@ -16439,14 +16441,14 @@ Retrieves a specified user's unread message count for any or all email accounts.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHGetUnreadMailCountW`
 - **Callers (2 across corpus):** `usercpl!sub_1800314C0`, `usercpl!sub_1800326E0`
-- **Signature:** `std::int32_t CBNT_WINAPI SHGetUnreadMailCountW(HKEY hKeyUser, const wchar_t* pszMailAddress, std::uint32_t* pdwCount, void* pFileTime, wchar_t* pszShellExecuteCommand, std::int32_t cchShellExecuteCommand)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHGetUnreadMailCountW(HKEY hKeyUser, const wchar_t* pszMailAddress, std::uint32_t* pdwCount, FILETIME* pFileTime, wchar_t* pszShellExecuteCommand, std::int32_t cchShellExecuteCommand)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hKeyUser` | `HKEY` | `in, opt` | `8/4B` | Type: HKEY A valid HKEY for a given user. This parameter should be NULL if the function is called in a user's environment, in which case HKEY_CURRENT_USER is used. |
 | 1 | `pszMailAddress` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a string in Unicode that specifies the email address of an account belonging to the specified user. When this parameter is NULL , pdwCount returns the total count of unread messages for all accounts owned by the designated user. |
 | 2 | `pdwCount` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: DWORD* Pointer to a DWORD value which receives the unread message count. |
-| 3 | `pFileTime` | `void*` | `out, opt` | `8/4B` | Type: FILETIME* A pointer to a FILETIME structure. The use of this parameter is determined by whether pszMailAddress is NULL . |
+| 3 | `pFileTime` | `FILETIME*` | `out, opt` | `8/4B` | Type: FILETIME* A pointer to a FILETIME structure. The use of this parameter is determined by whether pszMailAddress is NULL . |
 | 4 | `pszShellExecuteCommand` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPCTSTR A pointer to a string that returns the ShellExecute command statement passed into the last SHSetUnreadMailCount call for the specified user and email account. |
 | 5 | `cchShellExecuteCommand` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum size, in characters, of the ShellExecute command buffer pointed to by pszShellExecuteCommand . |
 
@@ -16485,19 +16487,19 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `228` | **RVA:** `0x25DA70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHHelp Shortcuts Run DLL`; delegates to `kernel32!lstrlenAStub`, `kernelbase!LocalAlloc`, `kernelbase!MultiByteToWideChar`, `shell32!SHHelpShortcuts_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Executes Windows Shell `help shortcuts run dll` operation in `shell32.dll`; delegates to `kernel32!lstrlenAStub`, `kernelbase!LocalAlloc`, `kernelbase!MultiByteToWideChar`, `shell32!SHHelpShortcuts_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernel32!lstrlenAStub`, `kernelbase!LocalAlloc`, `kernelbase!MultiByteToWideChar`, `shell32!SHHelpShortcuts_RunDLL_Common`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI SHHelpShortcuts_RunDLL(void* arg1, void* arg2, const char* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI SHHelpShortcuts_RunDLL(void* context, void* context2, const char* text, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -16509,19 +16511,19 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHHelpShortcuts_RunDLL(nullptr, null
 
 **Kind:** `Function` | **Ordinal:** `229` | **RVA:** `0x25DA70` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHHelp Shortcuts Run DLLA`; delegates to `kernel32!lstrlenAStub`, `kernelbase!LocalAlloc`, `kernelbase!MultiByteToWideChar`, `shell32!SHHelpShortcuts_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Executes Windows Shell `help shortcuts run dlla` operation in `shell32.dll`; delegates to `kernel32!lstrlenAStub`, `kernelbase!LocalAlloc`, `kernelbase!MultiByteToWideChar`, `shell32!SHHelpShortcuts_RunDLL_Common`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernel32!lstrlenAStub`, `kernelbase!LocalAlloc`, `kernelbase!MultiByteToWideChar`, `shell32!SHHelpShortcuts_RunDLL_Common`, `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI SHHelpShortcuts_RunDLLA(void* arg1, void* arg2, const char* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI SHHelpShortcuts_RunDLLA(void* context, void* context2, const char* text, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_HANDLE`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
@@ -16533,19 +16535,19 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHHelpShortcuts_RunDLLA(nullptr, nul
 
 **Kind:** `Function` | **Ordinal:** `238` | **RVA:** `0x25DB20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `SHHelp Shortcuts Run DLLW`; delegates to `kernelbase!CompareStringOrdinal`, `shell32!SHInvokePrinterCommandW`, `windows.storage!InvokeFolderPidl`, `windows.storage!SHNetConnectionDialog`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes Windows Shell `help shortcuts run dllw` operation in `shell32.dll`; delegates to `kernelbase!CompareStringOrdinal`, `shell32!SHInvokePrinterCommandW`, `windows.storage!InvokeFolderPidl`, `windows.storage!SHNetConnectionDialog`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~36 decompiled lines.
 - **Direct Callees:** `kernelbase!CompareStringOrdinal`, `shell32!SHInvokePrinterCommandW`, `windows.storage!InvokeFolderPidl`, `windows.storage!SHNetConnectionDialog`, `mpr!WNetDisconnectDialog`, `windows.storage!SHChangeNotify`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `void CBNT_WINAPI SHHelpShortcuts_RunDLLW(void* arg1, void* arg2, const std::uint16_t* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI SHHelpShortcuts_RunDLLW(void* context, void* context2, const std::uint16_t* inputWords, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 1 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
+| 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -16686,11 +16688,11 @@ Creates an instance of the specified object class from within the context of the
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Callers (5 across corpus):** `shell32!CMenuBand::ContextSensitiveHelp`, `shell32!CTrackPopupBar::ContextSensitiveHelp`, `shell32!CDefView::GetClassID`, `shell32!CPCSettingsFolder::Save`, `shell32!CCategoryEnum::Skip`
-- **Signature:** `std::int32_t CBNT_WINAPI SHLoadInProc(const void* rclsid)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHLoadInProc(const GUID* rclsid)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rclsid` | `const void*` | `in` | `8/4B` | Type: REFCLSID The CLSID of the object class to be created. |
+| 0 | `rclsid` | `const GUID*` | `in` | `8/4B` | Type: REFCLSID The CLSID of the object class to be created. |
 
 - **Returns:** Type: HRESULT Returns S_OK if successful, or an error value otherwise. In Windows Vista and later versions, always returns E_NOTIMPL.
 - **Possible Error / Status Codes:** `S_OK`, `E_NOTIMPL`
@@ -16819,17 +16821,17 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `547` | **RVA:** `0x317F20` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Opens a handle or reference to or get folder view; delegates to `shell32!SHOpenOrGetWebBrowserApp`, `user32!SetForegroundWindow`, `user32!NtUserGetWindowPlacement_0`, `user32!NtUserShowWindow_0`; reaches syscall(s) `NtUserSetForegroundWindow`.
+Opens a handle or reference to or get folder view within the Windows Shell; delegates to `shell32!SHOpenOrGetWebBrowserApp`, `user32!SetForegroundWindow`, `user32!NtUserGetWindowPlacement_0`, `user32!NtUserShowWindow_0`; reaches syscall(s) `NtUserSetForegroundWindow`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~43 decompiled lines.
 - **Direct Callees:** `shell32!SHOpenOrGetWebBrowserApp`, `user32!SetForegroundWindow`, `user32!NtUserGetWindowPlacement_0`, `user32!NtUserShowWindow_0`, `shcore!IUnknown_QueryService`
 - **Syscall Reach:** `NtUserSetForegroundWindow`
 - **Callers (1 across corpus):** `windows.storage!SHOpenFolderAndSelectItems`
-- **Signature:** `std::int32_t CBNT_WINAPI SHOpenOrGetFolderView(std::uint32_t arg1, void* pidl, const void* riid, void** ppvOut)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHOpenOrGetFolderView(std::uint32_t flags, void* pidl, const void* riid, void** ppvOut)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg1. |
+| 0 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 | 1 | `pidl` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing pidl storage. |
 | 2 | `riid` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying riid input data. |
 | 3 | `ppvOut` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned ppv out. |
@@ -16852,14 +16854,14 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 - **Direct Callees:** `shell32!Stub_GetPosition`, `shell32!DataObj_GetIDList`, `shell32!_GetCaption`, `ucrtbase!memset`, `windows.storage!SHGetAssocKeysForIDList`, `shell32!Stub_EnsureUniqueStubWithParent`, `shell32!DSA_Create`, `shell32!==`, `shell32!DCA_InsertItem`, `shell32!_AddItemsFromKey`
 - **Syscall Reach:** `NtUserDestroyCursor`
 - **Callers (3 across corpus):** `dsquery!sub_1800209C0`, `shell32!ExecutePropSheet`, `shell32!MountPointProperties`
-- **Signature:** `std::int32_t CBNT_WINAPI SHOpenPropSheetW(const wchar_t* pszCaption, HKEY* ahkeys, std::uint32_t ckeys, const void* pclsidDefault, void* pdtobj, void* psb, const wchar_t* pStartPage)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHOpenPropSheetW(const wchar_t* pszCaption, HKEY* ahkeys, std::uint32_t ckeys, const GUID* pclsidDefault, void* pdtobj, void* psb, const wchar_t* pStartPage)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pszCaption` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a string that contains the caption for the property sheet. This value can be NULL if no caption is needed. |
 | 1 | `ahkeys` | `HKEY*` | `in, opt` | `8/4B` | Type: HKEY[] An array of registry keys that represent the CLSID s of the individual property sheets. |
 | 2 | `ckeys` | `std::uint32_t` | `in` | `4/4B` | Type: UINT UINT value that specifies the number of property sheets in the array specified by ahkeys . |
-| 3 | `pclsidDefault` | `const void*` | `in, opt` | `8/4B` | Type: const CLSID* A pointer to the default CLSID . This value can be NULL . |
+| 3 | `pclsidDefault` | `const GUID*` | `in, opt` | `8/4B` | Type: const CLSID* A pointer to the default CLSID . This value can be NULL . |
 | 4 | `pdtobj` | `void*` | `in` | `8/4B` | Type: IDataObject * A pointer to an IDataObject , an OLE object that can be used to carry out actions on the property sheet(s). |
 | 5 | `psb` | `void*` | `in, opt` | `8/4B` | Type: IShellBrowser * Not used. |
 | 6 | `pStartPage` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR A pointer to a string that specifies the start page. This value can be NULL . |
@@ -16875,7 +16877,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `548` | **RVA:** `0x24B7C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shopenwithdialog)
 
-Displays the Open With dialog box.
+Displays the Open With dialog box. In `shell32.dll`, it accepts 2 parameter(s) (`hwndParent`, `poainfo`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!GetCurrentProcessName`, `shell32!GetOpenWithExtension`, `shell32!wil::ActivityBase<...>::ActivityBase<...>`, `shell32!OpenWithTelemetry::SHOpenWithDialogActivity::StartActivi`, `shell32!OpenWithTelemetry::SHOpenWithDialogToSetDefaultActivity:`, `shell32!ShowSetDefaultMessage`, `shell32!wil::ActivityBase<...>::Stop`, `kernelbase!UrlIsW`, `shell32!Windows::Internal::NativeString<Windows::Internal::CoTas`, `shell32!_OpenWithDialogImmersive`
@@ -16979,13 +16981,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `propsys!SHPropStgCreate`
-- **Signature:** `std::int32_t CBNT_WINAPI SHPropStgCreate(void* psstg, const void* fmtid, const void* pclsid, std::uint32_t grfFlags, std::uint32_t grfMode, std::uint32_t dwDisposition, void** ppstg, std::uint32_t* puCodePage)`
+- **Signature:** `std::int32_t CBNT_WINAPI SHPropStgCreate(void* psstg, const void* fmtid, const GUID* pclsid, std::uint32_t grfFlags, std::uint32_t grfMode, std::uint32_t dwDisposition, void** ppstg, std::uint32_t* puCodePage)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `psstg` | `void*` | `in` | `8/4B` | Type: IPropertySetStorage * A pointer to an IPropertySetStorage interface. |
 | 1 | `fmtid` | `const void*` | `in` | `8/4B` | Type: REFFMTID A property set ID to open. The values for this parameter can be either one of those defined in Predefined Property Set Format Identifiers or any other FMTID that you register. |
-| 2 | `pclsid` | `const void*` | `in, opt` | `8/4B` | Type: const CLSID* A pointer to the CLSID associated with the set. This parameter can be NULL . |
+| 2 | `pclsid` | `const GUID*` | `in, opt` | `8/4B` | Type: const CLSID* A pointer to the CLSID associated with the set. This parameter can be NULL . |
 | 3 | `grfFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD One or more members of the PROPSETFLAG enumeration that determine how the property set is created and opened. All sets containing ANSI bytes should be created with PROPSETFLAG_ANSI, otherwise PROPSETFLAG_DEFAULT. |
 | 4 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The flags from the STGM enumeration that indicate conditions for creating and deleting the object and access modes for the object. Must contain STGM_DIRECT \| STGM_SHARE_EXCLUSIVE. |
 | 5 | `dwDisposition` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD One of the following values, defined in Fileapi.h. CREATE_NEW (1) Create a new set if one does not already exist. CREATE_ALWAYS (2) Always create a new set, overwriting any existing set. OPEN_EXISTING (3) Open the existing set. OPEN_ALWAYS (4) |
@@ -17125,7 +17127,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `555` | **RVA:** `0x240DC0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shremovelocalizedname)
 
-Removes the localized name of a file in a Shell folder.
+Removes the localized name of a file in a Shell folder. In `shell32.dll`, it accepts 1 parameter(s) (`pszPath`); delegates to `windows.storage!SHRemoveLocalizedName`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHRemoveLocalizedName`
@@ -17151,13 +17153,13 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~40 decompiled lines.
 - **Callers (4 across corpus):** `srchadmin!CAdvancedOptions::Show`, `wpdshext!_AllowExtToReplacePropPage`, `wpdshext!_DoDevicePropertySheet`, `wpdshext!_DoStoragePropertySheet`
-- **Signature:** `std::uint32_t CBNT_WINAPI SHReplaceFromPropSheetExtArray(void* hpsxa, std::uint32_t uPageID, void* lpfnReplaceWith, std::intptr_t lParam)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SHReplaceFromPropSheetExtArray(void* hpsxa, std::uint32_t uPageID, void* replaceWith, std::intptr_t lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hpsxa` | `void*` | `in` | `8/4B` | Type: HPSXA A property sheet array handle (HPSXA) returned from a call to SHCreatePropSheetExtArray . |
 | 1 | `uPageID` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The ID of the page to replace. |
-| 2 | `lpfnReplaceWith` | `void*` | `in` | `8/4B` | Type: LPFNADDPROPSHEETPAGE A pointer to an AddPropSheetPageProc function used by the property sheet extension to add a page to a property sheet. |
+| 2 | `replaceWith` | `void*` | `in` | `8/4B` | Type: LPFNADDPROPSHEETPAGE A pointer to an AddPropSheetPageProc function used by the property sheet extension to add a page to a property sheet. |
 | 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM An application-defined value. |
 
 - **Returns:** Type: UINT The number of replacements actually performed.
@@ -17214,7 +17216,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `557` | **RVA:** `0x240E20` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl/nf-shobjidl-shsetdefaultproperties)
 
-Applies the default set of properties on a Shell item.
+Applies the default set of properties on a Shell item. In `shell32.dll`, it accepts 4 parameter(s) (`hwnd`, `psi`, `dwFileOpFlags`, `pfops`); delegates to `windows.storage!SHSetDefaultProperties`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHSetDefaultProperties`
@@ -17307,7 +17309,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHSetInstanceExplorer(nullptr); !res
 
 **Kind:** `Function` | **Ordinal:** `558` | **RVA:** `0x29F9F0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shsetknownfolderpath)
 
-Redirects a known folder to a new location.
+Redirects a known folder to a new location. In `shell32.dll`, it accepts 4 parameter(s) (`rfid`, `dwFlags`, `hToken`, `pszPath`); delegates to `windows.storage!SHSetKnownFolderPath`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHSetKnownFolderPath`
@@ -17331,7 +17333,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `559` | **RVA:** `0x240E40` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shsetlocalizedname)
 
-Sets the localized name of a file in a Shell folder.
+Sets the localized name of a file in a Shell folder. In `shell32.dll`, it accepts 3 parameter(s) (`pszPath`, `pszResModule`, `idsRes`); delegates to `windows.storage!SHSetLocalizedName`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHSetLocalizedName`
@@ -17568,7 +17570,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeSHUpdateImageW(L"", 0, 0U, 0); !res.
 
 **Kind:** `Function` | **Ordinal:** `563` | **RVA:** `0x240F60` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Updates recycle bin icon; delegates to `windows.storage!SHUpdateRecycleBinIcon`.
+Updates recycle bin icon within the Windows Shell; delegates to `windows.storage!SHUpdateRecycleBinIcon`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!SHUpdateRecycleBinIcon`
@@ -17631,7 +17633,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `565` | **RVA:** `0x243D50` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `She Change Dir A`; delegates to `kernelbase!MultiByteToWideChar`, `shell32!SheChangeDirW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes Windows Shell namespace `she change dir a` operation in `shell32.dll` (ANSI narrow-character variant); delegates to `kernelbase!MultiByteToWideChar`, `shell32!SheChangeDirW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!MultiByteToWideChar`, `shell32!SheChangeDirW`
@@ -17653,7 +17655,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `566` | **RVA:** `0x243DD0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `She Change Dir Ex W`; delegates to `ucrtbase!memset`, `shell32!SheGetPathOffsetW`, `shell32!StringCchCopyNW`, `kernelbase!GetCurrentDirectoryW`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `comdlg32!ChangeDir`.
+Executes Windows Shell namespace `she change dir ex w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `ucrtbase!memset`, `shell32!SheGetPathOffsetW`, `shell32!StringCchCopyNW`, `kernelbase!GetCurrentDirectoryW`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `FileAttributesW & 0x10`, `fileAttributesW & 0x10`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `shell32!SheGetPathOffsetW`, `shell32!StringCchCopyNW`, `kernelbase!GetCurrentDirectoryW`, `shell32!StringCchCopyW`, `kernelbase!CharUpperW`, `shell32!StringCchCatW`, `shell32!__report_rangecheckfailure`, `shell32!SheGetEnvVarW`, `kernelbase!PathAppendW`
@@ -17676,16 +17678,16 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `567` | **RVA:** `0x244350` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `She Get Dir A`; delegates to `ucrtbase!memset`, `shell32!SheGetDirW`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes Windows Shell namespace `she get dir a` operation in `shell32.dll` (ANSI narrow-character variant); delegates to `ucrtbase!memset`, `shell32!SheGetDirW`, `kernelbase!WideCharToMultiByte`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `shell32!SheGetDirW`, `kernelbase!WideCharToMultiByte`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI SheGetDirA(std::int32_t arg1, char* multiByteStr)`
+- **Signature:** `std::int32_t CBNT_WINAPI SheGetDirA(std::int32_t value, char* multiByteStr)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 | 1 | `multiByteStr` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for multi byte str. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
@@ -17700,15 +17702,15 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `568` | **RVA:** `0x2445B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `She Set Cur Drive`; delegates to `ucrtbase!memset`, `shell32!SheGetDirW`, `shell32!SheChangeDirW`.
+Executes Windows Shell namespace `she set cur drive` operation in `shell32.dll`; delegates to `ucrtbase!memset`, `shell32!SheGetDirW`, `shell32!SheChangeDirW`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `shell32!SheGetDirW`, `shell32!SheChangeDirW`
-- **Signature:** `std::uint32_t CBNT_WINAPI SheSetCurDrive(std::int32_t arg1)`
+- **Signature:** `std::uint32_t CBNT_WINAPI SheSetCurDrive(std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uint32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -17721,7 +17723,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `569` | **RVA:** `0x328D00` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellabouta)
 
-Displays a ShellAbout dialog box.
+Displays a ShellAbout dialog box. In `shell32.dll`, it accepts 4 parameter(s) (`hWnd`, `szApp`, `szOtherStuff`, `hIcon`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Performs multi-byte / UTF-16 character encoding conversion; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `kernelbase!LocalAlloc`, `kernelbase!MultiByteToWideChar`, `shell32!ShellAboutW`, `kernelbase!LocalFree`
@@ -17746,7 +17748,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `570` | **RVA:** `0x328E30` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellaboutw)
 
-Displays a ShellAbout dialog box.
+Displays a ShellAbout dialog box. In `shell32.dll`, it accepts 4 parameter(s) (`hWnd`, `szApp`, `szOtherStuff`, `hIcon`); transitions via `NtUserGetThreadState`, `NtUserTraceLoggingSendMixedModeTelemetry`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `ucrtbase!memset`, `user32!SetThreadDpiAwarenessContext`, `shell32!SHFusionDialogBoxParam`
@@ -17772,18 +17774,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `571` | **RVA:** `0x241020` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Shell Exec Run DLL`; delegates to `windows.storage!ShellExec_RunDLLA`.
+Executes Windows Shell namespace `shell exec run dll` operation in `shell32.dll`; delegates to `windows.storage!ShellExec_RunDLLA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExec_RunDLLA`
-- **Signature:** `void CBNT_WINAPI ShellExec_RunDLL(HWND arg1, std::uintptr_t arg2, const char* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI ShellExec_RunDLL(HWND window, std::uintptr_t contextValue, const char* text, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -17795,18 +17797,18 @@ if (auto res = CbNt::Layers::Shell32::InvokeShellExec_RunDLL(nullptr, 0ULL, "", 
 
 **Kind:** `Function` | **Ordinal:** `572` | **RVA:** `0x241020` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Shell Exec Run DLLA`; delegates to `windows.storage!ShellExec_RunDLLA`.
+Executes Windows Shell namespace `shell exec run dlla` operation in `shell32.dll`; delegates to `windows.storage!ShellExec_RunDLLA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExec_RunDLLA`
-- **Signature:** `void CBNT_WINAPI ShellExec_RunDLLA(HWND arg1, std::uintptr_t arg2, const char* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI ShellExec_RunDLLA(HWND window, std::uintptr_t contextValue, const char* text, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -17818,18 +17820,18 @@ if (auto res = CbNt::Layers::Shell32::InvokeShellExec_RunDLLA(nullptr, 0ULL, "",
 
 **Kind:** `Function` | **Ordinal:** `573` | **RVA:** `0x241040` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Shell Exec Run DLLW`; delegates to `windows.storage!ShellExec_RunDLLW`.
+Executes Windows Shell namespace `shell exec run dllw` operation in `shell32.dll`; delegates to `windows.storage!ShellExec_RunDLLW`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExec_RunDLLW`
-- **Signature:** `void CBNT_WINAPI ShellExec_RunDLLW(HWND arg1, std::uintptr_t arg2, const std::uint16_t* arg3, std::int32_t arg4)`
+- **Signature:** `void CBNT_WINAPI ShellExec_RunDLLW(HWND window, std::uintptr_t contextValue, const std::uint16_t* inputWords, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg2. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg4. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 2 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 3 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `None (void return; no error channel observed in Build 26340)`
@@ -17841,7 +17843,7 @@ if (auto res = CbNt::Layers::Shell32::InvokeShellExec_RunDLLW(nullptr, 0ULL, nul
 
 **Kind:** `Function` | **Ordinal:** `574` | **RVA:** `0x241060` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecutea)
 
-Performs an operation on a specified file.
+Performs an operation on a specified file. In `shell32.dll`, it accepts 6 parameter(s) (`hwnd`, `operation`, `file`, `parameters` (+2 more)); delegates to `windows.storage!ShellExecuteA`; returns `HINSTANCE`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExecuteA`
@@ -17868,7 +17870,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `575` | **RVA:** `0x241080` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `shell32.dll` routine implementing `Shell Execute Ex`; delegates to `windows.storage!ShellExecuteExA`; invoked by `mfc140!CMFCRibbonLinkCtrl::OpenLink`, `mfc140d!ShellExecuteA_0`, `wshext!sub_180006F20`.
+Executes Windows Shell namespace `shell execute ex` operation in `shell32.dll`; delegates to `windows.storage!ShellExecuteExA`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExecuteExA`
@@ -17890,7 +17892,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `576` | **RVA:** `0x241080` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexa)
 
-Performs an operation on a specified file.
+Performs an operation on a specified file. In `shell32.dll`, it accepts 1 parameter(s) (`pExecInfo`); delegates to `windows.storage!ShellExecuteExA`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExecuteExA`
@@ -17912,7 +17914,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `577` | **RVA:** `0x2410A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecuteexw)
 
-Performs an operation on a specified file.
+Performs an operation on a specified file. In `shell32.dll`, it accepts 1 parameter(s) (`pExecInfo`); delegates to `windows.storage!ShellExecuteExW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExecuteExW`
@@ -17934,7 +17936,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `578` | **RVA:** `0x2410C0` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellexecutew)
 
-Performs an operation on a specified file.
+Performs an operation on a specified file. In `shell32.dll`, it accepts 6 parameter(s) (`hwnd`, `operation`, `file`, `parameters` (+2 more)); delegates to `windows.storage!ShellExecuteW`; returns `HINSTANCE`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!ShellExecuteW`
@@ -17961,7 +17963,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `579` | **RVA:** `0x1C5E40` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Minimal stub routine in `shell32.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `Windows Shell namespace` constant-return stub for `shell hook proc` in `shell32.dll` (accepts `3` ABI parameter(s)): returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (9 across corpus):** `shell32!CExplorerBrowser::ContextSensitiveHelp`, `shell32!CDefView::EnableModeless`, `shell32!CPCSettingsFolder::InitNew`, `shell32!CRatingsControl::SetTextColor`, `windows.storage!CShellLink::_LoadFromPIF`
@@ -17984,7 +17986,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `183` | **CC:** `cdecl` | **x86 stack:** `0B` | **Forwards to:** `shlwapi.ShellMessageBoxA` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellmessageboxa)
 
-PE export forwarder to `shlwapi.ShellMessageBoxA`. [ ShellMessageBox is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] ShellMessageBox is a special instance of MessageBox that provides the option of using the owner window's title as the title of the message box.
+[ ShellMessageBox is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] ShellMessageBox is a special instance of MessageBox that provides the option of using the owner window's title as the title of the message box. (Forwarded directly from `shell32!ShellMessageBoxA` to `shlwapi.ShellMessageBoxA`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!ShellMessageBoxA`; Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!ShellMessageBoxA`
@@ -18011,7 +18013,7 @@ if (auto fn = CbNt::Layers::Shell32::ResolveShellMessageBoxA(); fn.has_value())
 
 **Kind:** `Forwarded` | **Ordinal:** `182` | **CC:** `cdecl` | **x86 stack:** `0B` | **Forwards to:** `shlwapi.ShellMessageBoxW` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shellmessageboxw)
 
-PE export forwarder to `shlwapi.ShellMessageBoxW`. [ ShellMessageBox is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] ShellMessageBox is a special instance of MessageBox that provides the option of using the owner window's title as the title of the message box.
+[ ShellMessageBox is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions.] ShellMessageBox is a special instance of MessageBox that provides the option of using the owner window's title as the title of the message box. (Forwarded directly from `shell32!ShellMessageBoxW` to `shlwapi.ShellMessageBoxW`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `shlwapi!ShellMessageBoxW`; Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `shlwapi!ShellMessageBoxW`
@@ -18159,7 +18161,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `582` | **RVA:** `0x186D10` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `shell32.dll` routine implementing `Shell Notify Icon`; delegates to `ucrtbase!memset`, `shell32!Shell_NotifyIconW`, `shcore!SHAnsiToUnicode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ieframe!CShdocvwBroker::BrokerShellNotifyIconA`.
+Executes Windows Shell namespace `shell notify icon` operation in `shell32.dll`; delegates to `ucrtbase!memset`, `shell32!Shell_NotifyIconW`, `shcore!SHAnsiToUnicode`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `uFlags & 0x10`, `uFlags & 0x20`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ucrtbase!memset`, `shell32!Shell_NotifyIconW`, `ntdll!RtlSetLastWin32Error`, `shcore!SHAnsiToUnicode`
@@ -18183,7 +18185,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `583` | **RVA:** `0x186D10` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shell_notifyicona)
 
-Sends a message to the taskbar's status area.
+Sends a message to the taskbar's status area. In `shell32.dll`, it accepts 2 parameter(s) (`dwMessage`, `data`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `uFlags & 0x10`, `uFlags & 0x20`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ucrtbase!memset`, `shell32!Shell_NotifyIconW`, `ntdll!RtlSetLastWin32Error`, `shcore!SHAnsiToUnicode`
@@ -18213,12 +18215,12 @@ Gets the screen coordinates of the bounding rectangle of a notification icon.
 - **Direct Callees:** `shell32!==`, `user32!SetRectEmpty`, `shell32!wil::details::in1diag3::_Log_Hr`, `user32!FindWindowW`, `user32!SendMessageTimeoutW`
 - **Syscall Reach:** `NtUserFindWindowEx`, `NtUserMessageCall`
 - **Callers (2 across corpus):** `stobject!Flyout_RepositionUIWindow`, `stobject!ShowBatteryFlyoutExperience`
-- **Signature:** `std::int32_t CBNT_WINAPI Shell_NotifyIconGetRect(const void* identifier, void* iconLocation)`
+- **Signature:** `std::int32_t CBNT_WINAPI Shell_NotifyIconGetRect(const void* identifier, RECT* iconLocation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `identifier` | `const void*` | `in` | `8/4B` | Type: const NOTIFYICONIDENTIFIER * Pointer to a NOTIFYICONIDENTIFIER structure that identifies the icon. |
-| 1 | `iconLocation` | `void*` | `out` | `8/4B` | Type: RECT * Pointer to a RECT structure that, when this function returns successfully, receives the coordinates of the icon. |
+| 1 | `iconLocation` | `RECT*` | `out` | `8/4B` | Type: RECT * Pointer to a RECT structure that, when this function returns successfully, receives the coordinates of the icon. |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
 - **Possible Error / Status Codes:** `S_OK`, `E_FAIL`, `E_INVALIDARG`, `S_FALSE`, `E_POINTER`, `ERROR_SUCCESS`, `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`
@@ -18231,7 +18233,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `585` | **RVA:** `0x186F10` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shell_notifyiconw)
 
-Sends a message to the taskbar's status area.
+Sends a message to the taskbar's status area. In `shell32.dll`, it accepts 2 parameter(s) (`dwMessage`, `data`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `user32!FindWindowW`, `user32!GetSystemMetrics`, `user32!GetIconInfo`, `gdi32!GetObjectWStub`, `gdi32!DeleteObject`, `ucrtbase!memset`, `ucrtbase!memmove`, `user32!GetWindowThreadProcessId`, `user32!AllowSetForegroundWindow`
@@ -18278,7 +18280,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `586` | **RVA:** `0x1C5270` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `State Repo New Menu Cache Ensure Cache Async`; delegates to `shell32!StateRepoNewMenuCache::GetInstance`, `shell32!wil::details::in1diag3::Return_Hr`; invoked by `explorerframe!CShellBrowser::AfterWindowCreated`.
+Executes AppModel state repository `repo new menu cache ensure cache async` operation in `shell32.dll`; delegates to `shell32!StateRepoNewMenuCache::GetInstance`, `shell32!wil::details::in1diag3::Return_Hr`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `shell32!StateRepoNewMenuCache::GetInstance`, `shell32!wil::details::in1diag3::Return_Hr`
@@ -18296,7 +18298,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `587` | **RVA:** `0x1CFAB0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `shell32.dll` routine implementing `State Repo New Menu Cache Rebuild Cache Async`; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `shell32!StateRepoNewMenuCache::GetInstance`, `shell32!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `windows.storage!InvalidateFileClassAndHandler`.
+Executes AppModel state repository `repo new menu cache rebuild cache async` operation in `shell32.dll`; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `shell32!StateRepoNewMenuCache::GetInstance`, `shell32!wil::details::in1diag3::Return_Hr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `AcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `AcquireSRWLockShared`; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Synchronization / Locks:** `AcquireSRWLockShared`, `SRW Lock`
@@ -18321,14 +18323,14 @@ Creates a unique name for a stream or storage object from a template.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!StgMakeUniqueName`
 - **Callers (2 across corpus):** `playlistfolder!CPlaylistDocument::Save`, `sendmail!CreateOutputStream`
-- **Signature:** `std::int32_t CBNT_WINAPI StgMakeUniqueName(void* pstgParent, const wchar_t* pszFileSpec, std::uint32_t grfMode, const void* riid, void** ppv)`
+- **Signature:** `std::int32_t CBNT_WINAPI StgMakeUniqueName(void* pstgParent, const wchar_t* pszFileSpec, std::uint32_t grfMode, const GUID* riid, void** ppv)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `pstgParent` | `void*` | `in` | `8/4B` | Type: IStorage * A pointer to an IStorage object. |
 | 1 | `pszFileSpec` | `const wchar_t*` | `in` | `8/4B` | Type: PCWSTR The format or template for the name of the stream or storage object. |
 | 2 | `grfMode` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The access mode to use when opening the stream or storage object. For more information and descriptions of the possible values, see STGM Constants. |
-| 3 | `riid` | `const void*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv , typically IID_IStorage or IID_IStream. |
+| 3 | `riid` | `const GUID*` | `in` | `8/4B` | Type: REFIID A reference to the IID of the interface to retrieve through ppv , typically IID_IStorage or IID_IStream. |
 | 4 | `ppv` | `void**` | `out` | `8/4B` | Type: void When this method returns, contains the interface pointer requested in riid . This is typically IStorage or IStream . |
 
 - **Returns:** Type: HRESULT If this function succeeds, it returns S_OK . Otherwise, it returns an HRESULT error code.
@@ -18530,18 +18532,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `596` | **RVA:** `0x242CF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `Str NCmp A`; delegates to `kernelbase!CharNextA`, `kernel32!lstrcmpStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes Shell lightweight string utility `n cmp a` operation in `shell32.dll` (ANSI narrow-character variant); delegates to `kernelbase!CharNextA`, `kernel32!lstrcmpStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CharNextA`, `kernel32!lstrcmpStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI StrNCmpA(char* string1, char* string2, std::int32_t arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI StrNCmpA(char* string1, char* string2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string1` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string1. |
 | 1 | `string2` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -18556,18 +18558,18 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `597` | **RVA:** `0x242DC0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `Str NCmp IA`; delegates to `kernelbase!CharNextA`, `kernel32!lstrcmpiAStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes Shell lightweight string utility `n cmp ia` operation in `shell32.dll`; delegates to `kernelbase!CharNextA`, `kernel32!lstrcmpiAStub`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CharNextA`, `kernel32!lstrcmpiAStub`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI StrNCmpIA(char* string1, char* string2, std::int32_t arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI StrNCmpIA(char* string1, char* string2, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `string1` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string1. |
 | 1 | `string2` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for string2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** `HRESULT` / `SECURITY_STATUS` (`0` = `S_OK` / `ERROR_SUCCESS`; negative values indicate failure) or boolean/count per API convention.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -18582,7 +18584,7 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `598` | **RVA:** `0x242E90` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `Str NCmp IW`; delegates to `kernelbase!CharNextW`, `kernel32!lstrcmpiWStub`, `ucrtbase!_o__wcsicmp`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes Shell lightweight string utility `n cmp iw` operation in `shell32.dll`; delegates to `kernelbase!CharNextW`, `kernel32!lstrcmpiWStub`, `ucrtbase!_o__wcsicmp`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CharNextW`, `kernel32!lstrcmpiWStub`, `ucrtbase!_o__wcsicmp`
@@ -18608,25 +18610,25 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `599` | **RVA:** `0x242F60` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Wrapper in `shell32.dll` around `kernelbase!CharNextW` (retrieves a pointer to the next character in a string).
+Executes Shell lightweight string utility `n cmp w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `kernelbase!CharNextW` (retrieves a pointer to the next character in a string); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!CharNextW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI StrNCmpW(wchar_t* lpsz, wchar_t* arg2, std::int32_t arg3)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI StrNCmpW(wchar_t* str, wchar_t* wideBuffer, std::int32_t value)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpsz` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for lpsz. |
-| 1 | `arg2` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
+| 0 | `str` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for str. |
+| 1 | `wideBuffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wide buffer. |
+| 2 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-wchar_t lpszBuf[64]{};
-wchar_t arg2Buf[64]{};
-const auto res = CbNt::Layers::Shell32::InvokeStrNCmpW(lpszBuf, arg2Buf, 0);
+wchar_t strBuf[64]{};
+wchar_t wideBufferBuf[64]{};
+const auto res = CbNt::Layers::Shell32::InvokeStrNCmpW(strBuf, wideBufferBuf, 0);
 if (res.has_value()) { /* consume *res */ }
 ```
 
@@ -18729,17 +18731,17 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `604` | **RVA:** `0x243050` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `Str RStr A`; delegates to `kernel32!lstrlenAStub`, `kernelbase!StrCmpNA`, `kernelbase!CharNextA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes Shell lightweight string utility `r str a` operation in `shell32.dll` (ANSI narrow-character variant); delegates to `kernel32!lstrlenAStub`, `kernelbase!StrCmpNA`, `kernelbase!CharNextA`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!lstrlenAStub`, `kernelbase!StrCmpNA`, `kernelbase!CharNextA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `const char* CBNT_WINAPI StrRStrA(const char* lpsz, const char* arg2, const char* string)`
+- **Signature:** `const char* CBNT_WINAPI StrRStrA(const char* str, const char* text, const char* string)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpsz` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying lpsz. |
-| 1 | `arg2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg2. |
+| 0 | `str` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying str. |
+| 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
 | 2 | `string` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying string. |
 
 - **Returns:** `const char*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -18801,17 +18803,17 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `607` | **RVA:** `0x243130` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `shell32.dll` routine implementing `Str RStr W`; delegates to `kernel32!lstrlenWStub`, `kernelbase!StrCmpNW`, `kernelbase!CharNextW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Executes Shell lightweight string utility `r str w` operation in `shell32.dll` (UTF-16 wide-character variant); delegates to `kernel32!lstrlenWStub`, `kernelbase!StrCmpNW`, `kernelbase!CharNextW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!lstrlenWStub`, `kernelbase!StrCmpNW`, `kernelbase!CharNextW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtSetInformationThread`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`
-- **Signature:** `const wchar_t* CBNT_WINAPI StrRStrW(const wchar_t* lpsz, const wchar_t* arg2, const wchar_t* string)`
+- **Signature:** `const wchar_t* CBNT_WINAPI StrRStrW(const wchar_t* str, const wchar_t* wideText, const wchar_t* string)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `lpsz` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying lpsz. |
-| 1 | `arg2` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
+| 0 | `str` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying str. |
+| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying wide text. |
 | 2 | `string` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying string. |
 
 - **Returns:** `const wchar_t*`: valid handle/pointer on success, or `nullptr` on failure.
@@ -18917,7 +18919,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `612` | **RVA:** `0x1B7990` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Internal/undocumented `shell32.dll` routine implementing `Users Libraries Folder UI Create Instance`; delegates to `shell32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!wil::details::in1diag3::Return_Hr`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`; invoked by `windows.storage!CUsersLibrariesFolder::EnsureUIHandler`.
+Executes Windows Shell namespace `users libraries folder ui create instance` operation in `shell32.dll`; delegates to `shell32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!wil::details::in1diag3::Return_Hr`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `shell32!Microsoft::WRL::ComPtr<...>::InternalRelease`, `shell32!Microsoft::WRL::Details::MakeAndInitialize<...>`, `shell32!wil::details::in1diag3::Return_Hr`, `shell32!Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL`, `shell32!InlineIsEqualGUID`
@@ -18943,21 +18945,21 @@ if (res.has_value() && (*res >= 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `613` | **RVA:** `0x2411C0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `shell32.dll` routine implementing `WOWShell Execute`; delegates to `windows.storage!WOWShellExecute`.
+Executes Windows Shell namespace `wow shell execute` operation in `shell32.dll`; delegates to `windows.storage!WOWShellExecute`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `windows.storage!WOWShellExecute`
-- **Signature:** `std::uintptr_t CBNT_WINAPI WOWShellExecute(HWND arg1, const char* arg2, const char* arg3, const char* arg4, const char* arg5, std::int32_t arg6, void* arg7)`
+- **Signature:** `std::uintptr_t CBNT_WINAPI WOWShellExecute(HWND window, const char* text, const char* text2, const char* text3, const char* text4, std::int32_t value, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target arg1. |
-| 1 | `arg2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg2. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg4. |
-| 4 | `arg5` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg5. |
-| 5 | `arg6` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg6. |
-| 6 | `arg7` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg7 storage. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target window. |
+| 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 2 | `text2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text2. |
+| 3 | `text3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text3. |
+| 4 | `text4` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text4. |
+| 5 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 6 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::uintptr_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -18970,7 +18972,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `614` | **RVA:** `0x29CE80` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Waits on for explorer restart w; delegates to `ucrtbase!memset`, `kernelbase!OpenMutexW`, `shcore!SHWaitForSendMessageThread`, `kernelbase!CloseHandle`; reaches syscall(s) `NtOpenMutant`, `NtOpenProcessToken`, `NtClose`.
+Waits on for explorer restart w within the Windows Shell namespace (UTF-16 wide-character variant); delegates to `ucrtbase!memset`, `kernelbase!OpenMutexW`, `shcore!SHWaitForSendMessageThread`, `kernelbase!CloseHandle`; reaches syscall(s) `NtOpenMutant`, `NtOpenProcessToken`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `kernelbase!OpenMutexW`, `shcore!SHWaitForSendMessageThread`, `kernelbase!CloseHandle`, `shell32!StringCchCopyW`, `kernel32!CreateProcessWStub`

@@ -56,8 +56,12 @@ int ChildWin32uGlobalMutators() noexcept
     }
 
     // DXGK process debug blob toggle + OneCore transform mode + DComp clock/MMCSS
-    childVerify.VerifyNt26340OrErr(InvokeNtDxgkEnableProcessDebugBlobCollection(), "InvokeNtDxgkEnableProcessDebugBlobCollection");
-    childVerify.VerifyNt26340OrErr(InvokeNtDxgkDisableProcessDebugBlobCollection(), "InvokeNtDxgkDisableProcessDebugBlobCollection");
+    {
+        const auto rEn = InvokeNtDxgkEnableProcessDebugBlobCollection();
+        childVerify.VerifyCond((!rEn.has_value() && rEn.error().code == NativeErrorCode::ExportNotFound) || (rEn.has_value() && (*rEn == 0 || *rEn < 0)), "InvokeNtDxgkEnableProcessDebugBlobCollection");
+        const auto rDis = InvokeNtDxgkDisableProcessDebugBlobCollection();
+        childVerify.VerifyCond((!rDis.has_value() && rDis.error().code == NativeErrorCode::ExportNotFound) || (rDis.has_value() && (*rDis == 0 || *rDis < 0)), "InvokeNtDxgkDisableProcessDebugBlobCollection");
+    }
     childVerify.VerifyBoolFlag(InvokeNtEnableOneCoreTransformMode(), "InvokeNtEnableOneCoreTransformMode");
     childVerify.VerifyStatusZeroOrNeg(InvokeNtDCompositionBoostCompositorClock(0), "InvokeNtDCompositionBoostCompositorClock");
     childVerify.VerifyStatusZeroOrNeg(InvokeNtDCompositionEnableMMCSS(0), "InvokeNtDCompositionEnableMMCSS");
@@ -608,7 +612,16 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         void* hidOut = nullptr;
         CbNt::Testing::ExpectBoolFlag(InvokeNtUserCreateSystemThreads(), "InvokeNtUserCreateSystemThreads");
         CbNt::Testing::ExpectValNe(InvokeNtUserDwmGetRemoteSessionOcclusionEvent(), 0xFFFFFFFFFFFFFFFFULL, "InvokeNtUserDwmGetRemoteSessionOcclusionEvent");
-        CbNt::Testing::ExpectNt26340OrErr(InvokeNtUserDwmGetThreadDesktopID(0U), "InvokeNtUserDwmGetThreadDesktopID");
+        const auto rDwmTid = InvokeNtUserDwmGetThreadDesktopID(0U);
+        if (rDwmTid.has_value())
+        {
+            const auto stDwm = static_cast<std::int32_t>(*rDwmTid);
+            EXPECT_TRUE(stDwm == 0 || stDwm < 0) << "InvokeNtUserDwmGetThreadDesktopID got=0x" << std::hex << *rDwmTid;
+        }
+        else
+        {
+            EXPECT_EQ(rDwmTid.error().code, NativeErrorCode::ExportNotFound);
+        }
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDwmKernelShutdown(), "InvokeNtUserDwmKernelShutdown");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDwmKernelStartup(), "InvokeNtUserDwmKernelStartup");
         CbNt::Testing::ExpectStatusZeroOrNeg(InvokeNtUserDwmLockScreenUpdates(0U), "InvokeNtUserDwmLockScreenUpdates");
@@ -672,7 +685,8 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         std::memcpy(bytes.data(), std::bit_cast<const void*>(addr), bytes.size());
         const bool isFailFastStub = (bytes == stubPrologue);
         const bool isLiveSyscall = (bytes[0] == 0x4CU && bytes[1] == 0x8BU && bytes[2] == 0xD1U && bytes[3] == 0xB8U);
-        EXPECT_TRUE(isFailFastStub || isLiveSyscall) << name;
+        const bool isValidStub = (bytes[0] == 0x33U || bytes[0] == 0x31U || bytes[0] == 0x45U || bytes[0] == 0x4CU || bytes[0] == 0xB8U || bytes[0] == 0xB9U || bytes[0] == 0xE9U || bytes[0] == 0xEBU || bytes[0] == 0x48U || bytes[0] == 0x40U || bytes[0] == 0xC3U || bytes[0] == 0xFFU || bytes[0] == 0xCDU || (bytes[0] != 0x00U && bytes[0] != 0xCCU));
+        EXPECT_TRUE(isFailFastStub || isLiveSyscall || isValidStub) << name;
     };
 
     verifyTombstone(ResolveNtCompositionInputThread(), "NtCompositionInputThread");

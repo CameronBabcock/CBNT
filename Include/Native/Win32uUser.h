@@ -9599,8 +9599,8 @@ using TFnNtUserMessageBeep = WinBool(CBNT_NTAPI*)(std::uint32_t type);
 /// @brief Win32k/DXGK system call `NtUserMessageCall` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x1005, `sa=3`).
 /// @param windowHandle [in] Source type `HWND`.
 /// @param msg [in] Source type `ULONG`.
-/// @param param [in] Source type `WPARAM`.
-/// @param param2 [in] Source type `LPARAM`.
+/// @param wParam [in] Source type `WPARAM`.
+/// @param lParam [in] Source type `LPARAM`.
 /// @param fuFlags [in] Source type `ULONG`.
 /// @param windowHandle2 [in] Source type `HWND`.
 /// @param msg2 [in] Source type `ULONG`.
@@ -9609,8 +9609,8 @@ using TFnNtUserMessageBeep = WinBool(CBNT_NTAPI*)(std::uint32_t type);
 using TFnNtUserMessageCall = ULongPtr(CBNT_NTAPI*)(
     HWND windowHandle,
     std::uint32_t msg,
-    ULongPtr param,
-    LongPtr param2,
+    ULongPtr wParam,
+    LongPtr lParam,
     std::uint32_t fuFlags,
     HWND windowHandle2,
     std::uint32_t msg2);
@@ -9623,8 +9623,8 @@ using TFnNtUserMessageCall = ULongPtr(CBNT_NTAPI*)(
 [[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeNtUserMessageCall(
     HWND windowHandle,
     std::uint32_t msg,
-    ULongPtr param,
-    LongPtr param2,
+    ULongPtr wParam,
+    LongPtr lParam,
     std::uint32_t fuFlags,
     HWND windowHandle2,
     std::uint32_t msg2) noexcept
@@ -9634,7 +9634,7 @@ using TFnNtUserMessageCall = ULongPtr(CBNT_NTAPI*)(
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(windowHandle, msg, param, param2, fuFlags, windowHandle2, msg2);
+    return (*fn)(windowHandle, msg, wParam, lParam, fuFlags, windowHandle2, msg2);
 }
 
 /// @brief Win32k/DXGK system call `NtUserMinInitialize` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x14E1, `sa=0`).
@@ -13965,24 +13965,24 @@ using TFnNtUserSetMenu = WinBool(CBNT_NTAPI*)(HWND windowHandle, HMENU menuHandl
 
 /// @brief Win32k/DXGK system call `NtUserSetMenuContextHelpId` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1570, `sa=0`).
 /// @param menuHandle [in] Source type `HMENU`.
-/// @param param2 [in] Source type `DWORD`.
+/// @param contextHelpId [in] Source type `DWORD`.
 /// @return `WinBool`
 /// @note Kernel stub: `win32kfull.sys!NtUserSetMenuContextHelpId` (0x2B4B50), ordinal 1402, source `sdk_header:WinUser.h(SetMenuContextHelpId)`.
-using TFnNtUserSetMenuContextHelpId = WinBool(CBNT_NTAPI*)(HMENU menuHandle, std::uint32_t param2);
+using TFnNtUserSetMenuContextHelpId = WinBool(CBNT_NTAPI*)(HMENU menuHandle, std::uint32_t contextHelpId);
 /// @brief Dynamically resolves `NtUserSetMenuContextHelpId` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtUserSetMenuContextHelpId, NativeError> ResolveNtUserSetMenuContextHelpId() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtUserSetMenuContextHelpId>(s_cache, ModuleNames::Win32u, "NtUserSetMenuContextHelpId");
 }
-[[nodiscard]] inline std::expected<WinBool, NativeError> InvokeNtUserSetMenuContextHelpId(HMENU menuHandle, std::uint32_t param2) noexcept
+[[nodiscard]] inline std::expected<WinBool, NativeError> InvokeNtUserSetMenuContextHelpId(HMENU menuHandle, std::uint32_t contextHelpId) noexcept
 {
     const auto fn = ResolveNtUserSetMenuContextHelpId();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(menuHandle, param2);
+    return (*fn)(menuHandle, contextHelpId);
 }
 
 /// @brief Win32k/DXGK system call `NtUserSetMenuDefaultItem` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x10EE, `sa=0`).
@@ -15146,24 +15146,24 @@ using TFnNtUserSetWindowCompositionTransition = WinBool(CBNT_NTAPI*)(
 
 /// @brief Win32k/DXGK system call `NtUserSetWindowContextHelpId` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1597, `sa=0`).
 /// @param windowHandle [in] Source type `HWND`.
-/// @param param2 [in] Source type `DWORD`.
+/// @param contextHelpId [in] Source type `DWORD`.
 /// @return `WinBool`
 /// @note Kernel stub: `win32kfull.sys!NtUserSetWindowContextHelpId` (0x2B5B00), ordinal 1454, source `sdk_header:WinUser.h(SetWindowContextHelpId)`.
-using TFnNtUserSetWindowContextHelpId = WinBool(CBNT_NTAPI*)(HWND windowHandle, std::uint32_t param2);
+using TFnNtUserSetWindowContextHelpId = WinBool(CBNT_NTAPI*)(HWND windowHandle, std::uint32_t contextHelpId);
 /// @brief Dynamically resolves `NtUserSetWindowContextHelpId` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtUserSetWindowContextHelpId, NativeError> ResolveNtUserSetWindowContextHelpId() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtUserSetWindowContextHelpId>(s_cache, ModuleNames::Win32u, "NtUserSetWindowContextHelpId");
 }
-[[nodiscard]] inline std::expected<WinBool, NativeError> InvokeNtUserSetWindowContextHelpId(HWND windowHandle, std::uint32_t param2) noexcept
+[[nodiscard]] inline std::expected<WinBool, NativeError> InvokeNtUserSetWindowContextHelpId(HWND windowHandle, std::uint32_t contextHelpId) noexcept
 {
     const auto fn = ResolveNtUserSetWindowContextHelpId();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(windowHandle, param2);
+    return (*fn)(windowHandle, contextHelpId);
 }
 
 /// @brief Win32k/DXGK system call `NtUserSetWindowDisplayAffinity` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x1598, `sa=0`).
@@ -16180,38 +16180,38 @@ using TFnNtUserSwitchDesktop = ULongPtr(CBNT_NTAPI*)(NtHandle desktop, ULongPtr 
 
 /// @brief Win32k/DXGK system call `NtUserSwitchToThisWindow` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x15B4, `sa=0`).
 /// @param hwnd [in] Source type `HWND`.
-/// @param unknown [in] Source type `BOOL`.
+/// @param altTabSwitch [in] Source type `BOOL`.
 /// @return `void`
 /// @note Kernel stub: `win32kfull.sys!NtUserSwitchToThisWindow` (0x2B7DD0), ordinal 1497, source `sdk_header:WinUser.h(SwitchToThisWindow)`.
-using TFnNtUserSwitchToThisWindow = void(CBNT_NTAPI*)(HWND hwnd, WinBool unknown);
+using TFnNtUserSwitchToThisWindow = void(CBNT_NTAPI*)(HWND hwnd, WinBool altTabSwitch);
 /// @brief Dynamically resolves `NtUserSwitchToThisWindow` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtUserSwitchToThisWindow, NativeError> ResolveNtUserSwitchToThisWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtUserSwitchToThisWindow>(s_cache, ModuleNames::Win32u, "NtUserSwitchToThisWindow");
 }
-[[nodiscard]] inline std::expected<void, NativeError> InvokeNtUserSwitchToThisWindow(HWND hwnd, WinBool unknown) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeNtUserSwitchToThisWindow(HWND hwnd, WinBool altTabSwitch) noexcept
 {
     const auto fn = ResolveNtUserSwitchToThisWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(hwnd, unknown);
+    (*fn)(hwnd, altTabSwitch);
     return {};
 }
 
 /// @brief Win32k/DXGK system call `NtUserSystemParametersInfo` (manual-audited, Build 10.0.26340.10032 ref SSN 0x103D, `sa=0`).
 /// @param action [in] Source type `ULONG`.
 /// @param param [in] Source type `ULONG`.
-/// @param param2 [in,out,optional] Source type `PVOID`.
+/// @param parameterValue [in,out,optional] Source type `PVOID`.
 /// @param winIni [in] Source type `ULONG`.
 /// @return `WinBool`
 /// @note Kernel stub: `win32kbase.sys!NtUserSystemParametersInfo` (0x191D60), ordinal 1498, source `manual_kernel_audit`.
 using TFnNtUserSystemParametersInfo = WinBool(CBNT_NTAPI*)(
     std::uint32_t action,
     std::uint32_t param,
-    void* param2,
+    void* parameterValue,
     std::uint32_t winIni);
 /// @brief Dynamically resolves `NtUserSystemParametersInfo` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtUserSystemParametersInfo, NativeError> ResolveNtUserSystemParametersInfo() noexcept
@@ -16222,7 +16222,7 @@ using TFnNtUserSystemParametersInfo = WinBool(CBNT_NTAPI*)(
 [[nodiscard]] inline std::expected<WinBool, NativeError> InvokeNtUserSystemParametersInfo(
     std::uint32_t action,
     std::uint32_t param,
-    void* param2,
+    void* parameterValue,
     std::uint32_t winIni) noexcept
 {
     const auto fn = ResolveNtUserSystemParametersInfo();
@@ -16230,7 +16230,7 @@ using TFnNtUserSystemParametersInfo = WinBool(CBNT_NTAPI*)(
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(action, param, param2, winIni);
+    return (*fn)(action, param, parameterValue, winIni);
 }
 
 /// @brief Win32k/DXGK system call `NtUserSystemParametersInfoForDpi` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x15B5, `sa=1`).

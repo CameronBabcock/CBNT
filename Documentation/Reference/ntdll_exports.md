@@ -10,7 +10,7 @@ Bottom-up documentation for all `1,534` non-syscall exported functions and `9` d
 
 **Kind:** `NtdllExport` | **Ordinal:** `9` | **RVA:** `0x10B840`
 
-Internal/undocumented `ntdll.dll` routine implementing `A SHAFinal` (NtCrt subsystem); delegates to `ntdll!SymCryptSha1Result`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`.
+Executes NtCrt `a sha final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptSha1Result`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~48 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptSha1Result`, `ntdll!SymCryptWipeAsm`
@@ -34,7 +34,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `10` | **RVA:** `0x10B3B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `A SHAInit` (NtCrt subsystem); delegates to `ntdll!SymCryptWipeAsm`, `ntdll!SymCryptSha1Init`; invoked by `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`.
+Executes NtCrt `a sha init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!SymCryptSha1Init`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptWipeAsm`, `ntdll!SymCryptSha1Init`
@@ -56,7 +56,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `11` | **RVA:** `0x10BB00`
 
-Internal/undocumented `ntdll.dll` routine implementing `A SHAUpdate` (NtCrt subsystem); delegates to `ntdll!SymCryptSha1Append`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`.
+Executes NtCrt `a sha update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptSha1Append`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~48 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptWipeAsm`
@@ -81,7 +81,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `12` | **RVA:** `0x107C40`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAlpcSetInformation` (internal/undocumented `ntdll.dll` routine implementing `Nt Alpc Set Information` (NtAlpc subsystem); delegates to `ntoskrnl!memset_0`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`; invoked by `ntdll!AlpcAdjustCompletionListConcurrencyCount`, `ntdll!AlpcRegisterCompletionList`, `ntdll!AlpcRundownCompletionList`).
+Adjusts completion list concurrency count within the ALPC inter-process messaging; delegates to `ntdll!NtAlpcSetInformation`; reaches syscall(s) `NtAlpcSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtAlpcSetInformation`
@@ -104,7 +104,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `13` | **RVA:** `0xD9700`
 
-Releases completion list message (NtAlpcRtl subsystem); invoked by `rpcrt4!LRPC_SCALL::DispatchRequest`, `rpcrt4!LRPC_SCALL::HandleRequest`, `rpcrt4!LRPC_SCALL::QueueOrDispatchCall`.
+Releases completion list message within the ALPC inter-process messaging; invoked by `rpcrt4!LRPC_SCALL::DispatchRequest`, `rpcrt4!LRPC_SCALL::HandleRequest`, `rpcrt4!LRPC_SCALL::QueueOrDispatchCall`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Message & 0x3F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -127,7 +127,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `14` | **RVA:** `0x13BBD0`
 
-Retrieves completion list last message information (NtAlpcRtl subsystem).
+Retrieves completion list last message information within the ALPC inter-process messaging.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Signature:** `VOID AlpcGetCompletionListLastMessageInformation(ULONG_PTR CompletionList, ULONG_PTR LastMessageId, ULONG_PTR LastCallbackId)`
@@ -149,7 +149,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `15` | **RVA:** `0x13BBF0`
 
-Retrieves completion list message attributes (NtAlpcRtl subsystem).
+Retrieves completion list message attributes within the ALPC inter-process messaging.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Signature:** `NTSTATUS AlpcGetCompletionListMessageAttributes(ULONG_PTR CompletionList, ULONG_PTR Message)`
@@ -170,7 +170,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `16` | **RVA:** `0xE15E0`
 
-Retrieves header size (NtAlpcRtl subsystem); invoked by `ntdll!AlpcGetMessageAttribute`, `ntdll!AlpcInitializeMessageAttribute`.
+Retrieves header size within the ALPC inter-process messaging; invoked by `ntdll!AlpcGetMessageAttribute`, `ntdll!AlpcInitializeMessageAttribute`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0x40000000`, `Flags & 0x20000000`, `Flags & 0x10000000`, `Flags & 0x8000000`.
 - **Callers (2 across corpus):** `ntdll!AlpcGetMessageAttribute`, `ntdll!AlpcInitializeMessageAttribute`
@@ -191,7 +191,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `17` | **RVA:** `0xE15A0`
 
-Wrapper in `ntdll.dll` around `ntdll!AlpcGetHeaderSize` (retrieves header size (NtAlpcRtl subsystem); invoked by `ntdll!AlpcGetMessageAttribute`, `ntdll!AlpcInitializeMessageAttribute`).
+Retrieves message attribute within the ALPC inter-process messaging; delegates to `ntdll!AlpcGetHeaderSize`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Direct Callees:** `ntdll!AlpcGetHeaderSize`
@@ -214,7 +214,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `18` | **RVA:** `0x627D0`
 
-Retrieves message from completion list (NtAlpcRtl subsystem); delegates to `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlpAcquireSRWLockExclusiveContended`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `rpcrt4!LRPC_ADDRESS::ProcessIO`.
+Retrieves message from completion list within the ALPC inter-process messaging; delegates to `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlpAcquireSRWLockExclusiveContended`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `prevValue & 0xFFFFFF`.
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -239,7 +239,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `19` | **RVA:** `0xF1020`
 
-Retrieves outstanding completion list message count (NtAlpcRtl subsystem); invoked by `rpcrt4!LRPC_ADDRESS::CheckCompletionListUsage`, `rpcrt4!LRPC_ADDRESS::UnlockCompletionListZone`.
+Retrieves outstanding completion list message count within the ALPC inter-process messaging; invoked by `rpcrt4!LRPC_ADDRESS::CheckCompletionListUsage`, `rpcrt4!LRPC_ADDRESS::UnlockCompletionListZone`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `rpcrt4!LRPC_ADDRESS::CheckCompletionListUsage`, `rpcrt4!LRPC_ADDRESS::UnlockCompletionListZone`
@@ -260,7 +260,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `20` | **RVA:** `0xE1540`
 
-Wrapper in `ntdll.dll` around `ntdll!AlpcGetHeaderSize` (retrieves header size (NtAlpcRtl subsystem); invoked by `ntdll!AlpcGetMessageAttribute`, `ntdll!AlpcInitializeMessageAttribute`).
+Initializes message attribute within the ALPC inter-process messaging; delegates to `ntdll!AlpcGetHeaderSize`.
 
 - **Internal Behavior / Modes:** Communicates via kernel ALPC port (`NtAlpcSendWaitReceivePort`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!AlpcGetHeaderSize`
@@ -285,7 +285,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `21` | **RVA:** `0x101DB0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `-1` without invoking lower-layer APIs.
+Build 26340 `ALPC inter-process messaging` constant-return stub for `max allowed message length` in `ntdll.dll`: returns `-1` directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `-1`.
 - **Callers (36 across corpus):** `dps!sub_180001A94`, `dps!sub_180006A08`, `dps!sub_180009170`, `dps!sub_180009470`, `dps!sub_18000A070`, `dps!sub_18000A350`
@@ -302,7 +302,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `22` | **RVA:** `0x1036D0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAlpcSetInformation` (internal/undocumented `ntdll.dll` routine implementing `Nt Alpc Set Information` (NtAlpc subsystem); delegates to `ntoskrnl!memset_0`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`; invoked by `ntdll!AlpcAdjustCompletionListConcurrencyCount`, `ntdll!AlpcRegisterCompletionList`, `ntdll!AlpcRundownCompletionList`).
+Registers completion list within the ALPC inter-process messaging; delegates to `ntdll!NtAlpcSetInformation`; reaches syscall(s) `NtAlpcSetInformation`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `ntdll!NtAlpcSetInformation`
@@ -329,7 +329,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `23` | **RVA:** `0xE00C0`
 
-Registers completion list worker thread (NtAlpcRtl subsystem); invoked by `rpcrt4!LRPC_ADDRESS::ProcessIO`.
+Registers completion list worker thread within the ALPC inter-process messaging; invoked by `rpcrt4!LRPC_ADDRESS::ProcessIO`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~18 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -351,7 +351,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `24` | **RVA:** `0x10B310`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAlpcSetInformation` (internal/undocumented `ntdll.dll` routine implementing `Nt Alpc Set Information` (NtAlpc subsystem); delegates to `ntoskrnl!memset_0`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`; invoked by `ntdll!AlpcAdjustCompletionListConcurrencyCount`, `ntdll!AlpcRegisterCompletionList`, `ntdll!AlpcRundownCompletionList`).
+Executes ALPC inter-process messaging `rundown completion list` operation in `ntdll.dll`; delegates to `ntdll!NtAlpcSetInformation`; reaches syscall(s) `NtAlpcSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtAlpcSetInformation`
@@ -374,7 +374,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `25` | **RVA:** `0x10BAE0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAlpcSetInformation` (internal/undocumented `ntdll.dll` routine implementing `Nt Alpc Set Information` (NtAlpc subsystem); delegates to `ntoskrnl!memset_0`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`; invoked by `ntdll!AlpcAdjustCompletionListConcurrencyCount`, `ntdll!AlpcRegisterCompletionList`, `ntdll!AlpcRundownCompletionList`).
+Unregisters completion list within the ALPC inter-process messaging; delegates to `ntdll!NtAlpcSetInformation`; reaches syscall(s) `NtAlpcSetInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtAlpcSetInformation`
@@ -397,7 +397,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `26` | **RVA:** `0xE0220`
 
-Unregisters completion list worker thread (NtAlpcRtl subsystem); invoked by `rpcrt4!LRPC_ADDRESS::ProcessIO`.
+Unregisters completion list worker thread within the ALPC inter-process messaging; invoked by `rpcrt4!LRPC_ADDRESS::ProcessIO`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~22 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -419,7 +419,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `27` | **RVA:** `0x1627F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Api Set Get Implementation Host` (NtWnf subsystem); delegates to `ntdll!ApiSetResolveToHost2`; invoked by `kernelbase!GetApiSetModuleBaseName`.
+Executes NtWnf `api set get implementation host` operation in `ntdll.dll`; delegates to `ntdll!ApiSetResolveToHost2`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!ApiSetResolveToHost2`
@@ -443,7 +443,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `28` | **RVA:** `0xEDB90`
 
-Internal/undocumented `ntdll.dll` routine implementing `Api Set Query Api Set Presence` (NtWnf subsystem); delegates to `ntdll!LdrpLogDllState`, `ntdll!ApiSetResolveToHost`; reaches syscall(s) `NtTraceEvent`; invoked by `aarsvc!ApiSetQueryApiSetPresence_0`, `aarsvc!IsPolicyManager_GetPolicyPresent`, `aboutsettingshandlers!ApiSetQueryApiSetPresence`.
+Executes NtWnf `api set query api set presence` operation in `ntdll.dll`; delegates to `ntdll!LdrpLogDllState`, `ntdll!ApiSetResolveToHost`; reaches syscall(s) `NtTraceEvent`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!LdrpLogDllState`, `ntdll!ApiSetResolveToHost`
@@ -467,7 +467,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `29` | **RVA:** `0xEF4C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Api Set Query Api Set Presence Ex` (NtWnf subsystem); delegates to `ntdll!ApiSetQuerySchemaInfo`.
+Executes NtWnf `api set query api set presence ex` operation in `ntdll.dll`; delegates to `ntdll!ApiSetQuerySchemaInfo`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!ApiSetQuerySchemaInfo`
@@ -490,7 +490,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `30` | **RVA:** `0x162820`
 
-Internal/undocumented `ntdll.dll` routine implementing `Api Set Query Schema` (NtWnf subsystem); delegates to `ntdll!ApiSetQuerySchemaInfo2`.
+Executes NtWnf `api set query schema` operation in `ntdll.dll`; delegates to `ntdll!ApiSetQuerySchemaInfo2`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!ApiSetQuerySchemaInfo2`
@@ -512,31 +512,31 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `31` | **RVA:** `0x69F80`
 
-Allocates capture buffer (NtCsr subsystem); delegates to `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Allocates capture buffer within the CSRSS subsystem client; delegates to `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memset`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryInformationToken`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtTraceEvent`
 - **Callers (27 across corpus):** `kernel32!BaseCheckVDMp`, `kernel32!BaseDllReadWriteIniFile`, `kernel32!GetNextVDMCommand`, `kernel32!GetVDMCurrentDirectories`, `kernel32!SetVDMCurrentDirectories`, `kernelbase!CheckSpecialLocales`
-- **Signature:** `NTSTATUS CsrAllocateCaptureBuffer(SIZE_T Size, SIZE_T Size2)`
+- **Signature:** `PVOID CsrAllocateCaptureBuffer(SIZE_T Size, SIZE_T Size2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Size` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size. |
 | 1 | `Size2` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of size2. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns `PVOID`.
+- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Native::InvokeCsrAllocateCaptureBuffer(0ULL, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+if (res.has_value()) { /* consume *res */ }
 ```
 
 ### `ntdll!CsrAllocateMessagePointer`
 
 **Kind:** `NtdllExport` | **Ordinal:** `32` | **RVA:** `0x6A250`
 
-Allocates message pointer (NtCsr subsystem).
+Allocates message pointer within the CSRSS subsystem client; invoked by `kernel32!BaseCheckVDMp`, `kernel32!GetNextVDMCommand`, `kernel32!GetVDMCurrentDirectories`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (10 across corpus):** `kernel32!BaseCheckVDMp`, `kernel32!GetNextVDMCommand`, `kernel32!GetVDMCurrentDirectories`, `kernel32!SetVDMCurrentDirectories`, `kernelbase!CsrBasepDefineDosDevice`, `ntdll!CsrCaptureMessageBuffer`
@@ -559,7 +559,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `33` | **RVA:** `0x6A510`
 
-Internal/undocumented `ntdll.dll` routine implementing `Csr Capture Message Buffer` (NtCsr subsystem); delegates to `ntdll!CsrAllocateMessagePointer`, `ntdll!memmove`; invoked by `kernelbase!CheckSpecialLocales`, `kernelbase!CompareStringA`, `kernelbase!CompareStringW`.
+Captures message buffer within the CSRSS subsystem client; delegates to `ntdll!CsrAllocateMessagePointer`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!CsrAllocateMessagePointer`, `ntdll!memmove`
@@ -584,7 +584,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `34` | **RVA:** `0x69D10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Csr Capture Message Multi Unicode Strings In Place` (NtCsr subsystem); delegates to `ntdll!CsrAllocateCaptureBuffer`, `ntdll!CsrCaptureMessageString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`; invoked by `kernel32!CsrBasepCreateActCtxCommon`, `kernelbase!BasepCsrCaptureSxsMessage`, `wow64base!BasepCsrCaptureSxsMessage`.
+Captures message multi unicode strings in place within the CSRSS subsystem client; delegates to `ntdll!CsrAllocateCaptureBuffer`, `ntdll!CsrCaptureMessageString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!CsrAllocateCaptureBuffer`, `ntdll!CsrCaptureMessageString`
@@ -609,7 +609,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `35` | **RVA:** `0x69E40`
 
-Wrapper in `ntdll.dll` around `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Captures message string within the CSRSS subsystem client; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`
@@ -635,7 +635,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `36` | **RVA:** `0x137CD0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Csr Capture Timeout` (NtCsr subsystem).
+Captures timeout within the CSRSS subsystem client. In `ntdll.dll`, it accepts 2 parameter(s) (`Milliseconds`, `Timeout`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
 - **Signature:** `VOID CsrCaptureTimeout(ULONG_PTR Milliseconds, ULONG_PTR Timeout)`
@@ -656,7 +656,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `37` | **RVA:** `0x6A080`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAlpcSendWaitReceivePort` (internal/undocumented `ntdll.dll` routine implementing `Nt Alpc Send Wait Receive Port` (NtAlpc subsystem); delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`; invoked by `audioses!HandleSendReceiveClient::AeSendDuplicateHandle`, `audioses!HandleSendReceiveServer::AeServerApiLoop`, `audioses!HandleSendReceiveServer::SendStopListeningMessage`).
+Executes CSRSS subsystem client `client call server` operation in `ntdll.dll`; delegates to `ntdll!NtAlpcSendWaitReceivePort`; reaches syscall(s) `NtAlpcSendWaitReceivePort`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `DataLength & 0x80000000`.
 - **Direct Callees:** `ntdll!NtAlpcSendWaitReceivePort`
@@ -682,7 +682,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `38` | **RVA:** `0x69A50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Csr Client Connect To Server` (NtCsr subsystem); delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!CsrpClientConnectToServer`, `ntdll!CsrpConnectToServer`, `ntdll!LdrGetDllHandleEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtConnectPort`; invoked by `kernelbase!_KernelBaseBaseDllInitialize`, `user32!_UserClientDllInitialize`, `wow64!whNtWow64CsrClientConnectToServer`.
+Executes CSRSS subsystem client `client connect to server` operation in `ntdll.dll`; delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!CsrpClientConnectToServer`, `ntdll!CsrpConnectToServer`, `ntdll!LdrGetDllHandleEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtConnectPort`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlImageNtHeaderEx`, `ntdll!CsrpClientConnectToServer`, `ntdll!CsrpConnectToServer`, `ntdll!LdrGetDllHandleEx`, `ntdll!LdrGetProcedureAddressForCaller`, `ntdll!RtlCreateTagHeap`
@@ -709,7 +709,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `39` | **RVA:** `0x6A050`
 
-Releases capture buffer (NtCsr subsystem); delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Releases capture buffer within the CSRSS subsystem client; delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -732,7 +732,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `40` | **RVA:** `0x10D110`
 
-Retrieves process id (NtCsr subsystem).
+Retrieves process id within the CSRSS subsystem client; invoked by `kernelbase!ProcessIdToHandle`, `wow64!whNtWow64CsrGetProcessId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `kernelbase!ProcessIdToHandle`, `wow64!whNtWow64CsrGetProcessId`
@@ -749,7 +749,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `41` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `CSRSS subsystem client` constant-return stub for `identify alertable thread` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -766,7 +766,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `42` | **RVA:** `0x162850`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_INVALID_PARAMETER` without invoking lower-layer APIs.
+Build 26340 `CSRSS subsystem client` constant-return stub for `set priority class` in `ntdll.dll`: returns `STATUS_INVALID_PARAMETER` directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_INVALID_PARAMETER`.
 - **Signature:** `NTSTATUS CsrSetPriorityClass(ULONG_PTR ProcessHandle, ULONG_PTR PriorityClass)`
@@ -787,7 +787,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `43` | **RVA:** `0x137D00`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `CSRSS subsystem client` constant-return stub for `verify region` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (1 across corpus):** `wow64!whNtWow64CsrVerifyRegion`
@@ -809,7 +809,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `44` | **RVA:** `0x126AE0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-dbgbreakpoint)
 
-The DbgBreakPoint routine breaks into the kernel debugger.
+The DbgBreakPoint routine breaks into the kernel debugger. In `ntdll.dll`, it takes no parameters; returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (10 across corpus):** `ntdll!DbgUiRemoteBreakin`, `wudfx02000!FxBreakOnPnpEvent`, `wudfx02000!FxPkgPnp::PnpEnterNewState`, `wudfx02000!FxPkgPnp::PowerEnterNewState`, `wudfx02000!FxPkgPnp::PowerPolicyEnterNewState`, `wudfx02000!FxPkgPnp::PowerPolicyProcessEvent`
@@ -877,7 +877,7 @@ if (auto fn = CbNt::Native::ResolveDbgPrintEx(); fn.has_value())
 
 **Kind:** `NtdllExport` | **Ordinal:** `47` | **RVA:** `0x13BC30`
 
-Internal/undocumented `ntdll.dll` routine implementing `Dbg Print Return Control C` (NtDbg subsystem); delegates to `ntdll!vDbgPrintExWithPrefixInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Formats or outputs return control c within the Debug Support; delegates to `ntdll!vDbgPrintExWithPrefixInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!vDbgPrintExWithPrefixInternal`
@@ -925,7 +925,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `49` | **RVA:** `0x13BCD0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryDebugFilterState` (queries debug filter state (NtDebugTrace subsystem)).
+Queries debug filter state within the Debug Support; delegates to `ntdll!NtQueryDebugFilterState`; reaches syscall(s) `NtQueryDebugFilterState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtQueryDebugFilterState`
@@ -948,7 +948,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `50` | **RVA:** `0x13BCE0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetDebugFilterState` (wrapper in `ntdll.dll` around `ntoskrnl!SeSinglePrivilegeCheck` (the SeSinglePrivilegeCheck routine checks for the passed privilege value in the context of the current thread)).
+Updates or configures debug filter state within the Debug Support; delegates to `ntdll!NtSetDebugFilterState`; reaches syscall(s) `NtSetDebugFilterState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtSetDebugFilterState`
@@ -972,7 +972,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `51` | **RVA:** `0x113A80`
 
-Wrapper in `ntdll.dll` around `ntdll!NtCreateDebugObject` (creates debug object (NtDebugTrace subsystem); delegates to `ntoskrnl!ObCreateObjectEx`, `ntoskrnl!KeInitializeEvent`, `ntoskrnl!ObInsertObjectEx`).
+Executes Debug Support `ui connect to dbg` operation in `ntdll.dll`; delegates to `ntdll!NtCreateDebugObject`; reaches syscall(s) `NtCreateDebugObject`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtCreateDebugObject`
@@ -991,7 +991,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `52` | **RVA:** `0x1082E0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtDebugContinue` (internal/undocumented `ntdll.dll` routine implementing `Nt Debug Continue` (NtDebugTrace subsystem); delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ExAcquireFastMutex`, `ntoskrnl!KeSetEvent`, `ntoskrnl!KeReleaseGuardedMutex`; invoked by `ntdll!DbgUiContinue`, `wow64!whNtDebugContinue`, `wow64!whNtWaitForDebugEvent`).
+Executes Debug Support `ui continue` operation in `ntdll.dll`; delegates to `ntdll!NtDebugContinue`; reaches syscall(s) `NtDebugContinue`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtDebugContinue`
@@ -1015,7 +1015,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `53` | **RVA:** `0x10A9D0`
 
-Wrapper in `ntdll.dll` around `ntdll!DbgUiConvertStateChangeStructureWorker` (wrapper in `ntdll.dll` around `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows)).
+Executes Debug Support `ui convert state change structure` operation in `ntdll.dll`; delegates to `ntdll!DbgUiConvertStateChangeStructureWorker`; reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!DbgUiConvertStateChangeStructureWorker`
@@ -1039,7 +1039,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `54` | **RVA:** `0x113530`
 
-Wrapper in `ntdll.dll` around `ntdll!DbgUiConvertStateChangeStructureWorker` (wrapper in `ntdll.dll` around `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows)).
+Executes Debug Support `ui convert state change structure ex` operation in `ntdll.dll`; delegates to `ntdll!DbgUiConvertStateChangeStructureWorker`; reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!DbgUiConvertStateChangeStructureWorker`
@@ -1063,7 +1063,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `55` | **RVA:** `0x138E10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Dbg Ui Debug Active Process` (NtDbg subsystem); delegates to `ntdll!NtDebugActiveProcess`, `ntdll!DbgUiIssueRemoteBreakin`, `ntdll!DbgUiStopDebugging`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtDebugActiveProcess`; invoked by `kernelbase!DebugActiveProcess`.
+Executes Debug Support `ui debug active process` operation in `ntdll.dll`; delegates to `ntdll!NtDebugActiveProcess`, `ntdll!DbgUiIssueRemoteBreakin`, `ntdll!DbgUiStopDebugging`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtDebugActiveProcess`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtDebugActiveProcess`, `ntdll!DbgUiIssueRemoteBreakin`, `ntdll!DbgUiStopDebugging`
@@ -1086,7 +1086,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `56` | **RVA:** `0x138E70`
 
-Internal/undocumented `ntdll.dll` routine implementing `Dbg Ui Get Thread Debug Object` (NtDbg subsystem); invoked by `kernel32!DebugSetProcessKillOnExit`, `kernelbase!CreateProcessInternalW`.
+Executes Debug Support `ui get thread debug object` operation in `ntdll.dll`; invoked by `kernel32!DebugSetProcessKillOnExit`, `kernelbase!CreateProcessInternalW`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (2 across corpus):** `kernel32!DebugSetProcessKillOnExit`, `kernelbase!CreateProcessInternalW`
@@ -1103,7 +1103,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `57` | **RVA:** `0x138E90`
 
-Internal/undocumented `ntdll.dll` routine implementing `Dbg Ui Issue Remote Breakin` (NtDbg subsystem); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlWow64GetProcessMachines`, `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtQueryInformationProcess`; invoked by `kernel32!DebugBreakProcess`, `ntdll!DbgUiDebugActiveProcess`, `winsrvext!SrvActivateDebugger`.
+Executes Debug Support `ui issue remote breakin` operation in `ntdll.dll`; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlWow64GetProcessMachines`, `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationProcess`, `ntdll!RtlWow64GetProcessMachines`, `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtClose`, `ntdll!NtQuerySystemInformation`
@@ -1126,7 +1126,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `58` | **RVA:** `0x138FE0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Dbg Ui Remote Breakin` (NtDbg subsystem); delegates to `ntdll!DbgBreakPoint`, `ntdll!RtlExitUserThread`.
+Executes Debug Support `ui remote breakin` operation in `ntdll.dll`; delegates to `ntdll!DbgBreakPoint`, `ntdll!RtlExitUserThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!DbgBreakPoint`, `ntdll!RtlExitUserThread`
@@ -1147,7 +1147,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `59` | **RVA:** `0x139040`
 
-Internal/undocumented `ntdll.dll` routine implementing `Dbg Ui Set Thread Debug Object` (NtDbg subsystem).
+Executes Debug Support `ui set thread debug object` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Signature:** `VOID DbgUiSetThreadDebugObject(ULONG_PTR ThreadDebugObject)`
@@ -1167,7 +1167,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `60` | **RVA:** `0x139060`
 
-Wrapper in `ntdll.dll` around `ntdll!NtRemoveProcessDebug` (removes process debug (NtDebugTrace subsystem); delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsTestProtectedProcessIncompatibility`, `ntoskrnl!memset_0`, `ntoskrnl!VslpEnterIumSecureMode`).
+Executes Debug Support `ui stop debugging` operation in `ntdll.dll`; delegates to `ntdll!NtRemoveProcessDebug`; reaches syscall(s) `NtRemoveProcessDebug`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtRemoveProcessDebug`
@@ -1190,7 +1190,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `61` | **RVA:** `0x1065B0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtWaitForDebugEvent` (waits on for debug event (NtDebugTrace subsystem); delegates to `ntoskrnl!memset_0`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeWaitForSingleObject`, `ntoskrnl!ObfDereferenceObject`).
+Executes Debug Support `ui wait state change` operation in `ntdll.dll`; delegates to `ntdll!NtWaitForDebugEvent`; reaches syscall(s) `NtWaitForDebugEvent`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtWaitForDebugEvent`
@@ -1214,7 +1214,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `62` | **RVA:** `0x126AF0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Dbg User Break Point` (NtDbg subsystem); invoked by `catsrv!CCatalogServer::UnhandledExceptionFilter`.
+Executes Debug Support `user break point` operation in `ntdll.dll`; invoked by `catsrv!CCatalogServer::UnhandledExceptionFilter`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `catsrv!CCatalogServer::UnhandledExceptionFilter`
@@ -1231,7 +1231,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `63` | **RVA:** `0x108310`
 
-Wrapper in `ntdll.dll` around `ntdll!TelemetryCoverageCheckTableForCoverageInternal` (internal/undocumented `ntdll.dll` routine implementing `Telemetry Coverage Check Table For Coverage Internal` (NtExportsMisc subsystem); invoked by `ntdll!EtwCheckCoverage`).
+Checks coverage within the ETW event tracing; delegates to `ntdll!TelemetryCoverageCheckTableForCoverageInternal` (executes NtExportsMisc `telemetry coverage check table for coverage internal` operation in `ntdll.dll`; invoked by `ntdll!EtwCheckCoverage`).
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TelemetryCoverageCheckTableForCoverageInternal`
@@ -1253,7 +1253,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `64` | **RVA:** `0x15F790`
 
-Creates trace instance id (NtEtw subsystem).
+Creates trace instance id within the ETW event tracing; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -1276,7 +1276,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `65` | **RVA:** `0x92490`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Deliver Data Block` (NtEtw subsystem); delegates to `ntdll!EtwpFindRegistration`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlSetThreadSubProcessTag`, `ntdll!EtwpUpdateEnableInfoAndCallback`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; invoked by `ntdll!EtwpNotificationThread`, `ntdll!EtwpSendSessionNotification`, `sechost!EnableTraceEx2`.
+Executes ETW event tracing `deliver data block` operation in `ntdll.dll`; delegates to `ntdll!EtwpFindRegistration`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlSetThreadSubProcessTag`, `ntdll!EtwpUpdateEnableInfoAndCallback`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -1300,7 +1300,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `66` | **RVA:** `0x15F650`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Enumerate Process Reg Guids` (NtEtw subsystem); delegates to `ntdll!EtwpGetNextRegistration`; invoked by `sechost!EnumerateTraceGuidsEx`.
+Enumerates process reg guids within the ETW event tracing; delegates to `ntdll!EtwpGetNextRegistration`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!EtwpGetNextRegistration`
@@ -1324,7 +1324,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `67` | **RVA:** `0x91850`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Activity Id Control` (NtEtw subsystem); delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; invoked by `aadauthhelper!_TlgActivityBase<TraceLoggingThreadActivity<...>,351`, `aadauthhelper!_TlgActivityBase<TraceLoggingThreadActivity<...>,703`, `aadauthhelper!DiscoverApi::BeginRepairJoinInfo`.
+Executes ETW event tracing `event activity id control` operation in `ntdll.dll`; delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -1348,7 +1348,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `68` | **RVA:** `0xD0070` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-etweventenabled)
 
-The EtwEventEnabled function verifies whether an event is enabled.
+The EtwEventEnabled function verifies whether an event is enabled. In `ntdll.dll`, it accepts 2 parameter(s) (`Unsignedlonglong`, `EventDescriptor`); returns `UCHAR`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (724 across corpus):** `apmon!SplLogEvent2`, `apphelp!IsEventFilteringEnabled`, `auditcse!sub_180013B9C`, `bfe!BfeSaContextAuditLogoff`, `bitsigd!sub_180002DE0`, `bitsigd!sub_18000AF40`
@@ -1370,7 +1370,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `69` | **RVA:** `0x90970`
 
-Wrapper in `ntdll.dll` around `ntdll!ProviderHandleLookup` (internal/undocumented `ntdll.dll` routine implementing `Provider Handle Lookup` (NtExportsMisc subsystem); invoked by `ntdll!EtwEventProviderEnabled`, `ntdll!EtwEventWriteEndScenario`, `ntdll!EtwEventWriteStartScenario`).
+Executes ETW event tracing `event provider enabled` operation in `ntdll.dll`; delegates to `ntdll!ProviderHandleLookup`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!ProviderHandleLookup`
@@ -1394,7 +1394,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `70` | **RVA:** `0x90A50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Register` (NtEtw subsystem); delegates to `ntdll!EtwNotificationRegister`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `aadauthhelper!McGenEventRegister_EventRegister`, `aadauthhelper!TraceLoggingRegisterEx_EventRegister_EventSetInforma`, `aadcloudap!McGenEventRegister_EventRegister`.
+Executes ETW event tracing `event register` operation in `ntdll.dll`; delegates to `ntdll!EtwNotificationRegister`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!EtwNotificationRegister`, `ntdll!RtlSetLastWin32Error`
@@ -1420,7 +1420,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `71` | **RVA:** `0x108270`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Set Information` (NtEtw subsystem); delegates to `ntdll!EtwpSetProviderTraits`, `ntdll!EtwpUseDescriptorType`, `ntdll!EtwpTrackProviderBinary`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `aadauthhelper!TraceLoggingRegisterEx_EventRegister_EventSetInforma`, `aadcloudap!TraceLoggingRegisterEx_EventRegister_EventSetInforma`, `aadjcsp!sub_18000774C`.
+Executes ETW event tracing `event set information` operation in `ntdll.dll`; delegates to `ntdll!EtwpSetProviderTraits`, `ntdll!EtwpUseDescriptorType`, `ntdll!EtwpTrackProviderBinary`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!EtwpSetProviderTraits`, `ntdll!EtwpUseDescriptorType`, `ntdll!EtwpTrackProviderBinary`
@@ -1446,7 +1446,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `72` | **RVA:** `0xF7310`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Unregister` (NtEtw subsystem); delegates to `ntdll!EtwNotificationUnregister`; reaches syscall(s) `NtClose`; invoked by `aadauthhelper!DllMain`, `aadauthhelper!McGenEventUnregister_EventUnregister`, `aadcloudap!DllMain`.
+Executes ETW event tracing `event unregister` operation in `ntdll.dll`; delegates to `ntdll!EtwNotificationUnregister`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!EtwNotificationUnregister`
@@ -1469,7 +1469,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `73` | **RVA:** `0x8B220`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write` (NtEtw subsystem); delegates to `ntdll!NtTraceEvent`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`; invoked by `acgenral!AslLogpWriteEtw`, `aclui!CEffectivePermissionModel::ComputeEffectivePermissio`, `aclui!EditSecurityEx2`.
+Executes ETW event tracing `event write` operation in `ntdll.dll`; delegates to `ntdll!NtTraceEvent`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -1496,7 +1496,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `74` | **RVA:** `0xCFD30`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write End Scenario` (NtEtw subsystem); delegates to `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!NtTraceControl`, `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`; invoked by `diagperf!BootScenario::ControlUserBootScenario`, `diagperf!PerfDiagSecondaryLogons::CSecondaryLogonScenario::En`.
+Executes ETW event tracing `event write end scenario` operation in `ntdll.dll`; delegates to `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!NtTraceControl`, `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!NtTraceControl`, `ntdll!EtwpEventWriteFull`
@@ -1522,7 +1522,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `75` | **RVA:** `0x89F40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write Ex` (NtEtw subsystem); delegates to `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`; invoked by `browserbroker!_tlgWriteTransfer_BrowserWriteTransfer`, `cloudrecoverydownloadtool!sub_1800B69B5`, `combase!Windows::Foundation::Diagnostics::AsyncCausalityTrac`.
+Executes ETW event tracing `event write ex` operation in `ntdll.dll`; delegates to `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!EtwpEventWriteFull`
@@ -1552,7 +1552,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `76` | **RVA:** `0x8A010`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write Full` (NtEtw subsystem); delegates to `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`; invoked by `certenroll!CertEnroll::CWindowsEvents::LogXmlEvent`, `crypt32!CertDiagPrvFormatAndWinEvtReportX509ObjectsEvent`, `crypt32!CertDiagCheckEvent`.
+Executes ETW event tracing `event write full` operation in `ntdll.dll`; delegates to `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!EtwpEventWriteFull`
@@ -1581,7 +1581,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `77` | **RVA:** `0x821B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write No Registration` (NtEtw subsystem); delegates to `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `aeinv!CreateSoftwareInventory`, `aeinv!GetAppInventory`, `apphelp!DsSendEtwEventData`.
+Executes ETW event tracing `event write no registration` operation in `ntdll.dll`; delegates to `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -1607,7 +1607,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `78` | **RVA:** `0xCFE70`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write Start Scenario` (NtEtw subsystem); delegates to `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!EtwpEventWriteFull`, `ntdll!NtTraceControl`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`; invoked by `diagperf!BootScenario::ControlUserBootScenario`.
+Executes ETW event tracing `event write start scenario` operation in `ntdll.dll`; delegates to `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!EtwpEventWriteFull`, `ntdll!NtTraceControl`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!EtwEventEnabled`, `ntdll!ProviderHandleLookup`, `ntdll!EtwpEventWriteFull`, `ntdll!NtTraceControl`, `ntdll!EtwEventActivityIdControl`
@@ -1633,7 +1633,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `79` | **RVA:** `0x904C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write String` (NtEtw subsystem); delegates to `ntdll!ProviderHandleLookup`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!EtwpReleasePrivateBuffers`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`; invoked by `clusapi!TraceMsg`, `mdmdiagnostics!sub_1800A8250`, `servicinguapi!ImageLogger::Log`.
+Executes ETW event tracing `event write string` operation in `ntdll.dll`; delegates to `ntdll!ProviderHandleLookup`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!EtwpReleasePrivateBuffers`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!memset`, `ntdll!ProviderHandleLookup`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!EtwpReleasePrivateBuffers`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -1659,7 +1659,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `80` | **RVA:** `0x8B520`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Event Write Transfer` (NtEtw subsystem); delegates to `ntdll!NtTraceEvent`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`; invoked by `aadauthhelper!McGenEventWrite_EventWriteTransfer`, `aadauthhelper!_tlgWriteTransfer_EventWriteTransfer`, `aadcloudap!McGenEventWrite_EventWriteTransfer`.
+Executes ETW event tracing `event write transfer` operation in `ntdll.dll`; delegates to `ntdll!NtTraceEvent`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -1688,7 +1688,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `81` | **RVA:** `0xF00E0`
 
-Wrapper in `ntdll.dll` around `ntdll!EtwpGetMaxLogger` (wrapper in `ntdll.dll` around `ntdll!NtTraceControl` (records trace telemetry for control (NtDebugTrace subsystem); delegates to `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`)).
+Retrieves trace enable flags within the ETW event tracing; delegates to `ntdll!EtwpGetMaxLogger` (retrieves max logger within the ETW event tracing; delegates to `ntdll!NtTraceControl`; reaches syscall(s) `NtTraceControl`); reaches syscall(s) `NtTraceControl`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!EtwpGetMaxLogger`, `ntdll!RtlSetLastWin32Error`
@@ -1711,7 +1711,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `82` | **RVA:** `0xF0090`
 
-Wrapper in `ntdll.dll` around `ntdll!EtwpGetMaxLogger` (wrapper in `ntdll.dll` around `ntdll!NtTraceControl` (records trace telemetry for control (NtDebugTrace subsystem); delegates to `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`)).
+Retrieves trace enable level within the ETW event tracing; delegates to `ntdll!EtwpGetMaxLogger` (retrieves max logger within the ETW event tracing; delegates to `ntdll!NtTraceControl`; reaches syscall(s) `NtTraceControl`); reaches syscall(s) `NtTraceControl`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!EtwpGetMaxLogger`, `ntdll!RtlSetLastWin32Error`
@@ -1734,7 +1734,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `83` | **RVA:** `0xF0020`
 
-Wrapper in `ntdll.dll` around `ntdll!EtwpGetMaxLogger` (wrapper in `ntdll.dll` around `ntdll!NtTraceControl` (records trace telemetry for control (NtDebugTrace subsystem); delegates to `ntoskrnl!PsGetCurrentServerSiloGlobals`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`)).
+Retrieves trace logger handle within the ETW event tracing; delegates to `ntdll!EtwpGetMaxLogger` (retrieves max logger within the ETW event tracing; delegates to `ntdll!NtTraceControl`; reaches syscall(s) `NtTraceControl`); reaches syscall(s) `NtTraceControl`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!EtwpGetMaxLogger`, `ntdll!RtlSetLastWin32Error`
@@ -1757,7 +1757,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `84` | **RVA:** `0xE2480`
 
-Logs trace event (NtEtw subsystem); delegates to `ntdll!EtwpTraceUmEvent`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
+Logs trace event within the ETW event tracing; delegates to `ntdll!EtwpTraceUmEvent`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `TraceHandle & 0x1000000`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!EtwpTraceUmEvent`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -1781,7 +1781,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `85` | **RVA:** `0x90AA0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Notification Register` (NtEtw subsystem); delegates to `ntdll!RtlpInterlockedPopEntrySList`, `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!ProviderHandleInsert`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `comsvcs!CEventServer::NewSession`, `mmdevapi!CMediaNotifications::Initialize`, `ntdll!EtwEventRegister`.
+Executes ETW event tracing `notification register` operation in `ntdll.dll`; delegates to `ntdll!RtlpInterlockedPopEntrySList`, `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!ProviderHandleInsert`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -1809,7 +1809,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `86` | **RVA:** `0x90F10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Notification Unregister` (NtEtw subsystem); delegates to `ntdll!ProviderHandleLookup`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!ProviderHandleRemove`, `ntdll!EtwpRemoveRegistrationFromTable`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `comsvcs!CEventServer::ModifySink`, `comsvcs!CEventServer::RemoveProcessInternal`, `mmdevapi!CMediaNotifications::CleanupMediaNotifications`.
+Executes ETW event tracing `notification unregister` operation in `ntdll.dll`; delegates to `ntdll!ProviderHandleLookup`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!ProviderHandleRemove`, `ntdll!EtwpRemoveRegistrationFromTable`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -1834,7 +1834,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `87` | **RVA:** `0x4AA90`
 
-Processes private logger request (NtEtw subsystem); delegates to `ntdll!EtwpValidateLoggerInfo`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!EtwpQueryUmLogger`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Processes private logger request within the ETW event tracing; delegates to `ntdll!EtwpValidateLoggerInfo`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!EtwpQueryUmLogger`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -1858,7 +1858,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `88` | **RVA:** `0x15F730`
 
-Registers security provider (NtEtw subsystem); delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Registers security provider within the ETW event tracing; delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -1877,7 +1877,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `89` | **RVA:** `0x103E70`
 
-Registers trace guids a (NtEtw subsystem); delegates to `ntdll!EtwRegisterTraceGuidsW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Registers trace guids a within the ETW event tracing (ANSI narrow-character variant); delegates to `ntdll!EtwRegisterTraceGuidsW`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!EtwRegisterTraceGuidsW`
@@ -1907,7 +1907,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `90` | **RVA:** `0x902A0`
 
-Registers trace guids w (NtEtw subsystem); delegates to `ntdll!EtwpCreateRegGuidsContext`, `ntdll!EtwNotificationRegister`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Registers trace guids w within the ETW event tracing (UTF-16 wide-character variant); delegates to `ntdll!EtwpCreateRegGuidsContext`, `ntdll!EtwNotificationRegister`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!EtwpCreateRegGuidsContext`, `ntdll!EtwNotificationRegister`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeHeap`
@@ -1937,7 +1937,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `91` | **RVA:** `0x107A80`
 
-Internal/undocumented `ntdll.dll` routine implementing `Etw Reply Notification` (NtEtw subsystem); delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `ntdll!EtwDeliverDataBlock`.
+Replies to notification within the ETW event tracing; delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceControl`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`
@@ -1960,7 +1960,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `92` | **RVA:** `0xEC050`
 
-Sends notification (NtEtw subsystem); delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`, `ntdll!NtClose`, `ntdll!EtwpReceiveReplyDataBlock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
+Sends notification within the ETW event tracing; delegates to `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`, `ntdll!NtClose`, `ntdll!EtwpReceiveReplyDataBlock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_EtwSendNotificationFlag_1700 & 0xA`, `g_EtwSendNotificationData_1708 & 0xA`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Emits ETW / TraceLogging telemetry event(s).
 - **Direct Callees:** `ntdll!NtTraceControl`, `ntdll!RtlNtStatusToDosError`, `ntdll!NtClose`, `ntdll!memset`, `ntdll!EtwpReceiveReplyDataBlock`, `ntdll!_tlgWriteTransfer_EtwEventWriteTransfer`, `ntdll!_tlgKeywordOn`
@@ -1987,7 +1987,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `93` | **RVA:** `0x15F7E0`
 
-Updates or configures mark (NtEtw subsystem); delegates to `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Updates or configures mark within the ETW event tracing; delegates to `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -2011,7 +2011,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `94` | **RVA:** `0x15F810`
 
-Records trace telemetry for event instance (NtEtw subsystem); delegates to `ntdll!memmove`, `ntdll!EtwpTraceUmEvent`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
+Records trace telemetry for event instance within the ETW event tracing; delegates to `ntdll!memmove`, `ntdll!EtwpTraceUmEvent`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `TraceHandle & 0x1000000`, `size & 0xF`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!memmove`, `ntdll!EtwpTraceUmEvent`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -2036,7 +2036,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `95` | **RVA:** `0x93790`
 
-Records trace telemetry for message (NtEtw subsystem); delegates to `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
+Records trace telemetry for message within the ETW event tracing; delegates to `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -2065,7 +2065,7 @@ if (auto fn = CbNt::Native::ResolveEtwTraceMessage(); fn.has_value())
 
 **Kind:** `NtdllExport` | **Ordinal:** `96` | **RVA:** `0x93880`
 
-Records trace telemetry for message va (NtEtw subsystem); delegates to `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
+Records trace telemetry for message va within the ETW event tracing; delegates to `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryPerformanceCounter`, `NtSetEvent`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!EtwpTraceUmMessage`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -2092,7 +2092,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `97` | **RVA:** `0x90250`
 
-Unregisters trace guids (NtEtw subsystem); delegates to `ntdll!EtwNotificationUnregister`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Unregisters trace guids within the ETW event tracing; delegates to `ntdll!EtwNotificationUnregister`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!EtwNotificationUnregister`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`
@@ -2115,7 +2115,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `98` | **RVA:** `0xF2B40`
 
-Writes um security event (NtEtw subsystem); delegates to `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Writes um security event within the ETW event tracing; delegates to `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtTraceEvent`, `ntdll!RtlNtStatusToDosError`
@@ -2141,31 +2141,31 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `99` | **RVA:** `0xE4660`
 
-Creates etw thread (NtEtw subsystem); delegates to `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtResumeThread`, `ntdll!NtTerminateThread`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtResumeThread`; invoked by `ntdll!EtwpStartUmLogger`.
+Creates etw thread within the ETW event tracing; delegates to `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtResumeThread`, `ntdll!NtTerminateThread`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtResumeThread`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~34 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtResumeThread`, `ntdll!NtTerminateThread`, `ntdll!NtClose`
 - **Syscall Reach:** `ntdll!NtClose`, `ntdll!NtCreateThreadEx`, `ntdll!NtResumeThread`, `ntdll!NtTerminateThread`
 - **Callers (1 across corpus):** `ntdll!EtwpStartUmLogger`
-- **Signature:** `NTSTATUS EtwpCreateEtwThread(PVOID StartAddress, PVOID Parameter)`
+- **Signature:** `HANDLE EtwpCreateEtwThread(PVOID StartAddress, PVOID Parameter)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `StartAddress` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying start address. |
 | 1 | `Parameter` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying parameter. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** `HANDLE`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_INVALID_HANDLE`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_HANDLE_REVOKED`, `STATUS_CANT_TERMINATE_SELF`, `STATUS_NOT_SUPPORTED`, `STATUS_HANDLE_NOT_CLOSABLE`
 ```cpp
 const auto res = CbNt::Native::InvokeEtwpCreateEtwThread({}, {});
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 ```
 
 ### `ntdll!EtwpGetCpuSpeed`
 
 **Kind:** `NtdllExport` | **Ordinal:** `100` | **RVA:** `0xF6C30`
 
-Retrieves cpu speed (NtEtw subsystem); delegates to `ntdll!EtwpGetCpuSpeedFromRegistry`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`; invoked by `etwrundown!sub_180008554`, `sechost!EtwpGenerateLogHeaderForRealtime`, `sechost!EtwpSetupRealTimeContext`.
+Retrieves cpu speed within the ETW event tracing; delegates to `ntdll!EtwpGetCpuSpeedFromRegistry`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!EtwpGetCpuSpeedFromRegistry`
@@ -2188,7 +2188,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `101` | **RVA:** `0x15FBB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Evt Int Report Authz Event And Source Async` (NtEtw subsystem); delegates to `ntdll!EvtIntReportEventWorker`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`; invoked by `lsaadt!LsapAdtWriteOldStyleEvent`.
+Executes NtEtw `evt int report authz event and source async` operation in `ntdll.dll`; delegates to `ntdll!EvtIntReportEventWorker`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!EvtIntReportEventWorker`
@@ -2220,7 +2220,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `102` | **RVA:** `0xF2680`
 
-Internal/undocumented `ntdll.dll` routine implementing `Evt Int Report Event And Source Async` (NtEtw subsystem); delegates to `ntdll!EvtIntReportEventWorker`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`; invoked by `combase!LogAccessFailed`, `combase!LogInvalidSecurityDescriptor`, `combase!UnmarshalerCLSIDInfo::LogPolicyCheckFailed`.
+Executes NtEtw `evt int report event and source async` operation in `ntdll.dll`; delegates to `ntdll!EvtIntReportEventWorker`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~17 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!EvtIntReportEventWorker`
@@ -2252,7 +2252,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `103` | **RVA:** `0x16A1D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Exp Interlocked Pop Entry SList End` (NtExportsMisc subsystem).
+Executes Kernel Executive `interlocked pop entry s list end` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Direct assembly/leaf routine in `ntdll.dll` (`0x16A1D0`)..
 - **Signature:** `ULONG_PTR ExpInterlockedPopEntrySListEnd()`
@@ -2268,7 +2268,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `104` | **RVA:** `0x16A1C7`
 
-Internal/undocumented `ntdll.dll` routine implementing `Exp Interlocked Pop Entry SList Fault` (NtExportsMisc subsystem).
+Executes Kernel Executive `interlocked pop entry s list fault` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Direct assembly/leaf routine in `ntdll.dll` (`0x16A1C7`)..
 - **Signature:** `ULONG_PTR ExpInterlockedPopEntrySListFault()`
@@ -2284,7 +2284,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `105` | **RVA:** `0x16A1B7`
 
-Internal/undocumented `ntdll.dll` routine implementing `Exp Interlocked Pop Entry SList Resume` (NtExportsMisc subsystem).
+Executes Kernel Executive `interlocked pop entry s list resume` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Direct assembly/leaf routine in `ntdll.dll` (`0x16A1B7`)..
 - **Signature:** `ULONG_PTR ExpInterlockedPopEntrySListResume()`
@@ -2300,7 +2300,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `106` | **RVA:** `0x16A510`
 
-Raises user exception dispatcher (NtDbg subsystem); delegates to `ntdll!RtlRaiseException`.
+Raises user exception dispatcher within the Kernel Dispatcher; delegates to `ntdll!RtlRaiseException`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlRaiseException`
@@ -2317,7 +2317,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `107` | **RVA:** `0x16A330`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ki User Apc Dispatcher` (NtDbg subsystem); delegates to `ntdll!KiUserCallForwarder`, `ntdll!NtContinueEx`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtContinueEx`.
+Executes Kernel Dispatcher `user apc dispatcher` operation in `ntdll.dll`; delegates to `ntdll!KiUserCallForwarder`, `ntdll!NtContinueEx`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!KiUserCallForwarder`, `ntdll!NtContinueEx`, `ntdll!RtlRaiseStatus`
@@ -2342,7 +2342,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `108` | **RVA:** `0x16A450`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ki User Callback Dispatcher` (NtDbg subsystem); delegates to `ntdll!KiUserCallForwarder`, `ntdll!NtCallbackReturn`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtCallbackReturn`.
+Executes Kernel Dispatcher `user callback dispatcher` operation in `ntdll.dll`; delegates to `ntdll!KiUserCallForwarder`, `ntdll!NtCallbackReturn`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtCallbackReturn`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!KiUserCallForwarder`, `ntdll!NtCallbackReturn`, `ntdll!RtlRaiseStatus`
@@ -2366,7 +2366,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `109` | **RVA:** `0x16A4A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ki User Exception Dispatcher` (NtDbg subsystem); delegates to `ntdll!RtlDispatchException`, `ntdll!RtlGuardRestoreContext`, `ntdll!NtRaiseException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
+Executes Kernel Dispatcher `user exception dispatcher` operation in `ntdll.dll`; delegates to `ntdll!RtlDispatchException`, `ntdll!RtlGuardRestoreContext`, `ntdll!NtRaiseException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDispatchException`, `ntdll!RtlGuardRestoreContext`, `ntdll!NtRaiseException`, `ntdll!RtlRaiseStatus`
@@ -2403,7 +2403,7 @@ Exported `ntdll.dll` global variable `KiUserInvertedFunctionTable` in section `.
 
 **Kind:** `NtdllExport` | **Ordinal:** `111` | **RVA:** `0xF9740`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Access Resource` (NtLdr subsystem); delegates to `ntdll!LdrpAccessResourceData`; reaches syscall(s) `NtQueryVirtualMemory`; invoked by `bootsvc!BfspGetMappedFileVersion`, `gdi32full!LpkCheckForMirrorSignature`, `kernelbase!GetFileMUIInfo`.
+Checks access for resource within the PE image loader; delegates to `ntdll!LdrpAccessResourceData`; reaches syscall(s) `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrpAccessResourceData`
@@ -2429,7 +2429,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `112` | **RVA:** `0x103BD0`
 
-Adds dll directory (NtLdr subsystem); delegates to `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlpDosPathNameToRelativeNtPathName`, `ntdll!NtQueryAttributesFile`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Adds dll directory within the PE image loader; delegates to `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlpDosPathNameToRelativeNtPathName`, `ntdll!NtQueryAttributesFile`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -2454,7 +2454,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `113` | **RVA:** `0x49450`
 
-Adds load as data table (NtLdr subsystem); delegates to `ntdll!LdrpInitMuiCrits`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Adds load as data table within the PE image loader; delegates to `ntdll!LdrpInitMuiCrits`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -2482,7 +2482,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `114` | **RVA:** `0x7C5D0`
 
-Adds ref dll (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!LdrpIncrementModuleLoadCount`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Adds ref dll within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!LdrpIncrementModuleLoadCount`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `Interlocked Atomic`, `SRW Lock`
@@ -2507,7 +2507,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `115` | **RVA:** `0xBB260`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Appx Handle Integrity Failure` (NtLdr subsystem); delegates to `ntdll!RtlQueryPackageClaims`, `ntdll!LdrpAppxGetRemediationRegistryKey`, `ntdll!LdrpAppxGetBinaryNameKeyInformation`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`; invoked by `kernelbase!BasepLoadLibraryAsDataFileInternal`, `kernelbase!CreateFileMapping2`, `kernelbase!CreateFileMappingNumaW`.
+Executes PE image loader `appx handle integrity failure` operation in `ntdll.dll`; delegates to `ntdll!RtlQueryPackageClaims`, `ntdll!LdrpAppxGetRemediationRegistryKey`, `ntdll!LdrpAppxGetBinaryNameKeyInformation`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlQueryPackageClaims`, `ntdll!LdrpAppxGetRemediationRegistryKey`, `ntdll!LdrpAppxGetBinaryNameKeyInformation`, `ntdll!memset`, `ntdll!NtQueryValueKey`, `ntdll!LdrpAppxEtwIntegrityFailure`, `ntdll!RtlFreeHeap`, `ntdll!NtClose`, `ntdll!LdrpAppxEtwGenericIntegrityFailure`, `ntdll!RtlCaptureContext`
@@ -2530,7 +2530,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `116` | **RVA:** `0x107B20`
 
-Calls enclave (NtLdr subsystem); delegates to `ntdll!LdrpIssueEnclaveCall`; reaches syscall(s) `NtCallEnclave`.
+Calls enclave within the PE image loader; delegates to `ntdll!LdrpIssueEnclaveCall`; reaches syscall(s) `NtCallEnclave`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrpIssueEnclaveCall`
@@ -2555,7 +2555,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `117` | **RVA:** `0x65550`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Control Flow Guard Enforced` (NtLdr subsystem); invoked by `ntdll!AVrfpSnapDllImports`, `ntdll!LdrEnsureMrdataHeapExists`, `ntdll!LdrGetProcedureAddressForCaller`.
+Executes PE image loader `control flow guard enforced` operation in `ntdll.dll`; invoked by `ntdll!AVrfpSnapDllImports`, `ntdll!LdrEnsureMrdataHeapExists`, `ntdll!LdrGetProcedureAddressForCaller`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (26 across corpus):** `ntdll!AVrfpSnapDllImports`, `ntdll!LdrEnsureMrdataHeapExists`, `ntdll!LdrGetProcedureAddressForCaller`, `ntdll!LdrpCfgProcessLoadConfig`, `ntdll!LdrpHandleProtectedDelayload`, `ntdll!LdrpInitializeCfgScpHelpers`
@@ -2572,7 +2572,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `118` | **RVA:** `0x109A40`
 
-Creates enclave (NtLdr subsystem); delegates to `ntdll!NtCreateEnclave`, `ntdll!LdrpCreateSoftwareEnclave`, `ntdll!NtFreeVirtualMemory`, `ntdll!LdrpLogVsmEnclaveLdrCreateEnclaveTelemetry`; reaches syscall(s) `NtCreateEnclave`, `NtFreeVirtualMemory`, `NtAlertThreadByThreadId`.
+Creates enclave within the PE image loader; delegates to `ntdll!NtCreateEnclave`, `ntdll!LdrpCreateSoftwareEnclave`, `ntdll!NtFreeVirtualMemory`, `ntdll!LdrpLogVsmEnclaveLdrCreateEnclaveTelemetry`; reaches syscall(s) `NtCreateEnclave`, `NtFreeVirtualMemory`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~44 decompiled lines.
 - **Direct Callees:** `ntdll!NtCreateEnclave`, `ntdll!LdrpCreateSoftwareEnclave`, `ntdll!NtFreeVirtualMemory`, `ntdll!LdrpLogVsmEnclaveLdrCreateEnclaveTelemetry`
@@ -2603,7 +2603,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `119` | **RVA:** `0x139080`
 
-Deletes enclave (NtLdr subsystem); delegates to `ntdll!LdrpObtainLockedEnclave`, `ntdll!NtTerminateEnclave`, `ntdll!LdrpCleanupEnclaveLoadState`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtFreeVirtualMemory`, `NtTerminateEnclave`, `NtAllocateVirtualMemory`.
+Deletes enclave within the PE image loader; delegates to `ntdll!LdrpObtainLockedEnclave`, `ntdll!NtTerminateEnclave`, `ntdll!LdrpCleanupEnclaveLoadState`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtFreeVirtualMemory`, `NtTerminateEnclave`, `NtAllocateVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -2627,7 +2627,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `120` | **RVA:** `0xEB4D0`
 
-Disables thread callouts for dll (NtLdr subsystem); delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Disables thread callouts for dll within the PE image loader; delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`
@@ -2650,7 +2650,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `121` | **RVA:** `0x13BD50`
 
-Enumerates resources (NtLdr subsystem); delegates to `ntdll!RtlImageDirectoryEntryToData`, `ntdll!LdrpCompareResourceNamesWithValidation`.
+Enumerates resources within the PE image loader; delegates to `ntdll!RtlImageDirectoryEntryToData`, `ntdll!LdrpCompareResourceNamesWithValidation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlImageDirectoryEntryToData`, `ntdll!LdrpCompareResourceNamesWithValidation`
@@ -2675,7 +2675,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `122` | **RVA:** `0xC88C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Enumerate Loaded Modules` (NtLdr subsystem); delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!LdrpReleaseLoaderLock`, `ntdll!LdrpDropLastInProgressCount`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `apphelp!SeModuleTrackerCreate`, `ntdll!RtlLockModuleSection`, `vrfcore!_DllMain`.
+Enumerates loaded modules within the PE image loader; delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!LdrpReleaseLoaderLock`, `ntdll!LdrpDropLastInProgressCount`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `LdrpAcquireLoaderLock`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `LdrpAcquireLoaderLock`.
 - **Synchronization / Locks:** `LdrpAcquireLoaderLock`
@@ -2701,7 +2701,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `123` | **RVA:** `0x106580`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Fast Fail In Loader Callout` (NtLdr subsystem).
+Executes PE image loader `fast fail in loader callout` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Signature:** `VOID LdrFastFailInLoaderCallout()`
@@ -2717,7 +2717,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `124` | **RVA:** `0x49C70`
 
-Searches for entry for address (NtLdr subsystem); delegates to `ntdll!LdrpFindLoadedDllByAddress`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Searches for entry for address within the PE image loader; delegates to `ntdll!LdrpFindLoadedDllByAddress`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpFindLoadedDllByAddress`, `ntdll!LdrpDereferenceModule`
@@ -2741,7 +2741,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `125` | **RVA:** `0x10CB00`
 
-Searches for resource directory u (NtLdr subsystem); delegates to `ntdll!LdrpSearchResourceSection_U`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Searches for resource directory u within the PE image loader; delegates to `ntdll!LdrpSearchResourceSection_U`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!LdrpSearchResourceSection_U`
@@ -2766,7 +2766,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `126` | **RVA:** `0xF7A10`
 
-Searches for resource ex u (NtLdr subsystem); delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpTraceLoadMUIDll`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Searches for resource ex u within the PE image loader; delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpTraceLoadMUIDll`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpTraceLoadMUIDll`
@@ -2793,7 +2793,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `127` | **RVA:** `0xE5450`
 
-Searches for resource u (NtLdr subsystem); delegates to `ntdll!LdrpSearchResourceSection_U`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpTraceLoadMUIDll`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Searches for resource u within the PE image loader; delegates to `ntdll!LdrpSearchResourceSection_U`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpTraceLoadMUIDll`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpSearchResourceSection_U`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpTraceLoadMUIDll`
@@ -2819,7 +2819,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `128` | **RVA:** `0x105D70`
 
-Flushes alternate resource modules (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtUnmapViewOfSection`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`, `NtAlertThreadByThreadIdEx`.
+Flushes alternate resource modules within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtUnmapViewOfSection`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -2839,7 +2839,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `129` | **RVA:** `0xD92C0`
 
-Retrieves dll directory (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlCopyUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Retrieves dll directory within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlCopyUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -2863,7 +2863,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `130` | **RVA:** `0xA45C0`
 
-Retrieves dll full name (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!memmove`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Retrieves dll full name within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!memmove`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `Interlocked Atomic`, `SRW Lock`
@@ -2888,7 +2888,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `131` | **RVA:** `0xB6E00`
 
-Retrieves dll handle (NtLdr subsystem); delegates to `ntdll!LdrpLogInternal`, `ntdll!LdrpFindLoadedDll`, `ntdll!LdrpDereferenceModule`, `ntdll!LdrpReleaseDllPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Retrieves dll handle within the PE image loader; delegates to `ntdll!LdrpLogInternal`, `ntdll!LdrpFindLoadedDll`, `ntdll!LdrpDereferenceModule`, `ntdll!LdrpReleaseDllPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpLogInternal`, `ntdll!memset`, `ntdll!LdrpFindLoadedDll`, `ntdll!LdrpDereferenceModule`, `ntdll!LdrpReleaseDllPath`, `ntdll!LdrpLogDllStateEx2`
@@ -2914,7 +2914,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `132` | **RVA:** `0xED0A0`
 
-Retrieves dll handle by mapping (NtLdr subsystem); delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!LdrpFindLoadedDllByMappingLockHeld`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAreMappedFilesTheSame`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Retrieves dll handle by mapping within the PE image loader; delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!LdrpFindLoadedDllByMappingLockHeld`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAreMappedFilesTheSame`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -2939,7 +2939,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `133` | **RVA:** `0x166F0`
 
-Retrieves dll handle by name (NtLdr subsystem); delegates to `ntdll!LdrpFindLoadedDllByName`, `ntdll!LdrpIncrementModuleLoadCount`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Retrieves dll handle by name within the PE image loader; delegates to `ntdll!LdrpFindLoadedDllByName`, `ntdll!LdrpIncrementModuleLoadCount`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 - **Direct Callees:** `ntdll!LdrpFindLoadedDllByName`, `ntdll!LdrpIncrementModuleLoadCount`, `ntdll!LdrpDereferenceModule`
@@ -2964,7 +2964,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `134` | **RVA:** `0x29800`
 
-Retrieves dll handle ex (NtLdr subsystem); delegates to `ntdll!LdrpLogInternal`, `ntdll!LdrpDereferenceModule`, `ntdll!LdrpReleaseDllPath`, `ntdll!LdrpFindLoadedDll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Retrieves dll handle ex within the PE image loader; delegates to `ntdll!LdrpLogInternal`, `ntdll!LdrpDereferenceModule`, `ntdll!LdrpReleaseDllPath`, `ntdll!LdrpFindLoadedDll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF8`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpLogInternal`, `ntdll!memset`, `ntdll!LdrpDereferenceModule`, `ntdll!LdrpReleaseDllPath`, `ntdll!LdrpFindLoadedDll`, `ntdll!LdrpPinModule`, `ntdll!LdrpLogDllStateEx2`, `ntdll!LdrpIncrementModuleLoadCount`
@@ -2991,7 +2991,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `135` | **RVA:** `0xB7360`
 
-Retrieves dll path (NtLdr subsystem); delegates to `ntdll!LdrpGetDllPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`.
+Retrieves dll path within the PE image loader; delegates to `ntdll!LdrpGetDllPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrpGetDllPath`
@@ -3017,7 +3017,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `136` | **RVA:** `0x162B50`
 
-Retrieves failure data (NtLdr subsystem).
+Retrieves failure data within the PE image loader. In `ntdll.dll`, it takes no parameters; returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `VOID LdrGetFailureData()`
@@ -3033,7 +3033,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `137` | **RVA:** `0x108030`
 
-Retrieves file name from load as data table (NtLdr subsystem); delegates to `ntdll!LdrpGetLoadAsEntry`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Retrieves file name from load as data table within the PE image loader; delegates to `ntdll!LdrpGetLoadAsEntry`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpGetLoadAsEntry`
@@ -3057,7 +3057,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `138` | **RVA:** `0x101200`
 
-Retrieves known dll section handle (NtLdr subsystem); delegates to `ntdll!LdrpLogInternal`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtOpenSection`; reaches syscall(s) `NtClose`, `NtContinue`, `NtContinueEx`.
+Retrieves known dll section handle within the PE image loader; delegates to `ntdll!LdrpLogInternal`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtOpenSection`; reaches syscall(s) `NtClose`, `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpLogInternal`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!NtOpenSection`
@@ -3082,7 +3082,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `139` | **RVA:** `0x7F7E0`
 
-Retrieves procedure address (NtLdr subsystem); delegates to `ntdll!LdrGetProcedureAddressForCaller`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtManageHotPatch`.
+Retrieves procedure address within the PE image loader; delegates to `ntdll!LdrGetProcedureAddressForCaller`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtManageHotPatch`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!LdrGetProcedureAddressForCaller`
@@ -3108,7 +3108,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `140` | **RVA:** `0x7DD30`
 
-Retrieves procedure address ex (NtLdr subsystem); delegates to `ntdll!LdrGetProcedureAddressForCaller`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtManageHotPatch`.
+Retrieves procedure address ex within the PE image loader; delegates to `ntdll!LdrGetProcedureAddressForCaller`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtManageHotPatch`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!LdrGetProcedureAddressForCaller`
@@ -3135,7 +3135,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `141` | **RVA:** `0x7DD60`
 
-Retrieves procedure address for caller (NtLdr subsystem); delegates to `ntdll!ExecuteHotpatchTestRuntimeFunction`, `ntdll!GetHotpatchTestRuntimeFunctionState`, `ntdll!RtlAllocateHeap`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Retrieves procedure address for caller within the PE image loader; delegates to `ntdll!ExecuteHotpatchTestRuntimeFunction`, `ntdll!GetHotpatchTestRuntimeFunctionState`, `ntdll!RtlAllocateHeap`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlEnterCriticalSection`, `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`, `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`, `Critical Section`, `Interlocked Atomic`, `SRW Lock`
@@ -3164,7 +3164,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `142` | **RVA:** `0x162B60`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Hot Patch Notify` (NtLdr subsystem); delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpIsCurrentPatchLatest`, `ntdll!LdrpLoadPatchImage`, `ntdll!LdrpGetProcedureAddress`; reaches syscall(s) `NtAreMappedFilesTheSame`, `NtClose`, `NtCreateEvent`.
+Executes PE image loader `hot patch notify` operation in `ntdll.dll`; delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpIsCurrentPatchLatest`, `ntdll!LdrpLoadPatchImage`, `ntdll!LdrpGetProcedureAddress`; reaches syscall(s) `NtAreMappedFilesTheSame`, `NtClose`, `NtCreateEvent`; synchronizes via `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -3187,7 +3187,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `143` | **RVA:** `0x81C70`
 
-Initializes shim engine dynamic (NtLdr subsystem); delegates to `ntdll!LdrpAcquireLoaderLock`, `ntdll!LdrFindEntryForAddress`, `ntdll!LdrpPinModule`, `ntdll!LdrpLoadShimEngine`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Initializes shim engine dynamic within the PE image loader; delegates to `ntdll!LdrpAcquireLoaderLock`, `ntdll!LdrFindEntryForAddress`, `ntdll!LdrpPinModule`, `ntdll!LdrpLoadShimEngine`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `LdrpAcquireLoaderLock`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `LdrpAcquireLoaderLock`.
 - **Synchronization / Locks:** `LdrpAcquireLoaderLock`
@@ -3212,7 +3212,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `144` | **RVA:** `0xD6140`
 
-Initializes enclave (NtLdr subsystem); delegates to `ntdll!LdrpObtainLockedEnclave`, `ntdll!NtInitializeEnclave`, `ntdll!LdrpUnlockAndDereferenceEnclave`, `ntdll!RtlCallEnclave`; reaches syscall(s) `NtInitializeEnclave`, `NtTerminateEnclave`, `NtAlertThreadByThreadIdEx`.
+Initializes enclave within the PE image loader; delegates to `ntdll!LdrpObtainLockedEnclave`, `ntdll!NtInitializeEnclave`, `ntdll!LdrpUnlockAndDereferenceEnclave`, `ntdll!RtlCallEnclave`; reaches syscall(s) `NtInitializeEnclave`, `NtTerminateEnclave`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpObtainLockedEnclave`, `ntdll!NtInitializeEnclave`, `ntdll!LdrpUnlockAndDereferenceEnclave`, `ntdll!RtlCallEnclave`, `ntdll!NtTerminateEnclave`, `ntdll!LdrpLogVsmEnclaveLdrInitializeEnclaveTelemetry`
@@ -3239,7 +3239,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `145` | **RVA:** `0xDF8E0`
 
-Initializes thunk (NtLdr subsystem); delegates to `ntdll!LdrpInitialize`, `ntdll!NtContinue`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Initializes thunk within the PE image loader; delegates to `ntdll!LdrpInitialize`, `ntdll!NtContinue`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!LdrpInitialize`, `ntdll!NtContinue`, `ntdll!RtlRaiseStatus`
@@ -3262,7 +3262,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `146` | **RVA:** `0x162D40`
 
-Tests whether module sxs redirected (NtLdr subsystem); delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Tests whether module sxs redirected within the PE image loader; delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0x10000000`.
 - **Direct Callees:** `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`
@@ -3284,7 +3284,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `147` | **RVA:** `0xEFB90`
 
-Loads alternate resource module (NtLdr subsystem); delegates to `ntdll!LdrLoadAlternateResourceModuleEx`, `ntdll!LdrpSetThreadPreferredLangList`, `ntdll!GetLCIDFromLangListNodeWithLICCheck`, `ntdll!LdrpCompareServiceChecksum`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Loads alternate resource module within the PE image loader; delegates to `ntdll!LdrLoadAlternateResourceModuleEx`, `ntdll!LdrpSetThreadPreferredLangList`, `ntdll!GetLCIDFromLangListNodeWithLICCheck`, `ntdll!LdrpCompareServiceChecksum`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!LdrLoadAlternateResourceModuleEx`, `ntdll!LdrpSetThreadPreferredLangList`, `ntdll!GetLCIDFromLangListNodeWithLICCheck`, `ntdll!LdrpCompareServiceChecksum`, `ntdll!LdrpGetRcConfig`, `ntdll!wcslen`, `ntdll!RtlCultureNameToLCID`
@@ -3310,7 +3310,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `148` | **RVA:** `0x451E0`
 
-Loads alternate resource module ex (NtLdr subsystem); delegates to `ntdll!LdrpGetFromMUIMemCache`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryVirtualMemory`, `ntdll!memmove`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMapViewOfSection`.
+Loads alternate resource module ex within the PE image loader; delegates to `ntdll!LdrpGetFromMUIMemCache`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryVirtualMemory`, `ntdll!memmove`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMapViewOfSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x400000`, `Flags & 0x1000000`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!LdrpGetFromMUIMemCache`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryVirtualMemory`, `ntdll!memmove`, `ntdll!wcsrchr`, `ntdll!LdrpGetLoadAsEntry`, `ntdll!__report_rangecheckfailure`, `ntdll!wcslen`, `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!LdrpQuerySxSMUIFile`
@@ -3337,7 +3337,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `149` | **RVA:** `0x3E4E0`
 
-Loads dll (NtLdr subsystem); delegates to `ntdll!LdrpLogInternal`, `ntdll!LdrpLoadDll`, `ntdll!RtlReleasePath`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Loads dll within the PE image loader; delegates to `ntdll!LdrpLogInternal`, `ntdll!LdrpLoadDll`, `ntdll!RtlReleasePath`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `DllPath & 0x401`.
 - **Direct Callees:** `ntdll!LdrpLogInternal`, `ntdll!LdrpLoadDll`, `ntdll!RtlReleasePath`, `ntdll!LdrpDereferenceModule`, `ntdll!LdrpLogDllStateEx2`
@@ -3363,7 +3363,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `150` | **RVA:** `0xD5D90`
 
-Loads enclave module (NtLdr subsystem); delegates to `ntdll!LdrpObtainLockedEnclave`, `ntdll!LdrpInitializeDllPath`, `ntdll!LdrpPreprocessDllName`, `ntdll!LdrpAllocatePlaceHolder`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Loads enclave module within the PE image loader; delegates to `ntdll!LdrpObtainLockedEnclave`, `ntdll!LdrpInitializeDllPath`, `ntdll!LdrpPreprocessDllName`, `ntdll!LdrpAllocatePlaceHolder`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!LdrpObtainLockedEnclave`, `ntdll!LdrpInitializeDllPath`, `ntdll!LdrpPreprocessDllName`, `ntdll!LdrpAllocatePlaceHolder`, `ntdll!RtlEqualUnicodeString`, `ntdll!LdrpLoadEnclaveModule`, `ntdll!RtlGetImageEnclaveConfig`, `ntdll!LdrpCleanupEnclaveLoadState`, `ntdll!LdrpUnlockAndDereferenceEnclave`
@@ -3388,7 +3388,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `151` | **RVA:** `0x96D10`
 
-Locks loader lock (NtLdr subsystem); delegates to `ntdll!LdrpAcquireLoaderLock`, `ntdll!LdrpTryAcquireLoaderLock`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Locks loader lock within the PE image loader; delegates to `ntdll!LdrpAcquireLoaderLock`, `ntdll!LdrpTryAcquireLoaderLock`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `LdrpAcquireLoaderLock`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`, `UniqueThread & 0xFFF`; Acquires synchronization primitive(s): `LdrpAcquireLoaderLock`.
 - **Synchronization / Locks:** `LdrpAcquireLoaderLock`, `Interlocked Atomic`
@@ -3414,7 +3414,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `152` | **RVA:** `0x100DC0`
 
-Opens a handle or reference to image file options key (NtLdr subsystem); delegates to `ntdll!RtlpOpenImageFileOptionsKeyEx`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
+Opens a handle or reference to image file options key within the PE image loader; delegates to `ntdll!RtlpOpenImageFileOptionsKeyEx`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpOpenImageFileOptionsKeyEx`
@@ -3439,7 +3439,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `153` | **RVA:** `0x1042F0`
 
-Processes initialization complete (NtLdr subsystem); delegates to `ntdll!LdrpInitializationComplete`.
+Processes initialization complete within the PE image loader; delegates to `ntdll!LdrpInitializationComplete`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrpInitializationComplete`
@@ -3457,7 +3457,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `154` | **RVA:** `0x13D630`
 
-Wrapper in `ntdll.dll` around `ntdll!LdrProcessRelocationBlockLongLong` (processes relocation block long long (NtLdr subsystem); delegates to `ntdll!LdrpArmProcessRelocation`, `ntdll!LdrpThumbProcessRelocation`).
+Processes relocation block within the PE image loader; delegates to `ntdll!LdrProcessRelocationBlockLongLong`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!LdrProcessRelocationBlockLongLong`
@@ -3481,7 +3481,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `155` | **RVA:** `0x13D660`
 
-Wrapper in `ntdll.dll` around `ntdll!LdrProcessRelocationBlockLongLong` (processes relocation block long long (NtLdr subsystem); delegates to `ntdll!LdrpArmProcessRelocation`, `ntdll!LdrpThumbProcessRelocation`).
+Processes relocation block ex within the PE image loader; delegates to `ntdll!LdrProcessRelocationBlockLongLong`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrProcessRelocationBlockLongLong`
@@ -3506,7 +3506,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `156` | **RVA:** `0x26D0`
 
-Queries image file execution options (NtLdr subsystem); delegates to `ntdll!RtlQueryImageFileExecutionOptions`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
+Queries image file execution options within the PE image loader; delegates to `ntdll!RtlQueryImageFileExecutionOptions`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlQueryImageFileExecutionOptions`
@@ -3534,7 +3534,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `157` | **RVA:** `0x2710`
 
-Queries image file execution options ex (NtLdr subsystem); delegates to `ntdll!RtlpOpenBaseImageFileOptionsKey`, `ntdll!RtlQueryImageFileKeyOption`, `ntdll!NtClose`, `ntdll!RtlpOpenImageFileOptionsKeyEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateKey`.
+Queries image file execution options ex within the PE image loader; delegates to `ntdll!RtlpOpenBaseImageFileOptionsKey`, `ntdll!RtlQueryImageFileKeyOption`, `ntdll!NtClose`, `ntdll!RtlpOpenImageFileOptionsKeyEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpOpenBaseImageFileOptionsKey`, `ntdll!RtlQueryImageFileKeyOption`, `ntdll!NtClose`, `ntdll!RtlpOpenImageFileOptionsKeyEx`
@@ -3563,7 +3563,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `158` | **RVA:** `0x27B0`
 
-Queries image file key option (NtLdr subsystem); delegates to `ntdll!wcslen`, `ntdll!NtQueryValueKey`, `ntdll!RtlUnicodeStringToInteger`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Queries image file key option within the PE image loader; delegates to `ntdll!wcslen`, `ntdll!NtQueryValueKey`, `ntdll!RtlUnicodeStringToInteger`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (v17)` across 3 case(s) (incl. `4`, `11`, `1`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `ntdll!wcslen`, `ntdll!NtQueryValueKey`, `ntdll!RtlUnicodeStringToInteger`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`
@@ -3591,7 +3591,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `159` | **RVA:** `0x162D80`
 
-Queries module service tags (NtLdr subsystem); delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Queries module service tags within the PE image loader; delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -3617,7 +3617,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `160` | **RVA:** `0x1139B0`
 
-Queries optional delay loaded api (NtLdr subsystem); delegates to `ntdll!LdrpFindDelayloadedMethod`, `ntdll!LdrpGetDelayloadDescriptor`, `ntdll!LdrpFindDelayloadedMethodInDescriptor`, `ntdll!LdrResolveDelayLoadedAPI`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Queries optional delay loaded api within the PE image loader; delegates to `ntdll!LdrpFindDelayloadedMethod`, `ntdll!LdrpGetDelayloadDescriptor`, `ntdll!LdrpFindDelayloadedMethodInDescriptor`, `ntdll!LdrResolveDelayLoadedAPI`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpFindDelayloadedMethod`, `ntdll!LdrpGetDelayloadDescriptor`, `ntdll!LdrpFindDelayloadedMethodInDescriptor`, `ntdll!LdrResolveDelayLoadedAPI`
@@ -3643,7 +3643,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `161` | **RVA:** `0x10A4B0`
 
-Queries process module information (NtLdr subsystem); delegates to `ntdll!LdrQueryProcessModuleInformationEx`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtReadVirtualMemory`.
+Queries process module information within the PE image loader; delegates to `ntdll!LdrQueryProcessModuleInformationEx`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtReadVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!LdrQueryProcessModuleInformationEx`
@@ -3668,7 +3668,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `162` | **RVA:** `0x101FD0`
 
-Registers dll notification (NtLdr subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Registers dll notification within the PE image loader; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -3695,7 +3695,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `163` | **RVA:** `0x108890`
 
-Removes dll directory (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Removes dll directory within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -3719,7 +3719,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `164` | **RVA:** `0x49690`
 
-Removes load as data table (NtLdr subsystem); delegates to `ntdll!LdrpInitMuiCrits`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlFreeHeap`, `ntdll!RtlReAllocateHeap`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Removes load as data table within the PE image loader; delegates to `ntdll!LdrpInitMuiCrits`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlFreeHeap`, `ntdll!RtlReAllocateHeap`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xE00`, `Flags & 0x800`, `Flags & 0x400`, `Flags & 0x200`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -3746,7 +3746,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `165` | **RVA:** `0x13D910`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Res Find Resource` (NtLdr subsystem); delegates to `ntdll!LdrResSearchResource`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`; invoked by `kernelbase!EnumFindResource`, `mirrordrvcompat!sub_180006F28`.
+Executes PE image loader `res find resource` operation in `ntdll.dll`; delegates to `ntdll!LdrResSearchResource`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xC02`.
 - **Direct Callees:** `ntdll!LdrResSearchResource`
@@ -3777,7 +3777,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `166` | **RVA:** `0x94D00`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Res Find Resource Directory` (NtLdr subsystem); delegates to `ntdll!LdrResSearchResource`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`; invoked by `kernel32!BasepProbeForDllManifest`, `kernelbase!EnumFindResource`.
+Executes PE image loader `res find resource directory` operation in `ntdll.dll`; delegates to `ntdll!LdrResSearchResource`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xC00`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrResSearchResource`
@@ -3806,7 +3806,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `167` | **RVA:** `0xFC30`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Res Get RCConfig` (NtLdr subsystem); delegates to `ntdll!LdrpGetFromMUIMemCache`, `ntdll!LdrpResGetMappingSize`, `ntdll!LdrpResSearchResourceMappedFile`, `ntdll!CheckOneBitValidFlag`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenFile`; invoked by `kernelbase!EnumResourceLanguagesInternal`, `kernelbase!EnumResourceNamesInternal`, `kernelbase!GetMunResourceModuleForEnumIfExist`.
+Executes PE image loader `res get rc config` operation in `ntdll.dll`; delegates to `ntdll!LdrpGetFromMUIMemCache`, `ntdll!LdrpResGetMappingSize`, `ntdll!LdrpResSearchResourceMappedFile`, `ntdll!CheckOneBitValidFlag`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenFile`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x2000`.
 - **Direct Callees:** `ntdll!LdrpGetFromMUIMemCache`, `ntdll!LdrpResGetMappingSize`, `ntdll!LdrpResSearchResourceMappedFile`, `ntdll!CheckOneBitValidFlag`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpTraceLoadMUIDll`, `ntdll!LdrpSetAlternateResourceModuleHandle`
@@ -3833,7 +3833,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `168` | **RVA:** `0x102960`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Res Release` (NtLdr subsystem); delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrUnloadAlternateResourceModuleEx`, `ntdll!LdrpTraceLoadMUIDll`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtClose`, `NtContinue`, `NtContinueEx`; invoked by `kernelbase!GetFileVersionInfoByHandle`, `srpapi!SrppIsApplicationEDPResourceSet`.
+Executes PE image loader `res release` operation in `ntdll.dll`; delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrUnloadAlternateResourceModuleEx`, `ntdll!LdrpTraceLoadMUIDll`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtClose`, `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x8800`, `Flags & 0xC00`.
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrUnloadAlternateResourceModuleEx`, `ntdll!LdrpTraceLoadMUIDll`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`, `ntdll!LdrRemoveLoadAsDataTable`, `ntdll!NtUnmapViewOfSection`
@@ -3858,7 +3858,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `169` | **RVA:** `0x94D90`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Res Search Resource` (NtLdr subsystem); delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!memmove`, `ntdll!LdrpResGetMappingSize`, `ntdll!LdrpResSearchResourceMappedFile`; reaches syscall(s) `NtClose`, `NtCreateFile`, `NtCreateSection`; invoked by `acmigration!AslpFileGetVersionBlock`, `aeinv!AslpFileGetVersionBlock`, `aemarebackup!AslpFileGetVersionBlock`.
+Executes PE image loader `res search resource` operation in `ntdll.dll`; delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!memmove`, `ntdll!LdrpResGetMappingSize`, `ntdll!LdrpResSearchResourceMappedFile`; reaches syscall(s) `NtClose`, `NtCreateFile`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xF00`, `flags & 0xFFF00000`, `flags & 0x41`, `flags & 0x100`.
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!memmove`, `ntdll!LdrpResGetMappingSize`, `ntdll!LdrpResSearchResourceMappedFile`, `ntdll!LdrLoadAlternateResourceModuleEx`, `ntdll!RtlLcidToLocaleName`, `ntdll!RtlFreeAnsiString`, `ntdll!LdrpResValdiateMappedAddress`, `ntdll!LdrpResValidateFileHandle`, `ntdll!LdrpResSearchResourceHandle`
@@ -3888,7 +3888,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `170` | **RVA:** `0x635E0`
 
-Resolves delay loaded api (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!LdrpHandleProtectedDelayload`, `ntdll!LdrpHandleUnprotectedDelayLoad`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Resolves delay loaded api within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!LdrpHandleProtectedDelayload`, `ntdll!LdrpHandleUnprotectedDelayLoad`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFDFFF`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `Interlocked Atomic`, `SRW Lock`
@@ -3917,7 +3917,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `171` | **RVA:** `0x163680`
 
-Resolves delay loads from dll (NtLdr subsystem); delegates to `ntdll!LdrpGetDelayloadDescriptor`, `ntdll!LdrpResolveDelayLoadDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Resolves delay loads from dll within the PE image loader; delegates to `ntdll!LdrpGetDelayloadDescriptor`, `ntdll!LdrpResolveDelayLoadDescriptor`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpGetDelayloadDescriptor`, `ntdll!LdrpResolveDelayLoadDescriptor`
@@ -3942,7 +3942,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `172` | **RVA:** `0x441C0`
 
-Wrapper in `ntdll.dll` around `ntdll!_wcsicmp` (compares or transforms strings for ordering/collation).
+Executes PE image loader `rsc is type exist` operation in `ntdll.dll`; delegates to `ntdll!_wcsicmp` (compares or transforms strings for ordering/collation).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!_wcsicmp`
@@ -3967,7 +3967,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `173` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `PE image loader` constant-return stub for `set app compat dll redirection callback` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -3990,7 +3990,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `174` | **RVA:** `0x103FC0`
 
-Updates or configures default dll directories (NtLdr subsystem).
+Updates or configures default dll directories within the PE image loader; invoked by `kernelbase!SetDefaultDllDirectories`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernelbase!SetDefaultDllDirectories`
@@ -4011,7 +4011,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `175` | **RVA:** `0x26910`
 
-Updates or configures dll directory (NtLdr subsystem); delegates to `ntdll!wcschr`, `ntdll!RtlCreateUnicodeString`, `ntdll!RtlpSysVolFree`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtWaitForAlertByThreadId`, `NtTerminateProcess`.
+Updates or configures dll directory within the PE image loader; delegates to `ntdll!wcschr`, `ntdll!RtlCreateUnicodeString`, `ntdll!RtlpSysVolFree`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtWaitForAlertByThreadId`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -4035,7 +4035,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `176` | **RVA:** `0x103E40`
 
-Updates or configures dll manifest prober (NtLdr subsystem).
+Updates or configures dll manifest prober within the PE image loader; invoked by `kernel32!_BaseDllInitialize`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `kernel32!_BaseDllInitialize`
@@ -4058,7 +4058,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `177` | **RVA:** `0x162E30`
 
-Updates or configures implicit path options (NtLdr subsystem); delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Updates or configures implicit path options within the PE image loader; delegates to `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~25 decompiled lines.
 - **Direct Callees:** `ntdll!LdrpFindLoadedDllByHandle`, `ntdll!LdrpDereferenceModule`
@@ -4081,7 +4081,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `178` | **RVA:** `0x13C010`
 
-Updates or configures mui cache type (NtLdr subsystem); delegates to `ntdll!LdrpSetAlternateResourceModuleHandle`.
+Updates or configures mui cache type within the PE image loader; delegates to `ntdll!LdrpSetAlternateResourceModuleHandle`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpSetAlternateResourceModuleHandle`
@@ -4102,7 +4102,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `179` | **RVA:** `0xCAA70`
 
-Shuts down process (NtLdr subsystem); delegates to `ntdll!LdrpLogInternal`, `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!LdrpCallTlsInitializers`, `ntdll!LdrpCallInitRoutine`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Shuts down process within the PE image loader; delegates to `ntdll!LdrpLogInternal`, `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!LdrpCallTlsInitializers`, `ntdll!LdrpCallInitRoutine`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!LdrpLogInternal`, `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!LdrpCallTlsInitializers`, `ntdll!LdrpCallInitRoutine`, `ntdll!RtlDeactivateActivationContextUnsafeFast`, `ntdll!SbGetCurrentSwitchContext`, `ntdll!RtlpHpEnvFlsCleanup`, `ntdll!RtlpFlsDataCleanup`, `ntdll!EtwNotificationUnregister`, `ntdll!RtlDetectHeapLeaks`
@@ -4121,7 +4121,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `180` | **RVA:** `0xC9B20`
 
-Shuts down thread (NtLdr subsystem); delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!LdrpCallTlsInitializers`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Shuts down thread within the PE image loader; delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!LdrpCallTlsInitializers`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`, `Critical Section`
@@ -4141,7 +4141,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `181` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldr Standardize System Path` (NtLdr subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes PE image loader `standardize system path` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -4176,7 +4176,7 @@ Exported `ntdll.dll` global variable `LdrSystemDllInitBlock` in section `.mrdata
 
 **Kind:** `NtdllExport` | **Ordinal:** `183` | **RVA:** `0xFAE10`
 
-Unloads alternate resource module (NtLdr subsystem); delegates to `ntdll!LdrUnloadAlternateResourceModuleEx`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`.
+Unloads alternate resource module within the PE image loader; delegates to `ntdll!LdrUnloadAlternateResourceModuleEx`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrUnloadAlternateResourceModuleEx`
@@ -4199,7 +4199,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `184` | **RVA:** `0x46AB0`
 
-Unloads alternate resource module ex (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtUnmapViewOfSection`, `ntdll!NtClose`, `ntdll!LdrpRemoveAlternateModuleCacheItem`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`, `NtAlertThreadByThreadIdEx`.
+Unloads alternate resource module ex within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtUnmapViewOfSection`, `ntdll!NtClose`, `ntdll!LdrpRemoveAlternateModuleCacheItem`; reaches syscall(s) `NtClose`, `NtUnmapViewOfSection`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -4224,7 +4224,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `185` | **RVA:** `0x7CBB0`
 
-Unloads dll (NtLdr subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!LdrpDecrementNodeLoadCountLockHeld`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Unloads dll within the PE image loader; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!LdrpDecrementNodeLoadCountLockHeld`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`, `LdrpAcquireLoaderLock`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`, `LdrpAcquireLoaderLock`, `Critical Section`, `Interlocked Atomic`, `SRW Lock`
@@ -4248,7 +4248,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `186` | **RVA:** `0x7F9B0`
 
-Unlocks loader lock (NtLdr subsystem); delegates to `ntdll!LdrpReleaseLoaderLock`, `ntdll!LdrpLogError`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtTraceEvent`, `NtRaiseException`.
+Unlocks loader lock within the PE image loader; delegates to `ntdll!LdrpReleaseLoaderLock`, `ntdll!LdrpLogError`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtTraceEvent`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`.
 - **Direct Callees:** `ntdll!LdrpReleaseLoaderLock`, `ntdll!LdrpLogError`, `ntdll!RtlRaiseStatus`
@@ -4272,7 +4272,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `187` | **RVA:** `0x1093F0`
 
-Unregisters dll notification (NtLdr subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Unregisters dll notification within the PE image loader; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -4295,7 +4295,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `188` | **RVA:** `0xEB360`
 
-Updates package search path (NtLdr subsystem); delegates to `ntdll!LdrpResetAppPackagesPath`, `ntdll!RtlpAllocateAtom`, `ntdll!memmove`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Updates package search path within the PE image loader; delegates to `ntdll!LdrpResetAppPackagesPath`, `ntdll!RtlpAllocateAtom`, `ntdll!memmove`, `ntdll!RtlAcquireSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -4319,7 +4319,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `189` | **RVA:** `0x162EA0`
 
-Verifies image matches checksum (NtLdr subsystem); delegates to `ntdll!LdrVerifyImageMatchesChecksumEx`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMakeTemporaryObject`.
+Verifies image matches checksum within the PE image loader; delegates to `ntdll!LdrVerifyImageMatchesChecksumEx`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMakeTemporaryObject`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!LdrVerifyImageMatchesChecksumEx`
@@ -4344,7 +4344,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `190` | **RVA:** `0x1084C0`
 
-Verifies image matches checksum ex (NtLdr subsystem); delegates to `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtQueryInformationFile`, `ntdll!LdrVerifyMappedImageMatchesChecksum`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMakeTemporaryObject`.
+Verifies image matches checksum ex within the PE image loader; delegates to `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtQueryInformationFile`, `ntdll!LdrVerifyMappedImageMatchesChecksum`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMakeTemporaryObject`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Checks flag/bitmask branch(es): `allocationAttributes & 0x1000000`.
 - **Direct Callees:** `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtQueryInformationFile`, `ntdll!LdrVerifyMappedImageMatchesChecksum`, `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlImageDirectoryEntryToData`, `ntdll!RtlImageRvaToSection`, `ntdll!NtUnmapViewOfSection`, `ntdll!NtMakeTemporaryObject`, `ntdll!NtClose`
@@ -4368,7 +4368,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `191` | **RVA:** `0x10160`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldrp Res Get Mapping Size` (NtLdr subsystem); delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlImageNtHeaderEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!LdrpGetFileSizeFromLoadAsDataTable`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtQueryVirtualMemory`; invoked by `kernelbase!EnumResourceLanguagesInternal`, `kernelbase!EnumResourceNamesInternal`, `kernelbase!EnumResourceTypesInternal`.
+Executes PE image loader `res get mapping size` operation in `ntdll.dll`; delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlImageNtHeaderEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!LdrpGetFileSizeFromLoadAsDataTable`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x80000`, `Flags & 0x20000`, `Flags & 0x100`.
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlImageNtHeaderEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!LdrpGetFileSizeFromLoadAsDataTable`, `ntdll!LdrpTraceLoadMUIDll`
@@ -4394,7 +4394,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `192` | **RVA:** `0xDC210`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ldrp Res Get Resource Directory` (NtLdr subsystem); delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpTraceLoadMUIDll`; invoked by `kernelbase!EnumResourceLanguagesInternal`, `kernelbase!EnumResourceNamesInternal`, `kernelbase!GetResourceDirectory`.
+Executes PE image loader `res get resource directory` operation in `ntdll.dll`; delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpTraceLoadMUIDll`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!LdrpTraceLoadMUIDll`
@@ -4420,7 +4420,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `193` | **RVA:** `0x15F350`
 
-Wrapper in `ntdll.dll` around `ntdll!SymCryptMd4Result` (internal/undocumented `ntdll.dll` routine implementing `Sym Crypt Md4 Result` (NtExportsMisc subsystem); delegates to `ntdll!SymCryptHashCommonPaddingMd4Style`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!MD4Final`).
+Executes NtCrt `md4 final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptMd4Result`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~51 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptMd4Result`
@@ -4442,7 +4442,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `194` | **RVA:** `0x15F490`
 
-Internal/undocumented `ntdll.dll` routine implementing `MD4 Init` (NtCrt subsystem); delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`.
+Executes NtCrt `md4 init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`
@@ -4463,7 +4463,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `195` | **RVA:** `0x15F520`
 
-Internal/undocumented `ntdll.dll` routine implementing `MD4 Update` (NtCrt subsystem); delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes NtCrt `md4 update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`
@@ -4487,7 +4487,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `196` | **RVA:** `0x10C810`
 
-Internal/undocumented `ntdll.dll` routine implementing `MD5 Final` (NtCrt subsystem); delegates to `ntdll!SymCryptHashCommonPaddingMd4Style`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `crypt32!ChainCreateCertificateObjectIdentifier`, `crypt32!CCertObject::GetIssuerNameMatchHash`, `crypt32!CryptHashCertificate`.
+Executes NtCrt `md5 final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashCommonPaddingMd4Style`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~51 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptHashCommonPaddingMd4Style`, `ntdll!SymCryptWipeAsm`
@@ -4510,7 +4510,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `197` | **RVA:** `0x10AE50`
 
-Internal/undocumented `ntdll.dll` routine implementing `MD5 Init` (NtCrt subsystem); delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`; invoked by `crypt32!ChainCreateCertificateObjectIdentifier`, `crypt32!CCertObject::GetIssuerNameMatchHash`, `crypt32!CryptHashCertificate`.
+Executes NtCrt `md5 init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`
@@ -4532,7 +4532,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `198` | **RVA:** `0x10D7D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `MD5 Update` (NtCrt subsystem); delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `crypt32!ChainCreateCertificateObjectIdentifier`, `crypt32!CCertObject::GetIssuerNameMatchHash`, `crypt32!CryptHashCertificate`.
+Executes NtCrt `md5 update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`
@@ -4557,7 +4557,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `199` | **RVA:** `0x105620`
 
-Internal/undocumented `ntdll.dll` routine implementing `Microsoft Telemetry Assert Triggered UM` (NtExportsMisc subsystem); delegates to `ntdll!MicrosoftTelemetryAssertTriggeredWorker`; reaches syscall(s) `NtClose`, `NtDelayExecution`, `NtTraceControl`.
+Executes Kernel Memory Manager `crosoft telemetry assert triggered um` operation in `ntdll.dll`; delegates to `ntdll!MicrosoftTelemetryAssertTriggeredWorker`; reaches syscall(s) `NtClose`, `NtDelayExecution`, `NtTraceControl`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~8 decompiled lines.
 - **Direct Callees:** `ntdll!MicrosoftTelemetryAssertTriggeredWorker`
@@ -4621,7 +4621,7 @@ Exported `ntdll.dll` global variable `NlsMbOemCodePageTag` in section `.data`.
 
 **Kind:** `NtdllExport` | **Ordinal:** `395` | **RVA:** `0x16A150`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetTickCount` (retrieves tick count (NtRtlMisc subsystem)).
+Retrieves tick count within the NT executive; delegates to `ntdll!RtlGetTickCount` (retrieves tick count within the NT runtime library; invoked by `ntdll!NtGetTickCount_syscall_thunk`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlGetTickCount`
@@ -4638,7 +4638,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `694` | **RVA:** `0x1660D0`
 
-Wrapper in `ntdll.dll` around `ntdll!UninitUser32Proc` (uninitializes user32 proc (NtExportsMisc subsystem); delegates to `ntdll!DbgPrintEx`, `ntdll!NtTerminateProcess`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`).
+Executes NT executive `dll def window proc a` operation in `ntdll.dll`; delegates to `ntdll!UninitUser32Proc`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!UninitUser32Proc`
@@ -4664,7 +4664,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `695` | **RVA:** `0x1660E0`
 
-Wrapper in `ntdll.dll` around `ntdll!UninitUser32Proc` (uninitializes user32 proc (NtExportsMisc subsystem); delegates to `ntdll!DbgPrintEx`, `ntdll!NtTerminateProcess`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`).
+Executes NT executive `dll def window proc w` operation in `ntdll.dll`; delegates to `ntdll!UninitUser32Proc`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!UninitUser32Proc`
@@ -4690,7 +4690,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `696` | **RVA:** `0x166190`
 
-Wrapper in `ntdll.dll` around `ntdll!UninitUser32Proc` (uninitializes user32 proc (NtExportsMisc subsystem); delegates to `ntdll!DbgPrintEx`, `ntdll!NtTerminateProcess`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`).
+Executes NT executive `dll dialog wnd proc a` operation in `ntdll.dll`; delegates to `ntdll!UninitUser32Proc`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!UninitUser32Proc`
@@ -4715,7 +4715,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `697` | **RVA:** `0x1661A0`
 
-Wrapper in `ntdll.dll` around `ntdll!UninitUser32Proc` (uninitializes user32 proc (NtExportsMisc subsystem); delegates to `ntdll!DbgPrintEx`, `ntdll!NtTerminateProcess`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`).
+Executes NT executive `dll dialog wnd proc w` operation in `ntdll.dll`; delegates to `ntdll!UninitUser32Proc`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!UninitUser32Proc`
@@ -4741,7 +4741,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `8` | **RVA:** `0x18FE0`
 
-Undocumented ordinal-only routine (`Ordinal_8`) in `ntdll.dll` (NtExportsMisc subsystem); delegates to `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!RtlDeactivateActivationContextUnsafeFast`, `ntdll!RtlReleaseActivationContext`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
+Ordinal-exported `NtExportsMisc` routine in `ntdll.dll` (`Ordinal_8`) routing directly into `ntdll!RtlActivateActivationContextUnsafeFast`; delegates to `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!RtlDeactivateActivationContextUnsafeFast`, `ntdll!RtlReleaseActivationContext`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `ntdll!RtlActivateActivationContextUnsafeFast`, `ntdll!RtlDeactivateActivationContextUnsafeFast`, `ntdll!RtlReleaseActivationContext`
@@ -4764,7 +4764,7 @@ if (auto res = CbNt::Native::InvokeOrdinal_8({}, {}, nullptr); !res.has_value())
 
 **Kind:** `NtdllExport` | **Ordinal:** `698` | **RVA:** `0x13DEF0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pfx Find Prefix` (NtExportsMisc subsystem); delegates to `ntdll!ComputeNameLength`, `ntdll!CompareNamesCaseSensitive`, `ntdll!RtlSplay`.
+Executes NtExportsMisc `pfx find prefix` operation in `ntdll.dll`; delegates to `ntdll!ComputeNameLength`, `ntdll!CompareNamesCaseSensitive`, `ntdll!RtlSplay`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!ComputeNameLength`, `ntdll!CompareNamesCaseSensitive`, `ntdll!RtlSplay`
@@ -4786,7 +4786,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `699` | **RVA:** `0x13DFD0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pfx Initialize` (NtExportsMisc subsystem).
+Executes NtExportsMisc `pfx initialize` operation in `ntdll.dll`. In `ntdll.dll`, it accepts 1 parameter(s) (`PfxInitializeData`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Signature:** `VOID PfxInitialize(ULONG_PTR PfxInitializeData)`
@@ -4806,7 +4806,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `700` | **RVA:** `0x13DFF0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pfx Insert Prefix` (NtExportsMisc subsystem); delegates to `ntdll!ComputeNameLength`, `ntdll!CompareNamesCaseSensitive`, `ntdll!RtlSplay`.
+Executes NtExportsMisc `pfx insert prefix` operation in `ntdll.dll`; delegates to `ntdll!ComputeNameLength`, `ntdll!CompareNamesCaseSensitive`, `ntdll!RtlSplay`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!ComputeNameLength`, `ntdll!CompareNamesCaseSensitive`, `ntdll!RtlSplay`
@@ -4829,7 +4829,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `701` | **RVA:** `0x13E110`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlDelete` (the RtlDelete routine deletes the specified node from the splay link tree).
+Executes NtExportsMisc `pfx remove prefix` operation in `ntdll.dll`; delegates to `ntdll!RtlDelete` (the RtlDelete routine deletes the specified node from the splay link tree).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDelete`
@@ -4851,7 +4851,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `702` | **RVA:** `0xCCDA0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pss Nt Capture Snapshot` (NtWnf subsystem); delegates to `ntdll!PsspCaptureProcessInformation`, `ntdll!PsspCaptureHandleInformation`, `ntdll!PssNtFreeSnapshot`, `ntdll!PsspCaptureAuxiliaryPages`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateProcessEx`; invoked by `daxexec!RhpCaptureSnapshots`, `dwmghost!sub_18000BA70`, `faultrep!RhpCaptureSnapshots`.
+Executes Kernel Process/Thread Manager `s nt capture snapshot` operation in `ntdll.dll`; delegates to `ntdll!PsspCaptureProcessInformation`, `ntdll!PsspCaptureHandleInformation`, `ntdll!PssNtFreeSnapshot`, `ntdll!PsspCaptureAuxiliaryPages`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateProcessEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`, `NtCurrentThread`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!PsspCaptureProcessInformation`, `ntdll!PsspCaptureHandleInformation`, `ntdll!PssNtFreeSnapshot`, `ntdll!PsspCaptureAuxiliaryPages`, `ntdll!PsspCaptureThreadInformation`, `ntdll!PsspCaptureVaSpaceInformation`, `ntdll!RtlQueryPerformanceCounter`, `ntdll!NtQueryInformationThread`, `ntdll!NtCreateProcessEx`
@@ -4877,7 +4877,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `703` | **RVA:** `0xCDB80`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pss Nt Duplicate Snapshot` (NtWnf subsystem); delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!PsspDuplicateSnapshotLocalToRemote`, `ntdll!PsspDuplicateSnapshotRemoteToRemote`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinue`; invoked by `kernelbase!PssDuplicateSnapshot`.
+Executes Kernel Process/Thread Manager `s nt duplicate snapshot` operation in `ntdll.dll`; delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!PsspDuplicateSnapshotLocalToRemote`, `ntdll!PsspDuplicateSnapshotRemoteToRemote`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~36 decompiled lines.
 - **Direct Callees:** `ntdll!PssNtValidateDescriptor`, `ntdll!PsspDuplicateSnapshotLocalToRemote`, `ntdll!PsspDuplicateSnapshotRemoteToRemote`
@@ -4904,7 +4904,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `704` | **RVA:** `0x10A4E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pss Nt Free Remote Snapshot` (NtWnf subsystem); delegates to `ntdll!NtReadVirtualMemory`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtDuplicateObject`; reaches syscall(s) `NtDuplicateObject`, `NtFreeVirtualMemory`, `NtReadVirtualMemory`; invoked by `kernelbase!PssFreeSnapshot`, `ntdll!PsspDuplicateSnapshotRemoteToRemote`.
+Executes Kernel Process/Thread Manager `s nt free remote snapshot` operation in `ntdll.dll`; delegates to `ntdll!NtReadVirtualMemory`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtDuplicateObject`; reaches syscall(s) `NtDuplicateObject`, `NtFreeVirtualMemory`, `NtReadVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtReadVirtualMemory`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtDuplicateObject`
@@ -4928,7 +4928,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `705` | **RVA:** `0xCDC00`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pss Nt Free Snapshot` (NtWnf subsystem); delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!NtClose`, `ntdll!NtFreeVirtualMemory`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; invoked by `daxexec!ReportHangInternal2`, `dwmghost!sub_18000B790`, `faultrep!ReportHangInternal`.
+Executes Kernel Process/Thread Manager `s nt free snapshot` operation in `ntdll.dll`; delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!NtClose`, `ntdll!NtFreeVirtualMemory`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!PssNtValidateDescriptor`, `ntdll!NtClose`, `ntdll!NtFreeVirtualMemory`, `ntdll!RtlFreeHeap`
@@ -4951,7 +4951,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `706` | **RVA:** `0x10BC10`
 
-Wrapper in `ntdll.dll` around `ntdll!NtUnmapViewOfSection` (the ZwUnmapViewOfSection routine unmaps a view of a section from the virtual address space of a subject process).
+Executes Kernel Process/Thread Manager `s nt free walk marker` operation in `ntdll.dll`; delegates to `ntdll!NtUnmapViewOfSection` (the ZwUnmapViewOfSection routine unmaps a view of a section from the virtual address space of a subject process); reaches syscall(s) `NtUnmapViewOfSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!NtUnmapViewOfSection`
@@ -4974,7 +4974,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `707` | **RVA:** `0xCDDC0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pss Nt Query Snapshot` (NtWnf subsystem); delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!PsspQueryInfoClass_PSS_QUERY_PROCESS_INFORMATION`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `kernelbase!PssQuerySnapshot`.
+Executes Kernel Process/Thread Manager `s nt query snapshot` operation in `ntdll.dll`; delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!PsspQueryInfoClass_PSS_QUERY_PROCESS_INFORMATION`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a2)` across 11 case(s) (incl. `0`, `1`, `2`, `3`, `4`, `5`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!PssNtValidateDescriptor`, `ntdll!PsspQueryInfoClass_PSS_QUERY_PROCESS_INFORMATION`
@@ -5000,7 +5000,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `708` | **RVA:** `0xCE2E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pss Nt Validate Descriptor` (NtWnf subsystem); delegates to `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `kernelbase!PssDuplicateSnapshot`, `kernelbase!PssFreeSnapshot`, `kernelbase!PssQuerySnapshot`.
+Executes Kernel Process/Thread Manager `s nt validate descriptor` operation in `ntdll.dll`; delegates to `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlRaiseException`
@@ -5024,7 +5024,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `709` | **RVA:** `0xCE060`
 
-Internal/undocumented `ntdll.dll` routine implementing `Pss Nt Walk Snapshot` (NtWnf subsystem); delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!PsspWalkInfoClass_PSS_WALK_AUXILIARY_PAGES`, `ntdll!PsspWalkInfoClass_PSS_WALK_HANDLES`, `ntdll!PsspWalkInfoClass_PSS_WALK_THREADS`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `kernelbase!PssWalkSnapshot`.
+Executes Kernel Process/Thread Manager `s nt walk snapshot` operation in `ntdll.dll`; delegates to `ntdll!PssNtValidateDescriptor`, `ntdll!PsspWalkInfoClass_PSS_WALK_AUXILIARY_PAGES`, `ntdll!PsspWalkInfoClass_PSS_WALK_HANDLES`, `ntdll!PsspWalkInfoClass_PSS_WALK_THREADS`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!PssNtValidateDescriptor`, `ntdll!PsspWalkInfoClass_PSS_WALK_AUXILIARY_PAGES`, `ntdll!PsspWalkInfoClass_PSS_WALK_HANDLES`, `ntdll!PsspWalkInfoClass_PSS_WALK_THREADS`, `ntdll!NtMapViewOfSection`
@@ -5051,7 +5051,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `710` | **RVA:** `0xFBD50`
 
-Aborts r xact (NtRtlMisc subsystem); delegates to `ntdll!RtlFreeHeap`.
+Aborts r xact within the NT runtime library; delegates to `ntdll!RtlFreeHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -5096,7 +5096,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `712` | **RVA:** `0xB1DD0`
 
-Acquires peb lock (NtRtlSync subsystem); delegates to `ntdll!RtlEnterCriticalSection`.
+Acquires peb lock within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`; synchronizes via `RtlAcquirePebLock`, `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquirePebLock`, `RtlEnterCriticalSection`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Synchronization / Locks:** `RtlAcquirePebLock`, `RtlEnterCriticalSection`, `Critical Section`
@@ -5115,7 +5115,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `713` | **RVA:** `0xE6210`
 
-Acquires privilege (NtRtlSecurity subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlpOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!NtOpenProcessTokenEx`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtAlertThreadByThreadIdEx`, `NtClose`.
+Acquires privilege within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlpOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!NtOpenProcessTokenEx`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlpOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!NtOpenProcessTokenEx`, `ntdll!NtAdjustPrivilegesToken`, `ntdll!RtlImpersonateSelfEx`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`
@@ -5141,7 +5141,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `714` | **RVA:** `0x6DD40`
 
-Acquires release srw lock exclusive (NtRtlSync subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Acquires release srw lock exclusive within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -5165,7 +5165,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `715` | **RVA:** `0xDAC80`
 
-Acquires resource exclusive (NtRtlSync subsystem); delegates to `ntdll!NtWaitForSingleObject`, `ntdll!RtlRaiseStatus`, `ntdll!DbgPrintEx`, `ntdll!RtlpPossibleDeadlock`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Acquires resource exclusive within the NT runtime library; delegates to `ntdll!NtWaitForSingleObject`, `ntdll!RtlRaiseStatus`, `ntdll!DbgPrintEx`, `ntdll!RtlpPossibleDeadlock`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlAcquireResourceExclusive`, `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireResourceExclusive`, `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `RtlAcquireResourceExclusive`, `NtWaitForSingleObject`, `Event / Wait`, `Interlocked Atomic`
@@ -5190,7 +5190,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `716` | **RVA:** `0xD9950`
 
-Acquires resource shared (NtRtlSync subsystem); delegates to `ntdll!NtWaitForSingleObject`, `ntdll!RtlRaiseStatus`, `ntdll!DbgPrintEx`, `ntdll!RtlpPossibleDeadlock`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Acquires resource shared within the NT runtime library; delegates to `ntdll!NtWaitForSingleObject`, `ntdll!RtlRaiseStatus`, `ntdll!DbgPrintEx`, `ntdll!RtlpPossibleDeadlock`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlAcquireResourceShared`, `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireResourceShared`, `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `RtlAcquireResourceShared`, `NtWaitForSingleObject`, `Event / Wait`, `Interlocked Atomic`
@@ -5215,7 +5215,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `717` | **RVA:** `0x3ACC0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpAcquireSRWLockExclusiveContended` (acquires srw lock exclusive contended (NtRtlSync subsystem); delegates to `ntdll!RtlpWaitCouldDeadlock`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtTerminateProcess`; reaches syscall(s) `NtWaitForAlertByThreadId`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; invoked by `ntdll!AlpcGetMessageFromCompletionList`, `ntdll!LdrProtectMrdata`, `ntdll!LdrSetDllDirectory`).
+Acquires srw lock exclusive within the NT runtime library; delegates to `ntdll!RtlpAcquireSRWLockExclusiveContended`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -5239,7 +5239,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `718` | **RVA:** `0x303D0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpAcquireSRWLockSharedContended` (acquires srw lock shared contended (NtRtlSync subsystem); delegates to `ntdll!RtlBackoff`, `ntdll!RtlpWaitCouldDeadlock`, `ntdll!NtTerminateProcess`, `ntdll!RtlpOptimizeSRWLockList`; reaches syscall(s) `NtTerminateProcess`, `NtAlertThreadByThreadIdEx`, `NtWaitForAlertByThreadId`; invoked by `ntdll!LdrpCallTlsInitializers`, `ntdll!LdrpFindLoadedDllByAddress`, `ntdll!LdrpFindLoadedDllByHandle`).
+Acquires srw lock shared within the NT runtime library; delegates to `ntdll!RtlpAcquireSRWLockSharedContended`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `Interlocked Atomic`, `SRW Lock`
@@ -5263,7 +5263,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `719` | **RVA:** `0x8E670`
 
-Activates activation context (NtRtlProcess subsystem); delegates to `ntdll!RtlpAllocateActivationContextStackFrame`, `ntdll!RtlCaptureStackBackTrace`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Activates activation context within the NT runtime library; delegates to `ntdll!RtlpAllocateActivationContextStackFrame`, `ntdll!RtlCaptureStackBackTrace`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAllocateActivationContextStackFrame`, `ntdll!memset`, `ntdll!RtlCaptureStackBackTrace`
@@ -5288,7 +5288,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `720` | **RVA:** `0x8E7E0`
 
-Activates activation context ex (NtRtlProcess subsystem); delegates to `ntdll!RtlpAllocateActivationContextStackFrame`, `ntdll!RtlAddRefActivationContext`, `ntdll!RtlCaptureStackBackTrace`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Activates activation context ex within the NT runtime library; delegates to `ntdll!RtlpAllocateActivationContextStackFrame`, `ntdll!RtlAddRefActivationContext`, `ntdll!RtlCaptureStackBackTrace`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAllocateActivationContextStackFrame`, `ntdll!RtlAddRefActivationContext`, `ntdll!memset`, `ntdll!RtlCaptureStackBackTrace`
@@ -5314,7 +5314,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `721` | **RVA:** `0x19C40`
 
-Activates activation context unsafe fast (NtRtlProcess subsystem); delegates to `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Activates activation context unsafe fast within the NT runtime library; delegates to `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlRaiseException`
@@ -5389,7 +5389,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `724` | **RVA:** `0x140010`
 
-Adds access allowed object ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`.
+Adds access allowed object ace within the NT runtime library; delegates to `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`
@@ -5417,7 +5417,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `725` | **RVA:** `0x10C230`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpAddKnownAce` (adds known ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`; invoked by `ntdll!RtlAddAccessAllowedObjectAce`, `ntdll!RtlAddAccessDeniedAce`, `ntdll!RtlAddAccessDeniedAceEx`).
+Adds access denied ace within the NT runtime library; delegates to `ntdll!RtlpAddKnownAce` (adds known ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpAddKnownAce`
@@ -5442,7 +5442,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `726` | **RVA:** `0x104090`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpAddKnownAce` (adds known ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`; invoked by `ntdll!RtlAddAccessAllowedObjectAce`, `ntdll!RtlAddAccessDeniedAce`, `ntdll!RtlAddAccessDeniedAceEx`).
+Adds access denied ace ex within the NT runtime library; delegates to `ntdll!RtlpAddKnownAce` (adds known ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`).
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpAddKnownAce`
@@ -5468,7 +5468,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `727` | **RVA:** `0x140070`
 
-Adds access denied object ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`.
+Adds access denied object ace within the NT runtime library; delegates to `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`
@@ -5496,7 +5496,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `728` | **RVA:** `0x1400D0`
 
-Adds access filter ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlIsValidProcessTrustLabelSid`, `ntdll!RtlFirstFreeAce`.
+Adds access filter ace within the NT runtime library; delegates to `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlIsValidProcessTrustLabelSid`, `ntdll!RtlFirstFreeAce`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `AceFlags & 0x40`, `AceFlags & 0xFFFFFFA0`, `AccessMask & 0xFF000000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlIsValidProcessTrustLabelSid`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`, `ntdll!memmove`
@@ -5550,7 +5550,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `730` | **RVA:** `0x102370`
 
-Adds action to r xact (NtRtlMisc subsystem); delegates to `ntdll!RtlAddAttributeActionToRXact`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Adds action to r xact within the NT runtime library; delegates to `ntdll!RtlAddAttributeActionToRXact`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~25 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlAddAttributeActionToRXact`
@@ -5578,7 +5578,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `731` | **RVA:** `0x104880`
 
-Adds atom to atom table (NtRtlSync subsystem); delegates to `ntdll!RtlAddAtomToAtomTableEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Adds atom to atom table within the NT runtime library; delegates to `ntdll!RtlAddAtomToAtomTableEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlAddAtomToAtomTableEx`
@@ -5603,7 +5603,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `732` | **RVA:** `0x1023C0`
 
-Adds attribute action to r xact (NtRtlMisc subsystem); delegates to `ntdll!memmove`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Adds attribute action to r xact within the NT runtime library; delegates to `ntdll!memmove`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`
@@ -5633,7 +5633,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `733` | **RVA:** `0x1402D0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpAddKnownAce` (adds known ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`; invoked by `ntdll!RtlAddAccessAllowedObjectAce`, `ntdll!RtlAddAccessDeniedAce`, `ntdll!RtlAddAccessDeniedAceEx`).
+Adds audit access ace within the NT runtime library; delegates to `ntdll!RtlpAddKnownAce` (adds known ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAddKnownAce`
@@ -5660,7 +5660,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `734` | **RVA:** `0x106010`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpAddKnownAce` (adds known ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`; invoked by `ntdll!RtlAddAccessAllowedObjectAce`, `ntdll!RtlAddAccessDeniedAce`, `ntdll!RtlAddAccessDeniedAceEx`).
+Adds audit access ace ex within the NT runtime library; delegates to `ntdll!RtlpAddKnownAce` (adds known ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAddKnownAce`
@@ -5688,7 +5688,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `735` | **RVA:** `0x140310`
 
-Adds audit access object ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`.
+Adds audit access object ace within the NT runtime library; delegates to `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAddKnownAce`, `ntdll!RtlpAddKnownObjectAce`
@@ -5718,7 +5718,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `736` | **RVA:** `0x140380`
 
-Adds compound ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`.
+Adds compound ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~42 decompiled lines.
 - **Direct Callees:** `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`
@@ -5744,7 +5744,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `737` | **RVA:** `0xF0420` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtladdfunctiontable)
 
-Adds a dynamic function table to the dynamic function table list.
+Adds a dynamic function table to the dynamic function table list. In `ntdll.dll`, it accepts 3 parameter(s) (`FunctionTable`, `EntryCount`, `BaseAddress`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQuerySystemTime`; returns `BOOLEAN`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -5799,7 +5799,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `739` | **RVA:** `0x112BE0`
 
-Adds integrity label to boundary descriptor (NtRtlMisc subsystem); delegates to `ntdll!RtlAddSIDToBoundaryDescriptorEx`.
+Adds integrity label to boundary descriptor within the NT runtime library; delegates to `ntdll!RtlAddSIDToBoundaryDescriptorEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlAddSIDToBoundaryDescriptorEx`
@@ -5822,7 +5822,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `740` | **RVA:** `0x140500`
 
-Adds mandatory access allowed ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`.
+Adds mandatory access allowed ace within the NT runtime library; delegates to `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`
@@ -5847,7 +5847,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `741` | **RVA:** `0xAB6D0`
 
-Adds mandatory ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlCopySid`, `ntdll!RtlValidAcl`.
+Adds mandatory ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlCopySid`, `ntdll!RtlValidAcl`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `AceFlags & 0xFFFFFFE0`, `AccessMask & 0xFFFFFFF8`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidSid`, `ntdll!RtlCopySid`, `ntdll!RtlValidAcl`
@@ -5874,7 +5874,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `742` | **RVA:** `0x140640`
 
-Adds mandatory app access allowed ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlIsValidAntiTamperAppSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`.
+Adds mandatory app access allowed ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlIsValidAntiTamperAppSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~44 decompiled lines.
 - **Direct Callees:** `ntdll!RtlValidSid`, `ntdll!RtlIsValidAntiTamperAppSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`
@@ -5900,7 +5900,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `743` | **RVA:** `0x1039D0`
 
-Adds process trust label ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlIsValidProcessTrustLabelSid`, `ntdll!RtlCopySid`.
+Adds process trust label ace within the NT runtime library; delegates to `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlIsValidProcessTrustLabelSid`, `ntdll!RtlCopySid`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `AceFlags & 0xFFFFFFE0`, `AccessMask & 0xFF000000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidAcl`, `ntdll!RtlValidSid`, `ntdll!RtlIsValidProcessTrustLabelSid`, `ntdll!RtlCopySid`
@@ -5927,7 +5927,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `744` | **RVA:** `0x8EED0`
 
-Adds ref activation context (NtRtlProcess subsystem).
+Adds ref activation context within the NT runtime library; invoked by `kernel32!AddRefActCtxWorker`, `ntdll!LdrpAllocateModuleEntry`, `ntdll!RtlActivateActivationContextEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -5949,7 +5949,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `745` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `add ref memory stream` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -5970,7 +5970,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `746` | **RVA:** `0x1407C0`
 
-Adds resource attribute ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlpValidAttribute`, `ntdll!RtlpConvertAbsoluteToRelativeSecurityAttribute`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Adds resource attribute ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlpValidAttribute`, `ntdll!RtlpConvertAbsoluteToRelativeSecurityAttribute`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `AceFlags & 0xFFFFFFE0`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlValidSid`, `ntdll!RtlpValidAttribute`, `ntdll!RtlpConvertAbsoluteToRelativeSecurityAttribute`, `ntdll!RtlAllocateHeap`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlUShortAdd`, `ntdll!RtlCopySid`, `ntdll!memmove`
@@ -5999,7 +5999,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `747` | **RVA:** `0x102950`
 
-Adds sid to boundary descriptor (NtRtlMisc subsystem); delegates to `ntdll!RtlAddSIDToBoundaryDescriptorEx`.
+Adds sid to boundary descriptor within the NT runtime library; delegates to `ntdll!RtlAddSIDToBoundaryDescriptorEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlAddSIDToBoundaryDescriptorEx`
@@ -6022,7 +6022,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `748` | **RVA:** `0x140B50`
 
-Adds scoped policy id ace (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`.
+Adds scoped policy id ace within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `AceFlags & 0xFFFFFFE0`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!RtlFirstFreeAce`, `ntdll!RtlCopySid`
@@ -6048,7 +6048,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `749` | **RVA:** `0x10BCA0`
 
-Adds vectored continue handler (NtRtlProcess subsystem); delegates to `ntdll!RtlpAddVectoredHandler`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Adds vectored continue handler within the NT runtime library; delegates to `ntdll!RtlpAddVectoredHandler`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpAddVectoredHandler`
@@ -6071,7 +6071,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `750` | **RVA:** `0x102770`
 
-Adds vectored exception handler (NtRtlProcess subsystem); delegates to `ntdll!RtlpAddVectoredHandler`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Adds vectored exception handler within the NT runtime library; delegates to `ntdll!RtlpAddVectoredHandler`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpAddVectoredHandler`
@@ -6095,7 +6095,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `751` | **RVA:** `0x66970`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Address In Section Table` (NtRtlMemory subsystem); invoked by `ntdll!InsertModuleFunctions<...>`, `ntdll!EtwpProviderArrivalCallback`, `ntdll!LdrpAccessResourceDataNoMultipleLanguage`.
+Executes NT runtime library `address in section table` operation in `ntdll.dll`; invoked by `ntdll!InsertModuleFunctions<...>`, `ntdll!EtwpProviderArrivalCallback`, `ntdll!LdrpAccessResourceDataNoMultipleLanguage`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~19 decompiled lines.
 - **Callers (12 across corpus):** `ntdll!InsertModuleFunctions<...>`, `ntdll!EtwpProviderArrivalCallback`, `ntdll!LdrpAccessResourceDataNoMultipleLanguage`, `ntdll!LdrpCompleteMapModule`, `ntdll!LdrpResolveProcedureAddress`
@@ -6118,7 +6118,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `752` | **RVA:** `0xF01B0`
 
-Adjusts privilege (NtRtlSecurity subsystem); delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtAdjustPrivilegesToken`, `ntdll!NtClose`, `ntdll!NtOpenProcessToken`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtClose`, `NtOpenProcessToken`.
+Adjusts privilege within the NT runtime library; delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtAdjustPrivilegesToken`, `ntdll!NtClose`, `ntdll!NtOpenProcessToken`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtClose`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!NtOpenThreadToken`, `ntdll!NtAdjustPrivilegesToken`, `ntdll!NtClose`, `ntdll!NtOpenProcessToken`
@@ -6144,7 +6144,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `753` | **RVA:** `0xF85D0`
 
-Allocates activation context stack (NtRtlProcess subsystem); delegates to `ntdll!RtlAllocateHeap`.
+Allocates activation context stack within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`
@@ -6199,7 +6199,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `755` | **RVA:** `0x13E1D0`
 
-Allocates and initialize sid ex (NtRtlSecurity subsystem); delegates to `ntdll!RtlLengthRequiredSid`, `ntdll!RtlAllocateHeap`.
+Allocates and initialize sid ex within the NT runtime library; delegates to `ntdll!RtlLengthRequiredSid`, `ntdll!RtlAllocateHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlLengthRequiredSid`, `ntdll!RtlAllocateHeap`
@@ -6224,7 +6224,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `756` | **RVA:** `0xA3380`
 
-Allocates handle (NtRtlMisc subsystem); delegates to `ntdll!RtlReAllocateHeap`, `ntdll!NtAllocateVirtualMemory`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
+Allocates handle within the NT runtime library; delegates to `ntdll!RtlReAllocateHeap`, `ntdll!NtAllocateVirtualMemory`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlReAllocateHeap`, `ntdll!NtAllocateVirtualMemory`, `ntdll!RtlAllocateHeap`
@@ -6274,7 +6274,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `758` | **RVA:** `0x175010`
 
-Allocates memory block lookaside (NtRtlMemory subsystem); delegates to `ntdll!RtlpInterlockedPopEntrySList`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlAllocateMemoryZone`.
+Allocates memory block lookaside within the NT runtime library; delegates to `ntdll!RtlpInterlockedPopEntrySList`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlAllocateMemoryZone`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpInterlockedPopEntrySList`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlAllocateMemoryZone`
@@ -6298,7 +6298,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `759` | **RVA:** `0x175140`
 
-Allocates memory zone (NtRtlMemory subsystem).
+Allocates memory zone within the NT runtime library; invoked by `audioses!AERTZoneAllocate`, `ntdll!RtlAllocateMemoryBlockLookaside`, `ntdll!RtlCreateMemoryBlockLookaside`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -6322,7 +6322,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `760` | **RVA:** `0x1013A0`
 
-Allocates wnf serialization group (NtWnf subsystem).
+Allocates wnf serialization group within the NT runtime library; invoked by `appxdeploymentclient!Windows::Management::Deployment::ClientRequestBase::`, `eventaggregation!EACreateAggregateEvent`, `eventaggregation!EaiCreateAggregation`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~12 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -6340,7 +6340,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `761` | **RVA:** `0xCF2F0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlUTF8ToUnicodeN` (the RtlUTF8ToUnicodeN routine converts a UTF-8 string to a Unicode string).
+Executes NT runtime library `ansi char to unicode char` operation in `ntdll.dll`; delegates to `ntdll!RtlUTF8ToUnicodeN` (the RtlUTF8ToUnicodeN routine converts a UTF-8 string to a Unicode string).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlUTF8ToUnicodeN`
@@ -6408,7 +6408,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `764` | **RVA:** `0x141C90`
 
-Appends asciiz to string (NtRtlStrings subsystem); delegates to `ntdll!strlen`, `ntdll!memmove`.
+Appends asciiz to string within the NT runtime library; delegates to `ntdll!strlen`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!strlen`, `ntdll!memmove`
@@ -6430,7 +6430,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `765` | **RVA:** `0x1650`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlMultiAppendUnicodeStringBuffer` (internal/undocumented `ntdll.dll` routine implementing `Rtl Multi Append Unicode String Buffer` (NtRtlStrings subsystem); delegates to `ntdll!memmove`, `ntdll!RtlpEnsureBufferSize`; invoked by `kernel32!BasepCreateActCtx`, `ntdll!RtlAppendPathElement`, `sxssrv!BaseSrvSxsDoSystemDefaultActivationContext`).
+Appends path element within the NT runtime library; delegates to `ntdll!RtlMultiAppendUnicodeStringBuffer`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlMultiAppendUnicodeStringBuffer`
@@ -6523,25 +6523,25 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `769` | **RVA:** `0x137FF0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpPageHeapStop` (wrapper in `ntdll.dll` around `ntdll!DbgPrint` (the DbgPrint routine sends a message to the kernel debugger when the conditions that you specify apply (see the Remarks section below))).
+Executes NT runtime library `application verifier stop` operation in `ntdll.dll`; delegates to `ntdll!RtlpPageHeapStop`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpPageHeapStop`
 - **Syscall Reach:** `ntdll!NtContinue`, `ntdll!NtContinueEx`, `ntdll!NtProtectVirtualMemory`, `ntdll!NtQueryDebugFilterState`, `ntdll!NtQueryPerformanceCounter`, `ntdll!NtRaiseException`, `ntdll!NtTraceEvent`, `ntdll!NtAlertThreadByThreadIdEx`
 - **Callers (51 across corpus):** `bfe!WfpMemShutdown`, `combase!CoVrfBreakOnCallBackException`, `combase!CoVrfBreakOnException`, `combase!CoVrfBreakOnExceptionWithMethodAddress`, `combase!CoVrfCheckClientSecurityBlanket`, `combase!CoVrfCheckDangerousThreadAndProcessStateForComApi`
-- **Signature:** `VOID RtlApplicationVerifierStop(ULONG_PTR Code, PCSTR Message, PVOID Param1, PCSTR Description1, PVOID Param2, PCSTR Description2, PVOID Param3, PCSTR Description3, PVOID Param4, PCSTR Description4)`
+- **Signature:** `VOID RtlApplicationVerifierStop(ULONG_PTR Code, PCSTR Message, PVOID VerifierParameter1, PCSTR Description1, PVOID VerifierParameter2, PCSTR Description2, PVOID VerifierParameter3, PCSTR Description3, PVOID VerifierParameter4, PCSTR Description4)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Code` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying code. |
 | 1 | `Message` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying message. |
-| 2 | `Param1` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying param1. |
+| 2 | `VerifierParameter1` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying verifier parameter1. |
 | 3 | `Description1` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying description1. |
-| 4 | `Param2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying param2. |
+| 4 | `VerifierParameter2` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying verifier parameter2. |
 | 5 | `Description2` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying description2. |
-| 6 | `Param3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying param3. |
+| 6 | `VerifierParameter3` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying verifier parameter3. |
 | 7 | `Description3` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying description3. |
-| 8 | `Param4` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying param4. |
+| 8 | `VerifierParameter4` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying verifier parameter4. |
 | 9 | `Description4` | `PCSTR` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying description4. |
 
 - **Returns:** Returns `VOID`.
@@ -6555,7 +6555,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `770` | **RVA:** `0xFBA80`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Apply RXact` (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!NtSetValueKey`, `ntdll!NtFlushKey`, `ntdll!RXactpCommit`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`; invoked by `lsasrv!LsapRegApplyTransaction`.
+Applies r xact within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!NtSetValueKey`, `ntdll!NtFlushKey`, `ntdll!RXactpCommit`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~46 decompiled lines.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!NtSetValueKey`, `ntdll!NtFlushKey`, `ntdll!RXactpCommit`, `ntdll!NtDeleteValueKey`, `ntdll!RtlAbortRXact`
@@ -6578,7 +6578,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `771` | **RVA:** `0xFBB60`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Apply RXact No Flush` (NtRtlMisc subsystem); delegates to `ntdll!RXactpCommit`, `ntdll!RtlAbortRXact`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`; invoked by `samsrv!CreateAlias`, `samsrv!CreateGroup`, `samsrv!CreateUser`.
+Applies r xact no flush within the NT runtime library; delegates to `ntdll!RXactpCommit`, `ntdll!RtlAbortRXact`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `ntdll!RXactpCommit`, `ntdll!RtlAbortRXact`
@@ -6601,7 +6601,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `772` | **RVA:** `0x137B50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Appx Is File Owned By Trusted Installer` (NtRtlMisc subsystem); delegates to `ntdll!NtQuerySecurityObject`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetOwnerSecurityDescriptor`, `ntdll!RtlCreateServiceSid`; reaches syscall(s) `NtQuerySecurityObject`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Executes NT runtime library `appx is file owned by trusted installer` operation in `ntdll.dll`; delegates to `ntdll!NtQuerySecurityObject`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetOwnerSecurityDescriptor`, `ntdll!RtlCreateServiceSid`; reaches syscall(s) `NtQuerySecurityObject`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtQuerySecurityObject`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetOwnerSecurityDescriptor`, `ntdll!RtlCreateServiceSid`, `ntdll!RtlEqualSid`, `ntdll!RtlFreeHeap`
@@ -6624,7 +6624,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `773` | **RVA:** `0xEDDF0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Are All Accesses Granted` (NtRtlMisc subsystem); invoked by `kernelbase!AreAllAccessesGranted`, `lsasrv!LsapDbLookupAccessCheck`, `lsasrv!LsapLookupSids`.
+Executes NT runtime library `are all accesses granted` operation in `ntdll.dll`; invoked by `kernelbase!AreAllAccessesGranted`, `lsasrv!LsapDbLookupAccessCheck`, `lsasrv!LsapLookupSids`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (9 across corpus):** `kernelbase!AreAllAccessesGranted`, `lsasrv!LsapDbLookupAccessCheck`, `lsasrv!LsapLookupSids`, `lsasrv!LsapDbReferenceObject`, `lsasrv!LsarLookupPrivilegeValue`, `lsasrv!LsarQueryInformationPolicy`
@@ -6646,7 +6646,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `774` | **RVA:** `0x10E870`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Are Any Accesses Granted` (NtRtlMisc subsystem); invoked by `kernelbase!AreAnyAccessesGranted`.
+Executes NT runtime library `are any accesses granted` operation in `ntdll.dll`; invoked by `kernelbase!AreAnyAccessesGranted`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `kernelbase!AreAnyAccessesGranted`
@@ -6691,7 +6691,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `776` | **RVA:** `0xECF90`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Are Bits Clear Ex` (NtRtlMisc subsystem).
+Executes NT runtime library `are bits clear ex` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `BOOLEAN RtlAreBitsClearEx(PVOID InputBuffer, ULONG_PTR InputBufferLength, ULONG_PTR Mode)`
@@ -6736,7 +6736,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `778` | **RVA:** `0xE7770`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Are Long Paths Enabled` (NtRtlStrings subsystem); invoked by `fstx!InternalCreateDirectoryW`, `fstx!InternalCreateDirectoryW_Old`, `shcore!_CreateDirectoryHelper`.
+Executes NT runtime library `are long paths enabled` operation in `ntdll.dll`; invoked by `fstx!InternalCreateDirectoryW`, `fstx!InternalCreateDirectoryW_Old`, `shcore!_CreateDirectoryHelper`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (7 across corpus):** `fstx!InternalCreateDirectoryW`, `fstx!InternalCreateDirectoryW_Old`, `shcore!_CreateDirectoryHelper`, `windows.storage!CFSFolder::GetLongOrShortPath`, `windows.storage!StorageItemHelpers::ValidateCanonicalPath`, `windows.storage!CFSTransfer::_SetNameDst`
@@ -6753,7 +6753,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `779` | **RVA:** `0xF0A00`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Assert` (NtRtlMisc subsystem); delegates to `ntdll!RtlCaptureContext`, `ntdll!DbgPrintEx`, `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!DbgPrompt`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; invoked by `ntdll!RtlDosApplyFileIsolationRedirection_Ustr`, `ntdll!sxsisol_FreeUnicodeStringBufferAroundUnicodeStrings_`, `ntdll!sxsisol_SearchActCtxForDllName`.
+Executes NT runtime library `assert` operation in `ntdll.dll`; delegates to `ntdll!RtlCaptureContext`, `ntdll!DbgPrintEx`, `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!DbgPrompt`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCaptureContext`, `ntdll!DbgPrintEx`, `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!DbgPrompt`, `ntdll!NtTerminateThread`, `ntdll!NtTerminateProcess`
@@ -6779,7 +6779,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `780` | **RVA:** `0x66460`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpTreeDoubleRotateNodes` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Tree Double Rotate Nodes` (NtRtlMisc subsystem); invoked by `ntdll!RtlAvlInsertNodeEx`, `ntdll!RtlAvlRemoveNode`).
+Executes NT runtime library `avl insert node ex` operation in `ntdll.dll`; delegates to `ntdll!RtlpTreeDoubleRotateNodes`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpTreeDoubleRotateNodes`
@@ -6804,7 +6804,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `781` | **RVA:** `0xE5070`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpTreeDoubleRotateNodes` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Tree Double Rotate Nodes` (NtRtlMisc subsystem); invoked by `ntdll!RtlAvlInsertNodeEx`, `ntdll!RtlAvlRemoveNode`).
+Executes NT runtime library `avl remove node` operation in `ntdll.dll`; delegates to `ntdll!RtlpTreeDoubleRotateNodes`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpTreeDoubleRotateNodes`
@@ -6827,7 +6827,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `782` | **RVA:** `0x1435A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Barrier` (NtRtlSync subsystem); delegates to `ntdll!RtlPosixBarrier`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; invoked by `kernelbase!EnterSynchronizationBarrier`.
+Executes NT runtime library `barrier` operation in `ntdll.dll`; delegates to `ntdll!RtlPosixBarrier`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlPosixBarrier`
@@ -6851,7 +6851,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `783` | **RVA:** `0x1435B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Barrier For Delete` (NtRtlSync subsystem); delegates to `ntdll!RtlPosixBarrier`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Executes NT runtime library `barrier for delete` operation in `ntdll.dll`; delegates to `ntdll!RtlPosixBarrier`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlPosixBarrier`
@@ -6874,7 +6874,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `784` | **RVA:** `0x16A5E0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtCallEnclave` (calls enclave (NtEnclave subsystem); delegates to `ntoskrnl!PsCallEnclave`, `ntoskrnl!KiInitiateUserApc`, `ntoskrnl!KiSynchronizeUserIsolationDomainEntry`, `ntoskrnl!KiUpdateStibpPairing`).
+Calls enclave within the NT runtime library; delegates to `ntdll!NtCallEnclave`; reaches syscall(s) `NtCallEnclave`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!NtCallEnclave`
@@ -6900,7 +6900,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `785` | **RVA:** `0x16A64B`
 
-Calls enclave return (NtRtlMisc subsystem); reaches syscall(s) `NtCallEnclave`.
+Calls enclave return within the NT runtime library; reaches syscall(s) `NtCallEnclave`.
 
 - **Internal Behavior / Modes:** Direct assembly/leaf routine in `ntdll.dll` (`0x16A64B`)..
 - **Syscall Reach:** `ntdll!NtCallEnclave`
@@ -6917,7 +6917,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `786` | **RVA:** `0x1601D0`
 
-Cancels timer (NtRtlSync subsystem); delegates to `ntdll!RtlDeleteTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Cancels timer within the NT runtime library; delegates to `ntdll!RtlDeleteTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlDeleteTimer`
@@ -6940,7 +6940,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `787` | **RVA:** `0xBD300`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Canonicalize Domain Name` (NtRtlMisc subsystem); delegates to `ntdll!memmove`, `ntdll!RtlIpv6StringToAddressExW`, `ntdll!RtlIpv4StringToAddressW`, `ntdll!iswctype`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `fwbase!FwStringCanonicalizeCopy`, `netid!sub_180017F54`, `nrtapi!CreateNameResolutionHandle`.
+Canonicalizes domain name within the NT runtime library; delegates to `ntdll!memmove`, `ntdll!RtlIpv6StringToAddressExW`, `ntdll!RtlIpv4StringToAddressW`, `ntdll!iswctype`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!RtlIpv6StringToAddressExW`, `ntdll!RtlIpv4StringToAddressW`, `ntdll!iswctype`, `ntdll!RtlIpv6AddressToStringW`, `ntdll!RtlCreateUnicodeString`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpNameprepAsciiRealWorker`, `ntdll!RtlpSysVolFree`, `ntdll!RtlpIdnToUnicodeWorker`
@@ -6965,7 +6965,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `788` | **RVA:** `0x8A7E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Capability Check` (NtRtlSecurity subsystem); delegates to `ntdll!RtlQueryPerformanceCounter`, `ntdll!RtlDeriveCapabilitySidsFromName`, `ntdll!RtlIsMultiSessionSku`, `ntdll!wcslen`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`; invoked by `activationmanager!<lambda_987e10af10034d431c0bd0b7345be70e>::operator(`, `capabilityaccessmanager!Windows::Internal::CapabilityAccess::Private::CheckT`, `capabilityaccessmanagerclient!Windows::Internal::CapabilityAccess::Private::CheckT`.
+Executes NT runtime library `capability check` operation in `ntdll.dll`; delegates to `ntdll!RtlQueryPerformanceCounter`, `ntdll!RtlDeriveCapabilitySidsFromName`, `ntdll!RtlIsMultiSessionSku`, `ntdll!wcslen`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Handles asynchronous pending completion (`STATUS_PENDING`); Emits ETW / TraceLogging telemetry event(s).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -6991,7 +6991,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `789` | **RVA:** `0x10B730`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Capability Check For Single Session Sku` (NtRtlSecurity subsystem); delegates to `ntdll!RtlIsMultiSessionSku`, `ntdll!RtlCapabilityCheck`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtOpenKey`; invoked by `sechost!CapabilityCheckForSingleSessionSku`.
+Executes NT runtime library `capability check for single session sku` operation in `ntdll.dll`; delegates to `ntdll!RtlIsMultiSessionSku`, `ntdll!RtlCapabilityCheck`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlIsMultiSessionSku`, `ntdll!RtlCapabilityCheck`
@@ -7037,7 +7037,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `791` | **RVA:** `0x126D40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Capture Context2` (NtRtlProcess subsystem); delegates to `ntdll!RtlpSanitizeContextFlags`, `ntdll!RtlpMergeContextXState`; invoked by `ntdll!RtlUnwindEx`, `ntdll!RtlpCaptureContext2`.
+Captures context2 within the NT runtime library; delegates to `ntdll!RtlpSanitizeContextFlags`, `ntdll!RtlpMergeContextXState`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpSanitizeContextFlags`, `ntdll!RtlpMergeContextXState`
@@ -7108,7 +7108,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `794` | **RVA:** `0x1437E0`
 
-Checks boot status integrity (NtRtlMisc subsystem); delegates to `ntdll!NtReadFile`, `ntdll!RtlBootStatusItemInfo`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtReadFile`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Checks boot status integrity within the NT runtime library; delegates to `ntdll!NtReadFile`, `ntdll!RtlBootStatusItemInfo`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtReadFile`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtReadFile`, `ntdll!RtlBootStatusItemInfo`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`
@@ -7131,7 +7131,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `795` | **RVA:** `0xF1230`
 
-Checks for orphaned critical sections (NtRtlMemory subsystem); delegates to `ntdll!RtlCheckHeldCriticalSections`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtQueryInformationThread`.
+Checks for orphaned critical sections within the NT runtime library; delegates to `ntdll!RtlCheckHeldCriticalSections`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlCheckHeldCriticalSections`
@@ -7154,7 +7154,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `796` | **RVA:** `0xDCEF0`
 
-Checks portable operating system (NtRtlMisc subsystem); delegates to `ntdll!RtlpGetRegistryHandle`, `ntdll!RtlpQueryRegistryValues`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryInformationToken`.
+Checks portable operating system within the NT runtime library; delegates to `ntdll!RtlpGetRegistryHandle`, `ntdll!RtlpQueryRegistryValues`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~36 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpGetRegistryHandle`, `ntdll!memset`, `ntdll!RtlpQueryRegistryValues`, `ntdll!NtClose`
@@ -7201,7 +7201,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `798` | **RVA:** `0x1054F0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationToken` (the NtQueryInformationToken routine retrieves a specified type of information about an access token).
+Checks sandboxed token within the NT runtime library; delegates to `ntdll!NtQueryInformationToken` (the NtQueryInformationToken routine retrieves a specified type of information about an access token); reaches syscall(s) `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationToken`
@@ -7225,7 +7225,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `799` | **RVA:** `0x10CB40`
 
-Wrapper in `ntdll.dll` around `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information).
+Checks system boot status integrity within the NT runtime library; delegates to `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information); reaches syscall(s) `NtPowerInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtPowerInformation`
@@ -7248,7 +7248,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `800` | **RVA:** `0x8C630`
 
-Checks token capability (NtRtlSecurity subsystem); delegates to `ntdll!RtlIsCapabilitySid`, `ntdll!NtQueryInformationToken`, `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
+Checks token capability within the NT runtime library; delegates to `ntdll!RtlIsCapabilitySid`, `ntdll!NtQueryInformationToken`, `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlIsCapabilitySid`, `ntdll!NtQueryInformationToken`, `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`, `ntdll!NtAccessCheck`, `ntdll!NtOpenThreadTokenEx`, `ntdll!NtOpenProcessTokenEx`, `ntdll!NtDuplicateToken`
@@ -7273,7 +7273,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `801` | **RVA:** `0xEEB60`
 
-Checks token membership (NtRtlSecurity subsystem); delegates to `ntdll!RtlCheckTokenMembershipEx`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
+Checks token membership within the NT runtime library; delegates to `ntdll!RtlCheckTokenMembershipEx`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlCheckTokenMembershipEx`
@@ -7298,7 +7298,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `802` | **RVA:** `0x8A260`
 
-Checks token membership ex (NtRtlSecurity subsystem); delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`, `ntdll!RtlInitializeSidEx`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
+Checks token membership ex within the NT runtime library; delegates to `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`, `ntdll!RtlInitializeSidEx`; reaches syscall(s) `NtAccessCheck`, `NtClose`, `NtDuplicateToken`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`, `NtCurrentProcess`; Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlValidSid`, `ntdll!RtlValidAcl`, `ntdll!memmove`, `ntdll!RtlInitializeSidEx`, `ntdll!NtAccessCheck`, `ntdll!NtOpenThreadTokenEx`, `ntdll!NtClose`, `ntdll!NtOpenProcessTokenEx`, `ntdll!NtDuplicateToken`
@@ -7324,7 +7324,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `803` | **RVA:** `0xE89E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Clean Up TEBLang Lists` (NtRtlMisc subsystem); delegates to `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpFreeTebLanguageList`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `kernelbase!_KernelBaseBaseDllInitialize`, `ntdll!RtlpCleanupRegistryKeys`.
+Cleans up teb lang lists within the NT runtime library; delegates to `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpFreeTebLanguageList`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpFreeTebLanguageList`, `ntdll!RtlFreeHeap`
@@ -7365,7 +7365,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `805` | **RVA:** `0x141DE0`
 
-Clears all bits ex (NtRtlMisc subsystem).
+Clears all bits ex within the NT runtime library. In `ntdll.dll`, it accepts 1 parameter(s) (`AllBits`); delegates to `ntdll!memset`; returns `VOID`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `BitMapHeader & 0x1F`.
 - **Direct Callees:** `ntdll!memset`
@@ -7386,7 +7386,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `806` | **RVA:** `0xFBE30` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlclearbit)
 
-The RtlClearBit routine sets the specified bit in a bitmap to zero.
+The RtlClearBit routine sets the specified bit in a bitmap to zero. In `ntdll.dll`, it accepts 2 parameter(s) (`ObjectPointer`, `Flags`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Callers (14 across corpus):** `bisrv!BipCrmActivitySetIsActivatable`, `defragsvc!CFreeSlabManagerDelegate::UpdateMatchingBitmap`, `eeprov!EepInitializeProcessorInfo`, `mispace!SDB_POOL_CONFIG::FreeConfigSpaceSlot`, `mispace!SS_STORE::GetAdditionalKeys`, `mispace!SIO_RAID5::UpdateBitMap`
@@ -7408,7 +7408,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `807` | **RVA:** `0x141E10`
 
-Clears bit ex (NtRtlMisc subsystem).
+Clears bit ex within the NT runtime library. In `ntdll.dll`, it accepts 2 parameter(s) (`ObjectPointer`, `Parameter`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `VOID RtlClearBitEx(PVOID ObjectPointer, ULONG_PTR Parameter)`
@@ -7453,7 +7453,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `809` | **RVA:** `0x141E20`
 
-Clears bits ex (NtRtlMisc subsystem).
+Clears bits ex within the NT runtime library; invoked by `ntdll!RtlFindSetBitsAndClearEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`
@@ -7477,7 +7477,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `810` | **RVA:** `0xE0870`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread).
+Clears thread work on behalf ticket within the NT runtime library; delegates to `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread); reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtSetInformationThread`
@@ -7496,7 +7496,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `811` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `clone memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlCloneMemoryStream(PVOID stream, PVOID* ppstm)`
@@ -7517,7 +7517,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `812` | **RVA:** `0x163910`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Clone User Process` (NtRtlProcess subsystem); delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpFlsClonePrepare`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtCreateUserProcess`, `NtSetInformationThread`; invoked by `ntdll!RtlpProcessReflectionStartup`.
+Clones user process within the NT runtime library; delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpFlsClonePrepare`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtCreateUserProcess`, `NtSetInformationThread`; synchronizes via `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `ProcessFlags & 0xFFFFFFF8`; Acquires synchronization primitive(s): `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`, `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`, `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`, `Critical Section`, `SRW Lock`
@@ -7591,7 +7591,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `815` | **RVA:** `0x10CB20`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpCommitQueryDebugInfo` (wrapper in `ntdll.dll` around `ntdll!NtAllocateVirtualMemory` (the NtAllocateVirtualMemory routine reserves, commits, or both, a region of pages within the user-mode virtual address space of a specified process)).
+Commits debug info within the NT runtime library; delegates to `ntdll!RtlpCommitQueryDebugInfo`; reaches syscall(s) `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpCommitQueryDebugInfo`
@@ -7614,7 +7614,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `816` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `commit memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlCommitMemoryStream(PVOID stream, ULONG grfCommitFlags)`
@@ -7635,7 +7635,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `817` | **RVA:** `0x103340`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Compact Heap` (NtRtlMemory subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpCoalesceHeap`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `kernel32!LocalCompact`, `kernelbase!HeapCompact`, `ntdll!RtlDebugCompactHeap`.
+Executes NT runtime library `compact heap` operation in `ntdll.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpCoalesceHeap`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -7660,7 +7660,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `818` | **RVA:** `0x1485F0`
 
-Compares altitudes (NtRtlMisc subsystem).
+Compares altitudes within the NT runtime library. In `ntdll.dll`, it accepts 2 parameter(s) (`ObjectPointer`, `ObjectPointer2`); returns `NTSTATUS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `NTSTATUS RtlCompareAltitudes(PVOID ObjectPointer, PVOID ObjectPointer2)`
@@ -7681,7 +7681,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `819` | **RVA:** `0x1487E0`
 
-Compares exchange pointer mapping (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlRbInsertNodeEx`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Compares exchange pointer mapping within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlRbInsertNodeEx`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -7707,7 +7707,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `820` | **RVA:** `0x148930`
 
-Compares exchange property store (NtRtlMisc subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!bsearch`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Compares exchange property store within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!bsearch`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -7779,7 +7779,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `823` | **RVA:** `0x16610` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlcomparestring)
 
-The RtlCompareString routine compares two counted strings.
+The RtlCompareString routine compares two counted strings. In `ntdll.dll`, it accepts 3 parameter(s) (`ObjectPointer`, `ObjectPointer2`, `Enabled`); delegates to `ntdll!RtlCompareMemory`, `ntdll!RtlUpperChar`; returns `NTSTATUS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCompareMemory`, `ntdll!RtlUpperChar`
@@ -7803,7 +7803,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `824` | **RVA:** `0xD2390` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlcompareunicodestring)
 
-The RtlCompareUnicodeString routine compares two Unicode strings.
+The RtlCompareUnicodeString routine compares two Unicode strings. In `ntdll.dll`, it accepts 3 parameter(s) (`String1`, `String2`, `CaseInSensitive`); delegates to `ntdll!RtlCompareMemory`; returns `LONG`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCompareMemory`
@@ -7827,7 +7827,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `825` | **RVA:** `0x187C0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
+Compares unicode strings within the NT runtime library; delegates to `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCompareMemory`
@@ -7853,7 +7853,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `826` | **RVA:** `0x163C20`
 
-Completes process cloning (NtRtlProcess subsystem); delegates to `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!LdrForkMrdata`, `ntdll!RtlUnlockHeapManagerForCloning`, `ntdll!RtlpFeatureConfigurationCloneComplete`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Completes process cloning within the NT runtime library; delegates to `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!LdrForkMrdata`, `ntdll!RtlUnlockHeapManagerForCloning`, `ntdll!RtlpFeatureConfigurationCloneComplete`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`, `SRW Lock`
@@ -7905,7 +7905,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `828` | **RVA:** `0x104890`
 
-Wrapper in `ntdll.dll` around `ntdll!crc32` (wrapper in `ntdll.dll` around `ntdll!crc32_z` (internal/undocumented `ntdll.dll` routine implementing `crc32 z` (NtExportsMisc subsystem); delegates to `ntdll!crc_word`, `ntdll!crc32_sse42_simd_`, `ntdll!crc32_avx512_simd_`; invoked by `ntdll!crc32`)).
+Computes crc32 within the NT runtime library; delegates to `ntdll!crc32` (executes NtExportsMisc `crc32` operation in `ntdll.dll`; delegates to `ntdll!crc32_z`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!crc32`
@@ -7929,7 +7929,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `829` | **RVA:** `0x13B100`
 
-Computes import table hash (NtRtlMemory subsystem); delegates to `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtClose`, `ntdll!RtlpImageDirectoryEntryToDataEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Computes import table hash within the NT runtime library; delegates to `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtClose`, `ntdll!RtlpImageDirectoryEntryToDataEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtClose`, `ntdll!RtlpImageDirectoryEntryToDataEx`, `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAddressInSectionTable`, `ntdll!RtlAllocateHeap`, `ntdll!_stricmp`, `ntdll!InsertModuleFunctions<...>`, `ntdll!ImportTablepHashCanonicalLists`
@@ -7954,7 +7954,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `830` | **RVA:** `0x102E10`
 
-Computes privatized dll name u (NtRtlMemory subsystem); delegates to `ntdll!RtlpAllocateAtom`, `ntdll!memmove`.
+Computes privatized dll name u within the NT runtime library; delegates to `ntdll!RtlpAllocateAtom`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAllocateAtom`, `ntdll!memmove`
@@ -7978,7 +7978,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `831` | **RVA:** `0x10A710`
 
-Connects to sm (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!memmove`, `ntdll!NtAlpcConnectPort`; reaches syscall(s) `NtAlpcConnectPort`.
+Connects to sm within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!memmove`, `ntdll!NtAlpcConnectPort`; reaches syscall(s) `NtAlpcConnectPort`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!wcslen`, `ntdll!memmove`, `ntdll!NtAlpcConnectPort`
@@ -8004,7 +8004,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `832` | **RVA:** `0x13D9C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Console Multi Byte To Unicode N` (NtRtlStrings subsystem); delegates to `ntdll!RtlpIsUtf8Process`, `ntdll!RtlMultiByteToUnicodeN`.
+Executes NT runtime library `console multi byte to unicode n` operation in `ntdll.dll`; delegates to `ntdll!RtlpIsUtf8Process`, `ntdll!RtlMultiByteToUnicodeN`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpIsUtf8Process`, `ntdll!RtlMultiByteToUnicodeN`
@@ -8030,7 +8030,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `833` | **RVA:** `0x149060`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Construct Cross Vm Event Path` (NtRtlStrings subsystem); delegates to `ntdll!RtlpConstructCrossVmObjectPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Constructs cross vm event path within the NT runtime library; delegates to `ntdll!RtlpConstructCrossVmObjectPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpConstructCrossVmObjectPath`
@@ -8054,7 +8054,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `834` | **RVA:** `0x149060`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Construct Cross Vm Mutex Path` (NtRtlStrings subsystem); delegates to `ntdll!RtlpConstructCrossVmObjectPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Constructs cross vm mutex path within the NT runtime library; delegates to `ntdll!RtlpConstructCrossVmObjectPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpConstructCrossVmObjectPath`
@@ -8078,7 +8078,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `835` | **RVA:** `0xE27F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Contract Hash Table` (NtRtlMemory subsystem); delegates to `ntdll!RtlpGetChainHead`, `ntdll!RtlFreeHeap`; invoked by `bfe!BfeObjectSecurityRelease`, `bfe!IndexHashAdd`, `bfe!IndexHashDelete`.
+Executes NT runtime library `contract hash table` operation in `ntdll.dll`; delegates to `ntdll!RtlpGetChainHead`, `ntdll!RtlFreeHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpGetChainHead`, `ntdll!RtlFreeHeap`
@@ -8100,7 +8100,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `836` | **RVA:** `0x4D40`
 
-Converts device family info to string (NtRtlStrings subsystem); delegates to `ntdll!RtlpGetDeviceFamilyInfoEnum`, `ntdll!memmove`.
+Converts device family info to string within the NT runtime library; delegates to `ntdll!RtlpGetDeviceFamilyInfoEnum`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpGetDeviceFamilyInfoEnum`, `ntdll!memmove`
@@ -8125,7 +8125,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `837` | **RVA:** `0x107AD0`
 
-Converts exclusive to shared (NtRtlMisc subsystem); delegates to `ntdll!NtReleaseSemaphore`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtReleaseSemaphore`.
+Converts exclusive to shared within the NT runtime library; delegates to `ntdll!NtReleaseSemaphore`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtReleaseSemaphore`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -8149,7 +8149,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `838` | **RVA:** `0x106620`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetMultiTimePrecise` (retrieves multi time precise (NtRtlMisc subsystem); delegates to `ntdll!RtlBeginReadTickLock`, `ntdll!RtlQueryPerformanceCounter`; reaches syscall(s) `NtQueryPerformanceCounter`).
+Converts host perf counter to perf counter within the NT runtime library; delegates to `ntdll!RtlGetMultiTimePrecise`; reaches syscall(s) `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlGetMultiTimePrecise`
@@ -8174,7 +8174,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `839` | **RVA:** `0x144620`
 
-Converts lcid to string (NtRtlStrings subsystem); delegates to `ntdll!RtlIntegerToUnicodeString`, `ntdll!RtlStringCchCopyW`.
+Converts lcid to string within the NT runtime library; delegates to `ntdll!RtlIntegerToUnicodeString`, `ntdll!RtlStringCchCopyW`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlIntegerToUnicodeString`, `ntdll!RtlStringCchCopyW`
@@ -8200,7 +8200,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `840` | **RVA:** `0x13FE60`
 
-Converts srw lock exclusive to shared (NtRtlSync subsystem); delegates to `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeSRWLock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`.
+Converts srw lock exclusive to shared within the NT runtime library; delegates to `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeSRWLock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -8223,7 +8223,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `841` | **RVA:** `0xFBFC0`
 
-Converts shared to exclusive (NtRtlMisc subsystem); delegates to `ntdll!RtlReleaseResource`, `ntdll!RtlAcquireResourceExclusive`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Converts shared to exclusive within the NT runtime library; delegates to `ntdll!RtlReleaseResource`, `ntdll!RtlAcquireResourceExclusive`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlAcquireResourceExclusive`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireResourceExclusive`.
 - **Synchronization / Locks:** `RtlAcquireResourceExclusive`, `Interlocked Atomic`
@@ -8272,7 +8272,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `843` | **RVA:** `0x139C60`
 
-Converts to auto inherit security object (NtRtlSecurity subsystem); delegates to `ntdll!RtlpConvertToAutoInheritSecurityObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Converts to auto inherit security object within the NT runtime library; delegates to `ntdll!RtlpConvertToAutoInheritSecurityObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpConvertToAutoInheritSecurityObject`
@@ -8300,7 +8300,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `844` | **RVA:** `0x141EE0`
 
-Copies bit map (NtRtlMemory subsystem); delegates to `ntdll!RtlpCopyBitMapTailToHead`, `ntdll!memmove`.
+Copies bit map within the NT runtime library; delegates to `ntdll!RtlpCopyBitMapTailToHead`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpCopyBitMapTailToHead`, `ntdll!memmove`
@@ -8324,7 +8324,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `845` | **RVA:** `0xD8660`
 
-Copies context (NtRtlMemory subsystem); delegates to `ntdll!RtlpCopyLegacyContextX86`, `ntdll!RtlpCopyXStateChunk`, `ntdll!RtlpCopyLegacyContextArm64`, `ntdll!RtlpCopyLegacyContextAmd64`.
+Copies context within the NT runtime library; delegates to `ntdll!RtlpCopyLegacyContextX86`, `ntdll!RtlpCopyXStateChunk`, `ntdll!RtlpCopyLegacyContextArm64`, `ntdll!RtlpCopyLegacyContextAmd64`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ContextFlags & 0x27FFFF80`, `ContextFlags & 0x7FFFF20`, `ContextFlags & 0x7FFFFF0`, `ContextFlags & 0x400000`.
 - **Direct Callees:** `ntdll!RtlpCopyLegacyContextX86`, `ntdll!RtlpCopyXStateChunk`, `ntdll!RtlpCopyLegacyContextArm64`, `ntdll!RtlpCopyLegacyContextAmd64`, `ntdll!RtlpCopyLegacyContextArm`, `ntdll!RtlpCopyKernelCetChunk`
@@ -8348,7 +8348,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `846` | **RVA:** `0x149330`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpCopyExtendedContext` (copies extended context (NtRtlMemory subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpCopyLegacyContext`, `ntdll!RtlpCopyXStateChunk`, `ntdll!RtlpCopyKernelCetChunk`; invoked by `ntdll!RtlCopyExtendedContext`).
+Copies extended context within the NT runtime library; delegates to `ntdll!RtlpCopyExtendedContext`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpCopyExtendedContext`
@@ -8393,7 +8393,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `848` | **RVA:** `0x13E2A0`
 
-Copies luid and attributes array (NtRtlMemory subsystem).
+Copies luid and attributes array within the NT runtime library; invoked by `authz!AuthzpGetSecurityInfoXp`, `authz!AuthzpRetrievePrivileges`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `authz!AuthzpGetSecurityInfoXp`, `authz!AuthzpRetrievePrivileges`
@@ -8416,7 +8416,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `849` | **RVA:** `0xF9490`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpCopyMappedMemoryEx` (wrapper in `ntdll.dll` around `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely)).
+Copies mapped memory within the NT runtime library; delegates to `ntdll!RtlpCopyMappedMemoryEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpCopyMappedMemoryEx`
@@ -8485,7 +8485,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `852` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `copy memory stream to` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlCopyMemoryStreamTo(PVOID stream, PVOID pstm, ULARGE_INTEGER cb, PULARGE_INTEGER Read, PULARGE_INTEGER Written)`
@@ -8509,7 +8509,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `853` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `copy out of process memory stream to` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlCopyOutOfProcessMemoryStreamTo(PVOID stream, PVOID pstm, ULARGE_INTEGER cb, PULARGE_INTEGER Read, PULARGE_INTEGER Written)`
@@ -8533,7 +8533,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `854` | **RVA:** `0xF36C0`
 
-Copies security descriptor (NtRtlMemory subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Copies security descriptor within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memmove`
@@ -8581,7 +8581,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `856` | **RVA:** `0x13E2D0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlCopySid` (the RtlCopySid routine copies the value of a security identifier (SID) to a buffer).
+Copies sid and attributes array within the NT runtime library; delegates to `ntdll!RtlCopySid` (the RtlCopySid routine copies the value of a security identifier (SID) to a buffer).
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~30 decompiled lines.
 - **Direct Callees:** `ntdll!RtlCopySid`
@@ -8655,7 +8655,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `859` | **RVA:** `0xF7B40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Crc32` (NtRtlMemory subsystem); delegates to `ntdll!Feature_FasterCrc32__private_IsEnabledDeviceUsageNoInlin`, `ntdll!RtlpCrc32c`, `ntdll!RtlpComputeCrcInternal`; invoked by `gpsvc!CGPRegistryTelemetry::WritePolicyToTelemetryIfNeeded`, `provengine!CacheProvisionXmlCrc`, `provengine!HasProvisionDataChanged`.
+Executes NT runtime library `crc32` operation in `ntdll.dll`; delegates to `ntdll!Feature_FasterCrc32__private_IsEnabledDeviceUsageNoInlin`, `ntdll!RtlpCrc32c`, `ntdll!RtlpComputeCrcInternal`.
 
 - **Internal Behavior / Modes:** Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!Feature_FasterCrc32__private_IsEnabledDeviceUsageNoInlin`, `ntdll!RtlpCrc32c`, `ntdll!RtlpComputeCrcInternal`
@@ -8679,7 +8679,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `860` | **RVA:** `0x10D720`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpComputeCrcInternal` (computes crc internal (NtRtlMemory subsystem); invoked by `ntdll!RtlCrc32`, `ntdll!RtlCrc64`).
+Executes NT runtime library `crc64` operation in `ntdll.dll`; delegates to `ntdll!RtlpComputeCrcInternal` (computes crc internal within the NT runtime library; invoked by `ntdll!RtlCrc32`, `ntdll!RtlCrc64`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpComputeCrcInternal`
@@ -8726,7 +8726,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `862` | **RVA:** `0xB3300`
 
-Creates activation context (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateActivationContextData`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpInitializeAssemblyStorageMap`, `ntdll!RtlpPlaceActivationContextOnLiveList`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtQueryDebugFilterState`.
+Creates activation context within the NT runtime library; delegates to `ntdll!RtlpValidateActivationContextData`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpInitializeAssemblyStorageMap`, `ntdll!RtlpPlaceActivationContextOnLiveList`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtQueryDebugFilterState`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpValidateActivationContextData`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpInitializeAssemblyStorageMap`, `ntdll!memset`, `ntdll!RtlpPlaceActivationContextOnLiveList`, `ntdll!DbgPrintEx`, `ntdll!RtlFreeHeap`
@@ -8754,7 +8754,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `863` | **RVA:** `0xB0B10`
 
-Creates and set sd (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlCreateAcl`, `ntdll!RtlCopySid`, `ntdll!RtlAddAce`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Creates and set sd within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlCreateAcl`, `ntdll!RtlCopySid`, `ntdll!RtlAddAce`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlCreateAcl`, `ntdll!RtlCopySid`, `ntdll!RtlAddAce`, `ntdll!RtlSetOwnerSecurityDescriptor`, `ntdll!RtlSetGroupSecurityDescriptor`, `ntdll!RtlSetSaclSecurityDescriptor`, `ntdll!RtlFreeHeap`
@@ -8781,7 +8781,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `864` | **RVA:** `0x108DB0`
 
-Creates atom table (NtRtlSync subsystem); delegates to `ntdll!RtlCreateAtomTableEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Creates atom table within the NT runtime library; delegates to `ntdll!RtlCreateAtomTableEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlCreateAtomTableEx`
@@ -8805,7 +8805,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `865` | **RVA:** `0x143950`
 
-Creates boot status data file (NtRtlMisc subsystem); delegates to `ntdll!RtlpGetBootStatusPathFromRegistry`, `ntdll!RtlIsStateSeparationEnabled`, `ntdll!RtlInitUnicodeString`, `ntdll!NtCreateFile`; reaches syscall(s) `NtClose`, `NtCreateFile`, `NtWriteFile`.
+Creates boot status data file within the NT runtime library; delegates to `ntdll!RtlpGetBootStatusPathFromRegistry`, `ntdll!RtlIsStateSeparationEnabled`, `ntdll!RtlInitUnicodeString`, `ntdll!NtCreateFile`; reaches syscall(s) `NtClose`, `NtCreateFile`, `NtWriteFile`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpGetBootStatusPathFromRegistry`, `ntdll!RtlIsStateSeparationEnabled`, `ntdll!RtlInitUnicodeString`, `ntdll!NtCreateFile`, `ntdll!RtlAllocateHeap`, `ntdll!memset`, `ntdll!NtWriteFile`, `ntdll!RtlRestoreBootStatusDefaults`, `ntdll!RtlFreeHeap`, `ntdll!NtClose`
@@ -8828,30 +8828,30 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `866` | **RVA:** `0xEF1D0`
 
-Creates boundary descriptor (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`.
+Creates boundary descriptor within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memmove`
 - **Callers (6 across corpus):** `advapi32!PerfpInitializeInstallationMutex`, `kernel32!CreateBoundaryDescriptorA`, `kernelbase!CreateBoundaryDescriptorW`, `loadperf!PerfpInitializeInstallationMutex`, `regsvc!PerfpInitializeInstallationMutex`, `wersvc!CWerService::_CreatePrivateNamespace`
-- **Signature:** `NTSTATUS RtlCreateBoundaryDescriptor(PUNICODE_STRING Name, ULONG Flags)`
+- **Signature:** `PVOID RtlCreateBoundaryDescriptor(PUNICODE_STRING Name, ULONG Flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Name` | `PUNICODE_STRING` | `in` | `8/4B` | Pointer (`PUNICODE_STRING`) referencing name storage. |
 | 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
+- **Returns:** Returns `PVOID`.
+- **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateBoundaryDescriptor(nullptr, 0U);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+if (res.has_value()) { /* consume *res */ }
 ```
 
 ### `ntdll!RtlCreateEnvironment`
 
 **Kind:** `NtdllExport` | **Ordinal:** `867` | **RVA:** `0x100DE0`
 
-Creates environment (NtRtlProcess subsystem); delegates to `ntdll!RtlCreateEnvironmentEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Creates environment within the NT runtime library; delegates to `ntdll!RtlCreateEnvironmentEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlCreateEnvironmentEx`
@@ -8875,7 +8875,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `868` | **RVA:** `0xB5890`
 
-Creates environment ex (NtRtlProcess subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpAllocateEnvBlock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Creates environment ex within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpAllocateEnvBlock`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF8`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -8901,7 +8901,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `869` | **RVA:** `0x104310`
 
-Creates hash table (NtRtlMemory subsystem); delegates to `ntdll!RtlpCreateHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Creates hash table within the NT runtime library; delegates to `ntdll!RtlpCreateHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpCreateHashTable`
@@ -8926,7 +8926,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `870` | **RVA:** `0x1491D0`
 
-Creates hash table ex (NtRtlMemory subsystem); delegates to `ntdll!RtlpCreateHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Creates hash table ex within the NT runtime library; delegates to `ntdll!RtlpCreateHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpCreateHashTable`
@@ -8980,7 +8980,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `872` | **RVA:** `0x70130`
 
-Creates memory block lookaside (NtRtlMemory subsystem); delegates to `ntdll!RtlCreateMemoryZone`, `ntdll!RtlAllocateMemoryZone`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlDestroyMemoryZone`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtAlertThreadByThreadIdEx`.
+Creates memory block lookaside within the NT runtime library; delegates to `ntdll!RtlCreateMemoryZone`, `ntdll!RtlAllocateMemoryZone`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlDestroyMemoryZone`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCreateMemoryZone`, `ntdll!RtlAllocateMemoryZone`, `ntdll!memset`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlDestroyMemoryZone`
@@ -9007,7 +9007,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `873` | **RVA:** `0x70370`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAllocateVirtualMemory` (the NtAllocateVirtualMemory routine reserves, commits, or both, a region of pages within the user-mode virtual address space of a specified process).
+Creates memory zone within the NT runtime library; delegates to `ntdll!NtAllocateVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtAllocateVirtualMemory`
@@ -9032,7 +9032,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `874` | **RVA:** `0x163D60`
 
-Creates process parameters (NtRtlProcess subsystem); delegates to `ntdll!RtlCreateProcessParametersInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Creates process parameters within the NT runtime library; delegates to `ntdll!RtlCreateProcessParametersInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~32 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlCreateProcessParametersInternal`
@@ -9063,7 +9063,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `875` | **RVA:** `0xE2F10`
 
-Creates process parameters ex (NtRtlProcess subsystem); delegates to `ntdll!RtlCreateProcessParametersInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Creates process parameters ex within the NT runtime library; delegates to `ntdll!RtlCreateProcessParametersInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~33 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlCreateProcessParametersInternal`
@@ -9096,7 +9096,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `876` | **RVA:** `0xE2F80`
 
-Creates process parameters with template (NtRtlProcess subsystem); delegates to `ntdll!RtlCreateProcessParametersInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Creates process parameters with template within the NT runtime library; delegates to `ntdll!RtlCreateProcessParametersInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~35 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlCreateProcessParametersInternal`
@@ -9121,7 +9121,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `877` | **RVA:** `0x139330`
 
-Creates process reflection (NtRtlProcess subsystem); delegates to `ntdll!NtQuerySystemTime`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtQueryInformationProcess`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateEvent`.
+Creates process reflection within the NT runtime library; delegates to `ntdll!NtQuerySystemTime`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtQueryInformationProcess`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateEvent`; synchronizes via `NtWaitForMultipleObjects`, `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Acquires synchronization primitive(s): `NtWaitForMultipleObjects`, `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForMultipleObjects`, `NtWaitForSingleObject`, `Event / Wait`
@@ -9150,24 +9150,24 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `878` | **RVA:** `0xF58A0`
 
-Creates query debug buffer (NtRtlMisc subsystem); delegates to `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSection`.
+Creates query debug buffer within the NT runtime library; delegates to `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtCreateSection`, `ntdll!NtMapViewOfSection`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtUnmapViewOfSection`, `ntdll!NtClose`
 - **Syscall Reach:** `ntdll!NtAllocateVirtualMemory`, `ntdll!NtClose`, `ntdll!NtCreateSection`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtMapViewOfSection`, `ntdll!NtUnmapViewOfSection`
 - **Callers (8 across corpus):** `advapi32!WctGetCritSecInfo`, `dbghelp!GetProcessModules`, `etwrundown!EtwLogHeapRundown`, `kernel32!Heap32First`, `kernel32!Heap32Next`, `kernel32!ThpCreateRawSnap`
-- **Signature:** `NTSTATUS RtlCreateQueryDebugBuffer(PVOID Lphe, ULONG_PTR UnusedArg2)`
+- **Signature:** `PVOID RtlCreateQueryDebugBuffer(PVOID Lphe, ULONG_PTR UnusedArg2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `Lphe` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying lphe. |
 | 1 | `UnusedArg2` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying unused arg2. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** Returns `PVOID`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER_6`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_FILE_LOCK_CONFLICT`, `STATUS_INVALID_FILE_FOR_SECTION`, `STATUS_MAPPED_FILE_SIZE_ZERO`, `STATUS_SECTION_TOO_BIG`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`, `STATUS_MAPPED_ALIGNMENT`, `STATUS_SECTION_PROTECTION`
 ```cpp
 const auto res = CbNt::Native::InvokeRtlCreateQueryDebugBuffer({}, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+if (res.has_value()) { /* consume *res */ }
 ```
 
 ### `ntdll!RtlCreateRegistryKey`
@@ -9220,7 +9220,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `881` | **RVA:** `0xD0C50`
 
-Creates service sid (NtRtlSecurity subsystem); delegates to `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha1Init`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptSha1Result`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Creates service sid within the NT runtime library; delegates to `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha1Init`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptSha1Result`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha1Init`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptSha1Result`, `ntdll!RtlpSysVolFree`
@@ -9268,7 +9268,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `883` | **RVA:** `0xF2D70`
 
-Creates tag heap (NtRtlMemory subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlDebugCreateTagHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAllocateTags`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`.
+Creates tag heap within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlDebugCreateTagHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAllocateTags`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -9295,7 +9295,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `884` | **RVA:** `0xC3500`
 
-Creates timer (NtRtlSync subsystem); delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTpInitializeData`, `ntdll!TpAllocTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Creates timer within the NT runtime library; delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTpInitializeData`, `ntdll!TpAllocTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xE0`, `Flags & 0x10`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -9325,7 +9325,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `885` | **RVA:** `0xC3330`
 
-Creates timer queue (NtRtlSync subsystem); delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTpResumeImpersonation`; reaches syscall(s) `NtOpenThreadToken`, `NtSetInformationThread`, `NtClose`.
+Creates timer queue within the NT runtime library; delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTpResumeImpersonation`; reaches syscall(s) `NtOpenThreadToken`, `NtSetInformationThread`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTpResumeImpersonation`
@@ -9348,7 +9348,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `886` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `create ums completion list` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlCreateUmsCompletionList()`
@@ -9364,7 +9364,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `887` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `create ums thread context` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `NTSTATUS RtlCreateUmsThreadContext()`
@@ -9403,7 +9403,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `889` | **RVA:** `0xE5D70`
 
-Creates unicode string from asciiz (NtRtlStrings subsystem); delegates to `ntdll!strlen`, `ntdll!RtlAnsiStringToUnicodeString`.
+Creates unicode string from asciiz within the NT runtime library; delegates to `ntdll!strlen`, `ntdll!RtlAnsiStringToUnicodeString`.
 
 - **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!strlen`, `ntdll!RtlAnsiStringToUnicodeString`
@@ -9426,7 +9426,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `890` | **RVA:** `0xFC290`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationProcess` (updates or configures information process (NtProcess subsystem); delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsChargeProcessNonPagedPoolQuota`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!KeInitializeGate`).
+Creates user fiber shadow stack within the NT runtime library; delegates to `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!NtSetInformationProcess`
@@ -9451,7 +9451,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `891` | **RVA:** `0x13C160`
 
-Creates user process (NtRtlProcess subsystem); delegates to `ntdll!RtlCreateUserProcessEx`; reaches syscall(s) `NtCreateUserProcess`.
+Creates user process within the NT runtime library; delegates to `ntdll!RtlCreateUserProcessEx`; reaches syscall(s) `NtCreateUserProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~30 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlCreateUserProcessEx`
@@ -9483,7 +9483,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `892` | **RVA:** `0xFB0C0`
 
-Creates user process ex (NtRtlProcess subsystem); delegates to `ntdll!RtlNormalizeProcessParams`, `ntdll!RtlpCreateUserProcess`; reaches syscall(s) `NtCreateUserProcess`.
+Creates user process ex within the NT runtime library; delegates to `ntdll!RtlNormalizeProcessParams`, `ntdll!RtlpCreateUserProcess`; reaches syscall(s) `NtCreateUserProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlNormalizeProcessParams`, `ntdll!RtlpCreateUserProcess`
@@ -9510,7 +9510,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `893` | **RVA:** `0x139C70`
 
-Creates user security object (NtRtlSecurity subsystem); delegates to `ntdll!RtlCreateAndSetSD`, `ntdll!RtlpNewSecurityObject`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Creates user security object within the NT runtime library; delegates to `ntdll!RtlCreateAndSetSD`, `ntdll!RtlpNewSecurityObject`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlCreateAndSetSD`, `ntdll!RtlpNewSecurityObject`, `ntdll!RtlFreeHeap`
@@ -9539,7 +9539,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `894` | **RVA:** `0xF3F10`
 
-Creates user stack (NtRtlMisc subsystem); delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!NtSetInformationProcess`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtSetInformationProcess`.
+Creates user stack within the NT runtime library; delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!NtSetInformationProcess`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlImageNtHeaderEx`, `ntdll!NtSetInformationProcess`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtFreeVirtualMemory`
@@ -9567,7 +9567,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `895` | **RVA:** `0xE46E0`
 
-Creates user thread (NtRtlProcess subsystem); delegates to `ntdll!RtlpCreateUserThreadEx`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`.
+Creates user thread within the NT runtime library; delegates to `ntdll!RtlpCreateUserThreadEx`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~30 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpCreateUserThreadEx`
@@ -9599,7 +9599,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `896` | **RVA:** `0xD0DA0`
 
-Creates virtual account sid (NtRtlMemory subsystem); delegates to `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha1Init`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptSha1Result`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Creates virtual account sid within the NT runtime library; delegates to `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha1Init`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptSha1Result`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha1Init`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptSha1Result`, `ntdll!RtlpSysVolFree`
@@ -9625,7 +9625,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `897` | **RVA:** `0xA0F70`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Culture Name To LCID` (NtRtlMisc subsystem); delegates to `ntdll!memmove`, `ntdll!_wcsicmp`, `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpLoadNlsData`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `kernelbase!GetInstalledMUILanguages`, `kernelbase!Internal_EnumUILanguages`, `ntdll!GetLCIDFromLangListNode`.
+Executes NT runtime library `culture name to lcid` operation in `ntdll.dll`; delegates to `ntdll!memmove`, `ntdll!_wcsicmp`, `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpLoadNlsData`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!_wcsicmp`, `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpMatchUILanguage`, `ntdll!__report_rangecheckfailure`, `ntdll!RtlpMatchUserLanguage`
@@ -9676,7 +9676,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `899` | **RVA:** `0xBBC20`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Cutover Time To System Time` (NtRtlMisc subsystem); delegates to `ntdll!RtlpTimeToTimeFields`, `ntdll!RtlpTimeFieldsToTime`; invoked by `kernelbase!CalcClientTimeZoneIdAndBias`, `kernelbase!GetCutOverTime`, `kernelbase!SystemTimeToTzSpecificLocalTime`.
+Executes NT runtime library `cutover time to system time` operation in `ntdll.dll`; delegates to `ntdll!RtlpTimeToTimeFields`, `ntdll!RtlpTimeFieldsToTime`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpTimeToTimeFields`, `ntdll!RtlpTimeFieldsToTime`
@@ -9701,7 +9701,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `900` | **RVA:** `0x10CB30`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpDeCommitQueryDebugInfo` (internal/undocumented `ntdll.dll` routine implementing `Rtlp De Commit Query Debug Info` (NtRtlMisc subsystem); invoked by `ntdll!AVrfpQueryProcessVerifierOptions`, `ntdll!RtlDeCommitDebugInfo`, `ntdll!RtlQueryProcessModuleInformation`).
+Executes NT runtime library `de commit debug info` operation in `ntdll.dll`; delegates to `ntdll!RtlpDeCommitQueryDebugInfo`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpDeCommitQueryDebugInfo`
@@ -9724,7 +9724,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `901` | **RVA:** `0x125DB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl De Normalize Process Params` (NtRtlProcess subsystem); invoked by `ntdll!RtlCreateProcessParametersInternal`.
+Executes NT runtime library `de normalize process params` operation in `ntdll.dll`; invoked by `ntdll!RtlCreateProcessParametersInternal`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `ntdll!RtlCreateProcessParametersInternal`
@@ -9745,7 +9745,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `902` | **RVA:** `0x197B0`
 
-Deactivates activation context (NtRtlProcess subsystem); delegates to `ntdll!RtlpFreeActivationContextStackFrame`, `ntdll!RtlRaiseStatus`, `ntdll!DbgPrintEx`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Deactivates activation context within the NT runtime library; delegates to `ntdll!RtlpFreeActivationContextStackFrame`, `ntdll!RtlRaiseStatus`, `ntdll!DbgPrintEx`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`.
 - **Direct Callees:** `ntdll!RtlpFreeActivationContextStackFrame`, `ntdll!RtlRaiseStatus`, `ntdll!DbgPrintEx`, `ntdll!memset`, `ntdll!RtlRaiseException`, `ntdll!RtlReleaseActivationContext`
@@ -9769,7 +9769,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `903` | **RVA:** `0x2F720`
 
-Deactivates activation context unsafe fast (NtRtlProcess subsystem); delegates to `ntdll!RtlRaiseException`, `ntdll!DbgPrintEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Deactivates activation context unsafe fast within the NT runtime library; delegates to `ntdll!RtlRaiseException`, `ntdll!DbgPrintEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0x40`, `Flags & 0x20`, `Flags & 0x60`, `Flags & 0x10`.
 - **Direct Callees:** `ntdll!RtlRaiseException`, `ntdll!DbgPrintEx`
@@ -9792,7 +9792,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `904` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Debug Print Times` (NtRtlMisc subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NT runtime library `debug print times` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -9809,7 +9809,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `905` | **RVA:** `0xC6C70`
 
-Decodes pointer (NtRtlMisc subsystem); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtQueryInformationProcess`.
+Decodes pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`
@@ -9832,7 +9832,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `906` | **RVA:** `0x163FA0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationProcess` (ntQueryInformationProcess may be altered or unavailable in future versions of Windows).
+Decodes remote pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess` (ntQueryInformationProcess may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`
@@ -9856,7 +9856,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `907` | **RVA:** `0xE7F80`
 
-Decodes system pointer (NtRtlMisc subsystem).
+Decodes system pointer within the NT runtime library; invoked by `cpfilters!sub_18000BBB8`, `cpfilters!sub_18000BC3C`, `cpfilters!sub_18000BD40`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (18 across corpus):** `cpfilters!sub_18000BBB8`, `cpfilters!sub_18000BC3C`, `cpfilters!sub_18000BD40`, `cpfilters!sub_18000BE08`, `faultrep!WerpInitiateRecovery`, `kernel32!WerpInitiateRecovery`
@@ -9957,7 +9957,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `911` | **RVA:** `0xB06D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Default Np Acl` (NtRtlSecurity subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtQueryInformationToken`, `ntdll!RtlCreateAcl`, `ntdll!RtlpAddKnownAce`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `kernelbase!CreateNamedPipeW`.
+Executes NT runtime library `default np acl` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtQueryInformationToken`, `ntdll!RtlCreateAcl`, `ntdll!RtlpAddKnownAce`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!NtQueryInformationToken`, `ntdll!RtlCreateAcl`, `ntdll!RtlpAddKnownAce`, `ntdll!RtlFreeHeap`, `ntdll!RtlGetAppContainerSidType`, `ntdll!RtlGetAppContainerParent`
@@ -9980,7 +9980,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `912` | **RVA:** `0xD2D10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Delay Execution` (NtRtlMisc subsystem); delegates to `ntdll!NtDelayExecution`, `ntdll!RtlQueryPerformanceCounter`; reaches syscall(s) `NtDelayExecution`, `NtQueryPerformanceCounter`; invoked by `fstx!SleepEx`, `kernelbase!SleepEx`, `kernelbase!SwitchToThread`.
+Delays execution within the NT runtime library; delegates to `ntdll!NtDelayExecution`, `ntdll!RtlQueryPerformanceCounter`; reaches syscall(s) `NtDelayExecution`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtDelayExecution`, `ntdll!RtlQueryPerformanceCounter`
@@ -10049,7 +10049,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `915` | **RVA:** `0xA2C00`
 
-Deletes atom from atom table (NtRtlSync subsystem); delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpAtomMapAtomToHandleEntry`, `ntdll!RtlpDereferenceAtom`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Deletes atom from atom table within the NT runtime library; delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpAtomMapAtomToHandleEntry`, `ntdll!RtlpDereferenceAtom`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `SRW Lock`
@@ -10074,7 +10074,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `916` | **RVA:** `0x1435C0`
 
-Deletes barrier (NtRtlSync subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Deletes barrier within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -10098,7 +10098,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `917` | **RVA:** `0x3EF20`
 
-Deletes boundary descriptor (NtRtlMisc subsystem); delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Deletes boundary descriptor within the NT runtime library; delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -10121,7 +10121,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `918` | **RVA:** `0x69920`
 
-Deletes critical section (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlpGetStackTraceAddressEx`, `ntdll!RtlpFreeDebugInfo`; reaches syscall(s) `NtClose`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`.
+Deletes critical section within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlpGetStackTraceAddressEx`, `ntdll!RtlpFreeDebugInfo`; reaches syscall(s) `NtClose`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -10191,7 +10191,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `921` | **RVA:** `0x18920`
 
-Deletes element generic table avl ex (NtRtlMemory subsystem); delegates to `ntdll!RealPredecessor`, `ntdll!DeleteNodeFromTree`.
+Deletes element generic table avl ex within the NT runtime library; delegates to `ntdll!RealPredecessor`, `ntdll!DeleteNodeFromTree`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `ntdll!RealPredecessor`, `ntdll!DeleteNodeFromTree`
@@ -10262,7 +10262,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `924` | **RVA:** `0xE2D30`
 
-Deletes hash table (NtRtlMemory subsystem); delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Deletes hash table within the NT runtime library; delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -10333,7 +10333,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `927` | **RVA:** `0x69890`
 
-Deletes resource (NtRtlSync subsystem); delegates to `ntdll!RtlDeleteCriticalSection`, `ntdll!NtClose`, `ntdll!RtlpInterlockedPushEntrySList`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`.
+Deletes resource within the NT runtime library; delegates to `ntdll!RtlDeleteCriticalSection`, `ntdll!NtClose`, `ntdll!RtlpInterlockedPushEntrySList`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlDeleteCriticalSection`, `ntdll!NtClose`, `ntdll!RtlpInterlockedPushEntrySList`, `ntdll!memset`, `ntdll!RtlFreeHeap`
@@ -10356,7 +10356,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `928` | **RVA:** `0xF02D0`
 
-Deletes security object (NtRtlSecurity subsystem); delegates to `ntdll!RtlFreeHeap`.
+Deletes security object within the NT runtime library; delegates to `ntdll!RtlFreeHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Trivial constant-return stub returning `STATUS_SUCCESS`.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -10378,7 +10378,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `929` | **RVA:** `0xC4FC0`
 
-Deletes timer (NtRtlSync subsystem); delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Deletes timer within the NT runtime library; delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Handles asynchronous pending completion (`STATUS_PENDING`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -10404,7 +10404,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `930` | **RVA:** `0x1601E0`
 
-Deletes timer queue (NtRtlSync subsystem); delegates to `ntdll!RtlDeleteTimerQueueEx`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Deletes timer queue within the NT runtime library; delegates to `ntdll!RtlDeleteTimerQueueEx`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlDeleteTimerQueueEx`
@@ -10427,7 +10427,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `931` | **RVA:** `0xC31A0`
 
-Deletes timer queue ex (NtRtlSync subsystem); delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TpTimerOutstandingCallbackCount`, `ntdll!TpReleaseTimer`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Deletes timer queue ex within the NT runtime library; delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TpTimerOutstandingCallbackCount`, `ntdll!TpReleaseTimer`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Handles asynchronous pending completion (`STATUS_PENDING`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -10452,7 +10452,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `932` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `delete ums completion list` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlDeleteUmsCompletionList()`
@@ -10468,7 +10468,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `933` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `delete ums thread context` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlDeleteUmsThreadContext()`
@@ -10484,7 +10484,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `934` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `dequeue ums completion list items` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlDequeueUmsCompletionListItems()`
@@ -10500,7 +10500,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `935` | **RVA:** `0x149E20`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Deregister Secure Memory Cache Callback` (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `kernel32!RemoveSecureMemoryCacheCallback`.
+Executes NT runtime library `deregister secure memory cache callback` operation in `ntdll.dll`; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -10524,7 +10524,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `936` | **RVA:** `0x105C70`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Deregister Wait` (NtRtlSync subsystem); delegates to `ntdll!RtlDeregisterWaitEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; invoked by `appinfo!Callback`, `ipnathlp!DeRegisterAddressNotifyChangeAndCleanup`, `ipnathlp!DnsCleanupModule`.
+Executes NT runtime library `deregister wait` operation in `ntdll.dll`; delegates to `ntdll!RtlDeregisterWaitEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlDeregisterWaitEx`
@@ -10547,7 +10547,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `937` | **RVA:** `0x7A4E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Deregister Wait Ex` (NtRtlSync subsystem); delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TpSetWaitEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; invoked by `appinfo!Callback`, `hnetcfg!CGroupPolicyNetworkLocationAwareness::DeregisterWait`, `hnetcfg!CGroupPolicyNetworkLocationAwareness::RegisterWait`.
+Executes NT runtime library `deregister wait ex` operation in `ntdll.dll`; delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TpSetWaitEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Handles asynchronous pending completion (`STATUS_PENDING`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -10572,7 +10572,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `938` | **RVA:** `0x8B010`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Derive Capability Sids From Name` (NtRtlSecurity subsystem); delegates to `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha256`, `ntdll!memcmp`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `appinfo!ServiceMain`, `appinfo!sub_180034F20`, `appinfo!sub_1800410AC`.
+Derives capability sids from name within the NT runtime library; delegates to `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha256`, `ntdll!memcmp`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlUpcaseUnicodeString`, `ntdll!SymCryptSha256`, `ntdll!memcmp`, `ntdll!RtlpSysVolFree`, `ntdll!RtlPrefixUnicodeString`
@@ -10597,7 +10597,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `939` | **RVA:** `0x10D130`
 
-Destroys atom table (NtRtlSync subsystem); delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpSysVolFree`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlDestroyHandleTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Destroys atom table within the NT runtime library; delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpSysVolFree`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlDestroyHandleTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -10621,7 +10621,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `940` | **RVA:** `0xB5F30`
 
-Destroys environment (NtRtlProcess subsystem); delegates to `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Destroys environment within the NT runtime library; delegates to `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_SUCCESS`.
 - **Direct Callees:** `ntdll!RtlpSysVolFree`
@@ -10644,7 +10644,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `941` | **RVA:** `0x108990`
 
-Destroys handle table (NtRtlMisc subsystem); delegates to `ntdll!RtlFreeHeap`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtFreeVirtualMemory`.
+Destroys handle table within the NT runtime library; delegates to `ntdll!RtlFreeHeap`, `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtFreeVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ntdll!NtFreeVirtualMemory`
@@ -10690,7 +10690,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `943` | **RVA:** `0x105550`
 
-Destroys memory block lookaside (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlDestroyMemoryZone`, `ntdll!RtlpUnregisterLockedMemoryBlockLookaside`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Destroys memory block lookaside within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlDestroyMemoryZone`, `ntdll!RtlpUnregisterLockedMemoryBlockLookaside`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -10714,7 +10714,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `944` | **RVA:** `0x1055B0`
 
-Destroys memory zone (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtFreeVirtualMemory`, `ntdll!RtlpUnregisterLockedMemoryZone`; reaches syscall(s) `NtFreeVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Destroys memory zone within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtFreeVirtualMemory`, `ntdll!RtlpUnregisterLockedMemoryZone`; reaches syscall(s) `NtFreeVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -10738,7 +10738,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `945` | **RVA:** `0xFB070`
 
-Destroys process parameters (NtRtlProcess subsystem); delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Destroys process parameters within the NT runtime library; delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Trivial constant-return stub returning `STATUS_SUCCESS`.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -10761,7 +10761,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `946` | **RVA:** `0x85350`
 
-Destroys query debug buffer (NtRtlMisc subsystem); delegates to `ntdll!RtlpChangeQueryDebugBufferTarget`, `ntdll!NtClose`, `ntdll!NtUnmapViewOfSection`; reaches syscall(s) `NtClose`, `NtMapViewOfSection`, `NtOpenProcess`.
+Destroys query debug buffer within the NT runtime library; delegates to `ntdll!RtlpChangeQueryDebugBufferTarget`, `ntdll!NtClose`, `ntdll!NtUnmapViewOfSection`; reaches syscall(s) `NtClose`, `NtMapViewOfSection`, `NtOpenProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!RtlpChangeQueryDebugBufferTarget`, `ntdll!NtClose`, `ntdll!NtUnmapViewOfSection`
@@ -10784,7 +10784,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `947` | **RVA:** `0x101940`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Detect Heap Leaks` (NtRtlMemory subsystem); delegates to `ntdll!RtlpCreateHeap`, `ntdll!DbgPrint`, `ntdll!RtlpInitializeLeakDetection`, `ntdll!RtlpReadProcessHeaps`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `ntdll!LdrShutdownProcess`.
+Executes NT runtime library `detect heap leaks` operation in `ntdll.dll`; delegates to `ntdll!RtlpCreateHeap`, `ntdll!DbgPrint`, `ntdll!RtlpInitializeLeakDetection`, `ntdll!RtlpReadProcessHeaps`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpCreateHeap`, `ntdll!DbgPrint`, `ntdll!RtlpInitializeLeakDetection`, `ntdll!RtlpReadProcessHeaps`, `ntdll!RtlpScanProcessVirtualMemory`, `ntdll!RtlDestroyHeap`
@@ -10803,7 +10803,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `948` | **RVA:** `0xB6C30`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Determine Dos Path Name Type U` (NtRtlStrings subsystem); invoked by `advapi32!SaferpQueryCanonicalizedDriveLetterFromDosPathname`, `appxdeploymentextensions.desktop!sub_18016755C`, `appxdeploymentextensions.onecore!GetUserProfileFolderPathFromSid`.
+Executes NT runtime library `determine dos path name type u` operation in `ntdll.dll`; invoked by `advapi32!SaferpQueryCanonicalizedDriveLetterFromDosPathname`, `appxdeploymentextensions.desktop!sub_18016755C`, `appxdeploymentextensions.onecore!GetUserProfileFolderPathFromSid`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (39 across corpus):** `advapi32!SaferpQueryCanonicalizedDriveLetterFromDosPathname`, `appxdeploymentextensions.desktop!sub_18016755C`, `appxdeploymentextensions.onecore!GetUserProfileFolderPathFromSid`, `appxdeploymentextensions.onecore!Common::PathHelpers::IsNetworkPath`, `appxdeploymentserver!sub_1800167FC`, `appxdeploymentserver!sub_18012AD2C`
@@ -10824,7 +10824,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `949` | **RVA:** `0x138C70`
 
-Disables thread profiling (NtRtlProcess subsystem); delegates to `ntdll!NtSetInformationThread`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Disables thread profiling within the NT runtime library; delegates to `ntdll!NtSetInformationThread`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!NtSetInformationThread`, `ntdll!RtlFreeHeap`
@@ -10847,7 +10847,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `950` | **RVA:** `0xF76E0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `disown module heap allocation` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Trivial constant-return stub returning `0`.
 - **Signature:** `NTSTATUS RtlDisownModuleHeapAllocation(HANDLE heapHandle, PVOID allocation)`
@@ -10868,7 +10868,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `951` | **RVA:** `0xDEC00`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dll Shutdown In Progress` (NtRtlProcess subsystem); invoked by `advapi32!CloseExtObjectLibrary`, `advapi32!PerfRegCleanup`, `advapi32!WmiCloseBlock`.
+Executes NT runtime library `dll shutdown in progress` operation in `ntdll.dll`; invoked by `advapi32!CloseExtObjectLibrary`, `advapi32!PerfRegCleanup`, `advapi32!WmiCloseBlock`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (282 across corpus):** `advapi32!CloseExtObjectLibrary`, `advapi32!PerfRegCleanup`, `advapi32!WmiCloseBlock`, `advapi32!WmiDevInstToInstanceNameA`, `advapi32!WmiDevInstToInstanceNameW`, `advapi32!WmiEnumerateGuids`
@@ -10885,7 +10885,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `952` | **RVA:** `0xD2500`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dns Host Name To Computer Name` (NtRtlMemory subsystem); delegates to `ntdll!RtlpIsUtf8Process`, `ntdll!UpcaseUnicodeToUTF8NHelper`, `ntdll!RtlpDidUnicodeToOemWork`, `ntdll!RtlOemStringToUnicodeString`; reaches syscall(s) `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtTraceEvent`; invoked by `dfscli!DfsAddMachineAce`, `dfscli!DfsRemoveMachineAce`, `kernel32!DnsHostnameToComputerNameA`.
+Executes NT runtime library `dns host name to computer name` operation in `ntdll.dll`; delegates to `ntdll!RtlpIsUtf8Process`, `ntdll!UpcaseUnicodeToUTF8NHelper`, `ntdll!RtlpDidUnicodeToOemWork`, `ntdll!RtlOemStringToUnicodeString`; reaches syscall(s) `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtTraceEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpIsUtf8Process`, `ntdll!UpcaseUnicodeToUTF8NHelper`, `ntdll!RtlpDidUnicodeToOemWork`, `ntdll!RtlOemStringToUnicodeString`, `ntdll!UpcaseUnicodeToSingleByteNHelper`, `ntdll!NLS_UPCASE`
@@ -10910,7 +10910,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `953` | **RVA:** `0x101390`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Does File Exists U` (NtRtlMisc subsystem); delegates to `ntdll!RtlDoesFileExists_UEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`; invoked by `acmigration!AcmEngineApply`, `acmigration!AcmEngineSetBaseWorkingDirectory`, `apphelp!SE_LdrResolveDllName`.
+Executes NT runtime library `does file exists u` operation in `ntdll.dll`; delegates to `ntdll!RtlDoesFileExists_UEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlDoesFileExists_UEx`
@@ -10933,7 +10933,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `954` | **RVA:** `0x1026D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Does Name Contain Wild Cards` (NtRtlMisc subsystem); invoked by `ntdll!RtlpIsNameInExpressionPrivate`, `storagewmi!GetVolumePathByFileName`.
+Executes NT runtime library `does name contain wild cards` operation in `ntdll.dll`; invoked by `ntdll!RtlpIsNameInExpressionPrivate`, `storagewmi!GetVolumePathByFileName`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~19 decompiled lines.
 - **Callers (2 across corpus):** `ntdll!RtlpIsNameInExpressionPrivate`, `storagewmi!GetVolumePathByFileName`
@@ -10954,7 +10954,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `955` | **RVA:** `0x40470`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Apply File Isolation Redirection Ustr` (NtRtlMisc subsystem); delegates to `ntdll!RtlFindCharInUnicodeString`, `ntdll!memmove`, `ntdll!RtlGetFullPathName_UstrEx`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`; invoked by `kernelbase!BasepLoadLibraryAsDataFileInternal`, `ntdll!LdrpLoadDependentModuleInternal`, `ntdll!LdrpPreprocessDllName`.
+Executes NT runtime library `dos apply file isolation redirection ustr` operation in `ntdll.dll`; delegates to `ntdll!RtlFindCharInUnicodeString`, `ntdll!memmove`, `ntdll!RtlGetFullPathName_UstrEx`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`.
 - **Direct Callees:** `ntdll!RtlFindCharInUnicodeString`, `ntdll!memmove`, `ntdll!RtlGetFullPathName_UstrEx`, `ntdll!RtlpSysVolFree`, `ntdll!sxsisol_SearchActCtxForDllName`, `ntdll!sxsisol_FreeUnicodeStringBufferAroundUnicodeStrings_Succ`, `ntdll!sxsisol_RespectDotLocal`, `ntdll!RtlpEnsureBufferSize`, `ntdll!RtlAssert`
@@ -10985,7 +10985,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `956` | **RVA:** `0xD9100`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Long Path Name To Nt Path Name U With Status` (NtRtlStrings subsystem); delegates to `ntdll!RtlpDosPathNameToRelativeNtPathName_U`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`; invoked by `cldapi!CfpCreateFile`.
+Executes NT runtime library `dos long path name to nt path name u with status` operation in `ntdll.dll`; delegates to `ntdll!RtlpDosPathNameToRelativeNtPathName_U`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpDosPathNameToRelativeNtPathName_U`
@@ -11011,7 +11011,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `957` | **RVA:** `0x1638E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Long Path Name To Relative Nt Path Name U With Status` (NtRtlStrings subsystem); delegates to `ntdll!RtlpDosPathNameToRelativeNtPathName_U`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Executes NT runtime library `dos long path name to relative nt path name u with status` operation in `ntdll.dll`; delegates to `ntdll!RtlpDosPathNameToRelativeNtPathName_U`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpDosPathNameToRelativeNtPathName_U`
@@ -11036,7 +11036,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `958` | **RVA:** `0xE4BB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Path Name To Nt Path Name U` (NtRtlStrings subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; invoked by `acgenral!ShimLib::IsSystemFile`, `adrclient!sub_180012BFC`, `advapi32!BackupEventLogW`.
+Executes NT runtime library `dos path name to nt path name u` operation in `ntdll.dll`; delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`
@@ -11062,7 +11062,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `959` | **RVA:** `0xDA710`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Path Name To Nt Path Name U With Status` (NtRtlStrings subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; invoked by `acmigration!AslFileMappingCreate`, `acmigration!SdbpGetFileTimestamp`, `aeinv!AslDoesDirectoryExistNtPath`.
+Executes NT runtime library `dos path name to nt path name u with status` operation in `ntdll.dll`; delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`
@@ -11088,7 +11088,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `960` | **RVA:** `0xE03A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Path Name To Relative Nt Path Name U` (NtRtlStrings subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; invoked by `advapi32!BaseRegReplaceKeyInternal`, `advapi32!BaseRegSaveKeyInternal`, `advapi32!WmipOpenWmiDevice`.
+Executes NT runtime library `dos path name to relative nt path name u` operation in `ntdll.dll`; delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`
@@ -11114,7 +11114,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `961` | **RVA:** `0xD79A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Path Name To Relative Nt Path Name U With Status` (NtRtlStrings subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; invoked by `acgenral!AslTelemetry::Initialize`, `acmigration!AslTelemetry::Initialize`, `aeinv!AslTelemetry::Initialize`.
+Executes NT runtime library `dos path name to relative nt path name u with status` operation in `ntdll.dll`; delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`
@@ -11140,7 +11140,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `962` | **RVA:** `0xB4FE0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Search Path U` (NtRtlStrings subsystem); delegates to `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Executes NT runtime library `dos search path u` operation in `ntdll.dll`; delegates to `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlDetermineDosPathNameType_U`, `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlDoesFileExists_UEx`, `ntdll!RtlFreeHeap`, `ntdll!RtlGetFullPathName_U`
@@ -11167,7 +11167,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `963` | **RVA:** `0x11810`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Dos Search Path Ustr` (NtRtlStrings subsystem); delegates to `ntdll!RtlDetermineDosPathNameType_Ustr`, `ntdll!RtlDoesFileExists_UstrEx`, `ntdll!RtlGetFullPathName_UstrEx`, `ntdll!RtlUnicodeStringValidateWorker`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`; invoked by `kernelbase!BasepLoadLibraryAsDataFileInternal`, `kernelbase!SearchPathW`.
+Executes NT runtime library `dos search path ustr` operation in `ntdll.dll`; delegates to `ntdll!RtlDetermineDosPathNameType_Ustr`, `ntdll!RtlDoesFileExists_UstrEx`, `ntdll!RtlGetFullPathName_UstrEx`, `ntdll!RtlUnicodeStringValidateWorker`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF8`.
 - **Direct Callees:** `ntdll!RtlDetermineDosPathNameType_Ustr`, `ntdll!RtlDoesFileExists_UstrEx`, `ntdll!RtlGetFullPathName_UstrEx`, `ntdll!RtlUnicodeStringValidateWorker`, `ntdll!RtlpDosPathNameToRelativeNtPathName`, `ntdll!NtQueryAttributesFile`, `ntdll!RtlReleaseRelativeName`, `ntdll!RtlFreeHeap`, `ntdll!RtlDosApplyFileIsolationRedirection_Ustr`, `ntdll!RtlpSysVolFree`
@@ -11265,7 +11265,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `967` | **RVA:** `0x13FF30`
 
-Wrapper in `ntdll.dll` around `ntdll!DbgPrint` (the DbgPrint routine sends a message to the kernel debugger when the conditions that you specify apply (see the Remarks section below)).
+Dumps resource within the NT runtime library; delegates to `ntdll!DbgPrint` (the DbgPrint routine sends a message to the kernel debugger when the conditions that you specify apply (see the Remarks section below)); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!DbgPrint`
@@ -11287,7 +11287,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `968` | **RVA:** `0xE9C70`
 
-Duplicates unicode string (NtRtlStrings subsystem); delegates to `ntdll!RtlpAllocateAtom`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Duplicates unicode string within the NT runtime library; delegates to `ntdll!RtlpAllocateAtom`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAllocateAtom`, `ntdll!memmove`
@@ -11312,7 +11312,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `969` | **RVA:** `0x10B9C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Empty Atom Table` (NtRtlSync subsystem); delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpFreeHandleForAtom`, `ntdll!RtlpSysVolFree`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Empties atom table within the NT runtime library; delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpFreeHandleForAtom`, `ntdll!RtlpSysVolFree`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `SRW Lock`
@@ -11336,7 +11336,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `970` | **RVA:** `0x13FF80`
 
-Enables early critical section event creation (NtRtlMemory subsystem).
+Enables early critical section event creation within the NT runtime library.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Signature:** `NTSTATUS RtlEnableEarlyCriticalSectionEventCreation()`
@@ -11352,7 +11352,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `971` | **RVA:** `0x138CE0`
 
-Enables thread profiling (NtRtlProcess subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtSetInformationThread`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Enables thread profiling within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtSetInformationThread`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memset`, `ntdll!NtSetInformationThread`, `ntdll!RtlFreeHeap`
@@ -11378,7 +11378,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `972` | **RVA:** `0x16A570`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Enclave Call Dispatch` (NtRtlMisc subsystem); delegates to `ntdll!LdrpIssueEnclaveCall`, `ntdll!NtCallEnclave`; reaches syscall(s) `NtCallEnclave`.
+Executes NT runtime library `enclave call dispatch` operation in `ntdll.dll`; delegates to `ntdll!LdrpIssueEnclaveCall`, `ntdll!NtCallEnclave`; reaches syscall(s) `NtCallEnclave`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpIssueEnclaveCall`, `ntdll!NtCallEnclave`
@@ -11403,7 +11403,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `973` | **RVA:** `0x16A5A1`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Enclave Call Dispatch Return` (NtRtlMisc subsystem); reaches syscall(s) `NtCallEnclave`.
+Executes NT runtime library `enclave call dispatch return` operation in `ntdll.dll`; reaches syscall(s) `NtCallEnclave`.
 
 - **Internal Behavior / Modes:** Direct assembly/leaf routine in `ntdll.dll` (`0x16A5A1`)..
 - **Syscall Reach:** `ntdll!NtCallEnclave`
@@ -11420,7 +11420,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `974` | **RVA:** `0xE7800`
 
-Encodes pointer (NtRtlMisc subsystem); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtQueryInformationProcess`.
+Encodes pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`
@@ -11443,7 +11443,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `975` | **RVA:** `0x164010`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationProcess` (ntQueryInformationProcess may be altered or unavailable in future versions of Windows).
+Encodes remote pointer within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess` (ntQueryInformationProcess may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`
@@ -11467,7 +11467,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `976` | **RVA:** `0xE0520`
 
-Encodes system pointer (NtRtlMisc subsystem).
+Encodes system pointer within the NT runtime library; invoked by `cpfilters!sub_18000C0D8`, `jscript9!Math::Rand`, `jscript9legacy!Math::Rand`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (11 across corpus):** `cpfilters!sub_18000C0D8`, `jscript9!Math::Rand`, `jscript9legacy!Math::Rand`, `kernel32!BasepInitializeApphelpGlobals`, `kernel32!WerpRegisterRecovery`, `msvidctl!CPerfInfo::CPerfInfo`
@@ -11488,7 +11488,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `977` | **RVA:** `0xF79B0`
 
-Completes enumeration hash table (NtRtlMemory subsystem).
+Completes enumeration hash table within the NT runtime library; invoked by `bfe!BfeConnectionContextFindByVirtualIfTunnelId`, `bfe!BfeConnectionCreateEnumContext`, `bfe!BfeNotifyCancel`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Callers (76 across corpus):** `bfe!BfeConnectionContextFindByVirtualIfTunnelId`, `bfe!BfeConnectionCreateEnumContext`, `bfe!BfeNotifyCancel`, `bfe!BfeNotifySinkDestroy`, `bfe!BfeObjectCreateEnumHandle`, `bfe!BfeObjectCreatePreciseEnumHandle`
@@ -11510,7 +11510,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `978` | **RVA:** `0xFA5F0`
 
-Completes strong enumeration hash table (NtRtlMemory subsystem).
+Completes strong enumeration hash table within the NT runtime library; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -11532,7 +11532,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `979` | **RVA:** `0x1491E0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlEndEnumerationHashTable` (completes enumeration hash table (NtRtlMemory subsystem)).
+Completes weak enumeration hash table within the NT runtime library; delegates to `ntdll!RtlEndEnumerationHashTable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlEndEnumerationHashTable`
@@ -11554,7 +11554,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `980` | **RVA:** `0x1CEA0`
 
-Enters critical section (NtRtlMemory subsystem); delegates to `ntdll!NtSetInformationThread`, `ntdll!RtlpEnterCriticalSectionContended`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Enters critical section within the NT runtime library; delegates to `ntdll!NtSetInformationThread`, `ntdll!RtlpEnterCriticalSectionContended`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -11578,7 +11578,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `981` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `enter ums scheduling mode` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlEnterUmsSchedulingMode()`
@@ -11594,7 +11594,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `982` | **RVA:** `0x1470E0`
 
-Enumerates process heaps (NtRtlMemory subsystem); delegates to `ntdll!RtlpEnumProcessHeaps`.
+Enumerates process heaps within the NT runtime library; delegates to `ntdll!RtlpEnumProcessHeaps`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpEnumProcessHeaps`
@@ -11616,7 +11616,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `983` | **RVA:** `0xE0280`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Enumerate Entry Hash Table` (NtRtlMemory subsystem); invoked by `bfe!BfeNotifyCancel`, `bfe!BfeNotifySinkDestroy`, `bfe!BfeObjectCreateEnumHandle`.
+Enumerates entry hash table within the NT runtime library; invoked by `bfe!BfeNotifyCancel`, `bfe!BfeNotifySinkDestroy`, `bfe!BfeObjectCreateEnumHandle`.
 
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 1 loop(s) across ~91 decompiled lines.
 - **Callers (62 across corpus):** `bfe!BfeNotifyCancel`, `bfe!BfeNotifySinkDestroy`, `bfe!BfeObjectCreateEnumHandle`, `bfe!BfeObjectPropagateSecurityByTypeBegin`, `bfe!BfeSaContextDeleteAll`, `bfe!FilterHashTableEmpty`
@@ -11756,7 +11756,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `989` | **RVA:** `0x141950`
 
-Compares computer name (NtRtlMemory subsystem); delegates to `ntdll!RtlEqualDomainName`.
+Compares computer name within the NT runtime library; delegates to `ntdll!RtlEqualDomainName`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlEqualDomainName`
@@ -11779,7 +11779,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `990` | **RVA:** `0xBCB40`
 
-Compares domain name (NtRtlMisc subsystem); delegates to `ntdll!RtlCanonicalizeDomainName`, `ntdll!memcmp`, `ntdll!RtlpSysVolFree`.
+Compares domain name within the NT runtime library; delegates to `ntdll!RtlCanonicalizeDomainName`, `ntdll!memcmp`, `ntdll!RtlpSysVolFree`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCanonicalizeDomainName`, `ntdll!memcmp`, `ntdll!RtlpSysVolFree`
@@ -11802,7 +11802,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `991` | **RVA:** `0x13E390`
 
-Compares luid (NtRtlSecurity subsystem).
+Compares luid within the NT runtime library. In `ntdll.dll`, it accepts 2 parameter(s) (`EqualLuidData`, `EqualLuidData2`); returns `BOOLEAN`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `BOOLEAN RtlEqualLuid(ULONG_PTR EqualLuidData, ULONG_PTR EqualLuidData2)`
@@ -11916,7 +11916,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `996` | **RVA:** `0x108480`
 
-Compares wnf change stamps (NtWnf subsystem).
+Compares wnf change stamps within the NT runtime library; invoked by `audioses!Windows::Media::Internal::AudioPolicyConfig::s_ChatC`, `audioses!Windows::Media::Internal::AudioPolicyConfig::s_Conte`, `audioses!Windows::Media::Internal::AudioPolicyConfig::s_Ringe`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (12 across corpus):** `audioses!Windows::Media::Internal::AudioPolicyConfig::s_ChatC`, `audioses!Windows::Media::Internal::AudioPolicyConfig::s_Conte`, `audioses!Windows::Media::Internal::AudioPolicyConfig::s_Ringe`, `audiosrvpolicymanager!CDriverListener::s_DriverWnfCallback`, `audiosrvpolicymanager!CDriverListener::s_ShellWnfCallback`, `backgroundmediapolicy!sub_18000C500`
@@ -11938,7 +11938,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `997` | **RVA:** `0x10D6C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Erase Unicode String` (NtRtlStrings subsystem); invoked by `kerberos!KerbBuildKpasswdRequest`, `kerberos!KerbBuildSetPasswordRequest`, `kerberos!KerbSetPassword`.
+Executes NT runtime library `erase unicode string` operation in `ntdll.dll`; invoked by `kerberos!KerbBuildKpasswdRequest`, `kerberos!KerbBuildSetPasswordRequest`, `kerberos!KerbSetPassword`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`
@@ -12053,7 +12053,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1002` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `execute ums thread` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlExecuteUmsThread()`
@@ -12069,7 +12069,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1003` | **RVA:** `0xC9860`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Exit User Process` (NtRtlProcess subsystem); delegates to `ntdll!EtwpShutdownPrivateLoggers`, `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`; invoked by `kernel32!ExitProcessImplementation`, `kernelbase!CtrlRoutine`, `kernelbase!DefaultHandler`.
+Executes NT runtime library `exit user process` operation in `ntdll.dll`; delegates to `ntdll!EtwpShutdownPrivateLoggers`, `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`; synchronizes via `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`, `Critical Section`
@@ -12093,7 +12093,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1004` | **RVA:** `0xC9800`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Exit User Thread` (NtRtlProcess subsystem); delegates to `ntdll!NtQueryInformationThread`, `ntdll!RtlExitUserProcess`, `ntdll!LdrShutdownThread`, `ntdll!TpCheckTerminateWorker`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`; invoked by `basesrv!BaseSrvBSMThread`, `crypt32!FreeDllWaitForCallback`, `crypt32!SrvOcspRespPreFetchThreadProc`.
+Executes NT runtime library `exit user thread` operation in `ntdll.dll`; delegates to `ntdll!NtQueryInformationThread`, `ntdll!RtlExitUserProcess`, `ntdll!LdrShutdownThread`, `ntdll!TpCheckTerminateWorker`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`.
 - **Direct Callees:** `ntdll!NtQueryInformationThread`, `ntdll!RtlExitUserProcess`, `ntdll!LdrShutdownThread`, `ntdll!TpCheckTerminateWorker`, `ntdll!NtTerminateThread`
@@ -12116,7 +12116,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1005` | **RVA:** `0xB84B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Expand Environment Strings` (NtRtlStrings subsystem); delegates to `ntdll!RtlQueryEnvironmentVariable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`; invoked by `activationmanager!LaunchDebugger`, `apisethost.appexecutionalias!ExpandEnvStringAlloc`, `apphelp!SdbpGetShimPluginDirectoryForImageType`.
+Expands environment strings within the NT runtime library; delegates to `ntdll!RtlQueryEnvironmentVariable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlQueryEnvironmentVariable`
@@ -12144,7 +12144,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1006` | **RVA:** `0xB8410`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlExpandEnvironmentStrings` (internal/undocumented `ntdll.dll` routine implementing `Rtl Expand Environment Strings` (NtRtlStrings subsystem); delegates to `ntdll!RtlQueryEnvironmentVariable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`; invoked by `activationmanager!LaunchDebugger`, `apisethost.appexecutionalias!ExpandEnvStringAlloc`, `apphelp!SdbpGetShimPluginDirectoryForImageType`).
+Expands environment strings u within the NT runtime library; delegates to `ntdll!RtlExpandEnvironmentStrings`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlExpandEnvironmentStrings`
@@ -12170,7 +12170,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1007` | **RVA:** `0xE2950`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Expand Hash Table` (NtRtlMemory subsystem); delegates to `ntdll!RtlpGetChainHead`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`, `ntdll!RtlpAllocateSecondLevelDir`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `bfe!BfeObjectSecurityRelease`, `bfe!IndexHashAdd`, `bfe!IndexHashDelete`.
+Expands hash table within the NT runtime library; delegates to `ntdll!RtlpGetChainHead`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`, `ntdll!RtlpAllocateSecondLevelDir`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpGetChainHead`, `ntdll!RtlAllocateHeap`, `ntdll!memset`, `ntdll!RtlFreeHeap`, `ntdll!RtlpAllocateSecondLevelDir`
@@ -12215,7 +12215,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1009` | **RVA:** `0x10CAF0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlExtendMemoryZone` (extends memory zone (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtAllocateVirtualMemory`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtLockVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtLockVirtualMemory`).
+Extends memory block lookaside within the NT runtime library; delegates to `ntdll!RtlExtendMemoryZone`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtLockVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlExtendMemoryZone`
@@ -12239,7 +12239,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1010` | **RVA:** `0xF75D0`
 
-Extends memory zone (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtAllocateVirtualMemory`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtLockVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtLockVirtualMemory`.
+Extends memory zone within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtAllocateVirtualMemory`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtLockVirtualMemory`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtLockVirtualMemory`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -12264,7 +12264,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1011` | **RVA:** `0x108E90`
 
-Wrapper in `ntdll.dll` around `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Executes NT runtime library `extract bit map` operation in `ntdll.dll`; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `TargetBit & 0x1F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`
@@ -12360,7 +12360,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1015` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Final Release Out Of Process Memory Stream` (NtRtlMemory subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NT runtime library `final release out of process memory stream` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -12381,7 +12381,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1016` | **RVA:** `0xEAFC0`
 
-Searches for ace by type (NtRtlSecurity subsystem).
+Searches for ace by type within the NT runtime library; invoked by `appinfo!sub_180005D10`, `appxdeploymentserver!sub_180134484`, `appxdeploymentserver!sub_18030D374`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (12 across corpus):** `appinfo!sub_180005D10`, `appxdeploymentserver!sub_180134484`, `appxdeploymentserver!sub_18030D374`, `daxexec!TrustLabelAceHelpers::VerifyTrustSidPresentOnFilesys`, `kernelbase!TrustLabelAceHelpers::VerifyTrustSidPresentOnFilesys`, `kernelbase!BasepCopySecurityInformation`
@@ -12404,7 +12404,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1017` | **RVA:** `0x43D90`
 
-Searches for activation context section guid (NtRtlStrings subsystem); delegates to `ntdll!RtlpFindNextActivationContextSection`, `ntdll!DbgPrintEx`, `ntdll!bsearch`, `ntdll!RtlCompareMemory`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtRaiseException`.
+Searches for activation context section guid within the NT runtime library; delegates to `ntdll!RtlpFindNextActivationContextSection`, `ntdll!DbgPrintEx`, `ntdll!bsearch`, `ntdll!RtlCompareMemory`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF8`.
 - **Direct Callees:** `ntdll!RtlpFindNextActivationContextSection`, `ntdll!DbgPrintEx`, `ntdll!bsearch`, `ntdll!RtlCompareMemory`, `ntdll!RtlpFindActivationContextSection_FillOutReturnedData`
@@ -12431,7 +12431,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1018` | **RVA:** `0x42F70`
 
-Searches for activation context section string (NtRtlStrings subsystem); delegates to `ntdll!RtlpFindNextActivationContextSection`, `ntdll!DbgPrintEx`, `ntdll!RtlpFindUnicodeStringInSection`, `ntdll!RtlAddRefActivationContext`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtRaiseException`.
+Searches for activation context section string within the NT runtime library; delegates to `ntdll!RtlpFindNextActivationContextSection`, `ntdll!DbgPrintEx`, `ntdll!RtlpFindUnicodeStringInSection`, `ntdll!RtlAddRefActivationContext`; reaches syscall(s) `NtContinue`, `NtQueryDebugFilterState`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF8`.
 - **Direct Callees:** `ntdll!RtlpFindNextActivationContextSection`, `ntdll!DbgPrintEx`, `ntdll!RtlpFindUnicodeStringInSection`, `ntdll!RtlAddRefActivationContext`, `ntdll!RtlpFindActivationContextSection_FillOutReturnedData`
@@ -12458,7 +12458,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1019` | **RVA:** `0x3800`
 
-Wrapper in `ntdll.dll` around `ntdll!NLS_DOWNCASE` (internal/undocumented `ntdll.dll` routine implementing `NLS DOWNCASE` (NtExportsMisc subsystem); invoked by `ntdll!RtlDowncaseUnicodeChar`, `ntdll!RtlFindCharInUnicodeString`).
+Searches for char in unicode string within the NT runtime library; delegates to `ntdll!NLS_DOWNCASE`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF8`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NLS_DOWNCASE`
@@ -12530,7 +12530,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1022` | **RVA:** `0x1420F0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlSetBitsEx` (updates or configures bits ex (NtRtlMisc subsystem)).
+Searches for clear bits and set ex within the NT runtime library; delegates to `ntdll!RtlSetBitsEx` (updates or configures bits ex within the NT runtime library; invoked by `ntdll!RtlFindClearBitsAndSetEx`).
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `i & 0x3F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetBitsEx`
@@ -12553,7 +12553,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1023` | **RVA:** `0x142470`
 
-Searches for clear bits ex (NtRtlMisc subsystem).
+Searches for clear bits ex within the NT runtime library. In `ntdll.dll`, it accepts 3 parameter(s) (`InputBuffer`, `InputBufferLength`, `Length`); returns `ULONG`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `i & 0x3F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `ULONG RtlFindClearBitsEx(PVOID InputBuffer, ULONG_PTR InputBufferLength, ULONG_PTR Length)`
@@ -12599,7 +12599,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1025` | **RVA:** `0x146DC0`
 
-Searches for closest encodable length (NtRtlMisc subsystem).
+Searches for closest encodable length within the NT runtime library.
 
 - **Internal Behavior / Modes:** Executes 9 conditional branch(es) and 0 loop(s) across ~46 decompiled lines.
 - **Signature:** `NTSTATUS RtlFindClosestEncodableLength(ULONGLONG SourceLength, PULONG64 TargetLength)`
@@ -12620,7 +12620,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1026` | **RVA:** `0xEA410`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlImageDirectoryEntryToData` (internal/undocumented `ntdll.dll` routine implementing `Rtl Image Directory Entry To Data` (NtRtlProcess subsystem); delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAddressInSectionTable`; invoked by `acppage!AhgGetPeHeaderInfo`, `apphelp!SepIatPatch`, `apphelp!SepRouterHookEat`).
+Searches for exported routine by name within the NT runtime library; delegates to `ntdll!RtlImageDirectoryEntryToData`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlImageDirectoryEntryToData`
@@ -12710,7 +12710,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1030` | **RVA:** `0x46F00`
 
-Searches for message (NtRtlMisc subsystem); delegates to `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpAccessResourceData`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Searches for message within the NT runtime library; delegates to `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpAccessResourceData`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpAccessResourceData`
@@ -12827,7 +12827,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1035` | **RVA:** `0x142B80`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlClearBitsEx` (clears bits ex (NtRtlMisc subsystem)).
+Searches for set bits and clear ex within the NT runtime library; delegates to `ntdll!RtlClearBitsEx` (clears bits ex within the NT runtime library; invoked by `ntdll!RtlFindSetBitsAndClearEx`).
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `i & 0x3F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlClearBitsEx`
@@ -12850,7 +12850,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1036` | **RVA:** `0xF0B50`
 
-Searches for set bits ex (NtRtlMisc subsystem).
+Searches for set bits ex within the NT runtime library. In `ntdll.dll`, it accepts 3 parameter(s) (`InputBuffer`, `InputBufferLength`, `Length`); returns `ULONG`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `i & 0x3F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `ULONG RtlFindSetBitsEx(const ULONG64* InputBuffer, ULONG_PTR InputBufferLength, ULONG_PTR Length)`
@@ -12872,7 +12872,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1037` | **RVA:** `0xA40C0`
 
-Searches for unicode substring (NtRtlStrings subsystem); delegates to `ntdll!NLS_UPCASE`, `ntdll!memcmp`.
+Searches for unicode substring within the NT runtime library; delegates to `ntdll!NLS_UPCASE`, `ntdll!memcmp`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NLS_UPCASE`, `ntdll!memcmp`
@@ -12917,7 +12917,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1039` | **RVA:** `0xD9F40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl First Free Ace` (NtRtlSecurity subsystem); invoked by `advapi32!SddlAddAccessFilterAce`, `advapi32!SddlAddMandatoryAce`, `advapi32!SddlAddProcessTrustLabelAce`.
+Executes NT runtime library `first free ace` operation in `ntdll.dll`; invoked by `advapi32!SddlAddAccessFilterAce`, `advapi32!SddlAddMandatoryAce`, `advapi32!SddlAddProcessTrustLabelAce`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~22 decompiled lines.
 - **Callers (16 across corpus):** `advapi32!SddlAddAccessFilterAce`, `advapi32!SddlAddMandatoryAce`, `advapi32!SddlAddProcessTrustLabelAce`, `advapi32!SddlAddScopedPolicyIDAce`, `kernelbase!FindFirstFreeAce`, `ntdll!RtlAddAccessFilterAce`
@@ -12939,7 +12939,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1040` | **RVA:** `0x6F7F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Fls Alloc` (NtRtlProcess subsystem); delegates to `ntdll!RtlpFlsAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; invoked by `kernelbase!FlsAlloc`.
+Executes NT runtime library `fls alloc` operation in `ntdll.dll`; delegates to `ntdll!RtlpFlsAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpFlsAlloc`
@@ -12963,7 +12963,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1041` | **RVA:** `0x6F700`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Fls Alloc Ex` (NtRtlProcess subsystem); delegates to `ntdll!RtlpFlsAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Executes NT runtime library `fls alloc ex` operation in `ntdll.dll`; delegates to `ntdll!RtlpFlsAlloc`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFlsAlloc`
@@ -12987,7 +12987,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1042` | **RVA:** `0x102720`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Fls Free` (NtRtlProcess subsystem); delegates to `ntdll!RtlpFlsFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; invoked by `kernelbase!FlsFree`.
+Executes NT runtime library `fls free` operation in `ntdll.dll`; delegates to `ntdll!RtlpFlsFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpFlsFree`
@@ -13010,7 +13010,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1043` | **RVA:** `0xD7930`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Fls Get Value` (NtRtlProcess subsystem); invoked by `kernel32!FlsGetValue`, `kernelbase!FlsGetValue`.
+Executes NT runtime library `fls get value` operation in `ntdll.dll`; invoked by `kernel32!FlsGetValue`, `kernelbase!FlsGetValue`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `kernel32!FlsGetValue`, `kernelbase!FlsGetValue`
@@ -13032,7 +13032,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1044` | **RVA:** `0xD5B30`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Fls Get Value2` (NtRtlProcess subsystem).
+Executes NT runtime library `fls get value2` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `NTSTATUS RtlFlsGetValue2(ULONG TlsIndex)`
@@ -13052,7 +13052,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1045` | **RVA:** `0x6FA50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Fls Set Value` (NtRtlProcess subsystem); delegates to `ntdll!RtlpFlsHeapAlloc`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `kernelbase!FlsSetValue`.
+Executes NT runtime library `fls set value` operation in `ntdll.dll`; delegates to `ntdll!RtlpFlsHeapAlloc`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -13077,7 +13077,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1046` | **RVA:** `0x109640`
 
-Flushes heaps (NtRtlMemory subsystem); delegates to `ntdll!RtlpEnumProcessHeaps`.
+Flushes heaps within the NT runtime library; delegates to `ntdll!RtlpEnumProcessHeaps`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpEnumProcessHeaps`
@@ -13144,7 +13144,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1049` | **RVA:** `0x107EA0`
 
-Flushes secure memory cache (NtRtlMemory subsystem); delegates to `ntdll!NtQueryVirtualMemory`, `ntdll!RtlpCallSecureMemoryCallbacks`; reaches syscall(s) `NtQueryVirtualMemory`.
+Flushes secure memory cache within the NT runtime library; delegates to `ntdll!NtQueryVirtualMemory`, `ntdll!RtlpCallSecureMemoryCallbacks`; reaches syscall(s) `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryVirtualMemory`, `ntdll!RtlpCallSecureMemoryCallbacks`
@@ -13168,7 +13168,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1050` | **RVA:** `0x2B270`
 
-Formats current user key path (NtRtlStrings subsystem); delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlValidSid`, `ntdll!RtlpAllocateAtom`, `ntdll!wcslen`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Formats current user key path within the NT runtime library; delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlValidSid`, `ntdll!RtlpAllocateAtom`, `ntdll!wcslen`; reaches syscall(s) `NtQueryInformationToken`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationToken`, `ntdll!RtlValidSid`, `ntdll!RtlpAllocateAtom`, `ntdll!wcslen`, `ntdll!memmove`, `ntdll!RtlConvertSidToUnicodeString`, `ntdll!RtlFreeAnsiString`
@@ -13191,7 +13191,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1051` | **RVA:** `0x14A770`
 
-Formats message (NtRtlStrings subsystem); delegates to `ntdll!RtlFormatMessageEx`.
+Formats message within the NT runtime library; delegates to `ntdll!RtlFormatMessageEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~26 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlFormatMessageEx`
@@ -13220,7 +13220,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1052` | **RVA:** `0xD1990`
 
-Formats message ex (NtRtlStrings subsystem); delegates to `ntdll!RtlStringCchPrintfExW`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Formats message ex within the NT runtime library; delegates to `ntdll!RtlStringCchPrintfExW`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v19)` across 3 case(s) (incl. `10`, `13`, `37`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlStringCchPrintfExW`, `ntdll!memmove`
@@ -13252,7 +13252,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1053` | **RVA:** `0xC9FF0`
 
-Releases activation context stack (NtRtlProcess subsystem); delegates to `ntdll!RtlFreeHeap`, `ntdll!RtlReleaseActivationContext`, `ntdll!RtlpFreeActivationContextStackFrame`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Releases activation context stack within the NT runtime library; delegates to `ntdll!RtlFreeHeap`, `ntdll!RtlReleaseActivationContext`, `ntdll!RtlpFreeActivationContextStackFrame`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ntdll!RtlReleaseActivationContext`, `ntdll!RtlpFreeActivationContextStackFrame`
@@ -13297,7 +13297,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1055` | **RVA:** `0xED1E0`
 
-Releases handle (NtRtlMisc subsystem).
+Releases handle within the NT runtime library; invoked by `advapi32!CodeAuthzCloseLevelHandle`, `kernelbase!GlobalAlloc`, `kernelbase!GlobalFree`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`
@@ -13346,7 +13346,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1057` | **RVA:** `0x1751A0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpInterlockedPushEntrySList` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Interlocked Push Entry SList` (NtRtlMemory subsystem); invoked by `ntdll!EtwpFreeRegistration`, `ntdll!RtlDeleteResource`, `ntdll!RtlFreeHeap`).
+Releases memory block lookaside within the NT runtime library; delegates to `ntdll!RtlpInterlockedPushEntrySList`.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_SUCCESS`.
 - **Direct Callees:** `ntdll!RtlpInterlockedPushEntrySList`
@@ -13411,7 +13411,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1060` | **RVA:** `0xE76A0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlfreesid)
 
-The RtlFreeSid routine is reserved for system use.
+The RtlFreeSid routine is reserved for system use. In `ntdll.dll`, it accepts 1 parameter(s) (`Sid`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`; returns `NTSTATUS`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -13434,7 +13434,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1061` | **RVA:** `0xC9FB0`
 
-Releases thread activation context stack (NtRtlProcess subsystem); delegates to `ntdll!RtlFreeActivationContextStack`, `ntdll!RtlpInitializeThreadActivationContextStack`.
+Releases thread activation context stack within the NT runtime library; delegates to `ntdll!RtlFreeActivationContextStack`, `ntdll!RtlpInitializeThreadActivationContextStack`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlFreeActivationContextStack`, `ntdll!RtlpInitializeThreadActivationContextStack`
@@ -13496,7 +13496,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1064` | **RVA:** `0x104060`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationProcess` (updates or configures information process (NtProcess subsystem); delegates to `ntoskrnl!ObpReferenceObjectByHandleWithTag`, `ntoskrnl!PsChargeProcessNonPagedPoolQuota`, `ntoskrnl!ExAllocatePool2`, `ntoskrnl!KeInitializeGate`).
+Releases user fiber shadow stack within the NT runtime library; delegates to `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtSetInformationProcess`
@@ -13519,7 +13519,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1065` | **RVA:** `0x100A30`
 
-Wrapper in `ntdll.dll` around `ntdll!NtFreeVirtualMemory` (the NtFreeVirtualMemory routine releases, decommits, or both releases and decommits, a region of pages within the virtual address space of a specified process).
+Releases user stack within the NT runtime library; delegates to `ntdll!NtFreeVirtualMemory`; reaches syscall(s) `NtFreeVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!NtFreeVirtualMemory`
@@ -13612,7 +13612,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1069` | **RVA:** `0xF5590`
 
-Retrieves aces buffer size (NtRtlSecurity subsystem).
+Retrieves aces buffer size within the NT runtime library; invoked by `lsasrv!LsapAddAllowedAcesToDacl`, `samsrv!SampDisableCreateUserPermissionForPowerUsers`, `samsrv!SampRemoveAnonymousAccess`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `lsasrv!LsapAddAllowedAcesToDacl`, `samsrv!SampDisableCreateUserPermissionForPowerUsers`, `samsrv!SampRemoveAnonymousAccess`
@@ -13634,7 +13634,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1070` | **RVA:** `0x8E540`
 
-Retrieves active activation context (NtRtlProcess subsystem); delegates to `ntdll!RtlAddRefActivationContext`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves active activation context within the NT runtime library; delegates to `ntdll!RtlAddRefActivationContext`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlAddRefActivationContext`, `ntdll!RtlRaiseException`
@@ -13657,7 +13657,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1071` | **RVA:** `0xF44F0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetCurrentServiceSessionId` (retrieves current service session id (NtRtlMisc subsystem)).
+Retrieves active console id within the NT runtime library; delegates to `ntdll!RtlGetCurrentServiceSessionId`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`
@@ -13675,7 +13675,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1072` | **RVA:** `0xA8A90`
 
-Retrieves app container named object path (NtRtlStrings subsystem); delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlpGetTokenNamedObjectPath`, `ntdll!RtlEqualSid`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Retrieves app container named object path within the NT runtime library; delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlpGetTokenNamedObjectPath`, `ntdll!RtlEqualSid`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationToken`, `ntdll!RtlpGetTokenNamedObjectPath`, `ntdll!RtlEqualSid`
@@ -13701,7 +13701,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1073` | **RVA:** `0xA8D40`
 
-Retrieves app container parent (NtRtlSecurity subsystem); delegates to `ntdll!RtlCompareMemory`, `ntdll!RtlAllocateHeap`.
+Retrieves app container parent within the NT runtime library; delegates to `ntdll!RtlCompareMemory`, `ntdll!RtlAllocateHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlCompareMemory`, `ntdll!RtlAllocateHeap`
@@ -13724,7 +13724,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1074` | **RVA:** `0xA8A10`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
+Retrieves app container sid type within the NT runtime library; delegates to `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Direct Callees:** `ntdll!RtlCompareMemory`
@@ -13747,7 +13747,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1075` | **RVA:** `0x10C380`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlCaptureStackBackTrace` (the RtlCaptureStackBackTrace routine captures a stack trace by walking the stack and recording the information for each frame).
+Retrieves callers address within the NT runtime library; delegates to `ntdll!RtlCaptureStackBackTrace` (the RtlCaptureStackBackTrace routine captures a stack trace by walking the stack and recording the information for each frame); reaches syscall(s) `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCaptureStackBackTrace`
@@ -13793,7 +13793,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1077` | **RVA:** `0x14B0F0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetCurrentServiceSessionId` (retrieves current service session id (NtRtlMisc subsystem)).
+Retrieves console session foreground process id within the NT runtime library; delegates to `ntdll!RtlGetCurrentServiceSessionId`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`
@@ -13810,7 +13810,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1078` | **RVA:** `0xED070`
 
-Retrieves control security descriptor (NtRtlSecurity subsystem).
+Retrieves control security descriptor within the NT runtime library; invoked by `advapi32!LocalConvertSDToStringSD_Rev1`, `cabapi!Windows::Auto<_SECURITY_DESCRIPTOR>::Assign`, `dpx!Windows::Auto<_SECURITY_DESCRIPTOR>::Assign`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Callers (53 across corpus):** `advapi32!LocalConvertSDToStringSD_Rev1`, `cabapi!Windows::Auto<_SECURITY_DESCRIPTOR>::Assign`, `dpx!Windows::Auto<_SECURITY_DESCRIPTOR>::Assign`, `fstx!ConvertSdToAbsoluteForm`, `fwpuclnt!BfeSecurityDescriptorEncode`, `fwpuclnt!FwpmFilterAdd0`
@@ -13833,7 +13833,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1079` | **RVA:** `0x10D040`
 
-Retrieves critical section recursion count (NtRtlMemory subsystem).
+Retrieves critical section recursion count within the NT runtime library; invoked by `servicinguapi!IULogger::Log`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (1 across corpus):** `servicinguapi!IULogger::Log`
@@ -13854,7 +13854,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1080` | **RVA:** `0x109A0`
 
-Retrieves current directory u (NtRtlProcess subsystem); delegates to `ntdll!RtlpReferenceCurrentDirectory`, `ntdll!memmove`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Retrieves current directory u within the NT runtime library; delegates to `ntdll!RtlpReferenceCurrentDirectory`, `ntdll!memmove`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`, `Interlocked Atomic`
@@ -13879,7 +13879,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1081` | **RVA:** `0xF91A0`
 
-Retrieves current peb (NtRtlProcess subsystem).
+Retrieves current peb within the NT runtime library; invoked by `windows.applicationmodel!winrt::Windows::ApplicationModel::factory_implementa`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (2 across corpus):** `windows.applicationmodel!winrt::Windows::ApplicationModel::factory_implementa`
@@ -13896,7 +13896,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1082` | **RVA:** `0x16A9B0`
 
-Retrieves current processor number (NtRtlProcess subsystem); delegates to `ntdll!NtGetCurrentProcessorNumber`, `ntdll!RtlpGetCurrentProcessorNumberRemappingRequired`; reaches syscall(s) `NtGetCurrentProcessorNumber`.
+Retrieves current processor number within the NT runtime library; delegates to `ntdll!NtGetCurrentProcessorNumber`, `ntdll!RtlpGetCurrentProcessorNumberRemappingRequired`; reaches syscall(s) `NtGetCurrentProcessorNumber`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dispatches `switch (RtlpGetCurrentProcessorNumberHow)` across 3 case(s) (incl. `1`, `2`, `3`).
 - **Direct Callees:** `ntdll!NtGetCurrentProcessorNumber`, `ntdll!RtlpGetCurrentProcessorNumberRemappingRequired`
@@ -13915,7 +13915,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1083` | **RVA:** `0x16AA20`
 
-Wrapper in `ntdll.dll` around `ntdll!NtGetCurrentProcessorNumberEx` (wrapper in `ntdll.dll` around `ntoskrnl!ProbeForWrite` (the ProbeForWrite function is not recommended for use in current software, and is included for historical compatibility only)).
+Retrieves current processor number ex within the NT runtime library; delegates to `ntdll!NtGetCurrentProcessorNumberEx`; reaches syscall(s) `NtGetCurrentProcessorNumberEx`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (RtlpGetCurrentProcessorNumberHow)` across 3 case(s) (incl. `1`, `2`, `3`).
 - **Direct Callees:** `ntdll!NtGetCurrentProcessorNumberEx`
@@ -13938,7 +13938,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1084` | **RVA:** `0x3A8B0`
 
-Retrieves current service session id (NtRtlMisc subsystem).
+Retrieves current service session id within the NT runtime library; invoked by `audioendpointbuilder!GetTsAudioProtocol`, `audiosrv!GetTsAudioProtocol`, `audiosrvpolicymanager!GetTsAudioProtocol`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (245 across corpus):** `audioendpointbuilder!GetTsAudioProtocol`, `audiosrv!GetTsAudioProtocol`, `audiosrvpolicymanager!GetTsAudioProtocol`, `basesrv!ServerDllInitialization`, `bfe!BfeFilterConvertM2S`, `csrsrv!CsrServerInitialization`
@@ -13955,7 +13955,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1085` | **RVA:** `0x104040`
 
-Retrieves current thread primary group (NtRtlSecurity subsystem).
+Retrieves current thread primary group within the NT runtime library; invoked by `kernel32!GetNumaNodeProcessorMask`, `kernel32!GetNumaProcessorNode`, `kernelbase!GetLogicalProcessorInformation`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (3 across corpus):** `kernel32!GetNumaNodeProcessorMask`, `kernel32!GetNumaProcessorNode`, `kernelbase!GetLogicalProcessorInformation`
@@ -13972,7 +13972,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1086` | **RVA:** `0xE3770`
 
-Retrieves current transaction (NtRtlMisc subsystem).
+Retrieves current transaction within the NT runtime library; invoked by `advapi32!DecryptFileW`, `advapi32!EncryptFileW`, `faultrep!StartCrashVertical`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (68 across corpus):** `advapi32!DecryptFileW`, `advapi32!EncryptFileW`, `faultrep!StartCrashVertical`, `faultrep!WerpLaunchAeDebug`, `fstx!FsTxFindFirstFileNT`, `fstx!FsTxFindFirstHardLinkByHandle`
@@ -13989,7 +13989,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1087` | **RVA:** `0x149B90`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `get current ums thread` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `NTSTATUS RtlGetCurrentUmsThread(ULONG_PTR CurrentUmsThread)`
@@ -14033,7 +14033,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1089` | **RVA:** `0xF9190`
 
-Retrieves device family info enum (NtRtlMisc subsystem); delegates to `ntdll!RtlpGetDeviceFamilyInfoEnum`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryLicenseValue`.
+Retrieves device family info enum within the NT runtime library; delegates to `ntdll!RtlpGetDeviceFamilyInfoEnum`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryLicenseValue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpGetDeviceFamilyInfoEnum`
@@ -14127,7 +14127,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1093` | **RVA:** `0x100AC0`
 
-Retrieves exe path (NtRtlStrings subsystem); delegates to `ntdll!RtlpNeedCurrentDirectoryForExePath`, `ntdll!RtlpGetCachedPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Retrieves exe path within the NT runtime library; delegates to `ntdll!RtlpNeedCurrentDirectoryForExePath`, `ntdll!RtlpGetCachedPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpNeedCurrentDirectoryForExePath`, `ntdll!RtlpGetCachedPath`
@@ -14151,7 +14151,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1094` | **RVA:** `0xC5E20`
 
-Retrieves extended context length (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlGetExtendedContextLength3`.
+Retrieves extended context length within the NT runtime library; delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlGetExtendedContextLength3`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlGetExtendedContextLength3`
@@ -14174,7 +14174,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1095` | **RVA:** `0x1090F0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetExtendedContextLength3` (retrieves extended context length3 (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`, `ntdll!RtlpGetEntireXStateAreaLength2`).
+Retrieves extended context length2 within the NT runtime library; delegates to `ntdll!RtlGetExtendedContextLength3`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlGetExtendedContextLength3`
@@ -14198,7 +14198,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1096` | **RVA:** `0xDAA20`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpLocateXStateChunk` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Locate XState Chunk` (NtRtlMisc subsystem); invoked by `ntdll!RtlGetExtendedFeaturesMask`, `ntdll!RtlSetExtendedFeaturesMask`, `ntdll!RtlUnwindEx`).
+Retrieves extended features mask within the NT runtime library; delegates to `ntdll!RtlpLocateXStateChunk`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpLocateXStateChunk`
@@ -14220,7 +14220,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1097` | **RVA:** `0x14B240`
 
-Retrieves feature toggle configuration (NtRtlProcess subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!__ft_marker_array_lower_bound`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlpFtQueryConfiguration`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
+Retrieves feature toggle configuration within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!__ft_marker_array_lower_bound`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlpFtQueryConfiguration`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`; synchronizes via `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Configuration & 0x100`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -14245,7 +14245,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1098` | **RVA:** `0x14B3E0`
 
-Retrieves feature toggles change token (NtRtlSecurity subsystem).
+Retrieves feature toggles change token within the NT runtime library.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `VOID RtlGetFeatureTogglesChangeToken()`
@@ -14261,7 +14261,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1099` | **RVA:** `0xB2380`
 
-Retrieves file mui path (NtRtlStrings subsystem); delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetFullPathName_U`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateFile`.
+Retrieves file mui path within the NT runtime library; delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetFullPathName_U`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateFile`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x400`, `Flags & 0xC`, `Flags & 0x30`, `Flags & 0x50`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetFullPathName_U`, `ntdll!RtlFreeHeap`, `ntdll!RtlGetThreadPreferredUILanguages`, `ntdll!LdrpCalcAllocSize`, `ntdll!wcslen`, `ntdll!RtlpGetMUIRedirectedFilePath`, `ntdll!RtlpFileIsWin32WithRCManifest`, `ntdll!_wcsicmp`
@@ -14290,7 +14290,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1100` | **RVA:** `0x107DD0`
 
-Retrieves frame (NtRtlMisc subsystem).
+Retrieves frame within the NT runtime library; invoked by `sxs!CFnTracerRelease<...>::~CFnTracerRelease<...>`, `sxs!CFrame::BaseEnter`, `sxs!CSSGenCtx::Create`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (9 across corpus):** `sxs!CFnTracerRelease<...>::~CFnTracerRelease<...>`, `sxs!CFrame::BaseEnter`, `sxs!CSSGenCtx::Create`, `sxs!FusionpGetActiveFrameInfo`, `sxs!SxspCompatibilityInfoContributorCallback`, `sxs!SxspDllRedirectionContributorCallback`
@@ -14307,7 +14307,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1101` | **RVA:** `0xB2EE0`
 
-Retrieves full path name u (NtRtlStrings subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlGetFullPathName_Ustr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
+Retrieves full path name u within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!RtlGetFullPathName_Ustr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlGetFullPathName_Ustr`
@@ -14333,7 +14333,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1102` | **RVA:** `0xDFDC0`
 
-Retrieves full path name u ex (NtRtlStrings subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlGetFullPathName_Ustr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
+Retrieves full path name u ex within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!RtlGetFullPathName_Ustr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlGetFullPathName_Ustr`
@@ -14360,7 +14360,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1103` | **RVA:** `0x121E0`
 
-Retrieves full path name ustr ex (NtRtlStrings subsystem); delegates to `ntdll!RtlGetFullPathName_Ustr`, `ntdll!RtlpSysVolFree`, `ntdll!RtlpAllocateAtom`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Retrieves full path name ustr ex within the NT runtime library; delegates to `ntdll!RtlGetFullPathName_Ustr`, `ntdll!RtlpSysVolFree`, `ntdll!RtlpAllocateAtom`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlGetFullPathName_Ustr`, `ntdll!RtlpSysVolFree`, `ntdll!RtlpAllocateAtom`
@@ -14390,7 +14390,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1104` | **RVA:** `0x126760`
 
-Retrieves function table list head (NtRtlMisc subsystem).
+Retrieves function table list head within the NT runtime library. In `ntdll.dll`, it takes no parameters; returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `VOID RtlGetFunctionTableListHead()`
@@ -14429,7 +14429,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1106` | **RVA:** `0x3E7C0`
 
-Retrieves image file machines (NtRtlProcess subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`, `ntdll!NtOpenFile`, `ntdll!NtCreateSection`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMapViewOfSectionEx`.
+Retrieves image file machines within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`, `ntdll!NtOpenFile`, `ntdll!NtCreateSection`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMapViewOfSectionEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlpDosPathNameToRelativeNtPathName`, `ntdll!NtOpenFile`, `ntdll!NtCreateSection`, `ntdll!NtQuerySection`, `ntdll!NtMapViewOfSectionEx`, `ntdll!NtUnmapViewOfSectionEx`, `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAddressInSectionTable`, `ntdll!NtClose`
@@ -14453,7 +14453,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1107` | **RVA:** `0xA1730`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlUnicodeStringToInteger` (the RtlUnicodeStringToInteger routine converts a Unicode string representation of a number to the equivalent integer value).
+Retrieves integer atom within the NT runtime library; delegates to `ntdll!RtlUnicodeStringToInteger` (the RtlUnicodeStringToInteger routine converts a Unicode string representation of a number to the equivalent integer value).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlUnicodeStringToInteger`
@@ -14476,7 +14476,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1108` | **RVA:** `0xD7490`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryPerformanceCounter` (queries performance counter (NtTimePower subsystem); delegates to `ntoskrnl!KeQueryPerformanceCounter`, `ntoskrnl!ExRaiseDatatypeMisalignment`).
+Retrieves interrupt time precise within the NT runtime library; delegates to `ntdll!NtQueryPerformanceCounter`; reaches syscall(s) `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryPerformanceCounter`
@@ -14499,7 +14499,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1109` | **RVA:** `0xF7A00`
 
-Retrieves last nt status (NtRtlMisc subsystem).
+Retrieves last nt status within the NT runtime library; invoked by `aclayers!NS_WRPMitigation::MySfpIsFileProtectedW`, `advapi32!SaferpCompareKeyStamp`, `appinfo!sub_180015E40`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (170 across corpus):** `aclayers!NS_WRPMitigation::MySfpIsFileProtectedW`, `advapi32!SaferpCompareKeyStamp`, `appinfo!sub_180015E40`, `browcli!CCscNetApiStubLibrary::Load`, `clbcatq!StgIO::CopyFileInternal`, `credui!CredPackKerbBufferFromStrings`
@@ -14516,7 +14516,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1110` | **RVA:** `0xE9580`
 
-Retrieves last win32 error (NtRtlMisc subsystem).
+Retrieves last win32 error within the NT runtime library; invoked by `bisrv!Execution::BackgroundManager::FireTaskCallback`, `bisrv!Execution::BackgroundManager::OnApplicationStateChan`, `bisrv!ThreadPool::QueueWorkItem`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (81 across corpus):** `bisrv!Execution::BackgroundManager::FireTaskCallback`, `bisrv!Execution::BackgroundManager::OnApplicationStateChan`, `bisrv!ThreadPool::QueueWorkItem`, `bisrv!ThreadPool::QueueLambda<<lambda_a0be9a4f6282a9da04fe`, `bisrv!ThreadPool::QueueLambda<<lambda_c122d4256d498956987c`, `eventaggregation!BripQueryBindingContextProperties`
@@ -14533,7 +14533,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1111` | **RVA:** `0x1022D0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpGetLengthWithoutLastPathElement` (wrapper in `ntdll.dll` around `ntdll!RtlpDetermineDosPathNameType4` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Determine Dos Path Name Type4` (NtRtlStrings subsystem); delegates to `ntdll!RtlDetermineDosPathNameType_Ustr`, `ntdll!RtlEqualUnicodeString`, `ntdll!RtlPrefixUnicodeString`; invoked by `ntdll!RtlpGetLengthWithoutLastPathElement`)).
+Retrieves length without last full dos or nt path element within the NT runtime library; delegates to `ntdll!RtlpGetLengthWithoutLastPathElement` (retrieves length without last path element within the NT runtime library; delegates to `ntdll!RtlpDetermineDosPathNameType4`).
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpGetLengthWithoutLastPathElement`
@@ -14557,7 +14557,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1112` | **RVA:** `0x107BE0`
 
-Retrieves length without trailing path seperators (NtRtlStrings subsystem).
+Retrieves length without trailing path seperators within the NT runtime library.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `NTSTATUS RtlGetLengthWithoutTrailingPathSeperators(ULONG_PTR Enabled, PVOID ObjectPointer, PVOID OutputPointer)`
@@ -14579,7 +14579,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1113` | **RVA:** `0xF9C20`
 
-Retrieves locale file mapping address (NtRtlMisc subsystem); delegates to `ntdll!NtInitializeNlsFiles`, `ntdll!NtUnmapViewOfSection`; reaches syscall(s) `NtInitializeNlsFiles`, `NtUnmapViewOfSection`.
+Retrieves locale file mapping address within the NT runtime library; delegates to `ntdll!NtInitializeNlsFiles`, `ntdll!NtUnmapViewOfSection`; reaches syscall(s) `NtInitializeNlsFiles`, `NtUnmapViewOfSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -14605,7 +14605,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1114` | **RVA:** `0xFBDA0`
 
-Retrieves longest nt path length (NtRtlStrings subsystem).
+Retrieves longest nt path length within the NT runtime library; invoked by `kernel32!BaseDllCaptureIniFileParameters`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `kernel32!BaseDllCaptureIniFileParameters`
@@ -14622,7 +14622,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1115` | **RVA:** `0x8A060`
 
-Retrieves multi time precise (NtRtlMisc subsystem); delegates to `ntdll!RtlBeginReadTickLock`, `ntdll!RtlQueryPerformanceCounter`; reaches syscall(s) `NtQueryPerformanceCounter`.
+Retrieves multi time precise within the NT runtime library; delegates to `ntdll!RtlBeginReadTickLock`, `ntdll!RtlQueryPerformanceCounter`; reaches syscall(s) `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlBeginReadTickLock`, `ntdll!RtlQueryPerformanceCounter`
@@ -14647,7 +14647,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1116` | **RVA:** `0x166AE0`
 
-Wrapper in `ntdll.dll` around `ntoskrnl!NtQuerySystemInformation` ([ NtQuerySystemInformation may be altered or unavailable in future versions of Windows).
+Retrieves native system information within the NT runtime library; delegates to `ntoskrnl!NtQuerySystemInformation` ([ NtQuerySystemInformation may be altered or unavailable in future versions of Windows).
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `ntoskrnl!NtQuerySystemInformation`
@@ -14672,7 +14672,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1117` | **RVA:** `0xEEB10`
 
-Retrieves next entry hash table (NtRtlMemory subsystem).
+Retrieves next entry hash table within the NT runtime library; invoked by `bfe!BfeBootTimePolicyPersistAll`, `bfe!BfeConnectionContextFindById`, `bfe!BfeConnectionContextFindByInfoSignature`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 1 loop(s) across ~33 decompiled lines.
 - **Callers (122 across corpus):** `bfe!BfeBootTimePolicyPersistAll`, `bfe!BfeConnectionContextFindById`, `bfe!BfeConnectionContextFindByInfoSignature`, `bfe!BfeFeIsZombieFilter`, `bfe!BfeFilterAddRefIkeExemptions`, `bfe!BfeFilterProcessEnumMatch`
@@ -14694,7 +14694,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1118` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `get next ums list item` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlGetNextUmsListItem()`
@@ -14734,7 +14734,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1120` | **RVA:** `0xE5E90`
 
-Retrieves nt global flags (NtRtlMisc subsystem).
+Retrieves nt global flags within the NT runtime library. In `ntdll.dll`, it takes no parameters; returns `ULONG`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Signature:** `ULONG RtlGetNtGlobalFlags()`
@@ -14750,7 +14750,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1121` | **RVA:** `0x6340`
 
-Retrieves nt product type (NtRtlMisc subsystem); delegates to `ntdll!RtlpGetNtProductTypeFromRegistry`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
+Retrieves nt product type within the NT runtime library; delegates to `ntdll!RtlpGetNtProductTypeFromRegistry`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpGetNtProductTypeFromRegistry`
@@ -14773,7 +14773,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1122` | **RVA:** `0xA7700`
 
-Retrieves nt system root (NtRtlMisc subsystem).
+Retrieves nt system root within the NT runtime library; invoked by `acgenral!ShimLib::IsSystemFile`, `apphelp!Insp_SendNewFileEvent`, `appidapi!AipRunOnceCallback`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (66 across corpus):** `acgenral!ShimLib::IsSystemFile`, `apphelp!Insp_SendNewFileEvent`, `appidapi!AipRunOnceCallback`, `edpauditapi!sub_180006C24`, `faultrep!WerpLaunchAeDebug`, `kernel32!WerpLaunchAeDebug`
@@ -14790,7 +14790,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1123` | **RVA:** `0x107A30`
 
-Retrieves nt version numbers (NtRtlMisc subsystem).
+Retrieves nt version numbers within the NT runtime library. In `ntdll.dll`, it accepts 3 parameter(s) (`MajorVersion`, `MinorVersion`, `BuildNumber`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `VOID RtlGetNtVersionNumbers(PULONG MajorVersion, PULONG MinorVersion, PULONG BuildNumber)`
@@ -14835,7 +14835,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1125` | **RVA:** `0xA1800`
 
-Retrieves parent locale name (NtRtlMisc subsystem); delegates to `ntdll!RtlpNlsGetNameIndex`, `ntdll!memmove`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpIsCustomLocale`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Retrieves parent locale name within the NT runtime library; delegates to `ntdll!RtlpNlsGetNameIndex`, `ntdll!memmove`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpIsCustomLocale`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF9`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpNlsGetNameIndex`, `ntdll!memmove`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpGetCustomCultureData`, `ntdll!RtlCreateUnicodeString`
@@ -14890,7 +14890,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1127` | **RVA:** `0x10ADD0`
 
-Retrieves process heaps (NtRtlMemory subsystem); delegates to `ntdll!RtlpEnumProcessHeaps`.
+Retrieves process heaps within the NT runtime library; delegates to `ntdll!RtlpEnumProcessHeaps`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpEnumProcessHeaps`
@@ -14913,7 +14913,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1128` | **RVA:** `0x104330`
 
-Retrieves process preferred ui languages (NtRtlProcess subsystem); delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!LdrpConvertLangFallbackListToMultiSz`, `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenKey`.
+Retrieves process preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!LdrpConvertLangFallbackListToMultiSz`, `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenKey`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFF3`, `Flags & 0xC`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -14940,7 +14940,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1129` | **RVA:** `0xE79A0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryLicenseValue` (queries license value (NtBootFirmware subsystem); delegates to `ntoskrnl!ExAllocatePool2`, `ntoskrnl!memmove`, `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`).
+Retrieves product info within the NT runtime library; delegates to `ntdll!NtQueryLicenseValue`; reaches syscall(s) `NtQueryLicenseValue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryLicenseValue`
@@ -14967,7 +14967,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1130` | **RVA:** `0x1247D0`
 
-Retrieves return address hijack target (NtRtlMisc subsystem).
+Retrieves return address hijack target within the NT runtime library.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `ULONG_PTR RtlGetReturnAddressHijackTarget()`
@@ -15007,7 +15007,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1132` | **RVA:** `0xB5AE0`
 
-Retrieves search path (NtRtlStrings subsystem); delegates to `ntdll!RtlpGetCachedPath`.
+Retrieves search path within the NT runtime library; delegates to `ntdll!RtlpGetCachedPath`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpGetCachedPath`
@@ -15029,7 +15029,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1133` | **RVA:** `0x103BA0`
 
-Retrieves security descriptor rm control (NtRtlSecurity subsystem).
+Retrieves security descriptor rm control within the NT runtime library; invoked by `kernelbase!GetSecurityDescriptorRMControl`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Callers (1 across corpus):** `kernelbase!GetSecurityDescriptorRMControl`
@@ -15051,7 +15051,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1134` | **RVA:** `0x13E3B0`
 
-Retrieves session properties (NtRtlMisc subsystem); delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtQueryInformationJobObject`; reaches syscall(s) `NtQueryInformationJobObject`.
+Retrieves session properties within the NT runtime library; delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtQueryInformationJobObject`; reaches syscall(s) `NtQueryInformationJobObject`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtQueryInformationJobObject`
@@ -15075,7 +15075,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1135` | **RVA:** `0x143B30`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpGetSetBootStatusData` (retrieves set boot status data (NtRtlMisc subsystem); delegates to `ntdll!NtReadFile`, `ntdll!RtlBootStatusItemInfo`, `ntdll!NtWriteFile`, `ntdll!RtlpRecordBootStatusData`; reaches syscall(s) `NtReadFile`, `NtWriteFile`, `NtPowerInformation`; invoked by `ntdll!RtlGetSetBootStatusData`).
+Retrieves set boot status data within the NT runtime library; delegates to `ntdll!RtlpGetSetBootStatusData`; reaches syscall(s) `NtPowerInformation`, `NtReadFile`, `NtWriteFile`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlpGetSetBootStatusData`
@@ -15103,7 +15103,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1136` | **RVA:** `0x63C0`
 
-Retrieves suite mask (NtRtlMisc subsystem).
+Retrieves suite mask within the NT runtime library; invoked by `csrsrv!CsrSbCreateProcess`, `edgeangle!sub_180003040`, `edgecontent!GetBrowserProcess`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (46 across corpus):** `csrsrv!CsrSbCreateProcess`, `edgeangle!sub_180003040`, `edgecontent!GetBrowserProcess`, `edgehtml!IsOs_PhoneNT`, `edgeiso!IsOs_PhoneNT`, `idctrls!CWindowsRoamVersion::GetPlatformAndMajorVersion`
@@ -15120,7 +15120,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1137` | **RVA:** `0x10CA90`
 
-Wrapper in `ntdll.dll` around `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information).
+Retrieves system boot status within the NT runtime library; delegates to `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information); reaches syscall(s) `NtPowerInformation`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!NtPowerInformation`
@@ -15146,7 +15146,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1138` | **RVA:** `0x125E90`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpSystemBootStatusRequest` (wrapper in `ntdll.dll` around `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information)).
+Retrieves system boot status ex within the NT runtime library; delegates to `ntdll!RtlpSystemBootStatusRequest`; reaches syscall(s) `NtPowerInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpSystemBootStatusRequest`
@@ -15170,7 +15170,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1139` | **RVA:** `0xD7630`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetCurrentServiceSessionId` (retrieves current service session id (NtRtlMisc subsystem)).
+Retrieves system global data within the NT runtime library; delegates to `ntdll!RtlGetCurrentServiceSessionId`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (a1)` across 17 case(s) (incl. `1`, `2`, `3`, `4`, `5`, `6`).
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`
@@ -15194,7 +15194,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1140` | **RVA:** `0x999D0`
 
-Retrieves system preferred ui languages (NtRtlMisc subsystem); delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpSetProcUserMachineLangList`, `ntdll!RtlpMuiRegCreateLanguageList`, `ntdll!LdrpMergeLangFallbackLists`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Retrieves system preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpSetProcUserMachineLangList`, `ntdll!RtlpMuiRegCreateLanguageList`, `ntdll!LdrpMergeLangFallbackLists`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0x80`, `Flags & 0xFFFF6373`, `Flags & 0x9880`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpSetProcUserMachineLangList`, `ntdll!RtlpMuiRegCreateLanguageList`, `ntdll!LdrpMergeLangFallbackLists`, `ntdll!LdrpConvertLangFallbackListToMultiSz`, `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpMuiRegGetInstalledLanguageIndexByName`, `ntdll!wcslen`, `ntdll!RtlIsValidLocaleName`, `ntdll!LdrpCreateLangFallbackList`
@@ -15221,7 +15221,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1141` | **RVA:** `0xDE940`
 
-Retrieves system time and bias (NtRtlMisc subsystem).
+Retrieves system time and bias within the NT runtime library; invoked by `kernelbase!FileTimeToLocalFileTime`, `kernelbase!GetLocalTime`, `kernelbase!LocalFileTimeToFileTime`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (4 across corpus):** `kernelbase!FileTimeToLocalFileTime`, `kernelbase!GetLocalTime`, `kernelbase!LocalFileTimeToFileTime`, `kernelbase!SetLocalTime`
@@ -15244,7 +15244,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1142` | **RVA:** `0x8E350`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryPerformanceCounter` (queries performance counter (NtTimePower subsystem); delegates to `ntoskrnl!KeQueryPerformanceCounter`, `ntoskrnl!ExRaiseDatatypeMisalignment`).
+Retrieves system time precise within the NT runtime library; delegates to `ntdll!NtQueryPerformanceCounter`; reaches syscall(s) `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryPerformanceCounter`
@@ -15263,7 +15263,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1143` | **RVA:** `0x82140`
 
-Retrieves thread error mode (NtRtlProcess subsystem).
+Retrieves thread error mode within the NT runtime library; invoked by `discan!DiskCreateHandle`, `discan!CDiskScanner::DrtDiskScanWork`, `discan!IsQualifiedVolume`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (17 across corpus):** `discan!DiskCreateHandle`, `discan!CDiskScanner::DrtDiskScanWork`, `discan!IsQualifiedVolume`, `discan!OpenVolumeHandles`, `discan!CScrubCheckpoint::_PrepareCheckpointDirectories`, `discan!CScrubCheckpoint::_ReadCheckpoint`
@@ -15280,7 +15280,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1144` | **RVA:** `0x109DE0`
 
-Retrieves thread lang id by index (NtRtlProcess subsystem); delegates to `ntdll!GetLCIDFromLangListNodeWithLICCheck`.
+Retrieves thread lang id by index within the NT runtime library; delegates to `ntdll!GetLCIDFromLangListNodeWithLICCheck`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!GetLCIDFromLangListNodeWithLICCheck`
@@ -15305,7 +15305,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1145` | **RVA:** `0x9DA60`
 
-Retrieves thread preferred ui languages (NtRtlProcess subsystem); delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Retrieves thread preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0x30`, `Flags & 0xFFFEFC83`, `Flags & 0xC`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -15332,7 +15332,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1146` | **RVA:** `0xDEB30`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows).
+Retrieves thread work on behalf ticket within the NT runtime library; delegates to `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtQueryInformationThread`
@@ -15356,7 +15356,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1147` | **RVA:** `0x103B50`
 
-Retrieves token named object path (NtRtlStrings subsystem); delegates to `ntdll!RtlpGetTokenNamedObjectPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Retrieves token named object path within the NT runtime library; delegates to `ntdll!RtlpGetTokenNamedObjectPath`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpGetTokenNamedObjectPath`
@@ -15381,7 +15381,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1148` | **RVA:** `0xD000`
 
-Retrieves ui language info (NtRtlMisc subsystem); delegates to `ntdll!RtlFreeHeap`, `ntdll!RtlpMuiFreeLangRegistryInfo`, `ntdll!RtlpMuiRegGetFallbackLanguagesAsMultiSZ`, `ntdll!RtlpCheckMuiMultiStringSafe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Retrieves ui language info within the NT runtime library; delegates to `ntdll!RtlFreeHeap`, `ntdll!RtlpMuiFreeLangRegistryInfo`, `ntdll!RtlpMuiRegGetFallbackLanguagesAsMultiSZ`, `ntdll!RtlpCheckMuiMultiStringSafe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xC`, `Flags & 0xFFFFFF73`, `i & 0x1000`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ntdll!RtlpMuiFreeLangRegistryInfo`, `ntdll!RtlpMuiRegGetFallbackLanguagesAsMultiSZ`, `ntdll!RtlpCheckMuiMultiStringSafe`, `ntdll!DbgPrint`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!wcslen`, `ntdll!RtlCultureNameToLCID`, `ntdll!RtlpMuiRegGetInstalledLanguageIndexByName`, `ntdll!RtlpMuiRegGetFallbackLanguageInfoByName`
@@ -15408,7 +15408,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1149` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `get ums completion list event` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlGetUmsCompletionListEvent()`
@@ -15424,7 +15424,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1150` | **RVA:** `0x1632D0`
 
-Retrieves unload event trace (NtRtlMisc subsystem).
+Retrieves unload event trace within the NT runtime library. In `ntdll.dll`, it takes no parameters; returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `VOID RtlGetUnloadEventTrace()`
@@ -15440,7 +15440,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1151` | **RVA:** `0xF81B0`
 
-Retrieves unload event trace ex (NtRtlMisc subsystem).
+Retrieves unload event trace ex within the NT runtime library; invoked by `faultrep!CStowedExceptionPlugin::BuildUnloadedModuleList`, `faultrep!CCrashSignature::GetProcessUnloadedModulesInformatio`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `faultrep!CStowedExceptionPlugin::BuildUnloadedModuleList`, `faultrep!CCrashSignature::GetProcessUnloadedModulesInformatio`
@@ -15463,7 +15463,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1152` | **RVA:** `0x50120`
 
-Retrieves user info heap (NtRtlMemory subsystem); delegates to `ntdll!RtlDebugGetUserInfoHeap`, `ntdll!RtlpProbeUserBufferSafe`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`.
+Retrieves user info heap within the NT runtime library; delegates to `ntdll!RtlDebugGetUserInfoHeap`, `ntdll!RtlpProbeUserBufferSafe`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0x100`, `Flags & 0xE00`, `Flags & 0x10`, `BaseAddress & 0xF`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -15491,7 +15491,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1153` | **RVA:** `0x98F70`
 
-Retrieves user preferred ui languages (NtRtlMisc subsystem); delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!InitializeTEBUserLangList`, `ntdll!LdrpCreateLangFallbackList`, `ntdll!LdrpMergeLangFallbackLists`; reaches syscall(s) `NtClose`, `NtEnumerateValueKey`, `NtInitializeNlsFiles`.
+Retrieves user preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!InitializeTEBUserLangList`, `ntdll!LdrpCreateLangFallbackList`, `ntdll!LdrpMergeLangFallbackLists`; reaches syscall(s) `NtClose`, `NtEnumerateValueKey`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0x80`.
 - **Direct Callees:** `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!InitializeTEBUserLangList`, `ntdll!LdrpCreateLangFallbackList`, `ntdll!LdrpMergeLangFallbackLists`, `ntdll!LdrpConvertLangFallbackListToMultiSz`, `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlIsValidLocaleName`, `ntdll!RtlGetSystemPreferredUILanguages`, `ntdll!LdrpMergeParentBaseLanguagesToList`, `ntdll!RtlpMuiRegGetInstalledLanguageIndexByName`
@@ -15541,7 +15541,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1155` | **RVA:** `0xF86D0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlgrowfunctiontable)
 
-Reports that a dynamic function table has increased in size.
+Reports that a dynamic function table has increased in size. In `ntdll.dll`, it accepts 2 parameter(s) (`DynamicTable`, `NewEntryCount`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtTerminateProcess`; returns `VOID`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -15565,7 +15565,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1156` | **RVA:** `0xE0CC0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Guard Check Long Jump Target` (NtRtlMisc subsystem); delegates to `ntdll!RtlpxLookupFunctionTable`, `ntdll!LdrImageDirectoryEntryToLoadConfigEx`, `ntdll!bsearch_s`, `ntdll!RtlFailFast2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `kernelbase!GuardCheckLongJumpTarget`.
+Executes NT runtime library `guard check long jump target` operation in `ntdll.dll`; delegates to `ntdll!RtlpxLookupFunctionTable`, `ntdll!LdrImageDirectoryEntryToLoadConfigEx`, `ntdll!bsearch_s`, `ntdll!RtlFailFast2`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -15615,7 +15615,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1158` | **RVA:** `0x10BCC0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Heap Trk Initialize` (NtRtlMemory subsystem); delegates to `ntdll!NtMapViewOfSection`, `ntdll!NtQueryPerformanceCounter`, `ntdll!RtlRandomEx`, `ntdll!RtlpCreateHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtMapViewOfSection`.
+Executes NT runtime library `heap trk initialize` operation in `ntdll.dll`; delegates to `ntdll!NtMapViewOfSection`, `ntdll!NtQueryPerformanceCounter`, `ntdll!RtlRandomEx`, `ntdll!RtlpCreateHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtMapViewOfSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtMapViewOfSection`, `ntdll!NtQueryPerformanceCounter`, `ntdll!RtlRandomEx`, `ntdll!RtlpCreateHeap`, `ntdll!RtlSetHeapInformation`, `ntdll!RtlpHeapTrkAllocCacheAligned`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpEnumProcessHeaps`, `ntdll!NtUnmapViewOfSection`, `ntdll!RtlDestroyHeap`
@@ -15658,7 +15658,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1160` | **RVA:** `0xBD040`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Idn To Ascii` (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlpNameprepAsciiRealWorker`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtGetNlsSectionPtr`; invoked by `dhcpcore!ConvertUnicodeToWideCharPunycode`, `dnsapi!Idn_IsPunycode`, `dnsapi!Idn_UnicodeToPunycode`.
+Executes NT runtime library `idn to ascii` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlpNameprepAsciiRealWorker`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtGetNlsSectionPtr`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlpNameprepAsciiRealWorker`, `ntdll!RtlpSysVolFree`
@@ -15685,7 +15685,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1161` | **RVA:** `0x14BD50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Idn To Nameprep Unicode` (NtRtlStrings subsystem); delegates to `ntdll!RtlpNameprepAsciiWorker`; reaches syscall(s) `NtGetNlsSectionPtr`; invoked by `dnsapi!Idn_MapUnicode`, `kernelbase!IdnToNameprepUnicode`.
+Executes NT runtime library `idn to nameprep unicode` operation in `ntdll.dll`; delegates to `ntdll!RtlpNameprepAsciiWorker`; reaches syscall(s) `NtGetNlsSectionPtr`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpNameprepAsciiWorker`
@@ -15712,7 +15712,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1162` | **RVA:** `0xBC9B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Idn To Unicode` (NtRtlStrings subsystem); delegates to `ntdll!IdnaMemAlloc`, `ntdll!RtlpIdnToUnicodeWorker`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtGetNlsSectionPtr`, `NtProtectVirtualMemory`; invoked by `dhcpcore!ConvertPunycodeToUnicode`, `dnsapi!Idn_IsPunycode`, `dnsapi!Idn_PunycodeToUnicode`.
+Executes NT runtime library `idn to unicode` operation in `ntdll.dll`; delegates to `ntdll!IdnaMemAlloc`, `ntdll!RtlpIdnToUnicodeWorker`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtGetNlsSectionPtr`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!IdnaMemAlloc`, `ntdll!RtlpIdnToUnicodeWorker`, `ntdll!RtlpSysVolFree`
@@ -15739,7 +15739,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1163` | **RVA:** `0x64CD0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Image Directory Entry To Data` (NtRtlProcess subsystem); delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAddressInSectionTable`; invoked by `acppage!AhgGetPeHeaderInfo`, `apphelp!SepIatPatch`, `apphelp!SepRouterHookEat`.
+Executes NT runtime library `image directory entry to data` operation in `ntdll.dll`; delegates to `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAddressInSectionTable`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlImageNtHeaderEx`, `ntdll!RtlAddressInSectionTable`
@@ -15764,7 +15764,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1164` | **RVA:** `0xDBA90`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlImageNtHeaderEx` (internal/undocumented `ntdll.dll` routine implementing `Rtl Image Nt Header Ex` (NtRtlProcess subsystem); invoked by `appinfo!sub_18000F630`, `codeintegrityaggregator!SIPolicyCanLoadResources`, `combase!CoGetModuleArchitecture`).
+Executes NT runtime library `image nt header` operation in `ntdll.dll`; delegates to `ntdll!RtlImageNtHeaderEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlImageNtHeaderEx`
@@ -15786,7 +15786,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1165` | **RVA:** `0x3E3D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Image Nt Header Ex` (NtRtlProcess subsystem); invoked by `appinfo!sub_18000F630`, `codeintegrityaggregator!SIPolicyCanLoadResources`, `combase!CoGetModuleArchitecture`.
+Executes NT runtime library `image nt header ex` operation in `ntdll.dll`; invoked by `appinfo!sub_18000F630`, `codeintegrityaggregator!SIPolicyCanLoadResources`, `combase!CoGetModuleArchitecture`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (81 across corpus):** `appinfo!sub_18000F630`, `codeintegrityaggregator!SIPolicyCanLoadResources`, `combase!CoGetModuleArchitecture`, `faultrep!UtilGetTimestampModule`, `iertutil!`anonymous namespace'::GetTimestampFromProcessModule`, `imagehlp!CheckSumMappedFile`
@@ -15810,7 +15810,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1166` | **RVA:** `0xE1140`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Image Rva To Section` (NtRtlMemory subsystem); invoked by `ntdll!LdrVerifyImageMatchesChecksumEx`, `ntdll!RtlImageRvaToVa`.
+Executes NT runtime library `image rva to section` operation in `ntdll.dll`; invoked by `ntdll!LdrVerifyImageMatchesChecksumEx`, `ntdll!RtlImageRvaToVa`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~19 decompiled lines.
 - **Callers (2 across corpus):** `ntdll!LdrVerifyImageMatchesChecksumEx`, `ntdll!RtlImageRvaToVa`
@@ -15833,7 +15833,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1167` | **RVA:** `0xE10B0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlImageRvaToSection` (internal/undocumented `ntdll.dll` routine implementing `Rtl Image Rva To Section` (NtRtlMemory subsystem); invoked by `ntdll!LdrVerifyImageMatchesChecksumEx`, `ntdll!RtlImageRvaToVa`).
+Executes NT runtime library `image rva to va` operation in `ntdll.dll`; delegates to `ntdll!RtlImageRvaToSection`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlImageRvaToSection`
@@ -15858,7 +15858,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1168` | **RVA:** `0xF5400`
 
-Impersonates self (NtRtlSecurity subsystem); delegates to `ntdll!RtlImpersonateSelfEx`; reaches syscall(s) `NtClose`, `NtDuplicateToken`, `NtOpenProcessTokenEx`.
+Impersonates self within the NT runtime library; delegates to `ntdll!RtlImpersonateSelfEx`; reaches syscall(s) `NtClose`, `NtDuplicateToken`, `NtOpenProcessTokenEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlImpersonateSelfEx`
@@ -15881,7 +15881,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1169` | **RVA:** `0xE6560`
 
-Impersonates self ex (NtRtlSecurity subsystem); delegates to `ntdll!NtOpenProcessTokenEx`, `ntdll!NtDuplicateToken`, `ntdll!NtSetInformationThread`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtDuplicateToken`, `NtOpenProcessTokenEx`.
+Impersonates self ex within the NT runtime library; delegates to `ntdll!NtOpenProcessTokenEx`, `ntdll!NtDuplicateToken`, `ntdll!NtSetInformationThread`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtDuplicateToken`, `NtOpenProcessTokenEx`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`, `NtCurrentThread`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtOpenProcessTokenEx`, `ntdll!NtDuplicateToken`, `ntdll!NtSetInformationThread`, `ntdll!NtClose`
@@ -15952,7 +15952,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1172` | **RVA:** `0xDA9D0`
 
-Wrapper in `ntdll.dll` around `ntdll!strlen` (computes the length of a null-terminated narrow string excluding the terminating `'\0'`).
+Initializes ansi string ex within the NT runtime library; delegates to `ntdll!strlen` (computes the length of a null-terminated narrow string excluding the terminating `'\0'`).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!strlen`
@@ -15975,7 +15975,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1173` | **RVA:** `0x1435F0`
 
-Initializes barrier (NtRtlSync subsystem).
+Initializes barrier within the NT runtime library; invoked by `kernelbase!InitializeSynchronizationBarrier`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernelbase!InitializeSynchronizationBarrier`
@@ -15998,7 +15998,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1174` | **RVA:** `0xEA740` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-rtlinitcodepagetable)
 
-The RtlInitCodePageTable routine is reserved for system use.
+The RtlInitCodePageTable routine is reserved for system use. In `ntdll.dll`, it accepts 2 parameter(s) (`ContextStruct`, `OutputPointer`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `ntdll!RtlpInitCodePageTables`
@@ -16020,7 +16020,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1175` | **RVA:** `0xDBC10`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpPopulateContext` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Populate Context` (NtRtlProcess subsystem); invoked by `ntdll!RtlInitEnumerationHashTable`, `ntdll!RtlInitStrongEnumerationHashTable`, `ntdll!RtlInsertEntryHashTable`).
+Initializes enumeration hash table within the NT runtime library; delegates to `ntdll!RtlpPopulateContext`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~30 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpPopulateContext`
@@ -16043,7 +16043,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1176` | **RVA:** `0xFA5F0`
 
-Initializes memory stream (NtRtlMemory subsystem).
+Initializes memory stream within the NT runtime library; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -16064,7 +16064,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1177` | **RVA:** `0xFA5F0`
 
-Initializes nls tables (NtRtlMisc subsystem).
+Initializes nls tables within the NT runtime library; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -16088,7 +16088,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1178` | **RVA:** `0xFA5F0`
 
-Initializes out of process memory stream (NtRtlMemory subsystem).
+Initializes out of process memory stream within the NT runtime library; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -16154,7 +16154,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1181` | **RVA:** `0x1491F0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpPopulateContext` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Populate Context` (NtRtlProcess subsystem); invoked by `ntdll!RtlInitEnumerationHashTable`, `ntdll!RtlInitStrongEnumerationHashTable`, `ntdll!RtlInsertEntryHashTable`).
+Initializes strong enumeration hash table within the NT runtime library; delegates to `ntdll!RtlpPopulateContext`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpPopulateContext`
@@ -16245,7 +16245,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1185` | **RVA:** `0xB4D90`
 
-Wrapper in `ntdll.dll` around `ntdll!wcslen` (computes the length of a null-terminated UTF-16LE wide string excluding the terminating `L'\0'`).
+Initializes unicode string ex within the NT runtime library; delegates to `ntdll!wcslen` (computes the length of a null-terminated UTF-16LE wide string excluding the terminating `L'\0'`).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`
@@ -16268,7 +16268,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1186` | **RVA:** `0x149240`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlInitEnumerationHashTable` (wrapper in `ntdll.dll` around `ntdll!RtlpPopulateContext` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Populate Context` (NtRtlProcess subsystem); invoked by `ntdll!RtlInitEnumerationHashTable`, `ntdll!RtlInitStrongEnumerationHashTable`, `ntdll!RtlInsertEntryHashTable`)).
+Initializes weak enumeration hash table within the NT runtime library; delegates to `ntdll!RtlInitEnumerationHashTable` (initializes enumeration hash table within the NT runtime library; delegates to `ntdll!RtlpPopulateContext`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlInitEnumerationHashTable`
@@ -16290,7 +16290,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1187` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `initialize atom package` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -16334,7 +16334,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1189` | **RVA:** `0xD9670`
 
-Initializes bit map ex (NtRtlMisc subsystem).
+Initializes bit map ex within the NT runtime library; invoked by `wow64!CfgAddressToBitState`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `wow64!CfgAddressToBitState`
@@ -16357,7 +16357,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1190` | **RVA:** `0xE6E30`
 
-Initializes condition variable (NtRtlSync subsystem).
+Initializes condition variable within the NT runtime library; invoked by `aarsvc!Windows::Foundation::Collections::Internal::Vector<e`, `aarsvc!Windows::ApplicationModel::ConversationalAgent::Inte`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Callers (4,992 across corpus):** `aarsvc!Windows::Foundation::Collections::Internal::Vector<e`, `aarsvc!Windows::ApplicationModel::ConversationalAgent::Inte`
@@ -16378,7 +16378,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1191` | **RVA:** `0x14BD90`
 
-Initializes context (NtRtlProcess subsystem); delegates to `ntdll!RtlRaiseStatus`.
+Initializes context within the NT runtime library; delegates to `ntdll!RtlRaiseStatus`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `InitialSp & 0xF`.
 - **Direct Callees:** `ntdll!RtlRaiseStatus`, `ntdll!memset`
@@ -16427,7 +16427,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1193` | **RVA:** `0xD57C0`
 
-Initializes critical section (NtRtlMemory subsystem); delegates to `ntdll!RtlpAddDebugInfoToCriticalSection`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Initializes critical section within the NT runtime library; delegates to `ntdll!RtlpAddDebugInfoToCriticalSection`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAddDebugInfoToCriticalSection`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`
@@ -16450,7 +16450,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1194` | **RVA:** `0xD3D20`
 
-Initializes critical section and spin count (NtRtlMemory subsystem); delegates to `ntdll!RtlpAddDebugInfoToCriticalSection`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Initializes critical section and spin count within the NT runtime library; delegates to `ntdll!RtlpAddDebugInfoToCriticalSection`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAddDebugInfoToCriticalSection`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`
@@ -16474,7 +16474,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1195` | **RVA:** `0x4A390`
 
-Initializes critical section ex (NtRtlMemory subsystem); delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`, `ntdll!RtlpAddDebugInfoToCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Initializes critical section ex within the NT runtime library; delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`, `ntdll!RtlpAddDebugInfoToCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xE0000000`, `Flags & 0x11000000`, `SpinCount & 0xFF000000`, `Flags & 0x4000000`.
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`, `ntdll!RtlpAddDebugInfoToCriticalSection`
@@ -16499,7 +16499,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1196` | **RVA:** `0xC5DA0`
 
-Initializes extended context (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlInitializeExtendedContext2`.
+Initializes extended context within the NT runtime library; delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlInitializeExtendedContext2`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlInitializeExtendedContext2`
@@ -16523,7 +16523,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1197` | **RVA:** `0xC6EB0`
 
-Initializes extended context2 (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`.
+Initializes extended context2 within the NT runtime library; delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ContextFlags & 0x10000`, `ContextFlags & 0x100000`, `ContextFlags & 0x200000`, `ContextFlags & 0x400000`.
 - **Direct Callees:** `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!memset`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`
@@ -16548,7 +16548,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1198` | **RVA:** `0xF4ED0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlinitializegenerictable)
 
-The RtlInitializeGenericTable routine initializes a generic table.
+The RtlInitializeGenericTable routine initializes a generic table. In `ntdll.dll`, it accepts 5 parameter(s) (`Table`, `CompareRoutine`, `AllocateRoutine`, `FreeRoutine` (+1 more)); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Callers (45 across corpus):** `advapi32!CodeAuthzInitializeGlobals`, `dcomp!Windows::UI::Composition::AnimationBindingManager::A`, `dcomp!Windows::UI::Composition::CompositionAnimation::Comp`, `dcomp!Windows::UI::Composition::CompositorCommon::Composit`, `dwmapi!GetProxyRedirectionSurface`, `dwmapi!`dynamic initializer for 'CDwmHwndData::s_dwmHwndDat`
@@ -16599,7 +16599,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1200` | **RVA:** `0xFC1C0`
 
-Initializes handle table (NtRtlMisc subsystem).
+Initializes handle table within the NT runtime library; invoked by `advapi32!CodeAuthzInitializeGlobals`, `fstx!_KernelBaseBaseDllInitialize`, `kernelbase!KernelBaseDllInitializeMemoryManager`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `SizeOfHandleTableEntry & 0x80000000`.
 - **Callers (3 across corpus):** `advapi32!CodeAuthzInitializeGlobals`, `fstx!_KernelBaseBaseDllInitialize`, `kernelbase!KernelBaseDllInitializeMemoryManager`
@@ -16622,7 +16622,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1201` | **RVA:** `0x1224A0`
 
-Initializes nt user pfn (NtRtlMisc subsystem); delegates to `ntdll!LdrProtectMrdata`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Initializes nt user pfn within the NT runtime library; delegates to `ntdll!LdrProtectMrdata`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrProtectMrdata`, `ntdll!memmove`
@@ -16650,7 +16650,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1202` | **RVA:** `0xFB630`
 
-Initializes r xact (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!NtCreateKey`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
+Initializes r xact within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!NtCreateKey`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!NtCreateKey`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`, `ntdll!NtClose`, `ntdll!NtSetValueKey`, `ntdll!NtDeleteKey`, `ntdll!RXactpCommit`
@@ -16675,7 +16675,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1203` | **RVA:** `0x49F60`
 
-Initializes resource (NtRtlSync subsystem); delegates to `ntdll!RtlpInterlockedPopEntrySList`, `ntdll!RtlAllocateHeap`, `ntdll!NtCreateSemaphore`, `ntdll!RtlInitializeCriticalSectionEx`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSemaphore`.
+Initializes resource within the NT runtime library; delegates to `ntdll!RtlpInterlockedPopEntrySList`, `ntdll!RtlAllocateHeap`, `ntdll!NtCreateSemaphore`, `ntdll!RtlInitializeCriticalSectionEx`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSemaphore`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `SRW Lock`
@@ -16699,7 +16699,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1204` | **RVA:** `0x70340` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlinitializeslisthead)
 
-Initializes the head of a singly linked list.
+Initializes the head of a singly linked list. In `ntdll.dll`, it accepts 1 parameter(s) (`ListHead`); delegates to `ntdll!RtlRaiseStatus`; returns `VOID`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ListHead & 0xF`.
 - **Direct Callees:** `ntdll!RtlRaiseStatus`
@@ -16721,7 +16721,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1205` | **RVA:** `0xE6E30`
 
-Initializes srw lock (NtRtlSync subsystem).
+Initializes srw lock within the NT runtime library; invoked by `aarsvc!Windows::Foundation::Collections::Internal::Vector<e`, `aarsvc!Windows::ApplicationModel::ConversationalAgent::Inte`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~9 decompiled lines, zero internal branches).
 - **Callers (4,992 across corpus):** `aarsvc!Windows::Foundation::Collections::Internal::Vector<e`, `aarsvc!Windows::ApplicationModel::ConversationalAgent::Inte`
@@ -16842,7 +16842,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1210` | **RVA:** `0xC4AB0`
 
-Inserts element generic table full (NtRtlMemory subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlSplay`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Inserts element generic table full within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlSplay`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlSplay`
@@ -16897,7 +16897,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1212` | **RVA:** `0xDBAD0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpPopulateContext` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Populate Context` (NtRtlProcess subsystem); invoked by `ntdll!RtlInitEnumerationHashTable`, `ntdll!RtlInitStrongEnumerationHashTable`, `ntdll!RtlInsertEntryHashTable`).
+Inserts entry hash table within the NT runtime library; delegates to `ntdll!RtlpPopulateContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpPopulateContext`
@@ -16922,7 +16922,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1213` | **RVA:** `0xDBD50` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlinstallfunctiontablecallback)
 
-Adds a dynamic function table to the dynamic function table list.
+Adds a dynamic function table to the dynamic function table list. In `ntdll.dll`, it accepts 6 parameter(s) (`TableIdentifier`, `BaseAddress`, `Length`, `Callback` (+2 more)); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinueEx`; returns `BOOLEAN`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Length & 0x80000000`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -16975,7 +16975,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1215` | **RVA:** `0xDECC0`
 
-Wrapper in `ntdll.dll` around `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Executes NT runtime library `integer to char` operation in `ntdll.dll`; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!memset`
@@ -17024,7 +17024,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1217` | **RVA:** `0xE75E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Interlocked Clear Bit Run` (NtRtlMemory subsystem); invoked by `sechost!EtwpAdvanceToNextBuffer`, `sechost!EtwpFreeRtBuffer`.
+Executes NT runtime library `interlocked clear bit run` operation in `ntdll.dll`; invoked by `sechost!EtwpAdvanceToNextBuffer`, `sechost!EtwpFreeRtBuffer`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `StartingIndex & 0x1F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `sechost!EtwpAdvanceToNextBuffer`, `sechost!EtwpFreeRtBuffer`
@@ -17047,7 +17047,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1218` | **RVA:** `0xF7150`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Interlocked Clear Bit Run Ex` (NtRtlMemory subsystem).
+Executes NT runtime library `interlocked clear bit run ex` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `ULONG_PTR RtlInterlockedClearBitRunEx(PVOID BitMapHeader, ULONG_PTR StartingIndex, ULONG_PTR NumberToClear)`
@@ -17136,7 +17136,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1222` | **RVA:** `0x16A260`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Interlocked Push List SList` (NtRtlMemory subsystem); invoked by `ntdll!LdrpInitializeProcess`, `ntdll!RtlInterlockedPushListSListEx`, `ntdll!RtlpLocalInfoAllocFromCache`.
+Executes NT runtime library `interlocked push list s list` operation in `ntdll.dll`; invoked by `ntdll!LdrpInitializeProcess`, `ntdll!RtlInterlockedPushListSListEx`, `ntdll!RtlpLocalInfoAllocFromCache`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~36 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -17161,7 +17161,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1223` | **RVA:** `0x1040C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Interlocked Push List SList Ex` (NtRtlMemory subsystem); delegates to `ntdll!InterlockedPushListSList`; invoked by `edgehtml!CRenderObserver::Initialize`, `edgehtml!PreallocatedSListQueue<CRenderObserver::FrameTime,12`, `edgehtml!PreallocatedSListQueue<CRenderObserver::PaintTime,12`.
+Executes NT runtime library `interlocked push list s list ex` operation in `ntdll.dll`; delegates to `ntdll!InterlockedPushListSList`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!InterlockedPushListSList`
@@ -17186,7 +17186,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1224` | **RVA:** `0x142F40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Interlocked Set Bit Run` (NtRtlMemory subsystem); invoked by `rdbui!RtlpSparseBitmapCommitRangeArrayPage`, `sechost!EtwpSetupRealTimeContext`, `sysmain!RtlpSparseBitmapCommitRangeArrayPage`.
+Executes NT runtime library `interlocked set bit run` operation in `ntdll.dll`; invoked by `rdbui!RtlpSparseBitmapCommitRangeArrayPage`, `sechost!EtwpSetupRealTimeContext`, `sysmain!RtlpSparseBitmapCommitRangeArrayPage`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `StartingIndex & 0x1F`; Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `rdbui!RtlpSparseBitmapCommitRangeArrayPage`, `sechost!EtwpSetupRealTimeContext`, `sysmain!RtlpSparseBitmapCommitRangeArrayPage`
@@ -17286,7 +17286,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1228` | **RVA:** `0xF3110`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Ipv4 Address To String Ex A` (NtRtlStrings subsystem); delegates to `ntdll!sprintf_s`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `diagtrack!Microsoft::Diagnostics::IpAddressPrivacyGuardPattern`, `doclient!CTelemetryLogger::TraceRoute`, `doclient!CDnsSearcher::_DnsBrowseCallback`.
+Executes NT runtime library `ipv4 address to string ex a` operation in `ntdll.dll` (ANSI narrow-character variant); delegates to `ntdll!sprintf_s`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!sprintf_s`, `ntdll!memmove`
@@ -17386,7 +17386,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1232` | **RVA:** `0xE6700`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Ipv4 String To Address Ex A` (NtRtlStrings subsystem); delegates to `ntdll!RtlIpv4StringToAddressA`, `ntdll!__isascii`, `ntdll!isdigit`, `ntdll!isxdigit`; invoked by `libsmartscreenn!wp::IPAddress::Parse`, `smartscreen!sub_1800BCF14`, `threatassessment!sub_1800FA280`.
+Executes NT runtime library `ipv4 string to address ex a` operation in `ntdll.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlIpv4StringToAddressA`, `ntdll!__isascii`, `ntdll!isdigit`, `ntdll!isxdigit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlIpv4StringToAddressA`, `ntdll!__isascii`, `ntdll!isdigit`, `ntdll!isxdigit`, `ntdll!islower`
@@ -17484,7 +17484,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1236` | **RVA:** `0xEECA0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Ipv6 Address To String Ex A` (NtRtlStrings subsystem); delegates to `ntdll!RtlIpv6AddressToStringA`, `ntdll!memmove`, `ntdll!sprintf_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `diagtrack!Microsoft::Diagnostics::IpAddressPrivacyGuardPattern`, `doclient!CTelemetryLogger::TraceRoute`, `doclient!CDnsSearcher::_DnsBrowseCallback`.
+Executes NT runtime library `ipv6 address to string ex a` operation in `ntdll.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlIpv6AddressToStringA`, `ntdll!memmove`, `ntdll!sprintf_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlIpv6AddressToStringA`, `ntdll!memmove`, `ntdll!sprintf_s`
@@ -17585,7 +17585,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1240` | **RVA:** `0xEDE00`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Ipv6 String To Address Ex A` (NtRtlStrings subsystem); delegates to `ntdll!RtlIpv6StringToAddressA`, `ntdll!__isascii`, `ntdll!isdigit`, `ntdll!isxdigit`; invoked by `libsmartscreenn!wp::IPAddress::Parse`, `smartscreen!sub_1800BCF14`, `threatassessment!sub_1800FA280`.
+Executes NT runtime library `ipv6 string to address ex a` operation in `ntdll.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlIpv6StringToAddressA`, `ntdll!__isascii`, `ntdll!isdigit`, `ntdll!isxdigit`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlIpv6StringToAddressA`, `ntdll!__isascii`, `ntdll!isdigit`, `ntdll!isxdigit`, `ntdll!islower`
@@ -17659,7 +17659,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1243` | **RVA:** `0x13AD50`
 
-Tests whether activation context active (NtRtlProcess subsystem).
+Tests whether activation context active within the NT runtime library.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Signature:** `BOOLEAN RtlIsActivationContextActive(ULONG_PTR ActivationContextActive)`
@@ -17679,7 +17679,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1244` | **RVA:** `0x10BA90`
 
-Tests whether api set implemented (NtRtlMisc subsystem); delegates to `ntdll!ApiSetQuerySchemaInfo2`.
+Tests whether api set implemented within the NT runtime library; delegates to `ntdll!ApiSetQuerySchemaInfo2`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!ApiSetQuerySchemaInfo2`
@@ -17701,7 +17701,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1245` | **RVA:** `0x8CAA0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
+Tests whether capability sid within the NT runtime library; delegates to `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlCompareMemory`
@@ -17745,7 +17745,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1247` | **RVA:** `0x114330`
 
-Tests whether critical section locked (NtRtlMemory subsystem).
+Tests whether critical section locked within the NT runtime library; invoked by `wwaapi!Common::StaticLock::StaticUninitialize`, `wwaext!sub_18000584C`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `wwaapi!Common::StaticLock::StaticUninitialize`, `wwaext!sub_18000584C`
@@ -17766,7 +17766,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1248` | **RVA:** `0xE0AD0`
 
-Tests whether critical section locked by thread (NtRtlMemory subsystem).
+Tests whether critical section locked by thread within the NT runtime library; invoked by `combase!DecrementMTAUsageHelper`, `d3d12core!CDevice::LLOCompleteLayerConstruction`, `d3d12core!CDevice::QueueProcessingWorkCB_0062`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (24 across corpus):** `combase!DecrementMTAUsageHelper`, `d3d12core!CDevice::LLOCompleteLayerConstruction`, `d3d12core!CDevice::QueueProcessingWorkCB_0062`, `d3d12core!ValidateSetBackgroundProcessingMode`, `d3d9!CBaseDevice::Init`, `dxgi!CreateDXGIFactoryImpl`
@@ -17787,7 +17787,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1249` | **RVA:** `0xE2660`
 
-Wrapper in `ntdll.dll` around `ntdll!NtCompareObjects` (compares objects (NtObject subsystem); delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`).
+Tests whether current process within the NT runtime library; delegates to `ntdll!NtCompareObjects`; reaches syscall(s) `NtCompareObjects`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!NtCompareObjects`
@@ -17810,7 +17810,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1250` | **RVA:** `0x102740`
 
-Wrapper in `ntdll.dll` around `ntdll!NtCompareObjects` (compares objects (NtObject subsystem); delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!ObfDereferenceObject`).
+Tests whether current thread within the NT runtime library; delegates to `ntdll!NtCompareObjects`; reaches syscall(s) `NtCompareObjects`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`.
 - **Direct Callees:** `ntdll!NtCompareObjects`
@@ -17833,7 +17833,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1251` | **RVA:** `0xEEB80`
 
-Tests whether current thread attach exempt (NtRtlProcess subsystem).
+Tests whether current thread attach exempt within the NT runtime library.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Signature:** `BOOLEAN RtlIsCurrentThreadAttachExempt()`
@@ -17849,7 +17849,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1252` | **RVA:** `0xE1190`
 
-Tests whether dos device name u (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlpIsDosDeviceName_Ustr`.
+Tests whether dos device name u within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!RtlpIsDosDeviceName_Ustr`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlpIsDosDeviceName_Ustr`
@@ -17871,7 +17871,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1253` | **RVA:** `0x137D00`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `is ec code` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (1 across corpus):** `wow64!whNtWow64CsrVerifyRegion`
@@ -17892,7 +17892,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1254` | **RVA:** `0x101D00`
 
-Tests whether elevated rid (NtRtlMisc subsystem).
+Tests whether elevated rid within the NT runtime library; invoked by `lsasrv!LsapFilterElevatedToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `lsasrv!LsapFilterElevatedToken`
@@ -17913,7 +17913,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1255` | **RVA:** `0x14B130`
 
-Tests whether enclave feature present (NtRtlProcess subsystem).
+Tests whether enclave feature present within the NT runtime library; invoked by `kernelbase!IsEnclaveTypeSupported`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (1 across corpus):** `kernelbase!IsEnclaveTypeSupported`
@@ -17934,7 +17934,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1256` | **RVA:** `0x14C150`
 
-Tests whether feature enabled for enterprise (NtRtlProcess subsystem); delegates to `ntdll!RtlpEtcGetDwordFromRegistry`, `ntdll!RtlpEtcIsValidFeatureId`, `ntdll!RtlpEcReadPolicyState`, `ntdll!NtQueryLicenseValue`; reaches syscall(s) `NtQueryLicenseValue`, `NtOpenKey`, `NtQueryInformationToken`.
+Tests whether feature enabled for enterprise within the NT runtime library; delegates to `ntdll!RtlpEtcGetDwordFromRegistry`, `ntdll!RtlpEtcIsValidFeatureId`, `ntdll!RtlpEcReadPolicyState`, `ntdll!NtQueryLicenseValue`; reaches syscall(s) `NtQueryLicenseValue`, `NtOpenKey`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~40 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpEtcGetDwordFromRegistry`, `ntdll!RtlpEtcIsValidFeatureId`, `ntdll!RtlpEcReadPolicyState`, `ntdll!NtQueryLicenseValue`
@@ -17999,7 +17999,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1259` | **RVA:** `0x8B1E0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetCurrentServiceSessionId` (retrieves current service session id (NtRtlMisc subsystem)).
+Tests whether multi session sku within the NT runtime library; delegates to `ntdll!RtlGetCurrentServiceSessionId`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`
@@ -18017,7 +18017,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1260` | **RVA:** `0xF0190`
 
-Tests whether multi users in session sku (NtRtlMisc subsystem).
+Tests whether multi users in session sku within the NT runtime library; invoked by `appcontracts!BackgroundContractStore::FindContractProviders`, `appcontracts!TryGetPackageFullNameFromFamilyName`, `appreadiness!AppReadiness::Service::IsSessionShared`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (338 across corpus):** `appcontracts!BackgroundContractStore::FindContractProviders`, `appcontracts!TryGetPackageFullNameFromFamilyName`, `appreadiness!AppReadiness::Service::IsSessionShared`, `appxdeploymentclient!Windows::Management::Deployment::Internal::PackageMa`, `appxdeploymentclient!GetPackageRegistrationStatusForUserAndDefaultAccount`, `appxdeploymentclient!IsSharedAppsEnabled`
@@ -18034,7 +18034,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1261` | **RVA:** `0xA3AD0`
 
-Tests whether name in expression (NtRtlMisc subsystem); delegates to `ntdll!RtlpUpcaseUnicodeStringPrivate`, `ntdll!RtlpIsNameInExpressionPrivate`, `ntdll!RtlpSysVolFree`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Tests whether name in expression within the NT runtime library; delegates to `ntdll!RtlpUpcaseUnicodeStringPrivate`, `ntdll!RtlpIsNameInExpressionPrivate`, `ntdll!RtlpSysVolFree`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpUpcaseUnicodeStringPrivate`, `ntdll!RtlpIsNameInExpressionPrivate`, `ntdll!RtlpSysVolFree`, `ntdll!RtlRaiseStatus`
@@ -18060,7 +18060,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1262` | **RVA:** `0x10D2A0`
 
-Tests whether name in un upcased expression (NtRtlStrings subsystem); delegates to `ntdll!RtlpUpcaseUnicodeStringPrivate`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpIsNameInExpressionPrivate`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Tests whether name in un upcased expression within the NT runtime library; delegates to `ntdll!RtlpUpcaseUnicodeStringPrivate`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpIsNameInExpressionPrivate`, `ntdll!RtlFreeAnsiString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpUpcaseUnicodeStringPrivate`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpIsNameInExpressionPrivate`, `ntdll!RtlFreeAnsiString`
@@ -18111,7 +18111,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1264` | **RVA:** `0x1036B0`
 
-Tests whether non empty directory reparse point allowed (NtRtlMisc subsystem).
+Tests whether non empty directory reparse point allowed within the NT runtime library; invoked by `cimfs!Cim::FileSystem::Open`, `cimfs!Cim::FileSystem::ProcessReparsePoint`, `mssph!CFileAccessor::CheckIfReparseTagAllowed`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ReparseTag & 0x10000000`.
 - **Callers (8 across corpus):** `cimfs!Cim::FileSystem::Open`, `cimfs!Cim::FileSystem::ProcessReparsePoint`, `mssph!CFileAccessor::CheckIfReparseTagAllowed`, `shell32!CShellTreeWalker::_ProcessAndRecurse`, `storsvc!CTreeWalker::CalculateDirSize`, `storsvc!RecursiveUtil::RecursiveScanDirectory`
@@ -18132,7 +18132,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1265` | **RVA:** `0xBFFC0`
 
-Tests whether normalized string (NtRtlStrings subsystem); delegates to `ntdll!RtlpGetNormalization`, `ntdll!Normalization__IsNormalized`; reaches syscall(s) `NtGetNlsSectionPtr`.
+Tests whether normalized string within the NT runtime library; delegates to `ntdll!RtlpGetNormalization`, `ntdll!Normalization__IsNormalized`; reaches syscall(s) `NtGetNlsSectionPtr`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpGetNormalization`, `ntdll!Normalization__IsNormalized`
@@ -18158,7 +18158,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1266` | **RVA:** `0xF9BD0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
+Tests whether package sid within the NT runtime library; delegates to `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference).
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlCompareMemory`
@@ -18180,7 +18180,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1267` | **RVA:** `0xA8E20`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetAppContainerSidType` (wrapper in `ntdll.dll` around `ntdll!RtlCompareMemory` (the RtlCompareMemory routine compares two blocks of memory and returns the number of bytes that match until the first difference)).
+Tests whether parent of child app container within the NT runtime library; delegates to `ntdll!RtlGetAppContainerSidType`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `ntdll!RtlGetAppContainerSidType`
@@ -18270,7 +18270,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1271` | **RVA:** `0x94430`
 
-Tests whether processor feature present (NtRtlProcess subsystem).
+Tests whether processor feature present within the NT runtime library; invoked by `kernelbase!IsProcessorFeaturePresent`, `ntdll!LdrpInitializeProcess`, `ntdll!RtlHpGlobalsInitialize`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~11 decompiled lines.
 - **Callers (5 across corpus):** `kernelbase!IsProcessorFeaturePresent`, `ntdll!LdrpInitializeProcess`, `ntdll!RtlHpGlobalsInitialize`, `ntdll!__cpu_features_init`, `wow64!whNtWow64IsProcessorFeaturePresent`
@@ -18308,7 +18308,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1273` | **RVA:** `0xD2E30`
 
-Tests whether text unicode (NtRtlStrings subsystem).
+Tests whether text unicode within the NT runtime library; invoked by `advapi32!IsTextUnicode`, `cfgmgr32!AddFileToInfTextBuffer`, `drvstore!AddFileToInfTextBuffer`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (12 across corpus):** `advapi32!IsTextUnicode`, `cfgmgr32!AddFileToInfTextBuffer`, `drvstore!AddFileToInfTextBuffer`, `kernel32!BaseDllOpenIniFileOnDisk`, `scecli!AddFileToInfTextBuffer`, `scesrv!AddFileToInfTextBuffer`
@@ -18331,7 +18331,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1274` | **RVA:** `0xF85B0`
 
-Tests whether thread within loader callout (NtRtlProcess subsystem).
+Tests whether thread within loader callout within the NT runtime library; invoked by `appxsip!sub_180027628`, `appxsip!sub_18002785C`, `appxsip!sub_180027A74`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (36 across corpus):** `appxsip!sub_180027628`, `appxsip!sub_18002785C`, `appxsip!sub_180027A74`, `appxsip!sub_180027CA8`, `appxsip!sub_180027ECC`, `appxsip!sub_18002810C`
@@ -18348,7 +18348,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1275` | **RVA:** `0x13E480`
 
-Tests whether untrusted object (NtRtlMisc subsystem); delegates to `ntdll!NtQuerySecurityObject`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFindAceByType`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtQuerySecurityObject`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Tests whether untrusted object within the NT runtime library; delegates to `ntdll!NtQuerySecurityObject`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFindAceByType`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtQuerySecurityObject`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!NtQuerySecurityObject`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFindAceByType`, `ntdll!RtlFreeHeap`
@@ -18372,7 +18372,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1276` | **RVA:** `0xA3AA0`
 
-Tests whether valid handle (NtRtlMisc subsystem).
+Tests whether valid handle within the NT runtime library; invoked by `kernelbase!GlobalFlags`, `kernelbase!GlobalFree`, `kernelbase!GlobalLock`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (13 across corpus):** `kernelbase!GlobalFlags`, `kernelbase!GlobalFree`, `kernelbase!GlobalLock`, `kernelbase!GlobalReAlloc`, `kernelbase!GlobalSize`, `kernelbase!GlobalUnlock`
@@ -18394,7 +18394,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1277` | **RVA:** `0xE5DE0`
 
-Tests whether valid index handle (NtRtlMisc subsystem).
+Tests whether valid index handle within the NT runtime library; invoked by `advapi32!CodeAuthzCloseLevelHandle`, `advapi32!CodeAuthzHandleToLevelStruct`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `advapi32!CodeAuthzCloseLevelHandle`, `advapi32!CodeAuthzHandleToLevelStruct`
@@ -18417,7 +18417,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1278` | **RVA:** `0x998F0`
 
-Tests whether valid locale name (NtRtlMisc subsystem); delegates to `ntdll!RtlpLoadNlsData`, `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpGetCustomCultureData`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Tests whether valid locale name within the NT runtime library; delegates to `ntdll!RtlpLoadNlsData`, `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpGetCustomCultureData`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFD`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpLoadNlsData`, `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpGetCustomCultureData`
@@ -18441,7 +18441,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1279` | **RVA:** `0xAB530`
 
-Tests whether valid process trust label sid (NtRtlSecurity subsystem).
+Tests whether valid process trust label sid within the NT runtime library; invoked by `ntdll!RtlAddAccessFilterAce`, `ntdll!RtlAddProcessTrustLabelAce`, `ntdll!RtlSidDominatesForTrust`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (4 across corpus):** `ntdll!RtlAddAccessFilterAce`, `ntdll!RtlAddProcessTrustLabelAce`, `ntdll!RtlSidDominatesForTrust`, `ntdll!RtlpGetDefaultTrustSubjectContext`
@@ -18462,7 +18462,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1280` | **RVA:** `0x14C100` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtliszeromemory)
 
-This routine checks if a block of unaligned memory is all zero.
+This routine checks if a block of unaligned memory is all zero. In `ntdll.dll`, it accepts 2 parameter(s) (`Buffer`, `Length`); returns `BOOLEAN`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 3 loop(s) across ~31 decompiled lines.
 - **Callers (1 across corpus):** `urefs!CmsVolumeContainer::PersistContainerCacheWorker`
@@ -18484,7 +18484,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1281` | **RVA:** `0x104280`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Known Exception Filter` (NtRtlProcess subsystem); invoked by `kernelbase!UnhandledExceptionFilter`.
+Executes NT runtime library `known exception filter` operation in `ntdll.dll`; invoked by `kernelbase!UnhandledExceptionFilter`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `kernelbase!UnhandledExceptionFilter`
@@ -18505,7 +18505,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1282` | **RVA:** `0xA0240`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl LCIDTo Culture Name` (NtRtlMisc subsystem); delegates to `ntdll!RtlpMuiRegGetInstalledLanguageIndexByLangId`, `ntdll!wcslen`, `ntdll!RtlpNlsGetLcidIndex`, `ntdll!RtlpInitUnicodeStringUsingBuffer`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenKey`; invoked by `kernel32!ConvertLCIDStringToCultureName`, `kernel32!Internal_NotifyUILanguageChange`, `kernelbase!Internal_EnumUILanguages`.
+Executes NT runtime library `lcid to culture name` operation in `ntdll.dll`; delegates to `ntdll!RtlpMuiRegGetInstalledLanguageIndexByLangId`, `ntdll!wcslen`, `ntdll!RtlpNlsGetLcidIndex`, `ntdll!RtlpInitUnicodeStringUsingBuffer`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpMuiRegGetInstalledLanguageIndexByLangId`, `ntdll!wcslen`, `ntdll!RtlpNlsGetLcidIndex`, `ntdll!RtlpInitUnicodeStringUsingBuffer`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpGetUserLocaleName`, `ntdll!RtlpGetUserOrMachineUILanguage4NLS`, `ntdll!memmove`
@@ -18529,7 +18529,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1283` | **RVA:** `0xFA0B0`
 
-Wrapper in `ntdll.dll` around `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Executes NT runtime library `large integer to char` operation in `ntdll.dll`; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!memset`
@@ -18554,7 +18554,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1284` | **RVA:** `0xA3050`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Lcid To Locale Name` (NtRtlMisc subsystem); delegates to `ntdll!RtlpInitUnicodeStringUsingBuffer`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpGetUserOrMachineUILanguage4NLS`, `ntdll!RtlpGetUserLocaleName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtInitializeNlsFiles`; invoked by `kernelbase!CheckSpecialLocales`, `kernelbase!CompareStringA`, `kernelbase!CompareStringW`.
+Executes NT runtime library `lcid to locale name` operation in `ntdll.dll`; delegates to `ntdll!RtlpInitUnicodeStringUsingBuffer`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpGetUserOrMachineUILanguage4NLS`, `ntdll!RtlpGetUserLocaleName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `lcid & 0xFFFFEFFF`, `Flags & 0xFFFFFFFD`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpInitUnicodeStringUsingBuffer`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpGetUserOrMachineUILanguage4NLS`, `ntdll!RtlpGetUserLocaleName`
@@ -18580,7 +18580,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1285` | **RVA:** `0x1CFA0`
 
-Leaves critical section (NtRtlMemory subsystem); delegates to `ntdll!RtlpNotOwnerCriticalSection`, `ntdll!NtSetEventEx`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
+Leaves critical section within the NT runtime library; delegates to `ntdll!RtlpNotOwnerCriticalSection`, `ntdll!NtSetEventEx`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Critical Section`, `Event / Wait`, `Interlocked Atomic`
@@ -18604,7 +18604,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1286` | **RVA:** `0x143000`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Length Current Clear Run Backward Ex` (NtRtlMemory subsystem); invoked by `ntdll!RtlCSparseBitmapFindBitSetCapped`.
+Executes NT runtime library `length current clear run backward ex` operation in `ntdll.dll`; invoked by `ntdll!RtlCSparseBitmapFindBitSetCapped`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 1 loop(s) across ~38 decompiled lines.
 - **Callers (1 across corpus):** `ntdll!RtlCSparseBitmapFindBitSetCapped`
@@ -18627,7 +18627,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1287` | **RVA:** `0x122F40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Length Current Clear Run Forward Ex` (NtRtlMemory subsystem); invoked by `ntdll!RtlCSparseBitmapFindBitSetCapped`.
+Executes NT runtime library `length current clear run forward ex` operation in `ntdll.dll`; invoked by `ntdll!RtlCSparseBitmapFindBitSetCapped`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `ntdll!RtlCSparseBitmapFindBitSetCapped`
@@ -18713,7 +18713,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1291` | **RVA:** `0x2AEA0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlValidSid` (the RtlValidSid routine validates a security identifier (SID) by verifying that the revision number is within a known range and that the number of subauthorities is less than the maximum).
+Executes NT runtime library `length sid as unicode string` operation in `ntdll.dll`; delegates to `ntdll!RtlValidSid`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `ntdll!RtlValidSid`
@@ -18736,7 +18736,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1292` | **RVA:** `0x94470`
 
-Loads string (NtRtlStrings subsystem); delegates to `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpAccessResourceData`, `ntdll!LdrResSearchResource`, `ntdll!RtlLocaleNameToLcid`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
+Loads string within the NT runtime library; delegates to `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpAccessResourceData`, `ntdll!LdrResSearchResource`, `ntdll!RtlLocaleNameToLcid`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrpSearchResourceSection_U`, `ntdll!LdrpAccessResourceData`, `ntdll!LdrResSearchResource`, `ntdll!RtlLocaleNameToLcid`
@@ -18790,7 +18790,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1294` | **RVA:** `0xA0E10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Locale Name To Lcid` (NtRtlMisc subsystem); delegates to `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpMatchUserLanguage`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`; invoked by `kernelbase!LoadStringByReference`, `kernelbase!NlsUpdateSystemLocale`, `languageoverlayutil!_SetInstallAndSystemPreferredUILanguage`.
+Executes NT runtime library `locale name to lcid` operation in `ntdll.dll`; delegates to `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpMatchUserLanguage`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpNlsGetNameIndex`, `ntdll!RtlpLoadNlsData`, `ntdll!RtlpIsCustomLocale`, `ntdll!RtlpMatchUserLanguage`, `ntdll!RtlpGetCustomCultureData`, `ntdll!RtlpMatchUILanguage`
@@ -18815,7 +18815,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1295` | **RVA:** `0x104B10`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlLocateExtendedFeature2` (internal/undocumented `ntdll.dll` routine implementing `Rtl Locate Extended Feature2` (NtRtlProcess subsystem); invoked by `ntdll!RtlLocateExtendedFeature`, `ntdll!RtlpUnwindPrologue`).
+Locates extended feature within the NT runtime library; delegates to `ntdll!RtlLocateExtendedFeature2` (locates extended feature2 within the NT runtime library; invoked by `ntdll!RtlLocateExtendedFeature`, `ntdll!RtlpUnwindPrologue`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlLocateExtendedFeature2`
@@ -18839,7 +18839,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1296` | **RVA:** `0x213A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Locate Extended Feature2` (NtRtlProcess subsystem); invoked by `ntdll!RtlLocateExtendedFeature`, `ntdll!RtlpUnwindPrologue`.
+Locates extended feature2 within the NT runtime library; invoked by `ntdll!RtlLocateExtendedFeature`, `ntdll!RtlpUnwindPrologue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `ntdll!RtlLocateExtendedFeature`, `ntdll!RtlpUnwindPrologue`
@@ -18863,7 +18863,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1297` | **RVA:** `0xE5E20`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Locate Legacy Context` (NtRtlProcess subsystem); invoked by `kernelbase!InitializeContext2`, `wow64!Wow64KiUserCallbackDispatcher`, `wow64!Wow64NtRaiseException`.
+Locates legacy context within the NT runtime library; invoked by `kernelbase!InitializeContext2`, `wow64!Wow64KiUserCallbackDispatcher`, `wow64!Wow64NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (6 across corpus):** `kernelbase!InitializeContext2`, `wow64!Wow64KiUserCallbackDispatcher`, `wow64!Wow64NtRaiseException`, `wow64!Wow64PassExceptionToGuest`, `wow64!Wow64pDispatchException`, `wow64!Wow64pSetupExceptionDispatch`
@@ -18885,7 +18885,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1298` | **RVA:** `0x143CC0`
 
-Locks boot status data (NtRtlSync subsystem).
+Locks boot status data within the NT runtime library; invoked by `icsvcvss!VssClientBase::RevertBootStatusDataChanges`, `icsvcvss!VssClientBase::UpdateBootStatusDataToIndicateCleanSh`, `resetengine!PushButtonReset::BootStat::SaveBootStatFile`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (4 across corpus):** `icsvcvss!VssClientBase::RevertBootStatusDataChanges`, `icsvcvss!VssClientBase::UpdateBootStatusDataToIndicateCleanSh`, `resetengine!PushButtonReset::BootStat::SaveBootStatFile`, `srcore!sub_18004F08C`
@@ -18906,7 +18906,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1299` | **RVA:** `0xF9A40`
 
-Locks current thread (NtRtlSync subsystem); delegates to `ntdll!NtLockVirtualMemory`, `ntdll!RtlpLockStack`, `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`; reaches syscall(s) `NtLockVirtualMemory`, `NtUnlockVirtualMemory`.
+Locks current thread within the NT runtime library; delegates to `ntdll!NtLockVirtualMemory`, `ntdll!RtlpLockStack`, `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`; reaches syscall(s) `NtLockVirtualMemory`, `NtUnlockVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtLockVirtualMemory`, `ntdll!RtlpLockStack`, `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`
@@ -18924,7 +18924,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1300` | **RVA:** `0x529B0`
 
-Locks heap (NtRtlMemory subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!DbgPrint`, `ntdll!RtlpBreakPointHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Locks heap within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!DbgPrint`, `ntdll!RtlpBreakPointHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `RtlAcquireSRWLockExclusive`, `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`, `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `RtlEnterCriticalSection`, `Critical Section`, `SRW Lock`
@@ -18948,7 +18948,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1301` | **RVA:** `0xC83A0`
 
-Locks memory block lookaside (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlLockMemoryZone`, `ntdll!RtlpRegisterLockedMemoryBlockLookaside`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Locks memory block lookaside within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlLockMemoryZone`, `ntdll!RtlpRegisterLockedMemoryBlockLookaside`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -18972,7 +18972,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1302` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `lock memory stream region` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlLockMemoryStreamRegion(PVOID stream, ULARGE_INTEGER libOffset, ULARGE_INTEGER cb, ULONG LockType)`
@@ -18995,7 +18995,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1303` | **RVA:** `0xC8420`
 
-Locks memory zone (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlpRegisterLockedMemoryZone`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtLockVirtualMemory`; reaches syscall(s) `NtLockVirtualMemory`, `NtUnlockVirtualMemory`, `NtAlertThreadByThreadIdEx`.
+Locks memory zone within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlpRegisterLockedMemoryZone`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtLockVirtualMemory`; reaches syscall(s) `NtLockVirtualMemory`, `NtUnlockVirtualMemory`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -19019,7 +19019,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1304` | **RVA:** `0xC8750`
 
-Locks module section (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlpLocateModuleSectionInLockedSectionList`, `ntdll!RtlAllocateHeap`, `ntdll!LdrEnumerateLoadedModules`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Locks module section within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlpLocateModuleSectionInLockedSectionList`, `ntdll!RtlAllocateHeap`, `ntdll!LdrEnumerateLoadedModules`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -19043,7 +19043,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1305` | **RVA:** `0xF6120`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlLogStackBackTraceEx` (logs stack back trace ex (NtRtlMisc subsystem); delegates to `ntdll!RtlStdLogStackTrace`, `ntdll!RtlpStdGetRecordedStackTraceIndex`, `ntdll!RtlStdReleaseStackTrace`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`).
+Logs stack back trace within the NT runtime library; delegates to `ntdll!RtlLogStackBackTraceEx`; reaches syscall(s) `NtQueryVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlLogStackBackTraceEx`
@@ -19061,7 +19061,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1306` | **RVA:** `0x14C730`
 
-Logs unexpected codepath (NtRtlMisc subsystem); delegates to `ntdll!UcOnUnexpectedCodePath`; reaches syscall(s) `NtQueryWnfStateData`.
+Logs unexpected codepath within the NT runtime library; delegates to `ntdll!UcOnUnexpectedCodePath`; reaches syscall(s) `NtQueryWnfStateData`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!UcOnUnexpectedCodePath`
@@ -19084,7 +19084,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1307` | **RVA:** `0xA0850`
 
-Looks up atom in atom table (NtRtlSync subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!_wcsicmp`, `ntdll!RtlUnicodeStringToInteger`, `ntdll!RtlpAtomMapAtomToHandleEntry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Looks up atom in atom table within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!_wcsicmp`, `ntdll!RtlUnicodeStringToInteger`, `ntdll!RtlpAtomMapAtomToHandleEntry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -19156,7 +19156,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1310` | **RVA:** `0xC4BD0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlSplay` (the RtlSplay routine rebalances, or "splays," a splay link tree around the specified splay link, making that link the new root of the tree).
+Looks up element generic table full within the NT runtime library; delegates to `ntdll!RtlSplay` (the RtlSplay routine rebalances, or "splays," a splay link tree around the specified splay link, making that link the new root of the tree).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSplay`
@@ -19205,7 +19205,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1312` | **RVA:** `0xE05B0`
 
-Looks up entry hash table (NtRtlMemory subsystem).
+Looks up entry hash table within the NT runtime library; invoked by `bfe!BfeBootTimePolicyPersistAll`, `bfe!BfeConnectionContextFindByInfoSignature`, `bfe!BfeFeIsZombieFilter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (123 across corpus):** `bfe!BfeBootTimePolicyPersistAll`, `bfe!BfeConnectionContextFindByInfoSignature`, `bfe!BfeFeIsZombieFilter`, `bfe!BfeFilterAddRefIkeExemptions`, `bfe!BfeFilterProcessEnumMatch`, `bfe!BfeFindIndirectProviderNameFromHashtable`
@@ -19277,7 +19277,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1315` | **RVA:** `0x1D630`
 
-Looks up function table (NtRtlMisc subsystem); delegates to `ntdll!RtlpxLookupFunctionTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Looks up function table within the NT runtime library; delegates to `ntdll!RtlpxLookupFunctionTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpxLookupFunctionTable`
@@ -19301,7 +19301,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1316` | **RVA:** `0xB1870`
 
-Wrapper in `ntdll.dll` around `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Constructs self relative sd within the NT runtime library; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!memmove`
@@ -19347,7 +19347,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1318` | **RVA:** `0x13E690`
 
-Maps security error to nt status (NtRtlSecurity subsystem).
+Maps security error to nt status within the NT runtime library; invoked by `tspkg!TSObtainRedirectableCreds`, `webclnt!DavOpenCreateConnection`, `wkssvc!NetrUseAdd`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (SecurityError)` across 22 case(s).
 - **Callers (3 across corpus):** `tspkg!TSObtainRedirectableCreds`, `webclnt!DavOpenCreateConnection`, `wkssvc!NetrUseAdd`
@@ -19391,7 +19391,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1320` | **RVA:** `0x36E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Multi Append Unicode String Buffer` (NtRtlStrings subsystem); delegates to `ntdll!memmove`, `ntdll!RtlpEnsureBufferSize`; invoked by `kernel32!BasepCreateActCtx`, `ntdll!RtlAppendPathElement`, `sxssrv!BaseSrvSxsDoSystemDefaultActivationContext`.
+Executes NT runtime library `multi append unicode string buffer` operation in `ntdll.dll`; delegates to `ntdll!memmove`, `ntdll!RtlpEnsureBufferSize`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 2 loop(s) across ~49 decompiled lines.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!RtlpEnsureBufferSize`
@@ -19465,7 +19465,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1323` | **RVA:** `0x147190`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Multiple Allocate Heap` (NtRtlMemory subsystem); delegates to `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Executes NT runtime library `multiple allocate heap` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`
@@ -19491,7 +19491,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1324` | **RVA:** `0x147200`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Multiple Free Heap` (NtRtlMemory subsystem); delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Executes NT runtime library `multiple free heap` operation in `ntdll.dll`; delegates to `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
@@ -19516,7 +19516,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1325` | **RVA:** `0x139D20`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl New Instance Security Object` (NtRtlSecurity subsystem); delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`.
+Executes NT runtime library `new instance security object` operation in `ntdll.dll`; delegates to `ntdll!NtQueryInformationToken`, `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~51 decompiled lines.
 - **Direct Callees:** `ntdll!NtQueryInformationToken`, `ntdll!RtlpNewSecurityObject`
@@ -19547,7 +19547,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1326` | **RVA:** `0x139E70`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl New Security Granted Access` (NtRtlSecurity subsystem); delegates to `ntdll!NtQueryInformationToken`, `ntdll!NtPrivilegeCheck`; reaches syscall(s) `NtPrivilegeCheck`, `NtQueryInformationToken`.
+Executes NT runtime library `new security granted access` operation in `ntdll.dll`; delegates to `ntdll!NtQueryInformationToken`, `ntdll!NtPrivilegeCheck`; reaches syscall(s) `NtPrivilegeCheck`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `DesiredAccess & 0x80000000`, `DesiredAccess & 0x40000000`, `DesiredAccess & 0x20000000`, `DesiredAccess & 0x10000000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationToken`, `ntdll!NtPrivilegeCheck`
@@ -19574,7 +19574,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1327` | **RVA:** `0x105EA0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl New Security Object` (NtRtlSecurity subsystem); delegates to `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`; invoked by `dhcpcsvc!CreateApiEventSecurityDescriptor`, `ifsutil!CANNED_SECURITY::GenerateCannedSd`, `kernelbase!CreatePrivateObjectSecurity`.
+Executes NT runtime library `new security object` operation in `ntdll.dll`; delegates to `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~22 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpNewSecurityObject`
@@ -19602,7 +19602,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1328` | **RVA:** `0xAB8C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl New Security Object Ex` (NtRtlSecurity subsystem); delegates to `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`; invoked by `fstx!ComputeInitialSecurityDescriptor`, `kernelbase!CreatePrivateObjectSecurityEx`, `rpcrt4!RpcpNormalizeSecurityDescriptor`.
+Executes NT runtime library `new security object ex` operation in `ntdll.dll`; delegates to `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~27 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpNewSecurityObject`
@@ -19632,7 +19632,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1329` | **RVA:** `0x1020A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl New Security Object With Multiple Inheritance` (NtRtlSecurity subsystem); delegates to `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`; invoked by `kernelbase!CreatePrivateObjectSecurityWithMultipleInheritance`.
+Executes NT runtime library `new security object with multiple inheritance` operation in `ntdll.dll`; delegates to `ntdll!RtlpNewSecurityObject`; reaches syscall(s) `NtAccessCheck`, `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~25 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpNewSecurityObject`
@@ -19663,7 +19663,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1330` | **RVA:** `0xFB180`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Normalize Process Params` (NtRtlProcess subsystem); invoked by `ntdll!LdrpInitializeProcess`, `ntdll!RtlCreateUserProcessEx`, `vfprint!IsThisProcessName`.
+Normalizes process params within the NT runtime library; invoked by `ntdll!LdrpInitializeProcess`, `ntdll!RtlCreateUserProcessEx`, `vfprint!IsThisProcessName`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (4 across corpus):** `ntdll!LdrpInitializeProcess`, `ntdll!RtlCreateUserProcessEx`, `vfprint!IsThisProcessName`, `vfprint!RtlNormalizeProcessParams_0`
@@ -19684,7 +19684,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1331` | **RVA:** `0x13E7A0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlnormalizesecuritydescriptor)
 
-Examines a security descriptor for ways to modify its layout.
+Examines a security descriptor for ways to modify its layout. In `ntdll.dll`, it accepts 5 parameter(s) (`SecurityDescriptor`, `SecurityDescriptorLength`, `NewSecurityDescriptor`, `NewSecurityDescriptorLength` (+1 more)); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinueEx`; returns `BOOLEAN`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlValidSecurityDescriptor`, `ntdll!RtlLengthSecurityDescriptor`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`, `ntdll!RtlpNormalizeAcl`, `ntdll!RtlLengthRequiredSid`, `ntdll!memmove`
@@ -19710,7 +19710,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1332` | **RVA:** `0xBFB50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Normalize String` (NtRtlStrings subsystem); delegates to `ntdll!RtlpGetNormalization`, `ntdll!Normalization__Normalize`, `ntdll!Normalization__GuessCharCountBySize`; reaches syscall(s) `NtGetNlsSectionPtr`; invoked by `kernelbase!GetNormalizedBuffer`, `kernelbase!GetPartialFormCChar`, `kernelbase!LCMapStringEx`.
+Normalizes string within the NT runtime library; delegates to `ntdll!RtlpGetNormalization`, `ntdll!Normalization__Normalize`, `ntdll!Normalization__GuessCharCountBySize`; reaches syscall(s) `NtGetNlsSectionPtr`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpGetNormalization`, `ntdll!Normalization__Normalize`, `ntdll!Normalization__GuessCharCountBySize`
@@ -19737,7 +19737,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1333` | **RVA:** `0x14B3F0`
 
-Delivers notification for feature toggle usage (NtRtlProcess subsystem); delegates to `ntdll!__ft_record_impression`, `ntdll!RtlpFtQueryConfiguration`, `ntdll!__ft_has_proxy`, `ntdll!RtlpFtSendUsageNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
+Delivers notification for feature toggle usage within the NT runtime library; delegates to `ntdll!__ft_record_impression`, `ntdll!RtlpFtQueryConfiguration`, `ntdll!__ft_has_proxy`, `ntdll!RtlpFtSendUsageNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!__ft_record_impression`, `ntdll!RtlpFtQueryConfiguration`, `ntdll!__ft_has_proxy`, `ntdll!RtlpFtSendUsageNotification`
@@ -19761,7 +19761,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1334` | **RVA:** `0xD45E0`
 
-Delivers notification for feature usage (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcSendFeatureUsageNotifications`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
+Delivers notification for feature usage within the NT runtime library; delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcSendFeatureUsageNotifications`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcSendFeatureUsageNotifications`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`
@@ -19784,7 +19784,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1335` | **RVA:** `0x3310`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Nt Path Name To Dos Path Name` (NtRtlStrings subsystem); delegates to `ntdll!RtlPrefixUnicodeString`, `ntdll!memmove`, `ntdll!RtlDetermineDosPathNameType_Ustr`, `ntdll!RtlpEnsureBufferSize`; invoked by `aeinv!AslPathWildcardFindNext`, `apphelp!AslPathWildcardFindNext`, `apphelp!ConvertNtPathToDosPath`.
+Executes NT runtime library `nt path name to dos path name` operation in `ntdll.dll`; delegates to `ntdll!RtlPrefixUnicodeString`, `ntdll!memmove`, `ntdll!RtlDetermineDosPathNameType_Ustr`, `ntdll!RtlpEnsureBufferSize`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlPrefixUnicodeString`, `ntdll!memmove`, `ntdll!RtlDetermineDosPathNameType_Ustr`, `ntdll!RtlpEnsureBufferSize`
@@ -19933,7 +19933,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1342` | **RVA:** `0x1430B0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlNumberOfSetBitsEx` (internal/undocumented `ntdll.dll` routine implementing `Rtl Number Of Set Bits Ex` (NtRtlMisc subsystem); invoked by `ntdll!RtlNumberOfClearBitsEx`).
+Executes NT runtime library `number of clear bits ex` operation in `ntdll.dll`; delegates to `ntdll!RtlNumberOfSetBitsEx` (executes NT runtime library `number of set bits ex` operation in `ntdll.dll`; invoked by `ntdll!RtlNumberOfClearBitsEx`).
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlNumberOfSetBitsEx`
@@ -19954,7 +19954,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1343` | **RVA:** `0x1430E0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlNumberOfSetBitsInRange` (internal/undocumented `ntdll.dll` routine implementing `Rtl Number Of Set Bits In Range` (NtRtlMisc subsystem); invoked by `ntdll!RtlNumberOfClearBitsInRange`, `rdbui!RtlpSparseBitmapCtxCountRangeBits`, `sysmain!RtlpSparseBitmapCtxCountRangeBits`).
+Executes NT runtime library `number of clear bits in range` operation in `ntdll.dll`; delegates to `ntdll!RtlNumberOfSetBitsInRange`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `ntdll!RtlNumberOfSetBitsInRange`
@@ -19999,7 +19999,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1345` | **RVA:** `0x1048A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Number Of Set Bits Ex` (NtRtlMisc subsystem); invoked by `ntdll!RtlNumberOfClearBitsEx`.
+Executes NT runtime library `number of set bits ex` operation in `ntdll.dll`; invoked by `ntdll!RtlNumberOfClearBitsEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `ntdll!RtlNumberOfClearBitsEx`
@@ -20020,7 +20020,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1346` | **RVA:** `0x143110`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Number Of Set Bits In Range` (NtRtlMisc subsystem); invoked by `ntdll!RtlNumberOfClearBitsInRange`, `rdbui!RtlpSparseBitmapCtxCountRangeBits`, `sysmain!RtlpSparseBitmapCtxCountRangeBits`.
+Executes NT runtime library `number of set bits in range` operation in `ntdll.dll`; invoked by `ntdll!RtlNumberOfClearBitsInRange`, `rdbui!RtlpSparseBitmapCtxCountRangeBits`, `sysmain!RtlpSparseBitmapCtxCountRangeBits`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (9 across corpus):** `ntdll!RtlNumberOfClearBitsInRange`, `rdbui!RtlpSparseBitmapCtxCountRangeBits`, `sysmain!RtlpSparseBitmapCtxCountRangeBits`, `urefs!CmsVolumeContainer::ContainerRangeToCompactedRange`, `urefs!CsalvVolumeContainer::ContainerRangeToCompactedRange`, `urefs!CmsVolumeContainer::PinBaseContainerForDeleteQueue`
@@ -20137,7 +20137,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1351` | **RVA:** `0xE24F0`
 
-Opens a handle or reference to cross process emulator work connection (NtRtlProcess subsystem); delegates to `ntdll!RtlIsCurrentProcess`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `ntdll!NtDuplicateObject`; reaches syscall(s) `NtClose`, `NtCompareObjects`, `NtDuplicateObject`.
+Opens a handle or reference to cross process emulator work connection within the NT runtime library; delegates to `ntdll!RtlIsCurrentProcess`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `ntdll!NtDuplicateObject`; reaches syscall(s) `NtClose`, `NtCompareObjects`, `NtDuplicateObject`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!RtlIsCurrentProcess`, `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`, `ntdll!NtDuplicateObject`, `ntdll!NtMapViewOfSection`, `ntdll!NtUnmapViewOfSection`, `ntdll!NtClose`
@@ -20162,7 +20162,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1352` | **RVA:** `0x9B660`
 
-Opens a handle or reference to current user (NtRtlMisc subsystem); delegates to `ntdll!RtlFormatCurrentUserKeyPath`, `ntdll!NtOpenKey`, `ntdll!RtlpSysVolFree`, `ntdll!wcslen`; reaches syscall(s) `NtOpenKey`.
+Opens a handle or reference to current user within the NT runtime library; delegates to `ntdll!RtlFormatCurrentUserKeyPath`, `ntdll!NtOpenKey`, `ntdll!RtlpSysVolFree`, `ntdll!wcslen`; reaches syscall(s) `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Executes 5 conditional branch(es) and 0 loop(s) across ~43 decompiled lines.
 - **Direct Callees:** `ntdll!RtlFormatCurrentUserKeyPath`, `ntdll!NtOpenKey`, `ntdll!RtlpSysVolFree`, `ntdll!wcslen`
@@ -20186,7 +20186,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1353` | **RVA:** `0x14C9C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Os Deployment State` (NtRtlMisc subsystem); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
+Executes NT runtime library `os deployment state` operation in `ntdll.dll`; delegates to `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`
@@ -20208,7 +20208,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1354` | **RVA:** `0x14C740`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Overwrite Feature Configuration Buffer` (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcValidateFeatureConfigurationBuffer`, `ntdll!NtSetSystemInformation`; reaches syscall(s) `NtSetSystemInformation`.
+Executes NT runtime library `overwrite feature configuration buffer` operation in `ntdll.dll`; delegates to `ntdll!RtlpFcValidateFeatureConfigurationBuffer`, `ntdll!NtSetSystemInformation`; reaches syscall(s) `NtSetSystemInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcValidateFeatureConfigurationBuffer`, `ntdll!NtSetSystemInformation`
@@ -20233,7 +20233,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1355` | **RVA:** `0x10D700`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Owner Aces Present` (NtRtlSecurity subsystem); delegates to `ntdll!RtlpOwnerAcesPresent`; invoked by `authz!AuthzpAccessCheckWithCaching`, `authz!AuthzpNormalAccessCheckWithoutCaching`, `lsasrv!LsapUpdateCAPEFlags`.
+Executes NT runtime library `owner aces present` operation in `ntdll.dll`; delegates to `ntdll!RtlpOwnerAcesPresent`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpOwnerAcesPresent`
@@ -20279,7 +20279,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1357` | **RVA:** `0x1417B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Pin Atom In Atom Table` (NtRtlSync subsystem); delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpAtomMapAtomToHandleEntry`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Pins atom in atom table within the NT runtime library; delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpAtomMapAtomToHandleEntry`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `SRW Lock`
@@ -20303,7 +20303,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1358` | **RVA:** `0xE2EF0`
 
-Pops frame (NtRtlMisc subsystem).
+Pops frame within the NT runtime library; invoked by `sxs!CDeque<CHashTable<...>::CBucket,32>::Clear<CHashTabl`, `sxs!CDeque<CHashTable<CCountedStringHolder<...> const & `, `sxs!CDeque<...>::Clear<...>`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (241 across corpus):** `sxs!CDeque<CHashTable<...>::CBucket,32>::Clear<CHashTabl`, `sxs!CDeque<CHashTable<CCountedStringHolder<...> const & `, `sxs!CDeque<...>::Clear<...>`, `sxs!FusionWin32ResizeArray<unsigned char>`, `sxs!FusionWin32ResizeArray<CGenericStringBuffer<...> >`
@@ -20324,7 +20324,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1359` | **RVA:** `0xDA200`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Prefix String` (NtRtlStrings subsystem); delegates to `ntdll!RtlUpperChar`, `ntdll!memcmp`; invoked by `kernel32!BasepGetComputerNameFromNtPath`, `kernelbase!WaitNamedPipeW`, `shell32!BasepGetComputerNameFromNtPath`.
+Executes NT runtime library `prefix string` operation in `ntdll.dll`; delegates to `ntdll!RtlUpperChar`, `ntdll!memcmp`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlUpperChar`, `ntdll!memcmp`
@@ -20372,7 +20372,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1361` | **RVA:** `0x163DD0`
 
-Prepares for process cloning (NtRtlProcess subsystem); delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpFlsClonePrepare`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Prepares for process cloning within the NT runtime library; delegates to `ntdll!LdrpDrainWorkQueue`, `ntdll!LdrpAcquireLoaderLock`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpFlsClonePrepare`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`, `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `LdrpAcquireLoaderLock`, `RtlEnterCriticalSection`, `RtlAcquireSRWLockShared`, `RtlAcquireSRWLockExclusive`, `Critical Section`, `SRW Lock`
@@ -20392,7 +20392,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1362` | **RVA:** `0xF0730`
 
-Processes fls data (NtRtlProcess subsystem); delegates to `ntdll!RtlpFlsDataCleanup`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtQueryPerformanceCounter`.
+Processes fls data within the NT runtime library; delegates to `ntdll!RtlpFlsDataCleanup`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpFlsDataCleanup`
@@ -20416,7 +20416,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1363` | **RVA:** `0x66CA0`
 
-Changes protection for heap (NtRtlMemory subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpGetHeapProtection`, `ntdll!RtlpProtectHeap`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Changes protection for heap within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpGetHeapProtection`, `ntdll!RtlpProtectHeap`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -20441,7 +20441,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1364` | **RVA:** `0xEF370`
 
-Publishes wnf state data (NtWnf subsystem); delegates to `ntdll!NtUpdateWnfStateData`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlpWnfETWEventPublish`; reaches syscall(s) `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`.
+Publishes wnf state data within the NT runtime library; delegates to `ntdll!NtUpdateWnfStateData`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlpWnfETWEventPublish`; reaches syscall(s) `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!NtUpdateWnfStateData`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlpWnfETWEventPublish`
@@ -20468,7 +20468,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1365` | **RVA:** `0xE11E0`
 
-Pushes frame (NtRtlMisc subsystem).
+Pushes frame within the NT runtime library; invoked by `sxs!CSSGenCtx::Add`, `sxs!CHashTable<CCountedStringHolder<...> const & __ptr64`, `sxs!CFrame::BaseEnter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (79 across corpus):** `sxs!CSSGenCtx::Add`, `sxs!CHashTable<CCountedStringHolder<...> const & __ptr64`, `sxs!CFrame::BaseEnter`, `sxs!CNodeFactory::BeginChildren`, `sxs!CGenericBaseStringBuffer<CUnicodeCharTraits>::Clear`, `sxs!CFileStreamBase::Close`
@@ -20489,7 +20489,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1366` | **RVA:** `0xEA930`
 
-Queries activation context application settings (NtRtlProcess subsystem); delegates to `ntdll!RtlpLocateActivationContextSection`, `ntdll!wcslen`, `ntdll!RtlpFindUnicodeStringInSection`, `ntdll!memmove`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtQueryDebugFilterState`.
+Queries activation context application settings within the NT runtime library; delegates to `ntdll!RtlpLocateActivationContextSection`, `ntdll!wcslen`, `ntdll!RtlpFindUnicodeStringInSection`, `ntdll!memmove`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtQueryDebugFilterState`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpLocateActivationContextSection`, `ntdll!wcslen`, `ntdll!memset`, `ntdll!RtlpFindUnicodeStringInSection`, `ntdll!memmove`, `ntdll!DbgPrintEx`
@@ -20518,7 +20518,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1367` | **RVA:** `0xD4530`
 
-Queries all feature configurations (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
+Queries all feature configurations within the NT runtime library; delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`
@@ -20544,7 +20544,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1368` | **RVA:** `0xD3F80`
 
-Queries all internal feature configurations (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`; invoked by `fcon!StagingControls_EnumerateFeatures<_RTL_FEATURE_CONFI`.
+Queries all internal feature configurations within the NT runtime library; delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`
@@ -20570,7 +20570,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1369` | **RVA:** `0x14C7F0`
 
-Queries all internal runtime feature configurations (NtRtlMemory subsystem); delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcQueryAllGovernedFeaturesFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
+Queries all internal runtime feature configurations within the NT runtime library; delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcQueryAllGovernedFeaturesFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet`, `ntdll!RtlpFcQueryAllGovernedFeaturesFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`
@@ -20596,7 +20596,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1370` | **RVA:** `0xA36E0`
 
-Queries atom in atom table (NtRtlSync subsystem); delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpAtomMapAtomToHandleEntry`, `ntdll!memmove`, `ntdll!_snwprintf_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Queries atom in atom table within the NT runtime library; delegates to `ntdll!RtlpLockAtomTable`, `ntdll!RtlpAtomMapAtomToHandleEntry`, `ntdll!memmove`, `ntdll!_snwprintf_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `SRW Lock`
@@ -20625,7 +20625,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1371` | **RVA:** `0x86960`
 
-Queries critical section owner (NtRtlMemory subsystem); delegates to `ntdll!RtlAbPostRelease`, `ntdll!NtReadVirtualMemory`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtReadVirtualMemory`, `NtSetInformationThread`.
+Queries critical section owner within the NT runtime library; delegates to `ntdll!RtlAbPostRelease`, `ntdll!NtReadVirtualMemory`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtReadVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -20671,7 +20671,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1373` | **RVA:** `0x144220`
 
-Queries dynamic time zone information (NtRtlMisc subsystem); delegates to `ntdll!RtlpQueryTimeZoneInformationWorker`; reaches syscall(s) `NtClose`.
+Queries dynamic time zone information within the NT runtime library; delegates to `ntdll!RtlpQueryTimeZoneInformationWorker`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpQueryTimeZoneInformationWorker`
@@ -20693,7 +20693,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1374` | **RVA:** `0xFAC80`
 
-Queries elevation flags (NtRtlMisc subsystem).
+Queries elevation flags within the NT runtime library; invoked by `appinfo!sub_180015E40`, `appinfo!sub_18005455C`, `cloudap!LUAIsShadowAdminEnabled`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Callers (42 across corpus):** `appinfo!sub_180015E40`, `appinfo!sub_18005455C`, `cloudap!LUAIsShadowAdminEnabled`, `clouddomainjoindatamodelserver!sub_180048058`, `cloudexperiencehost!sub_180069264`, `combase!LUAIsShadowAdminEnabled`
@@ -20714,7 +20714,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1375` | **RVA:** `0xB8670`
 
-Queries environment variable (NtRtlProcess subsystem); delegates to `ntdll!_wcsnicmp`, `ntdll!RtlpQueryPseudoEnvironmentVariable`, `ntdll!RtlEnterCriticalSection`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Queries environment variable within the NT runtime library; delegates to `ntdll!_wcsnicmp`, `ntdll!RtlpQueryPseudoEnvironmentVariable`, `ntdll!RtlEnterCriticalSection`, `ntdll!memmove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -20743,7 +20743,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1376` | **RVA:** `0xB83A0`
 
-Queries environment variable u (NtRtlProcess subsystem); delegates to `ntdll!RtlQueryEnvironmentVariable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Queries environment variable u within the NT runtime library; delegates to `ntdll!RtlQueryEnvironmentVariable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
 - **Direct Callees:** `ntdll!RtlQueryEnvironmentVariable`
@@ -20768,7 +20768,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1377` | **RVA:** `0xD47F0`
 
-Queries feature configuration (NtRtlProcess subsystem); delegates to `ntdll!RtlQueryInternalFeatureConfiguration`, `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
+Queries feature configuration within the NT runtime library; delegates to `ntdll!RtlQueryInternalFeatureConfiguration`, `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlQueryInternalFeatureConfiguration`, `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromKernel`, `ntdll!RtlpFcConvertFeatureConfigurationsInternalToExternal`
@@ -20794,7 +20794,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1378` | **RVA:** `0xF8E90`
 
-Queries feature configuration change stamp (NtRtlProcess subsystem).
+Queries feature configuration change stamp within the NT runtime library; invoked by `fcon!RtlStagingConfigUpdate::RtlStagingConfigUpdate`, `fcon!FseRtlUtils::FseStore::RefreshIfNeeded`, `fcon!StagingControls_RestoreLKGFeatureConfigurations`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (4 across corpus):** `fcon!RtlStagingConfigUpdate::RtlStagingConfigUpdate`, `fcon!FseRtlUtils::FseStore::RefreshIfNeeded`, `fcon!StagingControls_RestoreLKGFeatureConfigurations`, `fcon!GovernedFeatureSubscriptionManager::UpdateGovernedFe`
@@ -20811,7 +20811,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1379` | **RVA:** `0xD44B0`
 
-Queries feature usage notification subscriptions (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllFeatureUsageSubscriptionNotificationsFromB`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
+Queries feature usage notification subscriptions within the NT runtime library; delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllFeatureUsageSubscriptionNotificationsFromB`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryAllFeatureUsageSubscriptionNotificationsFromB`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`
@@ -20835,7 +20835,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1380` | **RVA:** `0x87480`
 
-Queries heap information (NtRtlMemory subsystem); delegates to `ntdll!RtlpQueryMemoryUsageInformation`, `ntdll!RtlpHpStackTraceSerialize`, `ntdll!RtlpHpTagQueryTags`, `ntdll!RtlpQueryExtendedHeapInformation`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMapViewOfSection`.
+Queries heap information within the NT runtime library; delegates to `ntdll!RtlpQueryMemoryUsageInformation`, `ntdll!RtlpHpStackTraceSerialize`, `ntdll!RtlpHpTagQueryTags`, `ntdll!RtlpQueryExtendedHeapInformation`; reaches syscall(s) `NtClose`, `NtCreateSection`, `NtMapViewOfSection`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (HeapInformationClass)` across 7 case(s) (incl. `0`, `1`, `2`, `4`, `5`, `7`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpQueryMemoryUsageInformation`, `ntdll!RtlpHpStackTraceSerialize`, `ntdll!RtlpHpTagQueryTags`, `ntdll!RtlpQueryExtendedHeapInformation`
@@ -20862,7 +20862,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1381` | **RVA:** `0x19A0`
 
-Queries image mitigation policy (NtRtlProcess subsystem); delegates to `ntdll!RtlInitUnicodeStringEx`, `ntdll!wcslen`, `ntdll!RtlpOpenImageFileOptionsKeyEx`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
+Queries image mitigation policy within the NT runtime library; delegates to `ntdll!RtlInitUnicodeStringEx`, `ntdll!wcslen`, `ntdll!RtlpOpenImageFileOptionsKeyEx`, `ntdll!NtQueryValueKey`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v61 & 3)` across 3 case(s) (incl. `1`, `2`, `3`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `ntdll!wcslen`, `ntdll!RtlpOpenImageFileOptionsKeyEx`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`, `ntdll!memmove`, `ntdll!memset`, `ntdll!RtlpQueryEafPlusModuleList`, `ntdll!NtOpenKey`
@@ -20889,7 +20889,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1382` | **RVA:** `0xDC790`
 
-Queries information acl (NtRtlSecurity subsystem).
+Queries information acl within the NT runtime library; invoked by `clouddomainjoindatamodelserver!sub_180012384`, `cloudexperiencehostuser!BuildUserSD`, `credentialenrollmentmanagerforuser!sub_180008DB0`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (47 across corpus):** `clouddomainjoindatamodelserver!sub_180012384`, `cloudexperiencehostuser!BuildUserSD`, `credentialenrollmentmanagerforuser!sub_180008DB0`, `efswrt!BuildUserSD`, `ifsutil!CANNED_SECURITY::GenerateCannedAcl`, `ifsutil!CANNED_SECURITY::GenerateCannedNewRootAcl`
@@ -20913,7 +20913,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1383` | **RVA:** `0x21E00`
 
-Queries information activation context (NtRtlProcess subsystem); delegates to `ntdll!RtlpQueryInformationActivationContextDetailedInformation`, `ntdll!DbgPrintEx`, `ntdll!RtlPcToFileHeader`, `ntdll!LdrpFindLoadedDllByHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
+Queries information activation context within the NT runtime library; delegates to `ntdll!RtlpQueryInformationActivationContextDetailedInformation`, `ntdll!DbgPrintEx`, `ntdll!RtlPcToFileHeader`, `ntdll!LdrpFindLoadedDllByHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dispatches `switch (ActivationContextInformationClass)` across 6 case(s) (incl. `ActivationContextDetailedInformation`, `AssemblyDetailedInformationInActivationContext`, `FileInformationInAssemblyOfAssemblyInActivationContext`, `RunlevelInformationInActivationContext`, `CompatibilityInformationInActivationContext`, `ActivationContextManifestResourceName`); Checks flag/bitmask branch(es): `Flags & 0x3FFFFFF8`, `Flags & 0x80000000`, `Flags & 0x40000000`.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -20943,7 +20943,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1384` | **RVA:** `0xF4470`
 
-Queries information active activation context (NtRtlProcess subsystem); delegates to `ntdll!RtlQueryInformationActivationContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
+Queries information active activation context within the NT runtime library; delegates to `ntdll!RtlQueryInformationActivationContext`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~18 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlQueryInformationActivationContext`
@@ -20969,7 +20969,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1385` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `query interface memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlQueryInterfaceMemoryStream(PVOID stream, const GUID* riid, PVOID* Object)`
@@ -20991,7 +20991,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1386` | **RVA:** `0xD4730`
 
-Queries internal feature configuration (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromKernel`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`; invoked by `fcon!LegacyFeatureStateProvider::GetFeatureState`, `fcon!ConfigurationManagement::Flags::LegacyFlagConfigurat`, `fcon!FConFeatureStateProvider::QueryAllVelocityBuffers`.
+Queries internal feature configuration within the NT runtime library; delegates to `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromKernel`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQuerySystemInformationEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcReferenceFeatureConfigurationBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromBufferSet`, `ntdll!RtlpFcBufferManagerDereferenceBuffers`, `ntdll!RtlpFcQueryFeatureConfigurationFromKernel`
@@ -21017,7 +21017,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1387` | **RVA:** `0x13D670`
 
-Queries module information (NtRtlMisc subsystem); delegates to `ntdll!NtQuerySystemInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Queries module information within the NT runtime library; delegates to `ntdll!NtQuerySystemInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQuerySystemInformation`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`
@@ -21041,7 +21041,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1388` | **RVA:** `0xBAF70`
 
-Queries package claims (NtRtlMisc subsystem); delegates to `ntdll!NtQuerySecurityAttributesToken`, `ntdll!RtlStringCbPrintfExW`, `ntdll!RtlGUIDFromString`; reaches syscall(s) `NtQuerySecurityAttributesToken`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Queries package claims within the NT runtime library; delegates to `ntdll!NtQuerySecurityAttributesToken`, `ntdll!RtlStringCbPrintfExW`, `ntdll!RtlGUIDFromString`; reaches syscall(s) `NtQuerySecurityAttributesToken`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQuerySecurityAttributesToken`, `ntdll!RtlStringCbPrintfExW`, `ntdll!RtlGUIDFromString`
@@ -21128,7 +21128,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1391` | **RVA:** `0x8AE10`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryPerformanceCounter` (queries performance counter (NtTimePower subsystem); delegates to `ntoskrnl!KeQueryPerformanceCounter`, `ntoskrnl!ExRaiseDatatypeMisalignment`).
+Queries performance counter within the NT runtime library; delegates to `ntdll!NtQueryPerformanceCounter`; reaches syscall(s) `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryPerformanceCounter`
@@ -21151,7 +21151,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1392` | **RVA:** `0xE0F20`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `query performance frequency` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Callers (667 across corpus):** `aadauthhelper!FidoSessionHelper::GetClientDataInternal`, `activationmanager!Execution::ActivationManagerShim::InitializeStaticIn`, `agentactivationruntime!Microsoft::VoiceAgentServices::ClientKeywordDetector`, `agentactivationruntimewindows!<lambda_bedac3d5792508f1454c95ed0fbf3062>::operator(`, `agentactivationruntimewindows!Microsoft::VoiceAgentServices::Windows::AgentActivat`, `agentactivationruntimewindows!Microsoft::VoiceAgentServices::Windows::DetectorMana`
@@ -21172,7 +21172,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1393` | **RVA:** `0x148B60`
 
-Queries pointer mapping (NtRtlMisc subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Queries pointer mapping within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -21196,7 +21196,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1394` | **RVA:** `0x146BB0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtManageWobTicket` (internal/undocumented `ntdll.dll` routine implementing `Nt Manage Wob Ticket` (NtProcess subsystem); delegates to `ntoskrnl!PspQueryWobTicketPriority`, `ntoskrnl!PspQueryWobTicketQos`, `ntoskrnl!RtlWriteULongToUser`; invoked by `ntdll!RtlQueryPriorityForWobTicket`, `ntdll!RtlQueryQosForWobTicket`, `wow64!whNtManageWobTicket`).
+Queries priority for wob ticket within the NT runtime library; delegates to `ntdll!NtManageWobTicket`; reaches syscall(s) `NtManageWobTicket`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
 - **Direct Callees:** `ntdll!NtManageWobTicket`
@@ -21219,7 +21219,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1395` | **RVA:** `0x87670`
 
-Queries process back trace information (NtRtlProcess subsystem); delegates to `ntdll!NtAllocateVirtualMemory`, `ntdll!memmove`; reaches syscall(s) `NtAllocateVirtualMemory`.
+Queries process back trace information within the NT runtime library; delegates to `ntdll!NtAllocateVirtualMemory`, `ntdll!memmove`; reaches syscall(s) `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtAllocateVirtualMemory`, `ntdll!memmove`
@@ -21242,7 +21242,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1396` | **RVA:** `0x854E0`
 
-Queries process debug information (NtRtlProcess subsystem); delegates to `ntdll!NtOpenProcess`, `ntdll!NtDuplicateObject`, `ntdll!NtReadVirtualMemory`, `ntdll!NtClose`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateThreadEx`.
+Queries process debug information within the NT runtime library; delegates to `ntdll!NtOpenProcess`, `ntdll!NtDuplicateObject`, `ntdll!NtReadVirtualMemory`, `ntdll!NtClose`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateThreadEx`; synchronizes via `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0x3FFFFFBE`, `Flags & 0x40000000`, `Flags & 0x80000000`, `Flags & 0x41`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -21268,7 +21268,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1397` | **RVA:** `0x86D00`
 
-Queries process heap information (NtRtlMemory subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpEnumProcessHeaps`, `ntdll!RtlpGetHeapTag`, `ntdll!RtlStringCbPrintfW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSection`.
+Queries process heap information within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpEnumProcessHeaps`, `ntdll!RtlpGetHeapTag`, `ntdll!RtlStringCbPrintfW`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSection`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -21292,7 +21292,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1398` | **RVA:** `0x878F0`
 
-Queries process lock information (NtRtlSync subsystem); delegates to `ntdll!RtlpCommitQueryDebugInfo`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Queries process lock information within the NT runtime library; delegates to `ntdll!RtlpCommitQueryDebugInfo`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -21332,7 +21332,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1400` | **RVA:** `0x148C20`
 
-Queries property store (NtRtlMisc subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!bsearch`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Queries property store within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!bsearch`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -21356,7 +21356,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1401` | **RVA:** `0xF33A0`
 
-Queries protected policy (NtRtlMisc subsystem); delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!bsearch`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Queries protected policy within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockShared`, `ntdll!bsearch`, `ntdll!RtlReleaseSRWLockShared`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -21381,7 +21381,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1402` | **RVA:** `0x146C10`
 
-Wrapper in `ntdll.dll` around `ntdll!NtManageWobTicket` (internal/undocumented `ntdll.dll` routine implementing `Nt Manage Wob Ticket` (NtProcess subsystem); delegates to `ntoskrnl!PspQueryWobTicketPriority`, `ntoskrnl!PspQueryWobTicketQos`, `ntoskrnl!RtlWriteULongToUser`; invoked by `ntdll!RtlQueryPriorityForWobTicket`, `ntdll!RtlQueryQosForWobTicket`, `wow64!whNtManageWobTicket`).
+Queries qos for wob ticket within the NT runtime library; delegates to `ntdll!NtManageWobTicket`; reaches syscall(s) `NtManageWobTicket`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `ntdll!NtManageWobTicket`
@@ -21461,7 +21461,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1405` | **RVA:** `0xDD180`
 
-Queries registry values ex (NtRtlMisc subsystem); delegates to `ntdll!RtlpQueryRegistryValues`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateKey`.
+Queries registry values ex within the NT runtime library; delegates to `ntdll!RtlpQueryRegistryValues`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtCreateKey`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpQueryRegistryValues`
@@ -21488,7 +21488,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1406` | **RVA:** `0x109040`
 
-Queries resource policy (NtRtlSync subsystem); delegates to `ntdll!RtlpQueryPhysicalMemoryPolicy`, `ntdll!RtlGetNtSystemRoot`, `ntdll!RtlpQueryDiskWriteConstraintPolicy`, `ntdll!RtlpQueryDiskSpeedPolicy`; reaches syscall(s) `NtClose`, `NtCreateFile`, `NtDeviceIoControlFile`.
+Queries resource policy within the NT runtime library; delegates to `ntdll!RtlpQueryPhysicalMemoryPolicy`, `ntdll!RtlGetNtSystemRoot`, `ntdll!RtlpQueryDiskWriteConstraintPolicy`, `ntdll!RtlpQueryDiskSpeedPolicy`; reaches syscall(s) `NtClose`, `NtCreateFile`, `NtDeviceIoControlFile`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a1)` across 4 case(s) (incl. `0`, `1`, `2`, `3`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpQueryPhysicalMemoryPolicy`, `ntdll!RtlGetNtSystemRoot`, `ntdll!RtlpQueryDiskWriteConstraintPolicy`, `ntdll!RtlpQueryDiskSpeedPolicy`, `ntdll!RtlGetSuiteMask`, `ntdll!RtlpQueryDiskSpacePolicy`
@@ -21514,7 +21514,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1407` | **RVA:** `0x105640`
 
-Queries security object (NtRtlSecurity subsystem); delegates to `ntdll!RtlpFilterSacl`, `ntdll!memmove`.
+Queries security object within the NT runtime library; delegates to `ntdll!RtlpFilterSacl`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `SecurityInformation & 0x3F8`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFilterSacl`, `ntdll!memmove`
@@ -21540,7 +21540,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1408` | **RVA:** `0x147270`
 
-Queries tag heap (NtRtlMemory subsystem); delegates to `ntdll!RtlDebugQueryTagHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`.
+Queries tag heap within the NT runtime library; delegates to `ntdll!RtlDebugQueryTagHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -21585,7 +21585,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1410` | **RVA:** `0x138DE0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows).
+Queries thread profiling within the NT runtime library; delegates to `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtQueryInformationThread`
@@ -21609,7 +21609,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1411` | **RVA:** `0x1066D0`
 
-Queries time zone information (NtRtlMisc subsystem); delegates to `ntdll!RtlpQueryTimeZoneInformationWorker`; reaches syscall(s) `NtClose`.
+Queries time zone information within the NT runtime library; delegates to `ntdll!RtlpQueryTimeZoneInformationWorker`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpQueryTimeZoneInformationWorker`
@@ -21632,7 +21632,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1412` | **RVA:** `0x100FA0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQuerySecurityAttributesToken` (queries security attributes token (NtSecurity subsystem); delegates to `ntoskrnl!ExRaiseAccessViolation`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!SepCaptureUnicodeStringArray`, `ntoskrnl!SepReferenceTokenByHandle`).
+Queries token host id as ulong64 within the NT runtime library; delegates to `ntdll!NtQuerySecurityAttributesToken`; reaches syscall(s) `NtQuerySecurityAttributesToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQuerySecurityAttributesToken`
@@ -21656,7 +21656,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1413` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `query ums thread information` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlQueryUmsThreadInformation()`
@@ -21672,7 +21672,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1414` | **RVA:** `0x533C0`
 
-Queries unbiased interrupt time (NtRtlMisc subsystem); delegates to `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlpLogSetLastWin32ErrorEvent`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Queries unbiased interrupt time within the NT runtime library; delegates to `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlpLogSetLastWin32ErrorEvent`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlpLogSetLastWin32ErrorEvent`
@@ -21695,7 +21695,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1415` | **RVA:** `0x14CCC0`
 
-Queries validation runlevel (NtRtlMemory subsystem); delegates to `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
+Queries validation runlevel within the NT runtime library; delegates to `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryValueKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtOpenKey`, `ntdll!NtQueryValueKey`, `ntdll!NtClose`
@@ -21717,7 +21717,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1416` | **RVA:** `0xFC020`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryWnfStateNameInformation` (queries wnf state name information (NtTimePower subsystem); delegates to `ntoskrnl!ExpCaptureWnfStateName`, `ntoskrnl!ExpWnfCaptureScopeInstanceId`, `ntoskrnl!ProbeForWrite`, `ntoskrnl!ExpWnfCheckCrossScopeAccess`).
+Queries wnf meta notification within the NT runtime library; delegates to `ntdll!NtQueryWnfStateNameInformation`; reaches syscall(s) `NtQueryWnfStateNameInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtQueryWnfStateNameInformation`
@@ -21743,7 +21743,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1417` | **RVA:** `0x95720`
 
-Queries wnf state data (NtWnf subsystem); delegates to `ntdll!RtlQueryWnfStateDataWithExplicitScope`; reaches syscall(s) `NtQueryWnfStateData`.
+Queries wnf state data within the NT runtime library; delegates to `ntdll!RtlQueryWnfStateDataWithExplicitScope`; reaches syscall(s) `NtQueryWnfStateData`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlQueryWnfStateDataWithExplicitScope`
@@ -21770,7 +21770,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1418` | **RVA:** `0x95750`
 
-Queries wnf state data with explicit scope (NtWnf subsystem); delegates to `ntdll!_alloca_probe`, `ntdll!RtlResetStackOverflow`, `ntdll!NtQueryWnfStateData`; reaches syscall(s) `NtQueryWnfStateData`, `NtQueryVirtualMemory`, `NtQuerySystemInformation`.
+Queries wnf state data with explicit scope within the NT runtime library; delegates to `ntdll!_alloca_probe`, `ntdll!RtlResetStackOverflow`, `ntdll!NtQueryWnfStateData`; reaches syscall(s) `NtQueryWnfStateData`, `NtQueryVirtualMemory`, `NtQuerySystemInformation`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 - **Direct Callees:** `ntdll!RtlResetStackOverflow`, `ntdll!NtQueryWnfStateData`
@@ -21798,7 +21798,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1419` | **RVA:** `0x13A4F0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueueApcThread` (internal/undocumented `ntdll.dll` routine implementing `Nt Queue Apc Thread` (NtThread subsystem); delegates to `ntoskrnl!NtQueueApcThreadEx2`; invoked by `mswsock!CompleteOverlappedIO`, `nlansp_c!NotifyClient`, `ntdll!RtlQueueApcWow64Thread`).
+Queues apc wow64 thread within the NT runtime library; delegates to `ntdll!NtQueueApcThread` (queues apc thread within the NT executive; delegates to `ntoskrnl!NtQueueApcThreadEx2`); reaches syscall(s) `NtQueueApcThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!NtQueueApcThread`
@@ -21824,7 +21824,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1420` | **RVA:** `0x7BA40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Queue Work Item` (NtRtlSync subsystem); delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTpInitializeData`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtDuplicateToken`; invoked by `ipnathlp!DhcpDeferReadCallbackRoutine`, `ipnathlp!DhcpV6InformDeferReadCallbackRoutine`, `ipnathlp!DnsSendQuery`.
+Queues work item within the NT runtime library; delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTpInitializeData`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtDuplicateToken`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xC0`; Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -21874,7 +21874,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1422` | **RVA:** `0x19DB0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/rtlsupportapi/nf-rtlsupportapi-rtlraiseexception)
 
-Raises an exception.
+Raises an exception. In `ntdll.dll`, it accepts 1 parameter(s) (`ExceptionRecord`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtAllocateVirtualMemory`; returns `VOID`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlGetExtendedContextLength3`, `ntdll!RtlInitializeExtendedContext2`, `ntdll!RtlpCaptureContext2`, `ntdll!RtlLookupFunctionEntry`, `ntdll!RtlVirtualUnwind`, `ntdll!RtlpGuardSynchronizeRestorePc`, `ntdll!RtlDispatchException`, `ntdll!RtlRestoreContext`, `ntdll!RtlRaiseStatus`
@@ -21897,7 +21897,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1423` | **RVA:** `0x16AA90`
 
-Raises exception for return address hijack (NtRtlProcess subsystem); delegates to `ntdll!RtlRaiseException`.
+Raises exception for return address hijack within the NT runtime library; delegates to `ntdll!RtlRaiseException`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlRaiseException`
@@ -21914,7 +21914,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1424` | **RVA:** `0x1273D0`
 
-Raises noncontinuable exception (NtRtlProcess subsystem); delegates to `ntdll!RtlpCaptureContext`, `ntdll!RtlDispatchException`, `ntdll!NtRaiseException`; reaches syscall(s) `NtRaiseException`.
+Raises noncontinuable exception within the NT runtime library; delegates to `ntdll!RtlpCaptureContext`, `ntdll!RtlDispatchException`, `ntdll!NtRaiseException`; reaches syscall(s) `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpCaptureContext`, `ntdll!RtlDispatchException`, `ntdll!NtRaiseException`
@@ -21938,7 +21938,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1425` | **RVA:** `0x1D390`
 
-Raises status (NtRtlMisc subsystem); delegates to `ntdll!RtlRaiseNoncontinuableException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
+Raises status within the NT runtime library; delegates to `ntdll!RtlRaiseNoncontinuableException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlRaiseNoncontinuableException`, `ntdll!RtlRaiseStatus`
@@ -22009,7 +22009,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1428` | **RVA:** `0x3A090`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Rb Insert Node Ex` (NtRtlMisc subsystem); invoked by `appsruprov!sub_1800054C8`, `appsruprov!sub_1800056BC`, `appsruprov!sub_1800060FC`.
+Executes NT runtime library `rb insert node ex` operation in `ntdll.dll`; invoked by `appsruprov!sub_1800054C8`, `appsruprov!sub_1800056BC`, `appsruprov!sub_1800060FC`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (66 across corpus):** `appsruprov!sub_1800054C8`, `appsruprov!sub_1800056BC`, `appsruprov!sub_1800060FC`, `appsruprov!sub_180008A00`, `bisrv!BipCoalesceEntryReevaluateHeapPosition`, `bisrv!BipCoalesceEntryTransitionToArmed`
@@ -22033,7 +22033,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1429` | **RVA:** `0x36F50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Rb Remove Node` (NtRtlMisc subsystem); invoked by `appsruprov!sub_180005AEC`, `appsruprov!sub_18000706C`, `bisrv!BipCoalesceEntryReevaluateHeapPosition`.
+Executes NT runtime library `rb remove node` operation in `ntdll.dll`; invoked by `appsruprov!sub_180005AEC`, `appsruprov!sub_18000706C`, `bisrv!BipCoalesceEntryReevaluateHeapPosition`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (66 across corpus):** `appsruprov!sub_180005AEC`, `appsruprov!sub_18000706C`, `bisrv!BipCoalesceEntryReevaluateHeapPosition`, `bisrv!BipCoalesceEntryTransitionToActivationPermitted`, `bisrv!BipCoalesceEntryTransitionToArmed`, `brokerlib!BrpRpcContextProcessWaitCallback`
@@ -22055,30 +22055,30 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1430` | **RVA:** `0x14D180`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Rcu Allocate` (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Executes NT runtime library `rcu allocate` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memset`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtSetInformationThread`
-- **Signature:** `NTSTATUS RtlRcuAllocate(ULONG_PTR RcuAllocateContext)`
+- **Signature:** `PVOID RtlRcuAllocate(ULONG_PTR RcuAllocateContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `RcuAllocateContext` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying rcu allocate context. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** Returns `PVOID`.
 - **Possible Error / Status Codes:** `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ALERTED`, `STATUS_TIMEOUT`, `STATUS_KERNEL_APC`, `STATUS_USER_APC`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
 ```cpp
 const auto res = CbNt::Native::InvokeRtlRcuAllocate(0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+if (res.has_value()) { /* consume *res */ }
 ```
 
 ### `ntdll!RtlRcuFree`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1431` | **RVA:** `0x14D250`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Rcu Free` (NtRtlMisc subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Executes NT runtime library `rcu free` operation in `ntdll.dll`; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -22101,7 +22101,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1432` | **RVA:** `0x14D300`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Rcu Read Lock` (NtRtlSync subsystem); delegates to `ntdll!RtlpRcuCurrentThreadData`, `ntdll!RtlAcquireSRWLockShared`; reaches syscall(s) `NtQueryInformationThread`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Executes NT runtime library `rcu read lock` operation in `ntdll.dll`; delegates to `ntdll!RtlpRcuCurrentThreadData`, `ntdll!RtlAcquireSRWLockShared`; reaches syscall(s) `NtQueryInformationThread`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -22125,7 +22125,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1433` | **RVA:** `0x14D370`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Rcu Read Unlock` (NtRtlMisc subsystem); delegates to `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlWakeAddressAll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Executes NT runtime library `rcu read unlock` operation in `ntdll.dll`; delegates to `ntdll!RtlReleaseSRWLockShared`, `ntdll!RtlWakeAddressAll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `SRW Lock`
@@ -22149,7 +22149,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1434` | **RVA:** `0x14D3D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Rcu Synchronize` (NtRtlMisc subsystem); delegates to `ntdll!RtlpRcuCurrentThreadData`, `ntdll!RtlAcquireReleaseSRWLockExclusive`, `ntdll!RtlpWaitOnAddress`; reaches syscall(s) `NtQueryInformationThread`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Executes NT runtime library `rcu synchronize` operation in `ntdll.dll`; delegates to `ntdll!RtlpRcuCurrentThreadData`, `ntdll!RtlAcquireReleaseSRWLockExclusive`, `ntdll!RtlpWaitOnAddress`; reaches syscall(s) `NtQueryInformationThread`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -22172,7 +22172,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1435` | **RVA:** `0x5BD20`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Re Allocate Heap` (NtRtlMemory subsystem); delegates to `ntdll!RtlpReAllocateHeapInternal`, `ntdll!RtlpHpTagReAllocateHeap`, `ntdll!RtlpLogHeapFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `aadauthhelper!ATL::CWin32Heap::Reallocate`, `aadcloudap!ATL::CWin32Heap::Reallocate`, `aadtb!ATL::CWin32Heap::Reallocate`.
+Reallocates heap within the NT runtime library; delegates to `ntdll!RtlpReAllocateHeapInternal`, `ntdll!RtlpHpTagReAllocateHeap`, `ntdll!RtlpLogHeapFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpReAllocateHeapInternal`, `ntdll!RtlpHpTagReAllocateHeap`, `ntdll!RtlpLogHeapFailure`
@@ -22198,7 +22198,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1436` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `read memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlReadMemoryStream(PVOID stream, PVOID pv, ULONG cb, PULONG Read)`
@@ -22221,7 +22221,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1437` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `read out of process memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlReadOutOfProcessMemoryStream(PVOID stream, PVOID pv, ULONG cb, PULONG Read)`
@@ -22244,7 +22244,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1438` | **RVA:** `0x101510`
 
-Reads thread profiling data (NtRtlProcess subsystem).
+Reads thread profiling data within the NT runtime library; invoked by `kernel32!ReadThreadProfilingData`, `wer!CProcessDump::GenerateDump`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -22310,7 +22310,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1441` | **RVA:** `0x94700`
 
-Registers feature configuration change notification (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcEnsureSubscriptionManagerStarted`, `ntdll!RtlpFcAllocateChangeRegistration`, `ntdll!RtlpFcInsertChangeRegistration`, `ntdll!TpPostWork`; reaches syscall(s) `NtWaitForAlertByThreadId`, `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`.
+Registers feature configuration change notification within the NT runtime library; delegates to `ntdll!RtlpFcEnsureSubscriptionManagerStarted`, `ntdll!RtlpFcAllocateChangeRegistration`, `ntdll!RtlpFcInsertChangeRegistration`, `ntdll!TpPostWork`; reaches syscall(s) `NtWaitForAlertByThreadId`, `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcEnsureSubscriptionManagerStarted`, `ntdll!RtlpFcAllocateChangeRegistration`, `ntdll!RtlpFcInsertChangeRegistration`, `ntdll!TpPostWork`
@@ -22336,7 +22336,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1442` | **RVA:** `0x104220`
 
-Registers for wnf meta notification (NtWnf subsystem); delegates to `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Registers for wnf meta notification within the NT runtime library; delegates to `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`
@@ -22362,7 +22362,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1443` | **RVA:** `0x149EE0`
 
-Registers secure memory cache callback (NtRtlMemory subsystem); delegates to `ntdll!NtQuerySystemInformation`, `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtQuerySystemInformation`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Registers secure memory cache callback within the NT runtime library; delegates to `ntdll!NtQuerySystemInformation`, `ntdll!RtlAllocateHeap`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtQuerySystemInformation`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -22386,7 +22386,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1444` | **RVA:** `0xEEBC0`
 
-Registers thread with csrss (NtRtlProcess subsystem).
+Registers thread with csrss within the NT runtime library; invoked by `ntdll!TppWorkerThread`, `winsrvext!UserClientShutdownWorker`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`
@@ -22404,7 +22404,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1445` | **RVA:** `0x7AA10`
 
-Registers wait (NtRtlSync subsystem); delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAllocateHeap`, `ntdll!TpAllocWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtClose`.
+Registers wait within the NT runtime library; delegates to `ntdll!NtOpenThreadToken`, `ntdll!NtSetInformationThread`, `ntdll!RtlAllocateHeap`, `ntdll!TpAllocWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtClose`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `ulFlags & 0xFFFF0000`, `ulFlags & 0x100`, `ulFlags & 0xC4`, `ulFlags & 0x10`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -22433,7 +22433,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1446` | **RVA:** `0x43790`
 
-Releases activation context (NtRtlSync subsystem); delegates to `ntdll!RtlCaptureStackBackTrace`, `ntdll!RtlpFreeActivationContext`, `ntdll!RtlpMoveActCtxToFreeList`; reaches syscall(s) `NtQueryVirtualMemory`, `NtClose`, `NtAlertThreadByThreadIdEx`.
+Releases activation context within the NT runtime library; delegates to `ntdll!RtlCaptureStackBackTrace`, `ntdll!RtlpFreeActivationContext`, `ntdll!RtlpMoveActCtxToFreeList`; reaches syscall(s) `NtQueryVirtualMemory`, `NtClose`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -22457,7 +22457,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1447` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `release memory stream` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -22478,7 +22478,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1448` | **RVA:** `0xEAEE0`
 
-Releases path (NtRtlStrings subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Releases path within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -22502,7 +22502,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1449` | **RVA:** `0xB1DF0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlLeaveCriticalSection` (leaves critical section (NtRtlMemory subsystem); delegates to `ntdll!RtlpNotOwnerCriticalSection`, `ntdll!NtSetEventEx`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`).
+Releases peb lock within the NT runtime library; delegates to `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Synchronization / Locks:** `Critical Section`
@@ -22522,7 +22522,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1450` | **RVA:** `0xF7230`
 
-Releases privilege (NtRtlSecurity subsystem); delegates to `ntdll!NtAdjustPrivilegesToken`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Releases privilege within the NT runtime library; delegates to `ntdll!NtAdjustPrivilegesToken`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!NtAdjustPrivilegesToken`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`, `ntdll!NtSetInformationThread`
@@ -22545,7 +22545,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1451` | **RVA:** `0x12180`
 
-Releases relative name (NtRtlSync subsystem); delegates to `ntdll!NtClose`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`.
+Releases relative name within the NT runtime library; delegates to `ntdll!NtClose`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -22569,7 +22569,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1452` | **RVA:** `0xDB9B0`
 
-Releases resource (NtRtlSync subsystem); delegates to `ntdll!NtReleaseSemaphore`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtReleaseSemaphore`, `NtRaiseException`.
+Releases resource within the NT runtime library; delegates to `ntdll!NtReleaseSemaphore`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtReleaseSemaphore`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -22593,7 +22593,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1453` | **RVA:** `0x3BA20`
 
-Releases srw lock exclusive (NtRtlSync subsystem); delegates to `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
+Releases srw lock exclusive within the NT runtime library; delegates to `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -22617,7 +22617,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1454` | **RVA:** `0x30440`
 
-Releases srw lock shared (NtRtlSync subsystem); delegates to `ntdll!RtlRaiseStatus`, `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Releases srw lock shared within the NT runtime library; delegates to `ntdll!RtlRaiseStatus`, `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -22641,7 +22641,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1455` | **RVA:** `0x14BEC0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Remote Call` (NtRtlMisc subsystem); delegates to `ntdll!LdrControlFlowGuardEnforced`, `ntdll!NtSuspendThread`, `ntdll!NtGetContextThread`, `ntdll!NtResumeThread`; reaches syscall(s) `NtGetContextThread`, `NtResumeThread`, `NtSetContextThread`.
+Executes NT runtime library `remote call` operation in `ntdll.dll`; delegates to `ntdll!LdrControlFlowGuardEnforced`, `ntdll!NtSuspendThread`, `ntdll!NtGetContextThread`, `ntdll!NtResumeThread`; reaches syscall(s) `NtGetContextThread`, `NtResumeThread`, `NtSetContextThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrControlFlowGuardEnforced`, `ntdll!NtSuspendThread`, `ntdll!NtGetContextThread`, `ntdll!NtResumeThread`, `ntdll!NtWriteVirtualMemory`, `ntdll!memmove`, `ntdll!NtSetContextThread`
@@ -22669,7 +22669,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1456` | **RVA:** `0xE8230`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpPopulateContext` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Populate Context` (NtRtlProcess subsystem); invoked by `ntdll!RtlInitEnumerationHashTable`, `ntdll!RtlInitStrongEnumerationHashTable`, `ntdll!RtlInsertEntryHashTable`).
+Removes entry hash table within the NT runtime library; delegates to `ntdll!RtlpPopulateContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpPopulateContext`
@@ -22693,7 +22693,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1457` | **RVA:** `0x148CB0`
 
-Removes pointer mapping (NtRtlMisc subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlRbRemoveNode`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Removes pointer mapping within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlRbRemoveNode`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -22717,7 +22717,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1458` | **RVA:** `0x106470`
 
-Removes privileges (NtRtlSecurity subsystem); delegates to `ntdll!NtQueryInformationToken`, `ntdll!NtAdjustPrivilegesToken`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtQueryInformationToken`.
+Removes privileges within the NT runtime library; delegates to `ntdll!NtQueryInformationToken`, `ntdll!NtAdjustPrivilegesToken`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationToken`, `ntdll!NtAdjustPrivilegesToken`
@@ -22742,7 +22742,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1459` | **RVA:** `0x148D90`
 
-Removes property store (NtRtlMisc subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!bsearch`, `ntdll!memmove`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Removes property store within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!bsearch`, `ntdll!memmove`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -22766,7 +22766,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1460` | **RVA:** `0x13A4E0`
 
-Removes vectored continue handler (NtRtlProcess subsystem); delegates to `ntdll!RtlpRemoveVectoredHandler`.
+Removes vectored continue handler within the NT runtime library; delegates to `ntdll!RtlpRemoveVectoredHandler`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpRemoveVectoredHandler`
@@ -22787,7 +22787,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1461` | **RVA:** `0x103E60`
 
-Removes vectored exception handler (NtRtlProcess subsystem); delegates to `ntdll!RtlpRemoveVectoredHandler`.
+Removes vectored exception handler within the NT runtime library; delegates to `ntdll!RtlpRemoveVectoredHandler`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpRemoveVectoredHandler`
@@ -22809,7 +22809,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1462` | **RVA:** `0x13EA80`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Replace Sid In Sd` (NtRtlSecurity subsystem); delegates to `ntdll!RtlGetOwnerSecurityDescriptor`, `ntdll!memcmp`, `ntdll!memmove`, `ntdll!RtlGetGroupSecurityDescriptor`.
+Replaces sid in sd within the NT runtime library; delegates to `ntdll!RtlGetOwnerSecurityDescriptor`, `ntdll!memcmp`, `ntdll!memmove`, `ntdll!RtlGetGroupSecurityDescriptor`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlGetOwnerSecurityDescriptor`, `ntdll!memcmp`, `ntdll!memmove`, `ntdll!RtlGetGroupSecurityDescriptor`, `ntdll!RtlGetDaclSecurityDescriptor`, `ntdll!RtlGetSaclSecurityDescriptor`
@@ -22833,7 +22833,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1463` | **RVA:** `0xA48A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Replace System Directory In Path` (NtRtlStrings subsystem); delegates to `ntdll!RtlpWow64SelectSystem32PathInternal`, `ntdll!RtlFindUnicodeSubstring`, `ntdll!memmove`; invoked by `mssrch!CPhMultiArch::MarshalCreateProcessParam`, `ntdll!LdrpGetModuleName`.
+Replaces system directory in path within the NT runtime library; delegates to `ntdll!RtlpWow64SelectSystem32PathInternal`, `ntdll!RtlFindUnicodeSubstring`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpWow64SelectSystem32PathInternal`, `ntdll!RtlFindUnicodeSubstring`, `ntdll!memmove`
@@ -22858,7 +22858,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1464` | **RVA:** `0xCC450`
 
-Reports exception (NtRtlProcess subsystem); delegates to `ntdll!WerpBreakIntoDebuggerIfPresent`, `ntdll!WerpIsProcessNative`, `ntdll!RtlReportExceptionHelper`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
+Reports exception within the NT runtime library; delegates to `ntdll!WerpBreakIntoDebuggerIfPresent`, `ntdll!WerpIsProcessNative`, `ntdll!RtlReportExceptionHelper`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFE0`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!WerpBreakIntoDebuggerIfPresent`, `ntdll!WerpIsProcessNative`, `ntdll!RtlReportExceptionHelper`
@@ -22883,7 +22883,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1465` | **RVA:** `0x13A510`
 
-Reports exception ex (NtRtlProcess subsystem); delegates to `ntdll!WerpProcessId`, `ntdll!WerpThreadId`, `ntdll!RtlReportException`, `ntdll!WerpBreakIntoDebuggerIfPresent`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
+Reports exception ex within the NT runtime library; delegates to `ntdll!WerpProcessId`, `ntdll!WerpThreadId`, `ntdll!RtlReportException`, `ntdll!WerpBreakIntoDebuggerIfPresent`; reaches syscall(s) `NtClose`, `NtCreateEvent`, `NtCreateSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!WerpProcessId`, `ntdll!WerpThreadId`, `ntdll!RtlReportException`, `ntdll!WerpBreakIntoDebuggerIfPresent`, `ntdll!WerpSetProcessFaultInformation`, `ntdll!WerpCreateCompletionEvent`, `ntdll!WerpCreateCrashDataSection`, `ntdll!NtDuplicateObject`, `ntdll!memset`, `ntdll!ReportExceptionInternal`
@@ -22910,7 +22910,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1466` | **RVA:** `0xCA870`
 
-Reports silent process exit (NtRtlProcess subsystem); delegates to `ntdll!NtDuplicateObject`, `ntdll!WerpProcessId`, `ntdll!WerpGlobalFlagsForProcess`, `ntdll!NtClose`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`.
+Reports silent process exit within the NT runtime library; delegates to `ntdll!NtDuplicateObject`, `ntdll!WerpProcessId`, `ntdll!WerpGlobalFlagsForProcess`, `ntdll!NtClose`; reaches syscall(s) `NtAlpcConnectPort`, `NtAlpcSendWaitReceivePort`, `NtClose`; synchronizes via `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `NtGlobalFlag & 0x200`; Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -22935,7 +22935,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1467` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `report sqm escalation` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -22961,7 +22961,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1468` | **RVA:** `0x141890`
 
-Resets memory block lookaside (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlResetMemoryZone`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Resets memory block lookaside within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlInitializeSListHead`, `ntdll!RtlResetMemoryZone`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -22984,7 +22984,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1469` | **RVA:** `0x1418F0`
 
-Resets memory zone (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Resets memory zone within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -23008,7 +23008,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1470` | **RVA:** `0x122420`
 
-Wrapper in `ntdll.dll` around `ntdll!LdrProtectMrdata` (changes protection for mrdata (NtLdr subsystem); delegates to `ntdll!LdrpChangeMrdataProtection`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlpAcquireSRWLockExclusiveContended`; reaches syscall(s) `NtProtectVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`).
+Resets nt user pfn within the NT runtime library; delegates to `ntdll!LdrProtectMrdata`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!LdrProtectMrdata`
@@ -23027,7 +23027,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1471` | **RVA:** `0xFA5F0`
 
-Resets rtl translations (NtRtlMisc subsystem).
+Resets rtl translations within the NT runtime library; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -23048,7 +23048,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1472` | **RVA:** `0x143CE0`
 
-Restores boot status defaults (NtRtlMisc subsystem); delegates to `ntdll!RtlGetNtProductType`, `ntdll!RtlpRecordBootStatusData`, `ntdll!NtWriteFile`; reaches syscall(s) `NtWriteFile`, `NtClose`, `NtOpenKey`.
+Restores boot status defaults within the NT runtime library; delegates to `ntdll!RtlGetNtProductType`, `ntdll!RtlpRecordBootStatusData`, `ntdll!NtWriteFile`; reaches syscall(s) `NtWriteFile`, `NtClose`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~41 decompiled lines.
 - **Direct Callees:** `ntdll!memset`, `ntdll!RtlGetNtProductType`, `ntdll!RtlpRecordBootStatusData`, `ntdll!NtWriteFile`
@@ -23071,7 +23071,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1473` | **RVA:** `0x64800` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlrestorecontext)
 
-Restores the context of the caller to the specified context record.
+Restores the context of the caller to the specified context record. In `ntdll.dll`, it accepts 2 parameter(s) (`ContextRecord`, `ExceptionRecord`); transitions via `ntdll!NtContinue`, `ntdll!NtContinueEx`; returns `VOID`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -23096,7 +23096,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1474` | **RVA:** `0x91980`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpLogSetLastWin32ErrorEvent` (wrapper in `ntdll.dll` around `ntdll!EtwpEventWriteFull` (internal/undocumented `ntdll.dll` routine implementing `Etwp Event Write Full` (NtEtw subsystem); delegates to `ntdll!NtTraceEvent`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!EtwEventWriteEndScenario`, `ntdll!EtwEventWriteEx`, `ntdll!EtwEventWriteFull`)).
+Restores last win32 error within the NT runtime library; delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlpLogSetLastWin32ErrorEvent`
@@ -23119,7 +23119,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1475` | **RVA:** `0x143DE0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information).
+Restores system boot status defaults within the NT runtime library; delegates to `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information); reaches syscall(s) `NtPowerInformation`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!NtPowerInformation`
@@ -23138,7 +23138,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1476` | **RVA:** `0xE86D0`
 
-Restores thread preferred ui languages (NtRtlProcess subsystem); delegates to `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpFreeTebLanguageList`, `ntdll!RtlFreeHeap`, `ntdll!RtlReportCriticalFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Restores thread preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpFreeTebLanguageList`, `ntdll!RtlFreeHeap`, `ntdll!RtlReportCriticalFailure`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpFreeTebLanguageList`, `ntdll!RtlFreeHeap`, `ntdll!RtlReportCriticalFailure`
@@ -23161,7 +23161,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1477` | **RVA:** `0x122A00`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Retrieve Nt User Pfn` (NtRtlMisc subsystem); invoked by `user32!InitializeNtdllUserPfn`, `user32!ClientThreadSetup`.
+Retrieves nt user pfn within the NT runtime library; invoked by `user32!InitializeNtdllUserPfn`, `user32!ClientThreadSetup`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `user32!InitializeNtdllUserPfn`, `user32!ClientThreadSetup`
@@ -23184,7 +23184,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1478` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `revert memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `VOID RtlRevertMemoryStream(ULONG_PTR Stream)`
@@ -23204,7 +23204,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1479` | **RVA:** `0x10A280`
 
-Runs decode unicode string (NtRtlStrings subsystem).
+Runs decode unicode string within the NT runtime library; invoked by `adsnt!sub_1800425BC`, `kerberos!KerbChangePassword`, `kerberos!KerbSetPassword`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~22 decompiled lines.
 - **Callers (25 across corpus):** `adsnt!sub_1800425BC`, `kerberos!KerbChangePassword`, `kerberos!KerbSetPassword`, `kerberos!KerbUnpackLogonInfoPassword`, `kerberos!SpChangeAccountPassword`, `lsasrv!NegpMapLogonRequest`
@@ -23226,7 +23226,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1480` | **RVA:** `0x107F20`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQuerySystemTime` ([ NtQuerySystemTime may be altered or unavailable in future versions of Windows).
+Runs encode unicode string within the NT runtime library; delegates to `ntdll!NtQuerySystemTime` ([ NtQuerySystemTime may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQuerySystemTime`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQuerySystemTime`
@@ -23302,7 +23302,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1483` | **RVA:** `0x94BE0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-rtlrunonceexecuteonce)
 
-The RtlRunOnceExecuteOnce performs a one-time initialization.
+The RtlRunOnceExecuteOnce performs a one-time initialization. In `ntdll.dll`, it accepts 4 parameter(s) (`InitOnce`, `Parameter`, `InitFn`, `Context`); transitions via `ntdll!NtAlertThreadByThreadId`, `ntdll!NtWaitForAlertByThreadId`; returns `NTSTATUS`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `InitOnce`, `Interlocked Atomic`
@@ -23393,7 +23393,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1487` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `seek memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlSeekMemoryStream(PVOID stream, LARGE_INTEGER dlibMove, ULONG Origin, PULARGE_INTEGER plibNewPosition)`
@@ -23448,7 +23448,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1489` | **RVA:** `0xB1AD0`
 
-Wrapper in `ntdll.dll` around `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
+Executes NT runtime library `self relative to absolute sd2` operation in `ntdll.dll`; delegates to `ntdll!memmove` (copies `size` bytes between potentially overlapping source and destination buffers safely).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`
@@ -23471,7 +23471,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1490` | **RVA:** `0x107B30`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAlpcSendWaitReceivePort` (internal/undocumented `ntdll.dll` routine implementing `Nt Alpc Send Wait Receive Port` (NtAlpc subsystem); delegates to `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAbPreAcquire`, `ntoskrnl!ExfAcquirePushLockExclusiveEx`, `ntoskrnl!KeIsScalableAutoBoostEnabled`; invoked by `audioses!HandleSendReceiveClient::AeSendDuplicateHandle`, `audioses!HandleSendReceiveServer::AeServerApiLoop`, `audioses!HandleSendReceiveServer::SendStopListeningMessage`).
+Sends msg to sm within the NT runtime library; delegates to `ntdll!NtAlpcSendWaitReceivePort`; reaches syscall(s) `NtAlpcSendWaitReceivePort`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtAlpcSendWaitReceivePort`
@@ -23495,7 +23495,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1491` | **RVA:** `0xF2C20` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlsetallbits)
 
-The RtlSetAllBits routine sets all bits in a given bitmap variable.
+The RtlSetAllBits routine sets all bits in a given bitmap variable. In `ntdll.dll`, it accepts 1 parameter(s) (`ObjectPointer`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (12 across corpus):** `defragsvc!CFreeSlabManagerDelegate::InitializeMatchingSize`, `rdbui!RtlSparseBitmapCtxInitializeRange`, `rpcrt4!LRPC_SCROLLING_RECORD::LRPC_SCROLLING_RECORD`, `samsrv!SampExtendAttributeBuffer`, `samsrv!SampNt4ToNt5Object`, `sysmain!RtlSparseBitmapCtxInitializeRange`
@@ -23516,7 +23516,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1492` | **RVA:** `0x1432C0`
 
-Updates or configures all bits ex (NtRtlMisc subsystem).
+Updates or configures all bits ex within the NT runtime library. In `ntdll.dll`, it accepts 1 parameter(s) (`InputBuffer`); returns `NTSTATUS`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~31 decompiled lines.
 - **Signature:** `NTSTATUS RtlSetAllBitsEx(PVOID InputBuffer)`
@@ -23536,7 +23536,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1493` | **RVA:** `0x13ED80`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlSetControlSecurityDescriptor` (updates or configures control security descriptor (NtRtlSecurity subsystem)).
+Updates or configures attributes security descriptor within the NT runtime library; delegates to `ntdll!RtlSetControlSecurityDescriptor`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Direct Callees:** `ntdll!RtlSetControlSecurityDescriptor`
@@ -23559,7 +23559,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1494` | **RVA:** `0xFA3C0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlsetbit)
 
-The RtlSetBit routine sets the specified bit in a bitmap to one.
+The RtlSetBit routine sets the specified bit in a bitmap to one. In `ntdll.dll`, it accepts 2 parameter(s) (`ObjectPointer`, `Flags`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~10 decompiled lines, zero internal branches).
 - **Callers (40 across corpus):** `bisrv!BipCrmActivitySetIsActivatable`, `d2d1!D2DPrivateCompositorCommandList::RealizeBatch`, `defragsvc!CFreeSlabManagerDelegate::UpdateMatchingBitmap`, `installservice!JsonParser::ParseObject<...>`
@@ -23581,7 +23581,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1495` | **RVA:** `0x1067A0`
 
-Updates or configures bit ex (NtRtlMisc subsystem).
+Updates or configures bit ex within the NT runtime library. In `ntdll.dll`, it accepts 2 parameter(s) (`ObjectPointer`, `Parameter`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `VOID RtlSetBitEx(PVOID ObjectPointer, ULONG_PTR Parameter)`
@@ -23626,7 +23626,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1497` | **RVA:** `0x143330`
 
-Updates or configures bits ex (NtRtlMisc subsystem).
+Updates or configures bits ex within the NT runtime library; invoked by `ntdll!RtlFindClearBitsAndSetEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`
@@ -23650,7 +23650,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1498` | **RVA:** `0xB1150`
 
-Updates or configures control security descriptor (NtRtlSecurity subsystem).
+Updates or configures control security descriptor within the NT runtime library; invoked by `drvstore!DrvDbGetRegistrarSecurityDescriptor`, `kernelbase!<lambda_1e46b86d817732201322cb5038af5bad>::operator(`, `kernelbase!SetSecurityDescriptorControl`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `ControlBitsOfInterest & 0xC03F`.
 - **Callers (19 across corpus):** `drvstore!DrvDbGetRegistrarSecurityDescriptor`, `kernelbase!<lambda_1e46b86d817732201322cb5038af5bad>::operator(`, `kernelbase!SetSecurityDescriptorControl`, `ntdll!RtlSetAttributesSecurityDescriptor`, `ntdll!RtlpSysVolCreateSecurityDescriptor`, `scesrv!ScepGetSecurityDescriptorParts`
@@ -23673,7 +23673,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1499` | **RVA:** `0xDAAD0`
 
-Updates or configures critical section spin count (NtRtlMemory subsystem).
+Updates or configures critical section spin count within the NT runtime library; invoked by `d3d11!TComObject<...>::TComObject<...>`, `d3d11!CDevice::CDevice`, `msdart!CCritSec::CCritSec`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Callers (12 across corpus):** `d3d11!TComObject<...>::TComObject<...>`, `d3d11!CDevice::CDevice`, `msdart!CCritSec::CCritSec`, `msdart!CCritSec::SetSpinCount`, `msdart!MPInitializeCriticalSectionAndSpinCount`
@@ -23695,7 +23695,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1500` | **RVA:** `0xFA600`
 
-Updates or configures current directory u (NtRtlProcess subsystem); delegates to `ntdll!RtlpCheckForSameCurdir`, `ntdll!RtlpIsDosDeviceName_Ustr`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetFullPathName_Ustr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`.
+Updates or configures current directory u within the NT runtime library; delegates to `ntdll!RtlpCheckForSameCurdir`, `ntdll!RtlpIsDosDeviceName_Ustr`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetFullPathName_Ustr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -23719,7 +23719,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1501` | **RVA:** `0x10A920`
 
-Updates or configures current environment (NtRtlProcess subsystem); delegates to `ntdll!RtlpAllocationSize`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpClearEnvironmentHashTable`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Updates or configures current environment within the NT runtime library; delegates to `ntdll!RtlpAllocationSize`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpClearEnvironmentHashTable`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -23744,7 +23744,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1502` | **RVA:** `0xDA2B0`
 
-Updates or configures current transaction (NtRtlMisc subsystem).
+Updates or configures current transaction within the NT runtime library; invoked by `faultrep!StartCrashVertical`, `faultrep!WerpLaunchAeDebug`, `fstx!FsTxFindFirstFileNT`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (80 across corpus):** `faultrep!StartCrashVertical`, `faultrep!WerpLaunchAeDebug`, `fstx!FsTxFindFirstFileNT`, `fstx!FsTxFindFirstHardLinkByHandle`, `fstx!FsTxFindFirstHardLinkByHandleNT`, `fstx!FsTxFindFirstHardLinkNT`
@@ -23789,7 +23789,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1504` | **RVA:** `0x144230`
 
-Updates or configures dynamic time zone information (NtRtlMisc subsystem); delegates to `ntdll!RtlpSetTimeZoneInformationWorker`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtOpenKey`.
+Updates or configures dynamic time zone information within the NT runtime library; delegates to `ntdll!RtlpSetTimeZoneInformationWorker`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpSetTimeZoneInformationWorker`
@@ -23811,7 +23811,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1505` | **RVA:** `0x10B470`
 
-Updates or configures environment strings (NtRtlStrings subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAllocationSize`, `ntdll!memmove`, `ntdll!RtlpClearEnvironmentHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Updates or configures environment strings within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAllocationSize`, `ntdll!memmove`, `ntdll!RtlpClearEnvironmentHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -23836,7 +23836,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1506` | **RVA:** `0xB5F90`
 
-Updates or configures environment var (NtRtlProcess subsystem); delegates to `ntdll!RtlpAllocationSize`, `ntdll!RtlpAllocateEnvBlock`, `ntdll!memmove`, `ntdll!RtlpClearEnvironmentHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`.
+Updates or configures environment var within the NT runtime library; delegates to `ntdll!RtlpAllocationSize`, `ntdll!RtlpAllocateEnvBlock`, `ntdll!memmove`, `ntdll!RtlpClearEnvironmentHashTable`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -23864,7 +23864,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1507` | **RVA:** `0xB5F50`
 
-Updates or configures environment variable (NtRtlProcess subsystem); delegates to `ntdll!RtlSetEnvironmentVar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`.
+Updates or configures environment variable within the NT runtime library; delegates to `ntdll!RtlSetEnvironmentVar`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetEnvironmentVar`
@@ -23889,7 +23889,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1508` | **RVA:** `0x149350`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpLocateXStateChunk` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Locate XState Chunk` (NtRtlMisc subsystem); invoked by `ntdll!RtlGetExtendedFeaturesMask`, `ntdll!RtlSetExtendedFeaturesMask`, `ntdll!RtlUnwindEx`).
+Updates or configures extended features mask within the NT runtime library; delegates to `ntdll!RtlpLocateXStateChunk`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpLocateXStateChunk`
@@ -23912,7 +23912,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1509` | **RVA:** `0x109660`
 
-Updates or configures feature configurations (NtRtlProcess subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!NtSetSystemInformation`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Updates or configures feature configurations within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!NtSetSystemInformation`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!NtSetSystemInformation`, `ntdll!RtlFreeHeap`
@@ -23961,7 +23961,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1511` | **RVA:** `0x93FD0`
 
-Updates or configures heap information (NtRtlMemory subsystem); delegates to `ntdll!RtlpSetRequestedFrontEndHeap`, `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlpHpSetHeapTag`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Updates or configures heap information within the NT runtime library; delegates to `ntdll!RtlpSetRequestedFrontEndHeap`, `ntdll!RtlRunOnceExecuteOnce`, `ntdll!RtlpHpSetHeapTag`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (HeapInformationClass)` across 8 case(s) (incl. `0`, `1`, `3`, `4`, `5`, `6`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`, `InitOnce`
@@ -23988,7 +23988,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1512` | **RVA:** `0x13C1F0`
 
-Updates or configures image mitigation policy (NtRtlProcess subsystem); delegates to `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlpOpenSystemSessionKey`, `ntdll!RtlpOpenImageFileOptionsKeyEx`, `ntdll!NtDeleteValueKey`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
+Updates or configures image mitigation policy within the NT runtime library; delegates to `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlpOpenSystemSessionKey`, `ntdll!RtlpOpenImageFileOptionsKeyEx`, `ntdll!NtDeleteValueKey`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (a2)` across 12 case(s) (incl. `0`, `1`, `2`, `3`, `4`, `6`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlpOpenSystemSessionKey`, `ntdll!RtlpOpenImageFileOptionsKeyEx`, `ntdll!NtDeleteValueKey`, `ntdll!RtlpDeleteEmptyImageFileOptionsKey`, `ntdll!NtQueryValueKey`, `ntdll!memmove`, `ntdll!NtSetValueKey`, `ntdll!NtClose`
@@ -24015,7 +24015,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1513` | **RVA:** `0x140CE0`
 
-Updates or configures information acl (NtRtlSecurity subsystem).
+Updates or configures information acl within the NT runtime library; invoked by `kernelbase!SetAclInformation`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~20 decompiled lines.
 - **Callers (1 across corpus):** `kernelbase!SetAclInformation`
@@ -24039,7 +24039,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1514` | **RVA:** `0xC3050`
 
-Updates or configures io completion callback (NtRtlMisc subsystem); delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlpTpIoLookup`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!LdrRegisterDllNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Updates or configures io completion callback within the NT runtime library; delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlpTpIoLookup`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!LdrRegisterDllNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -24065,7 +24065,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1515` | **RVA:** `0x91980`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpLogSetLastWin32ErrorEvent` (wrapper in `ntdll.dll` around `ntdll!EtwpEventWriteFull` (internal/undocumented `ntdll.dll` routine implementing `Etwp Event Write Full` (NtEtw subsystem); delegates to `ntdll!NtTraceEvent`, `ntdll!EtwpWriteToPrivateBuffers`, `ntdll!RtlNtStatusToDosError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!EtwEventWriteEndScenario`, `ntdll!EtwEventWriteEx`, `ntdll!EtwEventWriteFull`)).
+Updates or configures last win32 error within the NT runtime library; delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ntdll!RtlpLogSetLastWin32ErrorEvent`
@@ -24087,7 +24087,7 @@ if (auto res = CbNt::Native::InvokeRtlSetLastWin32Error(0U); !res.has_value()) {
 
 **Kind:** `NtdllExport` | **Ordinal:** `1516` | **RVA:** `0x8FAA0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlNtStatusToDosError` (the RtlNtStatusToDosError routine converts the specified NTSTATUS code to its equivalent system error code).
+Updates or configures last win32 error and nt status from nt status within the NT runtime library; delegates to `ntdll!RtlNtStatusToDosError` (the RtlNtStatusToDosError routine converts the specified NTSTATUS code to its equivalent system error code); reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
 - **Direct Callees:** `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`
@@ -24109,7 +24109,7 @@ if (auto res = CbNt::Native::InvokeRtlSetLastWin32ErrorAndNtStatusFromNtStatus(0
 
 **Kind:** `NtdllExport` | **Ordinal:** `1517` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `set memory stream size` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlSetMemoryStreamSize(PVOID stream, ULARGE_INTEGER libNewSize)`
@@ -24153,7 +24153,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1519` | **RVA:** `0x144190`
 
-Updates or configures portable operating system (NtRtlMisc subsystem); delegates to `ntdll!RtlWriteRegistryValue`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtOpenKey`.
+Updates or configures portable operating system within the NT runtime library; delegates to `ntdll!RtlWriteRegistryValue`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlWriteRegistryValue`
@@ -24175,7 +24175,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1520` | **RVA:** `0x139FE0`
 
-Updates or configures process debug information (NtRtlProcess subsystem); delegates to `ntdll!RtlpChangeQueryDebugBufferTarget`, `ntdll!memmove`, `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtResumeThread`; reaches syscall(s) `NtClose`, `NtMapViewOfSection`, `NtOpenProcess`.
+Updates or configures process debug information within the NT runtime library; delegates to `ntdll!RtlpChangeQueryDebugBufferTarget`, `ntdll!memmove`, `ntdll!RtlpCreateUserThreadEx`, `ntdll!NtResumeThread`; reaches syscall(s) `NtClose`, `NtMapViewOfSection`, `NtOpenProcess`; synchronizes via `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `NtWaitForSingleObject`.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -24201,7 +24201,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1521` | **RVA:** `0x14B150`
 
-Updates or configures process is critical (NtRtlProcess subsystem); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`.
+Updates or configures process is critical within the NT runtime library; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtSetInformationProcess`; reaches syscall(s) `NtQueryInformationProcess`, `NtSetInformationProcess`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `ntdll!NtSetInformationProcess`
@@ -24246,7 +24246,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1523` | **RVA:** `0xA260`
 
-Updates or configures process preferred ui languages (NtRtlProcess subsystem); delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtInitializeNlsFiles`, `NtOpenKey`.
+Updates or configures process preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtInitializeNlsFiles`, `NtOpenKey`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -24272,7 +24272,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1524` | **RVA:** `0xF9750`
 
-Updates or configures protected policy (NtRtlMisc subsystem); delegates to `ntdll!LdrEnsureMrdataHeapExists`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!LdrControlFlowGuardEnforced`, `ntdll!RtlProtectHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Updates or configures protected policy within the NT runtime library; delegates to `ntdll!LdrEnsureMrdataHeapExists`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!LdrControlFlowGuardEnforced`, `ntdll!RtlProtectHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -24298,7 +24298,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1525` | **RVA:** `0x105440`
 
-Updates or configures proxied process id (NtRtlProcess subsystem).
+Updates or configures proxied process id within the NT runtime library; invoked by `windows.storage!Windows::Internal::FilePlaceholderHelper::ProxyReque`, `windows.storage!_CreateRandomAccessStream`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `windows.storage!Windows::Internal::FilePlaceholderHelper::ProxyReque`, `windows.storage!_CreateRandomAccessStream`
@@ -24319,7 +24319,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1526` | **RVA:** `0xB0F60`
 
-Updates or configures sacl security descriptor (NtRtlSecurity subsystem).
+Updates or configures sacl security descriptor within the NT runtime library; invoked by `advapi32!LocalConvertStringSDToSD_Rev1`, `apisethost.appexecutionalias!TrustLabelAceHelpers::ApplyTrustLabelToReparsePoint`, `appxdeploymentextensions.onecore!TrustLabelAceHelpers::ApplyTrustLabelToReparsePoint`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (31 across corpus):** `advapi32!LocalConvertStringSDToSD_Rev1`, `apisethost.appexecutionalias!TrustLabelAceHelpers::ApplyTrustLabelToReparsePoint`, `appxdeploymentextensions.onecore!TrustLabelAceHelpers::ApplyTrustLabelToReparsePoint`, `appxdeploymentserver!sub_1800E4E70`, `basesrv!ServerDllInitialization`, `csrsrv!CsrpGenerateWorldAccessSD`
@@ -24343,7 +24343,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1527` | **RVA:** `0xF0F00`
 
-Updates or configures search path mode (NtRtlStrings subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Updates or configures search path mode within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFE7FFE`, `Flags & 0x8000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -24367,7 +24367,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1528` | **RVA:** `0x105470`
 
-Updates or configures security descriptor rm control (NtRtlSecurity subsystem).
+Updates or configures security descriptor rm control within the NT runtime library; invoked by `kernelbase!SetSecurityDescriptorRMControl`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernelbase!SetSecurityDescriptorRMControl`
@@ -24389,7 +24389,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1529` | **RVA:** `0xA9BC0`
 
-Updates or configures security object (NtRtlSecurity subsystem); delegates to `ntdll!RtlpSetSecurityObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenProcessToken`.
+Updates or configures security object within the NT runtime library; delegates to `ntdll!RtlpSetSecurityObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpSetSecurityObject`
@@ -24416,7 +24416,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1530` | **RVA:** `0x10C340`
 
-Updates or configures security object ex (NtRtlSecurity subsystem); delegates to `ntdll!RtlpSetSecurityObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenProcessToken`.
+Updates or configures security object ex within the NT runtime library; delegates to `ntdll!RtlpSetSecurityObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtOpenProcessToken`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~21 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpSetSecurityObject`
@@ -24444,7 +24444,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1531` | **RVA:** `0x10BC40`
 
-Wrapper in `ntdll.dll` around `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information).
+Updates or configures system boot status within the NT runtime library; delegates to `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information); reaches syscall(s) `NtPowerInformation`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!NtPowerInformation`
@@ -24470,7 +24470,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1532` | **RVA:** `0x1263A0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpSystemBootStatusRequest` (wrapper in `ntdll.dll` around `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information)).
+Updates or configures system boot status ex within the NT runtime library; delegates to `ntdll!RtlpSystemBootStatusRequest`; reaches syscall(s) `NtPowerInformation`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpSystemBootStatusRequest`
@@ -24494,7 +24494,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1533` | **RVA:** `0xEA030`
 
-Updates or configures thread error mode (NtRtlProcess subsystem).
+Updates or configures thread error mode within the NT runtime library; invoked by `bdesvc!MountFileSystem`, `bdesvc!NgscbGetVolumeFileSystemName`, `defragsvc!CDefragEngine::_GetVolumeDescription`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `NewMode & 0xFFFFFF8F`.
 - **Callers (64 across corpus):** `bdesvc!MountFileSystem`, `bdesvc!NgscbGetVolumeFileSystemName`, `defragsvc!CDefragEngine::_GetVolumeDescription`, `discan!CThreadErrorMode::~CThreadErrorMode`, `discan!CThreadErrorMode::SetThreadErrorMode`, `faultrep!CRuntimePlugin::AskModuleToClaimCrash`
@@ -24516,7 +24516,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1534` | **RVA:** `0x107DF0`
 
-Updates or configures thread is critical (NtRtlProcess subsystem); delegates to `ntdll!NtQueryInformationThread`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtQueryInformationThread`, `NtSetInformationThread`.
+Updates or configures thread is critical within the NT runtime library; delegates to `ntdll!NtQueryInformationThread`, `ntdll!NtSetInformationThread`; reaches syscall(s) `NtQueryInformationThread`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtQueryInformationThread`, `ntdll!NtSetInformationThread`
@@ -24561,7 +24561,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1536` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `set thread pool start func` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -24583,7 +24583,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1537` | **RVA:** `0xC420`
 
-Updates or configures thread preferred ui languages (NtRtlProcess subsystem); delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtClose`, `NtGetMUIRegistryInfo`, `NtInitializeNlsFiles`.
+Updates or configures thread preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtClose`, `NtGetMUIRegistryInfo`, `NtInitializeNlsFiles`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -24609,7 +24609,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1538` | **RVA:** `0xE87B0`
 
-Updates or configures thread preferred ui languages2 (NtRtlProcess subsystem); delegates to `ntdll!RtlSetThreadPreferredUILanguages`, `ntdll!RtlGetThreadPreferredUILanguages`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpMuiRegDupLanguageList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtGetMUIRegistryInfo`.
+Updates or configures thread preferred ui languages2 within the NT runtime library; delegates to `ntdll!RtlSetThreadPreferredUILanguages`, `ntdll!RtlGetThreadPreferredUILanguages`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpMuiRegDupLanguageList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtGetMUIRegistryInfo`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlSetThreadPreferredUILanguages`, `ntdll!RtlGetThreadPreferredUILanguages`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpMuiRegDupLanguageList`, `ntdll!RtlpDupTebLanguageList`, `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpFreeTebLanguageList`, `ntdll!RtlFreeHeap`
@@ -24635,7 +24635,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1539` | **RVA:** `0x21960`
 
-Updates or configures thread sub process tag (NtRtlProcess subsystem); delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Updates or configures thread sub process tag within the NT runtime library; delegates to `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`; reaches syscall(s) `NtTraceEvent`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!NtTraceEvent`
@@ -24658,7 +24658,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1540` | **RVA:** `0xD7DA0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread).
+Updates or configures thread work on behalf ticket within the NT runtime library; delegates to `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread); reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtSetInformationThread`
@@ -24681,7 +24681,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1541` | **RVA:** `0x144240`
 
-Updates or configures time zone information (NtRtlMisc subsystem); delegates to `ntdll!RtlpSetTimeZoneInformationWorker`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtOpenKey`.
+Updates or configures time zone information within the NT runtime library; delegates to `ntdll!RtlpSetTimeZoneInformationWorker`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpSetTimeZoneInformationWorker`
@@ -24703,7 +24703,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1542` | **RVA:** `0x1601F0`
 
-Updates or configures timer (NtRtlSync subsystem); delegates to `ntdll!RtlCreateTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Updates or configures timer within the NT runtime library; delegates to `ntdll!RtlCreateTimer`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlCreateTimer`
@@ -24731,7 +24731,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1543` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `set ums thread information` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlSetUmsThreadInformation()`
@@ -24747,7 +24747,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1544` | **RVA:** `0xE77E0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlEncodePointer` (encodes pointer (NtRtlMisc subsystem); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtQueryInformationProcess`).
+Updates or configures unhandled exception filter within the NT runtime library; delegates to `ntdll!RtlEncodePointer`; reaches syscall(s) `NtQueryInformationProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlEncodePointer`
@@ -24770,7 +24770,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1545` | **RVA:** `0x4FC70`
 
-Updates or configures user flags heap (NtRtlMemory subsystem); delegates to `ntdll!RtlDebugSetUserFlagsHeap`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlpAnalyzeHeapFailure`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`.
+Updates or configures user flags heap within the NT runtime library; delegates to `ntdll!RtlDebugSetUserFlagsHeap`, `ntdll!RtlNtStatusToDosErrorNoTeb`, `ntdll!RtlpAnalyzeHeapFailure`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0x100`, `Flags & 0xE00`, `Flags & 0x10`, `BaseAddress & 0xF`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -24798,7 +24798,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1546` | **RVA:** `0x52B60`
 
-Updates or configures user value heap (NtRtlMemory subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAnalyzeHeapFailure`, `ntdll!RtlpGetExtraStuffPointer`, `ntdll!RtlNtStatusToDosErrorNoTeb`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`.
+Updates or configures user value heap within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAnalyzeHeapFailure`, `ntdll!RtlpGetExtraStuffPointer`, `ntdll!RtlNtStatusToDosErrorNoTeb`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `BaseAddress & 0xF`, `Flags & 0x100`, `Flags & 0xE00`, `Flags & 0x10`; Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -24825,7 +24825,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1547` | **RVA:** `0xAB5B0`
 
-Wrapper in `ntdll.dll` around `ntdll!memcmp` (compares the first `count` bytes of two memory buffers lexicographically as unsigned bytes).
+Executes NT runtime library `sid dominates` operation in `ntdll.dll`; delegates to `ntdll!memcmp` (compares the first `count` bytes of two memory buffers lexicographically as unsigned bytes); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memcmp`
@@ -24850,7 +24850,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1548` | **RVA:** `0xAB4A0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlIsValidProcessTrustLabelSid` (tests whether valid process trust label sid (NtRtlSecurity subsystem)).
+Executes NT runtime library `sid dominates for trust` operation in `ntdll.dll`; delegates to `ntdll!RtlIsValidProcessTrustLabelSid`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlIsValidProcessTrustLabelSid`
@@ -24874,7 +24874,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1549` | **RVA:** `0x13EDB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Sid Equal Level` (NtRtlSecurity subsystem); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes NT runtime library `sid equal level` operation in `ntdll.dll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
@@ -24897,7 +24897,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1550` | **RVA:** `0xF8DD0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Sid Hash Initialize` (NtRtlSecurity subsystem); invoked by `authz!AuthzBasepDuplicateClaimCollection`, `authz!AuthzInitializeContextFromToken`, `authz!AuthzpCompoundUserContext`.
+Executes NT runtime library `sid hash initialize` operation in `ntdll.dll`; invoked by `authz!AuthzBasepDuplicateClaimCollection`, `authz!AuthzInitializeContextFromToken`, `authz!AuthzpCompoundUserContext`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`
@@ -24921,7 +24921,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1551` | **RVA:** `0xF77B0`
 
-Wrapper in `ntdll.dll` around `ntdll!memcmp` (compares the first `count` bytes of two memory buffers lexicographically as unsigned bytes).
+Executes NT runtime library `sid hash lookup` operation in `ntdll.dll`; delegates to `ntdll!memcmp` (compares the first `count` bytes of two memory buffers lexicographically as unsigned bytes).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memcmp`
@@ -24944,7 +24944,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1552` | **RVA:** `0x13EE40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Sid Is Higher Level` (NtRtlSecurity subsystem); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes NT runtime library `sid is higher level` operation in `ntdll.dll`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
@@ -24967,7 +24967,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1553` | **RVA:** `0x535E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Size Heap` (NtRtlMemory subsystem); delegates to `ntdll!RtlpLogHeapFailure`, `ntdll!RtlCSparseBitmapBitmaskRead`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlpProbeUserBufferSafe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `aadauthhelper!ATL::CWin32Heap::GetSize`, `aadcloudap!ATL::CWin32Heap::GetSize`, `aadtb!ATL::CWin32Heap::GetSize`.
+Computes size of heap within the NT runtime library; delegates to `ntdll!RtlpLogHeapFailure`, `ntdll!RtlCSparseBitmapBitmaskRead`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlpProbeUserBufferSafe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -24993,7 +24993,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1554` | **RVA:** `0x1B8E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Sleep Condition Variable CS` (NtRtlSync subsystem); delegates to `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpWakeConditionVariable`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `combase!COleStaticMutexSem::YieldUntilWoken`, `kernelbase!SleepConditionVariableCS`, `ntdll!EtwpSwitchBuffer`.
+Suspends execution for condition variable cs within the NT runtime library; delegates to `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpWakeConditionVariable`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`, `Interlocked Atomic`
@@ -25019,7 +25019,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1555` | **RVA:** `0x616A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Sleep Condition Variable SRW` (NtRtlSync subsystem); delegates to `ntdll!RtlpWakeConditionVariable`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!NtAlertThreadByThreadIdEx`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`; invoked by `activationmanager!AppActivation::WaitForHamActivityStarted`, `activationmanager!HamActivityWrapper::WaitForStarted`, `apisethost.appexecutionalias!HamActivityWrapper::WaitForStarted`.
+Suspends execution for condition variable srw within the NT runtime library; delegates to `ntdll!RtlpWakeConditionVariable`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!NtAlertThreadByThreadIdEx`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`; synchronizes via `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `Interlocked Atomic`, `SRW Lock`
@@ -25067,7 +25067,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1557` | **RVA:** `0x101DC0`
 
-Starts r xact (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`.
+Starts r xact within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`
@@ -25089,7 +25089,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1558` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `stat memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlStatMemoryStream(PVOID stream, PVOID pstatstg, ULONG grfStatFlag)`
@@ -25134,7 +25134,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1560` | **RVA:** `0xE6E40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl String From GUIDEx` (NtRtlStrings subsystem); delegates to `ntdll!RtlpAllocateAtom`, `ntdll!swprintf_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `bisrv!BipSystemStatePoScenarioChangeCallback`, `bisrv!BipWorkItemCreate`, `brokerlib!Broker::BrokerBase::BrokerIsRegistered`.
+Executes NT runtime library `string from guid ex` operation in `ntdll.dll`; delegates to `ntdll!RtlpAllocateAtom`, `ntdll!swprintf_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAllocateAtom`, `ntdll!swprintf_s`
@@ -25159,7 +25159,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1561` | **RVA:** `0xE2790`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpGetChainHead` (retrieves chain head (NtRtlMisc subsystem); invoked by `ntdll!RtlContractHashTable`, `ntdll!RtlExpandHashTable`, `ntdll!RtlStronglyEnumerateEntryHashTable`).
+Executes NT runtime library `strongly enumerate entry hash table` operation in `ntdll.dll`; delegates to `ntdll!RtlpGetChainHead`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 2 loop(s) across ~41 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpGetChainHead`
@@ -25225,7 +25225,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1564` | **RVA:** `0x14C8F0`
 
-Subscribes to for feature usage notification (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcUpdateUsageSubscriptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Subscribes to for feature usage notification within the NT runtime library; delegates to `ntdll!RtlpFcUpdateUsageSubscriptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpFcUpdateUsageSubscriptions`
@@ -25249,7 +25249,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1565` | **RVA:** `0x89650`
 
-Subscribes to wnf state change notification (NtWnf subsystem); delegates to `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Subscribes to wnf state change notification within the NT runtime library; delegates to `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`
@@ -25320,7 +25320,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1568` | **RVA:** `0x51D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Switched VVI` (NtRtlMisc subsystem); delegates to `ntdll!SwitchedRtlGetVersion`, `ntdll!RtlpVerCompare`, `ntdll!RtlpVerGetConditionMask`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `kernel32!VerifyVersionInfoA`, `kernel32!VerifyVersionInfoW`.
+Executes NT runtime library `switched vvi` operation in `ntdll.dll`; delegates to `ntdll!SwitchedRtlGetVersion`, `ntdll!RtlpVerCompare`, `ntdll!RtlpVerGetConditionMask`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Dispatches `switch ((UINT32)v10)` across 4 case(s) (incl. `1`, `2`, `4`, `5`); Checks flag/bitmask branch(es): `TypeMask & 0x40`, `TypeMask & 0x20`, `TypeMask & 0x10`.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SwitchedRtlGetVersion`, `ntdll!RtlpVerCompare`, `ntdll!RtlpVerGetConditionMask`
@@ -25345,7 +25345,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1569` | **RVA:** `0xFBDB0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQuerySystemInformation` ([ NtQuerySystemInformation may be altered or unavailable in future versions of Windows).
+Executes NT runtime library `system time to local time` operation in `ntdll.dll`; delegates to `ntdll!NtQuerySystemInformation` ([ NtQuerySystemInformation may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQuerySystemInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Direct Callees:** `ntdll!NtQuerySystemInformation`
@@ -25369,7 +25369,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1570` | **RVA:** `0xEF2B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Test And Publish Wnf State Data` (NtWnf subsystem); delegates to `ntdll!NtUpdateWnfStateData`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlpWnfETWEventPublish`; reaches syscall(s) `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`; invoked by `dab!PubSebLevelEventSyncInternal`, `desktopshellext!fc::details::update_list_in_wnf<unsigned int>`, `desktopshellext!wistd::__function::__func<<...>,long __cdecl(fc::vec`.
+Tests and publish wnf state data within the NT runtime library; delegates to `ntdll!NtUpdateWnfStateData`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlpWnfETWEventPublish`; reaches syscall(s) `NtTraceEvent`, `NtUpdateWnfStateData`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`).
 - **Direct Callees:** `ntdll!NtUpdateWnfStateData`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!RtlpWnfETWEventPublish`
@@ -25397,7 +25397,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1571` | **RVA:** `0x1011E0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtltestbit)
 
-The RtlTestBit routine returns the value of a bit in a bitmap.
+The RtlTestBit routine returns the value of a bit in a bitmap. In `ntdll.dll`, it accepts 2 parameter(s) (`BitData`, `Flags`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (17 across corpus):** `bisrv!BipCrmActivityGetActivationAction`, `bisrv!BipWorkItemGetActivationAction`, `mispace!SIO_SPACE::BuildChildPacketsFlush`, `mispace!SS_STORE::WriteSectors`, `rdbui!RtlpSparseBitmapCheckRangeArrayPage`, `sysmain!RtlpSparseBitmapCheckRangeArrayPage`
@@ -25419,7 +25419,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1572` | **RVA:** `0xFB0A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Test Bit Ex` (NtRtlMisc subsystem); invoked by `wow64!CfgAddressToBitState`.
+Tests bit ex within the NT runtime library; invoked by `wow64!CfgAddressToBitState`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Callers (1 across corpus):** `wow64!CfgAddressToBitState`
@@ -25441,7 +25441,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1573` | **RVA:** `0x102780`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Test Protected Access` (NtRtlMisc subsystem); invoked by `lsasrv!SspiExConnectRpc`.
+Tests protected access within the NT runtime library; invoked by `lsasrv!SspiExConnectRpc`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
 - **Callers (1 across corpus):** `lsasrv!SspiExConnectRpc`
@@ -25486,7 +25486,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1575` | **RVA:** `0xE7FB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Time To Elapsed Time Fields` (NtRtlMisc subsystem); invoked by `swprv!BuildSqmStreamFields_Stream_PreCow`, `swprv!GetHoursFromTime`.
+Executes NT runtime library `time to elapsed time fields` operation in `ntdll.dll`; invoked by `swprv!BuildSqmStreamFields_Stream_PreCow`, `swprv!GetHoursFromTime`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~35 decompiled lines.
 - **Callers (2 across corpus):** `swprv!BuildSqmStreamFields_Stream_PreCow`, `swprv!GetHoursFromTime`
@@ -25576,7 +25576,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1579` | **RVA:** `0x6FDA0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Tls Alloc` (NtRtlProcess subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlSetBits`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpTlsHeapAlloc`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `kernelbase!TlsAlloc`, `localkdcsvc!ServiceMain`, `ntdll!RtlpHpEnvTlsAlloc`.
+Executes NT runtime library `tls alloc` operation in `ntdll.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlSetBits`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpTlsHeapAlloc`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -25600,7 +25600,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1580` | **RVA:** `0xC8E90`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Tls Free` (NtRtlProcess subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!NtSetInformationThread`, `ntdll!RtlClearBits`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtClose`; invoked by `kernelbase!TlsFree`, `localkdcsvc!<lambda_68567afaa7b7c6be9ed8d7b63c6b76b3>::operator(`, `ntdll!RtlpHpEnvTlsAlloc`.
+Executes NT runtime library `tls free` operation in `ntdll.dll`; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!NtSetInformationThread`, `ntdll!RtlClearBits`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtSetInformationThread`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -25624,7 +25624,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1581` | **RVA:** `0x6FFD0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Tls Set Value` (NtRtlProcess subsystem); delegates to `ntdll!RtlpTlsHeapAlloc`; invoked by `kernelbase!TlsSetValue`, `localkdcsvc!KdcThreadContext::~KdcThreadContext`, `localkdcsvc!HandleTGSRequest`.
+Executes NT runtime library `tls set value` operation in `ntdll.dll`; delegates to `ntdll!RtlpTlsHeapAlloc`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpTlsHeapAlloc`, `ntdll!memset`
@@ -25647,7 +25647,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1582` | **RVA:** `0x14D710`
 
-Records trace telemetry for database add (NtRtlMisc subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpTraceDatabaseInternalAdd`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Records trace telemetry for database add within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpTraceDatabaseInternalAdd`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -25673,12 +25673,12 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1583` | **RVA:** `0x14D790`
 
-Records trace telemetry for database create (NtRtlMisc subsystem); delegates to `ntdll!RtlpTraceDatabaseAllocate`, `ntdll!RtlInitializeCriticalSectionEx`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Records trace telemetry for database create within the NT runtime library; delegates to `ntdll!RtlpTraceDatabaseAllocate`, `ntdll!RtlInitializeCriticalSectionEx`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpTraceDatabaseAllocate`, `ntdll!memset`, `ntdll!RtlInitializeCriticalSectionEx`
 - **Syscall Reach:** `ntdll!NtAllocateVirtualMemory`, `ntdll!NtTraceEvent`, `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`
-- **Signature:** `NTSTATUS RtlTraceDatabaseCreate(SIZE_T Size, ULONG_PTR MaximumSize, ULONG_PTR Flags, ULONG_PTR Tag, ULONG_PTR HashFunction)`
+- **Signature:** `PVOID RtlTraceDatabaseCreate(SIZE_T Size, ULONG_PTR MaximumSize, ULONG_PTR Flags, ULONG_PTR Tag, ULONG_PTR HashFunction)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -25688,18 +25688,18 @@ Records trace telemetry for database create (NtRtlMisc subsystem); delegates to 
 | 3 | `Tag` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying tag. |
 | 4 | `HashFunction` | `ULONG_PTR` | `in, opt` | `8/4B` | Value parameter (`ULONG_PTR`) specifying hash function. |
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
+- **Returns:** Returns `PVOID`.
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PAGE_PROTECTION`, `STATUS_NOT_SUPPORTED`, `STATUS_CONFLICTING_ADDRESSES`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_MEMORY_NOT_ALLOCATED`, `STATUS_INVALID_PARAMETER_3`, `STATUS_INVALID_PARAMETER_2`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_NOT_IMPLEMENTED`
 ```cpp
 const auto res = CbNt::Native::InvokeRtlTraceDatabaseCreate(0ULL, 0ULL, 0ULL, 0ULL, 0ULL);
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+if (res.has_value()) { /* consume *res */ }
 ```
 
 ### `ntdll!RtlTraceDatabaseDestroy`
 
 **Kind:** `NtdllExport` | **Ordinal:** `1584` | **RVA:** `0x14D8D0`
 
-Records trace telemetry for database destroy (NtRtlMisc subsystem); delegates to `ntdll!RtlDeleteCriticalSection`, `ntdll!RtlpTraceDatabaseFree`, `ntdll!DbgPrint`; reaches syscall(s) `NtClose`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`.
+Records trace telemetry for database destroy within the NT runtime library; delegates to `ntdll!RtlDeleteCriticalSection`, `ntdll!RtlpTraceDatabaseFree`, `ntdll!DbgPrint`; reaches syscall(s) `NtClose`, `NtSetInformationThread`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlDeleteCriticalSection`, `ntdll!RtlpTraceDatabaseFree`, `ntdll!DbgPrint`
@@ -25721,7 +25721,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1585` | **RVA:** `0x14D950`
 
-Records trace telemetry for database enumerate (NtRtlMisc subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Records trace telemetry for database enumerate within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -25746,7 +25746,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1586` | **RVA:** `0x14DA30`
 
-Records trace telemetry for database find (NtRtlMisc subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpTraceDatabaseInternalFind`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Records trace telemetry for database find within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpTraceDatabaseInternalFind`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -25772,7 +25772,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1587` | **RVA:** `0x14DAB0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlEnterCriticalSection` (enters critical section (NtRtlMemory subsystem); delegates to `ntdll!NtSetInformationThread`, `ntdll!RtlpEnterCriticalSectionContended`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`).
+Records trace telemetry for database lock within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -25795,7 +25795,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1588` | **RVA:** `0x14DAE0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlLeaveCriticalSection` (leaves critical section (NtRtlMemory subsystem); delegates to `ntdll!RtlpNotOwnerCriticalSection`, `ntdll!NtSetEventEx`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`).
+Records trace telemetry for database unlock within the NT runtime library; delegates to `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Synchronization / Locks:** `Critical Section`
@@ -25818,7 +25818,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1589` | **RVA:** `0x14DB00`
 
-Records trace telemetry for database validate (NtRtlMisc subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
+Records trace telemetry for database validate within the NT runtime library; delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -25841,7 +25841,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1590` | **RVA:** `0xF7210`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlTryEnterCriticalSection` (wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread)).
+Attempts to acquire peb lock within the NT runtime library; delegates to `ntdll!RtlTryEnterCriticalSection`; reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Synchronization / Locks:** `Critical Section`
@@ -25861,7 +25861,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1591` | **RVA:** `0x62700`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpAbFreeKernelEntry` (wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread)).
+Attempts to acquire srw lock exclusive within the NT runtime library; delegates to `ntdll!RtlpAbFreeKernelEntry`; reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `SRW Lock`
@@ -25885,7 +25885,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1592` | **RVA:** `0x92B60`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Try Acquire SRWLock Shared` (NtRtlSync subsystem); delegates to `ntdll!RtlAbPreAcquire`, `ntdll!RtlBackoff`, `ntdll!RtlAbPostRelease`; reaches syscall(s) `NtSetInformationThread`; invoked by `audiohandlers!sub_180031A80`, `audiohandlers!sub_180031C60`, `audiohandlers!sub_180085A80`.
+Attempts to acquire srw lock shared within the NT runtime library; delegates to `ntdll!RtlAbPreAcquire`, `ntdll!RtlBackoff`, `ntdll!RtlAbPostRelease`; reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -25909,7 +25909,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1593` | **RVA:** `0x13FEB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Try Convert SRWLock Shared To Exclusive Or Release` (NtRtlSync subsystem); delegates to `ntdll!RtlRaiseStatus`, `ntdll!RtlAbPostRelease`; reaches syscall(s) `NtSetInformationThread`, `NtRaiseException`.
+Attempts to convert srw lock shared to exclusive or release within the NT runtime library; delegates to `ntdll!RtlRaiseStatus`, `ntdll!RtlAbPostRelease`; reaches syscall(s) `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -25932,7 +25932,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1594` | **RVA:** `0x970E0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread).
+Attempts to enter critical section within the NT runtime library; delegates to `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread); reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Critical Section`
@@ -26006,7 +26006,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1597` | **RVA:** `0x14DF40`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Udiv128` (NtRtlMisc subsystem).
+Executes NT runtime library `udiv128` operation in `ntdll.dll`. In `ntdll.dll`, it accepts 4 parameter(s) (`HighDividend`, `LowDividend`, `Divisor`, `Remainder`); returns `ULONG64`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `ULONG64 RtlUdiv128(ULONG64 HighDividend, ULONG64 LowDividend, ULONG64 Divisor, PULONG64 Remainder)`
@@ -26029,7 +26029,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1598` | **RVA:** `0x149B80`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_SUPPORTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `ums thread yield` in `ntdll.dll`: returns `STATUS_NOT_SUPPORTED` (`0xC00000BB`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `STATUS_NOT_SUPPORTED`.
 - **Signature:** `VOID RtlUmsThreadYield()`
@@ -26045,7 +26045,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1599` | **RVA:** `0x14C6C0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlUnhandledExceptionFilter2` (internal/undocumented `ntdll.dll` routine implementing `Rtl Unhandled Exception Filter2` (NtRtlProcess subsystem); delegates to `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!DbgPrintEx`, `ntdll!RtlReportException`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; invoked by `ntdll!LdrpFatalExceptionFilter`, `ntdll!LdrpLogFatalUserCallbackException`, `ntdll!RtlUnhandledExceptionFilter`).
+Executes NT runtime library `unhandled exception filter` operation in `ntdll.dll`; delegates to `ntdll!RtlUnhandledExceptionFilter2`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlUnhandledExceptionFilter2`
@@ -26068,7 +26068,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1600` | **RVA:** `0x125300`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Unhandled Exception Filter2` (NtRtlProcess subsystem); delegates to `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!DbgPrintEx`, `ntdll!RtlReportException`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`; invoked by `ntdll!LdrpFatalExceptionFilter`, `ntdll!LdrpLogFatalUserCallbackException`, `ntdll!RtlUnhandledExceptionFilter`.
+Executes NT runtime library `unhandled exception filter2` operation in `ntdll.dll`; delegates to `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!DbgPrintEx`, `ntdll!RtlReportException`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch (*v8)` across 7 case(s) (incl. `STATUS_IN_PAGE_ERROR`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_DEVICE_DATA_ERROR`, `STATUS_DISK_OPERATION_FAILED`, `STATUS_IO_DEVICE_ERROR`, `STATUS_POSSIBLE_DEADLOCK`).
 - **Direct Callees:** `ntdll!RtlIsAnyDebuggerPresent`, `ntdll!DbgPrintEx`, `ntdll!RtlReportException`
@@ -26405,7 +26405,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1614` | **RVA:** `0x143E20`
 
-Wrapper in `ntdll.dll` around `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information).
+Unlocks boot status data within the NT runtime library; delegates to `ntdll!NtPowerInformation` (the ZwPowerInformation routine sets or retrieves system power information); reaches syscall(s) `NtPowerInformation`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtPowerInformation`
@@ -26428,7 +26428,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1615` | **RVA:** `0x105F00`
 
-Unlocks current thread (NtRtlProcess subsystem); delegates to `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`; reaches syscall(s) `NtUnlockVirtualMemory`.
+Unlocks current thread within the NT runtime library; delegates to `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`; reaches syscall(s) `NtUnlockVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnlockStack`
@@ -26446,7 +26446,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1616` | **RVA:** `0x527C0`
 
-Unlocks heap (NtRtlMemory subsystem); delegates to `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpReleaseDescriptorPseudoGlobalLock`, `ntdll!DbgPrint`, `ntdll!RtlpBreakPointHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Unlocks heap within the NT runtime library; delegates to `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlpReleaseDescriptorPseudoGlobalLock`, `ntdll!DbgPrint`, `ntdll!RtlpBreakPointHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`
@@ -26470,7 +26470,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1617` | **RVA:** `0xC8340`
 
-Unlocks memory block lookaside (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlUnlockMemoryZone`, `ntdll!RtlpUnregisterLockedMemoryBlockLookaside`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`.
+Unlocks memory block lookaside within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlUnlockMemoryZone`, `ntdll!RtlpUnregisterLockedMemoryBlockLookaside`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -26494,7 +26494,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1618` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `unlock memory stream region` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlUnlockMemoryStreamRegion(PVOID stream, ULARGE_INTEGER libOffset, ULARGE_INTEGER cb, ULONG LockType)`
@@ -26517,7 +26517,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1619` | **RVA:** `0xC8260`
 
-Unlocks memory zone (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnregisterLockedMemoryZone`; reaches syscall(s) `NtUnlockVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Unlocks memory zone within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtUnlockVirtualMemory`, `ntdll!RtlpUnregisterLockedMemoryZone`; reaches syscall(s) `NtUnlockVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -26541,7 +26541,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1620` | **RVA:** `0xC86A0`
 
-Unlocks module section (NtRtlMemory subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlpLocateModuleSectionInLockedSectionList`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtUnlockVirtualMemory`; reaches syscall(s) `NtUnlockVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`.
+Unlocks module section within the NT runtime library; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlpLocateModuleSectionInLockedSectionList`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!NtUnlockVirtualMemory`; reaches syscall(s) `NtUnlockVirtualMemory`, `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -26565,7 +26565,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1621` | **RVA:** `0xE3790`
 
-Unregisters feature configuration change notification (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcRemoveChangeRegistration`, `ntdll!RtlpFcFreeChangeRegistration`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Unregisters feature configuration change notification within the NT runtime library; delegates to `ntdll!RtlpFcRemoveChangeRegistration`, `ntdll!RtlpFcFreeChangeRegistration`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpFcRemoveChangeRegistration`, `ntdll!RtlpFcFreeChangeRegistration`
@@ -26588,7 +26588,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1622` | **RVA:** `0x14C900`
 
-Unsubscribes from from feature usage notifications (NtRtlProcess subsystem); delegates to `ntdll!RtlpFcUpdateUsageSubscriptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
+Unsubscribes from from feature usage notifications within the NT runtime library; delegates to `ntdll!RtlpFcUpdateUsageSubscriptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpFcUpdateUsageSubscriptions`
@@ -26612,7 +26612,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1623` | **RVA:** `0x891B0`
 
-Unsubscribes from wnf notification wait for completion (NtWnf subsystem); delegates to `ntdll!RtlUnsubscribeWnfStateChangeNotification`, `ntdll!RtlpWaitOnAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Unsubscribes from wnf notification wait for completion within the NT runtime library; delegates to `ntdll!RtlUnsubscribeWnfStateChangeNotification`, `ntdll!RtlpWaitOnAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlUnsubscribeWnfStateChangeNotification`, `ntdll!RtlpWaitOnAddress`
@@ -26635,7 +26635,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1624` | **RVA:** `0x109CE0`
 
-Unsubscribes from wnf notification with completion callback (NtWnf subsystem); delegates to `ntdll!RtlUnsubscribeWnfStateChangeNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Unsubscribes from wnf notification with completion callback within the NT runtime library; delegates to `ntdll!RtlUnsubscribeWnfStateChangeNotification`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~11 decompiled lines.
 - **Direct Callees:** `ntdll!RtlUnsubscribeWnfStateChangeNotification`
@@ -26660,7 +26660,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1625` | **RVA:** `0x89230`
 
-Unsubscribes from wnf state change notification (NtWnf subsystem); delegates to `ntdll!RtlpRemoveUserSubFromNameSub`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
+Unsubscribes from wnf state change notification within the NT runtime library; delegates to `ntdll!RtlpRemoveUserSubFromNameSub`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlpRemoveUserSubFromNameSub`, `ntdll!RtlUnsubscribeWnfNotificationWaitForCompletion`
@@ -26683,7 +26683,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1626` | **RVA:** `0xC6D30` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlunwind)
 
-Initiates an unwind of procedure call frames.
+Initiates an unwind of procedure call frames. In `ntdll.dll`, it accepts 4 parameter(s) (`TargetFrame`, `TargetIp`, `ExceptionRecord`, `ReturnValue`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinue`; returns `VOID`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~59 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!RtlInitializeExtendedContext2`, `ntdll!RtlUnwindEx`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`
@@ -26709,7 +26709,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1627` | **RVA:** `0x1DA30` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlunwindex)
 
-Initiates an unwind of procedure call frames.
+Initiates an unwind of procedure call frames. In `ntdll.dll`, it accepts 6 parameter(s) (`TargetFrame`, `TargetIp`, `ExceptionRecord`, `ReturnValue` (+2 more)); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtContinue`; returns `VOID`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockShared`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockShared`, `SRW Lock`
@@ -26783,7 +26783,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1630` | **RVA:** `0x141A90`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Upcase Unicode String To Ansi String` (NtRtlStrings subsystem); delegates to `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!AllocateOrValidateCharStringBuffer`, `ntdll!RtlUpcaseUnicodeToMultiByteN`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
+Executes NT runtime library `upcase unicode string to ansi string` operation in `ntdll.dll`; delegates to `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!AllocateOrValidateCharStringBuffer`, `ntdll!RtlUpcaseUnicodeToMultiByteN`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Executes 4 conditional branch(es) and 0 loop(s) across ~48 decompiled lines.
 - **Direct Callees:** `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!AllocateOrValidateCharStringBuffer`, `ntdll!RtlUpcaseUnicodeToMultiByteN`, `ntdll!RtlpSysVolFree`
@@ -26937,7 +26937,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1636` | **RVA:** `0x103B70`
 
-Updates cloned critical section (NtRtlMemory subsystem).
+Updates cloned critical section within the NT runtime library. In `ntdll.dll`, it accepts 1 parameter(s) (`CriticalSection`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Signature:** `VOID RtlUpdateClonedCriticalSection(ULONG_PTR CriticalSection)`
@@ -26957,7 +26957,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1637` | **RVA:** `0x10B330`
 
-Updates cloned srw lock (NtRtlSync subsystem).
+Updates cloned srw lock within the NT runtime library; invoked by `wow64!Wow64NtTerminateProcess`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `wow64!Wow64NtTerminateProcess`
@@ -26979,7 +26979,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1638` | **RVA:** `0xC33F0`
 
-Updates timer (NtRtlSync subsystem); delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TpSetTimerEx`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Updates timer within the NT runtime library; delegates to `ntdll!RtlpTpRevertCapture`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TpSetTimerEx`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -27050,7 +27050,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1641` | **RVA:** `0xC9760`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl User Fiber Start` (NtRtlMisc subsystem); delegates to `ntdll!RtlExitUserThread`.
+Executes NT runtime library `user fiber start` operation in `ntdll.dll`; delegates to `ntdll!RtlExitUserThread`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlExitUserThread`
@@ -27067,7 +27067,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1642` | **RVA:** `0xC9790`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl User Thread Start` (NtRtlProcess subsystem); delegates to `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlExitUserThread`, `ntdll!NtTerminateProcess`; reaches syscall(s) `NtTerminateProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`.
+Executes NT runtime library `user thread start` operation in `ntdll.dll`; delegates to `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlExitUserThread`, `ntdll!NtTerminateProcess`; reaches syscall(s) `NtTerminateProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`
@@ -27091,7 +27091,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1643` | **RVA:** `0x2BB10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Valid Acl` (NtRtlSecurity subsystem); delegates to `ntdll!RtlpValidKnownAce`, `ntdll!RtlpValidCompoundAce`, `ntdll!RtlpValidAttributeAce`, `ntdll!RtlpValidAccessFilterAce`; invoked by `advapi32!SddlAddAccessFilterAce`, `advapi32!SddlAddMandatoryAce`, `advapi32!SddlAddProcessTrustLabelAce`.
+Executes NT runtime library `valid acl` operation in `ntdll.dll`; delegates to `ntdll!RtlpValidKnownAce`, `ntdll!RtlpValidCompoundAce`, `ntdll!RtlpValidAttributeAce`, `ntdll!RtlpValidAccessFilterAce`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpValidKnownAce`, `ntdll!RtlpValidCompoundAce`, `ntdll!RtlpValidAttributeAce`, `ntdll!RtlpValidAccessFilterAce`, `ntdll!RtlpValidMandatoryAppAce`, `ntdll!RtlpValidObjectAce`
@@ -27113,7 +27113,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1644` | **RVA:** `0x13D300`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Valid Process Protection` (NtRtlProcess subsystem).
+Executes NT runtime library `valid process protection` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~25 decompiled lines.
 - **Signature:** `BOOLEAN RtlValidProcessProtection(ULONG_PTR Size)`
@@ -27222,7 +27222,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1649` | **RVA:** `0x520A0`
 
-Validates heap (NtRtlMemory subsystem); delegates to `ntdll!RtlpCheckHeapSignature`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpValidateHeapEntry`, `ntdll!RtlpValidateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`.
+Validates heap within the NT runtime library; delegates to `ntdll!RtlpCheckHeapSignature`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpValidateHeapEntry`, `ntdll!RtlpValidateHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x100`, `Flags & 0xE00`, `Flags & 0x10`; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -27248,7 +27248,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1650` | **RVA:** `0x147580`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpEnumProcessHeaps` (enumerates process heaps (NtRtlMemory subsystem); delegates to `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpHeapIsProtected`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`; invoked by `ntdll!LdrpEnableUMGLTracingStateSync`, `ntdll!LdrpUMGLTracingStateChangeNotification`, `ntdll!RtlEnumProcessHeaps`).
+Validates process heaps within the NT runtime library; delegates to `ntdll!RtlpEnumProcessHeaps`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpEnumProcessHeaps`
@@ -27266,7 +27266,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1651` | **RVA:** `0xD9AD0`
 
-Validates unicode string (NtRtlStrings subsystem).
+Validates unicode string within the NT runtime library; invoked by `kerberos!KerbProcessTargetNames`, `samsrv!SampValidatePasswordChange`, `samsrv!SampValidatePasswordReset`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (3 across corpus):** `kerberos!KerbProcessTargetNames`, `samsrv!SampValidatePasswordChange`, `samsrv!SampValidatePasswordReset`
@@ -27288,7 +27288,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1652` | **RVA:** `0x7F910`
 
-Validates user call target (NtRtlMisc subsystem); delegates to `ntdll!CfgAddressToBitState`, `ntdll!LdrControlFlowGuardEnforcedWithExportSuppression`.
+Validates user call target within the NT runtime library; delegates to `ntdll!CfgAddressToBitState`, `ntdll!LdrControlFlowGuardEnforcedWithExportSuppression`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!CfgAddressToBitState`, `ntdll!LdrControlFlowGuardEnforcedWithExportSuppression`
@@ -27366,7 +27366,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1655` | **RVA:** `0x1E590`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Virtual Unwind2` (NtRtlMemory subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpxVirtualUnwind`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `kernel32!RtlVirtualUnwind2Stub`.
+Executes NT runtime library `virtual unwind2` operation in `ntdll.dll`; delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpxVirtualUnwind`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpxVirtualUnwind`
@@ -27401,7 +27401,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1656` | **RVA:** `0xF5670`
 
-Waits on for wnf meta notification (NtWnf subsystem); delegates to `ntdll!NtQueryWnfStateNameInformation`, `ntdll!NtCreateEvent`, `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`, `ntdll!NtWaitForSingleObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Waits on for wnf meta notification within the NT runtime library; delegates to `ntdll!NtQueryWnfStateNameInformation`, `ntdll!NtCreateEvent`, `ntdll!RtlpSubscribeWnfStateChangeNotificationInternal`, `ntdll!NtWaitForSingleObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `NtWaitForSingleObject`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `NtWaitForSingleObject`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `NtWaitForSingleObject`, `Event / Wait`
@@ -27429,7 +27429,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1657` | **RVA:** `0x889B0`
 
-Waits on on address (NtRtlSync subsystem); delegates to `ntdll!RtlpOptimizeWaitOnAddressWaitList`, `ntdll!RtlpWaitOnAddressRemoveWaitBlock`, `ntdll!NtWaitForAlertByThreadId`; reaches syscall(s) `NtWaitForAlertByThreadId`, `NtAlertThreadByThreadId`.
+Waits on on address within the NT runtime library; delegates to `ntdll!RtlpOptimizeWaitOnAddressWaitList`, `ntdll!RtlpWaitOnAddressRemoveWaitBlock`, `ntdll!NtWaitForAlertByThreadId`; reaches syscall(s) `NtWaitForAlertByThreadId`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -27456,7 +27456,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1658` | **RVA:** `0x88460`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpWakeByAddress` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Wake By Address` (NtRtlSync subsystem); delegates to `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!RtlpWaitOnAddressWakeEntireList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`; invoked by `ntdll!LdrpAddUnicodeStringToSnapsBuffer`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlWakeAddressAll`).
+Wakes address all within the NT runtime library; delegates to `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpWakeByAddress`
@@ -27479,7 +27479,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1659` | **RVA:** `0x14DFC0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpWakeByAddress` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Wake By Address` (NtRtlSync subsystem); delegates to `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!RtlpWaitOnAddressWakeEntireList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`; invoked by `ntdll!LdrpAddUnicodeStringToSnapsBuffer`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlWakeAddressAll`).
+Wakes address all no fence within the NT runtime library; delegates to `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpWakeByAddress`
@@ -27501,7 +27501,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1660` | **RVA:** `0xEE970`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpWakeByAddress` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Wake By Address` (NtRtlSync subsystem); delegates to `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!RtlpWaitOnAddressWakeEntireList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`; invoked by `ntdll!LdrpAddUnicodeStringToSnapsBuffer`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlWakeAddressAll`).
+Wakes address single within the NT runtime library; delegates to `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpWakeByAddress`
@@ -27524,7 +27524,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1661` | **RVA:** `0x14DFD0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpWakeByAddress` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Wake By Address` (NtRtlSync subsystem); delegates to `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!RtlpWaitOnAddressWakeEntireList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`; invoked by `ntdll!LdrpAddUnicodeStringToSnapsBuffer`, `ntdll!RtlLeaveCriticalSection`, `ntdll!RtlWakeAddressAll`).
+Wakes address single no fence within the NT runtime library; delegates to `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlpWakeByAddress`
@@ -27546,7 +27546,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1662` | **RVA:** `0x4CA50`
 
-Wrapper in `ntdll.dll` around `ntdll!NtAlertThreadByThreadId` (internal/undocumented `ntdll.dll` routine implementing `Nt Alert Thread By Thread Id` (NtThread subsystem); delegates to `ntoskrnl!NtAlertThreadByThreadIdEx`; invoked by `ntdll!RtlRunOnceComplete`, `ntdll!RtlWakeAllConditionVariable`, `ntdll!RtlWakeConditionVariable`).
+Wakes all condition variable within the NT runtime library; delegates to `ntdll!NtAlertThreadByThreadId` (executes NT executive `alert thread by thread id` operation in `ntdll.dll`; delegates to `ntoskrnl!NtAlertThreadByThreadIdEx`); reaches syscall(s) `NtAlertThreadByThreadId`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -27570,7 +27570,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1663` | **RVA:** `0x622B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wake Condition Variable` (NtRtlSync subsystem); delegates to `ntdll!NtAlertThreadByThreadId`, `ntdll!RtlpQueueWaitBlockToSRWLock`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`; invoked by `archiveint!POOL_thread`, `archiveint!POOL_tryAdd`, `archiveint!ZSTDMT_compressionJob`.
+Wakes condition variable within the NT runtime library; delegates to `ntdll!NtAlertThreadByThreadId`, `ntdll!RtlpQueueWaitBlockToSRWLock`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -27594,7 +27594,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1664` | **RVA:** `0x8CF40`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpWalkFrameChain` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Walk Frame Chain` (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!_alloca_probe`, `ntdll!RtlInitializeExtendedContext2`; reaches syscall(s) `NtTerminateProcess`, `NtAlertThreadByThreadIdEx`, `NtWaitForAlertByThreadId`; invoked by `ntdll!RtlWalkFrameChain`).
+Walks frame chain within the NT runtime library; delegates to `ntdll!RtlpWalkFrameChain`; reaches syscall(s) `NtQueryVirtualMemory`, `NtTerminateProcess`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFF00FF`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpWalkFrameChain`
@@ -27619,7 +27619,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1665` | **RVA:** `0x5FD60`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Walk Heap` (NtRtlMemory subsystem); delegates to `ntdll!RtlpWalkHeap`, `ntdll!RtlpEnsureSegHeapLockedForWalk`, `ntdll!RtlpHpHeapWalk`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`; invoked by `kernelbase!HeapWalk`, `ttdrecordcpu!TTD::Writer::Session::RecordProcessHeaps`.
+Walks heap within the NT runtime library; delegates to `ntdll!RtlpWalkHeap`, `ntdll!RtlpEnsureSegHeapLockedForWalk`, `ntdll!RtlpHpHeapWalk`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpWalkHeap`, `ntdll!RtlpEnsureSegHeapLockedForWalk`, `ntdll!RtlpHpHeapWalk`
@@ -27643,7 +27643,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1666` | **RVA:** `0x149250`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlEnumerateEntryHashTable` (internal/undocumented `ntdll.dll` routine implementing `Rtl Enumerate Entry Hash Table` (NtRtlMemory subsystem); invoked by `bfe!BfeNotifyCancel`, `bfe!BfeNotifySinkDestroy`, `bfe!BfeObjectCreateEnumHandle`).
+Executes NT runtime library `weakly enumerate entry hash table` operation in `ntdll.dll`; delegates to `ntdll!RtlEnumerateEntryHashTable`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlEnumerateEntryHashTable`
@@ -27665,7 +27665,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1667` | **RVA:** `0x13A9A0`
 
-Wrapper in `ntdll.dll` around `ntdll!ReportExceptionInternal` (reports exception internal (NtExportsMisc subsystem); delegates to `ntdll!SendMessageToWERService`, `ntdll!memmove`; reaches syscall(s) `NtQueryWnfStateNameInformation`, `NtUpdateWnfStateData`, `NtTraceEvent`; invoked by `ntdll!RtlReportExceptionEx`, `ntdll!RtlReportExceptionHelper`, `ntdll!RtlWerpReportException`).
+Executes NT runtime library `werp report exception` operation in `ntdll.dll`; delegates to `ntdll!ReportExceptionInternal`; reaches syscall(s) `NtQueryWnfStateNameInformation`, `NtUpdateWnfStateData`, `NtTraceEvent`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!ReportExceptionInternal`
@@ -27693,7 +27693,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1668` | **RVA:** `0x10B9B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wnf Dll Unload Callback` (NtWnf subsystem); delegates to `ntdll!LdrUnloadDll`; invoked by `powrprof!PowerSettingUnregisterNotification`, `powrprof!PowerUnregisterFromEffectivePowerModeNotifications`.
+Executes NT runtime library `wnf dll unload callback` operation in `ntdll.dll`; delegates to `ntdll!LdrUnloadDll`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!LdrUnloadDll`
@@ -27715,7 +27715,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1669` | **RVA:** `0x106790`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_IMPLEMENTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `wow64 call function64` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 - **Callers (3 across corpus):** `kernelbase!Wow64DisableWow64FsRedirection`, `kernelbase!Wow64EnableWow64FsRedirection`, `kernelbase!Wow64RevertWow64FsRedirection`
@@ -27742,7 +27742,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1670` | **RVA:** `0x1381C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Change Process State` (NtRtlProcess subsystem); delegates to `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64SuspendProcess`, `ntdll!NtChangeProcessState`; reaches syscall(s) `NtChangeProcessState`, `NtClose`, `NtQueryInformationThread`; invoked by `wow64!whNtChangeProcessState`.
+Executes NT runtime library `wow64 change process state` operation in `ntdll.dll`; delegates to `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64SuspendProcess`, `ntdll!NtChangeProcessState`; reaches syscall(s) `NtChangeProcessState`, `NtClose`, `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64SuspendProcess`, `ntdll!NtChangeProcessState`
@@ -27767,7 +27767,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1671` | **RVA:** `0x114D50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Change Thread State` (NtRtlProcess subsystem); delegates to `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64ChangeThreadStateSuspend`, `ntdll!RtlpWow64SuspendThread`, `ntdll!NtChangeThreadState`; reaches syscall(s) `NtChangeThreadState`, `NtClose`, `NtOpenProcess`; invoked by `wow64!whNtChangeThreadState`.
+Executes NT runtime library `wow64 change thread state` operation in `ntdll.dll`; delegates to `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64ChangeThreadStateSuspend`, `ntdll!RtlpWow64SuspendThread`, `ntdll!NtChangeThreadState`; reaches syscall(s) `NtChangeThreadState`, `NtClose`, `NtOpenProcess`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64ChangeThreadStateSuspend`, `ntdll!RtlpWow64SuspendThread`, `ntdll!NtChangeThreadState`
@@ -27792,7 +27792,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1672` | **RVA:** `0x106790`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_IMPLEMENTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `wow64 enable fs redirection` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 - **Callers (3 across corpus):** `kernelbase!Wow64DisableWow64FsRedirection`, `kernelbase!Wow64EnableWow64FsRedirection`, `kernelbase!Wow64RevertWow64FsRedirection`
@@ -27813,7 +27813,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1673` | **RVA:** `0x106790`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_IMPLEMENTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `wow64 enable fs redirection ex` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 - **Callers (3 across corpus):** `kernelbase!Wow64DisableWow64FsRedirection`, `kernelbase!Wow64EnableWow64FsRedirection`, `kernelbase!Wow64RevertWow64FsRedirection`
@@ -27835,7 +27835,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1674` | **RVA:** `0xDE790`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Get Cpu Area Enabled Features` (NtRtlProcess subsystem); invoked by `wow64!Wow64NtRaiseException`, `wow64!Wow64PassExceptionToGuest`, `wow64!Wow64pDispatchException`.
+Executes NT runtime library `wow64 get cpu area enabled features` operation in `ntdll.dll`; invoked by `wow64!Wow64NtRaiseException`, `wow64!Wow64PassExceptionToGuest`, `wow64!Wow64pDispatchException`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Callers (5 across corpus):** `wow64!Wow64NtRaiseException`, `wow64!Wow64PassExceptionToGuest`, `wow64!Wow64pDispatchException`, `wow64!Wow64pSetupExceptionDispatch`, `wow64cpu!BTCpuProcessInit`
@@ -27856,7 +27856,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1675` | **RVA:** `0xC70D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Get Cpu Area Info` (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`; invoked by `ntdll!RtlWow64GetCurrentMachine`, `wow64!CpuSuspendLocalThread`, `wow64!Wow64HideThreadFromGuest`.
+Executes NT runtime library `wow64 get cpu area info` operation in `ntdll.dll`; delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`
@@ -27880,7 +27880,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1676` | **RVA:** `0xD7A40`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlGetExtendedContextLength3` (retrieves extended context length3 (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`, `ntdll!RtlpGetEntireXStateAreaLength2`).
+Executes NT runtime library `wow64 get current cpu area` operation in `ntdll.dll`; delegates to `ntdll!RtlGetExtendedContextLength3`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!RtlGetExtendedContextLength3`
@@ -27904,7 +27904,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1677` | **RVA:** `0xC5E90`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlWow64GetCpuAreaInfo` (internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Get Cpu Area Info` (NtRtlProcess subsystem); delegates to `ntdll!RtlpValidateContextFlags2`, `ntdll!RtlpGetEntireXStateAreaLength2`, `ntdll!RtlpRemoveArchDisallowedXStateFeatures`; invoked by `ntdll!RtlWow64GetCurrentMachine`, `wow64!CpuSuspendLocalThread`, `wow64!Wow64HideThreadFromGuest`).
+Executes NT runtime library `wow64 get current machine` operation in `ntdll.dll`; delegates to `ntdll!RtlWow64GetCpuAreaInfo`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!RtlWow64GetCpuAreaInfo`
@@ -27922,7 +27922,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1678` | **RVA:** `0xFA3E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Get Equivalent Machine CHPE` (NtRtlProcess subsystem); invoked by `combase!CoGetModuleArchitecture`, `rpcss!CoGetModuleArchitecture`, `wow64!Wow64pIsCompatibleMachineType`.
+Executes NT runtime library `wow64 get equivalent machine chpe` operation in `ntdll.dll`; invoked by `combase!CoGetModuleArchitecture`, `rpcss!CoGetModuleArchitecture`, `wow64!Wow64pIsCompatibleMachineType`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Callers (3 across corpus):** `combase!CoGetModuleArchitecture`, `rpcss!CoGetModuleArchitecture`, `wow64!Wow64pIsCompatibleMachineType`
@@ -27943,7 +27943,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1679` | **RVA:** `0xA7B50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Get Process Machines` (NtRtlProcess subsystem); delegates to `ntdll!NtQuerySystemInformationEx`, `ntdll!_alloca_probe`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `apphelp!SdbPackAppCompatData`, `kernelbase!CreateProcessInternalW`, `kernelbase!IsWow64Process`.
+Executes NT runtime library `wow64 get process machines` operation in `ntdll.dll`; delegates to `ntdll!NtQuerySystemInformationEx`, `ntdll!_alloca_probe`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!NtQuerySystemInformationEx`
@@ -27968,7 +27968,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1680` | **RVA:** `0xF5F10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Get Shared Info Process` (NtRtlProcess subsystem); delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`; invoked by `ntdll!RtlpWow64IsNinjaSuspendRequiredForThread`, `ntdll!RtlpWow64SuspendProcess`.
+Executes NT runtime library `wow64 get shared info process` operation in `ntdll.dll`; delegates to `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `ntdll!NtReadVirtualMemory`
@@ -27993,7 +27993,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1681` | **RVA:** `0x138250`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows).
+Executes NT runtime library `wow64 get thread context` operation in `ntdll.dll`; delegates to `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtQueryInformationThread`
@@ -28017,7 +28017,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1682` | **RVA:** `0x138280`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows).
+Executes NT runtime library `wow64 get thread selector entry` operation in `ntdll.dll`; delegates to `ntdll!NtQueryInformationThread` ([ NtQueryInformationThread may be altered or unavailable in future versions of Windows); reaches syscall(s) `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInformationThread`
@@ -28043,7 +28043,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1683` | **RVA:** `0xF4800`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Is Wow Guest Machine Supported` (NtRtlProcess subsystem); delegates to `ntdll!NtQuerySystemInformationEx`, `ntdll!_alloca_probe`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `appxdeploymentextensions.desktop!sub_1800DDA3C`, `appxdeploymentextensions.desktop!sub_18014E5F8`, `appxdeploymentextensions.onecore!Common::Deployment::IsArchitectureCompatibleWithSyst`.
+Executes NT runtime library `wow64 is wow guest machine supported` operation in `ntdll.dll`; delegates to `ntdll!NtQuerySystemInformationEx`, `ntdll!_alloca_probe`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!NtQuerySystemInformationEx`
@@ -28067,7 +28067,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1684` | **RVA:** `0x163F00`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Log Message In Event Logger` (NtRtlProcess subsystem); delegates to `ntdll!RtlLogMessageInEventLogger`; invoked by `kernel32!RaiseInvalid16BitExeError`.
+Executes NT runtime library `wow64 log message in event logger` operation in `ntdll.dll`; delegates to `ntdll!RtlLogMessageInEventLogger`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlLogMessageInEventLogger`
@@ -28091,7 +28091,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1685` | **RVA:** `0x14DFE0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlRaiseStatus` (raises status (NtRtlMisc subsystem); delegates to `ntdll!RtlRaiseNoncontinuableException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`).
+Executes NT runtime library `wow64 pop all cross process work from work list` operation in `ntdll.dll`; delegates to `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -28116,7 +28116,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1686` | **RVA:** `0x14E0C0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlRaiseStatus` (raises status (NtRtlMisc subsystem); delegates to `ntdll!RtlRaiseNoncontinuableException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`).
+Executes NT runtime library `wow64 pop cross process work from free list` operation in `ntdll.dll`; delegates to `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Checks flag/bitmask branch(es): `prevValue & 0x7FFFFFFF`.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -28140,7 +28140,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1687` | **RVA:** `0x14E180`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlRaiseStatus` (raises status (NtRtlMisc subsystem); delegates to `ntdll!RtlRaiseNoncontinuableException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`).
+Executes NT runtime library `wow64 push cross process work onto free list` operation in `ntdll.dll`; delegates to `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -28165,7 +28165,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1688` | **RVA:** `0x14E250`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlRaiseStatus` (raises status (NtRtlMisc subsystem); delegates to `ntdll!RtlRaiseNoncontinuableException`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`).
+Executes NT runtime library `wow64 push cross process work onto work list` operation in `ntdll.dll`; delegates to `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -28191,7 +28191,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1689` | **RVA:** `0x14E4E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Request Cross Process Heavy Flush` (NtRtlProcess subsystem); invoked by `kernelbase!FlushInstructionCache`, `kernelbase!WriteProcessMemory`, `wow64!CpuFlushInstructionCache`.
+Executes NT runtime library `wow64 request cross process heavy flush` operation in `ntdll.dll`; invoked by `kernelbase!FlushInstructionCache`, `kernelbase!WriteProcessMemory`, `wow64!CpuFlushInstructionCache`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -28213,7 +28213,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1690` | **RVA:** `0x138430`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread).
+Executes NT runtime library `wow64 set thread context` operation in `ntdll.dll`; delegates to `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread); reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtSetInformationThread`
@@ -28237,7 +28237,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1691` | **RVA:** `0x138450`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpWow64SuspendProcess` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Wow64 Suspend Process` (NtRtlProcess subsystem); delegates to `ntdll!RtlWow64GetSharedInfoProcess`, `ntdll!NtQueryObject`, `ntdll!NtDuplicateObject`, `ntdll!RtlIsCurrentProcess`; reaches syscall(s) `NtQueryInformationProcess`, `NtReadVirtualMemory`, `NtQueryObject`; invoked by `ntdll!RtlWow64ChangeProcessState`, `ntdll!RtlWow64SuspendProcess`).
+Executes NT runtime library `wow64 suspend process` operation in `ntdll.dll`; delegates to `ntdll!RtlpWow64SuspendProcess`; reaches syscall(s) `NtChangeProcessState`, `NtClose`, `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlpWow64SuspendProcess`
@@ -28260,7 +28260,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1692` | **RVA:** `0x114DD0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Wow64 Suspend Thread` (NtRtlProcess subsystem); delegates to `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64OpenThreadProcess`, `ntdll!RtlpWow64IsNinjaSuspendRequiredForThread`, `ntdll!RtlpWow64NinjaSuspendThread`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtDuplicateObject`; invoked by `kernelbase!Wow64SuspendThread`, `wow64!Wow64NtGetContextThread`, `wow64!Wow64NtSetContextThread`.
+Executes NT runtime library `wow64 suspend thread` operation in `ntdll.dll`; delegates to `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64OpenThreadProcess`, `ntdll!RtlpWow64IsNinjaSuspendRequiredForThread`, `ntdll!RtlpWow64NinjaSuspendThread`; reaches syscall(s) `NtClose`, `NtCreateThreadEx`, `NtDuplicateObject`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Consults Windows feature-staging gate (`Feature_*` / WIL).
 - **Direct Callees:** `ntdll!Feature_SuspendThread2__private_IsEnabledNoReportingNoIn`, `ntdll!RtlpWow64OpenThreadProcess`, `ntdll!RtlpWow64IsNinjaSuspendRequiredForThread`, `ntdll!RtlpWow64NinjaSuspendThread`, `ntdll!NtSuspendThread`, `ntdll!NtClose`, `ntdll!RtlpWow64SuspendThread`
@@ -28284,7 +28284,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1693` | **RVA:** `0x139320`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `E_NOTIMPL` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `write memory stream` in `ntdll.dll`: returns `E_NOTIMPL` (`0x80004001`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `E_NOTIMPL`.
 - **Signature:** `LONG RtlWriteMemoryStream(PVOID stream, const void* pv, ULONG cb, PULONG Written)`
@@ -28360,7 +28360,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1696` | **RVA:** `0xE7F20`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl XRestore` (NtRtlMisc subsystem); invoked by `wow64cpu!RtlXRestore_0`, `wow64cpu!RunSimulatedCode`.
+Executes NT runtime library `x restore` operation in `ntdll.dll`; invoked by `wow64cpu!RtlXRestore_0`, `wow64cpu!RunSimulatedCode`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
 - **Callers (2 across corpus):** `wow64cpu!RtlXRestore_0`, `wow64cpu!RunSimulatedCode`
@@ -28382,7 +28382,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1697` | **RVA:** `0x14B1F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl XSave` (NtRtlMisc subsystem).
+Executes NT runtime library `x save` operation in `ntdll.dll`. In `ntdll.dll`, it accepts 2 parameter(s) (`Buffer`, `FeatureMask`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~32 decompiled lines.
 - **Signature:** `VOID RtlXSave(PVOID Buffer, ULONG64 FeatureMask)`
@@ -28403,7 +28403,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1698` | **RVA:** `0x1494E0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Zero Heap` (NtRtlMemory subsystem); delegates to `ntdll!RtlDebugZeroHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAnalyzeHeapFailure`, `ntdll!RtlpHeapRemoveListEntry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; invoked by `ntdll!RtlDebugZeroHeap`.
+Zero-fills heap within the NT runtime library; delegates to `ntdll!RtlDebugZeroHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpAnalyzeHeapFailure`, `ntdll!RtlpHeapRemoveListEntry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -28432,17 +28432,17 @@ The RtlZeroMemory routine fills a block of memory with zeros, given a pointer to
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!memset`
-- **Signature:** `NTSTATUS RtlZeroMemory(Config param1, sizeof(CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG) param2)`
+- **Signature:** `NTSTATUS RtlZeroMemory(PVOID Destination, SIZE_T Length)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `param1` | `Config` | `out` | `4/4B` | A pointer to the memory block to be filled with zeros. |
-| 1 | `param2` | `sizeof(CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG)` | `in` | `4/4B` | The number of bytes to fill with zeros. |
+| 0 | `Destination` | `PVOID` | `out` | `4/4B` | A pointer to the memory block to be filled with zeros. |
+| 1 | `Length` | `SIZE_T` | `in` | `8/4B` | The number of bytes to fill with zeros. |
 
 - **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
 - **Possible Error / Status Codes:** `STATUS_SUCCESS`, `Propagates NTSTATUS from invoked lower-layer routine(s)`
 ```cpp
-const auto res = CbNt::Native::InvokeRtlZeroMemory({}, {});
+const auto res = CbNt::Native::InvokeRtlZeroMemory({}, 0ULL);
 if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 ```
 
@@ -28450,7 +28450,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1700` | **RVA:** `0x13ACD0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtl Zombify Activation Context` (NtRtlProcess subsystem); invoked by `kernel32!ZombifyActCtxWorker`.
+Executes NT runtime library `zombify activation context` operation in `ntdll.dll`; invoked by `kernel32!ZombifyActCtxWorker`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernel32!ZombifyActCtxWorker`
@@ -28471,7 +28471,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1701` | **RVA:** `0xF4F10`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Apply Length Function` (NtRtlMisc subsystem); invoked by `cscobj!COfflineFilesDirectoryItem::EnumItemsEx`, `cscobj!COfflineFilesDirectoryItem::GetPath`, `cscobj!CPath::RemoveFileSpecAndBackslash`.
+Applies length function within the NT runtime library; invoked by `cscobj!COfflineFilesDirectoryItem::EnumItemsEx`, `cscobj!COfflineFilesDirectoryItem::GetPath`, `cscobj!CPath::RemoveFileSpecAndBackslash`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (22 across corpus):** `cscobj!COfflineFilesDirectoryItem::EnumItemsEx`, `cscobj!COfflineFilesDirectoryItem::GetPath`, `cscobj!CPath::RemoveFileSpecAndBackslash`, `cscobj!COfflineFilesItem::_CreateItemEnumerator`, `cscobj!COfflineFilesItem::_GetConnectState`, `cscobj!COfflineFilesItem::_GetPath`
@@ -28495,7 +28495,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1702` | **RVA:** `0xDCFD0`
 
-Checks dynamic time zone information (NtRtlMisc subsystem); delegates to `ntdll!RtlpGetDynamicTimeZoneInfoHandle`, `ntdll!RtlpFindRegTziForCurrentYear`, `ntdll!RtlpRegTziFormatToTzi`, `ntdll!memcmp`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteValueKey`; invoked by `kernelbase!GetDynamicTimeZoneInformationCacheForYear`, `kernelbase!RetrieveTimeZoneInformation`, `kernelbase!SystemTimeToTzSpecificLocalTime`.
+Checks dynamic time zone information within the NT runtime library; delegates to `ntdll!RtlpGetDynamicTimeZoneInfoHandle`, `ntdll!RtlpFindRegTziForCurrentYear`, `ntdll!RtlpRegTziFormatToTzi`, `ntdll!memcmp`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteValueKey`.
 
 - **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~84 decompiled lines.
 - **Direct Callees:** `ntdll!RtlpGetDynamicTimeZoneInfoHandle`, `ntdll!RtlpFindRegTziForCurrentYear`, `ntdll!RtlpRegTziFormatToTzi`, `ntdll!memcmp`, `ntdll!NtClose`
@@ -28519,7 +28519,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1703` | **RVA:** `0x144C30`
 
-Cleans up registry keys (NtRtlMisc subsystem); delegates to `ntdll!NtIsUILanguageComitted`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpGetSystemDefaultUILanguage`, `ntdll!RtlLCIDToCultureName`; reaches syscall(s) `NtClose`, `NtDeleteKey`, `NtEnumerateKey`.
+Cleans up registry keys within the NT runtime library; delegates to `ntdll!NtIsUILanguageComitted`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpGetSystemDefaultUILanguage`, `ntdll!RtlLCIDToCultureName`; reaches syscall(s) `NtClose`, `NtDeleteKey`, `NtEnumerateKey`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -28538,7 +28538,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1704` | **RVA:** `0x10DB90`
 
-Converts absolute to relative security attribute (NtRtlSecurity subsystem); delegates to `ntdll!RtlStringCbLengthW`, `ntdll!memmove`; invoked by `lsaadt!LsapBuildClaimsAuditString`, `lsaadt!LsapAddClaimsToAdtParamsAt`, `lsaadt!LsapGetClaimsInToken`.
+Converts absolute to relative security attribute within the NT runtime library; delegates to `ntdll!RtlStringCbLengthW`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (*(UINT16 *)(a1 + 8))` across 6 case(s) (incl. `1`, `2`, `6`, `3`, `5`, `0x10`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlStringCbLengthW`, `ntdll!memset`, `ntdll!memmove`
@@ -28562,7 +28562,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1705` | **RVA:** `0x126530`
 
-Converts culture names to lci ds (NtRtlMisc subsystem); delegates to `ntdll!LdrpMultiSZCchLength`, `ntdll!wcsnlen`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `kernel32!Internal_NotifyUILanguageChange`.
+Converts culture names to lci ds within the NT runtime library; delegates to `ntdll!LdrpMultiSZCchLength`, `ntdll!wcsnlen`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!LdrpMultiSZCchLength`, `ntdll!wcsnlen`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`, `ntdll!RtlAllocateHeap`, `ntdll!RtlConvertLCIDToString`, `ntdll!RtlFreeHeap`
@@ -28586,7 +28586,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1706` | **RVA:** `0x145090`
 
-Converts lci ds to culture names (NtRtlMisc subsystem); delegates to `ntdll!LdrpMultiSZCchLength`, `ntdll!RtlAllocateHeap`, `ntdll!wcsnlen`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `kernel32!Internal_NotifyUILanguageChange`, `ntdll!RtlpSetPreferredUILanguages`.
+Converts lci ds to culture names within the NT runtime library; delegates to `ntdll!LdrpMultiSZCchLength`, `ntdll!RtlAllocateHeap`, `ntdll!wcsnlen`, `ntdll!RtlInitUnicodeString`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!LdrpMultiSZCchLength`, `ntdll!RtlAllocateHeap`, `ntdll!wcsnlen`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToLcid`, `ntdll!RtlLCIDToCultureName`, `ntdll!memmove`, `ntdll!RtlFreeHeap`
@@ -28610,7 +28610,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1707` | **RVA:** `0x140ED0`
 
-Converts relative to absolute security attribute (NtRtlSecurity subsystem); delegates to `ntdll!RtlStringCbLengthW`, `ntdll!memmove`; invoked by `lsaadt!LsapBuildClaimsAuditString`, `lsaadt!AdtpPackageParameters`, `lsasrv!AdtpPackageParameters`.
+Converts relative to absolute security attribute within the NT runtime library; delegates to `ntdll!RtlStringCbLengthW`, `ntdll!memmove`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlStringCbLengthW`, `ntdll!memset`, `ntdll!memmove`
@@ -28635,7 +28635,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1708` | **RVA:** `0xBF50`
 
-Creates process registry info (NtRtlProcess subsystem); delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`; invoked by `kernelbase!Internal_EnumUILanguages`, `ntdll!RtlGetFileMUIPath`, `ntdll!RtlGetProcessPreferredUILanguages`.
+Creates process registry info within the NT runtime library; delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlEnterCriticalSection`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -28659,7 +28659,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1709` | **RVA:** `0x3C50`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Ensure Buffer Size` (NtRtlMisc subsystem); delegates to `ntdll!RtlpAllocateAtom`, `ntdll!memmove`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`; invoked by `aeinv!AslPathWildcardFindNext`, `apphelp!AslPathWildcardFindNext`, `apphelp!ConvertNtPathToDosPath`.
+Executes NT runtime library `ensure buffer size` operation in `ntdll.dll`; delegates to `ntdll!RtlpAllocateAtom`, `ntdll!memmove`, `ntdll!RtlpSysVolFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFE`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpAllocateAtom`, `ntdll!memmove`, `ntdll!RtlpSysVolFree`
@@ -28698,7 +28698,7 @@ Exported `ntdll.dll` global variable `RtlpFreezeTimeBias` in section `.data`.
 
 **Kind:** `NtdllExport` | **Ordinal:** `1711` | **RVA:** `0x4E30`
 
-Retrieves device family info enum (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!NtQueryLicenseValue`, `ntdll!NtOpenKey`, `ntdll!ReadUlongFromKey`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryLicenseValue`; invoked by `ntdll!RtlConvertDeviceFamilyInfoToString`, `ntdll!RtlGetDeviceFamilyInfoEnum`.
+Retrieves device family info enum within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!NtQueryLicenseValue`, `ntdll!NtOpenKey`, `ntdll!ReadUlongFromKey`; reaches syscall(s) `NtClose`, `NtOpenKey`, `NtQueryLicenseValue`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!NtQueryLicenseValue`, `ntdll!NtOpenKey`, `ntdll!ReadUlongFromKey`, `ntdll!NtClose`, `ntdll!memset`, `ntdll!RtlGetVersion`
@@ -28723,7 +28723,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1712` | **RVA:** `0xFC120`
 
-Retrieves lcid from lang info node (NtRtlMisc subsystem); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`; invoked by `kernelbase!Internal_EnumUILanguages`.
+Retrieves lcid from lang info node within the NT runtime library; delegates to `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`
@@ -28747,7 +28747,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1713` | **RVA:** `0xDC080`
 
-Retrieves name from lang info node (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!RtlStringCbCopyW`, `ntdll!RtlLCIDToCultureName`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenKey`; invoked by `kernelbase!Internal_EnumUILanguages`, `ntdll!RtlpAddLanguagesToMultiSZ`, `ntdll!_RtlpMuiRegValidateInstalled`.
+Retrieves name from lang info node within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!RtlStringCbCopyW`, `ntdll!RtlLCIDToCultureName`; reaches syscall(s) `NtClose`, `NtInitializeNlsFiles`, `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlStringCbCopyW`, `ntdll!RtlLCIDToCultureName`
@@ -28772,7 +28772,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1714` | **RVA:** `0xE6F60`
 
-Retrieves system default ui language (NtRtlMisc subsystem); delegates to `ntdll!NtQueryInstallUILanguage`, `ntdll!NtIsUILanguageComitted`, `ntdll!RtlpLoadInstallLanguageFallback`, `ntdll!RtlpCreateProcessRegistryInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtIsUILanguageComitted`; invoked by `kernelbase!AltGetSystemDefaultUILanguage`, `kernelbase!GetSystemDefaultUILanguage`, `ntdll!RtlpCleanupRegistryKeys`.
+Retrieves system default ui language within the NT runtime library; delegates to `ntdll!NtQueryInstallUILanguage`, `ntdll!NtIsUILanguageComitted`, `ntdll!RtlpLoadInstallLanguageFallback`, `ntdll!RtlpCreateProcessRegistryInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtIsUILanguageComitted`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInstallUILanguage`, `ntdll!NtIsUILanguageComitted`, `ntdll!RtlpLoadInstallLanguageFallback`, `ntdll!RtlpCreateProcessRegistryInfo`
@@ -28796,7 +28796,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1715` | **RVA:** `0x10E400`
 
-Retrieves user or machine ui language4 nls (NtRtlMisc subsystem); delegates to `ntdll!OpenGlobalizationUserSettingsKey`, `ntdll!RtlInitUnicodeString`, `ntdll!LdrpOpenKey`, `ntdll!LdrpQueryValueKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`; invoked by `ntdll!RtlLCIDToCultureName`, `ntdll!RtlLcidToLocaleName`, `ntdll!RtlpMatchUILanguage`.
+Retrieves user or machine ui language4 nls within the NT runtime library; delegates to `ntdll!OpenGlobalizationUserSettingsKey`, `ntdll!RtlInitUnicodeString`, `ntdll!LdrpOpenKey`, `ntdll!LdrpQueryValueKey`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!OpenGlobalizationUserSettingsKey`, `ntdll!RtlInitUnicodeString`, `ntdll!LdrpOpenKey`, `ntdll!LdrpQueryValueKey`, `ntdll!NtClose`
@@ -28821,7 +28821,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1716` | **RVA:** `0xF8B60`
 
-Initializes lang registry info (NtRtlMisc subsystem); delegates to `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`; reaches syscall(s) `NtClose`, `NtGetMUIRegistryInfo`, `NtInitializeNlsFiles`; invoked by `kernelbase!Internal_EnumUILanguages`, `ntdll!RtlpSetPreferredUILanguages`.
+Initializes lang registry info within the NT runtime library; delegates to `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`; reaches syscall(s) `NtClose`, `NtGetMUIRegistryInfo`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`
@@ -28844,7 +28844,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1717` | **RVA:** `0xB2200`
 
-Tests whether qualified language (NtRtlMisc subsystem); delegates to `ntdll!LdrpCalcAllocSize`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTraverseParents`, `ntdll!RtlpFreeTraverseNodes`; invoked by `kernelbase!Internal_EnumUILanguages`.
+Tests whether qualified language within the NT runtime library; delegates to `ntdll!LdrpCalcAllocSize`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTraverseParents`, `ntdll!RtlpFreeTraverseNodes`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!LdrpCalcAllocSize`, `ntdll!RtlAllocateHeap`, `ntdll!RtlpTraverseParents`, `ntdll!RtlpFreeTraverseNodes`
@@ -28868,7 +28868,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1718` | **RVA:** `0x98850`
 
-Loads machine ui by policy (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!NtOpenKey`, `ntdll!NtClose`, `ntdll!RtlpLoadPolicyLanguageSpec`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtInitializeNlsFiles`; invoked by `kernelbase!Internal_EnumUILanguages`.
+Loads machine ui by policy within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!NtOpenKey`, `ntdll!NtClose`, `ntdll!RtlpLoadPolicyLanguageSpec`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!NtOpenKey`, `ntdll!NtClose`, `ntdll!RtlpLoadPolicyLanguageSpec`, `ntdll!RtlpMuiRegCreateLanguageList`, `ntdll!RtlpMuiRegGrowLanguageList`
@@ -28893,7 +28893,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1719` | **RVA:** `0x9B090`
 
-Loads user ui by policy (NtRtlMisc subsystem); delegates to `ntdll!wcslen`, `ntdll!NtOpenKey`, `ntdll!NtClose`, `ntdll!RtlpLoadPolicyLanguageSpec`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtInitializeNlsFiles`; invoked by `kernelbase!Internal_EnumUILanguages`.
+Loads user ui by policy within the NT runtime library; delegates to `ntdll!wcslen`, `ntdll!NtOpenKey`, `ntdll!NtClose`, `ntdll!RtlpLoadPolicyLanguageSpec`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtInitializeNlsFiles`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!NtOpenKey`, `ntdll!NtClose`, `ntdll!RtlpLoadPolicyLanguageSpec`, `ntdll!RtlpMuiRegCreateLanguageList`, `ntdll!GetGlobalizationUserModelType`, `ntdll!OpenGlobalizationUserSettingsKey_ForMua`, `ntdll!RtlpMuiRegGrowLanguageList`, `ntdll!OpenGlobalizationUserSettingsKey_ForSingleUserModel`, `ntdll!RtlOpenCurrentUser`
@@ -28918,7 +28918,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1720` | **RVA:** `0xE5740`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Merge Security Attribute Information` (NtRtlSecurity subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlpIsAttributeAceInSacl`, `ntdll!memmove`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `kernelbase!BasepCopySecurityInformation`.
+Merges security attribute information within the NT runtime library; delegates to `ntdll!RtlAllocateHeap`, `ntdll!RtlpIsAttributeAceInSacl`, `ntdll!memmove`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlpIsAttributeAceInSacl`, `ntdll!memmove`, `ntdll!RtlFreeHeap`
@@ -28944,7 +28944,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1721` | **RVA:** `0x99740`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Mui Free Lang Registry Info` (NtRtlMisc subsystem); delegates to `ntdll!RtlpMuiRegFreeRegistryInfo`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `kernelbase!Internal_EnumUILanguages`, `ntdll!RtlGetThreadPreferredUILanguages`, `ntdll!RtlGetUILanguageInfo`.
+Executes NT runtime library `mui free lang registry info` operation in `ntdll.dll`; delegates to `ntdll!RtlpMuiRegFreeRegistryInfo`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpMuiRegFreeRegistryInfo`, `ntdll!RtlFreeHeap`
@@ -28967,7 +28967,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1722` | **RVA:** `0x112D30`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Mui Reg Create Registry Info` (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`; invoked by `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`.
+Executes NT runtime library `mui reg create registry info` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`
@@ -28985,7 +28985,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1723` | **RVA:** `0x9AE30`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Mui Reg Free Registry Info` (NtRtlMisc subsystem); delegates to `ntdll!RtlFreeHeap`, `ntdll!RtlpMuiRegFreeStringPool`, `ntdll!RtlpMuiRegFreeLanguageConfigList`, `ntdll!RtlpMuiRegFreeLanguageList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`; invoked by `ntdll!RtlpCleanupRegistryKeys`, `ntdll!RtlpMuiFreeLangRegistryInfo`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`.
+Executes NT runtime library `mui reg free registry info` operation in `ntdll.dll`; delegates to `ntdll!RtlFreeHeap`, `ntdll!RtlpMuiRegFreeStringPool`, `ntdll!RtlpMuiRegFreeLanguageConfigList`, `ntdll!RtlpMuiRegFreeLanguageList`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `param2 & 0x10`, `BaseAddress & 0x10`, `param2 & 0x20`, `BaseAddress & 0x20`.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ntdll!RtlpMuiRegFreeStringPool`, `ntdll!RtlpMuiRegFreeLanguageConfigList`, `ntdll!RtlpMuiRegFreeLanguageList`, `ntdll!RtlpMuiRegFreeRegistryInfo`
@@ -29009,7 +29009,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1724` | **RVA:** `0x99790`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Mui Reg Load Registry Info` (NtRtlMisc subsystem); delegates to `ntdll!RtlpMuiRegFreeRegistryInfo`, `ntdll!RtlpLoadLanguageConfigList`, `ntdll!RtlpSetProcUserMachineLangList`, `ntdll!_RtlpMuiRegLoadInstalled`; reaches syscall(s) `NtClose`, `NtContinue`, `NtEnumerateKey`.
+Executes NT runtime library `mui reg load registry info` operation in `ntdll.dll`; delegates to `ntdll!RtlpMuiRegFreeRegistryInfo`, `ntdll!RtlpLoadLanguageConfigList`, `ntdll!RtlpSetProcUserMachineLangList`, `ntdll!_RtlpMuiRegLoadInstalled`; reaches syscall(s) `NtClose`, `NtContinue`, `NtEnumerateKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpMuiRegFreeRegistryInfo`, `ntdll!RtlpLoadLanguageConfigList`, `ntdll!RtlpSetProcUserMachineLangList`, `ntdll!_RtlpMuiRegLoadInstalled`, `ntdll!RtlpMuiRegLoadLicInformation`, `ntdll!DbgPrint`
@@ -29032,7 +29032,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1725` | **RVA:** `0x1D2B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Not Owner Critical Section` (NtRtlMemory subsystem); delegates to `ntdll!DbgPrintEx`, `ntdll!RtlDecodePointer`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtQueryDebugFilterState`; invoked by `ntdll!LdrpAddUnicodeStringToSnapsBuffer`, `ntdll!RtlLeaveCriticalSection`.
+Executes NT runtime library `not owner critical section` operation in `ntdll.dll`; delegates to `ntdll!DbgPrintEx`, `ntdll!RtlDecodePointer`, `ntdll!RtlRaiseStatus`; reaches syscall(s) `NtContinue`, `NtContinueEx`, `NtQueryDebugFilterState`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!DbgPrintEx`, `ntdll!RtlDecodePointer`, `ntdll!RtlRaiseStatus`
@@ -29055,7 +29055,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1726` | **RVA:** `0x150B60`
 
-Wrapper in `ntdll.dll` around `ntdll!NtCreateKey` (the ZwCreateKey routine creates a new registry key or opens an existing one).
+Executes NT runtime library `nt create key` operation in `ntdll.dll`; delegates to `ntdll!NtCreateKey` (the ZwCreateKey routine creates a new registry key or opens an existing one); reaches syscall(s) `NtCreateKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtCreateKey`
@@ -29083,7 +29083,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1727` | **RVA:** `0xF4360`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Nt Enumerate Sub Key` (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtEnumerateKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtEnumerateKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `lsasrv!LsapDbFindNextName`, `lsasrv!LsapDbFindNextSid`, `lsasrv!LsapDbFindNextSidWithRight`.
+Executes NT runtime library `nt enumerate sub key` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtEnumerateKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtEnumerateKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!NtEnumerateKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`
@@ -29109,7 +29109,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1728` | **RVA:** `0x150BA0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtDeleteKey` (the ZwDeleteKey routine deletes an open key from the registry).
+Executes NT runtime library `nt make temporary key` operation in `ntdll.dll`; delegates to `ntdll!NtDeleteKey` (the ZwDeleteKey routine deletes an open key from the registry); reaches syscall(s) `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtDeleteKey`
@@ -29131,7 +29131,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1729` | **RVA:** `0xF8650`
 
-Wrapper in `ntdll.dll` around `ntdll!NtOpenKey` (the ZwOpenKey routine opens an existing registry key).
+Executes NT runtime library `nt open key` operation in `ntdll.dll`; delegates to `ntdll!NtOpenKey` (the ZwOpenKey routine opens an existing registry key); reaches syscall(s) `NtOpenKey`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtOpenKey`
@@ -29157,7 +29157,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1730` | **RVA:** `0xF16C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Nt Query Value Key` (NtRtlMisc subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtQueryValueKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; invoked by `bootmenuux!SamRetrieveSystemConfigurationInfo`, `lsasrv!LsapDbFindNextSid`, `lsasrv!LsapDbFindNextSidWithRight`.
+Executes NT runtime library `nt query value key` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtQueryValueKey`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!NtQueryValueKey`, `ntdll!memmove`, `ntdll!RtlFreeHeap`
@@ -29184,7 +29184,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1731` | **RVA:** `0x150BB0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetValueKey` (the ZwSetValueKey routine creates or replaces a registry key's value entry).
+Executes NT runtime library `nt set value key` operation in `ntdll.dll`; delegates to `ntdll!NtSetValueKey` (the ZwSetValueKey routine creates or replaces a registry key's value entry); reaches syscall(s) `NtSetValueKey`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!NtSetValueKey`
@@ -29210,7 +29210,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1732` | **RVA:** `0x9D4D0`
 
-Queries default ui language (NtRtlMisc subsystem); delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtEnumerateValueKey`; invoked by `kernelbase!ConvertTimeZoneMuiStrings`, `kernelbase!GetThreadUILanguage`, `kernelbase!GetUserDefaultUILanguage`.
+Queries default ui language within the NT runtime library; delegates to `ntdll!RtlpInitMuiCriticalSection`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlpMuiRegCreateAndLoadRegistryInfo`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtEnumerateValueKey`; synchronizes via `RtlEnterCriticalSection`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
@@ -29235,7 +29235,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1733` | **RVA:** `0x13A290`
 
-Queries process debug information from wow64 (NtRtlProcess subsystem); delegates to `ntdll!RtlCreateQueryDebugBuffer`, `ntdll!RtlQueryProcessDebugInformation`, `ntdll!RtlDestroyQueryDebugBuffer`; reaches syscall(s) `NtClose`, `NtPowerInformation`, `NtQueryInformationThread`; invoked by `wow64!Wow64CallFunctionQueryProcessDebugInfo`.
+Queries process debug information from wow64 within the NT runtime library; delegates to `ntdll!RtlCreateQueryDebugBuffer`, `ntdll!RtlQueryProcessDebugInformation`, `ntdll!RtlDestroyQueryDebugBuffer`; reaches syscall(s) `NtClose`, `NtPowerInformation`, `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlCreateQueryDebugBuffer`, `ntdll!RtlQueryProcessDebugInformation`, `ntdll!RtlDestroyQueryDebugBuffer`
@@ -29259,7 +29259,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1734` | **RVA:** `0x13A330`
 
-Queries process debug information remote (NtRtlProcess subsystem); delegates to `ntdll!RtlQueryProcessDebugInformation`, `ntdll!NtUnmapViewOfSection`, `ntdll!RtlExitUserThread`; reaches syscall(s) `NtClose`, `NtPowerInformation`, `NtQueryInformationThread`.
+Queries process debug information remote within the NT runtime library; delegates to `ntdll!RtlQueryProcessDebugInformation`, `ntdll!NtUnmapViewOfSection`, `ntdll!RtlExitUserThread`; reaches syscall(s) `NtClose`, `NtPowerInformation`, `NtQueryInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!RtlQueryProcessDebugInformation`, `ntdll!NtUnmapViewOfSection`, `ntdll!RtlExitUserThread`
@@ -29281,7 +29281,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1735` | **RVA:** `0x14F220`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Refresh Cached UILanguage` (NtRtlMisc subsystem); delegates to `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`, `ntdll!NtFlushInstallUILanguage`; reaches syscall(s) `NtFlushInstallUILanguage`, `NtGetMUIRegistryInfo`, `NtQueryInstallUILanguage`.
+Refreshes cached ui language within the NT runtime library; delegates to `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`, `ntdll!NtFlushInstallUILanguage`; reaches syscall(s) `NtFlushInstallUILanguage`, `NtGetMUIRegistryInfo`, `NtQueryInstallUILanguage`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlInitUnicodeString`, `ntdll!RtlCultureNameToLCID`, `ntdll!NtFlushInstallUILanguage`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpMuiRegGetInstalledLanguageIndexByLangId`, `ntdll!NtGetMUIRegistryInfo`
@@ -29318,7 +29318,7 @@ Exported `ntdll.dll` global variable `RtlpScpCfgNtdllExports` in section `.rdata
 
 **Kind:** `NtdllExport` | **Ordinal:** `1737` | **RVA:** `0x145800`
 
-Updates or configures install language (NtRtlMisc subsystem); delegates to `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToLcid`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlCultureNameToLCID`; reaches syscall(s) `NtClose`, `NtDeleteKey`, `NtDeleteValueKey`; invoked by `ntdll!RtlpSetPreferredUILanguages`.
+Updates or configures install language within the NT runtime library; delegates to `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToLcid`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlCultureNameToLCID`; reaches syscall(s) `NtClose`, `NtDeleteKey`, `NtDeleteValueKey`.
 
 - **Internal Behavior / Modes:** Dispatches `switch ((UINT32)v16)` across 3 case(s) (incl. `1`, `2`, `4`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `ntdll!RtlUnicodeStringToLcid`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlCultureNameToLCID`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpGetInstalledLanguageType`, `ntdll!memset`, `ntdll!RtlStringCchCopyW`, `ntdll!RtlpGetDefaultLanguageBaseOrParent`, `ntdll!RtlpGetCompleteLanguageFallback`
@@ -29342,7 +29342,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1738` | **RVA:** `0x145E10`
 
-Updates or configures preferred ui languages (NtRtlMisc subsystem); delegates to `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpCheckMuiMultiStringSafe`, `ntdll!DbgPrint`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`; invoked by `bootmenuux!UtilSetUILanguage`, `coreglobconfig!ChangeUserAndSystemMuiLanguageInternal`, `languageoverlayserver!ApplyToDeviceInternationalSettings`.
+Updates or configures preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpCheckMuiMultiStringSafe`, `ntdll!DbgPrint`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `param1 & 0x14`, `param1 & 0x400`, `param1 & 0x10`, `param1 & 0x4000`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpCheckMuiMultiStringSafe`, `ntdll!DbgPrint`, `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlAllocateHeap`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlpConvertLCIDsToCultureNames`, `ntdll!RtlpGetMultiStringLength`, `ntdll!memmove`
@@ -29367,7 +29367,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1739` | **RVA:** `0x145E10`
 
-Updates or configures user preferred ui languages (NtRtlMisc subsystem); delegates to `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpCheckMuiMultiStringSafe`, `ntdll!DbgPrint`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`; invoked by `bootmenuux!UtilSetUILanguage`, `coreglobconfig!ChangeUserAndSystemMuiLanguageInternal`, `languageoverlayserver!ApplyToDeviceInternationalSettings`.
+Updates or configures user preferred ui languages within the NT runtime library; delegates to `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpCheckMuiMultiStringSafe`, `ntdll!DbgPrint`; reaches syscall(s) `NtClose`, `NtCreateKey`, `NtDeleteKey`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `param1 & 0x14`, `param1 & 0x400`, `param1 & 0x10`, `param1 & 0x4000`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlpInitializeLangRegistryInfo`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpCheckMuiMultiStringSafe`, `ntdll!DbgPrint`, `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlAllocateHeap`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlpConvertLCIDsToCultureNames`, `ntdll!RtlpGetMultiStringLength`, `ntdll!memmove`
@@ -29392,7 +29392,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1740` | **RVA:** `0xBC490`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpTimeFieldsToTimeNoLeapSeconds` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Time Fields To Time No Leap Seconds` (NtRtlMisc subsystem); invoked by `ntdll!RtlpTimeFieldsToTime`).
+Executes NT runtime library `time fields to time` operation in `ntdll.dll`; delegates to `ntdll!RtlpTimeFieldsToTimeNoLeapSeconds` (executes NT runtime library `time fields to time no leap seconds` operation in `ntdll.dll`; invoked by `ntdll!RtlpTimeFieldsToTime`).
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpTimeFieldsToTimeNoLeapSeconds`
@@ -29416,7 +29416,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1741` | **RVA:** `0xBBE60`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlpTimeToTimeFieldsNoLeapSeconds` (internal/undocumented `ntdll.dll` routine implementing `Rtlp Time To Time Fields No Leap Seconds` (NtRtlMisc subsystem); invoked by `ntdll!RtlpTimeToTimeFields`).
+Executes NT runtime library `time to time fields` operation in `ntdll.dll`; delegates to `ntdll!RtlpTimeToTimeFieldsNoLeapSeconds` (executes NT runtime library `time to time fields no leap seconds` operation in `ntdll.dll`; invoked by `ntdll!RtlpTimeToTimeFields`).
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlpTimeToTimeFieldsNoLeapSeconds`
@@ -29440,7 +29440,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1742` | **RVA:** `0x13FFB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Un Wait Critical Section` (NtRtlMemory subsystem); delegates to `ntdll!RtlpCreateDeferredCriticalSectionEvent`, `ntdll!NtSetEventEx`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
+Executes NT runtime library `un wait critical section` operation in `ntdll.dll`; delegates to `ntdll!RtlpCreateDeferredCriticalSectionEvent`, `ntdll!NtSetEventEx`, `ntdll!RtlRaiseStatus`, `ntdll!RtlpWakeByAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateEvent`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`
@@ -29463,7 +29463,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1743` | **RVA:** `0x1469F0`
 
-Verifies and commit ui language settings (NtRtlMisc subsystem); delegates to `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpGetInstalledLanguageType`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtClose`, `NtFlushInstallUILanguage`.
+Verifies and commit ui language settings within the NT runtime library; delegates to `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpGetInstalledLanguageType`; reaches syscall(s) `NtAdjustPrivilegesToken`, `NtClose`, `NtFlushInstallUILanguage`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInstallUILanguage`, `ntdll!RtlLCIDToCultureName`, `ntdll!RtlpCreateProcessRegistryInfo`, `ntdll!RtlpGetInstalledLanguageType`, `ntdll!NtFlushInstallUILanguage`, `ntdll!NtGetMUIRegistryInfo`, `ntdll!RtlUpdateProcessRegistryInfo`, `ntdll!RtlAdjustPrivilege`, `ntdll!NtShutdownSystem`
@@ -29485,7 +29485,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1744` | **RVA:** `0xFA5F0`
 
-Waits on for critical section (NtRtlMemory subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Waits on for critical section within the NT runtime library; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -29506,7 +29506,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1745` | **RVA:** `0xD7EE0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Rtlp Wow64 Ctx From Amd64` (NtRtlProcess subsystem); delegates to `ntdll!RtlFxToFnFrame`, `ntdll!RtlpCopyXStateChunk`; invoked by `wow64cpu!BTCpuResetToConsistentState`.
+Executes NT runtime library `wow64 ctx from amd64` operation in `ntdll.dll`; delegates to `ntdll!RtlFxToFnFrame`, `ntdll!RtlpCopyXStateChunk`.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path.
 - **Direct Callees:** `ntdll!RtlFxToFnFrame`, `ntdll!RtlpCopyXStateChunk`
@@ -29530,7 +29530,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1746` | **RVA:** `0x106790`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_IMPLEMENTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `wow64 get context on amd64` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 - **Callers (3 across corpus):** `kernelbase!Wow64DisableWow64FsRedirection`, `kernelbase!Wow64EnableWow64FsRedirection`, `kernelbase!Wow64RevertWow64FsRedirection`
@@ -29547,7 +29547,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1747` | **RVA:** `0x106790`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `STATUS_NOT_IMPLEMENTED` without invoking lower-layer APIs.
+Build 26340 `NT runtime library` constant-return stub for `wow64 set context on amd64` in `ntdll.dll`: returns `STATUS_NOT_IMPLEMENTED` (`0xC0000002`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Trivial constant-return stub returning `STATUS_NOT_IMPLEMENTED`.
 - **Callers (3 across corpus):** `kernelbase!Wow64DisableWow64FsRedirection`, `kernelbase!Wow64EnableWow64FsRedirection`, `kernelbase!Wow64RevertWow64FsRedirection`
@@ -29652,7 +29652,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1752` | **RVA:** `0x160200`
 
-Internal/undocumented `ntdll.dll` routine implementing `Sb Execute Procedure` (NtWnf subsystem); delegates to `ntdll!SbSelectProcedure`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
+Executes NtWnf `sb execute procedure` operation in `ntdll.dll`; delegates to `ntdll!SbSelectProcedure`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!SbSelectProcedure`
@@ -29678,7 +29678,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1753` | **RVA:** `0x58A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Sb Select Procedure` (NtWnf subsystem); delegates to `ntdll!SbpUpdateCache`, `ntdll!EtwNotificationRegister`, `ntdll!SbpTraceContextUpdate`, `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`; invoked by `ddraw!DdBlt`, `ddraw!DdLock`, `dwmapi!DwmIsCompositionEnabled`.
+Executes NtWnf `sb select procedure` operation in `ntdll.dll`; delegates to `ntdll!SbpUpdateCache`, `ntdll!EtwNotificationRegister`, `ntdll!SbpTraceContextUpdate`, `ntdll!EtwpEventWriteFull`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtClose`, `NtQueryInformationToken`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -29705,7 +29705,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1754` | **RVA:** `0x104B80`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ship Assert` (NtWnf subsystem); delegates to `ntdll!GetShipAssertBuffer`, `ntdll!WerEscalationLazyInit`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationProcess`, `NtDelayExecution`; invoked by `audiokse!sub_1800188E4`, `audioses!CCrossProcessBaseEndpoint<...>::GetCurrentPadding`, `crypt32!ExtractAutoUpdateCtlFromCab`.
+Executes NtWnf `ship assert` operation in `ntdll.dll`; delegates to `ntdll!GetShipAssertBuffer`, `ntdll!WerEscalationLazyInit`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationProcess`, `NtDelayExecution`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -29730,7 +29730,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1755` | **RVA:** `0x13AA60`
 
-Internal/undocumented `ntdll.dll` routine implementing `Ship Assert Get Buffer Info` (NtWnf subsystem).
+Executes NtWnf `ship assert get buffer info` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `ULONG_PTR ShipAssertGetBufferInfo(PVOID OutputPointer, PVOID OutputPointer2)`
@@ -29751,7 +29751,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1756` | **RVA:** `0x13AA90`
 
-Wrapper in `ntdll.dll` around `ntdll!ShipAssert` (internal/undocumented `ntdll.dll` routine implementing `Ship Assert` (NtWnf subsystem); delegates to `ntdll!GetShipAssertBuffer`, `ntdll!WerEscalationLazyInit`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationProcess`, `NtDelayExecution`; invoked by `audiokse!sub_1800188E4`, `audioses!CCrossProcessBaseEndpoint<...>::GetCurrentPadding`, `crypt32!ExtractAutoUpdateCtlFromCab`).
+Executes NtWnf `ship assert msg a` operation in `ntdll.dll` (ANSI narrow-character variant); delegates to `ntdll!ShipAssert`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationProcess`, `NtDelayExecution`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!ShipAssert`
@@ -29776,7 +29776,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1757` | **RVA:** `0x13AA90`
 
-Wrapper in `ntdll.dll` around `ntdll!ShipAssert` (internal/undocumented `ntdll.dll` routine implementing `Ship Assert` (NtWnf subsystem); delegates to `ntdll!GetShipAssertBuffer`, `ntdll!WerEscalationLazyInit`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationProcess`, `NtDelayExecution`; invoked by `audiokse!sub_1800188E4`, `audioses!CCrossProcessBaseEndpoint<...>::GetCurrentPadding`, `crypt32!ExtractAutoUpdateCtlFromCab`).
+Executes NtWnf `ship assert msg w` operation in `ntdll.dll` (UTF-16 wide-character variant); delegates to `ntdll!ShipAssert`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtQueryInformationProcess`, `NtDelayExecution`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!ShipAssert`
@@ -29801,7 +29801,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1758` | **RVA:** `0xC3C40`
 
-Allocates alpc completion (NtThreadPool subsystem); delegates to `ntdll!TppAllocAlpcCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`.
+Allocates alpc completion within the NT thread pool; delegates to `ntdll!TppAllocAlpcCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!TppAllocAlpcCompletion`
@@ -29828,7 +29828,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1759` | **RVA:** `0xC3D40`
 
-Allocates alpc completion ex (NtThreadPool subsystem); delegates to `ntdll!TppAllocAlpcCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`.
+Allocates alpc completion ex within the NT thread pool; delegates to `ntdll!TppAllocAlpcCompletion`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAlpcSetInformation`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!TppAllocAlpcCompletion`
@@ -29855,7 +29855,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1760` | **RVA:** `0xF8980`
 
-Allocates cleanup group (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppRaiseInvalidParameter`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Allocates cleanup group within the NT thread pool; delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppRaiseInvalidParameter`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!TppRaiseInvalidParameter`, `ntdll!RtlFreeHeap`
@@ -29878,7 +29878,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1761` | **RVA:** `0xC4090`
 
-Allocates io completion (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppCleanupGroupMemberInitialize`, `ntdll!TppGetCurrentThreadNumaNode`, `ntdll!TpBindFileToDirect`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
+Allocates io completion within the NT thread pool; delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppCleanupGroupMemberInitialize`, `ntdll!TppGetCurrentThreadNumaNode`, `ntdll!TpBindFileToDirect`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!TppCleanupGroupMemberInitialize`, `ntdll!TppGetCurrentThreadNumaNode`, `ntdll!TpBindFileToDirect`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppCleanupGroupMemberDestroy`, `ntdll!TppRaiseInvalidParameter`, `ntdll!RtlFreeHeap`
@@ -29905,7 +29905,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1762` | **RVA:** `0xC39F0`
 
-Allocates job notification (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppCleanupGroupMemberInitialize`, `ntdll!TppGetCurrentThreadNumaNode`, `ntdll!NtSetInformationJobObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
+Allocates job notification within the NT thread pool; delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppCleanupGroupMemberInitialize`, `ntdll!TppGetCurrentThreadNumaNode`, `ntdll!NtSetInformationJobObject`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -29933,7 +29933,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1763` | **RVA:** `0xF9090`
 
-Allocates pool (NtThreadPool subsystem); delegates to `ntdll!TpAllocPoolInternal`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtClose`, `NtCreateIoCompletion`, `NtCreateWorkerFactory`.
+Allocates pool within the NT thread pool; delegates to `ntdll!TpAllocPoolInternal`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtClose`, `NtCreateIoCompletion`, `NtCreateWorkerFactory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TpAllocPoolInternal`, `ntdll!TppRaiseInvalidParameter`
@@ -29957,7 +29957,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1764` | **RVA:** `0x7B150`
 
-Allocates timer (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
+Allocates timer within the NT thread pool; delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -29984,7 +29984,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1765` | **RVA:** `0x7ADC0`
 
-Allocates wait (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtCreateWaitCompletionPacket`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateWaitCompletionPacket`.
+Allocates wait within the NT thread pool; delegates to `ntdll!RtlAllocateHeap`, `ntdll!NtCreateWaitCompletionPacket`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtCreateWaitCompletionPacket`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -30011,7 +30011,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1766` | **RVA:** `0x7B3C0`
 
-Allocates work (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
+Allocates work within the NT thread pool; delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppRaiseInvalidParameter`, `ntdll!RtlFreeHeap`
@@ -30037,7 +30037,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1767` | **RVA:** `0xEDA90`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Alpc Register Completion List` (NtThreadPool subsystem); delegates to `ntdll!TppRaiseInvalidParameter`, `ntdll!TppFastAlpcAdjustConcurrencyCount`; reaches syscall(s) `NtAlpcSetInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `rpcrt4!LRPC_ADDRESS::CompletionListNeedsActivating`.
+Executes NT thread pool `alpc register completion list` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`, `ntdll!TppFastAlpcAdjustConcurrencyCount`; reaches syscall(s) `NtAlpcSetInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30061,7 +30061,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1768` | **RVA:** `0xC2750`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Alpc Unregister Completion List` (NtThreadPool subsystem); delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `rpcrt4!LRPC_ADDRESS::CheckCompletionListUsage`, `rpcrt4!LRPC_ADDRESS::UnlockCompletionListZone`.
+Executes NT thread pool `alpc unregister completion list` operation in `ntdll.dll`; delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppRaiseInvalidParameter`
@@ -30084,7 +30084,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1769` | **RVA:** `0x15FDD0`
 
-Wrapper in `ntdll.dll` around `ntdll!TppRaiseInvalidParameter` (internal/undocumented `ntdll.dll` routine implementing `Tpp Raise Invalid Parameter` (NtThreadPool subsystem); delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!RtlpHpGCTimerEnable`, `ntdll!TpAllocCleanupGroup`, `ntdll!TpAllocIoCompletion`).
+Executes NT thread pool `callback detected unrecoverable error` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`
@@ -30106,7 +30106,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1770` | **RVA:** `0xD7020`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Callback Independent` (NtThreadPool subsystem); delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!NtAlpcSetInformation`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlpcSetInformation`, `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`; invoked by `rpcrt4!RpcpConvertToLongRunning`, `webservices!ThreadPool::ThreadContext::ConvertToLong`.
+Executes NT thread pool `callback independent` operation in `ntdll.dll`; delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!NtAlpcSetInformation`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlpcSetInformation`, `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30130,7 +30130,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1771` | **RVA:** `0x108490`
 
-Wrapper in `ntdll.dll` around `ntdll!TppRaiseInvalidParameter` (internal/undocumented `ntdll.dll` routine implementing `Tpp Raise Invalid Parameter` (NtThreadPool subsystem); delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!RtlpHpGCTimerEnable`, `ntdll!TpAllocCleanupGroup`, `ntdll!TpAllocIoCompletion`).
+Executes NT thread pool `callback leave critical section on completion` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Critical Section`
@@ -30155,7 +30155,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1772` | **RVA:** `0x23290`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Callback May Run Long` (NtThreadPool subsystem); delegates to `ntdll!TppFastAlpcAdjustConcurrencyCount`, `ntdll!NtSetInformationWorkerFactory`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtAlpcSetInformation`, `NtAlertThreadByThreadIdEx`; invoked by `apmon!NThreadingLibrary::TWorkCrew::CancelWorkThread`, `findnetprinters!sub_18000AD80`, `kernel32!CallbackMayRunLongStub`.
+Executes NT thread pool `callback may run long` operation in `ntdll.dll`; delegates to `ntdll!TppFastAlpcAdjustConcurrencyCount`, `ntdll!NtSetInformationWorkerFactory`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtAlpcSetInformation`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30179,7 +30179,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1773` | **RVA:** `0x15FE00`
 
-Wrapper in `ntdll.dll` around `ntdll!TppRaiseInvalidParameter` (internal/undocumented `ntdll.dll` routine implementing `Tpp Raise Invalid Parameter` (NtThreadPool subsystem); delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!RtlpHpGCTimerEnable`, `ntdll!TpAllocCleanupGroup`, `ntdll!TpAllocIoCompletion`).
+Executes NT thread pool `callback release mutex on completion` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`
@@ -30202,7 +30202,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1774` | **RVA:** `0x15FE40`
 
-Wrapper in `ntdll.dll` around `ntdll!TppRaiseInvalidParameter` (internal/undocumented `ntdll.dll` routine implementing `Tpp Raise Invalid Parameter` (NtThreadPool subsystem); delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!RtlpHpGCTimerEnable`, `ntdll!TpAllocCleanupGroup`, `ntdll!TpAllocIoCompletion`).
+Executes NT thread pool `callback release semaphore on completion` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`
@@ -30227,7 +30227,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1775` | **RVA:** `0x310D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Callback Send Alpc Message On Completion` (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `rpcrt4!LRPC_SCALL::QueueOrDispatchCall`.
+Executes NT thread pool `callback send alpc message on completion` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30254,7 +30254,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1776` | **RVA:** `0xE26A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Callback Send Pending Alpc Message` (NtThreadPool subsystem); delegates to `ntdll!TppCallbackSendAndDestroyAlpcMessage`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlpcSendWaitReceivePort`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; invoked by `rpcrt4!LRPC_ADDRESS::ProcessIO`.
+Executes NT thread pool `callback send pending alpc message` operation in `ntdll.dll`; delegates to `ntdll!TppCallbackSendAndDestroyAlpcMessage`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlpcSendWaitReceivePort`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppCallbackSendAndDestroyAlpcMessage`, `ntdll!TppRaiseInvalidParameter`
@@ -30277,7 +30277,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1777` | **RVA:** `0x103EB0`
 
-Wrapper in `ntdll.dll` around `ntdll!TppRaiseInvalidParameter` (internal/undocumented `ntdll.dll` routine implementing `Tpp Raise Invalid Parameter` (NtThreadPool subsystem); delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!RtlpHpGCTimerEnable`, `ntdll!TpAllocCleanupGroup`, `ntdll!TpAllocIoCompletion`).
+Executes NT thread pool `callback set event on completion` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Event / Wait`
@@ -30302,7 +30302,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1778` | **RVA:** `0xC2260`
 
-Wrapper in `ntdll.dll` around `ntdll!TppRaiseInvalidParameter` (internal/undocumented `ntdll.dll` routine implementing `Tpp Raise Invalid Parameter` (NtThreadPool subsystem); delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!RtlpHpGCTimerEnable`, `ntdll!TpAllocCleanupGroup`, `ntdll!TpAllocIoCompletion`).
+Executes NT thread pool `callback unload dll on completion` operation in `ntdll.dll`; delegates to `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`
@@ -30326,7 +30326,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1779` | **RVA:** `0xE9120`
 
-Cancels async io operation (NtThreadPool subsystem); delegates to `ntdll!TppBarrierAdjust`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`, `ntdll!TppAlpcpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Cancels async io operation within the NT thread pool; delegates to `ntdll!TppBarrierAdjust`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`, `ntdll!TppAlpcpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30350,7 +30350,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1780` | **RVA:** `0xEAE80`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Capture Caller` (NtThreadPool subsystem); invoked by `kernel32!SetThreadAffinityMask`, `kernelbase!SetThreadPriority`.
+Captures caller within the NT thread pool; invoked by `kernel32!SetThreadAffinityMask`, `kernelbase!SetThreadPriority`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `kernel32!SetThreadAffinityMask`, `kernelbase!SetThreadPriority`
@@ -30371,7 +30371,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1781` | **RVA:** `0xC9950`
 
-Checks terminate worker (NtThreadPool subsystem); delegates to `ntdll!TppIsWorkerThread`, `ntdll!DbgPrintEx`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtClose`, `NtContinue`, `NtContinueEx`.
+Checks terminate worker within the NT thread pool; delegates to `ntdll!TppIsWorkerThread`, `ntdll!DbgPrintEx`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtClose`, `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~22 decompiled lines.
 - **Direct Callees:** `ntdll!TppIsWorkerThread`, `ntdll!DbgPrintEx`, `ntdll!memset`, `ntdll!RtlRaiseException`
@@ -30394,7 +30394,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1782` | **RVA:** `0x15FE80`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlQueryTagHeap` (queries tag heap (NtRtlMemory subsystem); delegates to `ntdll!RtlDebugQueryTagHeap`, `ntdll!RtlEnterCriticalSection`, `ntdll!RtlLeaveCriticalSection`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`).
+Executes NT thread pool `dbg dump heap usage` operation in `ntdll.dll`; delegates to `ntdll!RtlQueryTagHeap`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlQueryTagHeap`
@@ -30418,7 +30418,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1783` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Dbg Set Log Routine` (NtThreadPool subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NT thread pool `dbg set log routine` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -30439,7 +30439,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1784` | **RVA:** `0x106420`
 
-Disables pool callback checks (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Disables pool callback checks within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -30463,7 +30463,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1785` | **RVA:** `0xF61D0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Disassociate Callback` (NtThreadPool subsystem); delegates to `ntdll!TppBarrierAdjust`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`; invoked by `accountaccessor!sub_18002E480`, `accountsrt!sub_180039030`, `cfgmgr32!TQuery::ServiceActionQueue`.
+Executes NT thread pool `disassociate callback` operation in `ntdll.dll`; delegates to `ntdll!TppBarrierAdjust`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppBarrierAdjust`, `ntdll!TppRaiseInvalidParameter`
@@ -30486,7 +30486,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1786` | **RVA:** `0x75D40`
 
-Wrapper in `ntdll.dll` around `ntdll!TppRaiseInvalidParameter` (internal/undocumented `ntdll.dll` routine implementing `Tpp Raise Invalid Parameter` (NtThreadPool subsystem); delegates to `ntdll!RtlpLogSetLastWin32ErrorEvent`, `ntdll!RtlRaiseException`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `ntdll!RtlpHpGCTimerEnable`, `ntdll!TpAllocCleanupGroup`, `ntdll!TpAllocIoCompletion`).
+Tests whether timer set within the NT thread pool; delegates to `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`
@@ -30509,7 +30509,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1787` | **RVA:** `0xE0A30`
 
-Posts work (NtThreadPool subsystem); delegates to `ntdll!TppRaiseInvalidParameter`, `ntdll!TppWorkPost`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
+Posts work within the NT thread pool; delegates to `ntdll!TppRaiseInvalidParameter`, `ntdll!TppWorkPost`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`, `ntdll!TppWorkPost`
@@ -30532,7 +30532,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1788` | **RVA:** `0x15FCC0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtQueryInformationWorkerFactory` (queries information worker factory (NtSync subsystem); delegates to `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!ObReferenceObjectByHandle`, `ntoskrnl!KeAcquireInStackQueuedSpinLock`, `ntoskrnl!KeReleaseInStackQueuedSpinLock`).
+Queries pool stack information within the NT thread pool; delegates to `ntdll!NtQueryInformationWorkerFactory`; reaches syscall(s) `NtQueryInformationWorkerFactory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memset`, `ntdll!NtQueryInformationWorkerFactory`
@@ -30556,7 +30556,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1789` | **RVA:** `0xC2960`
 
-Releases alpc completion (NtThreadPool subsystem); delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Releases alpc completion within the NT thread pool; delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~37 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30580,7 +30580,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1790` | **RVA:** `0x1009C0`
 
-Releases cleanup group (NtThreadPool subsystem); delegates to `ntdll!RtlFreeHeap`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Releases cleanup group within the NT thread pool; delegates to `ntdll!RtlFreeHeap`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30604,7 +30604,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1791` | **RVA:** `0xC2430`
 
-Releases cleanup group members (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppBarrierAdjust`, `ntdll!TppSimplepFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Releases cleanup group members within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppBarrierAdjust`, `ntdll!TppSimplepFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `First & 0x30000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -30630,7 +30630,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1792` | **RVA:** `0xC2AD0`
 
-Releases io completion (NtThreadPool subsystem); delegates to `ntdll!TppIopValidateIo`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Releases io completion within the NT thread pool; delegates to `ntdll!TppIopValidateIo`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppSimplepFree`, `ntdll!TppFreeWait`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Executes 6 conditional branch(es) and 0 loop(s) across ~36 decompiled lines.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30654,7 +30654,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1793` | **RVA:** `0xC2800`
 
-Releases job notification (NtThreadPool subsystem); delegates to `ntdll!TppJobpValidateJob`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppJobpRundownJob`, `ntdll!TppSimplepFree`; reaches syscall(s) `NtQueryInformationJobObject`, `NtSetInformationJobObject`, `NtAlertThreadByThreadIdEx`.
+Releases job notification within the NT thread pool; delegates to `ntdll!TppJobpValidateJob`, `ntdll!TppCleanupGroupMemberRelease`, `ntdll!TppJobpRundownJob`, `ntdll!TppSimplepFree`; reaches syscall(s) `NtQueryInformationJobObject`, `NtSetInformationJobObject`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30678,7 +30678,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1794` | **RVA:** `0xF91C0`
 
-Releases pool (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtShutdownWorkerFactory`, `ntdll!TppQueueRemoveHead`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Releases pool within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtShutdownWorkerFactory`, `ntdll!TppQueueRemoveHead`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -30702,7 +30702,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1795` | **RVA:** `0x750A0`
 
-Releases timer (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppCancelTimer`, `ntdll!TppFreeWait`, `ntdll!TppTimerpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Releases timer within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppCancelTimer`, `ntdll!TppFreeWait`, `ntdll!TppTimerpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -30726,7 +30726,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1796` | **RVA:** `0x7A6F0`
 
-Releases wait (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppFreeWait`, `ntdll!TppTimerpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtCancelWaitCompletionPacket`.
+Releases wait within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppFreeWait`, `ntdll!TppTimerpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtCancelWaitCompletionPacket`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Handles asynchronous pending completion (`STATUS_PENDING`); Checks flag/bitmask branch(es): `Flags & 0x10000`, `Flags & 0x30000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -30750,7 +30750,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1797` | **RVA:** `0x764D0`
 
-Releases work (NtThreadPool subsystem); delegates to `ntdll!TppCleanupGroupMemberDestroy`, `ntdll!RtlFreeHeap`, `ntdll!TppFreeWait`, `ntdll!TppAlpcpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Releases work within the NT thread pool; delegates to `ntdll!TppCleanupGroupMemberDestroy`, `ntdll!RtlFreeHeap`, `ntdll!TppFreeWait`, `ntdll!TppAlpcpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `prevValue & 0x10000`, `prevValue & 0x30000`.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -30774,7 +30774,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1798` | **RVA:** `0xEB040`
 
-Updates or configures default pool max threads (NtThreadPool subsystem); delegates to `ntdll!TpPoolReferenceExistingGlobalPool`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TpSetPoolMaxThreads`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Updates or configures default pool max threads within the NT thread pool; delegates to `ntdll!TpPoolReferenceExistingGlobalPool`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TpSetPoolMaxThreads`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -30798,7 +30798,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1799` | **RVA:** `0xEB190`
 
-Updates or configures default pool stack information (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlAllocateHeap`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TpPoolReferenceExistingGlobalPool`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`.
+Updates or configures default pool stack information within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlAllocateHeap`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TpPoolReferenceExistingGlobalPool`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -30822,7 +30822,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1800` | **RVA:** `0xE4570`
 
-Updates or configures pool max threads (NtThreadPool subsystem); delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppRaiseInvalidParameter`, `ntdll!TppETWPoolThreadMax`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Updates or configures pool max threads within the NT thread pool; delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppRaiseInvalidParameter`, `ntdll!TppETWPoolThreadMax`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `MaxThreads & 0x80000000`.
 - **Direct Callees:** `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppRaiseInvalidParameter`, `ntdll!TppETWPoolThreadMax`
@@ -30846,7 +30846,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1801` | **RVA:** `0xFDC70`
 
-Updates or configures pool max threads soft limit (NtThreadPool subsystem); delegates to `ntdll!TppRaiseInvalidParameter`, `ntdll!NtSetInformationWorkerFactory`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Updates or configures pool max threads soft limit within the NT thread pool; delegates to `ntdll!TppRaiseInvalidParameter`, `ntdll!NtSetInformationWorkerFactory`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppRaiseInvalidParameter`, `ntdll!NtSetInformationWorkerFactory`
@@ -30870,7 +30870,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1802` | **RVA:** `0xFC070`
 
-Updates or configures pool min threads (NtThreadPool subsystem); delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppRaiseInvalidParameter`, `ntdll!TppETWPoolThreadMin`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
+Updates or configures pool min threads within the NT thread pool; delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppRaiseInvalidParameter`, `ntdll!TppETWPoolThreadMin`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtTraceEvent`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `MinThreads & 0x80000000`.
 - **Direct Callees:** `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppRaiseInvalidParameter`, `ntdll!TppETWPoolThreadMin`
@@ -30894,7 +30894,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1803` | **RVA:** `0xEB300`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationWorkerFactory` (updates or configures information worker factory (NtSync subsystem); delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`).
+Updates or configures pool stack information within the NT thread pool; delegates to `ntdll!NtSetInformationWorkerFactory`; reaches syscall(s) `NtSetInformationWorkerFactory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtSetInformationWorkerFactory`
@@ -30918,7 +30918,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1804` | **RVA:** `0x103EF0`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationWorkerFactory` (updates or configures information worker factory (NtSync subsystem); delegates to `ntoskrnl!memset_0`, `ntoskrnl!ExRaiseDatatypeMisalignment`, `ntoskrnl!memmove`, `ntoskrnl!ObReferenceObjectByHandle`).
+Updates or configures pool thread base priority within the NT thread pool; delegates to `ntdll!NtSetInformationWorkerFactory`; reaches syscall(s) `NtSetInformationWorkerFactory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtSetInformationWorkerFactory`
@@ -30942,7 +30942,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1805` | **RVA:** `0xE4310`
 
-Updates or configures pool thread cpu sets (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlNumberOfSetBits`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`.
+Updates or configures pool thread cpu sets within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!NtSetInformationWorkerFactory`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!RtlNumberOfSetBits`; reaches syscall(s) `NtQuerySystemInformationEx`, `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`; Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -30968,7 +30968,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1806` | **RVA:** `0xE4600`
 
-Updates or configures pool worker thread idle timeout (NtThreadPool subsystem); delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Updates or configures pool worker thread idle timeout within the NT thread pool; delegates to `ntdll!NtSetInformationWorkerFactory`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtSetInformationWorkerFactory`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!NtSetInformationWorkerFactory`, `ntdll!TppRaiseInvalidParameter`
@@ -30992,7 +30992,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1807` | **RVA:** `0xF55E0`
 
-Updates or configures timer (NtThreadPool subsystem); delegates to `ntdll!TpSetTimerEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
+Updates or configures timer within the NT thread pool; delegates to `ntdll!TpSetTimerEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!TpSetTimerEx`
@@ -31018,7 +31018,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1808` | **RVA:** `0x75620`
 
-Updates or configures timer ex (NtThreadPool subsystem); delegates to `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TpIsTimerSet`, `ntdll!TppSetTimer`, `ntdll!TppCleanupGroupMemberDestroy`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Updates or configures timer ex within the NT thread pool; delegates to `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TpIsTimerSet`, `ntdll!TppSetTimer`, `ntdll!TppCleanupGroupMemberDestroy`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -31045,7 +31045,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1809` | **RVA:** `0xF0EF0`
 
-Updates or configures wait (NtThreadPool subsystem); delegates to `ntdll!TpSetWaitEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtClose`.
+Updates or configures wait within the NT thread pool; delegates to `ntdll!TpSetWaitEx`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtClose`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!TpSetWaitEx`
@@ -31070,7 +31070,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1810` | **RVA:** `0x790A0`
 
-Updates or configures wait ex (NtThreadPool subsystem); delegates to `ntdll!NtAssociateWaitCompletionPacket`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppFreeWait`, `ntdll!TppTimerpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtCancelWaitCompletionPacket`.
+Updates or configures wait ex within the NT thread pool; delegates to `ntdll!NtAssociateWaitCompletionPacket`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppFreeWait`, `ntdll!TppTimerpFree`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAssociateWaitCompletionPacket`, `NtCancelWaitCompletionPacket`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Handles asynchronous pending completion (`STATUS_PENDING`).
 - **Synchronization / Locks:** `Interlocked Atomic`, `SRW Lock`
@@ -31097,7 +31097,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1811` | **RVA:** `0x7B8C0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Simple Try Post` (NtThreadPool subsystem); delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppWorkPost`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`; invoked by `apmon!NThreadingLibrary::TWorkCrew::AddItem`, `gdi32full!PROXYPORT::SendRequest`, `kernel32!TrySubmitThreadpoolCallbackStub`.
+Executes NT thread pool `simple try post` operation in `ntdll.dll`; delegates to `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppWorkPost`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtClose`, `NtQueryPerformanceCounter`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0xFFFFFFFC`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!TppWorkInitialize`, `ntdll!TppCleanupGroupAddMember`, `ntdll!TppWorkPost`, `ntdll!TppRaiseInvalidParameter`, `ntdll!RtlFreeHeap`
@@ -31122,7 +31122,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1812` | **RVA:** `0x77C40`
 
-Starts async io operation (NtThreadPool subsystem); delegates to `ntdll!TppBarrierAdjust`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppAdjustRunningThreadGoalWithLock`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Starts async io operation within the NT thread pool; delegates to `ntdll!TppBarrierAdjust`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppAdjustRunningThreadGoalWithLock`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -31146,7 +31146,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1813` | **RVA:** `0xC51A0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Timer Outstanding Callback Count` (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; invoked by `ntdll!RtlDeleteTimer`, `ntdll!RtlDeleteTimerQueueEx`.
+Executes NT thread pool `timer outstanding callback count` operation in `ntdll.dll`; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `SRW Lock`
@@ -31170,7 +31170,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1814` | **RVA:** `0x5FEE0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Tp Trim Pools` (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!NtSetInformationWorkerFactory`; reaches syscall(s) `NtClose`, `NtSetInformationWorkerFactory`, `NtWaitForMultipleObjects`; invoked by `ntdll!LdrShutdownThread`, `rtworkq!CPlatform::FinalShutdown`, `rtworkq!COsTPWorkQueue::PruneThreads`.
+Trims pools within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!RtlAcquireSRWLockShared`, `ntdll!RtlReleaseSRWLockShared`, `ntdll!NtSetInformationWorkerFactory`; reaches syscall(s) `NtClose`, `NtSetInformationWorkerFactory`, `NtWaitForMultipleObjects`; synchronizes via `RtlAcquireSRWLockExclusive`, `RtlAcquireSRWLockShared`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`, `RtlAcquireSRWLockShared`, `NtWaitForMultipleObjects`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `RtlAcquireSRWLockShared`, `NtWaitForMultipleObjects`, `Event / Wait`, `SRW Lock`
@@ -31190,7 +31190,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1815` | **RVA:** `0xC2790`
 
-Waits on for alpc completion (NtThreadPool subsystem); delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppBarrierAdjust`, `ntdll!NtAlpcQueryInformation`; reaches syscall(s) `NtAlpcQueryInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
+Waits on for alpc completion within the NT thread pool; delegates to `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppBarrierAdjust`, `ntdll!NtAlpcQueryInformation`; reaches syscall(s) `NtAlpcQueryInformation`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppAlpcpValidateAlpc`, `ntdll!TppBarrierAdjust`, `ntdll!NtAlpcQueryInformation`
@@ -31213,7 +31213,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1816` | **RVA:** `0xF87E0`
 
-Waits on for io completion (NtThreadPool subsystem); delegates to `ntdll!TppBarrierAdjust`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppETWCallbackCancel`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
+Waits on for io completion within the NT thread pool; delegates to `ntdll!TppBarrierAdjust`, `ntdll!RtlGetCurrentServiceSessionId`, `ntdll!TppETWCallbackCancel`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Synchronization / Locks:** `Interlocked Atomic`
@@ -31238,7 +31238,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1817` | **RVA:** `0xC28B0`
 
-Waits on for job notification (NtThreadPool subsystem); delegates to `ntdll!TppJobpValidateJob`, `ntdll!TppJobpRundownJob`, `ntdll!TppBarrierAdjust`; reaches syscall(s) `NtQueryInformationJobObject`, `NtSetInformationJobObject`, `NtAlertThreadByThreadIdEx`.
+Waits on for job notification within the NT thread pool; delegates to `ntdll!TppJobpValidateJob`, `ntdll!TppJobpRundownJob`, `ntdll!TppBarrierAdjust`; reaches syscall(s) `NtQueryInformationJobObject`, `NtSetInformationJobObject`, `NtAlertThreadByThreadIdEx`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Direct Callees:** `ntdll!TppJobpValidateJob`, `ntdll!TppJobpRundownJob`, `ntdll!TppBarrierAdjust`
@@ -31261,7 +31261,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1818` | **RVA:** `0x77490`
 
-Waits on for timer (NtThreadPool subsystem); delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppCancelTimer`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppBarrierAdjust`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`.
+Waits on for timer within the NT thread pool; delegates to `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppCancelTimer`, `ntdll!RtlReleaseSRWLockExclusive`, `ntdll!TppBarrierAdjust`; reaches syscall(s) `NtAlertThreadByThreadId`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -31286,7 +31286,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1819` | **RVA:** `0x7B730`
 
-Waits on for wait (NtThreadPool subsystem); delegates to `ntdll!TppWorkWait`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppCancelWait`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtCancelWaitCompletionPacket`.
+Waits on for wait within the NT thread pool; delegates to `ntdll!TppWorkWait`, `ntdll!RtlAcquireSRWLockExclusive`, `ntdll!TppCancelWait`, `ntdll!RtlReleaseSRWLockExclusive`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtCancelWaitCompletionPacket`; synchronizes via `RtlAcquireSRWLockExclusive`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Checks flag/bitmask branch(es): `Flags & 0x10000`, `Flags & 0x20000`; Acquires synchronization primitive(s): `RtlAcquireSRWLockExclusive`.
 - **Synchronization / Locks:** `RtlAcquireSRWLockExclusive`, `Interlocked Atomic`, `SRW Lock`
@@ -31311,7 +31311,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1820` | **RVA:** `0xE3A70`
 
-Waits on for work (NtThreadPool subsystem); delegates to `ntdll!TppWorkWait`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
+Waits on for work within the NT thread pool; delegates to `ntdll!TppWorkWait`, `ntdll!TppRaiseInvalidParameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtSetInformationThread`, `NtRaiseException`.
 
 - **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!TppWorkWait`, `ntdll!TppRaiseInvalidParameter`
@@ -31335,7 +31335,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1821` | **RVA:** `0xE7E90`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlClearThreadWorkOnBehalfTicket` (wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread)).
+Executes NT thread pool `work on behalf clear ticket` operation in `ntdll.dll`; delegates to `ntdll!RtlClearThreadWorkOnBehalfTicket`; reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlClearThreadWorkOnBehalfTicket`
@@ -31358,7 +31358,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1822` | **RVA:** `0xD5C20`
 
-Wrapper in `ntdll.dll` around `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread).
+Executes NT thread pool `work on behalf set ticket` operation in `ntdll.dll`; delegates to `ntdll!NtSetInformationThread` (the NtSetInformationThread routine sets the priority of a thread); reaches syscall(s) `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentThread`; Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Direct Callees:** `ntdll!NtSetInformationThread`
@@ -31405,7 +31405,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1824` | **RVA:** `0x13A9B0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Wer Report Exception Worker` (NtWnf subsystem); delegates to `ntdll!RtlReportExceptionEx`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtResumeThread`; reaches syscall(s) `NtClose`, `NtFreeVirtualMemory`, `NtResumeThread`.
+Reports exception worker within the Windows Error Reporting; delegates to `ntdll!RtlReportExceptionEx`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtResumeThread`; reaches syscall(s) `NtClose`, `NtFreeVirtualMemory`, `NtResumeThread`.
 
 - **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`.
 - **Direct Callees:** `ntdll!RtlReportExceptionEx`, `ntdll!NtFreeVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtResumeThread`, `ntdll!NtClose`, `ntdll!NtTerminateThread`
@@ -31427,7 +31427,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1825` | **RVA:** `0x104B30`
 
-Wrapper in `ntdll.dll` around `ntdll!WerEscalationLazyInit` (internal/undocumented `ntdll.dll` routine implementing `Wer Escalation Lazy Init` (NtWnf subsystem); delegates to `ntdll!NtAllocateVirtualMemory`, `ntdll!StringCchCopyW`, `ntdll!WerEscalationReadImageVersionInfoForModuleBaseSafe`, `ntdll!NtOpenProcessToken`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtOpenProcessToken`, `NtQueryInformationToken`; invoked by `ntdll!ShipAssert`, `ntdll!WerReportSQMEvent`).
+Reports sqm event within the Windows Error Reporting; delegates to `ntdll!WerEscalationLazyInit`; reaches syscall(s) `NtAllocateVirtualMemory`, `NtOpenProcessToken`, `NtQueryInformationToken`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!WerEscalationLazyInit`
@@ -31452,7 +31452,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1826` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Add To Average DWORD` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm add to average dword` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -31475,7 +31475,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1827` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Add To Stream` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm add to stream` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -31499,7 +31499,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1828` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Add To Stream Ex` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm add to stream ex` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -31524,7 +31524,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1829` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm check escalation add to stream ex` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31549,7 +31549,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1830` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm check escalation set dword` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31573,7 +31573,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1831` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm check escalation set dword64` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31597,7 +31597,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1832` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm check escalation set string` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31621,7 +31621,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1833` | **RVA:** `0x1083D0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint delete` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Signature:** `VOID WinSqmCommonDatapointDelete(ULONG datapointId)`
@@ -31641,7 +31641,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1834` | **RVA:** `0x1083D0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set dword` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Signature:** `VOID WinSqmCommonDatapointSetDWORD(ULONG datapointId, ULONG value, ULONG flags)`
@@ -31663,7 +31663,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1835` | **RVA:** `0x1083D0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set dword64` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Signature:** `VOID WinSqmCommonDatapointSetDWORD64(ULONG datapointId, ULONGLONG value, ULONG flags)`
@@ -31685,7 +31685,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1836` | **RVA:** `0x1083D0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set stream ex` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Signature:** `VOID WinSqmCommonDatapointSetStreamEx(ULONG datapointId, ULONG count, PVOID entries, ULONG Reserved4, ULONG Reserved5)`
@@ -31709,7 +31709,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1837` | **RVA:** `0x1083D0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm common datapoint set string` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Signature:** `VOID WinSqmCommonDatapointSetString(ULONG datapointId, PCWSTR value, ULONG flags)`
@@ -31731,7 +31731,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1838` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm End Session` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm end session` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -31752,7 +31752,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1839` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm event enabled` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31774,7 +31774,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1840` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm event write` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31797,7 +31797,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1841` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm get escalation rule status` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31819,7 +31819,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1842` | **RVA:** `0x13ACB0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Get Instrumentation Property` (NtWnf subsystem).
+Executes NtWnf `win sqm get instrumentation property` operation in `ntdll.dll`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `ULONG_PTR WinSqmGetInstrumentationProperty(ULONG_PTR UnusedArg1, ULONG_PTR UnusedArg2, PVOID OutputPointer, PVOID OutputPointer2)`
@@ -31842,7 +31842,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1843` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Increment DWORD` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm increment dword` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -31865,7 +31865,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1844` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm is opted in` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31882,7 +31882,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1845` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm is opted in ex` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -31903,7 +31903,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1846` | **RVA:** `0x1083D0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm is session disabled` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Signature:** `BOOLEAN WinSqmIsSessionDisabled(HANDLE Session)`
@@ -31923,7 +31923,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1847` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Set DWORD` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm set dword` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -31946,7 +31946,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1848` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Set DWORD64` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm set dword64` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -31969,7 +31969,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1849` | **RVA:** `0x1083D0`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm set escalation info` in `ntdll.dll`: returns `1` (`TRUE` / `S_FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `1`.
 - **Signature:** `NTSTATUS WinSqmSetEscalationInfo(ULONG_PTR Reserved1, ULONG_PTR Reserved2, ULONG_PTR Reserved3, ULONG_PTR Reserved4)`
@@ -31992,7 +31992,7 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1850` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Set If Max DWORD` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm set if max dword` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -32015,7 +32015,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1851` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Set If Min DWORD` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm set if min dword` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -32038,7 +32038,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1852` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `Win Sqm Set String` (NtWnf subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtWnf `win sqm set string` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -32061,7 +32061,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1853` | **RVA:** `0x10D710`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `-1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm start session` in `ntdll.dll`: returns `-1` directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `-1`.
 - **Callers (53 across corpus):** `aclui!CSecurityDialogData::SqmStartSession`, `dfdts!DfdGetDefaultPolicyAndSMART`, `dfdts!WdiDiagnosticModuleMain`, `dfdts!sub_1800037D8`, `dfdts!sub_180003894`, `dfdts!sub_180003910`
@@ -32084,7 +32084,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1854` | **RVA:** `0x10D710`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `-1` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm start session for partner` in `ntdll.dll`: returns `-1` directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `-1`.
 - **Callers (53 across corpus):** `aclui!CSecurityDialogData::SqmStartSession`, `dfdts!DfdGetDefaultPolicyAndSMART`, `dfdts!WdiDiagnosticModuleMain`, `dfdts!sub_1800037D8`, `dfdts!sub_180003894`, `dfdts!sub_180003910`
@@ -32108,7 +32108,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `1855` | **RVA:** `0x103330`
 
-Minimal stub routine in `ntdll.dll` that immediately returns constant `0` without invoking lower-layer APIs.
+Build 26340 `NtWnf` constant-return stub for `win sqm start sqm optin listener` in `ntdll.dll`: returns `0` (`ERROR_SUCCESS` / `S_OK` / `FALSE`) directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `0`.
 - **Callers (171 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!StartList::LogAccomodationToSQM`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`, `aclui!CPermPage::InitDlg`, `aclui!CPermPage::OnAdvanced`, `aclui!CSecurityDialogData::SqmStartSession`
@@ -32151,7 +32151,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2347` | **RVA:** `0x16AAF0`
 
-Internal/undocumented `ntdll.dll` routine implementing `chkstk` (NtCrt subsystem); invoked by `apphelp!AslLogDebugVPrintf`, `apphelp!__chkstk_0`, `bcrypt!BCryptDecrypt`.
+Executes NtCrt `chkstk` operation in `ntdll.dll`; invoked by `apphelp!AslLogDebugVPrintf`, `apphelp!__chkstk_0`, `bcrypt!BCryptDecrypt`.
 
 - **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`).
 - **Callers (277 across corpus):** `apphelp!AslLogDebugVPrintf`, `apphelp!__chkstk_0`, `bcrypt!BCryptDecrypt`, `bcrypt!BCryptDeriveKeyCapi`, `bcrypt!BCryptDeriveKeyPBKDF2`, `bcrypt!BCryptEncrypt`
@@ -32231,7 +32231,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2351` | **RVA:** `0xFA5F0`
 
-Internal/undocumented `ntdll.dll` routine implementing `misaligned access` (NtCrt subsystem); invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
+Executes NtCrt `misaligned access` operation in `ntdll.dll`; invoked by `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
 - **Callers (939 across corpus):** `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!BitGatherVisitor::Finish`, `accessibilitycpl!CountingVisitor::Finish`, `accessibilitycpl!FireHelpEntryDataPoint`, `accessibilitycpl!AccessibilityCplCore::InitializePage`
@@ -32253,7 +32253,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2352` | **RVA:** `0x127910`
 
-Converts a character or code unit's case or representation.
+Converts a character or code unit's case or representation. In `ntdll.dll`, it accepts 1 parameter(s) (`_C`); returns `int`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `int __toascii(int _C)`
@@ -32556,7 +32556,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2365` | **RVA:** `0x127FB0`
 
-Wrapper in `ntdll.dll` around `ntdll!RtlUnwind` (initiates an unwind of procedure call frames).
+Executes NtCrt `local unwind` operation in `ntdll.dll`; delegates to `ntdll!RtlUnwind` (initiates an unwind of procedure call frames); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!RtlUnwind`
@@ -32711,7 +32711,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2371` | **RVA:** `0x127FE0`
 
-Internal/undocumented `ntdll.dll` routine implementing `memccpy` (NtCrt subsystem).
+Executes NtCrt `memccpy` operation in `ntdll.dll`. In `ntdll.dll`, it accepts 4 parameter(s) (`_Dst`, `_Src`, `_Val`, `_MaxCount`); returns `void*`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `void* _memccpy(void* _Dst, const void* _Src, int _Val, size_t _MaxCount)`
@@ -32734,7 +32734,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2372` | **RVA:** `0x128080`
 
-Wrapper in `ntdll.dll` around `ntdll!__ascii_memicmp` (internal/undocumented `ntdll.dll` routine implementing `ascii memicmp` (NtCrt subsystem); invoked by `ntdll!_memicmp`).
+Executes NtCrt `memicmp` operation in `ntdll.dll`; delegates to `ntdll!__ascii_memicmp` (executes NtCrt `ascii memicmp` operation in `ntdll.dll`; invoked by `ntdll!_memicmp`).
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!__ascii_memicmp`
@@ -32758,7 +32758,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2373` | **RVA:** `0x16B880`
 
-Internal/undocumented `ntdll.dll` routine implementing `setjmp` (NtCrt subsystem); invoked by `ntdll!setjmp`, `wow64!Wow64KiUserCallbackDispatcher`, `wow64!_setjmp_0`.
+Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~51 decompiled lines, zero internal branches).
 - **Callers (3 across corpus):** `ntdll!setjmp`, `wow64!Wow64KiUserCallbackDispatcher`, `wow64!_setjmp_0`
@@ -32768,8 +32768,8 @@ Internal/undocumented `ntdll.dll` routine implementing `setjmp` (NtCrt subsystem
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `ObjectPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying object pointer. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Character count, status code, pointer, or `errno_t`.
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
 ```cpp
 const auto res = CbNt::Native::Invoke_setjmp({});
 if (res.has_value()) { /* consume *res */ }
@@ -32779,7 +32779,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2374` | **RVA:** `0x16B940`
 
-Internal/undocumented `ntdll.dll` routine implementing `setjmpex` (NtCrt subsystem).
+Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~50 decompiled lines, zero internal branches).
 - **Signature:** `ULONG_PTR _setjmpex(PVOID OutputStruct, ULONG_PTR Parameter)`
@@ -32789,8 +32789,8 @@ Internal/undocumented `ntdll.dll` routine implementing `setjmpex` (NtCrt subsyst
 | 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
 | 1 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `None observed in Build 26340 binary control flow (direct scalar/pointer return)`
+- **Returns:** Character count, status code, pointer, or `errno_t`.
+- **Possible Error / Status Codes:** `EINVAL`, `ERANGE`
 ```cpp
 const auto res = CbNt::Native::Invoke_setjmpex({}, 0ULL);
 if (res.has_value()) { /* consume *res */ }
@@ -32937,7 +32937,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2380` | **RVA:** `0x132F40`
 
-Internal/undocumented `ntdll.dll` routine implementing `snwscanf s` (NtCrt subsystem); delegates to `ntdll!_invalid_parameter`, `ntdll!_swinput_s`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `bcd!SiGetBiosSystemDisk`, `bcd!SiGetBootDeviceName`.
+Performs UCRT buffered I/O, formatting, scanning, or runtime support operations in `ucrtbase.dll`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!_invalid_parameter`, `ntdll!_swinput_s`
@@ -32952,8 +32952,8 @@ Internal/undocumented `ntdll.dll` routine implementing `snwscanf s` (NtCrt subsy
 | 2 | `WcharTconst2` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wchar tconst2. |
 | 3 | `UnusedArg4` | `VOID` | `in` | `4/4B` | Value parameter (`VOID`) specifying unused arg4. |
 
-- **Returns:** Returns `LONG`.
-- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Character count, status code, pointer, or `errno_t`.
+- **Possible Error / Status Codes:** `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`
 ```cpp
 wchar_t WcharTconstBuf[64]{};
 wchar_t WcharTconst2Buf[64]{};
@@ -33029,7 +33029,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2383` | **RVA:** `0x1285B0`
 
-Compares or transforms strings for ordering/collation.
+Compares or transforms strings for ordering/collation. In `ntdll.dll`, it accepts 2 parameter(s) (`_String1`, `_String2`); delegates to `ntdll!__ascii_stricmp`; returns `int`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!__ascii_stricmp`
@@ -33052,7 +33052,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2384` | **RVA:** `0x1285B0`
 
-Compares or transforms strings for ordering/collation.
+Compares or transforms strings for ordering/collation. In `ntdll.dll`, it accepts 2 parameter(s) (`_String1`, `_String2`); delegates to `ntdll!__ascii_stricmp`; returns `int`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!__ascii_stricmp`
@@ -33075,7 +33075,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2385` | **RVA:** `0x1285C0`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 1 parameter(s) (`String`); returns `PSTR`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~18 decompiled lines.
 - **Callers (3 across corpus):** `dssenh!GetHashOfContainer`, `kernelbase!FindDll`, `rsaenh!GetHashOfContainer`
@@ -33120,7 +33120,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2387` | **RVA:** `0x1286C0`
 
-Compares or transforms strings for ordering/collation.
+Compares or transforms strings for ordering/collation. In `ntdll.dll`, it accepts 3 parameter(s) (`_String1`, `_String2`, `_MaxCount`); delegates to `ntdll!__ascii_strnicmp`; returns `int`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!__ascii_strnicmp`
@@ -33195,7 +33195,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2390` | **RVA:** `0x1286D0`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 1 parameter(s) (`String`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`; returns `PSTR`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!_invalid_parameter`
@@ -33656,7 +33656,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2408` | **RVA:** `0x128C70`
 
-Compares or transforms strings for ordering/collation.
+Compares or transforms strings for ordering/collation. In `ntdll.dll`, it accepts 2 parameter(s) (`_String1`, `_String2`); returns `int`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 1 loop(s) across ~23 decompiled lines.
 - **Callers (315 across corpus):** `apphelp!PiiFilterpAddProfiles`, `apphelp!AhpBuildFixInfoPca`, `apphelp!AhpBuildLayerInfo`, `apphelp!AslHashAddString`, `apphelp!AslpFileGetVersionBlock`, `apphelp!AslpFileMakeStringVersionAttributes`
@@ -33678,7 +33678,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2409` | **RVA:** `0x128CD0`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 1 parameter(s) (`String`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`; returns `PWSTR`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!_invalid_parameter`
@@ -33726,7 +33726,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2411` | **RVA:** `0x128DB0`
 
-Compares or transforms strings for ordering/collation.
+Compares or transforms strings for ordering/collation. In `ntdll.dll`, it accepts 3 parameter(s) (`_String1`, `_String2`, `_MaxCount`); returns `int`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (150 across corpus):** `apphelp!PiiFilterpAddEnvironment`, `apphelp!AhpIsSdbFixEventBlackListed`, `apphelp!AslDoesDirectoryExistNtPath`, `apphelp!AslDoesFileExistNtPath`, `apphelp!AslEnvVarQuery`, `apphelp!AslFileMappingCreate`
@@ -33850,7 +33850,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2416` | **RVA:** `0x1291E0`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 1 parameter(s) (`String`); returns `PWSTR`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 1 loop(s) across ~18 decompiled lines.
 - **Callers (3 across corpus):** `bcd!BiGetObjectReferenceFromEfiEntry`, `bcd!BiUpdateObjectReferenceInEfiEntry`, `setupcl!OSBESetOsLoadOptions`
@@ -34766,7 +34766,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2457` | **RVA:** `0x12AE60`
 
-Internal/undocumented `ntdll.dll` routine implementing `longjmp` (NtCrt subsystem); delegates to `ntdll!__except_validate_jump_buffer`, `ntdll!__longjmp_internal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`; invoked by `wow64!whNtCallbackReturn`.
+Executes NtCrt `longjmp` operation in `ntdll.dll`; delegates to `ntdll!__except_validate_jump_buffer`, `ntdll!__longjmp_internal`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtContinue`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!__except_validate_jump_buffer`, `ntdll!__longjmp_internal`
@@ -34931,7 +34931,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2464` | **RVA:** `0x133800`
 
-Internal/undocumented `ntdll.dll` routine implementing `memmove s` (NtCrt subsystem); delegates to `ntdll!memmove`, `ntdll!_invalid_parameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `authui!wil::details_abi::RawUsageIndex::RecordUsageInternal`, `cfgbkend!sub_180006920`, `crypt32!wil::details_abi::RawUsageIndex::RecordUsageInternal`.
+Executes NtCrt `memmove s` operation in `ntdll.dll`; delegates to `ntdll!memmove`, `ntdll!_invalid_parameter`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!_invalid_parameter`
@@ -35209,7 +35209,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2475` | **RVA:** `0x16C230`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 2 parameter(s) (`InputBuffer`, `InputBufferLength`); returns `ULONG_PTR`.
 
 - **Internal Behavior / Modes:** Executes 10 conditional branch(es) and 3 loop(s) across ~63 decompiled lines.
 - **Signature:** `ULONG_PTR strcat(const ULONG64* InputBuffer, ULONG_PTR InputBufferLength)`
@@ -35300,7 +35300,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2479` | **RVA:** `0x16C2F0`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 2 parameter(s) (`strcpyContext`, `String2`); returns `VOID`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Signature:** `VOID strcpy(ULONG_PTR strcpyContext, PCSTR String2)`
@@ -35390,7 +35390,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2483` | **RVA:** `0x16C570`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 3 parameter(s) (`InputBuffer`, `InputBuffer2`, `InputBuffer2Length`); returns `ULONG_PTR`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `kernelbase!FindDll`
@@ -35440,7 +35440,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2485` | **RVA:** `0x16C730`
 
-Compares up to `count` characters of two narrow strings.
+Compares up to `count` characters of two narrow strings. In `ntdll.dll`, it accepts 3 parameter(s) (`_Str1`, `_Str2`, `_MaxCount`); returns `int`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (29 across corpus):** `apphelp!AslpFileHasSecuromWrapper`, `apphelp!AslpFileIsArm64XBinary`, `apphelp!AslpHasStarForceWrapper`, `apphelp!NS_AdminProtectionGeneral::GetExeNameFromCommandLine`, `bcd!BiGetObjectReferenceFromEfiEntry`, `crypt32!SizeBase64Header`
@@ -35463,7 +35463,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2486` | **RVA:** `0x16C810`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 3 parameter(s) (`strncpyContext`, `OutputPointer`, `Mode`); returns `ULONG_PTR`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (1 across corpus):** `rasapi32!ReadDeviceListSubMethod`
@@ -35707,22 +35707,19 @@ Formats and outputs text to a stream, console, or memory buffer via the UCRT for
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!_woutput_l`, `ntdll!_flsbuf`, `ntdll!_invalid_parameter`
 - **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtAllocateVirtualMemory`, `ntdll!NtContinue`
-- **Signature:** `LONG swprintf(wchar_t* WcharTconst, ULONG64 Unsignedlonglong, wchar_t* WcharTconst2, VOID UnusedArg4)`
+- **Signature:** `INT swprintf(PWSTR Buffer, PCWSTR Format, PVOID OptionalArg)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `WcharTconst` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wchar tconst. |
-| 1 | `Unsignedlonglong` | `ULONG64` | `in` | `8/8B` | Value parameter (`ULONG64`) specifying unsignedlonglong. |
-| 2 | `WcharTconst2` | `wchar_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for wchar tconst2. |
-| 3 | `UnusedArg4` | `VOID` | `in` | `4/4B` | Value parameter (`VOID`) specifying unused arg4. |
+| 0 | `Buffer` | `PWSTR` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
+| 1 | `Format` | `PCWSTR` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying format. |
+| 2 | `OptionalArg` | `PVOID` | `in, opt` | `4/4B` | Value parameter (`PVOID`) specifying optional arg. |
 
 - **Returns:** Number of characters written (or required for count queries), or a negative value on error.
 - **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_INVALID_CRUNTIME_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`, `EINVAL`, `ERANGE`, `EILSEQ`
 ```cpp
-wchar_t WcharTconstBuf[64]{};
-wchar_t WcharTconst2Buf[64]{};
-const auto res = CbNt::Native::Invokeswprintf(WcharTconstBuf, 0ULL, WcharTconst2Buf, {});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto res = CbNt::Native::Invokeswprintf(nullptr, nullptr, {});
+if (res.has_value()) { /* consume *res */ }
 ```
 
 ### `ntdll!swprintf_s`
@@ -35806,7 +35803,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2500` | **RVA:** `0x12D530`
 
-Converts a character or code unit's case or representation.
+Converts a character or code unit's case or representation. In `ntdll.dll`, it accepts 1 parameter(s) (`_C`); delegates to `ntdll!__pctype_func`; returns `int`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
 - **Direct Callees:** `ntdll!__pctype_func`
@@ -35828,7 +35825,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2501` | **RVA:** `0x12D570`
 
-Converts a character or code unit's case or representation.
+Converts a character or code unit's case or representation. In `ntdll.dll`, it accepts 1 parameter(s) (`_C`); transitions via `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`; returns `int`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
 - **Direct Callees:** `ntdll!RtlAnsiCharToUnicodeChar`, `ntdll!RtlUpcaseUnicodeToMultiByteN`
@@ -35851,7 +35848,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2502` | **RVA:** `0x12D5E0`
 
-Converts a character or code unit's case or representation.
+Converts a character or code unit's case or representation. In `ntdll.dll`, it accepts 1 parameter(s) (`_C`); delegates to `ntdll!iswctype`; returns `wint_t`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Direct Callees:** `ntdll!iswctype`
@@ -35873,7 +35870,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2503` | **RVA:** `0x12D610`
 
-Converts a character or code unit's case or representation.
+Converts a character or code unit's case or representation. In `ntdll.dll`, it accepts 1 parameter(s) (`_C`); delegates to `ntdll!RtlUpcaseUnicodeChar`; returns `wint_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `ntdll!RtlUpcaseUnicodeChar`
@@ -36029,7 +36026,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2509` | **RVA:** `0x12D620`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 2 parameter(s) (`String`, `String2`); delegates to `ntdll!wcslen`, `ntdll!wcscpy`; returns `PWSTR`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!wcscpy`
@@ -36122,7 +36119,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2513` | **RVA:** `0x12D660`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 2 parameter(s) (`String`, `String2`); delegates to `ntdll!wcslen`, `ntdll!memmove`; returns `PWSTR`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!memmove`
@@ -36216,7 +36213,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2517` | **RVA:** `0x12D8F0`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 3 parameter(s) (`String`, `String2`, `MaxCount`); delegates to `ntdll!wcslen`, `ntdll!wcsnlen`; returns `PWSTR`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!wcsnlen`, `ntdll!memmove`
@@ -36266,7 +36263,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2519` | **RVA:** `0x12D960`
 
-Compares up to `count` wide characters of two wide strings.
+Compares up to `count` wide characters of two wide strings. In `ntdll.dll`, it accepts 3 parameter(s) (`_String1`, `_String2`, `_MaxCount`); returns `int`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (85 across corpus):** `apphelp!AslPathClean`, `apphelp!AslPathCleanUstr`, `apphelp!AslPathWildcardFindFirst`, `apphelp!AslpPathWildcardMakeLeaves`, `apphelp!Insp_SendNewFileEvent`, `bcrypt!findEntryInCache`
@@ -36289,7 +36286,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `2520` | **RVA:** `0x12D9A0`
 
-Transforms, copies, duplicates, or appends string/buffer contents.
+Transforms, copies, duplicates, or appends string/buffer contents. In `ntdll.dll`, it accepts 3 parameter(s) (`String`, `String2`, `MaxCount`); delegates to `ntdll!wcsnlen`, `ntdll!memmove`; returns `PWSTR`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `ntdll!wcsnlen`, `ntdll!memmove`, `ntdll!memset`

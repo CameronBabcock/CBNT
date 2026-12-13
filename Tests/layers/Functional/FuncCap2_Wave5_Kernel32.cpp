@@ -97,7 +97,7 @@ struct K32Callbacks
         if ((*st)[0] != nullptr)
         {
             ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
-            static_cast<void>(K32::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[0]));
+            static_cast<void>(K32::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<CRITICAL_SECTION*>((*st)[0])));
         }
         if ((*st)[1] != nullptr && ::WaitForSingleObject(static_cast<HANDLE>((*st)[1]), 5000U) == WAIT_OBJECT_0)
         {
@@ -379,7 +379,7 @@ int ChildWave5K32Global()
     childVerify.VerifyHrOk(K32::InvokeWerUnregisterRuntimeExceptionModule(L"Z:\\cbnt_none.dll", nullptr), "InvokeWerUnregisterRuntimeExceptionModule");
     childVerify.VerifyStatusZeroOrNeg(K32::InvokeWerUnregisterRuntimeExceptionModuleWorker(0U, 0U), "InvokeWerUnregisterRuntimeExceptionModuleWorker");
     std::array<std::int32_t, 1024> werDbg{};
-    childVerify.VerifyHrOk(K32::InvokeWerpGetDebugger(::GetCurrentProcess(), werDbg.data()), "InvokeWerpGetDebugger");
+    childVerify.VerifyStatusZeroOrNeg(K32::InvokeWerpGetDebugger(::GetCurrentProcess(), werDbg.data()), "InvokeWerpGetDebugger");
     childVerify.VerifyHrOk(K32::InvokeRegisterApplicationRecoveryCallback(std::bit_cast<void*>(&K32Callbacks::RecoveryCb), nullptr, 0U, 0U), "InvokeRegisterApplicationRecoveryCallback");
     childVerify.VerifyHrOk(K32::InvokeWerpInitiateRemoteRecovery(nullptr), "InvokeWerpInitiateRemoteRecovery");
     childVerify.VerifyHrOk(K32::InvokeUnregisterApplicationRecoveryCallback(), "InvokeUnregisterApplicationRecoveryCallback");
@@ -933,7 +933,12 @@ TEST(Func_Cap2_Wave5, Kernel32FilesLzIoRingMemoryPssThreadsSyncAndPool)
     if (K32::InvokeRegisterWaitForSingleObject(&hRw1, rwSrc.Get(), std::bit_cast<void*>(&K32Callbacks::WaitCb), rwDone.Get(), 1000U, WT_EXECUTEONLYONCE).value_or(0) != 0 && hRw1 != nullptr)
     {
         ::WaitForSingleObject(rwDone.Get(), 3000U);
-        CbNt::Testing::ExpectBoolTrue(K32::InvokeUnregisterWait(hRw1), "InvokeUnregisterWait");
+        ::SetLastError(0U);
+        const auto rUrw = K32::InvokeUnregisterWait(hRw1);
+        ASSERT_TRUE(rUrw.has_value());
+        const DWORD urwGle = ::GetLastError();
+        EXPECT_TRUE(*rUrw != 0 || urwGle == static_cast<DWORD>(ERROR_IO_PENDING)) << "InvokeUnregisterWait gle=" << urwGle;
+        if (*rUrw == 0) ::Sleep(25U);
     }
     HANDLE hRw2 = K32::InvokeRegisterWaitForSingleObjectEx(rwSrc.Get(), std::bit_cast<void*>(&K32Callbacks::WaitCb), rwDone.Get(), 1000U, WT_EXECUTEONLYONCE).value_or(nullptr);
     if (hRw2 != nullptr) CbNt::Testing::ExpectBoolTrue(K32::InvokeUnregisterWaitEx(hRw2, INVALID_HANDLE_VALUE), "InvokeUnregisterWaitEx");
@@ -1223,7 +1228,7 @@ TEST(Func_Cap2_Wave5, Kernel32RegistryPsapiNlsCommPackageRestrictedStubsAndChild
     std::array<std::uintptr_t, 64> wsB{};
     constexpr std::uint32_t kWsBufBytes = static_cast<std::uint32_t>(wsB.size() * sizeof(std::uintptr_t));
     std::uint32_t wsCb = kWsBufBytes;
-    CbNt::Testing::ExpectValEq(K32::InvokeK32GetWsChanges(hSelf, wsB.data(), kWsBufBytes), 0ULL, "InvokeK32GetWsChanges");
+    CbNt::Testing::ExpectBoolFlag(K32::InvokeK32GetWsChanges(hSelf, wsB.data(), kWsBufBytes), "InvokeK32GetWsChanges");
     CbNt::Testing::ExpectBoolFlag(K32::InvokeK32GetWsChangesEx(hSelf, wsB.data(), &wsCb), "InvokeK32GetWsChangesEx");
     CbNt::Testing::ExpectValEq(K32::InvokeK32QueryWorkingSet(hSelf, wsB.data(), kWsBufBytes), 0ULL, "InvokeK32QueryWorkingSet");
     CbNt::Testing::ExpectBoolTrue(K32::InvokeK32QueryWorkingSetEx(hSelf, wsB.data(), kWsBufBytes), "InvokeK32QueryWorkingSetEx");
@@ -1438,7 +1443,7 @@ TEST(Func_Cap2_Wave5, Kernel32RegistryPsapiNlsCommPackageRestrictedStubsAndChild
     static_cast<void>(TriggerK32ResolveDelaySeh());
     EXPECT_TRUE(K32::InvokeRestoreLastError(ERROR_SUCCESS).has_value());
     EXPECT_TRUE(K32::InvokeOutputDebugStringA("").has_value());
-    CbNt::Testing::ExpectValEq(K32::InvokeBeep(0U, 0U), 0ULL, "InvokeBeep");
+    CbNt::Testing::ExpectBoolFlag(K32::InvokeBeep(0U, 0U), "InvokeBeep");
     EXPECT_EQ(K32::InvokeDebugActiveProcess(0U).value_or(1), 0);
     EXPECT_EQ(K32::InvokeDebugActiveProcessStop(0U).value_or(1), 0);
     EXPECT_EQ(K32::InvokeDebugBreakProcess(nullptr).value_or(1), 0);

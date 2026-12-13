@@ -1006,6 +1006,13 @@ ChildProbeResult RunSelfChildProbe(const std::string_view spec, const std::uint3
         si.hStdError = pipeWrite.Get();
         si.hStdInput = nullptr;
     }
+    ScopedWinHandle hJob{ ::CreateJobObjectW(nullptr, nullptr) };
+    if (hJob.Valid())
+    {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli{};
+        jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        static_cast<void>(::SetInformationJobObject(hJob.Get(), JobObjectExtendedLimitInformation, &jeli, sizeof(jeli)));
+    }
     PROCESS_INFORMATION pi{};
     const DWORD prevMode = ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
     const BOOL ok = ::CreateProcessW(
@@ -1014,7 +1021,7 @@ ChildProbeResult RunSelfChildProbe(const std::string_view spec, const std::uint3
         nullptr,
         nullptr,
         hasPipe ? TRUE : FALSE,
-        CREATE_NO_WINDOW,
+        CREATE_NO_WINDOW | CREATE_SUSPENDED,
         nullptr,
         nullptr,
         &si,
@@ -1029,6 +1036,11 @@ ChildProbeResult RunSelfChildProbe(const std::string_view spec, const std::uint3
     res.launched = true;
     const ScopedWinHandle hProc{ pi.hProcess };
     const ScopedWinHandle hThread{ pi.hThread };
+    if (hJob.Valid())
+    {
+        static_cast<void>(::AssignProcessToJobObject(hJob.Get(), hProc.Get()));
+    }
+    static_cast<void>(::ResumeThread(hThread.Get()));
     const DWORD wr = ::WaitForSingleObject(hProc.Get(), timeoutMs);
     if (wr == WAIT_TIMEOUT)
     {

@@ -36,20 +36,20 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2` | **RVA:** `0x138F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Adds context function provider; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Adds context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptAddContextFunctionProvider(std::int32_t arg1, const std::uint16_t* arg2, std::int32_t arg3, std::uint16_t* arg4, std::uint16_t* arg5, std::uint32_t arg6)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptAddContextFunctionProvider(std::int32_t value, const std::uint16_t* inputWords, std::int32_t value2, std::uint16_t* outputWords, std::uint16_t* outputWords2, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg4. |
-| 4 | `arg5` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg5. |
-| 5 | `arg6` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg6. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
+| 5 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -247,7 +247,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `10` | **RVA:** `0xF570` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdecrypt)
 
-The BCryptDecrypt function decrypts a block of data.
+The BCryptDecrypt function decrypts a block of data. In `bcrypt.dll`, it accepts 10 parameter(s) (`hKey`, `pbInput`, `cbInput`, `pPaddingInfo` (+6 more)); delegates to `bcrypt!DebugTraceError`, `bcrypt!WPP_SF_sDsd`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Emits ETW / TraceLogging telemetry event(s); Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!DebugTraceError`, `bcrypt!WPP_SF_sDsd`, `bcrypt!SymCryptWipeAsm`, `bcrypt!WPP_SF_qqqdqdqD`, `bcrypt!ShouldRouterPadEncryption`, `bcrypt!SymCryptRoundUpPow2Sizet`, `bcrypt!VerifyStackAvailable`, `bcrypt!CheckEncryptionPadding`, `bcrypt!_tlgCreate1Sz_wchar_t`, `bcrypt!_tlgWriteTransfer_EtwEventWriteTransfer`
@@ -411,7 +411,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `16` | **RVA:** `0xC450` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptdestroykey)
 
-The BCryptDestroyKey function destroys a key.
+The BCryptDestroyKey function destroys a key. In `bcrypt.dll`, it accepts 1 parameter(s) (`hKey`); delegates to `bcrypt!DebugTraceError`, `bcrypt!BCryptFree`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!DebugTraceError`, `bcrypt!BCryptFree`, `bcrypt!MSCryptFree`, `bcrypt!DecrementReferenceCount`, `bcrypt!WPP_SF_sDsd`, `bcrypt!WPP_SF_q`
@@ -541,7 +541,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `21` | **RVA:** `0x4A60` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptencrypt)
 
-The BCryptEncrypt function encrypts a block of data.
+The BCryptEncrypt function encrypts a block of data. In `bcrypt.dll`, it accepts 10 parameter(s) (`hKey`, `pbInput`, `cbInput`, `pPaddingInfo` (+6 more)); delegates to `bcrypt!DebugTraceError`, `bcrypt!WPP_SF_sDsd`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!DebugTraceError`, `bcrypt!WPP_SF_sDsd`, `bcrypt!WPP_SF_qqqdqdqD`, `bcrypt!BCryptGetProperty`, `bcrypt!VerifyStackAvailable`, `bcrypt!ApplyEncryptionPadding`
@@ -829,7 +829,7 @@ if (auto res = CbNt::Layers::BCrypt::InvokeBCryptFreeBuffer(nullptr); !res.has_v
 
 **Kind:** `Function` | **Ordinal:** `32` | **RVA:** `0x6F60` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgenrandom)
 
-The BCryptGenRandom function generates a random number.
+The BCryptGenRandom function generates a random number. In `bcrypt.dll`, it accepts 4 parameter(s) (`hAlgorithm`, `pbBuffer`, `cbBuffer`, `dwFlags`); transitions via `NtReleaseSemaphore`, `NtRaiseException`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!ValidateBaseAlgHandle`, `bcrypt!WPP_SF_sDsd`, `bcrypt!BCryptGenRandom`, `ntdll!RtlReleaseResource`, `bcrypt!GetSystemPreferredRngHandle`, `bcrypt!WPP_SF_qqdD`, `bcrypt!GetTrustedEnvironment`, `bcrypt!DebugTraceError`
@@ -1288,18 +1288,18 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `49` | **RVA:** `0x12BF0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Registers provider; delegates to `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Registers provider within the CNG cryptographic; delegates to `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!BcpIsValidString`, `bcrypt!BcpIsValidProviderReg`, `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`
 - **Callers (2 across corpus):** `pcpksp!RegisterProvider`, `plutonksp!DllRegisterServer`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptRegisterProvider(const std::uint16_t* arg1, std::int32_t arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptRegisterProvider(const std::uint16_t* inputWords, std::int32_t value, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
-| 1 | `arg2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 1 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
 - **Possible Error / Status Codes:** `STATUS_REPARSE_GLOBAL`, `STATUS_ABANDONED`
@@ -1337,19 +1337,19 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `51` | **RVA:** `0x19F10` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Removes context function provider; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
+Removes context function provider within the CNG cryptographic; delegates to `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!ValidateTableId`, `bcrypt!ValidateInterfaceId`, `bcrypt!IoPack_Configuration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptRemoveContextFunctionProvider(std::int32_t arg1, const std::uint16_t* arg2, std::int32_t arg3, std::uint16_t* arg4, std::uint16_t* arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptRemoveContextFunctionProvider(std::int32_t value, const std::uint16_t* inputWords, std::int32_t value2, std::uint16_t* outputWords, std::uint16_t* outputWords2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg1. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying arg3. |
-| 3 | `arg4` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg4. |
-| 4 | `arg5` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg5. |
+| 0 | `value` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `value2` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying value2. |
+| 3 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
+| 4 | `outputWords2` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words2. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -1421,7 +1421,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `54` | **RVA:** `0x14F00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Updates or configures auditing interface; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `kernelbase!PrivilegeCheck`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`.
+Updates or configures auditing interface within the CNG cryptographic; delegates to `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `kernelbase!PrivilegeCheck`; reaches syscall(s) `NtOpenProcessToken`, `NtPrivilegeCheck`, `NtAllocateVirtualMemory`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernel32!GetCurrentProcess`, `kernelbase!OpenProcessToken`, `kernelbase!GetLastError`, `bcrypt!WPP_SF_sDsd`, `kernelbase!PrivilegeCheck`, `bcrypt!DebugTraceError`, `kernelbase!CloseHandle`
@@ -1549,16 +1549,16 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `59` | **RVA:** `0x1A1B0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Unregisters provider; delegates to `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`.
+Unregisters provider within the CNG cryptographic; delegates to `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `bcrypt!IoPack_Registration_ParamBlock`, `bcrypt!SafeAllocaAllocateFromHeap`, `bcrypt!IoCallKernelDriver`, `bcrypt!WinErrorToNtStatus`, `bcrypt!BCryptFree`
 - **Callers (2 across corpus):** `pcpksp!DllUnregisterServer`, `plutonksp!DllUnregisterServer`
-- **Signature:** `std::int32_t CBNT_WINAPI BCryptUnregisterProvider(const std::uint16_t* arg1)`
+- **Signature:** `std::int32_t CBNT_WINAPI BCryptUnregisterProvider(const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `NTSTATUS` (check `>= 0` for success; negative `0xC000xxxx` values indicate failure).
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`

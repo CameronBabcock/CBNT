@@ -119,7 +119,9 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
 
     EXPECT_EQ(GDI::InvokeGdiGetBitmapBitsSize(std::bit_cast<std::uintptr_t>(&dib.hdr)).value_or(0U), 64U);
 
-    HBITMAP hDibBmp = GDI::InvokeCreateDIBitmap(memDc.Dc(), &dib.hdr, CBM_INIT, dib.px.data(), &dib.hdr, DIB_RGB_COLORS).value_or(nullptr);
+    BITMAPINFO dibInfo{};
+    dibInfo.bmiHeader = dib.hdr;
+    HBITMAP hDibBmp = GDI::InvokeCreateDIBitmap(memDc.Dc(), &dib.hdr, CBM_INIT, dib.px.data(), &dibInfo, DIB_RGB_COLORS).value_or(nullptr);
     ASSERT_NE(hDibBmp, nullptr);
     CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeSetBitmapAttributes(std::bit_cast<std::uintptr_t>(hDibBmp), 0), "InvokeSetBitmapAttributes");
     CbNt::Testing::ExpectVoidAbiCall(GDI::InvokeClearBitmapAttributes(std::bit_cast<std::uintptr_t>(hDibBmp), 0), "InvokeClearBitmapAttributes");
@@ -145,7 +147,7 @@ TEST(Func_Cap2_Wave4, Gdi32FullDcBitmapFontMetafileEngLpkUspAndPrint)
     std::uint64_t* hScaled = GDI::InvokeCreateScaledCompatibleBitmap(memDc.Dc(), 8, 8, 1).value_or(nullptr);
     if (hScaled != nullptr) ::DeleteObject(std::bit_cast<HGDIOBJ>(hScaled));
 
-    EXPECT_GT(GDI::InvokeStretchDIBits(memDc.Dc(), 0, 0, 4, 4, 0, 0, 4, 4, dib.px.data(), &dib.hdr, DIB_RGB_COLORS, SRCCOPY).value_or(0), 0);
+    EXPECT_GT(GDI::InvokeStretchDIBits(memDc.Dc(), 0, 0, 4, 4, 0, 0, 4, 4, dib.px.data(), &dibInfo, DIB_RGB_COLORS, SRCCOPY).value_or(0), 0);
     EXPECT_GT(GDI::InvokeStretchDIBitsImpl(memDc.Dc(), 0U, 0U, 4U, 4, 0, 0, 4U, 4U, dib.px.data(), &dib.hdr, DIB_RGB_COLORS, SRCCOPY).value_or(0), 0);
 
     LOGCOLORSPACEA lcsA{};

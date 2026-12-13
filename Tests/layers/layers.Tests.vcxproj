@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
@@ -110,6 +110,47 @@
     <ClCompile Include="Functional\FuncCap2_Wave4_Gdi32Full.cpp" />
     <ClCompile Include="Functional\FuncCap2_Wave3_Shell32.cpp" />
     <ClCompile Include="Functional\FuncCap2_Wave1_CryptoNetCfg.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave4_KernelBase_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave4_KernelBase_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave4_Kernel32_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave4_Kernel32_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_CrossHost_PortableRaii.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_StdioString.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_OneCoreAndChild.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave4_UcrtBase_MathComplex.cpp" />
+    <ClCompile Include="Functional\FuncMulti_UcrtBase_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_UcrtBase_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_KernelBase_Part3.cpp" />
+    <ClCompile Include="Functional\FuncMulti_KernelBase_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_KernelBase_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Kernel32_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Kernel32_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave3_User32_Raii.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave3_Gdi32Full_Raii.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave3_AdvApi32_Raii.cpp" />
+    <ClCompile Include="Functional\FuncMulti_User32_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_User32_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Gdi32Full_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Gdi32Full_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_AdvApi32_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_AdvApi32_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_ShlwApi_Part2.cpp" />
+    <ClCompile Include="Functional\FuncMulti_ShlwApi_Part1.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Shell32.cpp" />
+    <ClCompile Include="Functional\FuncMulti_ComBase.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Ole32.cpp" />
+    <ClCompile Include="Functional\FuncMulti_RpcRt4.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave1_Raii.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Wave2_Raii.cpp" />
+    <ClCompile Include="Functional\FuncMulti_CfgMgr32.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Crypt32.cpp" />
+    <ClCompile Include="Functional\FuncMulti_DbgHelp.cpp" />
+    <ClCompile Include="Functional\FuncMulti_SecHost.cpp" />
+    <ClCompile Include="Functional\FuncMulti_DnsApi.cpp" />
+    <ClCompile Include="Functional\FuncMulti_Ws2_32.cpp" />
+    <ClCompile Include="Functional\FuncMulti_NCrypt.cpp" />
+    <ClCompile Include="Functional\FuncMulti_WinHttp.cpp" />
+    <ClCompile Include="Functional\FuncMulti_BCrypt.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ThirdParty\googletest\GoogleTest.vcxproj">

@@ -781,13 +781,13 @@ using TFnCM_Create_Range_List = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* prlh
     return (*fn)(prlh, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Delete_Class_Key` (ord=30 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCM_Delete_Class_Key = std::uint32_t(CBNT_WINAPI*)(void* classGuid, std::uint32_t ulFlags);
+using TFnCM_Delete_Class_Key = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Delete_Class_Key, LoadError> ResolveCM_Delete_Class_Key() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Delete_Class_Key>(s_cache, ModuleName, "CM_Delete_Class_Key");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Delete_Class_Key(void* classGuid, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Delete_Class_Key(GUID* classGuid, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Delete_Class_Key();
     if (!fn)
@@ -797,13 +797,13 @@ using TFnCM_Delete_Class_Key = std::uint32_t(CBNT_WINAPI*)(void* classGuid, std:
     return (*fn)(classGuid, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Delete_Class_Key_Ex` (ord=31 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCM_Delete_Class_Key_Ex = std::uint32_t(CBNT_WINAPI*)(void* classGuid, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Delete_Class_Key_Ex = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Delete_Class_Key_Ex, LoadError> ResolveCM_Delete_Class_Key_Ex() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Delete_Class_Key_Ex>(s_cache, ModuleName, "CM_Delete_Class_Key_Ex");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Delete_Class_Key_Ex(void* classGuid, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Delete_Class_Key_Ex(GUID* classGuid, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Delete_Class_Key_Ex();
     if (!fn)
@@ -1117,13 +1117,13 @@ using TFnCM_Enable_DevNode_Ex = std::uint32_t(CBNT_WINAPI*)(std::uint32_t dnDevI
     return (*fn)(dnDevInst, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Enumerate_Classes` (ord=51 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCM_Enumerate_Classes = std::uint32_t(CBNT_WINAPI*)(std::uint32_t ulClassIndex, void* classGuid, std::uint32_t ulFlags);
+using TFnCM_Enumerate_Classes = std::uint32_t(CBNT_WINAPI*)(std::uint32_t ulClassIndex, GUID* classGuid, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Enumerate_Classes, LoadError> ResolveCM_Enumerate_Classes() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Enumerate_Classes>(s_cache, ModuleName, "CM_Enumerate_Classes");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Enumerate_Classes(std::uint32_t ulClassIndex, void* classGuid, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Enumerate_Classes(std::uint32_t ulClassIndex, GUID* classGuid, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Enumerate_Classes();
     if (!fn)
@@ -1133,13 +1133,13 @@ using TFnCM_Enumerate_Classes = std::uint32_t(CBNT_WINAPI*)(std::uint32_t ulClas
     return (*fn)(ulClassIndex, classGuid, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Enumerate_Classes_Ex` (ord=52 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCM_Enumerate_Classes_Ex = std::uint32_t(CBNT_WINAPI*)(std::uint32_t ulClassIndex, void* classGuid, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Enumerate_Classes_Ex = std::uint32_t(CBNT_WINAPI*)(std::uint32_t ulClassIndex, GUID* classGuid, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Enumerate_Classes_Ex, LoadError> ResolveCM_Enumerate_Classes_Ex() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Enumerate_Classes_Ex>(s_cache, ModuleName, "CM_Enumerate_Classes_Ex");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Enumerate_Classes_Ex(std::uint32_t ulClassIndex, void* classGuid, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Enumerate_Classes_Ex(std::uint32_t ulClassIndex, GUID* classGuid, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Enumerate_Classes_Ex();
     if (!fn)
@@ -2189,13 +2189,13 @@ using TFnCM_Get_Device_Interface_Alias_ExW = std::uint32_t(CBNT_WINAPI*)(const w
     return (*fn)(pszDeviceInterface, aliasInterfaceGuid, pszAliasDeviceInterface, pulLength, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_ListA` (ord=118 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCM_Get_Device_Interface_ListA = std::uint32_t(CBNT_WINAPI*)(void* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags);
+using TFnCM_Get_Device_Interface_ListA = std::uint32_t(CBNT_WINAPI*)(GUID* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_ListA, LoadError> ResolveCM_Get_Device_Interface_ListA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_ListA>(s_cache, ModuleName, "CM_Get_Device_Interface_ListA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_ListA(void* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_ListA(GUID* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_ListA();
     if (!fn)
@@ -2205,13 +2205,13 @@ using TFnCM_Get_Device_Interface_ListA = std::uint32_t(CBNT_WINAPI*)(void* inter
     return (*fn)(interfaceClassGuid, pDeviceID, buffer, bufferLen, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_ListW` (ord=119 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCM_Get_Device_Interface_ListW = std::uint32_t(CBNT_WINAPI*)(void* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags);
+using TFnCM_Get_Device_Interface_ListW = std::uint32_t(CBNT_WINAPI*)(GUID* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_ListW, LoadError> ResolveCM_Get_Device_Interface_ListW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_ListW>(s_cache, ModuleName, "CM_Get_Device_Interface_ListW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_ListW(void* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_ListW(GUID* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_ListW();
     if (!fn)
@@ -2221,13 +2221,13 @@ using TFnCM_Get_Device_Interface_ListW = std::uint32_t(CBNT_WINAPI*)(void* inter
     return (*fn)(interfaceClassGuid, pDeviceID, buffer, bufferLen, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_List_ExA` (ord=120 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCM_Get_Device_Interface_List_ExA = std::uint32_t(CBNT_WINAPI*)(void* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Get_Device_Interface_List_ExA = std::uint32_t(CBNT_WINAPI*)(GUID* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_List_ExA, LoadError> ResolveCM_Get_Device_Interface_List_ExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_List_ExA>(s_cache, ModuleName, "CM_Get_Device_Interface_List_ExA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_ExA(void* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_ExA(GUID* interfaceClassGuid, char* pDeviceID, char* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_List_ExA();
     if (!fn)
@@ -2237,13 +2237,13 @@ using TFnCM_Get_Device_Interface_List_ExA = std::uint32_t(CBNT_WINAPI*)(void* in
     return (*fn)(interfaceClassGuid, pDeviceID, buffer, bufferLen, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_List_ExW` (ord=121 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCM_Get_Device_Interface_List_ExW = std::uint32_t(CBNT_WINAPI*)(void* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Get_Device_Interface_List_ExW = std::uint32_t(CBNT_WINAPI*)(GUID* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_List_ExW, LoadError> ResolveCM_Get_Device_Interface_List_ExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_List_ExW>(s_cache, ModuleName, "CM_Get_Device_Interface_List_ExW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_ExW(void* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_ExW(GUID* interfaceClassGuid, wchar_t* pDeviceID, wchar_t* buffer, std::uint32_t bufferLen, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_List_ExW();
     if (!fn)
@@ -2253,13 +2253,13 @@ using TFnCM_Get_Device_Interface_List_ExW = std::uint32_t(CBNT_WINAPI*)(void* in
     return (*fn)(interfaceClassGuid, pDeviceID, buffer, bufferLen, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_List_SizeA` (ord=122 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCM_Get_Device_Interface_List_SizeA = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, void* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags);
+using TFnCM_Get_Device_Interface_List_SizeA = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, GUID* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_List_SizeA, LoadError> ResolveCM_Get_Device_Interface_List_SizeA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_List_SizeA>(s_cache, ModuleName, "CM_Get_Device_Interface_List_SizeA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_SizeA(std::uint32_t* pulLen, void* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_SizeA(std::uint32_t* pulLen, GUID* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_List_SizeA();
     if (!fn)
@@ -2269,13 +2269,13 @@ using TFnCM_Get_Device_Interface_List_SizeA = std::uint32_t(CBNT_WINAPI*)(std::u
     return (*fn)(pulLen, interfaceClassGuid, pDeviceID, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_List_SizeW` (ord=123 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCM_Get_Device_Interface_List_SizeW = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, void* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags);
+using TFnCM_Get_Device_Interface_List_SizeW = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, GUID* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_List_SizeW, LoadError> ResolveCM_Get_Device_Interface_List_SizeW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_List_SizeW>(s_cache, ModuleName, "CM_Get_Device_Interface_List_SizeW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_SizeW(std::uint32_t* pulLen, void* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_SizeW(std::uint32_t* pulLen, GUID* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_List_SizeW();
     if (!fn)
@@ -2285,13 +2285,13 @@ using TFnCM_Get_Device_Interface_List_SizeW = std::uint32_t(CBNT_WINAPI*)(std::u
     return (*fn)(pulLen, interfaceClassGuid, pDeviceID, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_List_Size_ExA` (ord=124 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCM_Get_Device_Interface_List_Size_ExA = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, void* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Get_Device_Interface_List_Size_ExA = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, GUID* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_List_Size_ExA, LoadError> ResolveCM_Get_Device_Interface_List_Size_ExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_List_Size_ExA>(s_cache, ModuleName, "CM_Get_Device_Interface_List_Size_ExA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_Size_ExA(std::uint32_t* pulLen, void* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_Size_ExA(std::uint32_t* pulLen, GUID* interfaceClassGuid, char* pDeviceID, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_List_Size_ExA();
     if (!fn)
@@ -2301,13 +2301,13 @@ using TFnCM_Get_Device_Interface_List_Size_ExA = std::uint32_t(CBNT_WINAPI*)(std
     return (*fn)(pulLen, interfaceClassGuid, pDeviceID, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Get_Device_Interface_List_Size_ExW` (ord=125 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCM_Get_Device_Interface_List_Size_ExW = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, void* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Get_Device_Interface_List_Size_ExW = std::uint32_t(CBNT_WINAPI*)(std::uint32_t* pulLen, GUID* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Get_Device_Interface_List_Size_ExW, LoadError> ResolveCM_Get_Device_Interface_List_Size_ExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Get_Device_Interface_List_Size_ExW>(s_cache, ModuleName, "CM_Get_Device_Interface_List_Size_ExW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_Size_ExW(std::uint32_t* pulLen, void* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Get_Device_Interface_List_Size_ExW(std::uint32_t* pulLen, GUID* interfaceClassGuid, wchar_t* pDeviceID, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Get_Device_Interface_List_Size_ExW();
     if (!fn)
@@ -3229,13 +3229,13 @@ using TFnCM_Next_Range = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t* preElement,
     return (*fn)(preElement, pullStart, pullEnd, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Open_Class_KeyA` (ord=183 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCM_Open_Class_KeyA = std::uint32_t(CBNT_WINAPI*)(void* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags);
+using TFnCM_Open_Class_KeyA = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Open_Class_KeyA, LoadError> ResolveCM_Open_Class_KeyA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Open_Class_KeyA>(s_cache, ModuleName, "CM_Open_Class_KeyA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_KeyA(void* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_KeyA(GUID* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Open_Class_KeyA();
     if (!fn)
@@ -3245,13 +3245,13 @@ using TFnCM_Open_Class_KeyA = std::uint32_t(CBNT_WINAPI*)(void* classGuid, const
     return (*fn)(classGuid, pszClassName, samDesired, disposition, phkClass, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Open_Class_KeyW` (ord=184 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCM_Open_Class_KeyW = std::uint32_t(CBNT_WINAPI*)(void* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags);
+using TFnCM_Open_Class_KeyW = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Open_Class_KeyW, LoadError> ResolveCM_Open_Class_KeyW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Open_Class_KeyW>(s_cache, ModuleName, "CM_Open_Class_KeyW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_KeyW(void* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_KeyW(GUID* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Open_Class_KeyW();
     if (!fn)
@@ -3261,13 +3261,13 @@ using TFnCM_Open_Class_KeyW = std::uint32_t(CBNT_WINAPI*)(void* classGuid, const
     return (*fn)(classGuid, pszClassName, samDesired, disposition, phkClass, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Open_Class_Key_ExA` (ord=185 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCM_Open_Class_Key_ExA = std::uint32_t(CBNT_WINAPI*)(void* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Open_Class_Key_ExA = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Open_Class_Key_ExA, LoadError> ResolveCM_Open_Class_Key_ExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Open_Class_Key_ExA>(s_cache, ModuleName, "CM_Open_Class_Key_ExA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_Key_ExA(void* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_Key_ExA(GUID* classGuid, const char* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Open_Class_Key_ExA();
     if (!fn)
@@ -3277,13 +3277,13 @@ using TFnCM_Open_Class_Key_ExA = std::uint32_t(CBNT_WINAPI*)(void* classGuid, co
     return (*fn)(classGuid, pszClassName, samDesired, disposition, phkClass, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Open_Class_Key_ExW` (ord=186 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCM_Open_Class_Key_ExW = std::uint32_t(CBNT_WINAPI*)(void* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Open_Class_Key_ExW = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Open_Class_Key_ExW, LoadError> ResolveCM_Open_Class_Key_ExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Open_Class_Key_ExW>(s_cache, ModuleName, "CM_Open_Class_Key_ExW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_Key_ExW(void* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Open_Class_Key_ExW(GUID* classGuid, const wchar_t* pszClassName, std::uint32_t samDesired, std::uint32_t disposition, HKEY* phkClass, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Open_Class_Key_ExW();
     if (!fn)
@@ -3917,13 +3917,13 @@ using TFnCM_Set_ActiveScheme = std::uint32_t(CBNT_WINAPI*)(std::uint32_t flags, 
     return (*fn)(flags, flags2);
 }
 /// @brief Dynamic wrapper for `CM_Set_Class_PropertyW` (ord=226 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCM_Set_Class_PropertyW = std::uint32_t(CBNT_WINAPI*)(const void* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags);
+using TFnCM_Set_Class_PropertyW = std::uint32_t(CBNT_WINAPI*)(const GUID* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags);
 [[nodiscard]] inline std::expected<TFnCM_Set_Class_PropertyW, LoadError> ResolveCM_Set_Class_PropertyW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Set_Class_PropertyW>(s_cache, ModuleName, "CM_Set_Class_PropertyW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_PropertyW(const void* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_PropertyW(const GUID* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags) noexcept
 {
     const auto fn = ResolveCM_Set_Class_PropertyW();
     if (!fn)
@@ -3933,13 +3933,13 @@ using TFnCM_Set_Class_PropertyW = std::uint32_t(CBNT_WINAPI*)(const void* classG
     return (*fn)(classGUID, propertyKey, propertyType, propertyBuffer, propertyBufferSize, ulFlags);
 }
 /// @brief Dynamic wrapper for `CM_Set_Class_Property_ExW` (ord=227 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCM_Set_Class_Property_ExW = std::uint32_t(CBNT_WINAPI*)(const void* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Set_Class_Property_ExW = std::uint32_t(CBNT_WINAPI*)(const GUID* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Set_Class_Property_ExW, LoadError> ResolveCM_Set_Class_Property_ExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Set_Class_Property_ExW>(s_cache, ModuleName, "CM_Set_Class_Property_ExW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_Property_ExW(const void* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_Property_ExW(const GUID* classGUID, const void* propertyKey, std::uint32_t propertyType, std::uint8_t* propertyBuffer, std::uint32_t propertyBufferSize, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Set_Class_Property_ExW();
     if (!fn)
@@ -3949,13 +3949,13 @@ using TFnCM_Set_Class_Property_ExW = std::uint32_t(CBNT_WINAPI*)(const void* cla
     return (*fn)(classGUID, propertyKey, propertyType, propertyBuffer, propertyBufferSize, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Set_Class_Registry_PropertyA` (ord=228 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCM_Set_Class_Registry_PropertyA = std::uint32_t(CBNT_WINAPI*)(void* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Set_Class_Registry_PropertyA = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Set_Class_Registry_PropertyA, LoadError> ResolveCM_Set_Class_Registry_PropertyA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Set_Class_Registry_PropertyA>(s_cache, ModuleName, "CM_Set_Class_Registry_PropertyA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_Registry_PropertyA(void* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_Registry_PropertyA(GUID* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Set_Class_Registry_PropertyA();
     if (!fn)
@@ -3965,13 +3965,13 @@ using TFnCM_Set_Class_Registry_PropertyA = std::uint32_t(CBNT_WINAPI*)(void* cla
     return (*fn)(classGuid, ulProperty, buffer, ulLength, ulFlags, hMachine);
 }
 /// @brief Dynamic wrapper for `CM_Set_Class_Registry_PropertyW` (ord=229 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCM_Set_Class_Registry_PropertyW = std::uint32_t(CBNT_WINAPI*)(void* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine);
+using TFnCM_Set_Class_Registry_PropertyW = std::uint32_t(CBNT_WINAPI*)(GUID* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine);
 [[nodiscard]] inline std::expected<TFnCM_Set_Class_Registry_PropertyW, LoadError> ResolveCM_Set_Class_Registry_PropertyW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCM_Set_Class_Registry_PropertyW>(s_cache, ModuleName, "CM_Set_Class_Registry_PropertyW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_Registry_PropertyW(void* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCM_Set_Class_Registry_PropertyW(GUID* classGuid, std::uint32_t ulProperty, const void* buffer, std::uint32_t ulLength, std::uint32_t ulFlags, void* hMachine) noexcept
 {
     const auto fn = ResolveCM_Set_Class_Registry_PropertyW();
     if (!fn)
@@ -4753,13 +4753,13 @@ using TFnSwDeviceInterfacePropertySet = std::int32_t(CBNT_WINAPI*)(void* hSwDevi
     return (*fn)(hSwDevice, pszDeviceInterfaceId, cPropertyCount, pProperties);
 }
 /// @brief Dynamic wrapper for `SwDeviceInterfaceRegister` (ord=278 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnSwDeviceInterfaceRegister = std::int32_t(CBNT_WINAPI*)(void* hSwDevice, const void* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, void* ppszDeviceInterfaceId);
+using TFnSwDeviceInterfaceRegister = std::int32_t(CBNT_WINAPI*)(void* hSwDevice, const GUID* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, void* ppszDeviceInterfaceId);
 [[nodiscard]] inline std::expected<TFnSwDeviceInterfaceRegister, LoadError> ResolveSwDeviceInterfaceRegister() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSwDeviceInterfaceRegister>(s_cache, ModuleName, "SwDeviceInterfaceRegister");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSwDeviceInterfaceRegister(void* hSwDevice, const void* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, void* ppszDeviceInterfaceId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSwDeviceInterfaceRegister(void* hSwDevice, const GUID* pInterfaceClassGuid, const wchar_t* pszReferenceString, std::uint32_t cPropertyCount, const void* pProperties, std::int32_t fEnabled, void* ppszDeviceInterfaceId) noexcept
 {
     const auto fn = ResolveSwDeviceInterfaceRegister();
     if (!fn)

@@ -121,9 +121,9 @@ std::int32_t CallVsscanfA(
 
 std::int32_t CallVfprintfA(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, void*, const char*, void*, char*) noexcept,
+        std::uint64_t, FILE*, const char*, void*, char*) noexcept,
     std::uint64_t opts,
-    void* fp,
+    FILE* fp,
     const char* fmt,
     void* loc,
     ...)
@@ -189,9 +189,9 @@ std::int32_t CallVswscanfW(
 
 std::int32_t CallVfwprintfW(
     std::expected<std::int32_t, CbNt::LoadError> (*fn)(
-        std::uint64_t, void*, const wchar_t*, void*, char*) noexcept,
+        std::uint64_t, FILE*, const wchar_t*, void*, char*) noexcept,
     std::uint64_t opts,
-    void* fp,
+    FILE* fp,
     const wchar_t* fmt,
     void* loc,
     ...)
@@ -576,7 +576,7 @@ int ChildUcrtEnvCwdState()
 
         // _popen / _wpopen / _pclose (+o)
         {
-            void* p = Invoke_popen("cmd.exe /c echo POPEN_OK", "r").value();
+            FILE* p = Invoke_popen("cmd.exe /c echo POPEN_OK", "r").value();
             if (p == nullptr) return 70;
             char line[64]{};
             childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
@@ -584,7 +584,7 @@ int ChildUcrtEnvCwdState()
             if (std::strstr(line, "POPEN_OK") == nullptr) return 72;
         }
         {
-            void* p = Invoke_o_popen("cmd.exe /c echo OPOPEN_OK", "r").value();
+            FILE* p = Invoke_o_popen("cmd.exe /c echo OPOPEN_OK", "r").value();
             if (p == nullptr) return 73;
             char line[64]{};
             childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
@@ -592,7 +592,7 @@ int ChildUcrtEnvCwdState()
             if (std::strstr(line, "OPOPEN_OK") == nullptr) return 75;
         }
         {
-            void* p = Invoke_wpopen(L"cmd.exe /c echo WPOPEN_OK", L"r").value();
+            FILE* p = Invoke_wpopen(L"cmd.exe /c echo WPOPEN_OK", L"r").value();
             if (p == nullptr) return 76;
             char line[64]{};
             childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
@@ -600,7 +600,7 @@ int ChildUcrtEnvCwdState()
             if (std::strstr(line, "WPOPEN_OK") == nullptr) return 78;
         }
         {
-            void* p = Invoke_o_wpopen(L"cmd.exe /c echo OWPOPEN_OK", L"r").value();
+            FILE* p = Invoke_o_wpopen(L"cmd.exe /c echo OWPOPEN_OK", L"r").value();
             if (p == nullptr) return 79;
             char line[64]{};
             childVerify.VerifyNe(Invokefgets(line, sizeof(line), p), 0ULL, "Invokefgets");
@@ -1089,7 +1089,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
 
     // Core narrow & wide fopen/fopen_s/_fsopen/freopen/fclose/fwrite/fread/fseek/ftell/fgetpos/fsetpos (+_nolock +_o_)
     {
-        void* fp = Invokefopen(f1A.c_str(), "w+b").value();
+        FILE* fp = Invokefopen(f1A.c_str(), "w+b").value();
         ASSERT_NE(fp, nullptr);
         char vbuf[256]{};
         EXPECT_EQ(Invokesetvbuf(fp, vbuf, _IOFBF, sizeof(vbuf)).value(), 0);
@@ -1183,7 +1183,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
 
     // Character, word & line I/O (narrow & wide, locked & nolock, +_o_)
     {
-        void* fp = Invoke_o_fopen(f1A.c_str(), "w+b").value();
+        FILE* fp = Invoke_o_fopen(f1A.c_str(), "w+b").value();
         ASSERT_NE(fp, nullptr);
         EXPECT_EQ(Invokefputc('A', fp).value(), 'A');
         EXPECT_EQ(Invoke_o_fputc('B', fp).value(), 'B');
@@ -1224,7 +1224,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
 
     // Wide char & wide line I/O + all open/reopen/close variants (+_o_)
     {
-        void* fp = Invoke_wfopen(f2W.c_str(), L"w+").value();
+        FILE* fp = Invoke_wfopen(f2W.c_str(), L"w+").value();
         ASSERT_NE(fp, nullptr);
         EXPECT_EQ(Invokefputwc(L'a', fp).value(), static_cast<std::uint16_t>(L'a'));
         EXPECT_EQ(Invoke_o_fputwc(L'b', fp).value(), static_cast<std::uint16_t>(L'b'));
@@ -1264,11 +1264,11 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
 
     // All remaining open/reopen/fsopen variants (+_o_)
     {
-        void* fp = nullptr;
+        FILE* fp = nullptr;
         EXPECT_EQ(Invokefopen_s(&fp, f1A.c_str(), "rb").value(), 0); ASSERT_NE(fp, nullptr);
         fp = Invokefreopen(f2A.c_str(), "rb", fp).value(); ASSERT_NE(fp, nullptr);
         fp = Invoke_o_freopen(f1A.c_str(), "rb", fp).value(); ASSERT_NE(fp, nullptr);
-        void* fp2 = nullptr;
+        FILE* fp2 = nullptr;
         EXPECT_EQ(Invokefreopen_s(&fp2, f2A.c_str(), "rb", fp).value(), 0); ASSERT_NE(fp2, nullptr);
         EXPECT_EQ(Invoke_o_freopen_s(&fp, f1A.c_str(), "rb", fp2).value(), 0); ASSERT_NE(fp, nullptr);
         fp = Invoke_wfreopen(f2W.c_str(), L"rb", fp).value(); ASSERT_NE(fp, nullptr);
@@ -1344,7 +1344,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
 
         // File printf/scanf common variants (narrow + wide + _o_)
         const std::string fmtA = WideToAnsi(dir.ChildPath(L"fmt_a.txt"));
-        void* fa = Invokefopen(fmtA.c_str(), "w+").value();
+        FILE* fa = Invokefopen(fmtA.c_str(), "w+").value();
         ASSERT_NE(fa, nullptr);
         EXPECT_GT(CallVfprintfA(&Invoke_stdio_common_vfprintf, 0ULL, fa, "%d ", nullptr, 11), 0);
         EXPECT_GT(CallVfprintfA(&Invoke_o_stdio_common_vfprintf, 0ULL, fa, "%d ", nullptr, 22), 0);
@@ -1361,7 +1361,7 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
         CbNt::Testing::ExpectValEq(Invokefclose(fa), 0ULL, "Invokefclose");
 
         const std::wstring fmtW = dir.ChildPath(L"fmt_w.txt");
-        void* fw = Invoke_wfopen(fmtW.c_str(), L"w+").value();
+        FILE* fw = Invoke_wfopen(fmtW.c_str(), L"w+").value();
         ASSERT_NE(fw, nullptr);
         EXPECT_GT(CallVfwprintfW(&Invoke_stdio_common_vfwprintf, 0ULL, fw, L"%d ", nullptr, 10), 0);
         EXPECT_GT(CallVfwprintfW(&Invoke_o_stdio_common_vfwprintf, 0ULL, fw, L"%d ", nullptr, 20), 0);
@@ -1380,16 +1380,16 @@ TEST(Func_UcrtBase_IoTimeAndChild, StdioStreamsCommonPrintfScanfAndTempFiles)
 
     // Temp file/name helpers (+_o_)
     {
-        if (void* tf = Invoketmpfile().value(); tf != nullptr)
+        if (FILE* tf = Invoketmpfile().value(); tf != nullptr)
         {
             CbNt::Testing::ExpectValEq(Invokefclose(tf), 0ULL, "Invokefclose");
         }
         {
-            void* tf = nullptr;
+            FILE* tf = nullptr;
             if (Invoketmpfile_s(&tf).value() == 0 && tf != nullptr) CbNt::Testing::ExpectValEq(Invokefclose(tf), 0ULL, "Invokefclose");
         }
         {
-            void* tf = nullptr;
+            FILE* tf = nullptr;
             if (Invoke_o_tmpfile_s(&tf).value() == 0 && tf != nullptr) CbNt::Testing::ExpectValEq(Invokefclose(tf), 0ULL, "Invokefclose");
         }
         char tnBuf[L_tmpnam_s]{};
@@ -1515,12 +1515,12 @@ TEST(Func_UcrtBase_IoTimeAndChild, PosixFileDescriptorsStatFsPathAndFind)
         EXPECT_NE(Invoke_get_osfhandle(fd).value(), -1);
         EXPECT_NE(Invoke_o_get_osfhandle(fd).value(), -1);
 
-        void* fdp1 = Invoke_fdopen(d1, "rb").value(); ASSERT_NE(fdp1, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fdp1), 0ULL, "Invokefclose");
-        void* fdp2 = Invoke_o_fdopen(d2, "rb").value(); ASSERT_NE(fdp2, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fdp2), 0ULL, "Invokefclose");
+        FILE* fdp1 = Invoke_fdopen(d1, "rb").value(); ASSERT_NE(fdp1, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fdp1), 0ULL, "Invokefclose");
+        FILE* fdp2 = Invoke_o_fdopen(d2, "rb").value(); ASSERT_NE(fdp2, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(fdp2), 0ULL, "Invokefclose");
         const int d3 = Invoke_dup(fd).value(); ASSERT_GE(d3, 0);
         const int d4 = Invoke_dup(fd).value(); ASSERT_GE(d4, 0);
-        void* wfdp1 = Invoke_wfdopen(d3, L"rb").value(); ASSERT_NE(wfdp1, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(wfdp1), 0ULL, "Invokefclose");
-        void* wfdp2 = Invoke_o_wfdopen(d4, L"rb").value(); ASSERT_NE(wfdp2, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(wfdp2), 0ULL, "Invokefclose");
+        FILE* wfdp1 = Invoke_wfdopen(d3, L"rb").value(); ASSERT_NE(wfdp1, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(wfdp1), 0ULL, "Invokefclose");
+        FILE* wfdp2 = Invoke_o_wfdopen(d4, L"rb").value(); ASSERT_NE(wfdp2, nullptr); CbNt::Testing::ExpectValEq(Invokefclose(wfdp2), 0ULL, "Invokefclose");
 
         // _open_osfhandle (+o) on duplicated Win32 handles
         HANDLE rawH = std::bit_cast<HANDLE>(Invoke_get_osfhandle(fd).value());

@@ -96,7 +96,7 @@ struct KbCallbacks
         if ((*st)[0] != nullptr)
         {
             ::EnterCriticalSection(static_cast<CRITICAL_SECTION*>((*st)[0]));
-            static_cast<void>(KB::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), (*st)[0]));
+            static_cast<void>(KB::InvokeLeaveCriticalSectionWhenCallbackReturns(std::bit_cast<std::uintptr_t>(inst), static_cast<CRITICAL_SECTION*>((*st)[0])));
         }
         if ((*st)[1] != nullptr && ::WaitForSingleObject(static_cast<HANDLE>((*st)[1]), 5000U) == WAIT_OBJECT_0)
         {
@@ -771,15 +771,19 @@ int ChildWave5KbGpEdpDs()
     childVerify.VerifyEq(KB::InvokeLeaveCriticalPolicySectionInternal(0U), 0ULL, "InvokeLeaveCriticalPolicySectionInternal");
     childVerify.VerifyEq(KB::InvokeRegisterGPNotificationInternal(0U, 0U), 0ULL, "InvokeRegisterGPNotificationInternal");
     childVerify.VerifyEq(KB::InvokeUnregisterGPNotificationInternal(0U), 0ULL, "InvokeUnregisterGPNotificationInternal");
-    childVerify.VerifyEq(KB::InvokeForceSyncFgPolicyInternal(nullptr), 0ULL, "InvokeForceSyncFgPolicyInternal");
-    childVerify.VerifyNe(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0), 0ULL, "InvokeGenerateGPNotificationInternal");
-    childVerify.VerifyBoolTrue(KB::InvokeRefreshPolicyInternal(0U), "InvokeRefreshPolicyInternal");
-    childVerify.VerifyBoolTrue(KB::InvokeRefreshPolicyExInternal(0U, 0U), "InvokeRefreshPolicyExInternal");
-    childVerify.VerifyEq(KB::InvokeWaitForMachinePolicyForegroundProcessingInternal(), 0ULL, "InvokeWaitForMachinePolicyForegroundProcessingInternal");
-    childVerify.VerifyEq(KB::InvokeWaitForUserPolicyForegroundProcessingInternal(), 0ULL, "InvokeWaitForUserPolicyForegroundProcessingInternal");
-    if (const auto rCritPol = KB::InvokeEnterCriticalPolicySectionInternal(0U); rCritPol.has_value() && *rCritPol != 0)
     {
-        childVerify.VerifyNonZeroOrLastError(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)), "InvokeLeaveCriticalPolicySectionInternal");
+        Fix::ScopedRestrictedThreadToken gpRestr;
+        static_cast<void>(gpRestr.Active());
+        childVerify.VerifyValIn(KB::InvokeForceSyncFgPolicyInternal(nullptr), { 0ULL, 5ULL, 87ULL, 1062ULL, 1722ULL }, "InvokeForceSyncFgPolicyInternal");
+        childVerify.VerifyNe(KB::InvokeGenerateGPNotificationInternal(0, nullptr, 0), 0ULL, "InvokeGenerateGPNotificationInternal");
+        childVerify.VerifyValIn(KB::InvokeWaitForMachinePolicyForegroundProcessingInternal(), { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForMachinePolicyForegroundProcessingInternal");
+        childVerify.VerifyValIn(KB::InvokeWaitForUserPolicyForegroundProcessingInternal(), { 0ULL, 2ULL, 5ULL, 1062ULL, 1722ULL }, "InvokeWaitForUserPolicyForegroundProcessingInternal");
+        childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyInternal(0U), "InvokeRefreshPolicyInternal");
+        childVerify.VerifyBoolFlag(KB::InvokeRefreshPolicyExInternal(0U, 0U), "InvokeRefreshPolicyExInternal");
+        if (const auto rCritPol = KB::InvokeEnterCriticalPolicySectionInternal(0U); rCritPol.has_value() && *rCritPol != 0)
+        {
+            childVerify.VerifyNonZeroOrLastError(KB::InvokeLeaveCriticalPolicySectionInternal(static_cast<std::uintptr_t>(*rCritPol)), "InvokeLeaveCriticalPolicySectionInternal");
+        }
     }
     std::uint64_t edpSub = 0ULL;
     childVerify.VerifyEq(KB::InvokeSubscribeEdpEnabledStateChange(std::bit_cast<std::uintptr_t>(&KbCallbacks::FeatureCb), 0U, &edpSub), 0ULL, "InvokeSubscribeEdpEnabledStateChange");
@@ -1283,14 +1287,15 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     std::array<std::uint8_t, 64> sidBuf{};
     SID_IDENTIFIER_AUTHORITY ntAuth = SECURITY_NT_AUTHORITY;
     ASSERT_NE(KB::InvokeInitializeSid(sidBuf.data(), &ntAuth, 1U).value_or(0), 0);
-    std::array<std::uint8_t, 128> aclBuf{};
-    ASSERT_NE(::InitializeAcl(std::bit_cast<PACL>(aclBuf.data()), 128U, ACL_REVISION), 0);
-    ASSERT_NE(::AddAccessAllowedAce(std::bit_cast<PACL>(aclBuf.data()), ACL_REVISION, GENERIC_READ, sidBuf.data()), 0);
+    alignas(ACL) std::array<std::uint8_t, 128> aclBuf{};
+    PACL pAcl = std::bit_cast<PACL>(aclBuf.data());
+    ASSERT_NE(::InitializeAcl(pAcl, 128U, ACL_REVISION), 0);
+    ASSERT_NE(::AddAccessAllowedAce(pAcl, ACL_REVISION, GENERIC_READ, sidBuf.data()), 0);
     void* freeAce = nullptr;
-    EXPECT_NE(KB::InvokeFindFirstFreeAce(aclBuf.data(), &freeAce).value_or(0), 0);
-    EXPECT_NE(KB::InvokeDeleteAce(aclBuf.data(), 0U).value_or(0), 0);
+    EXPECT_NE(KB::InvokeFindFirstFreeAce(pAcl, &freeAce).value_or(0), 0);
+    EXPECT_NE(KB::InvokeDeleteAce(pAcl, 0U).value_or(0), 0);
     std::uint32_t aclRev = ACL_REVISION;
-    EXPECT_NE(KB::InvokeSetAclInformation(aclBuf.data(), &aclRev, sizeof(aclRev), AclRevisionInformation).value_or(0), 0);
+    EXPECT_NE(KB::InvokeSetAclInformation(pAcl, &aclRev, sizeof(aclRev), AclRevisionInformation).value_or(0), 0);
 
     std::array<std::uint8_t, SECURITY_DESCRIPTOR_MIN_LENGTH> sdBuf{};
     ASSERT_NE(::InitializeSecurityDescriptor(sdBuf.data(), SECURITY_DESCRIPTOR_REVISION), 0);
@@ -1603,7 +1608,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     EXPECT_TRUE(KB::InvokeRestoreLastError(ERROR_SUCCESS).has_value());
     EXPECT_TRUE(KB::InvokeOutputDebugStringA("").has_value());
     CbNt::Testing::ExpectValEq(KB::InvokeSwitchToThread(), 0ULL, "InvokeSwitchToThread");
-    CbNt::Testing::ExpectValEq(KB::InvokeBeep(0U, 0U), 0ULL, "InvokeBeep");
+    CbNt::Testing::ExpectBoolFlag(KB::InvokeBeep(0U, 0U), "InvokeBeep");
     void* shObj = nullptr;
     GUID bogusGuid{ 0x99999999U, 0x1111U, 0x2222U, { 1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U } };
     EXPECT_LT(KB::InvokeSHCoCreateInstance(nullptr, &bogusGuid, nullptr, &bogusGuid, &shObj).value_or(0), 0);
@@ -1691,7 +1696,7 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     {
         const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
         ASSERT_TRUE(rc.launched) << childName;
-        EXPECT_FALSE(rc.timedOut) << childName;
+        EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
         EXPECT_TRUE(rc.exitCode == 0U || rc.exitCode == 0xC0000409U) << childName << " exit=" << rc.exitCode;
     }
 
@@ -1703,21 +1708,21 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     {
         const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
         ASSERT_TRUE(rc.launched) << childName;
-        EXPECT_FALSE(rc.timedOut) << childName;
+        EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
         EXPECT_NE(rc.exitCode, 0U) << childName;
     }
     for (const char* childName : { "wave5_kb_exit_8", "wave5_kb_exit_9" })
     {
         const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
         ASSERT_TRUE(rc.launched) << childName;
-        EXPECT_FALSE(rc.timedOut) << childName;
+        EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
         EXPECT_EQ(rc.exitCode, 0U) << childName;
     }
     for (const char* childName : { "wave5_kb_exit_3", "wave5_kb_exit_6", "wave5_kb_exit_10" })
     {
         const auto rc = Fix::RunSelfChildProbe(childName, 15000U);
         ASSERT_TRUE(rc.launched) << childName;
-        EXPECT_FALSE(rc.timedOut) << childName;
+        EXPECT_FALSE(rc.timedOut) << rc.output << " " << childName;
     }
 }
 

@@ -498,35 +498,37 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
 
     // B. ACL / ACE manipulation (AddAccessDeniedAce / Ex / AddAce / FindFirstFreeAce / DeleteAce / SACL / Mandatory)
     alignas(8) std::array<std::uint8_t, 512> daclBuf{};
-    ASSERT_NE(A32::InvokeInitializeAcl(daclBuf.data(), 512U, ACL_REVISION).value_or(0), 0);
-    EXPECT_NE(A32::InvokeAddAccessDeniedAce(daclBuf.data(), ACL_REVISION, FILE_WRITE_DATA, worldSid.data()).value_or(0), 0);
-    EXPECT_NE(A32::InvokeAddAccessDeniedAceEx(daclBuf.data(), ACL_REVISION, 0U, FILE_DELETE_CHILD, worldSid.data()).value_or(0), 0);
+    PACL pDacl = std::bit_cast<PACL>(daclBuf.data());
+    ASSERT_NE(A32::InvokeInitializeAcl(pDacl, 512U, ACL_REVISION).value_or(0), 0);
+    EXPECT_NE(A32::InvokeAddAccessDeniedAce(pDacl, ACL_REVISION, FILE_WRITE_DATA, worldSid.data()).value_or(0), 0);
+    EXPECT_NE(A32::InvokeAddAccessDeniedAceEx(pDacl, ACL_REVISION, 0U, FILE_DELETE_CHILD, worldSid.data()).value_or(0), 0);
     void* pFirstFree = nullptr;
-    EXPECT_NE(A32::InvokeFindFirstFreeAce(daclBuf.data(), &pFirstFree).value_or(0), 0);
+    EXPECT_NE(A32::InvokeFindFirstFreeAce(pDacl, &pFirstFree).value_or(0), 0);
     EXPECT_NE(pFirstFree, nullptr);
     void* pAce0 = nullptr;
-    ASSERT_NE(A32::InvokeGetAce(daclBuf.data(), 0U, &pAce0).value_or(0), 0);
+    ASSERT_NE(A32::InvokeGetAce(pDacl, 0U, &pAce0).value_or(0), 0);
     ASSERT_NE(pAce0, nullptr);
     const auto* aceHdr = static_cast<const ACE_HEADER*>(pAce0);
-    EXPECT_NE(A32::InvokeAddAce(daclBuf.data(), ACL_REVISION, 0xFFFFFFFFU, pAce0, aceHdr->AceSize).value_or(0), 0);
-    EXPECT_NE(A32::InvokeDeleteAce(daclBuf.data(), 0U).value_or(0), 0);
+    EXPECT_NE(A32::InvokeAddAce(pDacl, ACL_REVISION, 0xFFFFFFFFU, pAce0, aceHdr->AceSize).value_or(0), 0);
+    EXPECT_NE(A32::InvokeDeleteAce(pDacl, 0U).value_or(0), 0);
 
     alignas(8) std::array<std::uint8_t, 256> saclBuf{};
-    ASSERT_NE(A32::InvokeInitializeAcl(saclBuf.data(), 256U, ACL_REVISION).value_or(0), 0);
-    EXPECT_NE(A32::InvokeAddAuditAccessAce(saclBuf.data(), ACL_REVISION, FILE_READ_DATA, worldSid.data(), 1, 0).value_or(0), 0);
+    PACL pSacl = std::bit_cast<PACL>(saclBuf.data());
+    ASSERT_NE(A32::InvokeInitializeAcl(pSacl, 256U, ACL_REVISION).value_or(0), 0);
+    EXPECT_NE(A32::InvokeAddAuditAccessAce(pSacl, ACL_REVISION, FILE_READ_DATA, worldSid.data(), 1, 0).value_or(0), 0);
     SID_IDENTIFIER_AUTHORITY mlAuth = SECURITY_MANDATORY_LABEL_AUTHORITY;
     std::array<std::uint8_t, 32> mlSid{};
     ASSERT_NE(A32::InvokeInitializeSid(mlSid.data(), &mlAuth, 1U).value_or(0), 0);
     *static_cast<std::uint32_t*>(A32::InvokeGetSidSubAuthority(mlSid.data(), 0U).value_or(nullptr)) = SECURITY_MANDATORY_MEDIUM_RID;
-    EXPECT_NE(A32::InvokeAddMandatoryAce(saclBuf.data(), ACL_REVISION, 0U, 1U /*SYSTEM_MANDATORY_LABEL_NO_WRITE_UP*/, mlSid.data()).value_or(0), 0);
+    EXPECT_NE(A32::InvokeAddMandatoryAce(pSacl, ACL_REVISION, 0U, 1U /*SYSTEM_MANDATORY_LABEL_NO_WRITE_UP*/, mlSid.data()).value_or(0), 0);
 
     // C. Security Descriptor full property set/get + self-relative validation + MakeAbsoluteSD2
     alignas(8) std::array<std::uint8_t, SECURITY_DESCRIPTOR_MIN_LENGTH> sdBuf{};
     ASSERT_NE(A32::InvokeInitializeSecurityDescriptor(sdBuf.data(), SECURITY_DESCRIPTOR_REVISION).value_or(0), 0);
     EXPECT_NE(A32::InvokeSetSecurityDescriptorOwner(sdBuf.data(), worldSid.data(), 0).value_or(0), 0);
     EXPECT_NE(A32::InvokeSetSecurityDescriptorGroup(sdBuf.data(), worldSid.data(), 0).value_or(0), 0);
-    EXPECT_NE(A32::InvokeSetSecurityDescriptorSacl(sdBuf.data(), 1, saclBuf.data(), 0).value_or(0), 0);
-    EXPECT_NE(A32::InvokeSetSecurityDescriptorDacl(sdBuf.data(), 1, daclBuf.data(), 0).value_or(0), 0);
+    EXPECT_NE(A32::InvokeSetSecurityDescriptorSacl(sdBuf.data(), 1, pSacl, 0).value_or(0), 0);
+    EXPECT_NE(A32::InvokeSetSecurityDescriptorDacl(sdBuf.data(), 1, pDacl, 0).value_or(0), 0);
     EXPECT_NE(A32::InvokeSetSecurityDescriptorControl(sdBuf.data(), SE_DACL_PROTECTED, SE_DACL_PROTECTED).value_or(0), 0);
     std::uint8_t rmSet = 0x15U;
     EXPECT_EQ(A32::InvokeSetSecurityDescriptorRMControl(sdBuf.data(), &rmSet).value_or(1U), 0U);
@@ -597,7 +599,7 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     EXPECT_EQ(expCntA, 1U);
     if (expListA != nullptr) ::LocalFree(expListA);
     std::uint32_t effRightsA = 0U;
-    CbNt::Testing::ExpectValEq(A32::InvokeGetEffectiveRightsFromAclA(newAclA, &trSidA, &effRightsA), 0ULL, "InvokeGetEffectiveRightsFromAclA");
+    CbNt::Testing::ExpectValEq(A32::InvokeGetEffectiveRightsFromAclA(static_cast<PACL>(newAclA), &trSidA, &effRightsA), 0ULL, "InvokeGetEffectiveRightsFromAclA");
     ::LocalFree(newAclA);
 
     LocalExplicitAccessW eaW{};
@@ -607,11 +609,11 @@ TEST(Func_CapAdvApi32, SidAclSecurityDescriptorTrusteeImpersonationAndFileSec)
     ASSERT_NE(newAclW, nullptr);
     std::uint32_t expCntW = 0U;
     void* expListW = nullptr;
-    ASSERT_EQ(A32::InvokeGetExplicitEntriesFromAclW(newAclW, &expCntW, &expListW).value_or(1U), 0U);
+    ASSERT_EQ(A32::InvokeGetExplicitEntriesFromAclW(static_cast<PACL>(newAclW), &expCntW, &expListW).value_or(1U), 0U);
     EXPECT_EQ(expCntW, 1U);
     if (expListW != nullptr) ::LocalFree(expListW);
     std::uint32_t effRightsW = 0U;
-    CbNt::Testing::ExpectValEq(A32::InvokeGetEffectiveRightsFromAclW(newAclW, &trSidW, &effRightsW), 0ULL, "InvokeGetEffectiveRightsFromAclW");
+    CbNt::Testing::ExpectValEq(A32::InvokeGetEffectiveRightsFromAclW(static_cast<PACL>(newAclW), &trSidW, &effRightsW), 0ULL, "InvokeGetEffectiveRightsFromAclW");
     ::LocalFree(newAclW);
 
     // E. LookupAccountName/Sid A/W + LookupPrivilege*A

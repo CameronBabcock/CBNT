@@ -517,20 +517,20 @@ using TFnOrdinal_1011 = std::int32_t(CBNT_WINAPI*)(HKEY hKey);
     return (*fn)(hKey);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 16 & Build 26340 decomp (Rule-0). (ord=2000 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=16B)
-using TFnOrdinal_2000 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t param, std::int32_t value, void** outPointer, std::uint32_t* outValue);
+using TFnOrdinal_2000 = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::int32_t value, void** outPointer, std::uint32_t* outValue);
 [[nodiscard]] inline std::expected<TFnOrdinal_2000, LoadError> ResolveOrdinal_2000() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerOrdinalCached<TFnOrdinal_2000>(s_cache, ModuleName, 2000U);
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOrdinal_2000(std::uintptr_t param, std::int32_t value, void** outPointer, std::uint32_t* outValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeOrdinal_2000(std::uintptr_t contextValue, std::int32_t value, void** outPointer, std::uint32_t* outValue) noexcept
 {
     const auto fn = ResolveOrdinal_2000();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, value, outPointer, outValue);
+    return (*fn)(contextValue, value, outPointer, outValue);
 }
 /// @brief Dynamic wrapper for `CertAddCRLContextToStore` (ord=1020 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnCertAddCRLContextToStore = std::int32_t(CBNT_WINAPI*)(void* hCertStore, const void* pCrlContext, std::uint32_t dwAddDisposition, void* ppStoreContext);
@@ -1016,13 +1016,13 @@ using TFnCertCreateContext = const void*(CBNT_WINAPI*)(std::uint32_t dwContextTy
     return (*fn)(dwContextType, dwEncodingType, pbEncoded, cbEncoded, dwFlags, pCreatePara);
 }
 /// @brief Dynamic wrapper for `CertCreateSelfSignCertificate` (ord=1050 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCertCreateSelfSignCertificate = const void*(CBNT_WINAPI*)(std::uintptr_t hCryptProvOrNCryptKey, const void* pSubjectIssuerBlob, std::uint32_t dwFlags, const void* pKeyProvInfo, const void* pSignatureAlgorithm, void* pStartTime, void* pEndTime, const void* pExtensions);
+using TFnCertCreateSelfSignCertificate = const void*(CBNT_WINAPI*)(std::uintptr_t hCryptProvOrNCryptKey, const void* pSubjectIssuerBlob, std::uint32_t dwFlags, const void* pKeyProvInfo, const void* pSignatureAlgorithm, SYSTEMTIME* pStartTime, SYSTEMTIME* pEndTime, const void* pExtensions);
 [[nodiscard]] inline std::expected<TFnCertCreateSelfSignCertificate, LoadError> ResolveCertCreateSelfSignCertificate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertCreateSelfSignCertificate>(s_cache, ModuleName, "CertCreateSelfSignCertificate");
 }
-[[nodiscard]] inline std::expected<const void*, LoadError> InvokeCertCreateSelfSignCertificate(std::uintptr_t hCryptProvOrNCryptKey, const void* pSubjectIssuerBlob, std::uint32_t dwFlags, const void* pKeyProvInfo, const void* pSignatureAlgorithm, void* pStartTime, void* pEndTime, const void* pExtensions) noexcept
+[[nodiscard]] inline std::expected<const void*, LoadError> InvokeCertCreateSelfSignCertificate(std::uintptr_t hCryptProvOrNCryptKey, const void* pSubjectIssuerBlob, std::uint32_t dwFlags, const void* pKeyProvInfo, const void* pSignatureAlgorithm, SYSTEMTIME* pStartTime, SYSTEMTIME* pEndTime, const void* pExtensions) noexcept
 {
     const auto fn = ResolveCertCreateSelfSignCertificate();
     if (!fn)
@@ -1644,13 +1644,13 @@ using TFnCertGetCTLContextProperty = std::int32_t(CBNT_WINAPI*)(const void* inpu
     return (*fn)(inputBuffer, flags, context, outValue);
 }
 /// @brief Dynamic wrapper for `CertGetCertificateChain` (ord=1089 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCertGetCertificateChain = std::int32_t(CBNT_WINAPI*)(void* hChainEngine, const void* pCertContext, void* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void* ppChainContext);
+using TFnCertGetCertificateChain = std::int32_t(CBNT_WINAPI*)(void* hChainEngine, const void* pCertContext, FILETIME* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void* ppChainContext);
 [[nodiscard]] inline std::expected<TFnCertGetCertificateChain, LoadError> ResolveCertGetCertificateChain() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertGetCertificateChain>(s_cache, ModuleName, "CertGetCertificateChain");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertGetCertificateChain(void* hChainEngine, const void* pCertContext, void* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void* ppChainContext) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertGetCertificateChain(void* hChainEngine, const void* pCertContext, FILETIME* pTime, void* hAdditionalStore, const void* pChainPara, std::uint32_t dwFlags, void* pvReserved, void* ppChainContext) noexcept
 {
     const auto fn = ResolveCertGetCertificateChain();
     if (!fn)
@@ -1884,13 +1884,13 @@ using TFnCertIsValidCRLForCertificate = std::int32_t(CBNT_WINAPI*)(const void* p
     return (*fn)(pCert, pCrl, dwFlags, pvReserved);
 }
 /// @brief Dynamic wrapper for `CertIsWeakHash` (ord=1104 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCertIsWeakHash = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwHashUseType, const wchar_t* pwszCNGHashAlgid, std::uint32_t dwChainFlags, const void* pSignerChainContext, void* pTimeStamp, const wchar_t* pwszFileName);
+using TFnCertIsWeakHash = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwHashUseType, const wchar_t* pwszCNGHashAlgid, std::uint32_t dwChainFlags, const void* pSignerChainContext, FILETIME* pTimeStamp, const wchar_t* pwszFileName);
 [[nodiscard]] inline std::expected<TFnCertIsWeakHash, LoadError> ResolveCertIsWeakHash() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertIsWeakHash>(s_cache, ModuleName, "CertIsWeakHash");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertIsWeakHash(std::uint32_t dwHashUseType, const wchar_t* pwszCNGHashAlgid, std::uint32_t dwChainFlags, const void* pSignerChainContext, void* pTimeStamp, const wchar_t* pwszFileName) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertIsWeakHash(std::uint32_t dwHashUseType, const wchar_t* pwszCNGHashAlgid, std::uint32_t dwChainFlags, const void* pSignerChainContext, FILETIME* pTimeStamp, const wchar_t* pwszFileName) noexcept
 {
     const auto fn = ResolveCertIsWeakHash();
     if (!fn)
@@ -2397,13 +2397,13 @@ using TFnCertVerifyCRLRevocation = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwCe
     return (*fn)(dwCertEncodingType, pCertId, cCrlInfo, rgpCrlInfo);
 }
 /// @brief Dynamic wrapper for `CertVerifyCRLTimeValidity` (ord=1136 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCertVerifyCRLTimeValidity = std::int32_t(CBNT_WINAPI*)(void* pTimeToVerify, const void* pCrlInfo);
+using TFnCertVerifyCRLTimeValidity = std::int32_t(CBNT_WINAPI*)(FILETIME* pTimeToVerify, const void* pCrlInfo);
 [[nodiscard]] inline std::expected<TFnCertVerifyCRLTimeValidity, LoadError> ResolveCertVerifyCRLTimeValidity() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertVerifyCRLTimeValidity>(s_cache, ModuleName, "CertVerifyCRLTimeValidity");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyCRLTimeValidity(void* pTimeToVerify, const void* pCrlInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyCRLTimeValidity(FILETIME* pTimeToVerify, const void* pCrlInfo) noexcept
 {
     const auto fn = ResolveCertVerifyCRLTimeValidity();
     if (!fn)
@@ -2445,13 +2445,13 @@ using TFnCertVerifyCertificateChainPolicy = std::int32_t(CBNT_WINAPI*)(const cha
     return (*fn)(pszPolicyOID, pChainContext, pPolicyPara, pPolicyStatus);
 }
 /// @brief Dynamic wrapper for `CertVerifyRevocation` (ord=1139 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCertVerifyRevocation = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwEncodingType, std::uint32_t dwRevType, std::uint32_t cContext, void* rgpvContext, std::uint32_t dwFlags, const void* pRevPara, const void* pRevStatus);
+using TFnCertVerifyRevocation = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwEncodingType, std::uint32_t dwRevType, std::uint32_t cContext, void** rgpvContext, std::uint32_t dwFlags, const void* pRevPara, const void* pRevStatus);
 [[nodiscard]] inline std::expected<TFnCertVerifyRevocation, LoadError> ResolveCertVerifyRevocation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertVerifyRevocation>(s_cache, ModuleName, "CertVerifyRevocation");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyRevocation(std::uint32_t dwEncodingType, std::uint32_t dwRevType, std::uint32_t cContext, void* rgpvContext, std::uint32_t dwFlags, const void* pRevPara, const void* pRevStatus) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyRevocation(std::uint32_t dwEncodingType, std::uint32_t dwRevType, std::uint32_t cContext, void** rgpvContext, std::uint32_t dwFlags, const void* pRevPara, const void* pRevStatus) noexcept
 {
     const auto fn = ResolveCertVerifyRevocation();
     if (!fn)
@@ -2477,13 +2477,13 @@ using TFnCertVerifySubjectCertificateContext = std::int32_t(CBNT_WINAPI*)(const 
     return (*fn)(pSubject, pIssuer, pdwFlags);
 }
 /// @brief Dynamic wrapper for `CertVerifyTimeValidity` (ord=1141 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCertVerifyTimeValidity = std::int32_t(CBNT_WINAPI*)(void* pTimeToVerify, const void* pCertInfo);
+using TFnCertVerifyTimeValidity = std::int32_t(CBNT_WINAPI*)(FILETIME* pTimeToVerify, const void* pCertInfo);
 [[nodiscard]] inline std::expected<TFnCertVerifyTimeValidity, LoadError> ResolveCertVerifyTimeValidity() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCertVerifyTimeValidity>(s_cache, ModuleName, "CertVerifyTimeValidity");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyTimeValidity(void* pTimeToVerify, const void* pCertInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCertVerifyTimeValidity(FILETIME* pTimeToVerify, const void* pCertInfo) noexcept
 {
     const auto fn = ResolveCertVerifyTimeValidity();
     if (!fn)
@@ -2925,13 +2925,13 @@ using TFnCryptFreeOIDFunctionAddress = std::int32_t(CBNT_WINAPI*)(void* hFuncAdd
     return (*fn)(hFuncAddr, dwFlags);
 }
 /// @brief Dynamic wrapper for `CryptGetAsyncParam` (ord=1169 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCryptGetAsyncParam = std::int32_t(CBNT_WINAPI*)(void* hAsync, char* pszParamOid, void* ppvParam, void* ppfnFree);
+using TFnCryptGetAsyncParam = std::int32_t(CBNT_WINAPI*)(void* hAsync, char* pszParamOid, void** ppvParam, void* ppfnFree);
 [[nodiscard]] inline std::expected<TFnCryptGetAsyncParam, LoadError> ResolveCryptGetAsyncParam() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptGetAsyncParam>(s_cache, ModuleName, "CryptGetAsyncParam");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetAsyncParam(void* hAsync, char* pszParamOid, void* ppvParam, void* ppfnFree) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptGetAsyncParam(void* hAsync, char* pszParamOid, void** ppvParam, void* ppfnFree) noexcept
 {
     const auto fn = ResolveCryptGetAsyncParam();
     if (!fn)
@@ -3550,69 +3550,69 @@ using TFnCryptMsgVerifyCountersignatureEncodedEx = std::int32_t(CBNT_WINAPI*)(st
     return (*fn)(hCryptProv, dwEncodingType, pbSignerInfo, cbSignerInfo, pbSignerInfoCountersignature, cbSignerInfoCountersignature, dwSignerType, pvSigner, dwFlags, pvExtra);
 }
 /// @brief Dynamic wrapper for `CryptObjectLocatorFree` (ord=1012 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnCryptObjectLocatorFree = void(CBNT_WINAPI*)(void* context);
+using TFnCryptObjectLocatorFree = void(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnCryptObjectLocatorFree, LoadError> ResolveCryptObjectLocatorFree() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptObjectLocatorFree>(s_cache, ModuleName, "CryptObjectLocatorFree");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeCryptObjectLocatorFree(void* context) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeCryptObjectLocatorFree(void* targetObject) noexcept
 {
     const auto fn = ResolveCryptObjectLocatorFree();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context);
+    (*fn)(targetObject);
     return {};
 }
 /// @brief Dynamic wrapper for `CryptObjectLocatorGet` (ord=1013 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=12B).
-using TFnCryptObjectLocatorGet = void*(CBNT_WINAPI*)(void* context, std::uint32_t flags, void* context2);
+using TFnCryptObjectLocatorGet = void*(CBNT_WINAPI*)(void* objectContext, std::uint32_t flags, void* context);
 [[nodiscard]] inline std::expected<TFnCryptObjectLocatorGet, LoadError> ResolveCryptObjectLocatorGet() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptObjectLocatorGet>(s_cache, ModuleName, "CryptObjectLocatorGet");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeCryptObjectLocatorGet(void* context, std::uint32_t flags, void* context2) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeCryptObjectLocatorGet(void* objectContext, std::uint32_t flags, void* context) noexcept
 {
     const auto fn = ResolveCryptObjectLocatorGet();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags, context2);
+    return (*fn)(objectContext, flags, context);
 }
 /// @brief Dynamic wrapper for `CryptObjectLocatorGetContent` (ord=1014 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnCryptObjectLocatorGetContent = void*(CBNT_WINAPI*)(void* context);
+using TFnCryptObjectLocatorGetContent = void*(CBNT_WINAPI*)(void* objectContext);
 [[nodiscard]] inline std::expected<TFnCryptObjectLocatorGetContent, LoadError> ResolveCryptObjectLocatorGetContent() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptObjectLocatorGetContent>(s_cache, ModuleName, "CryptObjectLocatorGetContent");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeCryptObjectLocatorGetContent(void* context) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeCryptObjectLocatorGetContent(void* objectContext) noexcept
 {
     const auto fn = ResolveCryptObjectLocatorGetContent();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(objectContext);
 }
 /// @brief Dynamic wrapper for `CryptObjectLocatorGetUpdated` (ord=1015 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=4B).
-using TFnCryptObjectLocatorGetUpdated = void*(CBNT_WINAPI*)(void* context);
+using TFnCryptObjectLocatorGetUpdated = void*(CBNT_WINAPI*)(void* objectContext);
 [[nodiscard]] inline std::expected<TFnCryptObjectLocatorGetUpdated, LoadError> ResolveCryptObjectLocatorGetUpdated() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptObjectLocatorGetUpdated>(s_cache, ModuleName, "CryptObjectLocatorGetUpdated");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeCryptObjectLocatorGetUpdated(void* context) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeCryptObjectLocatorGetUpdated(void* objectContext) noexcept
 {
     const auto fn = ResolveCryptObjectLocatorGetUpdated();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context);
+    return (*fn)(objectContext);
 }
 /// @brief Dynamic wrapper for `CryptObjectLocatorInitialize` (ord=1016 | minBuild=26100 | abi=pdb_cpp_oracle_verified | syswow64Ret=20B).
 using TFnCryptObjectLocatorInitialize = void*(CBNT_WINAPI*)(const char* text, std::uint32_t flags, std::uint32_t flags2, void* context, void* context2);
@@ -3856,13 +3856,13 @@ using TFnCryptSIPGetSignedDataMsg = std::int32_t(CBNT_WINAPI*)(void* pSubjectInf
     return (*fn)(pSubjectInfo, pdwEncodingType, dwIndex, pcbSignedDataMsg, pbSignedDataMsg);
 }
 /// @brief Dynamic wrapper for `CryptSIPLoad` (ord=1220 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCryptSIPLoad = std::int32_t(CBNT_WINAPI*)(const void* pgSubject, std::uint32_t dwFlags, void* pSipDispatch);
+using TFnCryptSIPLoad = std::int32_t(CBNT_WINAPI*)(const GUID* pgSubject, std::uint32_t dwFlags, void* pSipDispatch);
 [[nodiscard]] inline std::expected<TFnCryptSIPLoad, LoadError> ResolveCryptSIPLoad() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptSIPLoad>(s_cache, ModuleName, "CryptSIPLoad");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPLoad(const void* pgSubject, std::uint32_t dwFlags, void* pSipDispatch) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPLoad(const GUID* pgSubject, std::uint32_t dwFlags, void* pSipDispatch) noexcept
 {
     const auto fn = ResolveCryptSIPLoad();
     if (!fn)
@@ -3888,13 +3888,13 @@ using TFnCryptSIPPutSignedDataMsg = std::int32_t(CBNT_WINAPI*)(void* pSubjectInf
     return (*fn)(pSubjectInfo, dwEncodingType, pdwIndex, cbSignedDataMsg, pbSignedDataMsg);
 }
 /// @brief Dynamic wrapper for `CryptSIPRemoveProvider` (ord=1222 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnCryptSIPRemoveProvider = std::int32_t(CBNT_WINAPI*)(void* pgProv);
+using TFnCryptSIPRemoveProvider = std::int32_t(CBNT_WINAPI*)(GUID* pgProv);
 [[nodiscard]] inline std::expected<TFnCryptSIPRemoveProvider, LoadError> ResolveCryptSIPRemoveProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptSIPRemoveProvider>(s_cache, ModuleName, "CryptSIPRemoveProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPRemoveProvider(void* pgProv) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPRemoveProvider(GUID* pgProv) noexcept
 {
     const auto fn = ResolveCryptSIPRemoveProvider();
     if (!fn)
@@ -3920,13 +3920,13 @@ using TFnCryptSIPRemoveSignedDataMsg = std::int32_t(CBNT_WINAPI*)(void* pSubject
     return (*fn)(pSubjectInfo, dwIndex);
 }
 /// @brief Dynamic wrapper for `CryptSIPRetrieveSubjectGuid` (ord=1224 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCryptSIPRetrieveSubjectGuid = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, HANDLE hFileIn, void* pgSubject);
+using TFnCryptSIPRetrieveSubjectGuid = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, HANDLE hFileIn, GUID* pgSubject);
 [[nodiscard]] inline std::expected<TFnCryptSIPRetrieveSubjectGuid, LoadError> ResolveCryptSIPRetrieveSubjectGuid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptSIPRetrieveSubjectGuid>(s_cache, ModuleName, "CryptSIPRetrieveSubjectGuid");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPRetrieveSubjectGuid(const wchar_t* fileName, HANDLE hFileIn, void* pgSubject) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPRetrieveSubjectGuid(const wchar_t* fileName, HANDLE hFileIn, GUID* pgSubject) noexcept
 {
     const auto fn = ResolveCryptSIPRetrieveSubjectGuid();
     if (!fn)
@@ -3936,13 +3936,13 @@ using TFnCryptSIPRetrieveSubjectGuid = std::int32_t(CBNT_WINAPI*)(const wchar_t*
     return (*fn)(fileName, hFileIn, pgSubject);
 }
 /// @brief Dynamic wrapper for `CryptSIPRetrieveSubjectGuidForCatalogFile` (ord=1225 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCryptSIPRetrieveSubjectGuidForCatalogFile = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, HANDLE hFileIn, void* pgSubject);
+using TFnCryptSIPRetrieveSubjectGuidForCatalogFile = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, HANDLE hFileIn, GUID* pgSubject);
 [[nodiscard]] inline std::expected<TFnCryptSIPRetrieveSubjectGuidForCatalogFile, LoadError> ResolveCryptSIPRetrieveSubjectGuidForCatalogFile() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCryptSIPRetrieveSubjectGuidForCatalogFile>(s_cache, ModuleName, "CryptSIPRetrieveSubjectGuidForCatalogFile");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPRetrieveSubjectGuidForCatalogFile(const wchar_t* fileName, HANDLE hFileIn, void* pgSubject) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCryptSIPRetrieveSubjectGuidForCatalogFile(const wchar_t* fileName, HANDLE hFileIn, GUID* pgSubject) noexcept
 {
     const auto fn = ResolveCryptSIPRetrieveSubjectGuidForCatalogFile();
     if (!fn)

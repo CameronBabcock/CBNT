@@ -281,13 +281,13 @@ using TFnFreeAddrInfoW = void(CBNT_WINAPI*)(void* pAddrInfo);
     return {};
 }
 /// @brief Dynamic wrapper for `GetAddrInfoExA` (ord=27 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnGetAddrInfoExA = std::int32_t(CBNT_WINAPI*)(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, void* nspId, const void* hints, void* ppResult, void* timeout, void* overlapped, void* completionRoutine, HANDLE* nameHandle);
+using TFnGetAddrInfoExA = std::int32_t(CBNT_WINAPI*)(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle);
 [[nodiscard]] inline std::expected<TFnGetAddrInfoExA, LoadError> ResolveGetAddrInfoExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAddrInfoExA>(s_cache, ModuleName, "GetAddrInfoExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExA(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, void* nspId, const void* hints, void* ppResult, void* timeout, void* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExA(const char* pName, const char* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
 {
     const auto fn = ResolveGetAddrInfoExA();
     if (!fn)
@@ -313,13 +313,13 @@ using TFnGetAddrInfoExCancel = std::int32_t(CBNT_WINAPI*)(HANDLE* handle);
     return (*fn)(handle);
 }
 /// @brief Dynamic wrapper for `GetAddrInfoExOverlappedResult` (ord=29 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetAddrInfoExOverlappedResult = std::int32_t(CBNT_WINAPI*)(void* overlapped);
+using TFnGetAddrInfoExOverlappedResult = std::int32_t(CBNT_WINAPI*)(OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnGetAddrInfoExOverlappedResult, LoadError> ResolveGetAddrInfoExOverlappedResult() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAddrInfoExOverlappedResult>(s_cache, ModuleName, "GetAddrInfoExOverlappedResult");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExOverlappedResult(void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExOverlappedResult(OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveGetAddrInfoExOverlappedResult();
     if (!fn)
@@ -329,13 +329,13 @@ using TFnGetAddrInfoExOverlappedResult = std::int32_t(CBNT_WINAPI*)(void* overla
     return (*fn)(overlapped);
 }
 /// @brief Dynamic wrapper for `GetAddrInfoExW` (ord=30 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnGetAddrInfoExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, void* nspId, const void* hints, void* ppResult, void* timeout, void* overlapped, void* completionRoutine, HANDLE* handle);
+using TFnGetAddrInfoExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* handle);
 [[nodiscard]] inline std::expected<TFnGetAddrInfoExW, LoadError> ResolveGetAddrInfoExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAddrInfoExW>(s_cache, ModuleName, "GetAddrInfoExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExW(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, void* nspId, const void* hints, void* ppResult, void* timeout, void* overlapped, void* completionRoutine, HANDLE* handle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAddrInfoExW(const wchar_t* pName, const wchar_t* pServiceName, std::uint32_t dwNameSpace, GUID* nspId, const void* hints, void* ppResult, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* handle) noexcept
 {
     const auto fn = ResolveGetAddrInfoExW();
     if (!fn)
@@ -441,13 +441,13 @@ using TFnProcessSocketNotifications = std::uint32_t(CBNT_WINAPI*)(HANDLE complet
     return (*fn)(completionPort, registrationCount, registrationInfos, timeoutMs, completionCount, completionPortEntries, receivedEntryCount);
 }
 /// @brief Dynamic wrapper for `SetAddrInfoExA` (ord=37 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
-using TFnSetAddrInfoExA = std::int32_t(CBNT_WINAPI*)(const char* pName, const char* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, void* nspId, void* timeout, void* overlapped, void* completionRoutine, HANDLE* nameHandle);
+using TFnSetAddrInfoExA = std::int32_t(CBNT_WINAPI*)(const char* pName, const char* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, GUID* nspId, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle);
 [[nodiscard]] inline std::expected<TFnSetAddrInfoExA, LoadError> ResolveSetAddrInfoExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetAddrInfoExA>(s_cache, ModuleName, "SetAddrInfoExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetAddrInfoExA(const char* pName, const char* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, void* nspId, void* timeout, void* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetAddrInfoExA(const char* pName, const char* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, GUID* nspId, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
 {
     const auto fn = ResolveSetAddrInfoExA();
     if (!fn)
@@ -457,13 +457,13 @@ using TFnSetAddrInfoExA = std::int32_t(CBNT_WINAPI*)(const char* pName, const ch
     return (*fn)(pName, pServiceName, pAddresses, dwAddressCount, blob, dwFlags, dwNameSpace, nspId, timeout, overlapped, completionRoutine, nameHandle);
 }
 /// @brief Dynamic wrapper for `SetAddrInfoExW` (ord=38 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
-using TFnSetAddrInfoExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName, const wchar_t* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, void* nspId, void* timeout, void* overlapped, void* completionRoutine, HANDLE* nameHandle);
+using TFnSetAddrInfoExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pName, const wchar_t* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, GUID* nspId, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle);
 [[nodiscard]] inline std::expected<TFnSetAddrInfoExW, LoadError> ResolveSetAddrInfoExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetAddrInfoExW>(s_cache, ModuleName, "SetAddrInfoExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetAddrInfoExW(const wchar_t* pName, const wchar_t* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, void* nspId, void* timeout, void* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetAddrInfoExW(const wchar_t* pName, const wchar_t* pServiceName, void* pAddresses, std::uint32_t dwAddressCount, void* blob, std::uint32_t dwFlags, std::uint32_t dwNameSpace, GUID* nspId, void* timeout, OVERLAPPED* overlapped, void* completionRoutine, HANDLE* nameHandle) noexcept
 {
     const auto fn = ResolveSetAddrInfoExW();
     if (!fn)
@@ -569,13 +569,13 @@ using TFnWSAAddressToStringW = std::int32_t(CBNT_WINAPI*)(void* address, std::ui
     return (*fn)(address, dwAddressLength, protocolInfo, addressString, addressStringLength);
 }
 /// @brief Dynamic wrapper for `WSAAdvertiseProvider` (ord=44 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWSAAdvertiseProvider = std::int32_t(CBNT_WINAPI*)(const void* puuidProviderId, void* pNSPv2Routine);
+using TFnWSAAdvertiseProvider = std::int32_t(CBNT_WINAPI*)(const GUID* puuidProviderId, void* pNSPv2Routine);
 [[nodiscard]] inline std::expected<TFnWSAAdvertiseProvider, LoadError> ResolveWSAAdvertiseProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAAdvertiseProvider>(s_cache, ModuleName, "WSAAdvertiseProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAAdvertiseProvider(const void* puuidProviderId, void* pNSPv2Routine) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAAdvertiseProvider(const GUID* puuidProviderId, void* pNSPv2Routine) noexcept
 {
     const auto fn = ResolveWSAAdvertiseProvider();
     if (!fn)
@@ -761,20 +761,20 @@ using TFnWSACloseEvent = std::int32_t(CBNT_WINAPI*)(void* hEvent);
     return (*fn)(hEvent);
 }
 /// @brief Dynamic wrapper for `WSAConnect` (ord=46 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnWSAConnect = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* context, void* context2);
+using TFnWSAConnect = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* sqos, void* gqos);
 [[nodiscard]] inline std::expected<TFnWSAConnect, LoadError> ResolveWSAConnect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAConnect>(s_cache, ModuleName, "WSAConnect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAConnect(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* context, void* context2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAConnect(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* sqos, void* gqos) noexcept
 {
     const auto fn = ResolveWSAConnect();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(s, name, namelen, callerData, calleeData, context, context2);
+    return (*fn)(s, name, namelen, callerData, calleeData, sqos, gqos);
 }
 /// @brief Dynamic wrapper for `WSAConnectByList` (ord=47 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=32B).
 using TFnWSAConnectByList = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, void* socketAddress, std::uint32_t* localAddressLength, void* localAddress, std::uint32_t* remoteAddressLength, void* remoteAddress, const void* timeout, void* reserved);
@@ -1033,20 +1033,20 @@ using TFnWSAGetOverlappedResult = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, v
     return (*fn)(s, overlapped, transfer, fWait, flags);
 }
 /// @brief Dynamic wrapper for `WSAGetQOSByName` (ord=69 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnWSAGetQOSByName = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, void* QOSName, void* context);
+using TFnWSAGetQOSByName = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, void* QOSName, void* qos);
 [[nodiscard]] inline std::expected<TFnWSAGetQOSByName, LoadError> ResolveWSAGetQOSByName() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAGetQOSByName>(s_cache, ModuleName, "WSAGetQOSByName");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAGetQOSByName(std::uintptr_t s, void* QOSName, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAGetQOSByName(std::uintptr_t s, void* QOSName, void* qos) noexcept
 {
     const auto fn = ResolveWSAGetQOSByName();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(s, QOSName, context);
+    return (*fn)(s, QOSName, qos);
 }
 /// @brief Dynamic wrapper for `WSAGetServiceClassInfoA` (ord=70 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
 using TFnWSAGetServiceClassInfoA = std::int32_t(CBNT_WINAPI*)(void* providerId, void* serviceClassId, std::uint32_t* bufSize, void* serviceClassInfo);
@@ -1113,36 +1113,36 @@ using TFnWSAGetServiceClassNameByClassIdW = std::int32_t(CBNT_WINAPI*)(void* ser
     return (*fn)(serviceClassId, serviceClassName, bufferLength);
 }
 /// @brief Dynamic wrapper for `WSAHtonl` (ord=74 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnWSAHtonl = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint32_t hostlong, std::uint32_t* netLong);
+using TFnWSAHtonl = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint32_t hostlong, std::uint32_t* netlong);
 [[nodiscard]] inline std::expected<TFnWSAHtonl, LoadError> ResolveWSAHtonl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAHtonl>(s_cache, ModuleName, "WSAHtonl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAHtonl(std::uintptr_t s, std::uint32_t hostlong, std::uint32_t* netLong) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAHtonl(std::uintptr_t s, std::uint32_t hostlong, std::uint32_t* netlong) noexcept
 {
     const auto fn = ResolveWSAHtonl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(s, hostlong, netLong);
+    return (*fn)(s, hostlong, netlong);
 }
 /// @brief Dynamic wrapper for `WSAHtons` (ord=75 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnWSAHtons = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint16_t hostshort, std::uint16_t* netShort);
+using TFnWSAHtons = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint16_t hostshort, std::uint16_t* netshort);
 [[nodiscard]] inline std::expected<TFnWSAHtons, LoadError> ResolveWSAHtons() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAHtons>(s_cache, ModuleName, "WSAHtons");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAHtons(std::uintptr_t s, std::uint16_t hostshort, std::uint16_t* netShort) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAHtons(std::uintptr_t s, std::uint16_t hostshort, std::uint16_t* netshort) noexcept
 {
     const auto fn = ResolveWSAHtons();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(s, hostshort, netShort);
+    return (*fn)(s, hostshort, netshort);
 }
 /// @brief Dynamic wrapper for `WSAInstallServiceClassA` (ord=76 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnWSAInstallServiceClassA = std::int32_t(CBNT_WINAPI*)(void* serviceClassInfo);
@@ -1209,20 +1209,20 @@ using TFnWSAIsBlocking = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `WSAJoinLeaf` (ord=79 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnWSAJoinLeaf = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* context, void* context2, std::uint32_t dwFlags);
+using TFnWSAJoinLeaf = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* sqos, void* gqos, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnWSAJoinLeaf, LoadError> ResolveWSAJoinLeaf() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAJoinLeaf>(s_cache, ModuleName, "WSAJoinLeaf");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeWSAJoinLeaf(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* context, void* context2, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeWSAJoinLeaf(std::uintptr_t s, const void* name, std::int32_t namelen, void* callerData, void* calleeData, void* sqos, void* gqos, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveWSAJoinLeaf();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(s, name, namelen, callerData, calleeData, context, context2, dwFlags);
+    return (*fn)(s, name, namelen, callerData, calleeData, sqos, gqos, dwFlags);
 }
 /// @brief Dynamic wrapper for `WSALookupServiceBeginA` (ord=80 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
 using TFnWSALookupServiceBeginA = std::int32_t(CBNT_WINAPI*)(void* restrictions, std::uint32_t dwControlFlags, HANDLE* lookup);
@@ -1321,36 +1321,36 @@ using TFnWSANSPIoctl = std::int32_t(CBNT_WINAPI*)(HANDLE hLookup, std::uint32_t 
     return (*fn)(hLookup, dwControlCode, inBuffer, cbInBuffer, outBuffer, cbOutBuffer, bytesReturned, completion);
 }
 /// @brief Dynamic wrapper for `WSANtohl` (ord=86 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnWSANtohl = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint32_t netlong, std::uint32_t* hostLong);
+using TFnWSANtohl = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint32_t netlong, std::uint32_t* hostlong);
 [[nodiscard]] inline std::expected<TFnWSANtohl, LoadError> ResolveWSANtohl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSANtohl>(s_cache, ModuleName, "WSANtohl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSANtohl(std::uintptr_t s, std::uint32_t netlong, std::uint32_t* hostLong) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSANtohl(std::uintptr_t s, std::uint32_t netlong, std::uint32_t* hostlong) noexcept
 {
     const auto fn = ResolveWSANtohl();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(s, netlong, hostLong);
+    return (*fn)(s, netlong, hostlong);
 }
 /// @brief Dynamic wrapper for `WSANtohs` (ord=87 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnWSANtohs = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint16_t netshort, std::uint16_t* hostShort);
+using TFnWSANtohs = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, std::uint16_t netshort, std::uint16_t* hostshort);
 [[nodiscard]] inline std::expected<TFnWSANtohs, LoadError> ResolveWSANtohs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSANtohs>(s_cache, ModuleName, "WSANtohs");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSANtohs(std::uintptr_t s, std::uint16_t netshort, std::uint16_t* hostShort) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSANtohs(std::uintptr_t s, std::uint16_t netshort, std::uint16_t* hostshort) noexcept
 {
     const auto fn = ResolveWSANtohs();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(s, netshort, hostShort);
+    return (*fn)(s, netshort, hostshort);
 }
 /// @brief Dynamic wrapper for `WSAPoll` (ord=88 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
 using TFnWSAPoll = std::int32_t(CBNT_WINAPI*)(void* fdArray, std::uint32_t fds, std::int32_t timeout);
@@ -1449,13 +1449,13 @@ using TFnWSARecvFrom = std::int32_t(CBNT_WINAPI*)(std::uintptr_t s, void* buffer
     return (*fn)(s, buffers, dwBufferCount, numberOfBytesRecvd, flags, from, fromlen, overlapped, completionRoutine);
 }
 /// @brief Dynamic wrapper for `WSARemoveServiceClass` (ord=94 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnWSARemoveServiceClass = std::int32_t(CBNT_WINAPI*)(void* serviceClassId);
+using TFnWSARemoveServiceClass = std::int32_t(CBNT_WINAPI*)(GUID* serviceClassId);
 [[nodiscard]] inline std::expected<TFnWSARemoveServiceClass, LoadError> ResolveWSARemoveServiceClass() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSARemoveServiceClass>(s_cache, ModuleName, "WSARemoveServiceClass");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSARemoveServiceClass(void* serviceClassId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSARemoveServiceClass(GUID* serviceClassId) noexcept
 {
     const auto fn = ResolveWSARemoveServiceClass();
     if (!fn)
@@ -1706,13 +1706,13 @@ using TFnWSAStringToAddressW = std::int32_t(CBNT_WINAPI*)(wchar_t* addressString
     return (*fn)(addressString, addressFamily, protocolInfo, address, addressLength);
 }
 /// @brief Dynamic wrapper for `WSAUnadvertiseProvider` (ord=123 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnWSAUnadvertiseProvider = std::int32_t(CBNT_WINAPI*)(const void* puuidProviderId);
+using TFnWSAUnadvertiseProvider = std::int32_t(CBNT_WINAPI*)(const GUID* puuidProviderId);
 [[nodiscard]] inline std::expected<TFnWSAUnadvertiseProvider, LoadError> ResolveWSAUnadvertiseProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSAUnadvertiseProvider>(s_cache, ModuleName, "WSAUnadvertiseProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAUnadvertiseProvider(const void* puuidProviderId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSAUnadvertiseProvider(const GUID* puuidProviderId) noexcept
 {
     const auto fn = ResolveWSAUnadvertiseProvider();
     if (!fn)
@@ -1770,13 +1770,13 @@ using TFnWSApSetPostRoutine = std::uintptr_t(CBNT_WINAPI*)(void* callback1);
     return (*fn)(callback1);
 }
 /// @brief Dynamic wrapper for `WSCDeinstallProvider` (ord=126 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWSCDeinstallProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, std::int32_t* outInt);
+using TFnWSCDeinstallProvider = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCDeinstallProvider, LoadError> ResolveWSCDeinstallProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCDeinstallProvider>(s_cache, ModuleName, "WSCDeinstallProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCDeinstallProvider(void* providerId, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCDeinstallProvider(GUID* providerId, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCDeinstallProvider();
     if (!fn)
@@ -1786,13 +1786,13 @@ using TFnWSCDeinstallProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, std
     return (*fn)(providerId, outInt);
 }
 /// @brief Dynamic wrapper for `WSCDeinstallProvider32` (ord=127 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCDeinstallProvider32 = std::int32_t(CBNT_WINAPI*)(void* providerId, std::int32_t* outInt);
+using TFnWSCDeinstallProvider32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCDeinstallProvider32, LoadError> ResolveWSCDeinstallProvider32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCDeinstallProvider32>(s_cache, ModuleName, "WSCDeinstallProvider32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCDeinstallProvider32(void* providerId, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCDeinstallProvider32(GUID* providerId, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCDeinstallProvider32();
     if (!fn)
@@ -1818,13 +1818,13 @@ using TFnWSCDeinstallProviderEx = std::uintptr_t(CBNT_WINAPI*)(void* providerId,
     return (*fn)(providerId, outInt, contextValue);
 }
 /// @brief Dynamic wrapper for `WSCEnableNSProvider` (ord=129 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWSCEnableNSProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, std::int32_t fEnable);
+using TFnWSCEnableNSProvider = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::int32_t fEnable);
 [[nodiscard]] inline std::expected<TFnWSCEnableNSProvider, LoadError> ResolveWSCEnableNSProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCEnableNSProvider>(s_cache, ModuleName, "WSCEnableNSProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCEnableNSProvider(void* providerId, std::int32_t fEnable) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCEnableNSProvider(GUID* providerId, std::int32_t fEnable) noexcept
 {
     const auto fn = ResolveWSCEnableNSProvider();
     if (!fn)
@@ -1834,13 +1834,13 @@ using TFnWSCEnableNSProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, std:
     return (*fn)(providerId, fEnable);
 }
 /// @brief Dynamic wrapper for `WSCEnableNSProvider32` (ord=130 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCEnableNSProvider32 = std::int32_t(CBNT_WINAPI*)(void* providerId, std::int32_t fEnable);
+using TFnWSCEnableNSProvider32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::int32_t fEnable);
 [[nodiscard]] inline std::expected<TFnWSCEnableNSProvider32, LoadError> ResolveWSCEnableNSProvider32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCEnableNSProvider32>(s_cache, ModuleName, "WSCEnableNSProvider32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCEnableNSProvider32(void* providerId, std::int32_t fEnable) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCEnableNSProvider32(GUID* providerId, std::int32_t fEnable) noexcept
 {
     const auto fn = ResolveWSCEnableNSProvider32();
     if (!fn)
@@ -2026,13 +2026,13 @@ using TFnWSCGetProviderPath32 = std::int32_t(CBNT_WINAPI*)(void* providerId, wch
     return (*fn)(providerId, providerDllPath, providerDllPathLen, errNo);
 }
 /// @brief Dynamic wrapper for `WSCInstallNameSpace` (ord=142 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWSCInstallNameSpace = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId);
+using TFnWSCInstallNameSpace = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId);
 [[nodiscard]] inline std::expected<TFnWSCInstallNameSpace, LoadError> ResolveWSCInstallNameSpace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCInstallNameSpace>(s_cache, ModuleName, "WSCInstallNameSpace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpace(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpace(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId) noexcept
 {
     const auto fn = ResolveWSCInstallNameSpace();
     if (!fn)
@@ -2042,13 +2042,13 @@ using TFnWSCInstallNameSpace = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, w
     return (*fn)(identifier, pathName, dwNameSpace, dwVersion, providerId);
 }
 /// @brief Dynamic wrapper for `WSCInstallNameSpace32` (ord=143 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCInstallNameSpace32 = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId);
+using TFnWSCInstallNameSpace32 = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId);
 [[nodiscard]] inline std::expected<TFnWSCInstallNameSpace32, LoadError> ResolveWSCInstallNameSpace32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCInstallNameSpace32>(s_cache, ModuleName, "WSCInstallNameSpace32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpace32(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpace32(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId) noexcept
 {
     const auto fn = ResolveWSCInstallNameSpace32();
     if (!fn)
@@ -2058,13 +2058,13 @@ using TFnWSCInstallNameSpace32 = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier,
     return (*fn)(identifier, pathName, dwNameSpace, dwVersion, providerId);
 }
 /// @brief Dynamic wrapper for `WSCInstallNameSpaceEx` (ord=144 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnWSCInstallNameSpaceEx = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId, void* providerSpecific);
+using TFnWSCInstallNameSpaceEx = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId, void* providerSpecific);
 [[nodiscard]] inline std::expected<TFnWSCInstallNameSpaceEx, LoadError> ResolveWSCInstallNameSpaceEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCInstallNameSpaceEx>(s_cache, ModuleName, "WSCInstallNameSpaceEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpaceEx(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId, void* providerSpecific) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpaceEx(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId, void* providerSpecific) noexcept
 {
     const auto fn = ResolveWSCInstallNameSpaceEx();
     if (!fn)
@@ -2090,13 +2090,13 @@ using TFnWSCInstallNameSpaceEx2 = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier
     return (*fn)(identifier, pathName, dwNameSpace, dwVersion, providerId, providerSpecific, contextValue);
 }
 /// @brief Dynamic wrapper for `WSCInstallNameSpaceEx32` (ord=146 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCInstallNameSpaceEx32 = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId, void* providerSpecific);
+using TFnWSCInstallNameSpaceEx32 = std::int32_t(CBNT_WINAPI*)(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId, void* providerSpecific);
 [[nodiscard]] inline std::expected<TFnWSCInstallNameSpaceEx32, LoadError> ResolveWSCInstallNameSpaceEx32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCInstallNameSpaceEx32>(s_cache, ModuleName, "WSCInstallNameSpaceEx32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpaceEx32(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, void* providerId, void* providerSpecific) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallNameSpaceEx32(wchar_t* identifier, wchar_t* pathName, std::uint32_t dwNameSpace, std::uint32_t dwVersion, GUID* providerId, void* providerSpecific) noexcept
 {
     const auto fn = ResolveWSCInstallNameSpaceEx32();
     if (!fn)
@@ -2106,13 +2106,13 @@ using TFnWSCInstallNameSpaceEx32 = std::int32_t(CBNT_WINAPI*)(wchar_t* identifie
     return (*fn)(identifier, pathName, dwNameSpace, dwVersion, providerId, providerSpecific);
 }
 /// @brief Dynamic wrapper for `WSCInstallProvider` (ord=147 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWSCInstallProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
+using TFnWSCInstallProvider = std::int32_t(CBNT_WINAPI*)(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCInstallProvider, LoadError> ResolveWSCInstallProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCInstallProvider>(s_cache, ModuleName, "WSCInstallProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallProvider(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallProvider(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCInstallProvider();
     if (!fn)
@@ -2122,13 +2122,13 @@ using TFnWSCInstallProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, const
     return (*fn)(providerId, providerDllPath, protocolInfoList, dwNumberOfEntries, outInt);
 }
 /// @brief Dynamic wrapper for `WSCInstallProvider64_32` (ord=148 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCInstallProvider64_32 = std::int32_t(CBNT_WINAPI*)(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
+using TFnWSCInstallProvider64_32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCInstallProvider64_32, LoadError> ResolveWSCInstallProvider64_32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCInstallProvider64_32>(s_cache, ModuleName, "WSCInstallProvider64_32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallProvider64_32(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCInstallProvider64_32(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCInstallProvider64_32();
     if (!fn)
@@ -2202,13 +2202,13 @@ using TFnWSCSetApplicationCategoryEx = std::uintptr_t(CBNT_WINAPI*)(const wchar_
     return (*fn)(src, pathLength, data, extraLength, permittedLspCategories, pPrevPermLspCat, outInt, contextValue);
 }
 /// @brief Dynamic wrapper for `WSCSetProviderInfo` (ord=154 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnWSCSetProviderInfo = std::int32_t(CBNT_WINAPI*)(void* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt);
+using TFnWSCSetProviderInfo = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCSetProviderInfo, LoadError> ResolveWSCSetProviderInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCSetProviderInfo>(s_cache, ModuleName, "WSCSetProviderInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCSetProviderInfo(void* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCSetProviderInfo(GUID* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCSetProviderInfo();
     if (!fn)
@@ -2218,13 +2218,13 @@ using TFnWSCSetProviderInfo = std::int32_t(CBNT_WINAPI*)(void* providerId, std::
     return (*fn)(providerId, infoType, info, infoSize, flags, outInt);
 }
 /// @brief Dynamic wrapper for `WSCSetProviderInfo32` (ord=155 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCSetProviderInfo32 = std::int32_t(CBNT_WINAPI*)(void* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt);
+using TFnWSCSetProviderInfo32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCSetProviderInfo32, LoadError> ResolveWSCSetProviderInfo32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCSetProviderInfo32>(s_cache, ModuleName, "WSCSetProviderInfo32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCSetProviderInfo32(void* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCSetProviderInfo32(GUID* providerId, std::uint32_t infoType, std::uint8_t* info, std::size_t infoSize, std::uint32_t flags, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCSetProviderInfo32();
     if (!fn)
@@ -2234,13 +2234,13 @@ using TFnWSCSetProviderInfo32 = std::int32_t(CBNT_WINAPI*)(void* providerId, std
     return (*fn)(providerId, infoType, info, infoSize, flags, outInt);
 }
 /// @brief Dynamic wrapper for `WSCUnInstallNameSpace` (ord=156 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnWSCUnInstallNameSpace = std::int32_t(CBNT_WINAPI*)(void* providerId);
+using TFnWSCUnInstallNameSpace = std::int32_t(CBNT_WINAPI*)(GUID* providerId);
 [[nodiscard]] inline std::expected<TFnWSCUnInstallNameSpace, LoadError> ResolveWSCUnInstallNameSpace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCUnInstallNameSpace>(s_cache, ModuleName, "WSCUnInstallNameSpace");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUnInstallNameSpace(void* providerId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUnInstallNameSpace(GUID* providerId) noexcept
 {
     const auto fn = ResolveWSCUnInstallNameSpace();
     if (!fn)
@@ -2250,13 +2250,13 @@ using TFnWSCUnInstallNameSpace = std::int32_t(CBNT_WINAPI*)(void* providerId);
     return (*fn)(providerId);
 }
 /// @brief Dynamic wrapper for `WSCUnInstallNameSpace32` (ord=157 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCUnInstallNameSpace32 = std::int32_t(CBNT_WINAPI*)(void* providerId);
+using TFnWSCUnInstallNameSpace32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId);
 [[nodiscard]] inline std::expected<TFnWSCUnInstallNameSpace32, LoadError> ResolveWSCUnInstallNameSpace32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCUnInstallNameSpace32>(s_cache, ModuleName, "WSCUnInstallNameSpace32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUnInstallNameSpace32(void* providerId) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUnInstallNameSpace32(GUID* providerId) noexcept
 {
     const auto fn = ResolveWSCUnInstallNameSpace32();
     if (!fn)
@@ -2282,13 +2282,13 @@ using TFnWSCUnInstallNameSpaceEx2 = std::int32_t(CBNT_WINAPI*)(void* providerId,
     return (*fn)(providerId, contextValue);
 }
 /// @brief Dynamic wrapper for `WSCUpdateProvider` (ord=159 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWSCUpdateProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
+using TFnWSCUpdateProvider = std::int32_t(CBNT_WINAPI*)(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCUpdateProvider, LoadError> ResolveWSCUpdateProvider() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCUpdateProvider>(s_cache, ModuleName, "WSCUpdateProvider");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUpdateProvider(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUpdateProvider(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCUpdateProvider();
     if (!fn)
@@ -2298,13 +2298,13 @@ using TFnWSCUpdateProvider = std::int32_t(CBNT_WINAPI*)(void* providerId, const 
     return (*fn)(providerId, providerDllPath, protocolInfoList, dwNumberOfEntries, outInt);
 }
 /// @brief Dynamic wrapper for `WSCUpdateProvider32` (ord=160 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCUpdateProvider32 = std::int32_t(CBNT_WINAPI*)(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
+using TFnWSCUpdateProvider32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnWSCUpdateProvider32, LoadError> ResolveWSCUpdateProvider32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCUpdateProvider32>(s_cache, ModuleName, "WSCUpdateProvider32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUpdateProvider32(void* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCUpdateProvider32(GUID* providerId, const wchar_t* providerDllPath, void* protocolInfoList, std::uint32_t dwNumberOfEntries, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveWSCUpdateProvider32();
     if (!fn)
@@ -2330,13 +2330,13 @@ using TFnWSCUpdateProviderEx = std::uintptr_t(CBNT_WINAPI*)(void* providerId, co
     return (*fn)(providerId, providerDllPath, protocolInfoList, dwNumberOfEntries, outValue, inputWords);
 }
 /// @brief Dynamic wrapper for `WSCWriteNameSpaceOrder` (ord=162 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnWSCWriteNameSpaceOrder = std::int32_t(CBNT_WINAPI*)(void* providerId, std::uint32_t dwNumberOfEntries);
+using TFnWSCWriteNameSpaceOrder = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::uint32_t dwNumberOfEntries);
 [[nodiscard]] inline std::expected<TFnWSCWriteNameSpaceOrder, LoadError> ResolveWSCWriteNameSpaceOrder() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCWriteNameSpaceOrder>(s_cache, ModuleName, "WSCWriteNameSpaceOrder");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCWriteNameSpaceOrder(void* providerId, std::uint32_t dwNumberOfEntries) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCWriteNameSpaceOrder(GUID* providerId, std::uint32_t dwNumberOfEntries) noexcept
 {
     const auto fn = ResolveWSCWriteNameSpaceOrder();
     if (!fn)
@@ -2346,13 +2346,13 @@ using TFnWSCWriteNameSpaceOrder = std::int32_t(CBNT_WINAPI*)(void* providerId, s
     return (*fn)(providerId, dwNumberOfEntries);
 }
 /// @brief Dynamic wrapper for `WSCWriteNameSpaceOrder32` (ord=163 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnWSCWriteNameSpaceOrder32 = std::int32_t(CBNT_WINAPI*)(void* providerId, std::uint32_t dwNumberOfEntries);
+using TFnWSCWriteNameSpaceOrder32 = std::int32_t(CBNT_WINAPI*)(GUID* providerId, std::uint32_t dwNumberOfEntries);
 [[nodiscard]] inline std::expected<TFnWSCWriteNameSpaceOrder32, LoadError> ResolveWSCWriteNameSpaceOrder32() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWSCWriteNameSpaceOrder32>(s_cache, ModuleName, "WSCWriteNameSpaceOrder32");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCWriteNameSpaceOrder32(void* providerId, std::uint32_t dwNumberOfEntries) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWSCWriteNameSpaceOrder32(GUID* providerId, std::uint32_t dwNumberOfEntries) noexcept
 {
     const auto fn = ResolveWSCWriteNameSpaceOrder32();
     if (!fn)

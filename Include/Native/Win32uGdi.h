@@ -9218,24 +9218,24 @@ using TFnNtGdiStrokePath = WinBool(CBNT_NTAPI*)(HDC hdc);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiSwapBuffers` (SDK-verified, Build 10.0.26340.10032 ref SSN 0x132B, `sa=0`).
-/// @param param1 [in] Source type `HDC`.
+/// @param deviceContext [in] Source type `HDC`.
 /// @return `WinBool`
 /// @note Kernel stub: `win32kfull.sys!NtGdiSwapBuffers` (0x3601B0), ordinal 656, source `sdk_header:wingdi.h(SwapBuffers)`.
-using TFnNtGdiSwapBuffers = WinBool(CBNT_NTAPI*)(HDC param1);
+using TFnNtGdiSwapBuffers = WinBool(CBNT_NTAPI*)(HDC deviceContext);
 /// @brief Dynamically resolves `NtGdiSwapBuffers` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnNtGdiSwapBuffers, NativeError> ResolveNtGdiSwapBuffers() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnNtGdiSwapBuffers>(s_cache, ModuleNames::Win32u, "NtGdiSwapBuffers");
 }
-[[nodiscard]] inline std::expected<WinBool, NativeError> InvokeNtGdiSwapBuffers(HDC param1) noexcept
+[[nodiscard]] inline std::expected<WinBool, NativeError> InvokeNtGdiSwapBuffers(HDC deviceContext) noexcept
 {
     const auto fn = ResolveNtGdiSwapBuffers();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param1);
+    return (*fn)(deviceContext);
 }
 
 /// @brief Win32k/DXGK system call `NtGdiTransformPoints` (clean-room kernel binary inference, Build 10.0.26340.10032 ref SSN 0x106B, `sa=1`).

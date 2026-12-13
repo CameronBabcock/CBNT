@@ -276,13 +276,13 @@ using TFnRtlAllocateHandle = void*(CBNT_NTAPI*)(const std::uint32_t* inputBuffer
 /// @brief Exported ntdll routine `RtlApplicationVerifierStop` (manual-audited, ordinal 769, RVA 0x137FF0).
 /// @param code [in] Source type `ULONG_PTR`.
 /// @param message [in] Source type `PCSTR`.
-/// @param param1 [in,out] Source type `PVOID`.
+/// @param verifierParameter1 [in,out] Source type `PVOID`.
 /// @param description1 [in,out] Source type `PCSTR`.
-/// @param param2 [in] Source type `PVOID`.
+/// @param verifierParameter2 [in] Source type `PVOID`.
 /// @param description2 [in] Source type `PCSTR`.
-/// @param param3 [in] Source type `PVOID`.
+/// @param verifierParameter3 [in] Source type `PVOID`.
 /// @param description3 [in] Source type `PCSTR`.
-/// @param param4 [in] Source type `PVOID`.
+/// @param verifierParameter4 [in] Source type `PVOID`.
 /// @param description4 [in] Source type `PCSTR`.
 /// @return `void`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=40B, callconv=NTAPI).
@@ -291,13 +291,13 @@ using TFnRtlAllocateHandle = void*(CBNT_NTAPI*)(const std::uint32_t* inputBuffer
 using TFnRtlApplicationVerifierStop = void(CBNT_NTAPI*)(
     ULongPtr code,
     const char* message,
-    void* param1,
+    void* verifierParameter1,
     const char* description1,
-    void* param2,
+    void* verifierParameter2,
     const char* description2,
-    void* param3,
+    void* verifierParameter3,
     const char* description3,
-    void* param4,
+    void* verifierParameter4,
     const char* description4);
 /// @brief Dynamically resolves `RtlApplicationVerifierStop` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnRtlApplicationVerifierStop, NativeError> ResolveRtlApplicationVerifierStop() noexcept
@@ -308,13 +308,13 @@ using TFnRtlApplicationVerifierStop = void(CBNT_NTAPI*)(
 [[nodiscard]] inline std::expected<void, NativeError> InvokeRtlApplicationVerifierStop(
     ULongPtr code,
     const char* message,
-    void* param1,
+    void* verifierParameter1,
     const char* description1,
-    void* param2,
+    void* verifierParameter2,
     const char* description2,
-    void* param3,
+    void* verifierParameter3,
     const char* description3,
-    void* param4,
+    void* verifierParameter4,
     const char* description4) noexcept
 {
     const auto fn = ResolveRtlApplicationVerifierStop();
@@ -322,7 +322,7 @@ using TFnRtlApplicationVerifierStop = void(CBNT_NTAPI*)(
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(code, message, param1, description1, param2, description2, param3, description3, param4, description4);
+    (*fn)(code, message, verifierParameter1, description1, verifierParameter2, description2, verifierParameter3, description3, verifierParameter4, description4);
     return {};
 }
 
@@ -1140,7 +1140,7 @@ using TFnRtlCreateBootStatusDataFile = NtStatus(CBNT_NTAPI*)(const wchar_t* file
 /// @brief Exported ntdll routine `RtlCreateBoundaryDescriptor` (clean-room binary inference, ordinal 866, RVA 0xEF1D0).
 /// @param name [in] Source type `PUNICODE_STRING`.
 /// @param flags [in] Source type `ULONG`.
-/// @return `NtStatus`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Win32 callers: `kernel32!CreateBoundaryDescriptorA`, `kernelbase!CreateBoundaryDescriptorW`
 using TFnRtlCreateBoundaryDescriptor = void*(CBNT_NTAPI*)(UnicodeString* name, std::uint32_t flags);
@@ -1163,7 +1163,7 @@ using TFnRtlCreateBoundaryDescriptor = void*(CBNT_NTAPI*)(UnicodeString* name, s
 /// @brief Exported ntdll routine `RtlCreateQueryDebugBuffer` (clean-room binary inference, ordinal 878, RVA 0xF58A0).
 /// @param he [in,optional] Source type `PVOID`.
 /// @param unusedArg2 [in] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtAllocateVirtualMemory`, `NtClose`, `NtCreateSection`, `NtFreeVirtualMemory`, `NtMapViewOfSection`, `NtUnmapViewOfSection`
 /// @note Win32 callers: `kernel32!Heap32First`, `kernel32!Heap32Next`
@@ -5371,7 +5371,7 @@ using TFnRtlRbRemoveNode = NtStatus(CBNT_NTAPI*)(RtlRbTree* tree, RtlBalancedNod
 
 /// @brief Exported ntdll routine `RtlRcuAllocate` (clean-room binary inference, ordinal 1430, RVA 0x14D180).
 /// @param rcuAllocateContext [in] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
 using TFnRtlRcuAllocate = void*(CBNT_NTAPI*)(ULongPtr rcuAllocateContext);
 /// @brief Dynamically resolves `RtlRcuAllocate` (build-adaptive, lock-free cached).
@@ -6647,7 +6647,7 @@ using TFnRtlTraceDatabaseAdd = NtStatus(CBNT_NTAPI*)(
 /// @param flags [in] Source type `ULONG_PTR`.
 /// @param tag [in] Source type `ULONG_PTR`.
 /// @param hashFunction [in,optional] Source type `ULONG_PTR`.
-/// @return `NtStatus`.
+/// @return `void*`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=20B, callconv=NTAPI).
 /// @note Kernel path: `NtAllocateVirtualMemory`
 using TFnRtlTraceDatabaseCreate = void*(CBNT_NTAPI*)(

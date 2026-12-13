@@ -95,7 +95,7 @@ std::int32_t CallWStrScanf(UCRT::TFn_stdio_common_vswscanf fn, std::uint64_t opt
     return r;
 }
 
-std::int32_t CallFilePrintf(UCRT::TFn_stdio_common_vfprintf fn, std::uint64_t opt, void* stream, const char* fmt, ...)
+std::int32_t CallFilePrintf(UCRT::TFn_stdio_common_vfprintf fn, std::uint64_t opt, FILE* stream, const char* fmt, ...)
 {
     va_list ap{};
     va_start(ap, fmt);
@@ -104,7 +104,7 @@ std::int32_t CallFilePrintf(UCRT::TFn_stdio_common_vfprintf fn, std::uint64_t op
     return r;
 }
 
-std::int32_t CallFileScanf(UCRT::TFn_stdio_common_vfscanf fn, std::uint64_t opt, void* stream, const char* fmt, ...)
+std::int32_t CallFileScanf(UCRT::TFn_stdio_common_vfscanf fn, std::uint64_t opt, FILE* stream, const char* fmt, ...)
 {
     va_list ap{};
     va_start(ap, fmt);
@@ -113,7 +113,7 @@ std::int32_t CallFileScanf(UCRT::TFn_stdio_common_vfscanf fn, std::uint64_t opt,
     return r;
 }
 
-std::int32_t CallWFilePrintf(UCRT::TFn_stdio_common_vfwprintf fn, std::uint64_t opt, void* stream, const wchar_t* fmt, ...)
+std::int32_t CallWFilePrintf(UCRT::TFn_stdio_common_vfwprintf fn, std::uint64_t opt, FILE* stream, const wchar_t* fmt, ...)
 {
     va_list ap{};
     va_start(ap, fmt);
@@ -122,7 +122,7 @@ std::int32_t CallWFilePrintf(UCRT::TFn_stdio_common_vfwprintf fn, std::uint64_t 
     return r;
 }
 
-std::int32_t CallWFileScanf(UCRT::TFn_stdio_common_vfwscanf fn, std::uint64_t opt, void* stream, const wchar_t* fmt, ...)
+std::int32_t CallWFileScanf(UCRT::TFn_stdio_common_vfwscanf fn, std::uint64_t opt, FILE* stream, const wchar_t* fmt, ...)
 {
     va_list ap{};
     va_start(ap, fmt);
@@ -158,7 +158,7 @@ int ChildUcrtStdinReaders()
         narrowPathA[i] = static_cast<char>(narrowPathW[i]);
     }
 
-    void* wf = nullptr;
+    FILE* wf = nullptr;
     if (UCRT::Invokefopen_s(&wf, narrowPathA.c_str(), "wb").value_or(1) != 0 || wf == nullptr)
     {
         return 11;
@@ -167,12 +167,12 @@ int ChildUcrtStdinReaders()
     childVerify.VerifyNe(UCRT::Invokefwrite(narrowData, 1U, std::strlen(narrowData), wf), 0ULL, "Invokefwrite");
     childVerify.VerifyEq(UCRT::Invokefclose(wf), 0ULL, "Invokefclose");
 
-    void* stdinStream = UCRT::Invoke_acrt_iob_func(0U).value_or(nullptr);
+    FILE* stdinStream = UCRT::Invoke_acrt_iob_func(0U).value_or(nullptr);
     if (stdinStream == nullptr)
     {
         return 12;
     }
-    void* reopened = nullptr;
+    FILE* reopened = nullptr;
     if (UCRT::Invokefreopen_s(&reopened, narrowPathA.c_str(), "rb", stdinStream).value_or(1) != 0 || reopened == nullptr)
     {
         return 13;
@@ -191,7 +191,7 @@ int ChildUcrtStdinReaders()
 
     // 2. Wide stdin readers: getwchar, _fgetwchar, _o_getwchar, _o__fgetwchar, _getws, _getws_s, _o__getws, _o__getws_s
     const std::wstring widePathW = td.ChildPath(L"stdin_wide.txt");
-    void* wf2 = nullptr;
+    FILE* wf2 = nullptr;
     if (UCRT::Invoke_wfopen_s(&wf2, widePathW.c_str(), L"w").value_or(1) != 0 || wf2 == nullptr)
     {
         return 30;
@@ -200,7 +200,7 @@ int ChildUcrtStdinReaders()
     childVerify.VerifyNe(UCRT::Invokefwrite(wideAsciiData, 1U, std::strlen(wideAsciiData), wf2), 0ULL, "Invokefwrite");
     childVerify.VerifyEq(UCRT::Invokefclose(wf2), 0ULL, "Invokefclose");
 
-    void* reopenedW = nullptr;
+    FILE* reopenedW = nullptr;
     if (UCRT::Invoke_wfreopen_s(&reopenedW, widePathW.c_str(), L"r", stdinStream).value_or(1) != 0 || reopenedW == nullptr)
     {
         return 31;
@@ -447,7 +447,7 @@ TEST(Func_CapUcrtBase, StdioCommonAll36FormattersAndScanners)
     {
         nfPathA[i] = static_cast<char>(nfPathW[i]);
     }
-    void* fp = nullptr;
+    FILE* fp = nullptr;
     ASSERT_EQ(UCRT::Invokefopen_s(&fp, nfPathA.c_str(), "w+b").value_or(1), 0);
     ASSERT_NE(fp, nullptr);
 
@@ -487,7 +487,7 @@ TEST(Func_CapUcrtBase, StdioCommonAll36FormattersAndScanners)
 
     // Wide FILE* stream
     const std::wstring wfPathW = td.ChildPath(L"wide_stream.txt");
-    void* wfp = nullptr;
+    FILE* wfp = nullptr;
     ASSERT_EQ(UCRT::Invoke_wfopen_s(&wfp, wfPathW.c_str(), L"w+").value_or(1), 0);
     ASSERT_NE(wfp, nullptr);
 

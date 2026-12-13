@@ -671,12 +671,13 @@ TEST(Func_KernelBase32_ProcSyncNlsAndChild, NlsTimeSystemModuleAtomIniRegistrySe
         EXPECT_NE(KB::InvokeCreateWellKnownSid(WinWorldSid, nullptr, wkSid.data(), &wkLen).value(), 0);
         EXPECT_NE(KB::InvokeEqualSid(worldSid, wkSid.data()).value(), 0);
 
-        std::array<std::uint8_t, 256U> aclBuf{};
-        EXPECT_NE(KB::InvokeInitializeAcl(aclBuf.data(), static_cast<std::uint32_t>(aclBuf.size()), ACL_REVISION).value(), 0);
-        EXPECT_NE(KB::InvokeAddAccessAllowedAce(aclBuf.data(), ACL_REVISION, GENERIC_READ, worldSid).value(), 0);
+        alignas(ACL) std::array<std::uint8_t, 256U> aclBuf{};
+        PACL pAcl = std::bit_cast<PACL>(aclBuf.data());
+        EXPECT_NE(KB::InvokeInitializeAcl(pAcl, static_cast<std::uint32_t>(aclBuf.size()), ACL_REVISION).value(), 0);
+        EXPECT_NE(KB::InvokeAddAccessAllowedAce(pAcl, ACL_REVISION, GENERIC_READ, worldSid).value(), 0);
         SECURITY_DESCRIPTOR sd{};
         EXPECT_NE(KB::InvokeInitializeSecurityDescriptor(&sd, SECURITY_DESCRIPTOR_REVISION).value(), 0);
-        EXPECT_NE(KB::InvokeSetSecurityDescriptorDacl(&sd, TRUE, aclBuf.data(), FALSE).value(), 0);
+        EXPECT_NE(KB::InvokeSetSecurityDescriptorDacl(&sd, TRUE, pAcl, FALSE).value(), 0);
         EXPECT_NE(KB::InvokeIsValidSecurityDescriptor(&sd).value(), 0);
         EXPECT_GT(KB::InvokeGetSecurityDescriptorLength(&sd).value(), 0U);
         CbNt::Testing::ExpectVoidAbiCall(KB::InvokeFreeSid(worldSid), "InvokeFreeSid");

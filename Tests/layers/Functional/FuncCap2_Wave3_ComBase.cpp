@@ -78,6 +78,17 @@ constexpr GUID kCbIidIUnknown{ 0x00000000U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x
 constexpr GUID kCbIidIClassFactory{ 0x00000001U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
 constexpr GUID kCbIidIAptShutdown{ 0xA2F05A09U, 0x27A2U, 0x42B5U, { 0xBCU, 0x0EU, 0xACU, 0x16U, 0x3EU, 0xF4U, 0x9DU, 0x9BU } };
 constexpr GUID kCbBogusClsid{ 0xCB991122U, 0x3344U, 0x5566U, { 0x77U, 0x88U, 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0x02U } };
+constexpr GUID kCbBogusClsid2{ 0xCB991122U, 0x3344U, 0x5566U, { 0x77U, 0x88U, 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0x03U } };
+
+struct CbIStreamSeek
+{
+    void* qi;
+    void* ar;
+    void* rl;
+    void* rd;
+    void* wr;
+    std::int32_t(__stdcall* Seek)(void*, LARGE_INTEGER, std::uint32_t, ULARGE_INTEGER*);
+};
 
 std::int32_t __stdcall CbMockQI(void* self, const GUID* riid, void** ppv) noexcept
 {
@@ -152,16 +163,25 @@ bool RunCbSeh(Fn&& fn) noexcept
 // Mock vtable slots 0..35 for LIVE execution of ComBase NdrProxyForwardingFunction3..32
 // ============================================================================
 std::atomic<std::uint64_t> g_cbFwdHitMask{ 0ULL };
+std::atomic<std::uint32_t> g_cbFwdCallCount{ 0U };
+
+struct CbMockFwdBase
+{
+    const void* const* vtbl;
+    std::uint32_t tag;
+};
 
 template <std::uint32_t Slot>
-std::uint32_t __stdcall CbMockFwdSlot(void*) noexcept
+std::uint32_t __stdcall CbMockFwdSlot(void* self) noexcept
 {
     g_cbFwdHitMask.fetch_or(1ULL << Slot, std::memory_order_relaxed);
-    return 0x43430000U + Slot;
+    g_cbFwdCallCount.fetch_add(1U, std::memory_order_relaxed);
+    const std::uint32_t baseTag = (self != nullptr) ? static_cast<const CbMockFwdBase*>(self)->tag : 0x43430000U;
+    return baseTag + Slot;
 }
 
 // ============================================================================
-// Isolated child workers: RoFailFast* (3), Apartment modes (1), Global hooks/ordinals (1)
+// Isolated child workers: RoFailFast* (8), Apartment modes (1), Global hooks/ordinals (1)
 // ============================================================================
 void DisableWerUiForFailFast() noexcept
 {
@@ -176,10 +196,25 @@ int ChildWave3ComBaseFailFast1()
     return 0;
 }
 
+int ChildWave3ComBaseFailFast1b()
+{
+    DisableWerUiForFailFast();
+    static_cast<void>(CB::InvokeRoFailFastWithErrorContext(E_INVALIDARG));
+    return 0;
+}
+
 int ChildWave3ComBaseFailFast2()
 {
     DisableWerUiForFailFast();
     static_cast<void>(CB::InvokeRoFailFastWithErrorContextInternal(E_FAIL, 0U, nullptr));
+    return 0;
+}
+
+int ChildWave3ComBaseFailFast2b()
+{
+    DisableWerUiForFailFast();
+    void* dummyStowed = nullptr;
+    static_cast<void>(CB::InvokeRoFailFastWithErrorContextInternal(E_INVALIDARG, 0U, &dummyStowed));
     return 0;
 }
 
@@ -190,10 +225,31 @@ int ChildWave3ComBaseFailFast3()
     return 0;
 }
 
+int ChildWave3ComBaseFailFast3b()
+{
+    DisableWerUiForFailFast();
+    void* dummyStowed = nullptr;
+    static_cast<void>(CB::InvokeRoFailFastWithErrorContextInternal2(E_INVALIDARG, 0U, &dummyStowed));
+    return 0;
+}
+
 int ChildWave3ComBaseFailFast4()
 {
+    DisableWerUiForFailFast();
 #if defined(_M_X64)
     static_cast<void>(CB::InvokeOrdinal_230(0U));
+#endif
+    return 0;
+}
+
+int ChildWave3ComBaseFailFast4b()
+{
+    DisableWerUiForFailFast();
+#if defined(_M_X64)
+    ScopedCbComInit com(0x0U /*MTA*/);
+    CbMockUnknown ffUnk{ std::bit_cast<const CbUnknownVtbl*>(&g_cbMockVtbl) };
+    const auto r = CB::InvokeOrdinal_230(std::bit_cast<std::uintptr_t>(&ffUnk));
+    if (!r.has_value()) return 2;
 #endif
     return 0;
 }
@@ -211,16 +267,30 @@ int ChildWave3ComBaseApartments()
         const HRESULT hr = CB::InvokeOrdinal_134().value_or(E_FAIL);
         if (hr == S_OK || hr == S_FALSE)
         {
+            // Mode 1: signaled event -> WAIT_OBJECT_0
             std::array<std::uint64_t, 32> waitCtx{};
             static_cast<void>(CB::InvokeOrdinal_86(waitCtx.data()));
             HANDLE hEv = ::CreateEventW(nullptr, TRUE, TRUE, nullptr);
             if (hEv != nullptr)
             {
                 const auto rWait87 = CB::InvokeOrdinal_87(waitCtx.data(), 1U, &hEv, 0U, 0U, 0U);
-                if (!rWait87.has_value()) std::fprintf(stderr, "Ordinal_87 missing\n");
+                if (rWait87.value_or(WAIT_FAILED) != WAIT_OBJECT_0) std::fprintf(stderr, "Ordinal_87 signaled unexpected\n");
                 ::CloseHandle(hEv);
             }
             static_cast<void>(CB::InvokeOrdinal_88(waitCtx.data()));
+
+            // Mode 2: unsignaled event with 0ms timeout and QS_ALLINPUT wake mask
+            std::array<std::uint64_t, 32> waitCtx2{};
+            static_cast<void>(CB::InvokeOrdinal_86(waitCtx2.data()));
+            HANDLE hEvUnsig = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
+            if (hEvUnsig != nullptr)
+            {
+                const auto rWait87b = CB::InvokeOrdinal_87(waitCtx2.data(), 1U, &hEvUnsig, 0U, QS_ALLINPUT, 0U);
+                if (rWait87b.value_or(WAIT_FAILED) == WAIT_FAILED) std::fprintf(stderr, "Ordinal_87 timeout failed\n");
+                ::CloseHandle(hEvUnsig);
+            }
+            static_cast<void>(CB::InvokeOrdinal_88(waitCtx2.data()));
+
             static_cast<void>(CB::InvokeRoUninitialize());
         }
     });
@@ -256,16 +326,29 @@ int ChildWave3ComBaseIsolated()
     void* prevFilt = nullptr;
     childVerify.VerifyEq(CB::InvokeCoRegisterMessageFilter(nullptr, &prevFilt), 0ULL, "InvokeCoRegisterMessageFilter");
     if (prevFilt != nullptr) CbReleasePtr(prevFilt);
+    childVerify.VerifyEq(CB::InvokeCoRegisterMessageFilter(nullptr, nullptr), 0ULL, "InvokeCoRegisterMessageFilter[null_out]");
     childVerify.VerifyHrErr(CB::InvokeCoRegisterSurrogate(nullptr), "InvokeCoRegisterSurrogate");
     GUID fakePid = kCbBogusClsid;
+    GUID fakePid2 = kCbBogusClsid2;
     childVerify.VerifyHrErr(CB::InvokeCoRegisterSurrogateEx(&fakePid, nullptr), "InvokeCoRegisterSurrogateEx");
+    childVerify.VerifyHrErr(CB::InvokeCoRegisterSurrogateEx(&fakePid2, &fakePid), "InvokeCoRegisterSurrogateEx[nonnull_res]");
     childVerify.VerifyHrErr(CB::InvokeCoRetireServer(&fakePid), "InvokeCoRetireServer");
     ULARGE_INTEGER spyCookie{};
     childVerify.VerifyHrErr(CB::InvokeCoRegisterInitializeSpy(nullptr, &spyCookie), "InvokeCoRegisterInitializeSpy");
     childVerify.VerifyHrErr(CB::InvokeCoRevokeInitializeSpy(spyCookie), "InvokeCoRevokeInitializeSpy");
+    ULARGE_INTEGER spyCookie2{};
+    spyCookie2.QuadPart = 0x12345678ULL;
+    childVerify.VerifyHrErr(CB::InvokeCoRevokeInitializeSpy(spyCookie2), "InvokeCoRevokeInitializeSpy[bogus]");
     childVerify.VerifyHrErr(CB::InvokeCoRegisterMallocSpy(nullptr), "InvokeCoRegisterMallocSpy");
     childVerify.VerifyHrErr(CB::InvokeCoRevokeMallocSpy(), "InvokeCoRevokeMallocSpy");
     childVerify.VerifyHrOk(CB::InvokeCoInitializeWOW(nullptr, nullptr), "InvokeCoInitializeWOW");
+    std::thread([&] {
+        const auto rWow2 = CB::InvokeCoInitializeWOW(nullptr, nullptr);
+        childVerify.VerifyHrOk(rWow2, "InvokeCoInitializeWOW[worker]");
+        if (rWow2.has_value() && (*rWow2 == S_OK || *rWow2 == S_FALSE)) static_cast<void>(CB::InvokeCoUninitialize());
+    }).join();
+    std::array<std::uintptr_t, 8> orpcInitArgs{};
+    childVerify.VerifyBoolTrue(CB::InvokeDllDebugObjectRPCHook(0, orpcInitArgs.data()), "InvokeDllDebugObjectRPCHook[args]");
     childVerify.VerifyBoolTrue(CB::InvokeDllDebugObjectRPCHook(0, nullptr), "InvokeDllDebugObjectRPCHook");
     std::int32_t hookEn = 0;
     childVerify.VerifyHrErr(CB::InvokeEnableHookObject(0, &hookEn), "InvokeEnableHookObject");
@@ -276,10 +359,16 @@ int ChildWave3ComBaseIsolated()
     childVerify.VerifyHrErr(CB::InvokeUpdateProcessTracing(0U, 0), "InvokeUpdateProcessTracing");
     static_cast<void>(CB::InvokeSetCleanupFlag(0U));
     static_cast<void>(CB::InvokeClearCleanupFlag(0));
+    static_cast<void>(CB::InvokeSetCleanupFlag(1U));
+    static_cast<void>(CB::InvokeClearCleanupFlag(1));
     static CbMockUnknown s_childSurrUnk{ std::bit_cast<const CbUnknownVtbl*>(&g_cbMockVtbl) };
+    static CbMockUnknown s_childSurrUnk2{ std::bit_cast<const CbUnknownVtbl*>(&g_cbMockVtbl) };
     childVerify.VerifyEq(CB::InvokeInternalCoRegisterSurrogatedObject(&s_childSurrUnk), 0ULL, "InvokeInternalCoRegisterSurrogatedObject");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeInternalCoRegisterSurrogatedObject(&s_childSurrUnk2), "InvokeInternalCoRegisterSurrogatedObject[second]");
     childVerify.VerifyEq(CB::InvokeInternalCCFreeUnused(0U), 0ULL, "InvokeInternalCCFreeUnused");
+    childVerify.VerifyEq(CB::InvokeInternalCCFreeUnused(60000U), 0ULL, "InvokeInternalCCFreeUnused[delay]");
     childVerify.VerifyHrErr(CB::InvokeInternalNotifyDDStartOrStop(0), "InvokeInternalNotifyDDStartOrStop");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeInternalNotifyDDStartOrStop(1), "InvokeInternalNotifyDDStartOrStop[start]");
     childVerify.VerifyEq(CB::InvokeInternalSetAptCallCtrlOnTlsIfRequired(), 0ULL, "InvokeInternalSetAptCallCtrlOnTlsIfRequired");
 
     // 2. Process-global combase test-hook, verifier, ASTA, rundown & notification ordinals (x64 System32 ordinal table;
@@ -288,24 +377,30 @@ int ChildWave3ComBaseIsolated()
     static_cast<void>(CB::InvokeOrdinal_1());
     childVerify.VerifyValIn(CB::InvokeOrdinal_68(0U), { 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "InvokeOrdinal_68");
     childVerify.VerifyEq(CB::InvokeOrdinal_69(nullptr, 0U), 0ULL, "InvokeOrdinal_69");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeOrdinal_69(nullptr, 1U), "InvokeOrdinal_69[flags1]");
     childVerify.VerifyHrErr(CB::InvokeOrdinal_70(), "InvokeOrdinal_70");
     childVerify.VerifyEq(CB::InvokeOrdinal_71(), 0ULL, "InvokeOrdinal_71");
     childVerify.VerifyNe(CB::InvokeOrdinal_92(1000U), 0ULL, "InvokeOrdinal_92");
+    childVerify.VerifyNe(CB::InvokeOrdinal_92(2000U), 0ULL, "InvokeOrdinal_92[2000ms]");
     void* attrVal = nullptr;
     std::array<std::uintptr_t, 36> ord93Sub{};
     std::array<std::uintptr_t, 32> ord93StubMsg{};
     ord93StubMsg[1] = std::bit_cast<std::uintptr_t>(ord93Sub.data());
     childVerify.VerifyHrErr(CB::InvokeOrdinal_93(std::bit_cast<std::uintptr_t>(ord93StubMsg.data()), 0U, &attrVal), "InvokeOrdinal_93");
+    childVerify.VerifyHrErr(CB::InvokeOrdinal_93(std::bit_cast<std::uintptr_t>(ord93StubMsg.data()), 1U, &attrVal), "InvokeOrdinal_93[attr1]");
     static_cast<void>(CB::InvokeOrdinal_95());
     static_cast<void>(CB::InvokeOrdinal_96());
     childVerify.VerifyEq(CB::InvokeOrdinal_97(), 0ULL, "InvokeOrdinal_97");
     childVerify.VerifyNe(CB::InvokeOrdinal_98(1000U), 0ULL, "InvokeOrdinal_98");
+    childVerify.VerifyNe(CB::InvokeOrdinal_98(2000U), 0ULL, "InvokeOrdinal_98[2000ms]");
     static_cast<void>(CB::InvokeOrdinal_99());
     static_cast<void>(CB::InvokeOrdinal_100(0U));
     static_cast<void>(CB::InvokeOrdinal_101());
     static_cast<void>(CB::InvokeOrdinal_102());
     char apiNm[] = "CbntProbe";
     static_cast<void>(CB::InvokeOrdinal_103(apiNm));
+    char apiNm2[] = "CbntProbe2";
+    static_cast<void>(CB::InvokeOrdinal_103(apiNm2));
     static_cast<void>(CB::InvokeOrdinal_104());
     static_cast<void>(CB::InvokeOrdinal_110(nullptr));
     static_cast<void>(CB::InvokeOrdinal_111());
@@ -323,14 +418,27 @@ int ChildWave3ComBaseIsolated()
         virtual ~LocalCbChannelHook() = default;
     };
     static LocalCbChannelHook s_cbChanHook;
+    static LocalCbChannelHook s_cbChanHook2;
     childVerify.VerifyEq(CB::InvokeOrdinal_112(&kCbBogusClsid, &s_cbChanHook), 0ULL, "InvokeOrdinal_112");
+    childVerify.VerifyEq(CB::InvokeOrdinal_112(&kCbBogusClsid2, &s_cbChanHook2), 0ULL, "InvokeOrdinal_112[ext2]");
     childVerify.VerifyEq(CB::InvokeOrdinal_123(0), 0ULL, "InvokeOrdinal_123");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeOrdinal_123(1), "InvokeOrdinal_123[on]");
+    childVerify.VerifyValIn(CB::InvokeOrdinal_123(0), { 0ULL, 1ULL }, "InvokeOrdinal_123[restore]");
     childVerify.VerifyEq(CB::InvokeOrdinal_124(0), 0ULL, "InvokeOrdinal_124");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeOrdinal_124(1), "InvokeOrdinal_124[on]");
+    childVerify.VerifyValIn(CB::InvokeOrdinal_124(0), { 0ULL, 1ULL }, "InvokeOrdinal_124[restore]");
     childVerify.VerifyEq(CB::InvokeOrdinal_125(0), 0ULL, "InvokeOrdinal_125");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeOrdinal_125(1), "InvokeOrdinal_125[on]");
+    childVerify.VerifyValIn(CB::InvokeOrdinal_125(0), { 0ULL, 1ULL }, "InvokeOrdinal_125[restore]");
     childVerify.VerifyEq(CB::InvokeOrdinal_126(0), 0ULL, "InvokeOrdinal_126");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeOrdinal_126(1), "InvokeOrdinal_126[on]");
+    childVerify.VerifyValIn(CB::InvokeOrdinal_126(0), { 0ULL, 1ULL }, "InvokeOrdinal_126[restore]");
     childVerify.VerifyEq(CB::InvokeOrdinal_127(0), 0ULL, "InvokeOrdinal_127");
+    childVerify.VerifyStatusZeroOrNeg(CB::InvokeOrdinal_127(1), "InvokeOrdinal_127[on]");
+    childVerify.VerifyValIn(CB::InvokeOrdinal_127(0), { 0ULL, 1ULL }, "InvokeOrdinal_127[restore]");
     static_cast<void>(CB::InvokeOrdinal_128(60000U));
     childVerify.VerifyNe(CB::InvokeOrdinal_129(10000U), 0ULL, "InvokeOrdinal_129");
+    childVerify.VerifyNe(CB::InvokeOrdinal_129(20000U), 0ULL, "InvokeOrdinal_129[20000ms]");
     static_cast<void>(CB::InvokeOrdinal_130(1000U));
     static_cast<void>(CB::InvokeOrdinal_137());
     static_cast<void>(CB::InvokeOrdinal_141(nullptr));
@@ -353,6 +461,12 @@ int ChildWave3ComBaseIsolated()
     if (OLE::InvokeCreateStreamOnHGlobal(nullptr, 1, &ord158Stm).value_or(E_FAIL) == S_OK && ord158Stm != nullptr)
     {
         childVerify.VerifyHrErr(CB::InvokeOrdinal_158(ord158Stm), "InvokeOrdinal_158");
+        if (CB::InvokeCoMarshalHresult(ord158Stm, E_ABORT).value_or(E_FAIL) == S_OK)
+        {
+            LARGE_INTEGER liZero158{};
+            static_cast<void>((*static_cast<const CbIStreamSeek* const*>(ord158Stm))->Seek(ord158Stm, liZero158, 0U, nullptr));
+        }
+        childVerify.VerifyHrErr(CB::InvokeOrdinal_158(ord158Stm), "InvokeOrdinal_158[nonempty]");
         CbReleasePtr(ord158Stm);
     }
     // Ordinal_161 (CoTestWaitForCallTracingEnabled) polls SleepEx until an ETW tracing session attaches;
@@ -360,6 +474,10 @@ int ChildWave3ComBaseIsolated()
     static_cast<void>(CB::InvokeOrdinal_163());
     childVerify.VerifyEq(CB::InvokeOrdinal_166(0U, nullptr), 0ULL, "InvokeOrdinal_166");
     childVerify.VerifyNull(CB::InvokeOrdinal_171(nullptr), "InvokeOrdinal_171");
+    std::thread([&] {
+        ScopedCbComInit mta171(0x0U /*MTA*/);
+        childVerify.VerifyNull(CB::InvokeOrdinal_171(nullptr), "InvokeOrdinal_171[mta]");
+    }).join();
     childVerify.VerifyHrErr(CB::InvokeOrdinal_172(0U, nullptr), "InvokeOrdinal_172");
     childVerify.VerifyHrErr(CB::InvokeOrdinal_174(0U, nullptr), "InvokeOrdinal_174");
     childVerify.VerifyBoolTrue(CB::InvokeOrdinal_176(E_FAIL), "InvokeOrdinal_176");
@@ -367,10 +485,13 @@ int ChildWave3ComBaseIsolated()
     static_cast<void>(CB::InvokeOrdinal_178());
     static_cast<void>(CB::InvokeOrdinal_182());
     static_cast<void>(CB::InvokeOrdinal_225(&s_cbChanHook));
+    static_cast<void>(CB::InvokeOrdinal_225(&s_cbChanHook2));
+    static_cast<void>(CB::InvokeOrdinal_228(0U));
+    static_cast<void>(CB::InvokeOrdinal_228(1U));
     static_cast<void>(CB::InvokeOrdinal_228(0U));
     static_cast<void>(CB::InvokeOrdinal_229());
     // Ordinal_230 (RoSetActivationRedirectionFilter) calls wil::_FailFast_Unexpected outside packaged host;
-    // verified LIVE in ChildWave3ComBaseFailFast4 asserting non-zero FAST_FAIL_FATAL_APP_EXIT!
+    // verified LIVE in ChildWave3ComBaseFailFast4 & 4b asserting non-zero FAST_FAIL_FATAL_APP_EXIT!
 #endif
 
     // Restricted-token package debugging ordinals (x64 System32 80/81/169/170) -> zero host mutation!
@@ -389,6 +510,12 @@ int ChildWave3ComBaseIsolated()
     std::array<std::uint64_t, 64> zeroTls{};
     childVerify.VerifyNe(CB::InvokeCleanupTlsComl2State(zeroTls.data()), 0ULL, "InvokeCleanupTlsComl2State");
     childVerify.VerifyNe(CB::InvokeCleanupTlsOleState(zeroTls.data()), 0ULL, "InvokeCleanupTlsOleState");
+    std::thread([&] {
+        ScopedCbComInit subCom(0x2U /*STA*/);
+        std::array<std::uint64_t, 64> zeroTls2{};
+        childVerify.VerifyNe(CB::InvokeCleanupTlsComl2State(zeroTls2.data()), 0ULL, "InvokeCleanupTlsComl2State[thread2]");
+        childVerify.VerifyNe(CB::InvokeCleanupTlsOleState(zeroTls2.data()), 0ULL, "InvokeCleanupTlsOleState[thread2]");
+    }).join();
     static_cast<void>(CB::InvokeCleanupComl2StateInAllTls());
     static_cast<void>(CB::InvokeCleanupOleStateInAllTls());
 
@@ -418,9 +545,13 @@ int ChildWave3ComBaseIsolated()
 const Fix::ChildSpecRegistrar g_regCbIso("wave3_combase_isolated", &ChildWave3ComBaseIsolated);
 const Fix::ChildSpecRegistrar g_regCbApt("wave3_combase_apartments", &ChildWave3ComBaseApartments);
 const Fix::ChildSpecRegistrar g_regCbFf1("wave3_combase_failfast_1", &ChildWave3ComBaseFailFast1);
+const Fix::ChildSpecRegistrar g_regCbFf1b("wave3_combase_failfast_1b", &ChildWave3ComBaseFailFast1b);
 const Fix::ChildSpecRegistrar g_regCbFf2("wave3_combase_failfast_2", &ChildWave3ComBaseFailFast2);
+const Fix::ChildSpecRegistrar g_regCbFf2b("wave3_combase_failfast_2b", &ChildWave3ComBaseFailFast2b);
 const Fix::ChildSpecRegistrar g_regCbFf3("wave3_combase_failfast_3", &ChildWave3ComBaseFailFast3);
+const Fix::ChildSpecRegistrar g_regCbFf3b("wave3_combase_failfast_3b", &ChildWave3ComBaseFailFast3b);
 const Fix::ChildSpecRegistrar g_regCbFf4("wave3_combase_failfast_4", &ChildWave3ComBaseFailFast4);
+const Fix::ChildSpecRegistrar g_regCbFf4b("wave3_combase_failfast_4b", &ChildWave3ComBaseFailFast4b);
 
 // ============================================================================
 // 1. Live NdrProxyForwardingFunction3..32 (30) + ObjectStublessClient3..32 (30)
@@ -452,98 +583,178 @@ TEST(Func_Cap2_Wave3, ComBaseProxyForwardersStublessAndUserMarshal)
         std::bit_cast<const void*>(&CbMockFwdSlot<32>), std::bit_cast<const void*>(&CbMockFwdSlot<33>),
         std::bit_cast<const void*>(&CbMockFwdSlot<34>), std::bit_cast<const void*>(&CbMockFwdSlot<35>),
     };
-    struct MockBase { const void* const* vtbl; } mockBase{ kFwdVtbl };
-    struct FakeFwd { void* slots[16]; } fakeFwd{};
-    for (void*& s : fakeFwd.slots) s = &mockBase;
+    CbMockFwdBase mockBaseA{ kFwdVtbl, 0x43430000U };
+    CbMockFwdBase mockBaseB{ kFwdVtbl, 0x54540000U };
+    struct FakeFwd { void* slots[16]; } fakeFwdA{}, fakeFwdB{};
+    for (void*& s : fakeFwdA.slots) s = &mockBaseA;
+    for (void*& s : fakeFwdB.slots) s = &mockBaseB;
 
     g_cbFwdHitMask.store(0ULL, std::memory_order_relaxed);
+    g_cbFwdCallCount.store(0U, std::memory_order_relaxed);
     using TFwdCall = std::uint32_t(__stdcall*)(void*);
-    auto callFwd = [&](auto resolveFn, std::uint32_t slot) {
+    auto callFwd = [&](auto resolveFn, std::uint32_t slot, FakeFwd* target, std::uint32_t expectedBaseTag) {
         const auto r = resolveFn();
         ASSERT_TRUE(r.has_value());
-        EXPECT_EQ(std::bit_cast<TFwdCall>(*r)(&fakeFwd), 0x43430000U + slot);
+        EXPECT_EQ(std::bit_cast<TFwdCall>(*r)(target), expectedBaseTag + slot);
     };
-    callFwd(&CB::ResolveNdrProxyForwardingFunction3, 3U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction4, 4U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction5, 5U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction6, 6U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction7, 7U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction8, 8U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction9, 9U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction10, 10U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction11, 11U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction12, 12U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction13, 13U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction14, 14U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction15, 15U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction16, 16U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction17, 17U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction18, 18U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction19, 19U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction20, 20U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction21, 21U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction22, 22U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction23, 23U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction24, 24U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction25, 25U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction26, 26U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction27, 27U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction28, 28U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction29, 29U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction30, 30U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction31, 31U);
-    callFwd(&CB::ResolveNdrProxyForwardingFunction32, 32U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction3, 3U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction3, 3U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction4, 4U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction4, 4U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction5, 5U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction5, 5U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction6, 6U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction6, 6U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction7, 7U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction7, 7U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction8, 8U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction8, 8U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction9, 9U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction9, 9U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction10, 10U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction10, 10U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction11, 11U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction11, 11U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction12, 12U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction12, 12U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction13, 13U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction13, 13U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction14, 14U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction14, 14U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction15, 15U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction15, 15U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction16, 16U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction16, 16U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction17, 17U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction17, 17U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction18, 18U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction18, 18U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction19, 19U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction19, 19U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction20, 20U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction20, 20U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction21, 21U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction21, 21U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction22, 22U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction22, 22U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction23, 23U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction23, 23U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction24, 24U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction24, 24U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction25, 25U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction25, 25U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction26, 26U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction26, 26U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction27, 27U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction27, 27U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction28, 28U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction28, 28U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction29, 29U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction29, 29U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction30, 30U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction30, 30U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction31, 31U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction31, 31U, &fakeFwdB, 0x54540000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction32, 32U, &fakeFwdA, 0x43430000U);
+    callFwd(&CB::ResolveNdrProxyForwardingFunction32, 32U, &fakeFwdB, 0x54540000U);
     EXPECT_EQ(g_cbFwdHitMask.load(std::memory_order_relaxed), ((1ULL << 33U) - 1ULL) ^ 0x7ULL);
+    EXPECT_EQ(g_cbFwdCallCount.load(std::memory_order_relaxed), 60U);
 
-    // B. LIVE execution of ALL 30 ObjectStublessClient3..32!
-    MIDL_STUB_DESC stubDesc{};
-    stubDesc.mFlags = 0x02000000UL;
-    RPC_SYNTAX_IDENTIFIER xferSyntax{};
-    MIDL_STUBLESS_PROXY_INFO proxyInfo{};
-    proxyInfo.pStubDesc = &stubDesc;
-    proxyInfo.pTransferSyntax = &xferSyntax;
-    proxyInfo.nCount = 0U;
-    MIDL_STUBLESS_PROXY_INFO* pProxyInfoPtr = &proxyInfo;
-    struct FakeStubless { void* slots[16]; } fakeStubless{};
-    for (void*& s : fakeStubless.slots) s = &pProxyInfoPtr;
+    // B. LIVE execution of ALL 30 ObjectStublessClient3..32 in 2 distinct proxy-info modes!
+    MIDL_STUB_DESC stubDescA{};
+    stubDescA.mFlags = 0x02000000UL;
+    RPC_SYNTAX_IDENTIFIER xferSyntaxA{};
+    MIDL_STUBLESS_PROXY_INFO proxyInfoA{};
+    proxyInfoA.pStubDesc = &stubDescA;
+    proxyInfoA.pTransferSyntax = &xferSyntaxA;
+    proxyInfoA.nCount = 0U;
+    MIDL_STUBLESS_PROXY_INFO* pProxyInfoPtrA = &proxyInfoA;
+
+    MIDL_STUB_DESC stubDescB{};
+    stubDescB.mFlags = 0x02000000UL;
+    RPC_SYNTAX_IDENTIFIER xferSyntaxB{};
+    xferSyntaxB.SyntaxGUID = kCbBogusClsid;
+    xferSyntaxB.SyntaxVersion.MajorVersion = 2U;
+    xferSyntaxB.SyntaxVersion.MinorVersion = 0U;
+    MIDL_STUBLESS_PROXY_INFO proxyInfoB{};
+    proxyInfoB.pStubDesc = &stubDescB;
+    proxyInfoB.pTransferSyntax = &xferSyntaxB;
+    proxyInfoB.nCount = 0U;
+    MIDL_STUBLESS_PROXY_INFO* pProxyInfoPtrB = &proxyInfoB;
+
+    struct FakeStubless { void* slots[16]; } fakeStublessA{}, fakeStublessB{};
+    for (void*& s : fakeStublessA.slots) s = &pProxyInfoPtrA;
+    for (void*& s : fakeStublessB.slots) s = &pProxyInfoPtrB;
     using TStublessCall = std::int32_t(__stdcall*)(void*);
-    auto callStubless = [&](auto resolveFn) {
+    auto callStubless = [&](auto resolveFn, FakeStubless* target) {
         const auto r = resolveFn();
         ASSERT_TRUE(r.has_value());
 #if defined(_M_X64)
-        EXPECT_EQ(std::bit_cast<TStublessCall>(*r)(&fakeStubless), static_cast<std::int32_t>(0x800706C2U));
+        EXPECT_EQ(std::bit_cast<TStublessCall>(*r)(target), static_cast<std::int32_t>(0x800706C2U));
+#else
+        static_cast<void>(target);
 #endif
     };
-    callStubless(&CB::ResolveObjectStublessClient3);
-    callStubless(&CB::ResolveObjectStublessClient4);
-    callStubless(&CB::ResolveObjectStublessClient5);
-    callStubless(&CB::ResolveObjectStublessClient6);
-    callStubless(&CB::ResolveObjectStublessClient7);
-    callStubless(&CB::ResolveObjectStublessClient8);
-    callStubless(&CB::ResolveObjectStublessClient9);
-    callStubless(&CB::ResolveObjectStublessClient10);
-    callStubless(&CB::ResolveObjectStublessClient11);
-    callStubless(&CB::ResolveObjectStublessClient12);
-    callStubless(&CB::ResolveObjectStublessClient13);
-    callStubless(&CB::ResolveObjectStublessClient14);
-    callStubless(&CB::ResolveObjectStublessClient15);
-    callStubless(&CB::ResolveObjectStublessClient16);
-    callStubless(&CB::ResolveObjectStublessClient17);
-    callStubless(&CB::ResolveObjectStublessClient18);
-    callStubless(&CB::ResolveObjectStublessClient19);
-    callStubless(&CB::ResolveObjectStublessClient20);
-    callStubless(&CB::ResolveObjectStublessClient21);
-    callStubless(&CB::ResolveObjectStublessClient22);
-    callStubless(&CB::ResolveObjectStublessClient23);
-    callStubless(&CB::ResolveObjectStublessClient24);
-    callStubless(&CB::ResolveObjectStublessClient25);
-    callStubless(&CB::ResolveObjectStublessClient26);
-    callStubless(&CB::ResolveObjectStublessClient27);
-    callStubless(&CB::ResolveObjectStublessClient28);
-    callStubless(&CB::ResolveObjectStublessClient29);
-    callStubless(&CB::ResolveObjectStublessClient30);
-    callStubless(&CB::ResolveObjectStublessClient31);
-    callStubless(&CB::ResolveObjectStublessClient32);
+    callStubless(&CB::ResolveObjectStublessClient3, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient3, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient4, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient4, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient5, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient5, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient6, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient6, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient7, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient7, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient8, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient8, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient9, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient9, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient10, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient10, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient11, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient11, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient12, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient12, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient13, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient13, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient14, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient14, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient15, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient15, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient16, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient16, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient17, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient17, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient18, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient18, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient19, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient19, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient20, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient20, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient21, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient21, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient22, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient22, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient23, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient23, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient24, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient24, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient25, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient25, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient26, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient26, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient27, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient27, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient28, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient28, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient29, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient29, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient30, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient30, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient31, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient31, &fakeStublessB);
+    callStubless(&CB::ResolveObjectStublessClient32, &fakeStublessA);
+    callStubless(&CB::ResolveObjectStublessClient32, &fakeStublessB);
 
     // C. LIVE USER_MARSHAL round-trips for ALL named types + HSTRING + Ordinals 186..224!
     // Back mFlags with a valid USER_MARSHAL_CB + zeroed MIDL_STUB_MESSAGE so STGMEDIUM_UserUnmarshalWorker
@@ -562,48 +773,99 @@ TEST(Func_Cap2_Wave3, ComBaseProxyForwardersStublessAndUserMarshal)
     umBaseCb.pStubMsg = &umStubMsg;
     umBaseCb.Signature = 0UL; // keep CUserMarshalInfo in legacy flags mode while backing pStubMsg safely
     std::uint32_t& mFlags = *std::bit_cast<std::uint32_t*>(&umBaseCb.Flags);
+    const std::uintptr_t wireStartAddr = std::bit_cast<std::uintptr_t>(wire.data());
 
-    // CLIPFORMAT
+    // CLIPFORMAT (mode 1: CF_TEXT / MSHCTX_INPROC; mode 2: CF_UNICODETEXT / MSHCTX_LOCAL)
     {
         std::uint16_t cfIn = CF_TEXT, cfOut = 0U;
         wire.fill(0U);
-        ASSERT_TRUE(CB::InvokeCLIPFORMAT_UserMarshal(&mFlags, wire.data(), &cfIn).has_value());
+        const auto mCf32 = CB::InvokeCLIPFORMAT_UserMarshal(&mFlags, wire.data(), &cfIn);
+        ASSERT_TRUE(mCf32.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mCf32), wireStartAddr);
         CbNt::Testing::ExpectValNe(CB::InvokeCLIPFORMAT_UserUnmarshal(&mFlags, wire.data(), &cfOut), 0ULL, "InvokeCLIPFORMAT_UserUnmarshal");
         EXPECT_EQ(cfOut, CF_TEXT);
         wire.fill(0U);
 #if defined(_M_X64)
-        ASSERT_TRUE(CB::InvokeCLIPFORMAT_UserMarshal64(&mFlags, wire.data(), &cfIn).has_value());
+        const auto mCf64 = CB::InvokeCLIPFORMAT_UserMarshal64(&mFlags, wire.data(), &cfIn);
+        ASSERT_TRUE(mCf64.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mCf64), wireStartAddr);
         cfOut = 0U;
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeCLIPFORMAT_UserUnmarshal64(&mFlags, wire.data(), &cfOut), "InvokeCLIPFORMAT_UserUnmarshal64");
         EXPECT_EQ(cfOut, CF_TEXT);
+        {
+            wire.fill(0U);
+            std::uint16_t cf64In2 = CF_UNICODETEXT;
+            std::uint16_t cf64Out2 = 0U;
+            const auto mCf64_2 = CB::InvokeCLIPFORMAT_UserMarshal64(&mFlags, wire.data(), &cf64In2);
+            ASSERT_TRUE(mCf64_2.has_value());
+            EXPECT_GT(std::bit_cast<std::uintptr_t>(*mCf64_2), wireStartAddr);
+            CbNt::Testing::ExpectPtrNonNull(CB::InvokeCLIPFORMAT_UserUnmarshal64(&mFlags, wire.data(), &cf64Out2), "InvokeCLIPFORMAT_UserUnmarshal64[unicode]");
+            EXPECT_EQ(cf64Out2, CF_UNICODETEXT);
+        }
 #else
         EXPECT_FALSE(CB::InvokeCLIPFORMAT_UserMarshal64(&mFlags, wire.data(), &cfIn).has_value());
         EXPECT_FALSE(CB::InvokeCLIPFORMAT_UserUnmarshal64(&mFlags, wire.data(), &cfOut).has_value());
 #endif
         EXPECT_TRUE(CB::InvokeCLIPFORMAT_UserFree(&mFlags, &cfOut).has_value());
+
+        mFlags = 0U; // MSHCTX_LOCAL
+        std::uint16_t cfIn2 = CF_UNICODETEXT, cfOut2 = 0U;
+        wire.fill(0U);
+        const auto mCf32b = CB::InvokeCLIPFORMAT_UserMarshal(&mFlags, wire.data(), &cfIn2);
+        ASSERT_TRUE(mCf32b.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mCf32b), wireStartAddr);
+        CbNt::Testing::ExpectValNe(CB::InvokeCLIPFORMAT_UserUnmarshal(&mFlags, wire.data(), &cfOut2), 0ULL, "InvokeCLIPFORMAT_UserUnmarshal[local]");
+        EXPECT_EQ(cfOut2, CF_UNICODETEXT);
+        EXPECT_TRUE(CB::InvokeCLIPFORMAT_UserFree(&mFlags, &cfOut2).has_value());
+        mFlags = 3U;
     }
-    // HWND (real ScopedMessageWindow)
+    // HWND (mode 1: live ScopedMessageWindow / MSHCTX_INPROC; mode 2: null HWND / MSHCTX_LOCAL)
     {
         Fix::ScopedMessageWindow msgWin;
         ASSERT_TRUE(msgWin.Valid());
         HWND hwIn = msgWin.Get(), hwOut = nullptr;
         wire.fill(0U);
-        ASSERT_TRUE(CB::InvokeHWND_UserMarshal(&mFlags, wire.data(), &hwIn).has_value());
+        const auto mHw32 = CB::InvokeHWND_UserMarshal(&mFlags, wire.data(), &hwIn);
+        ASSERT_TRUE(mHw32.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHw32), wireStartAddr);
         CbNt::Testing::ExpectValNe(CB::InvokeHWND_UserUnmarshal(&mFlags, wire.data(), &hwOut), 0ULL, "InvokeHWND_UserUnmarshal");
         EXPECT_EQ(hwOut, hwIn);
         wire.fill(0U);
 #if defined(_M_X64)
-        ASSERT_TRUE(CB::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwIn).has_value());
+        const auto mHw64 = CB::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwIn);
+        ASSERT_TRUE(mHw64.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHw64), wireStartAddr);
         hwOut = nullptr;
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeHWND_UserUnmarshal64(&mFlags, wire.data(), &hwOut), "InvokeHWND_UserUnmarshal64");
         EXPECT_EQ(hwOut, hwIn);
+        {
+            wire.fill(0U);
+            HWND hw64Null = nullptr;
+            HWND hw64NullOut = hwIn;
+            const auto mHw64_2 = CB::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hw64Null);
+            ASSERT_TRUE(mHw64_2.has_value());
+            EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHw64_2), wireStartAddr);
+            CbNt::Testing::ExpectPtrNonNull(CB::InvokeHWND_UserUnmarshal64(&mFlags, wire.data(), &hw64NullOut), "InvokeHWND_UserUnmarshal64[null]");
+            EXPECT_EQ(hw64NullOut, nullptr);
+        }
 #else
         EXPECT_FALSE(CB::InvokeHWND_UserMarshal64(&mFlags, wire.data(), &hwIn).has_value());
         EXPECT_FALSE(CB::InvokeHWND_UserUnmarshal64(&mFlags, wire.data(), &hwOut).has_value());
 #endif
         EXPECT_TRUE(CB::InvokeHWND_UserFree(&mFlags, &hwOut).has_value());
+
+        mFlags = 0U; // MSHCTX_LOCAL
+        HWND hwNull = nullptr, hwOut2 = msgWin.Get();
+        wire.fill(0U);
+        const auto mHw32b = CB::InvokeHWND_UserMarshal(&mFlags, wire.data(), &hwNull);
+        ASSERT_TRUE(mHw32b.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHw32b), wireStartAddr);
+        CbNt::Testing::ExpectValNe(CB::InvokeHWND_UserUnmarshal(&mFlags, wire.data(), &hwOut2), 0ULL, "InvokeHWND_UserUnmarshal[local]");
+        EXPECT_EQ(hwOut2, nullptr);
+        EXPECT_TRUE(CB::InvokeHWND_UserFree(&mFlags, &hwOut2).has_value());
+        mFlags = 3U;
     }
-    // HSTRING (real WinRT HSTRING marshaled with real USER_MARSHAL_CB + MIDL_STUB_MESSAGE!)
+    // HSTRING (mode 1: MSHCTX_INPROC; mode 2: MSHCTX_LOCAL wire serialization round-trip!)
     {
         void* hsIn = nullptr;
         ASSERT_EQ(CB::InvokeWindowsCreateString(L"CbntMarshal", 11U, &hsIn).value_or(E_FAIL), S_OK);
@@ -624,7 +886,9 @@ TEST(Func_Cap2_Wave3, ComBaseProxyForwardersStublessAndUserMarshal)
         auto* hsFlagsPtr = std::bit_cast<std::uint32_t*>(&hsCb.Flags);
 
         wire.fill(0U);
-        ASSERT_TRUE(CB::InvokeHSTRING_UserMarshal(hsFlagsPtr, wire.data(), &hsIn).has_value());
+        const auto mHs32 = CB::InvokeHSTRING_UserMarshal(hsFlagsPtr, wire.data(), &hsIn);
+        ASSERT_TRUE(mHs32.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHs32), wireStartAddr);
         hsCb.CBType = USER_MARSHAL_CB_UNMARSHALL;
         CbNt::Testing::ExpectValNe(CB::InvokeHSTRING_UserUnmarshal(hsFlagsPtr, wire.data(), &hsOut), 0ULL, "InvokeHSTRING_UserUnmarshal");
         if (hsOut != nullptr)
@@ -645,68 +909,167 @@ TEST(Func_Cap2_Wave3, ComBaseProxyForwardersStublessAndUserMarshal)
 #if defined(_M_X64)
         hsCb.CBType = USER_MARSHAL_CB_MARSHALL;
         hsStubMsg.Buffer = wire.data();
-        ASSERT_TRUE(CB::InvokeHSTRING_UserMarshal64(hsFlagsPtr, wire.data(), &hsIn).has_value());
+        const auto mHs64 = CB::InvokeHSTRING_UserMarshal64(hsFlagsPtr, wire.data(), &hsIn);
+        ASSERT_TRUE(mHs64.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHs64), wireStartAddr);
         hsCb.CBType = USER_MARSHAL_CB_UNMARSHALL;
         hsStubMsg.Buffer = wire.data();
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeHSTRING_UserUnmarshal64(hsFlagsPtr, wire.data(), &hsOut), "InvokeHSTRING_UserUnmarshal64");
         hsCb.CBType = USER_MARSHAL_CB_FREE;
         EXPECT_TRUE(CB::InvokeHSTRING_UserFree(hsFlagsPtr, &hsOut).has_value());
+        // Mode 2: null/empty HSTRING round-trip
+        wire.fill(0U);
+        void* hsNullIn = nullptr;
+        void* hsNullOut = hsIn;
+        hsCb.CBType = USER_MARSHAL_CB_MARSHALL;
+        hsStubMsg.Buffer = wire.data();
+        const auto mHs64_2 = CB::InvokeHSTRING_UserMarshal64(hsFlagsPtr, wire.data(), &hsNullIn);
+        ASSERT_TRUE(mHs64_2.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHs64_2), wireStartAddr);
+        hsCb.CBType = USER_MARSHAL_CB_UNMARSHALL;
+        hsStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeHSTRING_UserUnmarshal64(hsFlagsPtr, wire.data(), &hsNullOut), "InvokeHSTRING_UserUnmarshal64[null]");
+        EXPECT_EQ(hsNullOut, nullptr);
 #else
         EXPECT_FALSE(CB::InvokeHSTRING_UserMarshal64(hsFlagsPtr, wire.data(), &hsIn).has_value());
         EXPECT_FALSE(CB::InvokeHSTRING_UserUnmarshal64(hsFlagsPtr, wire.data(), &hsOut).has_value());
 #endif
         CbNt::Testing::ExpectValEq(CB::InvokeWindowsDeleteString(hsIn), 0ULL, "InvokeWindowsDeleteString");
+
+        // Mode 2: MSHCTX_LOCAL HSTRING marshal/unmarshal/free
+        void* hsIn2 = nullptr;
+        ASSERT_EQ(CB::InvokeWindowsCreateString(L"CbntLocal", 9U, &hsIn2).value_or(E_FAIL), S_OK);
+        void* hsOut2 = nullptr;
+        hsCb.Flags = 0UL; // MSHCTX_LOCAL
+        wire.fill(0U);
+        hsCb.CBType = USER_MARSHAL_CB_MARSHALL;
+        hsStubMsg.Buffer = wire.data();
+        const auto mHs32b = CB::InvokeHSTRING_UserMarshal(hsFlagsPtr, wire.data(), &hsIn2);
+        ASSERT_TRUE(mHs32b.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mHs32b), wireStartAddr);
+        hsCb.CBType = USER_MARSHAL_CB_UNMARSHALL;
+        hsStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectValNe(CB::InvokeHSTRING_UserUnmarshal(hsFlagsPtr, wire.data(), &hsOut2), 0ULL, "InvokeHSTRING_UserUnmarshal[local]");
+        if (hsOut2 != nullptr)
+        {
+            std::uint32_t outLen2 = 0U;
+            const wchar_t* raw2 = CB::InvokeWindowsGetStringRawBuffer(hsOut2, &outLen2).value_or(nullptr);
+            if (raw2 != nullptr)
+            {
+                EXPECT_EQ(outLen2, 9U);
+                EXPECT_STREQ(raw2, L"CbntLocal");
+            }
+        }
+        hsCb.CBType = USER_MARSHAL_CB_FREE;
+        EXPECT_TRUE(CB::InvokeHSTRING_UserFree(hsFlagsPtr, &hsOut2).has_value());
+        CbNt::Testing::ExpectValEq(CB::InvokeWindowsDeleteString(hsIn2), 0ULL, "InvokeWindowsDeleteString[local]");
     }
 
-    auto rtVoid = [&](auto m32, auto u32, auto m64, auto u64, auto f32) {
-        void* hIn = nullptr;
-        void* hOut = nullptr;
+    auto rtVoid = [&]<typename TH>(
+        std::expected<std::uint8_t*, CbNt::LoadError> (*m32)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
+        std::expected<std::uint8_t*, CbNt::LoadError> (*u32)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
+        std::expected<std::uint8_t*, CbNt::LoadError> (*m64)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
+        std::expected<std::uint8_t*, CbNt::LoadError> (*u64)(std::uint32_t*, std::uint8_t*, TH*) noexcept,
+        std::expected<void, CbNt::LoadError> (*f32)(std::uint32_t*, TH*) noexcept,
+        std::uint32_t mshCtx) {
+        const std::uint32_t savedFlags = mFlags;
+        mFlags = mshCtx;
+        TH hIn = nullptr;
+        TH hOut = nullptr;
         wire.fill(0U);
-        ASSERT_TRUE(m32(&mFlags, wire.data(), &hIn).has_value());
-        EXPECT_TRUE(u32(&mFlags, wire.data(), &hOut).has_value());
+        umStubMsg.Buffer = wire.data();
+        const std::uint8_t* m32End = m32(&mFlags, wire.data(), &hIn).value_or(nullptr);
+        ASSERT_NE(m32End, nullptr);
+        EXPECT_GT(m32End, wire.data());
+        umStubMsg.Buffer = wire.data();
+        const std::uint8_t* u32End = u32(&mFlags, wire.data(), &hOut).value_or(nullptr);
+        ASSERT_NE(u32End, nullptr);
+        EXPECT_GT(u32End, wire.data());
         EXPECT_EQ(hOut, nullptr);
         wire.fill(0U);
 #if defined(_M_X64)
-        ASSERT_TRUE(m64(&mFlags, wire.data(), &hIn).has_value());
-        EXPECT_TRUE(u64(&mFlags, wire.data(), &hOut).has_value());
+        umStubMsg.Buffer = wire.data();
+        const std::uint8_t* m64End = m64(&mFlags, wire.data(), &hIn).value_or(nullptr);
+        ASSERT_NE(m64End, nullptr);
+        EXPECT_GT(m64End, wire.data());
+        umStubMsg.Buffer = wire.data();
+        const std::uint8_t* u64End = u64(&mFlags, wire.data(), &hOut).value_or(nullptr);
+        ASSERT_NE(u64End, nullptr);
+        EXPECT_GT(u64End, wire.data());
         EXPECT_EQ(hOut, nullptr);
 #else
         EXPECT_FALSE(m64(&mFlags, wire.data(), &hIn).has_value());
         EXPECT_FALSE(u64(&mFlags, wire.data(), &hOut).has_value());
 #endif
         EXPECT_TRUE(f32(&mFlags, &hOut).has_value());
+        mFlags = savedFlags;
     };
-    rtVoid(&CB::InvokeHACCEL_UserMarshal, &CB::InvokeHACCEL_UserUnmarshal, &CB::InvokeHACCEL_UserMarshal64, &CB::InvokeHACCEL_UserUnmarshal64, &CB::InvokeHACCEL_UserFree);
-    rtVoid(&CB::InvokeHBITMAP_UserMarshal, &CB::InvokeHBITMAP_UserUnmarshal, &CB::InvokeHBITMAP_UserMarshal64, &CB::InvokeHBITMAP_UserUnmarshal64, &CB::InvokeHBITMAP_UserFree);
-    rtVoid(&CB::InvokeHDC_UserMarshal, &CB::InvokeHDC_UserUnmarshal, &CB::InvokeHDC_UserMarshal64, &CB::InvokeHDC_UserUnmarshal64, &CB::InvokeHDC_UserFree);
-    rtVoid(&CB::InvokeHGLOBAL_UserMarshal, &CB::InvokeHGLOBAL_UserUnmarshal, &CB::InvokeHGLOBAL_UserMarshal64, &CB::InvokeHGLOBAL_UserUnmarshal64, &CB::InvokeHGLOBAL_UserFree);
-    rtVoid(&CB::InvokeHICON_UserMarshal, &CB::InvokeHICON_UserUnmarshal, &CB::InvokeHICON_UserMarshal64, &CB::InvokeHICON_UserUnmarshal64, &CB::InvokeHICON_UserFree);
-    rtVoid(&CB::InvokeHMENU_UserMarshal, &CB::InvokeHMENU_UserUnmarshal, &CB::InvokeHMENU_UserMarshal64, &CB::InvokeHMENU_UserUnmarshal64, &CB::InvokeHMENU_UserFree);
-    rtVoid(&CB::InvokeHMONITOR_UserMarshal, &CB::InvokeHMONITOR_UserUnmarshal, &CB::InvokeHMONITOR_UserMarshal64, &CB::InvokeHMONITOR_UserUnmarshal64, &CB::InvokeHMONITOR_UserFree);
-    rtVoid(&CB::InvokeHPALETTE_UserMarshal, &CB::InvokeHPALETTE_UserUnmarshal, &CB::InvokeHPALETTE_UserMarshal64, &CB::InvokeHPALETTE_UserUnmarshal64, &CB::InvokeHPALETTE_UserFree);
-    rtVoid(&CB::InvokeHRGN_UserMarshal, &CB::InvokeHRGN_UserUnmarshal, &CB::InvokeHRGN_UserMarshal64, &CB::InvokeHRGN_UserUnmarshal64, &CB::InvokeHRGN_UserFree);
+    rtVoid(&CB::InvokeHACCEL_UserMarshal, &CB::InvokeHACCEL_UserUnmarshal, &CB::InvokeHACCEL_UserMarshal64, &CB::InvokeHACCEL_UserUnmarshal64, &CB::InvokeHACCEL_UserFree, 3U);
+    rtVoid(&CB::InvokeHACCEL_UserMarshal, &CB::InvokeHACCEL_UserUnmarshal, &CB::InvokeHACCEL_UserMarshal64, &CB::InvokeHACCEL_UserUnmarshal64, &CB::InvokeHACCEL_UserFree, 0U);
+    rtVoid(&CB::InvokeHBITMAP_UserMarshal, &CB::InvokeHBITMAP_UserUnmarshal, &CB::InvokeHBITMAP_UserMarshal64, &CB::InvokeHBITMAP_UserUnmarshal64, &CB::InvokeHBITMAP_UserFree, 3U);
+    rtVoid(&CB::InvokeHBITMAP_UserMarshal, &CB::InvokeHBITMAP_UserUnmarshal, &CB::InvokeHBITMAP_UserMarshal64, &CB::InvokeHBITMAP_UserUnmarshal64, &CB::InvokeHBITMAP_UserFree, 0U);
+    rtVoid(&CB::InvokeHDC_UserMarshal, &CB::InvokeHDC_UserUnmarshal, &CB::InvokeHDC_UserMarshal64, &CB::InvokeHDC_UserUnmarshal64, &CB::InvokeHDC_UserFree, 3U);
+    rtVoid(&CB::InvokeHDC_UserMarshal, &CB::InvokeHDC_UserUnmarshal, &CB::InvokeHDC_UserMarshal64, &CB::InvokeHDC_UserUnmarshal64, &CB::InvokeHDC_UserFree, 0U);
+    rtVoid(&CB::InvokeHGLOBAL_UserMarshal, &CB::InvokeHGLOBAL_UserUnmarshal, &CB::InvokeHGLOBAL_UserMarshal64, &CB::InvokeHGLOBAL_UserUnmarshal64, &CB::InvokeHGLOBAL_UserFree, 3U);
+    rtVoid(&CB::InvokeHGLOBAL_UserMarshal, &CB::InvokeHGLOBAL_UserUnmarshal, &CB::InvokeHGLOBAL_UserMarshal64, &CB::InvokeHGLOBAL_UserUnmarshal64, &CB::InvokeHGLOBAL_UserFree, 0U);
+    rtVoid(&CB::InvokeHICON_UserMarshal, &CB::InvokeHICON_UserUnmarshal, &CB::InvokeHICON_UserMarshal64, &CB::InvokeHICON_UserUnmarshal64, &CB::InvokeHICON_UserFree, 3U);
+    rtVoid(&CB::InvokeHICON_UserMarshal, &CB::InvokeHICON_UserUnmarshal, &CB::InvokeHICON_UserMarshal64, &CB::InvokeHICON_UserUnmarshal64, &CB::InvokeHICON_UserFree, 0U);
+    rtVoid(&CB::InvokeHMENU_UserMarshal, &CB::InvokeHMENU_UserUnmarshal, &CB::InvokeHMENU_UserMarshal64, &CB::InvokeHMENU_UserUnmarshal64, &CB::InvokeHMENU_UserFree, 3U);
+    rtVoid(&CB::InvokeHMENU_UserMarshal, &CB::InvokeHMENU_UserUnmarshal, &CB::InvokeHMENU_UserMarshal64, &CB::InvokeHMENU_UserUnmarshal64, &CB::InvokeHMENU_UserFree, 0U);
+    rtVoid(&CB::InvokeHMONITOR_UserMarshal, &CB::InvokeHMONITOR_UserUnmarshal, &CB::InvokeHMONITOR_UserMarshal64, &CB::InvokeHMONITOR_UserUnmarshal64, &CB::InvokeHMONITOR_UserFree, 3U);
+    rtVoid(&CB::InvokeHMONITOR_UserMarshal, &CB::InvokeHMONITOR_UserUnmarshal, &CB::InvokeHMONITOR_UserMarshal64, &CB::InvokeHMONITOR_UserUnmarshal64, &CB::InvokeHMONITOR_UserFree, 0U);
+    rtVoid(&CB::InvokeHPALETTE_UserMarshal, &CB::InvokeHPALETTE_UserUnmarshal, &CB::InvokeHPALETTE_UserMarshal64, &CB::InvokeHPALETTE_UserUnmarshal64, &CB::InvokeHPALETTE_UserFree, 3U);
+    rtVoid(&CB::InvokeHPALETTE_UserMarshal, &CB::InvokeHPALETTE_UserUnmarshal, &CB::InvokeHPALETTE_UserMarshal64, &CB::InvokeHPALETTE_UserUnmarshal64, &CB::InvokeHPALETTE_UserFree, 0U);
+    rtVoid(&CB::InvokeHRGN_UserMarshal, &CB::InvokeHRGN_UserUnmarshal, &CB::InvokeHRGN_UserMarshal64, &CB::InvokeHRGN_UserUnmarshal64, &CB::InvokeHRGN_UserFree, 3U);
+    rtVoid(&CB::InvokeHRGN_UserMarshal, &CB::InvokeHRGN_UserUnmarshal, &CB::InvokeHRGN_UserMarshal64, &CB::InvokeHRGN_UserUnmarshal64, &CB::InvokeHRGN_UserFree, 0U);
 
-    // HBRUSH
+    // HBRUSH (mode 1: MSHCTX_INPROC; mode 2: MSHCTX_LOCAL)
     {
         HWND brIn32 = nullptr;
         void* brIn64 = nullptr;
         HWND brOut32 = nullptr;
         void* brOut64 = nullptr;
         wire.fill(0U);
-        ASSERT_TRUE(CB::InvokeHBRUSH_UserMarshal(&mFlags, wire.data(), &brIn32).has_value());
+        const auto mBr32 = CB::InvokeHBRUSH_UserMarshal(&mFlags, wire.data(), &brIn32);
+        ASSERT_TRUE(mBr32.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mBr32), wireStartAddr);
         CbNt::Testing::ExpectValNe(CB::InvokeHBRUSH_UserUnmarshal(&mFlags, wire.data(), &brOut32), 0ULL, "InvokeHBRUSH_UserUnmarshal");
         wire.fill(0U);
 #if defined(_M_X64)
-        ASSERT_TRUE(CB::InvokeHBRUSH_UserMarshal64(&mFlags, wire.data(), &brIn64).has_value());
+        const auto mBr64 = CB::InvokeHBRUSH_UserMarshal64(&mFlags, wire.data(), &brIn64);
+        ASSERT_TRUE(mBr64.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mBr64), wireStartAddr);
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeHBRUSH_UserUnmarshal64(&mFlags, wire.data(), &brOut64), "InvokeHBRUSH_UserUnmarshal64");
+        {
+            wire.fill(0U);
+            decltype(brIn64) brNull64 = nullptr;
+            decltype(brOut64) brNullOut64 = brIn64;
+            const auto mBr64_2 = CB::InvokeHBRUSH_UserMarshal64(&mFlags, wire.data(), &brNull64);
+            ASSERT_TRUE(mBr64_2.has_value());
+            EXPECT_GT(std::bit_cast<std::uintptr_t>(*mBr64_2), wireStartAddr);
+            CbNt::Testing::ExpectPtrNonNull(CB::InvokeHBRUSH_UserUnmarshal64(&mFlags, wire.data(), &brNullOut64), "InvokeHBRUSH_UserUnmarshal64[null]");
+            EXPECT_EQ(brNullOut64, nullptr);
+        }
 #else
         EXPECT_FALSE(CB::InvokeHBRUSH_UserMarshal64(&mFlags, wire.data(), &brIn64).has_value());
         EXPECT_FALSE(CB::InvokeHBRUSH_UserUnmarshal64(&mFlags, wire.data(), &brOut64).has_value());
 #endif
         EXPECT_TRUE(CB::InvokeHBRUSH_UserFree(&mFlags, &brOut64).has_value());
+
+        mFlags = 0U; // MSHCTX_LOCAL
+        wire.fill(0U);
+        brOut32 = nullptr;
+        const auto mBr32b = CB::InvokeHBRUSH_UserMarshal(&mFlags, wire.data(), &brIn32);
+        ASSERT_TRUE(mBr32b.has_value());
+        EXPECT_GT(std::bit_cast<std::uintptr_t>(*mBr32b), wireStartAddr);
+        CbNt::Testing::ExpectValNe(CB::InvokeHBRUSH_UserUnmarshal(&mFlags, wire.data(), &brOut32), 0ULL, "InvokeHBRUSH_UserUnmarshal[local]");
+        EXPECT_EQ(brOut32, nullptr);
+        EXPECT_TRUE(CB::InvokeHBRUSH_UserFree(&mFlags, &brOut64).has_value());
+        mFlags = 3U;
     }
 
     // Ordinals 186..224: x64 System32 HENHMETAFILE / HMETAFILEPICT / HMETAFILE / SNB / STGMEDIUM (32 & 64)
+    // Mode 1: MSHCTX_INPROC (3U); Mode 2: MSHCTX_LOCAL (0U)
 #if defined(_M_X64)
     {
         void* hNull = nullptr;
@@ -765,10 +1128,74 @@ TEST(Func_Cap2_Wave3, ComBaseProxyForwardersStublessAndUserMarshal)
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_222(&mFlags, wire.data(), &medIn), "InvokeOrdinal_222");
         CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_223(&mFlags, wire.data(), &medOut), "InvokeOrdinal_223");
         EXPECT_TRUE(CB::InvokeOrdinal_224(&mFlags, &medOut).has_value());
+
+        // Mode 2: MSHCTX_LOCAL (0U) round-trips for all 186..224
+        mFlags = 0U;
+        // 186/187/188: HENHMETAFILE 32 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_186(flagsU8, wireU32, &hNull), "InvokeOrdinal_186[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_187(&mFlags, wire.data(), &hOut), "InvokeOrdinal_187[local]");
+        CbNt::Testing::ExpectVoidAbiCall(CB::InvokeOrdinal_188(flagsU8, &hOut), "InvokeOrdinal_188[local]");
+        // 190/191/192: HMETAFILEPICT 32 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_190(flagsU8, wire.data(), &hNull), "InvokeOrdinal_190[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_191(&mFlags, wire.data(), &hOut), "InvokeOrdinal_191[local]");
+        CbNt::Testing::ExpectVoidAbiCall(CB::InvokeOrdinal_192(flagsU8, &hOut), "InvokeOrdinal_192[local]");
+        // 194/195/196: HMETAFILE 32 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_194(flagsU8, wireU32, &hNull), "InvokeOrdinal_194[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_195(&mFlags, wire.data(), &hOut), "InvokeOrdinal_195[local]");
+        CbNt::Testing::ExpectVoidAbiCall(CB::InvokeOrdinal_196(flagsU8, &hOut), "InvokeOrdinal_196[local]");
+        // 198/199/200: SNB 32 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_198(&mFlags, wire.data(), &hNull), "InvokeOrdinal_198[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_199(&mFlags, wire.data(), &hOut), "InvokeOrdinal_199[local]");
+        EXPECT_TRUE(CB::InvokeOrdinal_200(&mFlags, &hOut).has_value());
+        // 202/203/204: STGMEDIUM 32 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); medOut = {};
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_202(&mFlags, wire.data(), &medIn), "InvokeOrdinal_202[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_203(&mFlags, wire.data(), &medOut), "InvokeOrdinal_203[local]");
+        EXPECT_TRUE(CB::InvokeOrdinal_204(&mFlags, &medOut).has_value());
+        // 206/207/208: HENHMETAFILE 64 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_206(&mFlags, wire.data(), &hNull), "InvokeOrdinal_206[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_207(&mFlags, wire.data(), &hOut), "InvokeOrdinal_207[local]");
+        EXPECT_TRUE(CB::InvokeOrdinal_208(&mFlags, &hOut).has_value());
+        // 210/211/212: HMETAFILEPICT 64 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_210(&mFlags, wire.data(), &hNull), "InvokeOrdinal_210[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_211(&mFlags, wire.data(), &hOut), "InvokeOrdinal_211[local]");
+        EXPECT_TRUE(CB::InvokeOrdinal_212(&mFlags, &hOut).has_value());
+        // 214/215/216: HMETAFILE 64 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_214(&mFlags, wire.data(), &hNull), "InvokeOrdinal_214[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_215(&mFlags, wire.data(), &hOut), "InvokeOrdinal_215[local]");
+        EXPECT_TRUE(CB::InvokeOrdinal_216(&mFlags, &hOut).has_value());
+        // 218/219/220: SNB 64 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); hOut = nullptr;
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_218(&mFlags, wire.data(), &hNull), "InvokeOrdinal_218[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_219(&mFlags, wire.data(), &hOut), "InvokeOrdinal_219[local]");
+        EXPECT_TRUE(CB::InvokeOrdinal_220(&mFlags, &hOut).has_value());
+        // 222/223/224: STGMEDIUM 64 [local]
+        wire.fill(0U); umStubMsg.Buffer = wire.data(); medOut = {};
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_222(&mFlags, wire.data(), &medIn), "InvokeOrdinal_222[local]");
+        umStubMsg.Buffer = wire.data();
+        CbNt::Testing::ExpectPtrNonNull(CB::InvokeOrdinal_223(&mFlags, wire.data(), &medOut), "InvokeOrdinal_223[local]");
+        EXPECT_TRUE(CB::InvokeOrdinal_224(&mFlags, &medOut).has_value());
+        mFlags = 3U;
     }
 #endif
 
-    // WdtpInterfacePointer
+    // WdtpInterfacePointer (mode 1: MSHCTX_INPROC / IUnknown; mode 2: MSHCTX_LOCAL / IClassFactory)
     {
         USER_MARSHAL_CB umCb{};
         umCb.Flags = mFlags;
@@ -778,6 +1205,19 @@ TEST(Func_Cap2_Wave3, ComBaseProxyForwardersStublessAndUserMarshal)
         EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeWdtpInterfacePointer_UserUnmarshal(&umCb, wire.data(), &ipOut, std::bit_cast<void*>(&kCbIidIUnknown)); }));
 #if defined(_M_X64)
         EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeWdtpInterfacePointer_UserUnmarshal64(&umCb, wire.data(), &ipOut, &kCbIidIUnknown); }));
+#endif
+        USER_MARSHAL_CB umCbLocal{};
+        umCbLocal.Flags = 0UL; // MSHCTX_LOCAL
+        umCbLocal.pStubMsg = &umStubMsg;
+        void* ipOut2 = nullptr;
+        wire.fill(0U);
+        umStubMsg.Buffer = wire.data();
+        EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeWdtpInterfacePointer_UserUnmarshal(&umCbLocal, wire.data(), &ipOut2, std::bit_cast<void*>(&kCbIidIClassFactory)); }));
+        if (ipOut2 != nullptr) { CbReleasePtr(ipOut2); ipOut2 = nullptr; }
+#if defined(_M_X64)
+        umStubMsg.Buffer = wire.data();
+        EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeWdtpInterfacePointer_UserUnmarshal64(&umCbLocal, wire.data(), &ipOut2, &kCbIidIClassFactory); }));
+        if (ipOut2 != nullptr) { CbReleasePtr(ipOut2); ipOut2 = nullptr; }
 #endif
         EXPECT_TRUE(CB::InvokeWdtpInterfacePointer_UserFree(nullptr).has_value());
     }
@@ -804,8 +1244,10 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     EXPECT_EQ(CB::InvokeCoGetPSClsid(&kCbIidIStream, &psClsid).value_or(E_FAIL), S_OK);
     CbNt::Testing::ExpectValEq(CB::InvokeCoRegisterPSClsid(&kCbBogusClsid, &kCbBogusClsid), 0ULL, "InvokeCoRegisterPSClsid");
     CbNt::Testing::ExpectValEq(CB::InvokeCoAllowUnmarshalerCLSID(&kCbBogusClsid), 0ULL, "InvokeCoAllowUnmarshalerCLSID");
+    CbNt::Testing::ExpectValEq(CB::InvokeCoAllowUnmarshalerCLSID(&kCbBogusClsid2), 0ULL, "InvokeCoAllowUnmarshalerCLSID[clsid2]");
     std::uint32_t actState = 0U;
     CbNt::Testing::ExpectHrErr(CB::InvokeCoGetActivationState(kCbBogusClsid, 0U, &actState), "InvokeCoGetActivationState");
+    CbNt::Testing::ExpectHrErr(CB::InvokeCoGetActivationState(kCbBogusClsid2, 1U, &actState), "InvokeCoGetActivationState[clsid2]");
 
     // (CoAddRefServerProcess/CoReleaseServerProcess run in ChildWave3ComBaseIsolated so parent never triggers CoSuspendClassObjects)
 
@@ -903,6 +1345,7 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     }
     std::uint64_t og1 = 0ULL, og2 = 0ULL;
     CbNt::Testing::ExpectValEq(CB::InvokeCoSetOutgoingCallState(&og1, &og2), 0ULL, "InvokeCoSetOutgoingCallState");
+    CbNt::Testing::ExpectValEq(CB::InvokeCoSetOutgoingCallState(&og2, &og1), 0ULL, "InvokeCoSetOutgoingCallState[restore]");
 
     std::uint64_t vrfSt = 0ULL;
     if (CB::InvokeCoVrfGetThreadState(&vrfSt).value_or(E_FAIL) == S_OK && vrfSt != 0ULL)
@@ -925,13 +1368,17 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     EXPECT_LT(CB::InvokeCoCreateInstanceEx(&kCbBogusClsid, nullptr, 1U, nullptr, 0U, nullptr).value_or(0), 0);
     EXPECT_LT(CB::InvokeCoCreateInstanceFromApp(&kCbBogusClsid, nullptr, 1U, nullptr, 0U, nullptr).value_or(0), 0);
     GUID mutClsid = kCbBogusClsid;
+    GUID mutClsid2 = kCbBogusClsid2;
     wchar_t fakePkg[] = L"Cbnt.Nonexistent_1.0.0.0_neutral__0000000000000";
     EXPECT_LT(CB::InvokeCoCreateInstanceExFromPackage(&mutClsid, fakePkg, nullptr, 1U, 0U, nullptr).value_or(0), 0);
     EXPECT_LT(CB::InvokeCoCreateInstanceFromPackage(&mutClsid, fakePkg, nullptr, 1U, &kCbIidIUnknown, &outObj).value_or(0), 0);
     CbUnknownVtbl ctxUnkVtbl{ &CbMockQI, &CbMockAddRef, &CbMockRelease };
     CbMockUnknown ctxUnk{ &ctxUnkVtbl };
     EXPECT_LT(CB::InvokeCoCreateObjectInContext(&ctxUnk, std::bit_cast<std::uintptr_t>(&ctxUnk), &kCbIidIUnknown, &outObj).value_or(0), 0);
+    EXPECT_LT(CB::InvokeCoCreateObjectInContext(nullptr, std::bit_cast<std::uintptr_t>(&ctxUnk), &kCbIidIClassFactory, &outObj).value_or(0), 0);
+    CbMockUnknown ctxUnk2{ &ctxUnkVtbl };
     EXPECT_LT(CB::InvokeCoDeactivateObject(&ctxUnk, &outObj).value_or(0), 0);
+    EXPECT_LT(CB::InvokeCoDeactivateObject(&ctxUnk2, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeCoGetClassObject(&kCbBogusClsid, 1U, nullptr, &kCbIidIClassFactory, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeCoGetClassObjectFromPackage(&mutClsid, fakePkg, 1U, &kCbIidIClassFactory, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeCoGetInstanceFromFile(nullptr, nullptr, nullptr, 1U, 0U, nullptr, 0U, nullptr).value_or(0), 0);
@@ -945,13 +1392,17 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
         {
             GUID cbStgClsid = kCbBogusClsid;
             EXPECT_LT(CB::InvokeCoGetInstanceFromIStorage(nullptr, &cbStgClsid, nullptr, 1U, pCbStg, 1U, &mqiCb).value_or(0), 0);
-            if (mqiCb.pItf != nullptr) CbReleasePtr(mqiCb.pItf);
+            if (mqiCb.pItf != nullptr) { CbReleasePtr(mqiCb.pItf); mqiCb.pItf = nullptr; }
+            EXPECT_LT(CB::InvokeCoGetInstanceFromIStorage(nullptr, nullptr, nullptr, 1U, pCbStg, 0U, &mqiCb).value_or(0), 0);
+            if (mqiCb.pItf != nullptr) { CbReleasePtr(mqiCb.pItf); mqiCb.pItf = nullptr; }
             CbReleasePtr(pCbStg);
         }
         CbReleasePtr(pCbLb);
     }
     EXPECT_LT(CB::InvokeDllGetActivationFactory(nullptr, &outObj).value_or(0), 0);
     CbNt::Testing::ExpectValEq(CB::InvokeDllGetClassObject(&kCbBogusClsid, &kCbIidIClassFactory, &outObj), 0ULL, "InvokeDllGetClassObject");
+    if (outObj != nullptr) { CbReleasePtr(outObj); outObj = nullptr; }
+    CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeDllGetClassObject(&kCbBogusClsid2, &kCbIidIUnknown, &outObj), "InvokeDllGetClassObject[iunk]");
     if (outObj != nullptr) { CbReleasePtr(outObj); outObj = nullptr; }
     EXPECT_EQ(CB::InvokeFreePropVariantArrayWorker(0U, nullptr, 0).value_or(E_FAIL), S_OK);
     if (CB::InvokeGetCatalogHelper(std::bit_cast<void*>(&kCbIidIUnknown), &outObj).value_or(E_FAIL) == S_OK && outObj != nullptr)
@@ -980,6 +1431,9 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     LocalMockTypeInfo mockTi{ &tiVtbl };
     EXPECT_EQ(CB::InvokeGetFuncDescs(&mockTi, 0U).value_or(0U), static_cast<std::uint32_t>(E_FAIL));
     EXPECT_EQ(mockTi.hits.load(std::memory_order_relaxed), 1U);
+    void* funcDescsOut = nullptr;
+    EXPECT_EQ(CB::InvokeGetFuncDescs(&mockTi, std::bit_cast<std::uintptr_t>(&funcDescsOut)).value_or(0U), static_cast<std::uint32_t>(E_FAIL));
+    EXPECT_EQ(mockTi.hits.load(std::memory_order_relaxed), 2U);
     CbNt::Testing::ExpectValEq(CB::InvokeReleaseFuncDescs(0U, 0U), 0ULL, "InvokeReleaseFuncDescs");
 
     // B. Live WinRT Ro* + WindowsInspectString / 2 + Ordinals 120/121/122/135/139/147/148/159/167/168/184/226!
@@ -997,6 +1451,18 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     {
         EXPECT_LT(CB::InvokeRoUnregisterForApartmentShutdown(nullptr).value_or(0), 0);
     }
+    CbMockUnknown shutUnk2{ &ctxUnkVtbl };
+    void* shutCookie2 = nullptr;
+    const auto hrShut2 = CB::InvokeRoRegisterForApartmentShutdown(&shutUnk2, &aptId, &shutCookie2);
+    ASSERT_TRUE(hrShut2.has_value());
+    if (*hrShut2 == S_OK && shutCookie2 != nullptr)
+    {
+        EXPECT_EQ(CB::InvokeRoUnregisterForApartmentShutdown(shutCookie2).value_or(E_FAIL), S_OK);
+    }
+    else
+    {
+        EXPECT_LT(*hrShut2, 0);
+    }
 
     // Ordinals 120/121/122 (CoRegisterForApartmentShutdown / Unregister / CoGetApartmentIdentifier)
     std::uint64_t ordAptId = 0ULL;
@@ -1009,6 +1475,17 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     else
     {
         EXPECT_LT(CB::InvokeOrdinal_121(nullptr).value_or(0), 0);
+    }
+    void* ordShutCookie2 = nullptr;
+    const auto hrOrd120 = CB::InvokeOrdinal_120(&shutUnk2, &ordAptId, &ordShutCookie2);
+    ASSERT_TRUE(hrOrd120.has_value());
+    if (*hrOrd120 == S_OK && ordShutCookie2 != nullptr)
+    {
+        EXPECT_EQ(CB::InvokeOrdinal_121(ordShutCookie2).value_or(E_FAIL), S_OK);
+    }
+    else
+    {
+        EXPECT_LT(*hrOrd120, 0);
     }
 
     // Real WindowsInspectString & WindowsInspectString2 on a live HSTRING in our own address space!
@@ -1047,14 +1524,24 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
 
     // Remaining Ro* APIs & x64 WinRT activation ordinals (135/139/147/148/159/167/168/184/226)
     EXPECT_LT(CB::InvokeRoActivateInstance(hsInspect, &outObj).value_or(0), 0);
+    EXPECT_LT(CB::InvokeRoActivateInstance(nullptr, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeRoGetActivationFactory(hsInspect, std::bit_cast<void*>(&kCbIidIUnknown), &outObj).value_or(0), 0);
+    EXPECT_LT(CB::InvokeRoGetActivationFactory(nullptr, std::bit_cast<void*>(&kCbIidIClassFactory), &outObj).value_or(0), 0);
 #if defined(_M_X64)
     EXPECT_LT(CB::InvokeOrdinal_135(hsInspect, hsInspect, &outObj).value_or(0), 0);
     if (CB::InvokeOrdinal_139(&outObj).value_or(E_FAIL) == S_OK && outObj != nullptr) { CbReleasePtr(outObj); outObj = nullptr; }
+    std::thread([&] {
+        ScopedCbComInit mta139(0x0U /*MTA*/);
+        void* ord139Out = nullptr;
+        CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeOrdinal_139(&ord139Out), "InvokeOrdinal_139[mta]");
+        if (ord139Out != nullptr) CbReleasePtr(ord139Out);
+    }).join();
     EXPECT_LT(CB::InvokeOrdinal_147(hsInspect, 0ULL, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeOrdinal_148(hsInspect, 0ULL, &kCbIidIUnknown, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeOrdinal_159(hsInspect, nullptr, 0U, 0U, &outObj).value_or(0), 0);
     CbNt::Testing::ExpectValEq(CB::InvokeOrdinal_167(nullptr, std::bit_cast<void*>(&kCbIidIUnknown), &outObj), 0ULL, "InvokeOrdinal_167");
+    if (outObj != nullptr) { CbReleasePtr(outObj); outObj = nullptr; }
+    CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeOrdinal_167(nullptr, std::bit_cast<void*>(&kCbBogusClsid), &outObj), "InvokeOrdinal_167[bogus_iid]");
     if (outObj != nullptr) { CbReleasePtr(outObj); outObj = nullptr; }
     std::uint32_t impOut = 0U;
     CbNt::Testing::ExpectValEq(CB::InvokeOrdinal_168(nullptr, &impOut), 0ULL, "InvokeOrdinal_168");
@@ -1075,14 +1562,20 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     std::uint32_t btFrames = 0U;
     std::array<std::uint8_t, 16> btAddr{};
     EXPECT_LT(CB::InvokeRoInspectCapturedStackBackTrace(0x1000U, kCurMachine, std::bit_cast<void*>(&LocalInspCbs::FailRead), nullptr, &btFrames, btAddr.data()).value_or(0), 0);
+    EXPECT_LT(CB::InvokeRoInspectCapturedStackBackTrace(0x2000U, kCurMachine, std::bit_cast<void*>(&LocalInspCbs::FailRead), nullptr, &btFrames, btAddr.data()).value_or(0), 0);
     std::uint64_t teiOut = 0ULL;
     EXPECT_LT(CB::InvokeRoInspectThreadErrorInfo(0x1000U, static_cast<std::int16_t>(kCurMachine), std::bit_cast<void*>(&LocalInspCbs::FailRead), 0U, &teiOut).value_or(0), 0);
+    EXPECT_LT(CB::InvokeRoInspectThreadErrorInfo(0x2000U, static_cast<std::int16_t>(kCurMachine), std::bit_cast<void*>(&LocalInspCbs::FailRead), 0U, &teiOut).value_or(0), 0);
     CbNt::Testing::ExpectBoolTrue(CB::InvokeRoOriginateLanguageException(static_cast<std::uint32_t>(E_FAIL), static_cast<void**>(hsInspect), nullptr), "InvokeRoOriginateLanguageException");
+    CbNt::Testing::ExpectBoolFalse(CB::InvokeRoOriginateLanguageException(0U /*S_OK*/, nullptr, nullptr), "InvokeRoOriginateLanguageException[s_ok]");
+    static_cast<void>(CB::InvokeRoClearError());
     void* regActCookie = nullptr;
     EXPECT_LT(CB::InvokeRoRegisterActivationFactories(0U, nullptr, 0U, &regActCookie).value_or(0), 0);
     CbNt::Testing::ExpectHrErr(CB::InvokeRoRevokeActivationFactories(nullptr), "InvokeRoRevokeActivationFactories");
     CbNt::Testing::ExpectValEq(CB::InvokeRoReportFailedDelegate(&mockUnk, &mockUnk), 0ULL, "InvokeRoReportFailedDelegate");
+    CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeRoReportFailedDelegate(&ctxUnk, &ctxUnk2), "InvokeRoReportFailedDelegate[unk2]");
     CbNt::Testing::ExpectValEq(CB::InvokeRoReportUnhandledError(&mockUnk), 0ULL, "InvokeRoReportUnhandledError");
+    CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeRoReportUnhandledError(&ctxUnk), "InvokeRoReportUnhandledError[unk2]");
     EXPECT_LT(CB::InvokeRoResolveRestrictedErrorInfoReference(L"cbnt-none", &outObj).value_or(0), 0);
     CbNt::Testing::ExpectValEq(CB::InvokeWindowsDeleteString(hsInspect), 0ULL, "InvokeWindowsDeleteString");
 
@@ -1099,6 +1592,13 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     void* tlsPtr = nullptr;
     EXPECT_EQ(CB::InvokeInternalTlsAllocData(&tlsPtr).value_or(E_FAIL), S_OK);
     EXPECT_NE(tlsPtr, nullptr);
+    void* tlsPtr2 = nullptr;
+    std::thread([&] {
+        ScopedCbComInit mtaTls(0x0U /*MTA*/);
+        EXPECT_EQ(CB::InvokeInternalTlsAllocData(&tlsPtr2).value_or(E_FAIL), S_OK);
+        EXPECT_NE(tlsPtr2, nullptr);
+    }).join();
+    EXPECT_NE(tlsPtr2, tlsPtr);
     void* regClsKey = nullptr;
     EXPECT_LT(CB::InvokeInternalRegOpenClassKey(&mutClsid, KEY_READ, &regClsKey).value_or(0), 0);
     if (regClsKey != nullptr) ::RegCloseKey(static_cast<HKEY>(regClsKey));
@@ -1115,6 +1615,11 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
         EXPECT_LT(CB::InvokeInternalCAggIdSetHandler(nullptr, &mockUnk).value_or(0), 0);
         EXPECT_TRUE(CB::InvokeInternalCAggIdRelease(nullptr).has_value());
     }
+    void* aggId2 = nullptr;
+    if (CB::InvokeInternalCreateCAggId(&mutClsid2, &aggId2).value_or(E_FAIL) == S_OK && aggId2 != nullptr)
+    {
+        EXPECT_TRUE(CB::InvokeInternalCAggIdRelease(static_cast<std::uint8_t*>(aggId2)).has_value());
+    }
     void* idH = nullptr;
     if (CB::InvokeInternalCreateIdentityHandler(nullptr, std::bit_cast<void*>(&kCbIidIUnknown), &idH).value_or(E_FAIL) == S_OK && idH != nullptr)
     {
@@ -1124,9 +1629,11 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     CbNt::Testing::ExpectValNe(CB::InvokeInternalCStdIdentityGetInternalUnk(std::bit_cast<std::uintptr_t>(fakeStdId.data())), 0ULL, "InvokeInternalCStdIdentityGetInternalUnk");
     CbNt::Testing::ExpectVoidAbiCall(CB::InvokeInternalCStdIdentityUpdateFlags(fakeStdId.data(), 0U), "InvokeInternalCStdIdentityUpdateFlags");
     EXPECT_LT(CB::InvokeInternalCoRegisterDisconnectCallback(nullptr, 0U, nullptr, nullptr, &outObj).value_or(0), 0);
+    EXPECT_LT(CB::InvokeInternalCoRegisterDisconnectCallback(nullptr, 1U, nullptr, nullptr, &outObj).value_or(0), 0);
     EXPECT_LT(CB::InvokeInternalCoUnregisterDisconnectCallback(nullptr).value_or(0), 0);
     // InternalCoRegisterSurrogatedObject mutates process-global DllHost; exercised live in ChildWave3ComBaseIsolated!
     EXPECT_LT(CB::InvokeInternalCoStdMarshalObject(nullptr, &kCbIidIUnknown, &mockUnk, nullptr, 0U, nullptr, 0U).value_or(0), 0);
+    EXPECT_LT(CB::InvokeInternalCoStdMarshalObject(nullptr, &kCbIidIClassFactory, &ctxUnk, nullptr, 3U, nullptr, 0U).value_or(0), 0);
     struct LocalAtFactory
     {
         static std::int32_t __stdcall GetClassObject(const GUID*, const GUID*, void** ppv) noexcept
@@ -1134,34 +1641,52 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
             if (ppv != nullptr) *ppv = nullptr;
             return static_cast<std::int32_t>(0x80040111U /*CLASS_E_CLASSNOTAVAILABLE*/);
         }
+        static std::int32_t __stdcall GetClassObjectNoIf(const GUID*, const GUID*, void** ppv) noexcept
+        {
+            if (ppv != nullptr) *ppv = nullptr;
+            return E_NOINTERFACE;
+        }
     };
     EXPECT_LT(CB::InvokeInternalDoATClassCreate(std::bit_cast<std::uintptr_t>(&LocalAtFactory::GetClassObject), &mutClsid, std::bit_cast<void*>(&kCbIidIUnknown), &outObj).value_or(0), 0);
+    EXPECT_LT(CB::InvokeInternalDoATClassCreate(std::bit_cast<std::uintptr_t>(&LocalAtFactory::GetClassObjectNoIf), &mutClsid2, std::bit_cast<void*>(&kCbIidIClassFactory), &outObj).value_or(0), 0);
     std::uint64_t propCookie = 0ULL;
     CbNt::Testing::ExpectValEq(CB::InvokeInternalRegisterWindowPropInterface2(nullptr, &kCbIidIUnknown, &mockUnk, 0, &propCookie), 0ULL, "InvokeInternalRegisterWindowPropInterface2");
+    CbNt::Testing::ExpectHrErr(CB::InvokeInternalRegisterWindowPropInterface2(nullptr, &kCbIidIClassFactory, &ctxUnk, 1, &propCookie), "InvokeInternalRegisterWindowPropInterface2[ctx_unk]");
 
     std::array<std::uint8_t, 64> ddeInfo{};
     CbNt::Testing::ExpectValEq(CB::InvokeInternalCCGetClassInformationForDde(&kCbBogusClsid, ddeInfo.data()), 0ULL, "InvokeInternalCCGetClassInformationForDde");
     CbNt::Testing::ExpectValEq(CB::InvokeInternalCCGetClassInformationFromKey(ddeInfo.data()), 0ULL, "InvokeInternalCCGetClassInformationFromKey");
+    std::array<std::uint8_t, 64> ddeInfo2{};
+    const std::uint32_t ddeCtxMask = 1U;
+    std::memcpy(ddeInfo2.data(), &ddeCtxMask, sizeof(ddeCtxMask));
+    CbNt::Testing::ExpectValEq(CB::InvokeInternalCCGetClassInformationFromKey(ddeInfo2.data()), 0ULL, "InvokeInternalCCGetClassInformationFromKey[mask1]");
     CbNt::Testing::ExpectValEq(CB::InvokeInternalCCSetDdeServerWindow(0U, nullptr), 0ULL, "InvokeInternalCCSetDdeServerWindow");
+    CbNt::Testing::ExpectValEq(CB::InvokeInternalCCSetDdeServerWindow(0xDEADBEEFU, nullptr), 0ULL, "InvokeInternalCCSetDdeServerWindow[bogus_reg]");
     CbNt::Testing::ExpectValEq(CB::InvokeInternalSetAptCallCtrlOnTlsIfRequired(), 0ULL, "InvokeInternalSetAptCallCtrlOnTlsIfRequired");
     struct LocalMockComCall
     {
         static std::int32_t __stdcall FailSlot0() noexcept { return E_FAIL; }
         static std::int32_t __stdcall FailSlot1(void*) noexcept { return E_FAIL; }
+        static std::int32_t __stdcall InvalidArgSlot0() noexcept { return E_INVALIDARG; }
+        static std::int32_t __stdcall InvalidArgSlot1(void*) noexcept { return E_INVALIDARG; }
         const void* vtbl[32];
         const void* const* pVtbl;
         std::uintptr_t fields[32]{};
-        LocalMockComCall() noexcept : pVtbl(vtbl)
+        explicit LocalMockComCall(bool useInvalidArg = false) noexcept : pVtbl(vtbl)
         {
-            for (auto& s : vtbl) s = std::bit_cast<const void*>(&FailSlot0);
-            vtbl[2] = std::bit_cast<const void*>(&FailSlot1);
+            const void* s0 = useInvalidArg ? std::bit_cast<const void*>(&InvalidArgSlot0) : std::bit_cast<const void*>(&FailSlot0);
+            const void* s1 = useInvalidArg ? std::bit_cast<const void*>(&InvalidArgSlot1) : std::bit_cast<const void*>(&FailSlot1);
+            for (auto& s : vtbl) s = s0;
+            vtbl[2] = s1;
         }
     };
     LocalMockComCall mockComCall{};
     std::uint32_t cmlSt = 0U;
     EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeInternalCMLSendReceive(0U, nullptr, &cmlSt, nullptr); }));
 #if defined(_M_X64)
+    LocalMockComCall mockComCall2(true);
     EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeInternalCMLSendReceive2(nullptr, 0U, std::bit_cast<std::int64_t*>(&mockComCall.pVtbl)); }));
+    EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeInternalCMLSendReceive2(nullptr, 0U, std::bit_cast<std::int64_t*>(&mockComCall2.pVtbl)); }));
     // InternalSTAInvoke requires a Classic STA thread (COINIT_APARTMENTTHREADED) + RPCOLEMESSAGE with [rcx+0x28] syntax ptr!
     bool staInvokeRan = false;
     std::thread staThr([&] {
@@ -1171,7 +1696,7 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
         std::array<std::uintptr_t, 16> staMsg{};
         staMsg[5] = std::bit_cast<std::uintptr_t>(fakeSyntax.data()); // offset +0x28 on x64
         std::uint32_t staFault = 0U;
-        staInvokeRan = RunCbSeh([&] {
+        const bool rSta1 = RunCbSeh([&] {
             return CB::InvokeInternalSTAInvoke(
                 staMsg.data(),
                 0U /*CALLCAT_NOCALL*/,
@@ -1181,6 +1706,21 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
                 nullptr,
                 &staFault);
         });
+        std::array<std::uint8_t, 32> fakeSyntax2{};
+        std::array<std::uintptr_t, 16> staMsg2{};
+        staMsg2[5] = std::bit_cast<std::uintptr_t>(fakeSyntax2.data()); // offset +0x28 on x64
+        std::uint32_t staFault2 = 0U;
+        const bool rSta2 = RunCbSeh([&] {
+            return CB::InvokeInternalSTAInvoke(
+                staMsg2.data(),
+                1U /*CALLCAT_SYNCHRONOUS*/,
+                std::bit_cast<void*>(&mockComCall2.pVtbl),
+                std::bit_cast<void*>(&mockComCall2.pVtbl),
+                nullptr,
+                nullptr,
+                &staFault2);
+        });
+        staInvokeRan = rSta1 && rSta2;
     });
     staThr.join();
     EXPECT_TRUE(staInvokeRan);
@@ -1195,6 +1735,14 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     CbNt::Testing::ExpectBoolTrue(CB::InvokeInternalCallAsProxyExceptionFilter(&excPtrs), "InvokeInternalCallAsProxyExceptionFilter");
     CbNt::Testing::ExpectBoolTrue(CB::InvokeInternalCallFrameExceptionFilter(&excPtrs, &cfOut), "InvokeInternalCallFrameExceptionFilter");
     CbNt::Testing::ExpectBoolTrue(CB::InvokeInternalServerExceptionFilter(&excPtrs), "InvokeInternalServerExceptionFilter");
+    EXCEPTION_RECORD excRec2{};
+    excRec2.ExceptionCode = 0xE0000002U;
+    EXCEPTION_POINTERS excPtrs2{ &excRec2, &excCtx };
+    std::int32_t cfOut2 = 0;
+    CbNt::Testing::ExpectBoolTrue(CB::InvokeInternalAppInvokeExceptionFilter(&excPtrs2, nullptr, std::bit_cast<void*>(&kCbIidIClassFactory), 3U), "InvokeInternalAppInvokeExceptionFilter[exc2]");
+    CbNt::Testing::ExpectBoolTrue(CB::InvokeInternalCallAsProxyExceptionFilter(&excPtrs2), "InvokeInternalCallAsProxyExceptionFilter[exc2]");
+    CbNt::Testing::ExpectBoolTrue(CB::InvokeInternalCallFrameExceptionFilter(&excPtrs2, &cfOut2), "InvokeInternalCallFrameExceptionFilter[exc2]");
+    CbNt::Testing::ExpectBoolTrue(CB::InvokeInternalServerExceptionFilter(&excPtrs2), "InvokeInternalServerExceptionFilter[exc2]");
 
     void* rotList = nullptr;
     if (CB::InvokeInternalIrotEnumRunning(&rotList).value_or(E_FAIL) == S_OK && rotList != nullptr)
@@ -1221,18 +1769,36 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     void* ndrE1 = nullptr;
     void* ndrE2 = nullptr;
     EXPECT_EQ(CB::InvokeNdrOleInitializeExtension(&ndrE1, &ndrE2).value_or(1U), 0U);
+    void* ndrE1b = nullptr;
+    void* ndrE2b = nullptr;
+    std::thread([&] {
+        ScopedCbComInit mtaNdr(0x0U /*MTA*/);
+        EXPECT_EQ(CB::InvokeNdrOleInitializeExtension(&ndrE1b, &ndrE2b).value_or(1U), 0U);
+    }).join();
+    EXPECT_EQ(ndrE1b, ndrE1);
+    EXPECT_EQ(ndrE2b, ndrE2);
 #if defined(_M_X64)
     // Raw-vtable IRpcChannelBuffer / x64 CStdStubBuffer layout (+0x30/+0x38) tests run on x64.
     RPC_MESSAGE rpcMsg{};
     MIDL_STUB_MESSAGE stubMsg{};
     MIDL_STUB_DESC ndrStubDesc{};
     CbNt::Testing::ExpectHrErr(CB::InvokeNdrExtStubInitialize(&rpcMsg, &stubMsg, &ndrStubDesc, std::bit_cast<void*>(&mockComCall.pVtbl)), "InvokeNdrExtStubInitialize");
+    RPC_MESSAGE rpcMsg2{};
+    rpcMsg2.BufferLength = 64U;
+    rpcMsg2.ProcNum = 3U;
+    MIDL_STUB_MESSAGE stubMsg2{};
+    MIDL_STUB_DESC ndrStubDesc2{};
+    ndrStubDesc2.Version = 0x50002UL;
+    CbNt::Testing::ExpectHrErr(CB::InvokeNdrExtStubInitialize(&rpcMsg2, &stubMsg2, &ndrStubDesc2, std::bit_cast<void*>(&mockComCall2.pVtbl)), "InvokeNdrExtStubInitialize[proc3]");
     std::uint64_t psCookie = 0ULL;
     void* emptyPfl[2]{ nullptr, nullptr };
     std::array<std::uintptr_t, 32> sbMem{};
     EXPECT_LT(CB::InvokeNdrOleDllGetClassObject(&kCbBogusClsid, &kCbIidIClassFactory, &outObj, emptyPfl, &psCookie, sbMem.data()).value_or(0), 0);
+    EXPECT_LT(CB::InvokeNdrOleDllGetClassObject(&kCbBogusClsid2, &kCbIidIUnknown, &outObj, emptyPfl, &psCookie, sbMem.data()).value_or(0), 0);
     std::int32_t foundIdx = 0;
     CbNt::Testing::ExpectValEq(CB::InvokeNdrpFindInterface(std::bit_cast<std::uint64_t*>(&emptyPfl[0]), std::bit_cast<void*>(&kCbIidIUnknown), &outObj, &foundIdx), 0ULL, "InvokeNdrpFindInterface");
+    std::int32_t foundIdx2 = -1;
+    CbNt::Testing::ExpectValEq(CB::InvokeNdrpFindInterface(std::bit_cast<std::uint64_t*>(&emptyPfl[0]), std::bit_cast<void*>(&kCbBogusClsid), &outObj, &foundIdx2), 0ULL, "InvokeNdrpFindInterface[bogus_iid]");
 
     // Place CStdStubBuffer at &sbMem[2] so pthis[-1] (delegating stub ptr) is nullptr and refcount stays >= 1.
     // Embed CInterfaceStubHeader immediately before vtbl[] (exact CInterfaceStubVtbl layout for NdrpGetStubIID & Invoke).
@@ -1248,14 +1814,28 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     {
         static void __stdcall NoOp(void*, void*, void*, unsigned long*) noexcept {}
     };
-    static const void* const kCbStubDisp[4]{
+    static const void* const kCbStubDisp[5]{
+        std::bit_cast<const void*>(&LocalCbStubFn::NoOp),
         std::bit_cast<const void*>(&LocalCbStubFn::NoOp),
         std::bit_cast<const void*>(&LocalCbStubFn::NoOp),
         std::bit_cast<const void*>(&LocalCbStubFn::NoOp),
         std::bit_cast<const void*>(&LocalCbStubFn::NoOp)
     };
-    static const LocalStubVtbl kCbStubVtbl{ &kCbBogusClsid, nullptr, 4U, kCbStubDisp, {} };
-    static const LocalStubVtbl kCbAsyncStubVtbl{ &kCbBogusClsid, nullptr, 0U, nullptr, {} };
+    static const LocalStubVtbl kCbStubVtbl{
+        &kCbBogusClsid, nullptr, 5U, kCbStubDisp,
+        { std::bit_cast<const void*>(&CbMockQI), std::bit_cast<const void*>(&CbMockAddRef), std::bit_cast<const void*>(&CbMockRelease),
+          nullptr, nullptr, nullptr, nullptr, nullptr }
+    };
+    static const LocalStubVtbl kCbStubVtblIUnk{
+        &kCbIidIUnknown, nullptr, 5U, kCbStubDisp,
+        { std::bit_cast<const void*>(&CbMockQI), std::bit_cast<const void*>(&CbMockAddRef), std::bit_cast<const void*>(&CbMockRelease),
+          nullptr, nullptr, nullptr, nullptr, nullptr }
+    };
+    static const LocalStubVtbl kCbAsyncStubVtbl{
+        &kCbBogusClsid, nullptr, 0U, nullptr,
+        { std::bit_cast<const void*>(&CbMockQI), std::bit_cast<const void*>(&CbMockAddRef), std::bit_cast<const void*>(&CbMockRelease),
+          nullptr, nullptr, nullptr, nullptr, nullptr }
+    };
     struct LocalRpcOleMsg
     {
         void* reserved1;
@@ -1288,8 +1868,25 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     EXPECT_EQ(CB::InvokeCStdStubBuffer_QueryInterface(sbSlot, &kCbBogusClsid, &outObj).value_or(S_OK), E_NOINTERFACE);
     sbMem[3] = 2U;
     EXPECT_GE(CB::InvokeNdrCStdStubBuffer_Release(sbSlot, nullptr).value_or(0U), 1U);
+    sbMem[3] = 5U;
+    EXPECT_EQ(CB::InvokeNdrCStdStubBuffer_Release(sbSlot, nullptr).value_or(0U), 4U);
     sbMem[3] = 2U;
     EXPECT_GE(CB::InvokeNdrCStdStubBuffer2_Release(sbSlot, nullptr).value_or(0U), 1U);
+    sbMem[3] = 5U;
+    EXPECT_EQ(CB::InvokeNdrCStdStubBuffer2_Release(sbSlot, nullptr).value_or(0U), 4U);
+
+    // Mode 2 for CStdStubBuffer: matching IID_IUnknown -> S_OK Connect -> IsIIDSupported -> Invoke -> Disconnect
+    sbMem.fill(0U);
+    sbMem[2] = std::bit_cast<std::uintptr_t>(&kCbStubVtblIUnk.vtbl[0]);
+    sbMem[3] = 2U;
+    sbMem[8] = std::bit_cast<std::uintptr_t>(&kCbStubVtblIUnk);
+    sbMem[9] = std::bit_cast<std::uintptr_t>(&kCbStubVtblIUnk);
+    CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCStdStubBuffer_Connect(sbSlot, &mockUnk), "InvokeCStdStubBuffer_Connect[iunk]");
+    LocalRpcOleMsg cbOleMsg2{};
+    cbOleMsg2.iMethod = 4U;
+    EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeCStdStubBuffer_Invoke(sbSlot, &cbOleMsg2, nullptr); }));
+    EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeCStdStubBuffer_IsIIDSupported(sbSlot, &kCbIidIUnknown); }));
+    EXPECT_TRUE(CB::InvokeCStdStubBuffer_Disconnect(sbSlot).has_value());
 
     sbMem.fill(0U);
     sbMem[2] = std::bit_cast<std::uintptr_t>(&kCbStubVtbl.vtbl[0]);
@@ -1301,6 +1898,16 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     EXPECT_TRUE(CB::InvokeCStdStubBuffer2_Disconnect(sbSlot).has_value());
     EXPECT_EQ(CB::InvokeCStdStubBuffer2_QueryInterface(sbSlot, &kCbBogusClsid, &outObj).value_or(S_OK), E_NOINTERFACE);
 
+    // Mode 2 for CStdStubBuffer2: matching IID_IUnknown -> Connect -> CountRefs -> Disconnect
+    sbMem.fill(0U);
+    sbMem[2] = std::bit_cast<std::uintptr_t>(&kCbStubVtblIUnk.vtbl[0]);
+    sbMem[3] = 2U;
+    sbMem[8] = std::bit_cast<std::uintptr_t>(&kCbStubVtblIUnk);
+    sbMem[9] = std::bit_cast<std::uintptr_t>(&kCbStubVtblIUnk);
+    CbNt::Testing::ExpectStatusZeroOrNeg(CB::InvokeCStdStubBuffer2_Connect(sbSlot, &mockUnk), "InvokeCStdStubBuffer2_Connect[iunk]");
+    CbNt::Testing::ExpectValIn(CB::InvokeCStdStubBuffer2_CountRefs(sbSlot), { 0ULL, 1ULL }, "InvokeCStdStubBuffer2_CountRefs[iunk]");
+    EXPECT_TRUE(CB::InvokeCStdStubBuffer2_Disconnect(sbSlot).has_value());
+
     sbMem.fill(0U);
     sbMem[2] = std::bit_cast<std::uintptr_t>(&kCbAsyncStubVtbl.vtbl[0]);
     sbMem[3] = 2U;
@@ -1309,17 +1916,29 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     cbOleMsg.iMethod = 99U;
     EXPECT_GE(CB::InvokeCStdAsyncStubBuffer_AddRef(sbSlot).value_or(0U), 3U);
     EXPECT_GE(CB::InvokeCStdAsyncStubBuffer_Release(sbSlot).value_or(0U), 2U);
+    sbMem[3] = 5U;
+    EXPECT_EQ(CB::InvokeCStdAsyncStubBuffer_Release(sbSlot).value_or(0U), 4U);
+    CbMockUnknown mockUnk2{ std::bit_cast<const CbUnknownVtbl*>(&g_cbMockVtbl) };
     CbNt::Testing::ExpectValEq(CB::InvokeCStdAsyncStubBuffer_Connect(sbSlot, &mockUnk), 0ULL, "InvokeCStdAsyncStubBuffer_Connect");
     EXPECT_TRUE(CB::InvokeCStdAsyncStubBuffer_Disconnect(sbSlot).has_value());
+    CbNt::Testing::ExpectValEq(CB::InvokeCStdAsyncStubBuffer_Connect(sbSlot, &mockUnk2), 0ULL, "InvokeCStdAsyncStubBuffer_Connect[unk2]");
+    EXPECT_TRUE(CB::InvokeCStdAsyncStubBuffer_Disconnect(sbSlot).has_value());
     EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeCStdAsyncStubBuffer_Invoke(sbSlot, &cbOleMsg, nullptr); }));
+    LocalRpcOleMsg cbOleMsgAsync2{};
+    cbOleMsgAsync2.iMethod = 3U;
+    EXPECT_TRUE(RunCbSeh([&] { return CB::InvokeCStdAsyncStubBuffer_Invoke(sbSlot, &cbOleMsgAsync2, nullptr); }));
     EXPECT_EQ(CB::InvokeCStdAsyncStubBuffer_QueryInterface(sbSlot, &kCbBogusClsid, &outObj).value_or(S_OK), E_NOINTERFACE);
     CbNt::Testing::ExpectValEq(CB::InvokeCStdAsyncStubBuffer2_Connect(sbSlot, &mockUnk), 0ULL, "InvokeCStdAsyncStubBuffer2_Connect");
     EXPECT_TRUE(CB::InvokeCStdAsyncStubBuffer2_Disconnect(sbSlot).has_value());
+    CbNt::Testing::ExpectValEq(CB::InvokeCStdAsyncStubBuffer2_Connect(sbSlot, &mockUnk2), 0ULL, "InvokeCStdAsyncStubBuffer2_Connect[unk2]");
+    EXPECT_TRUE(CB::InvokeCStdAsyncStubBuffer2_Disconnect(sbSlot).has_value());
     sbMem[3] = 2U;
     EXPECT_GE(CB::InvokeCStdAsyncStubBuffer2_Release(sbSlot).value_or(0U), 1U);
+    sbMem[3] = 5U;
+    EXPECT_EQ(CB::InvokeCStdAsyncStubBuffer2_Release(sbSlot).value_or(0U), 4U);
 #endif
 
-    // D. Launch all 5 isolated child workers (global hooks, apartment modes, and LIVE RoFailFast*!)
+    // D. Launch all isolated child workers (global hooks, apartment modes, and LIVE RoFailFast* in 2 modes each!)
     const auto rIso = Fix::RunSelfChildProbe("wave3_combase_isolated", 15000U);
     ASSERT_TRUE(rIso.launched);
     EXPECT_FALSE(rIso.timedOut);
@@ -1330,9 +1949,11 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
     EXPECT_FALSE(rApt.timedOut);
     EXPECT_EQ(rApt.exitCode, 0U);
 
-    // All 3 RoFailFastWithErrorContext* APIs (+ x64 Ordinal_230 RoSetActivationRedirectionFilter) MUST terminate child with non-zero fastfail code!
+    // All 3 RoFailFastWithErrorContext* APIs (+ x64 Ordinal_230 null-filter failfast) MUST terminate child with non-zero fastfail code!
     for (const char* ffName : {
-        "wave3_combase_failfast_1", "wave3_combase_failfast_2", "wave3_combase_failfast_3"
+        "wave3_combase_failfast_1", "wave3_combase_failfast_1b",
+        "wave3_combase_failfast_2", "wave3_combase_failfast_2b",
+        "wave3_combase_failfast_3", "wave3_combase_failfast_3b"
 #if defined(_M_X64)
         , "wave3_combase_failfast_4"
 #endif
@@ -1343,6 +1964,13 @@ TEST(Func_Cap2_Wave3, ComBaseWinRtComInternalAndChildren)
         EXPECT_FALSE(rFf.timedOut) << ffName;
         EXPECT_NE(rFf.exitCode, 0U) << ffName;
     }
+#if defined(_M_X64)
+    // Mode 2 of Ordinal_230: non-null IUnknown filter returns cleanly without failfast!
+    const auto rFf4b = Fix::RunSelfChildProbe("wave3_combase_failfast_4b", 15000U);
+    ASSERT_TRUE(rFf4b.launched) << "wave3_combase_failfast_4b";
+    EXPECT_FALSE(rFf4b.timedOut) << "wave3_combase_failfast_4b";
+    EXPECT_EQ(rFf4b.exitCode, 0U) << "wave3_combase_failfast_4b";
+#endif
 }
 
 } // namespace

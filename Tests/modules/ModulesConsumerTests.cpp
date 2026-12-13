@@ -164,8 +164,8 @@ TEST(Cpp23Modules, RingMinus1Vtl1KernelDriftAndExpandedLayerCatalogsAccessibleVi
     const auto cmpRes = CbNt::Layers::ShlwApi::InvokeStrCmpLogicalW(L"v2", L"v10");
     ASSERT_TRUE(cmpRes.has_value());
     EXPECT_LT(*cmpRes, 0);
-    std::array<std::uint8_t, 16U> rawUuid{};
-    const auto uuidSt = CbNt::Layers::RpcRt4::InvokeUuidCreate(rawUuid.data());
+    GUID rawUuid{};
+    const auto uuidSt = CbNt::Layers::RpcRt4::InvokeUuidCreate(&rawUuid);
     ASSERT_TRUE(uuidSt.has_value());
     EXPECT_TRUE(*uuidSt == 0 || *uuidSt == 1824);
 }

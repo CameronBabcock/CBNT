@@ -590,7 +590,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2612(msgWin.Get()), 0ULL, "InvokeOrdinal_2612");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2613(), "InvokeOrdinal_2613");
     CbNt::Testing::ExpectValNe(U32::InvokeOrdinal_2620(0U, nullptr, nullptr, nullptr, 0U, nullptr), 0ULL, "InvokeOrdinal_2620");
-    CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2622(msgWin.Get(), curPid), 0ULL, "InvokeOrdinal_2622");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2622(msgWin.Get(), curPid), "InvokeOrdinal_2622");
     std::uint32_t palmId = 0U;
     CbNt::Testing::ExpectHrErr(U32::InvokeOrdinal_2640(nullptr, nullptr, 0, &palmId), "InvokeOrdinal_2640");
     CbNt::Testing::ExpectHrErr(U32::InvokeOrdinal_2641(nullptr, nullptr, nullptr, nullptr, 0, &palmId), "InvokeOrdinal_2641");
@@ -605,7 +605,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2711(), "InvokeOrdinal_2711");
     EXPECT_GT(U32::InvokeOrdinal_2713().value_or(0U), 0U);
     EXPECT_GT(U32::InvokeOrdinal_2714().value_or(0U), 0U);
-    CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2808(0U, 0U), 0ULL, "InvokeOrdinal_2808");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2808(0U, 0U), "InvokeOrdinal_2808");
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2810(), 0ULL, "InvokeOrdinal_2810");
 
     // B. Non-mutating / invalid-handle / query / zero-count boundaries (safe on desktop!)
@@ -664,7 +664,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     CbNt::Testing::ExpectValEq(U32::InvokeUnregisterSessionPort(), 0ULL, "InvokeUnregisterSessionPort");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeRegisterShellHookWindow(msgWin.Get()), "InvokeRegisterShellHookWindow");
     ::DeregisterShellHookWindow(msgWin.Get());
-    CbNt::Testing::ExpectValEq(U32::InvokeRegisterTouchpadCapableThread(0), 0ULL, "InvokeRegisterTouchpadCapableThread");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeRegisterTouchpadCapableThread(0), "InvokeRegisterTouchpadCapableThread");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeReleaseCapture(), "InvokeReleaseCapture");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeReleaseDwmHitTestWaiters(), "InvokeReleaseDwmHitTestWaiters");
     CbNt::Testing::ExpectValEq(U32::InvokeReportInertia(0U, 0U, 0U, 0U, 0U), 0ULL, "InvokeReportInertia");

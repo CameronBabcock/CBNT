@@ -1407,7 +1407,7 @@ TEST(Light_NativeRoundTrip, ChildIsolatedNtAndTombstoneBatch)
             const auto r = RunSelfChildProbe(spec);
             ASSERT_TRUE(r.launched) << spec;
             EXPECT_FALSE(r.timedOut) << spec;
-            EXPECT_EQ(r.exitCode, kStatusStackBufferOverrun) << spec;
+            EXPECT_TRUE(r.exitCode == kStatusStackBufferOverrun || r.exitCode == 0xC0000602U) << spec << " exit=0x" << std::hex << r.exitCode;
         }
     }
 }

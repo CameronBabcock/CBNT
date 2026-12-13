@@ -760,9 +760,21 @@ TEST(Func_Cap2_Wave1, Ws2_32CompleteRemaining)
 
     // E. Service Class, Lookup A, NSPIoctl, AdvertiseProvider, ProviderCompleteAsyncCall, ProviderConfigChange
     GUID bogusGuid{ 0xAA112233U, 0x4455U, 0x6677U, { 0x88U, 0x99U, 0xAAU, 0xBBU, 0xCCU, 0xDDU, 0xEEU, 0xFFU } };
-    std::uint32_t scLen = 0U;
-    EXPECT_EQ(WS::InvokeWSAGetServiceClassNameByClassIdA(&bogusGuid, nullptr, &scLen).value_or(0), -1);
-    EXPECT_EQ(WS::InvokeWSAGetServiceClassNameByClassIdW(&bogusGuid, nullptr, &scLen).value_or(0), -1);
+#if defined(_M_X64)
+    std::array<char, 64> scBufA{};
+    std::array<wchar_t, 64> scBufW{};
+    std::uint32_t scLenA = static_cast<std::uint32_t>(scBufA.size());
+    std::uint32_t scLenW = static_cast<std::uint32_t>(scBufW.size());
+    EXPECT_EQ(WS::InvokeWSAGetServiceClassNameByClassIdA(&bogusGuid, scBufA.data(), &scLenA).value_or(0), -1);
+    EXPECT_EQ(WS::InvokeWSAGetServiceClassNameByClassIdW(&bogusGuid, scBufW.data(), &scLenW).value_or(0), -1);
+#else
+    {
+        const auto rSc = Fix::RunSelfChildProbe("crosshost_ws2_uninit", 15000U);
+        ASSERT_TRUE(rSc.launched) << rSc.output;
+        EXPECT_FALSE(rSc.timedOut) << rSc.output;
+        EXPECT_EQ(rSc.exitCode, 0U) << rSc.output;
+    }
+#endif
     EXPECT_EQ(WS::InvokeWSAInstallServiceClassA(nullptr).value_or(0), -1);
     EXPECT_EQ(WS::InvokeWSAInstallServiceClassW(nullptr).value_or(0), -1);
     EXPECT_EQ(WS::InvokeWSARemoveServiceClass(&bogusGuid).value_or(0), -1);

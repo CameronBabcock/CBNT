@@ -164,7 +164,7 @@ struct ParsedCliArgs
     case NativeTestMode::Light:
         return "Light_*";
     case NativeTestMode::Functional:
-        return "Func_*";
+        return "Func_*:FuncMulti_*";
     case NativeTestMode::PerFunction:
         return "PerFunction_*";
     case NativeTestMode::Deep:
@@ -180,13 +180,13 @@ struct ParsedCliArgs
     switch (mode)
     {
     case NativeTestMode::Light:
-        return "Func_*:PerFunction_*:Deep_*";
+        return "Func_*:FuncMulti_*:PerFunction_*:Deep_*";
     case NativeTestMode::Functional:
         return "Light_*:PerFunction_*:Deep_*";
     case NativeTestMode::PerFunction:
-        return "Light_*:Func_*:Deep_*";
+        return "Light_*:Func_*:FuncMulti_*:Deep_*";
     case NativeTestMode::Deep:
-        return "Light_*:Func_*:PerFunction_*";
+        return "Light_*:Func_*:FuncMulti_*:PerFunction_*";
     case NativeTestMode::All:
     default:
         return "";

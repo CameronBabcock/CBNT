@@ -192,19 +192,20 @@ TEST(Func_AdvApiSecHost, TokensPrivilegesSidSddlAclSdAccessCheckAndScmTwins)
         ::LocalFree(parsed2);
 
         // ACL + SD + MakeSelfRelativeSD + MakeAbsoluteSD + SDDL SD round-trip + AccessCheck
-        std::array<std::uint8_t, 256U> aclBuf{};
-        EXPECT_NE(ADV::InvokeInitializeAcl(aclBuf.data(), 256U, ACL_REVISION).value(), 0);
-        EXPECT_NE(ADV::InvokeAddAccessAllowedAce(aclBuf.data(), ACL_REVISION, FILE_GENERIC_READ, worldSid).value(), 0);
-        EXPECT_NE(ADV::InvokeAddAccessAllowedAceEx(aclBuf.data(), ACL_REVISION, 0U, FILE_GENERIC_WRITE, worldSid).value(), 0);
+        alignas(ACL) std::array<std::uint8_t, 256U> aclBuf{};
+        PACL pAcl = std::bit_cast<PACL>(aclBuf.data());
+        EXPECT_NE(ADV::InvokeInitializeAcl(pAcl, 256U, ACL_REVISION).value(), 0);
+        EXPECT_NE(ADV::InvokeAddAccessAllowedAce(pAcl, ACL_REVISION, FILE_GENERIC_READ, worldSid).value(), 0);
+        EXPECT_NE(ADV::InvokeAddAccessAllowedAceEx(pAcl, ACL_REVISION, 0U, FILE_GENERIC_WRITE, worldSid).value(), 0);
         void* acePtr = nullptr;
-        EXPECT_NE(ADV::InvokeGetAce(aclBuf.data(), 0U, &acePtr).value(), 0);
+        EXPECT_NE(ADV::InvokeGetAce(pAcl, 0U, &acePtr).value(), 0);
         ACL_SIZE_INFORMATION asi{};
-        EXPECT_NE(ADV::InvokeGetAclInformation(aclBuf.data(), &asi, sizeof(asi), AclSizeInformation).value(), 0);
+        EXPECT_NE(ADV::InvokeGetAclInformation(pAcl, &asi, sizeof(asi), AclSizeInformation).value(), 0);
         EXPECT_EQ(asi.AceCount, 2U);
 
         SECURITY_DESCRIPTOR sd{};
         EXPECT_NE(ADV::InvokeInitializeSecurityDescriptor(&sd, SECURITY_DESCRIPTOR_REVISION).value(), 0);
-        EXPECT_NE(ADV::InvokeSetSecurityDescriptorDacl(&sd, TRUE, aclBuf.data(), FALSE).value(), 0);
+        EXPECT_NE(ADV::InvokeSetSecurityDescriptorDacl(&sd, TRUE, pAcl, FALSE).value(), 0);
         EXPECT_NE(::SetSecurityDescriptorOwner(&sd, worldSid, FALSE), 0);
         EXPECT_NE(::SetSecurityDescriptorGroup(&sd, worldSid, FALSE), 0);
         EXPECT_NE(ADV::InvokeIsValidSecurityDescriptor(&sd).value(), 0);

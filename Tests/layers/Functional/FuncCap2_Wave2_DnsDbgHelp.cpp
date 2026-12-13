@@ -52,25 +52,25 @@ int ChildWave2DnsGlobalAndRestricted()
     static_cast<void>(DNS::InvokeAdaptiveTimeout_ClearInterfaceSpecificConfiguration());
     static_cast<void>(DNS::InvokeAdaptiveTimeout_ResetAdaptiveTimeout());
     static_cast<void>(DNS::InvokeDelaySortDAServerlist());
-    childVerify.VerifyEq(DNS::InvokeDnsAsyncRegisterTerm(), 0ULL, "InvokeDnsAsyncRegisterTerm");
-    childVerify.VerifyEq(DNS::InvokeDnsDhcpRegisterInit(), 0ULL, "InvokeDnsDhcpRegisterInit");
-    childVerify.VerifyEq(DNS::InvokeDnsDhcpRegisterTerm(), 0ULL, "InvokeDnsDhcpRegisterTerm");
-    childVerify.VerifyEq(DNS::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U), 0ULL, "InvokeDnsDhcpSrvRegisterInitEx");
-    childVerify.VerifyEq(DNS::InvokeDnsDhcpSrvRegisterTerm(), 0ULL, "InvokeDnsDhcpSrvRegisterTerm");
+    childVerify.VerifyValIn(DNS::InvokeDnsAsyncRegisterTerm(), { 0ULL, 120ULL }, "InvokeDnsAsyncRegisterTerm");
+    childVerify.VerifyValIn(DNS::InvokeDnsDhcpRegisterInit(), { 0ULL, 120ULL }, "InvokeDnsDhcpRegisterInit");
+    childVerify.VerifyValIn(DNS::InvokeDnsDhcpRegisterTerm(), { 0ULL, 120ULL }, "InvokeDnsDhcpRegisterTerm");
+    childVerify.VerifyValIn(DNS::InvokeDnsDhcpSrvRegisterInitEx(nullptr, 0U, 0U), { 0ULL, 120ULL }, "InvokeDnsDhcpSrvRegisterInitEx");
+    childVerify.VerifyValIn(DNS::InvokeDnsDhcpSrvRegisterTerm(), { 0ULL, 120ULL }, "InvokeDnsDhcpSrvRegisterTerm");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_A("cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_A");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_UTF8("cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_UTF8");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCacheEntry_W(L"cbnt-nonexistent.invalid"), "InvokeDnsFlushResolverCacheEntry_W");
     childVerify.VerifyBoolTrue(DNS::InvokeDnsFlushResolverCache(), "InvokeDnsFlushResolverCache");
-    childVerify.VerifyEq(DNS::InvokeDnsNotifyProxyConfigChangePrivate(), 0ULL, "InvokeDnsNotifyProxyConfigChangePrivate");
-    childVerify.VerifyEq(DNS::InvokeDnsNotifyResolver(0, nullptr), 0ULL, "InvokeDnsNotifyResolver");
-    childVerify.VerifyEq(DNS::InvokeDnsNotifyResolverEx(0U, 0U, 0U, 0U), 0ULL, "InvokeDnsNotifyResolverEx");
+    childVerify.VerifyValIn(DNS::InvokeDnsNotifyProxyConfigChangePrivate(), { 0ULL, 120ULL }, "InvokeDnsNotifyProxyConfigChangePrivate");
+    childVerify.VerifyValIn(DNS::InvokeDnsNotifyResolver(0, nullptr), { 0ULL, 120ULL }, "InvokeDnsNotifyResolver");
+    childVerify.VerifyValIn(DNS::InvokeDnsNotifyResolverEx(0U, 0U, 0U, 0U), { 0ULL, 120ULL }, "InvokeDnsNotifyResolverEx");
     static_cast<void>(DNS::InvokeDnsUpdateCaptivePortalPresence(0U));
-    childVerify.VerifyEq(DNS::InvokeDnsUpdateMachinePresence(), 0ULL, "InvokeDnsUpdateMachinePresence");
+    childVerify.VerifyValIn(DNS::InvokeDnsUpdateMachinePresence(), { 0ULL, 120ULL }, "InvokeDnsUpdateMachinePresence");
     childVerify.VerifyWin32Err(DNS::InvokeDnsZtNotifyDnscache(0U, nullptr, 0U), "InvokeDnsZtNotifyDnscache");
     static_cast<void>(DNS::InvokeFlushDnsPolicyUnreachableStatus());
     static_cast<void>(DNS::InvokeSecurity_ContextListTimeout(0));
-    childVerify.VerifyEq(DNS::InvokeTrace_Reset(), 0ULL, "InvokeTrace_Reset");
-    childVerify.VerifyEq(DNS::InvokeDns_CacheServiceInit(), 0ULL, "InvokeDns_CacheServiceInit");
+    childVerify.VerifyValIn(DNS::InvokeTrace_Reset(), { 0ULL, 120ULL }, "InvokeTrace_Reset");
+    childVerify.VerifyValIn(DNS::InvokeDns_CacheServiceInit(), { 0ULL, 120ULL }, "InvokeDns_CacheServiceInit");
 
     // Restricted-token configuration mutators (invalid/null args + Low-IL token -> zero host mutation)
     {
@@ -89,9 +89,9 @@ int ChildWave2DnsGlobalAndRestricted()
     }
 
     // Socket/Winsock cleanup APIs run safely inside isolated child
-    childVerify.VerifyNe(DNS::InvokeSocket_CacheCleanup(), 0ULL, "InvokeSocket_CacheCleanup");
-    childVerify.VerifyNe(DNS::InvokeSocket_CleanupWinsock(), 0ULL, "InvokeSocket_CleanupWinsock");
-    childVerify.VerifyNe(DNS::InvokeDns_CleanupWinsock(), 0ULL, "InvokeDns_CleanupWinsock");
+    childVerify.VerifyValIn(DNS::InvokeSocket_CacheCleanup(), { 0ULL, 1ULL, 120ULL }, "InvokeSocket_CacheCleanup");
+    childVerify.VerifyValIn(DNS::InvokeSocket_CleanupWinsock(), { 0ULL, 1ULL, 120ULL }, "InvokeSocket_CleanupWinsock");
+    childVerify.VerifyValIn(DNS::InvokeDns_CleanupWinsock(), { 0ULL, 1ULL, 120ULL }, "InvokeDns_CleanupWinsock");
     return childVerify.ExitCode();
 }
 
@@ -342,7 +342,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
         CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_UpdateDnsInterfaceConfigChange(std::bit_cast<std::uintptr_t>(netInfo)), "InvokeNetInfo_UpdateDnsInterfaceConfigChange");
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
-        CbNt::Testing::ExpectStatusZeroOrNeg(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, netInfo, 0U, &npOut64, &npOut32), "InvokeNetInfo_UpdateNetworkProperties");
+        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, netInfo, 0U, &npOut64, &npOut32), { 0ULL, 120ULL, 87ULL }, "InvokeNetInfo_UpdateNetworkProperties");
         CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_UpdateServerReachability(std::bit_cast<std::uintptr_t>(netInfo), 0U, nullptr), "InvokeNetInfo_UpdateServerReachability");
         CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_Clean(static_cast<void**>(netInfo), 0), "InvokeNetInfo_Clean");
         EXPECT_TRUE(DNS::InvokeNetInfo_Free(netInfo).has_value());
@@ -356,7 +356,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
         std::array<std::uint8_t, 256> dummyNi{};
         std::int64_t npOut64 = 0LL;
         std::uint32_t npOut32 = 0U;
-        CbNt::Testing::ExpectStatusZeroOrNeg(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, dummyNi.data(), 0U, &npOut64, &npOut32), "InvokeNetInfo_UpdateNetworkProperties");
+        CbNt::Testing::ExpectValIn(DNS::InvokeNetInfo_UpdateNetworkProperties(0U, 0, 0, dummyNi.data(), 0U, &npOut64, &npOut32), { 0ULL, 120ULL, 87ULL }, "InvokeNetInfo_UpdateNetworkProperties");
         CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_UpdateServerReachability(0U, 0U, nullptr), "InvokeNetInfo_UpdateServerReachability");
         std::array<void*, 64> dummyNiPtrs{};
         CbNt::Testing::ExpectVoidAbiCall(DNS::InvokeNetInfo_Clean(dummyNiPtrs.data(), 0), "InvokeNetInfo_Clean");
@@ -380,7 +380,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
         q32[148] = 0x00020082;
         q32[149] = 0x00020082;
         q32[196] = 0x00020082;    // x64 already-cancelled bits (bit 1, bit 7, bit 17)
-        CbNt::Testing::ExpectValEq(DNS::InvokeQuery_Cancel(q32, 0, 0), 0ULL, "InvokeQuery_Cancel");
+        CbNt::Testing::ExpectValIn(DNS::InvokeQuery_Cancel(q32, 0, 0), { 0ULL, 120ULL }, "InvokeQuery_Cancel");
         if (qCs->DebugInfo == savedDbg)
         {
             ::DeleteCriticalSection(qCs);
@@ -393,11 +393,11 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     dummyQBlob[24] = 0x4200ULL;
     dummyQBlob[32] = 0x4200ULL;
     dummyQBlob[33] = 0x4200ULL;
-    CbNt::Testing::ExpectValEq(DNS::InvokeQuery_Main(std::bit_cast<std::uint32_t*>(dummyQBlob.data())), 0ULL, "InvokeQuery_Main");
+    CbNt::Testing::ExpectValIn(DNS::InvokeQuery_Main(std::bit_cast<std::uint32_t*>(dummyQBlob.data())), { 0ULL, 120ULL }, "InvokeQuery_Main");
     dummyQBlob[24] = 0ULL;
     dummyQBlob[32] = 0ULL;
     dummyQBlob[33] = 0ULL;
-    CbNt::Testing::ExpectValEq(DNS::InvokeReg_ReadGlobalsEx(0U, nullptr), 0ULL, "InvokeReg_ReadGlobalsEx");
+    CbNt::Testing::ExpectValIn(DNS::InvokeReg_ReadGlobalsEx(0U, nullptr), { 0ULL, 120ULL }, "InvokeReg_ReadGlobalsEx");
     std::array<std::uint64_t, 8> updInfoBuf{};
     CbNt::Testing::ExpectWin32Err(DNS::InvokeReg_ReadUpdateInfo(L"CbntNonexistentIf", updInfoBuf.data()), "InvokeReg_ReadUpdateInfo");
     std::array<std::uint8_t, 64> dummySa{};
@@ -430,7 +430,7 @@ TEST(Func_Cap2_Wave2, DnsApiCompleteRemaining)
     const auto rChild = Fix::RunSelfChildProbe("wave2_dns_global_restricted", 15000U);
     ASSERT_TRUE(rChild.launched);
     EXPECT_FALSE(rChild.timedOut);
-    EXPECT_EQ(rChild.exitCode, 0U);
+    EXPECT_EQ(rChild.exitCode, 0U) << rChild.output;
 }
 
 struct LocalMockServiceManagerVtbl

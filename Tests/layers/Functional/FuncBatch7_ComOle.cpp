@@ -35,13 +35,7 @@ namespace CB = CbNt::Layers::ComBase;
 namespace T = CbNt::Testing;
 
 // Clean-room COM / OLE / WinRT ABI structs (avoiding SDK objbase.h / Include/ole32.h collisions)
-struct LocalGuid
-{
-    std::uint32_t data1;
-    std::uint16_t data2;
-    std::uint16_t data3;
-    std::uint8_t data4[8];
-};
+using LocalGuid = GUID;
 
 constexpr LocalGuid kIidIUnknown{ 0x00000000U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
 constexpr LocalGuid kIidIStorage{ 0x0000000BU, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
@@ -153,10 +147,10 @@ int ChildComMtaAndWinRt()
         return 13;
     }
 
-    LocalIUnknown* objCtx = nullptr;
-    if (OLE::InvokeCoGetObjectContext(&kIidIObjectContext, &objCtx).value() == S_OK && objCtx != nullptr)
+    void* objCtxRaw = nullptr;
+    if (OLE::InvokeCoGetObjectContext(&kIidIObjectContext, &objCtxRaw).value() == S_OK && objCtxRaw != nullptr)
     {
-        objCtx->Release();
+        static_cast<LocalIUnknown*>(objCtxRaw)->Release();
     }
 
     // Real in-process COM activation: CLSID_StdGlobalInterfaceTable
@@ -183,15 +177,15 @@ int ChildComMtaAndWinRt()
         static_cast<void>(OLE::InvokeCoUninitialize());
         return 16;
     }
-    LocalIUnknown* unmarshaled = nullptr;
-    if (OLE::InvokeCoGetInterfaceAndReleaseStream(marshalStm, &kIidIUnknown, &unmarshaled).value() != S_OK || unmarshaled == nullptr)
+    void* unmarshaledRaw = nullptr;
+    if (OLE::InvokeCoGetInterfaceAndReleaseStream(marshalStm, &kIidIUnknown, &unmarshaledRaw).value() != S_OK || unmarshaledRaw == nullptr)
     {
         payloadStm->Release();
         git->Release();
         static_cast<void>(OLE::InvokeCoUninitialize());
         return 17;
     }
-    unmarshaled->Release();
+    static_cast<LocalIUnknown*>(unmarshaledRaw)->Release();
     payloadStm->Release();
     git->Release();
 

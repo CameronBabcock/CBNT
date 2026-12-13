@@ -769,8 +769,13 @@ TEST(Func_CapDbgHelp, SymbolEngineModulesStackWalkFileSearchSymSrvAndMiniDump)
     sf.addrFrame.mode = 3U;
     sf.addrStack.mode = 3U;
 
+#if defined(_M_X64)
     CbNt::Testing::ExpectValNe(DBG::InvokeSymFunctionTableAccess64(hProc, sf.addrPC.offset), 0ULL, "InvokeSymFunctionTableAccess64");
     CbNt::Testing::ExpectValNe(DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, sf.addrPC.offset, nullptr, std::bit_cast<void*>(&DummyGetModBase64)), 0ULL, "InvokeSymFunctionTableAccess64AccessRoutines");
+#else
+    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymFunctionTableAccess64(hProc, sf.addrPC.offset), "InvokeSymFunctionTableAccess64[x86_no_pdata]");
+    CbNt::Testing::ExpectPtrNull(DBG::InvokeSymFunctionTableAccess64AccessRoutines(hProc, sf.addrPC.offset, nullptr, std::bit_cast<void*>(&DummyGetModBase64)), "InvokeSymFunctionTableAccess64AccessRoutines[x86_no_pdata]");
+#endif
     std::uint32_t unwindSz = 0U;
     CbNt::Testing::ExpectBoolFlag(DBG::InvokeSymGetUnwindInfo(hProc, sf.addrPC.offset, nullptr, &unwindSz), "InvokeSymGetUnwindInfo");
 

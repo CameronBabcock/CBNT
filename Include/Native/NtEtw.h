@@ -1063,7 +1063,7 @@ using TFnEtwWriteUMSecurityEvent = NtStatus(CBNT_NTAPI*)(
 /// @brief Exported ntdll routine `EtwpCreateEtwThread` (clean-room binary inference, ordinal 99, RVA 0xE4660).
 /// @param startAddress [in] Source type `PVOID`.
 /// @param parameter [in] Source type `PVOID`.
-/// @return `NtStatus`.
+/// @return `NtHandle`.
 /// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
 /// @note Kernel path: `NtClose`, `NtCreateThreadEx`, `NtResumeThread`, `NtTerminateThread`
 using TFnEtwpCreateEtwThread = NtHandle(CBNT_NTAPI*)(void* startAddress, void* parameter);

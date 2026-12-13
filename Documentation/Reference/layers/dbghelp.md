@@ -10,7 +10,7 @@ Bottom-up clean-room MSDN-style + Build `10.0.26340.10032` control-flow referenc
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1101` | **RVA:** `0x164760` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Undocumented ordinal-only routine (`Ordinal_1101`) in `dbghelp.dll`; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!EnumSourceLines`, `dbghelp!FreeIt`; invoked by `dbghelp!SymEnumSourceLines`.
+Performs `dbghelp` `sym enum source lines ex` operation in `dbghelp.dll` (exported by ordinal `#1101`; PDB symbol `SymEnumSourceLinesEx`); delegates to `dbghelp!AnsiToUnicode`, `dbghelp!EnumSourceLines`, `dbghelp!FreeIt`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!EnumSourceLines`, `dbghelp!FreeIt`
@@ -40,7 +40,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1102` | **RVA:** `0x164850` | **CC:** `stdcall` | **x86 stack:** `40B`
 
-Undocumented ordinal-only routine (`Ordinal_1102`) in `dbghelp.dll`; delegates to `dbghelp!EnumSourceLines`; invoked by `dbgeng!EnumSourceLines::EnumByName`, `dbghelp!SymEnumSourceLinesW`.
+Performs `dbghelp` `sym enum source lines ex w` operation in `dbghelp.dll` (exported by ordinal `#1102`; PDB symbol `SymEnumSourceLinesExW`); delegates to `dbghelp!EnumSourceLines`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!EnumSourceLines`
@@ -70,26 +70,26 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1103` | **RVA:** `0x164BE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_1103`) in `dbghelp.dll`; delegates to `dbghelp!SymGetLineFromInlineContextExW`; invoked by `dbgeng!Breakpoint::GetSourceLineEx`.
+Performs `dbghelp` `sym get line from addr ex w64` operation in `dbghelp.dll` (exported by ordinal `#1103`; PDB symbol `SymGetLineFromAddrExW64`); delegates to `dbghelp!SymGetLineFromInlineContextExW`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`
 - **Callers (1 across corpus):** `dbgeng!Breakpoint::GetSourceLineEx`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1103(void* arg1, std::uint64_t arg2, void* arg3, std::uint32_t* arg4, void* arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1103(void* objectContext, std::uint64_t value64, void* context, std::uint32_t* outValue, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint32_t arg4Val{};
-const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1103(nullptr, 0ULL, nullptr, &arg4Val, nullptr);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1103(nullptr, 0ULL, nullptr, &outValueVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -97,29 +97,29 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1104` | **RVA:** `0x164CF0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_1104`) in `dbghelp.dll`; delegates to `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `dbghelp!FindModule`, `dbghelp!GetLineFromName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbghelp!SymGetLineFromNameEx64`, `dbghelp!SymGetLineFromNameW64`.
+Performs `dbghelp` `sym get line from name ex w64` operation in `dbghelp.dll` (exported by ordinal `#1104`; PDB symbol `SymGetLineFromNameExW64`); delegates to `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `dbghelp!FindModule`, `dbghelp!GetLineFromName`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_ZState_BD6C & 0x100`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`, `dbghelp!FindModule`, `dbghelp!GetLineFromName`, `dbghelp!sciw2llinew`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!FindSourceFileInHintList`, `kernelbase!GetLastError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `dbghelp!SymGetLineFromNameEx64`, `dbghelp!SymGetLineFromNameW64`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1104(void* arg1, const std::uint16_t* arg2, const std::uint16_t* arg3, std::uint32_t arg4, void* arg5, std::int32_t* arg6, void* arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1104(void* objectContext, const std::uint16_t* inputWords, const std::uint16_t* inputWords2, std::uint32_t flags, void* context, std::int32_t* outInt, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg2. |
-| 2 | `arg3` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg6 storage. |
-| 6 | `arg7` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg7 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
+| 2 | `inputWords2` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words2. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 5 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
+| 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-std::int32_t arg6Val{};
-const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1104(nullptr, nullptr, nullptr, 0U, nullptr, &arg6Val, nullptr);
+std::int32_t outIntVal{};
+const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1104(nullptr, nullptr, nullptr, 0U, nullptr, &outIntVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -127,17 +127,17 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1105` | **RVA:** `0x1653E0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_1105`) in `dbghelp.dll`; delegates to `dbghelp!GetLineNextPrev`.
+Performs `dbghelp` `sym get line next ex w64` operation in `dbghelp.dll` (exported by ordinal `#1105`; PDB symbol `SymGetLineNextExW64`); delegates to `dbghelp!GetLineNextPrev`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!GetLineNextPrev`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1105(void* arg1, void* arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1105(void* objectContext, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -150,17 +150,17 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1106` | **RVA:** `0x165490` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_1106`) in `dbghelp.dll`; delegates to `dbghelp!GetLineNextPrev`.
+Performs `dbghelp` `sym get line prev ex w64` operation in `dbghelp.dll` (exported by ordinal `#1106`; PDB symbol `SymGetLinePrevExW64`); delegates to `dbghelp!GetLineNextPrev`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!GetLineNextPrev`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1106(void* arg1, void* arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1106(void* objectContext, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -173,25 +173,25 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1107` | **RVA:** `0xEFE0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Undocumented ordinal-only routine (`Ordinal_1107`) in `dbghelp.dll`; delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`.
+Performs `dbghelp` `sym get line from addr ex64` operation in `dbghelp.dll` (exported by ordinal `#1107`; PDB symbol `SymGetLineFromAddrEx64`); delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1107(void* arg1, std::uint64_t arg2, void* arg3, std::uint32_t* arg4, void* arg5)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1107(void* objectContext, std::uint64_t value64, void* context, std::uint32_t* outValue, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
-| 3 | `arg4` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg4 storage. |
-| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 3 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 4 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint32_t arg4Val{};
-const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1107(nullptr, 0ULL, nullptr, &arg4Val, nullptr);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1107(nullptr, 0ULL, nullptr, &outValueVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -199,28 +199,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1108` | **RVA:** `0x164C20` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_1108`) in `dbghelp.dll`; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!SymGetLineFromNameExW64`, `dbghelp!FreeIt`, `dbghelp!llinew2lline`; invoked by `dbghelp!SymGetLineFromName64`.
+Performs `dbghelp` `sym get line from name ex64` operation in `dbghelp.dll` (exported by ordinal `#1108`; PDB symbol `SymGetLineFromNameEx64`); delegates to `dbghelp!AnsiToUnicode`, `dbghelp!SymGetLineFromNameExW64`, `dbghelp!FreeIt`, `dbghelp!llinew2lline`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymGetLineFromNameExW64`, `dbghelp!FreeIt`, `dbghelp!llinew2lline`
 - **Callers (1 across corpus):** `dbghelp!SymGetLineFromName64`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1108(void* arg1, const char* arg2, const char* arg3, std::uint32_t arg4, void* arg5, std::int32_t* arg6, void* arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1108(void* objectContext, const char* text, const char* text2, std::uint32_t flags, void* context, std::int32_t* outInt, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg2. |
-| 2 | `arg3` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying arg3. |
-| 3 | `arg4` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg4. |
-| 4 | `arg5` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg5 storage. |
-| 5 | `arg6` | `std::int32_t*` | `in` | `8/4B` | Pointer (`std::int32_t*`) referencing arg6 storage. |
-| 6 | `arg7` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg7 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `text` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text. |
+| 2 | `text2` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying text2. |
+| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 4 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 5 | `outInt` | `std::int32_t*` | `out` | `8/4B` | Pointer (`std::int32_t*`) to caller-supplied storage receiving out int on output. |
+| 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::int32_t arg6Val{};
-const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1108(nullptr, "", "", 0U, nullptr, &arg6Val, nullptr);
+std::int32_t outIntVal{};
+const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1108(nullptr, "", "", 0U, nullptr, &outIntVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -228,18 +228,18 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1109` | **RVA:** `0x165350` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_1109`) in `dbghelp.dll`; delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`; invoked by `dbghelp!SymGetLineNext64`.
+Performs `dbghelp` `sym get line next ex64` operation in `dbghelp.dll` (exported by ordinal `#1109`; PDB symbol `SymGetLineNextEx64`); delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`
 - **Callers (1 across corpus):** `dbghelp!SymGetLineNext64`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1109(void* arg1, void* arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1109(void* objectContext, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -252,18 +252,18 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1110` | **RVA:** `0x165400` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Undocumented ordinal-only routine (`Ordinal_1110`) in `dbghelp.dll`; delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`; invoked by `dbghelp!SymGetLinePrev64`.
+Performs `dbghelp` `sym get line prev ex64` operation in `dbghelp.dll` (exported by ordinal `#1110`; PDB symbol `SymGetLinePrevEx64`); delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`
 - **Callers (1 across corpus):** `dbghelp!SymGetLinePrev64`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1110(void* arg1, void* arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1110(void* objectContext, void* context, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 2 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -276,28 +276,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1115` | **RVA:** `0xF930` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Undocumented ordinal-only routine (`Ordinal_1115`) in `dbghelp.dll`; delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`; invoked by `dbghelp!SymGetLineFromInlineContext`.
+Performs `dbghelp` `sym get line from inline context ex` operation in `dbghelp.dll` (exported by ordinal `#1115`; PDB symbol `SymGetLineFromInlineContextEx`); delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
 - **Callers (1 across corpus):** `dbghelp!SymGetLineFromInlineContext`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1115(void* arg1, std::uint64_t arg2, std::uint32_t arg3, void* arg4, std::uint64_t arg5, std::uint32_t* arg6, void* arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1115(void* objectContext, std::uint64_t value64, std::uint32_t flags, void* context, std::uint64_t value642, std::uint32_t* outValue, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg5. |
-| 5 | `arg6` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg6 storage. |
-| 6 | `arg7` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg7 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 4 | `value642` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value642. |
+| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
 ```cpp
-std::uint32_t arg6Val{};
-const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1115(nullptr, 0ULL, 0U, nullptr, 0ULL, &arg6Val, nullptr);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1115(nullptr, 0ULL, 0U, nullptr, 0ULL, &outValueVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -305,29 +305,29 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1116` | **RVA:** `0xFB30` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Undocumented ordinal-only routine (`Ordinal_1116`) in `dbghelp.dll`; delegates to `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbgeng!GetLineFromAddr`, `dbghelp!SymGetLineFromAddrEx64`, `dbghelp!SymGetLineFromAddrExW64`.
+Performs `dbghelp` `sym get line from inline context ex w` operation in `dbghelp.dll` (exported by ordinal `#1116`; PDB symbol `SymGetLineFromInlineContextExW`); delegates to `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_ZState_BD6C & 0x20`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!srcline2sciw`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FindLineInSource`, `dbghelp!GetModuleForDLLBase`, `dbghelp!ValidateInlineFrame`, `dbghelp!diaGetLineFromAddr`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (7 across corpus):** `dbgeng!GetLineFromAddr`, `dbghelp!SymGetLineFromAddrEx64`, `dbghelp!SymGetLineFromAddrExW64`, `dbghelp!SymGetLineFromInlineContextEx`, `dbghelp!SymGetLineFromAddr64`, `dbghelp!SymGetLineFromAddrW64`
-- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1116(void* arg1, std::uint64_t arg2, std::uint32_t arg3, void* arg4, std::uint64_t arg5, std::uint32_t* arg6, void* arg7)`
+- **Signature:** `std::int32_t CBNT_WINAPI Ordinal_1116(void* objectContext, std::uint64_t value64, std::uint32_t flags, void* context, std::uint64_t value642, std::uint32_t* outValue, void* context2)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg3. |
-| 3 | `arg4` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg4 storage. |
-| 4 | `arg5` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg5. |
-| 5 | `arg6` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing arg6 storage. |
-| 6 | `arg7` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg7 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
+| 3 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
+| 4 | `value642` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value642. |
+| 5 | `outValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving out value on output. |
+| 6 | `context2` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context2 storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_MOD_NOT_FOUND`, `ERROR_INVALID_ADDRESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-std::uint32_t arg6Val{};
-const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1116(nullptr, 0ULL, 0U, nullptr, 0ULL, &arg6Val, nullptr);
+std::uint32_t outValueVal{};
+const auto res = CbNt::Layers::DbgHelp::InvokeOrdinal_1116(nullptr, 0ULL, 0U, nullptr, 0ULL, &outValueVal, nullptr);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -335,7 +335,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1117` | **RVA:** `0x164640` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_1117`) in `dbghelp.dll`; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!EnumSourceFiles`, `dbghelp!FreeIt`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbghelp!SymEnumSourceFiles`, `dbghelp!srcfiles`.
+Performs `dbghelp` `sym enum source files ex` operation in `dbghelp.dll` (exported by ordinal `#1117`; PDB symbol `SymEnumSourceFilesEx`); delegates to `dbghelp!AnsiToUnicode`, `dbghelp!EnumSourceFiles`, `dbghelp!FreeIt`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `ntdll!RtlSetLastWin32Error`, `dbghelp!EnumSourceFiles`, `dbghelp!FreeIt`
@@ -363,7 +363,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1118` | **RVA:** `0x1646F0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_1118`) in `dbghelp.dll`; delegates to `dbghelp!EnumSourceFiles`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbghelp!SymEnumSourceFilesW`.
+Performs `dbghelp` `sym enum source files ex w` operation in `dbghelp.dll` (exported by ordinal `#1118`; PDB symbol `SymEnumSourceFilesExW`); delegates to `dbghelp!EnumSourceFiles`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!EnumSourceFiles`
@@ -391,7 +391,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1119` | **RVA:** `0x164A20` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Undocumented ordinal-only routine (`Ordinal_1119`) in `dbghelp.dll`; delegates to `dbghelp!FindProcessEntry`, `dbghelp!FindNextMatchingInlineFrame`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbgeng!Debugger::TargetComposition::Host::StackProviderInje`, `dbgeng!TargetInfo::GetInlineStackFramesForServiceUnwind`.
+Performs `dbghelp` `sym find next matching inline frame` operation in `dbghelp.dll` (exported by ordinal `#1119`; PDB symbol `SymFindNextMatchingInlineFrame`); delegates to `dbghelp!FindProcessEntry`, `dbghelp!FindNextMatchingInlineFrame`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FindNextMatchingInlineFrame`
@@ -418,7 +418,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `OrdinalOnly` | **Ordinal:** `1120` | **RVA:** `0x1648E0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Undocumented ordinal-only routine (`Ordinal_1120`) in `dbghelp.dll`; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!diaEnumSymForXfgHash`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbgeng!LookupXfgFunctionSignatures`.
+Performs `dbghelp` `sym enum symbols for xfg hash w` operation in `dbghelp.dll` (exported by ordinal `#1120`; PDB symbol `SymEnumSymbolsForXfgHashW`); delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!diaEnumSymForXfgHash`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!diaEnumSymForXfgHash`, `dbghelp!quit`
@@ -445,7 +445,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1131` | **RVA:** `0x1701C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Minimal stub routine in `dbghelp.dll` that immediately returns constant `false` without invoking lower-layer APIs.
+Build 26340 `Debug Support` constant-return stub for `help create user dump` in `dbghelp.dll` (accepts `3` ABI parameter(s)): returns `false` directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `false`.
 - **Signature:** `std::int32_t CBNT_WINAPI DbgHelpCreateUserDump(const char* fileName, void* callback, void* userData)`
@@ -467,7 +467,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1132` | **RVA:** `0x1701C0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Minimal stub routine in `dbghelp.dll` that immediately returns constant `false` without invoking lower-layer APIs.
+Build 26340 `Debug Support` constant-return stub for `help create user dump w` in `dbghelp.dll` (accepts `3` ABI parameter(s)): returns `false` directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `false`.
 - **Signature:** `std::int32_t CBNT_WINAPI DbgHelpCreateUserDumpW(const wchar_t* fileName, void* callback, void* userData)`
@@ -546,7 +546,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1135` | **RVA:** `0x1659D0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-enumerateloadedmodules)
 
-Enumerates the loaded modules for the specified process.
+Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `enumLoadedModulesCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~21 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!GetProcessModules`, `ntdll!RtlSetLastWin32Error`
@@ -571,7 +571,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1136` | **RVA:** `0x1659D0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-enumerateloadedmodules64)
 
-Enumerates the loaded modules for the specified process.
+Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `enumLoadedModulesCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~21 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!GetProcessModules`, `ntdll!RtlSetLastWin32Error`
@@ -596,7 +596,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1137` | **RVA:** `0x165A30` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-enumerateloadedmodulesex)
 
-Enumerates the loaded modules for the specified process.
+Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `enumLoadedModulesCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!GetProcessModules`, `ntdll!RtlSetLastWin32Error`
@@ -621,7 +621,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1138` | **RVA:** `0x165A90` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-enumerateloadedmodulesexw)
 
-Enumerates the loaded modules for the specified process.
+Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `enumLoadedModulesCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!GetProcessModules`, `ntdll!RtlSetLastWin32Error`
@@ -646,7 +646,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1139` | **RVA:** `0xA170` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-enumerateloadedmodulesw64)
 
-Enumerates the loaded modules for the specified process.
+Enumerates the loaded modules for the specified process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `enumLoadedModulesCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!GetProcessModules`, `ntdll!RtlSetLastWin32Error`
@@ -671,7 +671,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1140` | **RVA:** `0x153B00` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Extension Api Version`.
+Executes Kernel Executive `tension api version` operation in `dbghelp.dll`; operates directly in `dbghelp.dll` with `0` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Signature:** `void* CBNT_WINAPI ExtensionApiVersion()`
@@ -712,7 +712,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1142` | **RVA:** `0x16A750` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-finddebuginfofileex)
 
-Locates the specified debug (.dbg) file .
+Locates the specified debug (.dbg) file . In `dbghelp.dll`, it accepts 5 parameter(s) (`fileName`, `symbolPath`, `debugFilePath`, `callback` (+1 more)); delegates to `dbghelp!AnsiToUnicode`, `dbghelp!FindDbg`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!FindDbg`, `dbghelp!FreeIt`, `dbghelp!wcs2ansi`
@@ -739,7 +739,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1143` | **RVA:** `0x263E0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-finddebuginfofileexw)
 
-Locates the specified debug (.dbg) file .
+Locates the specified debug (.dbg) file . In `dbghelp.dll`, it accepts 5 parameter(s) (`fileName`, `symbolPath`, `debugFilePath`, `callback` (+1 more)); delegates to `dbghelp!FindDbg`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~25 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!FindDbg`
@@ -792,7 +792,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1145` | **RVA:** `0x16A840` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-findexecutableimageex)
 
-Locates the specified executable file.
+Locates the specified executable file. In `dbghelp.dll`, it accepts 5 parameter(s) (`fileName`, `symbolPath`, `imageFilePath`, `callback` (+1 more)); transitions via `NtAllocateVirtualMemory`, `NtClose`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!CvtAnsi2Wcs`, `dbghelp!AnsiToUnicode`, `dbghelp!FreeIt`, `dbghelp!FindExe`, `dbghelp!CvtWcs2Ansi`, `kernelbase!CloseHandle`
@@ -820,7 +820,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1146` | **RVA:** `0x16A940` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-findexecutableimageexw)
 
-Locates the specified executable file.
+Locates the specified executable file. In `dbghelp.dll`, it accepts 5 parameter(s) (`fileName`, `symbolPath`, `imageFilePath`, `callback` (+1 more)); delegates to `dbghelp!FindExe`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!FindExe`
@@ -847,7 +847,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1147` | **RVA:** `0x16A990` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Wrapper in `dbghelp.dll` around `dbghelp!SymFindFileInPath` (locates a symbol file or executable image).
+Searches for file in path within the DbgHelp symbol/image diagnostics; delegates to `dbghelp!SymFindFileInPath` (locates a symbol file or executable image).
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymFindFileInPath`
@@ -877,7 +877,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1148` | **RVA:** `0x16A9E0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Wrapper in `dbghelp.dll` around `dbghelp!SymFindFileInPath` (locates a symbol file or executable image).
+Searches for file in search path within the DbgHelp symbol/image diagnostics; delegates to `dbghelp!SymFindFileInPath` (locates a symbol file or executable image).
 
 - **Internal Behavior / Modes:** Straight-line execution (~14 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymFindFileInPath`
@@ -906,7 +906,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1149` | **RVA:** `0x32580` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-getsymloaderror)
 
-Gets the last symbol load error.
+Gets the last symbol load error. In `dbghelp.dll`, it takes no parameters; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (1 across corpus):** `imagehlp!GetSymLoadError`
@@ -923,7 +923,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1150` | **RVA:** `0x155FF0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-gettimestampforloadedlibrary)
 
-Retrieves the time stamp of a loaded image.
+Retrieves the time stamp of a loaded image. In `dbghelp.dll`, it accepts 1 parameter(s) (`module`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
@@ -1136,25 +1136,26 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1159` | **CC:** `stdcall` | **Forwards to:** `dbgcore.MiniDumpReadDumpStream` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpreaddumpstream)
 
-PE export forwarder to `dbgcore.MiniDumpReadDumpStream`. Reads a stream from a user-mode minidump file.
+Reads a stream from a user-mode minidump file. (Forwarded directly from `dbghelp!MiniDumpReadDumpStream` to `dbgcore.MiniDumpReadDumpStream`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `dbgcore!MiniDumpReadDumpStream`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbgcore!MiniDumpReadDumpStream`
-- **Signature:** `std::int32_t CBNT_WINAPI MiniDumpReadDumpStream(void* baseOfDump, std::uint32_t streamNumber, void* dir, void* streamPointer, std::uint32_t* streamSize)`
+- **Signature:** `std::int32_t CBNT_WINAPI MiniDumpReadDumpStream(void* baseOfDump, std::uint32_t streamNumber, void* dir, void** streamPointer, std::uint32_t* streamSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `baseOfDump` | `void*` | `in` | `8/4B` | A pointer to the base of the mapped minidump file. The file should have been mapped into memory using the MapViewOfFile function. |
 | 1 | `streamNumber` | `std::uint32_t` | `in` | `4/4B` | The type of data to be read from the minidump file. This member can be one of the values in the MINIDUMP_STREAM_TYPE enumeration. |
 | 2 | `dir` | `void*` | `out` | `8/4B` | A pointer to a MINIDUMP_DIRECTORY structure. |
-| 3 | `streamPointer` | `void*` | `out` | `8/4B` | A pointer to the beginning of the minidump stream. The format of this stream depends on the value of StreamNumber . For more information, see MINIDUMP_STREAM_TYPE . |
+| 3 | `streamPointer` | `void**` | `out` | `8/4B` | A pointer to the beginning of the minidump stream. The format of this stream depends on the value of StreamNumber . For more information, see MINIDUMP_STREAM_TYPE . |
 | 4 | `streamSize` | `std::uint32_t*` | `out` | `8/4B` | The size of the stream pointed to by StreamPointer , in bytes. |
 
 - **Returns:** If the function succeeds, the return value is TRUE ; otherwise, the return value is FALSE .
 - **Possible Error / Status Codes:** `Reports Win32 error via SetLastError() on failure`
 ```cpp
+void* streamPointerOut = nullptr;
 std::uint32_t streamSizeVal{};
-const auto res = CbNt::Layers::DbgHelp::InvokeMiniDumpReadDumpStream(nullptr, 0U, nullptr, nullptr, &streamSizeVal);
+const auto res = CbNt::Layers::DbgHelp::InvokeMiniDumpReadDumpStream(nullptr, 0U, nullptr, &streamPointerOut, &streamSizeVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -1162,7 +1163,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1160` | **CC:** `stdcall` | **Forwards to:** `dbgcore.MiniDumpWriteDump` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump)
 
-PE export forwarder to `dbgcore.MiniDumpWriteDump`. Writes user-mode minidump information to the specified file.
+Writes user-mode minidump information to the specified file. (Forwarded directly from `dbghelp!MiniDumpWriteDump` to `dbgcore.MiniDumpWriteDump`.)
 
 - **Internal Behavior / Modes:** PE export forwarder resolving to `dbgcore!MiniDumpWriteDump`; Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
 - **Direct Callees:** `dbgcore!MiniDumpWriteDump`
@@ -1189,7 +1190,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1161` | **RVA:** `0x1F9C0` | **CC:** `stdcall` | **x86 stack:** `36B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Range Map Add Pe Image Sections`; delegates to `dbghelp!DbsSplayTreeRangeMap::AddPeImageSections`, `dbghelp!DbsStatusToWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbghelp!AlterImageMappingForARM64X`, `wer!WerpMapImageIntoCache`.
+Executes DbgHelp symbol/image diagnostics `range map add pe image sections` operation in `dbghelp.dll`; delegates to `dbghelp!DbsSplayTreeRangeMap::AddPeImageSections`, `dbghelp!DbsStatusToWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `MappingFlags & 0xFFFFFF8`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!DbsSplayTreeRangeMap::AddPeImageSections`, `ntdll!RtlSetLastWin32Error`, `dbghelp!DbsStatusToWin32Error`
@@ -1218,7 +1219,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1162` | **RVA:** `0x2F2C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Range Map Create`; delegates to `dbghelp!operator new`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbghelp!AlterImageMappingForARM64X`, `wer!WerpMapImageIntoCache`.
+Executes DbgHelp symbol/image diagnostics `range map create` operation in `dbghelp.dll`; delegates to `dbghelp!operator new`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!operator new`, `ntdll!RtlSetLastWin32Error`
@@ -1237,7 +1238,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1163` | **RVA:** `0x2F9D0` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Range Map Free`; delegates to `dbghelp!DbsSplayTreeRangeMap::`scalar deleting destructor'`; invoked by `dbghelp!AlterImageMappingForARM64X`, `wer!tlx::unique_any<tlx::handle_traits<...> >::~unique_a`, `wer!WerpMapImageIntoCache`.
+Executes DbgHelp symbol/image diagnostics `range map free` operation in `dbghelp.dll`; delegates to `dbghelp!DbsSplayTreeRangeMap::`scalar deleting destructor'`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!DbsSplayTreeRangeMap::`scalar deleting destructor'`
@@ -1258,7 +1259,7 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeRangeMapFree(nullptr); !res.has_valu
 
 **Kind:** `Function` | **Ordinal:** `1164` | **RVA:** `0x2B4C0` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Range Map Read`; delegates to `dbghelp!DbsStatusToWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `wer!WerpReadFromDiskImage`.
+Executes DbgHelp symbol/image diagnostics `range map read` operation in `dbghelp.dll`; delegates to `dbghelp!DbsStatusToWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!DbsStatusToWin32Error`, `ntdll!RtlSetLastWin32Error`
@@ -1287,7 +1288,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1165` | **RVA:** `0x17FAD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Range Map Remove`; delegates to `dbghelp!DbsSplayTree<DbsSplayTreeRangeMap::TreeNode>::Remove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `range map remove` operation in `dbghelp.dll`; delegates to `dbghelp!DbsSplayTree<DbsSplayTreeRangeMap::TreeNode>::Remove`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!DbsSplayTree<DbsSplayTreeRangeMap::TreeNode>::Remove`, `ntdll!RtlSetLastWin32Error`
@@ -1310,7 +1311,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1166` | **RVA:** `0x17FB50` | **CC:** `stdcall` | **x86 stack:** `28B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Range Map Write`; delegates to `dbghelp!DbsStatusToWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `range map write` operation in `dbghelp.dll`; delegates to `dbghelp!DbsStatusToWin32Error`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!DbsStatusToWin32Error`, `ntdll!RtlSetLastWin32Error`
@@ -1338,7 +1339,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1167` | **RVA:** `0x30320` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Removes invalid module list.
+Removes invalid module list within the DbgHelp symbol/image diagnostics; invoked by `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (7 across corpus):** `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`, `dbghelp!`dynamic atexit destructor for 'TypeMergingLock''`, `imagehlp!RemoveInvalidModuleList`
@@ -1358,7 +1359,7 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeRemoveInvalidModuleList(nullptr); !r
 
 **Kind:** `Function` | **Ordinal:** `1168` | **RVA:** `0x26430` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Reports symbol load summary; delegates to `dbghelp!FindProcessEntry`, `dbghelp!spew`, `dbghelp!_pwprint`, `dbghelp!SymSetOptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Reports symbol load summary within the DbgHelp symbol/image diagnostics; delegates to `dbghelp!FindProcessEntry`, `dbghelp!spew`, `dbghelp!_pwprint`, `dbghelp!SymSetOptions`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!spew`, `dbghelp!_pwprint`, `ntdll!RtlSetLastWin32Error`, `dbghelp!SymSetOptions`, `dbghelp!SymMatchFileNameW`, `dbghelp!_pewprint`, `dbghelp!DisplayModuleSymLoadError`, `dbghelp!DisplayTrailingMessages`
@@ -1383,7 +1384,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1169` | **RVA:** `0x16AA40` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-searchtreeforfile)
 
-Searches a directory tree for a specified file.
+Searches a directory tree for a specified file. In `dbghelp.dll`, it accepts 3 parameter(s) (`rootPath`, `inputPathName`, `outputPathBuffer`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!EnumDirTree`
@@ -1409,7 +1410,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1170` | **RVA:** `0x16AA70` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-searchtreeforfilew)
 
-Searches a directory tree for a specified file.
+Searches a directory tree for a specified file. In `dbghelp.dll`, it accepts 3 parameter(s) (`rootPath`, `inputPathName`, `outputPathBuffer`); delegates to `dbghelp!EnumDirTreeW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!EnumDirTreeW`
@@ -1433,7 +1434,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1171` | **RVA:** `0x30320` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Set Check User Interrupt Shared`; invoked by `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`.
+Executes Security Reference Monitor `t check user interrupt shared` operation in `dbghelp.dll`; invoked by `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~8 decompiled lines, zero internal branches).
 - **Callers (7 across corpus):** `dbgeng!TargetInfo::Reload`, `dbghelp!std::_Work_stealing_team<std::_Sort_work_item_impl<.`, `dbghelp!std::vector<std::_Work_stealing_deque<std::_Sort_wor`, `dbghelp!`dynamic atexit destructor for 'TypeMergingLock''`, `imagehlp!RemoveInvalidModuleList`
@@ -1453,7 +1454,7 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeSetCheckUserInterruptShared(nullptr)
 
 **Kind:** `Function` | **Ordinal:** `1172` | **RVA:** `0x165AF0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-setsymloaderror)
 
-Sets a symbol load error.
+Sets a symbol load error. In `dbghelp.dll`, it accepts 1 parameter(s) (`error`); returns `void`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (2 across corpus):** `dbgeng!<lambda_1cc75f85e5bd0d63693ee149d793b8e6>::operator(`, `imagehlp!SetSymLoadError`
@@ -1473,7 +1474,7 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeSetSymLoadError(0U); !res.has_value(
 
 **Kind:** `Function` | **Ordinal:** `1173` | **RVA:** `0x2B9E0` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-stackwalk)
 
-Obtains a stack trace.
+Obtains a stack trace. In `dbghelp.dll`, it accepts 9 parameter(s) (`machineType`, `hProcess`, `hThread`, `stackFrame` (+5 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 2 loop(s) across ~107 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!StackWalk2`
@@ -1504,7 +1505,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1174` | **RVA:** `0x2BBA0` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-stackwalk2)
 
-Obtains a stack trace.
+Obtains a stack trace. In `dbghelp.dll`, it accepts 11 parameter(s) (`machineType`, `hProcess`, `hThread`, `stackFrame` (+7 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!ValidateInlineFrame`, `dbghelp!DoUnwindStackFrameUsingServices`, `dbghelp!InlineFrameType`, `dbghelp!FindNextMatchingInlineFrame`, `ntdll!RtlSetLastWin32Error`, `dbghelp!TrySymInit`, `dbghelp!InlineFrameWithReturnedAddr`
@@ -1537,7 +1538,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1175` | **RVA:** `0x2B9E0` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-stackwalk64)
 
-Obtains a stack trace.
+Obtains a stack trace. In `dbghelp.dll`, it accepts 9 parameter(s) (`machineType`, `hProcess`, `hThread`, `stackFrame` (+5 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 2 loop(s) across ~107 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!StackWalk2`
@@ -1568,7 +1569,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1176` | **RVA:** `0x174920` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-stackwalkex)
 
-Obtains a stack trace.
+Obtains a stack trace. In `dbghelp.dll`, it accepts 10 parameter(s) (`machineType`, `hProcess`, `hThread`, `stackFrame` (+6 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~28 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!StackWalk2`
@@ -1681,7 +1682,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1180` | **RVA:** `0x165D20` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symaddsymbol)
 
-Adds a virtual symbol to the specified module.
+Adds a virtual symbol to the specified module. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `baseOfDll`, `name`, `address` (+2 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymAddSymbolW`, `dbghelp!FreeIt`
@@ -1709,7 +1710,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1181` | **RVA:** `0x165DA0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symaddsymbolw)
 
-Adds a virtual symbol to the specified module.
+Adds a virtual symbol to the specified module. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `baseOfDll`, `name`, `address` (+2 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!vsAddSymbol`
@@ -1737,7 +1738,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1182` | **RVA:** `0x165EB0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symaddrincludeinlinetrace)
 
-Indicates whether the specified address is within an inline frame.
+Indicates whether the specified address is within an inline frame. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `address`); delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!diaVerifyInlineContextFromRVA`, `dbghelp!spew`, `dbghelp!_pwprint`
@@ -1760,16 +1761,16 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1111` | **RVA:** `0x164620` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Allocates dia string; delegates to `dbghelp!DiaAllocString`.
+Allocates dia string within the DbgHelp symbol engine; delegates to `dbghelp!DiaAllocString`.
 
 - **Internal Behavior / Modes:** Executes 0 conditional branch(es) and 1 loop(s) across ~13 decompiled lines.
 - **Direct Callees:** `dbghelp!DiaAllocString`
 - **Callers (2 across corpus):** `dbgeng!Priv_DiaAlloc`, `imagehlp!SymAllocDiaString`
-- **Signature:** `std::uint16_t* CBNT_WINAPI SymAllocDiaString(const std::uint16_t* arg1)`
+- **Signature:** `std::uint16_t* CBNT_WINAPI SymAllocDiaString(const std::uint16_t* inputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying arg1. |
+| 0 | `inputWords` | `const std::uint16_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying input words. |
 
 - **Returns:** `std::uint16_t*`: valid handle/pointer on success, or `nullptr` on failure.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -1782,7 +1783,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1183` | **RVA:** `0xA7F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symcleanup)
 
-Deallocates all resources associated with the process handle.
+Deallocates all resources associated with the process handle. In `dbghelp.dll`, it accepts 1 parameter(s) (`hProcess`); transitions via `NtAllocateVirtualMemory`, `NtClose`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCriticalSection`.
 - **Synchronization / Locks:** `EnterCriticalSection`, `Critical Section`
@@ -1806,7 +1807,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1184` | **RVA:** `0x166040` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symcompareinlinetrace)
 
-Compares two inline traces.
+Compares two inline traces. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `address1`, `inlineContext1`, `retAddress1` (+2 more)); delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!diaCompareInlineTrace`, `dbghelp!spew`, `dbghelp!_pwprint`, `dbghelp!diaGetSymbolIndexId`
@@ -1833,7 +1834,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1185` | **RVA:** `0x1665B0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symdeletesymbol)
 
-Deletes a virtual symbol from the specified module.
+Deletes a virtual symbol from the specified module. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `baseOfDll`, `name`, `address` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymDeleteSymbolW`, `dbghelp!FreeIt`
@@ -1859,7 +1860,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1186` | **RVA:** `0x166620` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symdeletesymbolw)
 
-Deletes a virtual symbol from the specified module.
+Deletes a virtual symbol from the specified module. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `baseOfDll`, `name`, `address` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!vsMatchSymbol`
@@ -1886,7 +1887,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1187` | **RVA:** `0x166780` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumlines)
 
-Enumerates all lines in the specified module.
+Enumerates all lines in the specified module. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `base`, `obj`, `file` (+2 more)); delegates to `dbghelp!AnsiToUnicode`, `dbghelp!EnumLines`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!EnumLines`, `dbghelp!FreeIt`
@@ -1912,7 +1913,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1188` | **RVA:** `0x166850` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumlinesw)
 
-Enumerates all lines in the specified module.
+Enumerates all lines in the specified module. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `base`, `obj`, `file` (+2 more)); delegates to `dbghelp!EnumLines`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!EnumLines`
@@ -1939,7 +1940,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1189` | **RVA:** `0x1668C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumprocesses)
 
-Enumerates each process that has called the SymInitialize function.
+Enumerates each process that has called the SymInitialize function. In `dbghelp.dll`, it accepts 2 parameter(s) (`enumProcessesCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`
@@ -1986,7 +1987,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1191` | **RVA:** `0x166A00` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsourcefiles)
 
-Enumerates all source files in a process.
+Enumerates all source files in a process. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `modBase`, `mask`, `cbSrcFiles` (+1 more)); delegates to `dbghelp!SymEnumSourceFilesEx`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymEnumSourceFilesEx`
@@ -2011,7 +2012,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1192` | **RVA:** `0x166A30` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsourcefilesw)
 
-Enumerates all source files in a process.
+Enumerates all source files in a process. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `modBase`, `mask`, `cbSrcFiles` (+1 more)); delegates to `dbghelp!SymEnumSourceFilesExW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymEnumSourceFilesExW`
@@ -2036,7 +2037,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1193` | **RVA:** `0x166A60` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsourcelines)
 
-Enumerates all source lines in a module.
+Enumerates all source lines in a module. In `dbghelp.dll`, it accepts 8 parameter(s) (`hProcess`, `base`, `obj`, `file` (+4 more)); delegates to `dbghelp!SymEnumSourceLinesEx`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~24 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymEnumSourceLinesEx`
@@ -2064,7 +2065,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1194` | **RVA:** `0x166AB0` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsourcelinesw)
 
-Enumerates all source lines in a module.
+Enumerates all source lines in a module. In `dbghelp.dll`, it accepts 8 parameter(s) (`hProcess`, `base`, `obj`, `file` (+4 more)); delegates to `dbghelp!SymEnumSourceLinesExW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~24 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymEnumSourceLinesExW`
@@ -2092,7 +2093,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1195` | **RVA:** `0x166B00` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Wrapper in `dbghelp.dll` around `dbghelp!SymEnumSymbolsEx` (enumerates all symbols in a process).
+Enumerates sym within the DbgHelp symbol engine; delegates to `dbghelp!SymEnumSymbolsEx` (enumerates all symbols in a process).
 
 - **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymEnumSymbolsEx`
@@ -2117,7 +2118,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1196` | **RVA:** `0x166B30` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsymbols)
 
-Enumerates all symbols in a process.
+Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `baseOfDll`, `mask`, `enumSymbolsCallback` (+1 more)); delegates to `dbghelp!SymEnumSymbolsEx`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymEnumSymbolsEx`
@@ -2143,7 +2144,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1197` | **RVA:** `0x166B60` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsymbolsex)
 
-Enumerates all symbols in a process.
+Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `baseOfDll`, `mask`, `enumSymbolsCallback` (+2 more)); delegates to `dbghelp!AnsiToUnicode`, `dbghelp!EnumSymbols`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!EnumSymbols`, `dbghelp!FreeIt`
@@ -2170,7 +2171,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1198` | **RVA:** `0x166C00` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsymbolsexw)
 
-Enumerates all symbols in a process.
+Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `baseOfDll`, `mask`, `enumSymbolsCallback` (+2 more)); delegates to `dbghelp!EnumSymbols`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!EnumSymbols`
@@ -2197,7 +2198,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1199` | **RVA:** `0x166C70` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsymbolsforaddr)
 
-Enumerates the symbols for the specified address.
+Enumerates the symbols for the specified address. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `address`, `enumSymbolsCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!EnumSymForAddr`, `dbghelp!quit`
@@ -2223,7 +2224,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1200` | **RVA:** `0x166DC0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsymbolsforaddrw)
 
-Enumerates the symbols for the specified address.
+Enumerates the symbols for the specified address. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `address`, `enumSymbolsCallback`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!EnumSymForAddr`, `dbghelp!quit`
@@ -2249,7 +2250,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1201` | **RVA:** `0x166F10` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumsymbolsw)
 
-Enumerates all symbols in a process.
+Enumerates all symbols in a process. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `baseOfDll`, `mask`, `enumSymbolsCallback` (+1 more)); delegates to `dbghelp!SymEnumSymbolsExW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymEnumSymbolsExW`
@@ -2275,7 +2276,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1202` | **RVA:** `0x166F40` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumtypes)
 
-Enumerates all user-defined types.
+Enumerates all user-defined types. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `enumSymbolsCallback`, `userContext`); delegates to `dbghelp!EnumTypes`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!EnumTypes`
@@ -2300,7 +2301,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1203` | **RVA:** `0x166F90` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumtypesbyname)
 
-Enumerates all user-defined types.
+Enumerates all user-defined types. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `baseOfDll`, `mask`, `enumSymbolsCallback` (+1 more)); delegates to `dbghelp!ansi2wcs`, `dbghelp!EnumTypes`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!ansi2wcs`, `dbghelp!EnumTypes`
@@ -2326,7 +2327,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1204` | **RVA:** `0x167060` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumtypesbynamew)
 
-Enumerates all user-defined types.
+Enumerates all user-defined types. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `baseOfDll`, `mask`, `enumSymbolsCallback` (+1 more)); delegates to `dbghelp!EnumTypes`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!EnumTypes`
@@ -2352,7 +2353,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1205` | **RVA:** `0x1670C0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symenumtypesw)
 
-Enumerates all user-defined types.
+Enumerates all user-defined types. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `enumSymbolsCallback`, `userContext`); delegates to `dbghelp!EnumTypes`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!EnumTypes`
@@ -2548,7 +2549,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1213` | **RVA:** `0x16AAA0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfinddebuginfofile)
 
-Locates a .dbg file in the process search path.
+Locates a .dbg file in the process search path. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `fileName`, `debugFilePath`, `callback` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!AnsiToUnicode`, `dbghelp!FindDbg`, `dbghelp!FreeIt`, `dbghelp!wcs2ansi`
@@ -2575,7 +2576,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1214` | **RVA:** `0x16AB90` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfinddebuginfofilew)
 
-Locates a .dbg file in the process search path.
+Locates a .dbg file in the process search path. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `fileName`, `debugFilePath`, `callback` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FindDbg`
@@ -2602,7 +2603,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1215` | **RVA:** `0x16AC20` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfindexecutableimage)
 
-Locates an executable file in the process search path.
+Locates an executable file in the process search path. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `fileName`, `imageFilePath`, `callback` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!CvtAnsi2Wcs`, `dbghelp!FindExe`, `dbghelp!CvtWcs2Ansi`, `kernelbase!CloseHandle`
@@ -2629,7 +2630,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1216` | **RVA:** `0x16AD20` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfindexecutableimagew)
 
-Locates an executable file in the process search path.
+Locates an executable file in the process search path. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `fileName`, `imageFilePath`, `callback` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `HANDLE`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FindExe`
@@ -2656,7 +2657,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1217` | **RVA:** `0x16ADB0` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfindfileinpath)
 
-Locates a symbol file or executable image.
+Locates a symbol file or executable image. In `dbghelp.dll`, it accepts 10 parameter(s) (`hprocess`, `searchPath`, `fileName`, `id` (+6 more)); delegates to `dbghelp!pMemAlloc`, `dbghelp!AnsiToUnicode`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `flags & 0x400000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!pMemAlloc`, `dbghelp!AnsiToUnicode`, `dbghelp!FindFile`, `dbghelp!FreeIt`, `dbghelp!wcs2ansi`
@@ -2688,7 +2689,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1218` | **RVA:** `0x2FE40` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfindfileinpathw)
 
-Locates a symbol file or executable image.
+Locates a symbol file or executable image. In `dbghelp.dll`, it accepts 10 parameter(s) (`hprocess`, `searchPath`, `fileName`, `id` (+6 more)); delegates to `dbghelp!FindFile`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~34 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!FindFile`
@@ -2720,16 +2721,16 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1112` | **RVA:** `0x164A90` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Wrapper in `dbghelp.dll` around `kernelbase!LocalFree` (frees the specified local memory object and invalidates its handle).
+Releases dia string within the DbgHelp symbol engine; delegates to `kernelbase!LocalFree` (frees the specified local memory object and invalidates its handle); reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!LocalFree`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `void CBNT_WINAPI SymFreeDiaString(std::uint16_t* arg1)`
+- **Signature:** `void CBNT_WINAPI SymFreeDiaString(std::uint16_t* outputWords)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint16_t*` | `in` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for arg1. |
+| 0 | `outputWords` | `std::uint16_t*` | `out` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for output words. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
@@ -2741,7 +2742,7 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeSymFreeDiaString(nullptr); !res.has_
 
 **Kind:** `Function` | **Ordinal:** `1219` | **RVA:** `0xEF70` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromaddr)
 
-Retrieves symbol information for the specified address.
+Retrieves symbol information for the specified address. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `address`, `displacement`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SympGetSymFromAddr`, `dbghelp!siw2si`, `ntdll!RtlSetLastWin32Error`
@@ -2768,7 +2769,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1220` | **RVA:** `0x2D520` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromaddrw)
 
-Retrieves symbol information for the specified address.
+Retrieves symbol information for the specified address. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `address`, `displacement`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymFromInlineContextW`
@@ -2795,7 +2796,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1221` | **RVA:** `0x167230` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromindex)
 
-Retrieves symbol information for the specified index.
+Retrieves symbol information for the specified index. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `index`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!SymFromIndexW`, `dbghelp!siw2si`
@@ -2820,7 +2821,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1222` | **RVA:** `0x1672D0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromindexw)
 
-Retrieves symbol information for the specified index.
+Retrieves symbol information for the specified index. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `index`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!GetSymFromIndex`, `dbghelp!siw2siw`
@@ -2902,7 +2903,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1225` | **RVA:** `0x1673D0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromname)
 
-Retrieves symbol information for the specified name.
+Retrieves symbol information for the specified name. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `name`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!AnsiToUnicode`, `dbghelp!GetSymFromName`, `dbghelp!FreeIt`, `dbghelp!siw2si`
@@ -2927,7 +2928,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1226` | **RVA:** `0x167460` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromnamew)
 
-Retrieves symbol information for the specified name.
+Retrieves symbol information for the specified name. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `name`, `symbol`); delegates to `dbghelp!GetSymFromName`, `dbghelp!siw2siw`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!GetSymFromName`, `dbghelp!siw2siw`
@@ -2951,7 +2952,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1227` | **RVA:** `0x167490` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromtoken)
 
-Retrieves symbol information for the specified managed code token.
+Retrieves symbol information for the specified managed code token. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `base`, `token`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`, `dbghelp!si2siw`, `dbghelp!SymFromTokenW`, `dbghelp!siw2si`
@@ -2976,7 +2977,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1228` | **RVA:** `0x167550` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfromtokenw)
 
-Retrieves symbol information for the specified managed code token.
+Retrieves symbol information for the specified managed code token. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `base`, `token`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!diaGetSymFromToken`, `dbghelp!siw2siw`
@@ -3002,7 +3003,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1229` | **RVA:** `0x2FC60` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfunctiontableaccess)
 
-Retrieves the function table entry for the specified address.
+Retrieves the function table entry for the specified address. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `addrBase`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `void*`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymFunctionTableAccess64AccessRoutines`
@@ -3026,7 +3027,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1230` | **RVA:** `0x2FC60` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symfunctiontableaccess64)
 
-Retrieves the function table entry for the specified address.
+Retrieves the function table entry for the specified address. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `addrBase`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `void*`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymFunctionTableAccess64AccessRoutines`
@@ -3076,25 +3077,25 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1113` | **RVA:** `0x164AA0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves dia session; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!ATL::CComPtr<IDiaSymbol>::~CComPtr<IDiaSymbol>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves dia session within the DbgHelp symbol engine; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!ATL::CComPtr<IDiaSymbol>::~CComPtr<IDiaSymbol>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!ATL::CComPtr<IDiaSymbol>::~CComPtr<IDiaSymbol>`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (5 across corpus):** `dbgeng!GetFunctionPrototypeString`, `dbgeng!Debugger::DataModel::Host::DataModelHost::InternalGe`, `dbgeng!Debugger::DataModel::Host::DataModelHost::InternalLo`, `dbgeng!Debugger::TargetComposition::Host::LegacyBridgeServi`, `imagehlp!SymGetDiaSession`
-- **Signature:** `std::int32_t CBNT_WINAPI SymGetDiaSession(void* arg1, std::uint64_t arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymGetDiaSession(void* objectContext, std::uint64_t value64, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::DbgHelp::InvokeSymGetDiaSession(nullptr, 0ULL, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::DbgHelp::InvokeSymGetDiaSession(nullptr, 0ULL, &outPointerOut);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3102,25 +3103,25 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1114` | **RVA:** `0x164B40` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves dia source; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!ATL::CComPtr<IDiaSymbol>::~CComPtr<IDiaSymbol>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves dia source within the DbgHelp symbol engine; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!ATL::CComPtr<IDiaSymbol>::~CComPtr<IDiaSymbol>`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!ATL::CComPtr<IDiaSymbol>::~CComPtr<IDiaSymbol>`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `imagehlp!SymGetDiaSource`
-- **Signature:** `std::int32_t CBNT_WINAPI SymGetDiaSource(void* arg1, std::uint64_t arg2, void** arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymGetDiaSource(void* objectContext, std::uint64_t value64, void** outPointer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned arg3. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `outPointer` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned out pointer. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `E_INVALIDARG`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-void* arg3Out = nullptr;
-const auto res = CbNt::Layers::DbgHelp::InvokeSymGetDiaSource(nullptr, 0ULL, &arg3Out);
+void* outPointerOut = nullptr;
+const auto res = CbNt::Layers::DbgHelp::InvokeSymGetDiaSource(nullptr, 0ULL, &outPointerOut);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3128,7 +3129,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1232` | **RVA:** `0x2D650` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetextendedoption)
 
-Gets whether the specified extended symbol option on or off.
+Gets whether the specified extended symbol option on or off. In `dbghelp.dll`, it accepts 1 parameter(s) (`option`); returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~12 decompiled lines.
 - **Callers (4 across corpus):** `dbgeng!Debugger::DataModel::Host::Objects::SymbolsAdvancedS`, `dbghelp!PrepRE4Srch`, `dbghelp!aPrepRE4Srch`, `imagehlp!SymGetExtendedOption`
@@ -3149,7 +3150,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1233` | **RVA:** `0x157FB0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetfilelineoffsets64)
 
-Locates line information for the specified module and file name.
+Locates line information for the specified module and file name. In `dbghelp.dll`, it accepts 5 parameter(s) (`hProcess`, `moduleName`, `fileName`, `buffer` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_operatorState_BD6C & 0x400000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!aFindModule`, `dbghelp!GetFileLineOffsets`, `dbghelp!LoadSymbols`
@@ -3177,7 +3178,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1234` | **RVA:** `0x167660` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgethomedirectory)
 
-Retrieves the home directory used by Dbghelp.
+Retrieves the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 3 parameter(s) (`type`, `dir`, `size`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `const`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetHomeDirectoryW`, `dbghelp!wcs2ansi`
@@ -3203,7 +3204,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1235` | **RVA:** `0x1676E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgethomedirectoryw)
 
-Retrieves the home directory used by Dbghelp.
+Retrieves the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 3 parameter(s) (`type`, `dir`, `size`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `wchar_t*`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymSetHomeDirectoryW`, `dbghelp!wcscpy_s_ex`, `ntdll!RtlSetLastWin32Error`
@@ -3229,7 +3230,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1236` | **RVA:** `0xF850` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinefromaddr)
 
-Locates the source line for the specified address.
+Locates the source line for the specified address. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `dwAddr`, `pdwDisplacement`, `line`); delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
@@ -3255,7 +3256,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1237` | **RVA:** `0xF850` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinefromaddr64)
 
-Locates the source line for the specified address.
+Locates the source line for the specified address. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `qwAddr`, `pdwDisplacement`, `line64`); delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
@@ -3281,7 +3282,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1121` | **RVA:** `0xEFE0` | **CC:** `stdcall`
 
-Retrieves line from addr ex; delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`.
+Retrieves line from addr ex within the DbgHelp symbol engine; delegates to `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
@@ -3307,7 +3308,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1238` | **RVA:** `0x1677A0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinefromaddrw64)
 
-Locates the source line for the specified address.
+Locates the source line for the specified address. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `dwAddr`, `pdwDisplacement`, `line`); delegates to `dbghelp!SymGetLineFromInlineContextExW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`
@@ -3333,7 +3334,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1239` | **RVA:** `0x1677D0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinefrominlinecontext)
 
-Locates the source line for the specified inline context.
+Locates the source line for the specified inline context. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `qwAddr`, `inlineContext`, `qwModuleBaseAddress` (+2 more)); delegates to `dbghelp!SymGetLineFromInlineContextEx`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextEx`
@@ -3361,7 +3362,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1240` | **RVA:** `0x167810` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinefrominlinecontextw)
 
-Locates the source line for the specified inline context.
+Locates the source line for the specified inline context. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `dwAddr`, `inlineContext`, `qwModuleBaseAddress` (+2 more)); delegates to `dbghelp!SymGetLineFromInlineContextExW`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~20 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymGetLineFromInlineContextExW`
@@ -3445,7 +3446,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1122` | **RVA:** `0x164C20` | **CC:** `stdcall`
 
-Retrieves line from name ex; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!SymGetLineFromNameExW64`, `dbghelp!FreeIt`, `dbghelp!llinew2lline`.
+Retrieves line from name ex within the DbgHelp symbol engine; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!SymGetLineFromNameExW64`, `dbghelp!FreeIt`, `dbghelp!llinew2lline`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymGetLineFromNameExW64`, `dbghelp!FreeIt`, `dbghelp!llinew2lline`
@@ -3502,7 +3503,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1244` | **RVA:** `0x1678B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinenext)
 
-Retrieves the line information for the next source line.
+Retrieves the line information for the next source line. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `line`); delegates to `dbghelp!SymGetLineNextEx64`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymGetLineNextEx64`
@@ -3525,7 +3526,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1245` | **RVA:** `0x1678B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinenext64)
 
-Retrieves the line information for the next source line.
+Retrieves the line information for the next source line. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `line`); delegates to `dbghelp!SymGetLineNextEx64`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymGetLineNextEx64`
@@ -3548,7 +3549,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1123` | **RVA:** `0x165350` | **CC:** `stdcall`
 
-Retrieves line next ex; delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`.
+Retrieves line next ex within the DbgHelp symbol engine; delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`
@@ -3572,7 +3573,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1246` | **RVA:** `0x1678C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlinenextw64)
 
-Retrieves the line information for the next source line.
+Retrieves the line information for the next source line. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `line`); delegates to `dbghelp!GetLineNextPrev`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!GetLineNextPrev`
@@ -3594,7 +3595,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1247` | **RVA:** `0x1678E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlineprev)
 
-Retrieves the line information for the previous source line.
+Retrieves the line information for the previous source line. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `line`); delegates to `dbghelp!SymGetLinePrevEx64`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymGetLinePrevEx64`
@@ -3617,7 +3618,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1248` | **RVA:** `0x1678E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlineprev64)
 
-Retrieves the line information for the previous source line.
+Retrieves the line information for the previous source line. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `line`); delegates to `dbghelp!SymGetLinePrevEx64`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymGetLinePrevEx64`
@@ -3640,7 +3641,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1124` | **RVA:** `0x165400` | **CC:** `stdcall`
 
-Retrieves line prev ex; delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`.
+Retrieves line prev ex within the DbgHelp symbol engine; delegates to `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!lline2llinew`, `dbghelp!GetLineNextPrev`, `dbghelp!llinew2lline`
@@ -3664,7 +3665,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1249` | **RVA:** `0x1678F0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetlineprevw64)
 
-Retrieves the line information for the previous source line.
+Retrieves the line information for the previous source line. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `line`); delegates to `dbghelp!GetLineNextPrev`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!GetLineNextPrev`
@@ -3734,7 +3735,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1252` | **RVA:** `0xF200` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetmoduleinfo)
 
-Retrieves the module information of the specified module.
+Retrieves the module information of the specified module. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `dwAddr`, `moduleInfo`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!SymGetModuleInfoW64`, `dbghelp!SympConvertUnicodeModule64ToAnsiModule64`
@@ -3759,7 +3760,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1253` | **RVA:** `0xF200` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetmoduleinfo64)
 
-Retrieves the module information of the specified module.
+Retrieves the module information of the specified module. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `qwAddr`, `moduleInfo`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!SymGetModuleInfoW64`, `dbghelp!SympConvertUnicodeModule64ToAnsiModule64`
@@ -3784,7 +3785,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1254` | **RVA:** `0xF2C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetmoduleinfow)
 
-Retrieves the module information of the specified module.
+Retrieves the module information of the specified module. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `dwAddr`, `moduleInfo`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v24)` across 3 case(s) (incl. `808534606`, `1114654028`, `1396986706`); Performs multi-byte / UTF-16 character encoding conversion; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `ucrtbase!memset`, `ucrtbase!_o_wcsncat_s`, `ucrtbase!_o__errno`, `ucrtbase!_o_wcscpy_s`, `kernelbase!MultiByteToWideChar`, `ntdll!RtlSetLastWin32Error`, `dbghelp!wcscpy_s_ex`, `dbghelp!ansi2wcs`
@@ -3809,7 +3810,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1255` | **RVA:** `0xF2C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetmoduleinfow64)
 
-Retrieves the module information of the specified module.
+Retrieves the module information of the specified module. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `qwAddr`, `moduleInfo`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Dispatches `switch (v24)` across 3 case(s) (incl. `808534606`, `1114654028`, `1396986706`); Performs multi-byte / UTF-16 character encoding conversion; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `ucrtbase!memset`, `ucrtbase!_o_wcsncat_s`, `ucrtbase!_o__errno`, `ucrtbase!_o_wcscpy_s`, `kernelbase!MultiByteToWideChar`, `ntdll!RtlSetLastWin32Error`, `dbghelp!wcscpy_s_ex`, `dbghelp!ansi2wcs`
@@ -3834,25 +3835,25 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1125` | **RVA:** `0x1654B0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Retrieves omap block base; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!GetOmapEntry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves omap block base within the DbgHelp symbol engine; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `dbghelp!GetOmapEntry`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModFromAddr`, `dbghelp!GetOmapEntry`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `dbghelp!block`
-- **Signature:** `std::int32_t CBNT_WINAPI SymGetOmapBlockBase(void* arg1, std::uint64_t arg2, std::uint64_t* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymGetOmapBlockBase(void* objectContext, std::uint64_t value64, std::uint64_t* outQword)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `std::uint64_t*` | `in` | `8/4B` | Pointer (`std::uint64_t*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `outQword` | `std::uint64_t*` | `out` | `8/4B` | Pointer (`std::uint64_t*`) to caller-supplied storage receiving out qword on output. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
-std::uint64_t arg3Val{};
-const auto res = CbNt::Layers::DbgHelp::InvokeSymGetOmapBlockBase(nullptr, 0ULL, &arg3Val);
+std::uint64_t outQwordVal{};
+const auto res = CbNt::Layers::DbgHelp::InvokeSymGetOmapBlockBase(nullptr, 0ULL, &outQwordVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -3860,7 +3861,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1256` | **RVA:** `0x167910` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetomaps)
 
-Retrieves the omap tables within a loaded module.
+Retrieves the omap tables within a loaded module. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `baseOfDll`, `omapTo`, `cOmapTo` (+2 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModFromAddr`, `ntdll!RtlSetLastWin32Error`
@@ -3889,7 +3890,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1257` | **RVA:** `0x2FA80` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetoptions)
 
-Retrieves the current option mask.
+Retrieves the current option mask. In `dbghelp.dll`, it takes no parameters; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Callers (11 across corpus):** `dbgeng!<lambda_1cc75f85e5bd0d63693ee149d793b8e6>::operator(`, `dbgeng!DiagnosticLog`, `dbgeng!DotSrcNoisy`, `dbgeng!TypedData::GetSymUdtVtableChildren`, `dbgeng!ParseSrcOptCmd`, `dbgeng!SetSymOptions`
@@ -3906,7 +3907,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1258` | **RVA:** `0x167A00` | **CC:** `stdcall` | **x86 stack:** `4B`
 
-Minimal stub routine in `dbghelp.dll` that immediately returns constant `true` without invoking lower-layer APIs.
+Build 26340 `DbgHelp symbol engine` constant-return stub for `get parent window` in `dbghelp.dll` (accepts `1` ABI parameter(s)): returns `true` directly without invoking lower-layer routines.
 
 - **Internal Behavior / Modes:** Trivial constant-return stub returning `true`.
 - **Callers (2 across corpus):** `dbgeng!DebugClient::Request`, `imagehlp!SymGetParentWindow`
@@ -3927,7 +3928,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1259` | **RVA:** `0x167A20` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetscope)
 
-Retrieves the scope for the specified index.
+Retrieves the scope for the specified index. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `index`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!SymGetScopeW`, `dbghelp!siw2si`
@@ -3952,7 +3953,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1260` | **RVA:** `0x167AC0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetscopew)
 
-Retrieves the scope for the specified index.
+Retrieves the scope for the specified index. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `index`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!diaGetParent`, `dbghelp!GetSymFromAddr`, `dbghelp!siw2siw`
@@ -3978,7 +3979,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1261` | **RVA:** `0x2FAA0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetsearchpath)
 
-Retrieves the symbol search path for the specified process.
+Retrieves the symbol search path for the specified process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `searchPath`, `searchPathLength`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!pMemAlloc`, `ntdll!RtlSetLastWin32Error`, `dbghelp!SymGetSearchPathW`, `dbghelp!wcs2ansi`, `dbghelp!FreeIt`
@@ -4004,7 +4005,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1262` | **RVA:** `0x167BF0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetsearchpathw)
 
-Retrieves the symbol search path for the specified process.
+Retrieves the symbol search path for the specified process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `searchPath`, `searchPathLength`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!wcscat_s_ex`
@@ -4030,7 +4031,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1263` | **RVA:** `0x167C60` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetsourcefile)
 
-Retrieves the specified source file from the source server.
+Retrieves the specified source file from the source server. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `base`, `params`, `fileSpec` (+2 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymGetSourceFileTokenByTokenName`, `dbghelp!SymGetSourceFileFromTokenByTokenName`
@@ -4146,7 +4147,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1267` | **RVA:** `0x167F00` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves source file from token by token name; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!pMemAlloc`, `dbghelp!SymGetSourceFileFromTokenByTokenNameW`, `dbghelp!wcs2ansi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves source file from token by token name within the DbgHelp symbol engine; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!pMemAlloc`, `dbghelp!SymGetSourceFileFromTokenByTokenNameW`, `dbghelp!wcs2ansi`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!pMemAlloc`, `dbghelp!SymGetSourceFileFromTokenByTokenNameW`, `dbghelp!wcs2ansi`, `dbghelp!FreeIt`
@@ -4175,7 +4176,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1268` | **RVA:** `0x167FD0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Retrieves source file from token by token name w; delegates to `dbghelp!FindProcessEntry`, `dbghelp!srcsrvExecToken`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves source file from token by token name w within the DbgHelp symbol engine (UTF-16 wide-character variant); delegates to `dbghelp!FindProcessEntry`, `dbghelp!srcsrvExecToken`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`, `dbghelp!srcsrvExecToken`
@@ -4237,21 +4238,22 @@ Retrieves token for the specified source file from the source server.
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!SymGetSourceFileTokenByTokenName`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileToken(HANDLE hProcess, std::uint64_t base, const char* fileSpec, void* token, std::uint32_t* size)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileToken(HANDLE hProcess, std::uint64_t base, const char* fileSpec, void** token, std::uint32_t* size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | A handle to a process. This handle must have been previously passed to the SymInitialize function. |
 | 1 | `base` | `std::uint64_t` | `in` | `8/8B` | The base address of the module. |
 | 2 | `fileSpec` | `const char*` | `in` | `8/4B` | The name of the source file. |
-| 3 | `token` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the token. |
+| 3 | `token` | `void**` | `out` | `8/4B` | A pointer to a buffer that receives the token. |
 | 4 | `size` | `std::uint32_t*` | `out` | `8/4B` | The size of the Token buffer, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
+void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
-const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileToken(nullptr, 0ULL, "", nullptr, &sizeVal);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileToken(nullptr, 0ULL, "", &tokenOut, &sizeVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4259,13 +4261,13 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1271` | **RVA:** `0x1680D0` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves source file token by token name; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!SymGetSourceFileTokenByTokenNameW`, `dbghelp!FreeIt`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves source file token by token name within the DbgHelp symbol engine; delegates to `dbghelp!AnsiToUnicode`, `dbghelp!SymGetSourceFileTokenByTokenNameW`, `dbghelp!FreeIt`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~25 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymGetSourceFileTokenByTokenNameW`, `dbghelp!FreeIt`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `dbghelp!SymGetSourceFile`, `dbghelp!SymGetSourceFileToken`, `imagehlp!SymGetSourceFileTokenByTokenName`
-- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileTokenByTokenName(HANDLE hProcess, std::uint64_t base, const char* fileSpec, const char* tokenName, const char* tokenParameters, void* token, std::uint32_t* size)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileTokenByTokenName(HANDLE hProcess, std::uint64_t base, const char* fileSpec, const char* tokenName, const char* tokenParameters, void** token, std::uint32_t* size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4274,14 +4276,15 @@ Retrieves source file token by token name; delegates to `dbghelp!AnsiToUnicode`,
 | 2 | `fileSpec` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying file spec. |
 | 3 | `tokenName` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying token name. |
 | 4 | `tokenParameters` | `const char*` | `in` | `8/4B` | Pointer to a null-terminated narrow/ANSI/UTF-8 string specifying token parameters. |
-| 5 | `token` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing token storage. |
+| 5 | `token` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned token. |
 | 6 | `size` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing size storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
+void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
-const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileTokenByTokenName(nullptr, 0ULL, "", "", "", nullptr, &sizeVal);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileTokenByTokenName(nullptr, 0ULL, "", "", "", &tokenOut, &sizeVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4289,13 +4292,13 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1272` | **RVA:** `0x168190` | **CC:** `stdcall` | **x86 stack:** `32B`
 
-Retrieves source file token by token name w; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!srcsrvGetToken`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves source file token by token name w within the DbgHelp symbol engine (UTF-16 wide-character variant); delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!srcsrvGetToken`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForDLLBase`, `dbghelp!LoadSymbols`, `dbghelp!srcsrvGetToken`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (6 across corpus):** `dbgeng!FindSrcFileOnServer`, `dbgeng!DebugClient::GetSourceFileInformationWide`, `dbghelp!SymGetSourceFileTokenByTokenName`, `dbghelp!SymGetSourceFileTokenW`, `dbghelp!SymGetSourceFileW`, `imagehlp!SymGetSourceFileTokenByTokenNameW`
-- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileTokenByTokenNameW(HANDLE hProcess, std::uint64_t base, const wchar_t* fileSpec, const wchar_t* tokenName, const wchar_t* tokenParameters, void* token, std::uint32_t* size)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileTokenByTokenNameW(HANDLE hProcess, std::uint64_t base, const wchar_t* fileSpec, const wchar_t* tokenName, const wchar_t* tokenParameters, void** token, std::uint32_t* size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
@@ -4304,14 +4307,15 @@ Retrieves source file token by token name w; delegates to `dbghelp!FindProcessEn
 | 2 | `fileSpec` | `const wchar_t*` | `in, opt` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying file spec. |
 | 3 | `tokenName` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying token name. |
 | 4 | `tokenParameters` | `const wchar_t*` | `in` | `8/4B` | Pointer to a null-terminated UTF-16LE wide string specifying token parameters. |
-| 5 | `token` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing token storage. |
+| 5 | `token` | `void**` | `out` | `8/4B` | Address of a pointer variable (`void**`) that receives the returned token. |
 | 6 | `size` | `std::uint32_t*` | `in` | `8/4B` | Pointer (`std::uint32_t*`) referencing size storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
+void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
-const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileTokenByTokenNameW(nullptr, 0ULL, L"", L"", L"", nullptr, &sizeVal);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileTokenByTokenNameW(nullptr, 0ULL, L"", L"", L"", &tokenOut, &sizeVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4325,21 +4329,22 @@ Retrieves token for the specified source file from the source server.
 - **Direct Callees:** `dbghelp!SymGetSourceFileTokenByTokenNameW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `dbgeng!OutputLineAddr`, `imagehlp!SymGetSourceFileTokenW`
-- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileTokenW(HANDLE hProcess, std::uint64_t base, const wchar_t* fileSpec, void* token, std::uint32_t* size)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymGetSourceFileTokenW(HANDLE hProcess, std::uint64_t base, const wchar_t* fileSpec, void** token, std::uint32_t* size)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `hProcess` | `HANDLE` | `in` | `8/4B` | A handle to a process. This handle must have been previously passed to the SymInitialize function. |
 | 1 | `base` | `std::uint64_t` | `in` | `8/8B` | The base address of the module. |
 | 2 | `fileSpec` | `const wchar_t*` | `in` | `8/4B` | The name of the source file. |
-| 3 | `token` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the token. |
+| 3 | `token` | `void**` | `out` | `8/4B` | A pointer to a buffer that receives the token. |
 | 4 | `size` | `std::uint32_t*` | `out` | `8/4B` | The size of the Token buffer, in bytes. |
 
 - **Returns:** If the function succeeds, the return value is TRUE . If the function fails, the return value is FALSE . To retrieve extended error information, call GetLastError .
 - **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
 ```cpp
+void* tokenOut = nullptr;
 std::uint32_t sizeVal{};
-const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileTokenW(nullptr, 0ULL, L"", nullptr, &sizeVal);
+const auto res = CbNt::Layers::DbgHelp::InvokeSymGetSourceFileTokenW(nullptr, 0ULL, L"", &tokenOut, &sizeVal);
 if (res.has_value() && (*res != 0)) { /* consume *res */ }
 ```
 
@@ -4347,7 +4352,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1274` | **RVA:** `0x1682B0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetsourcefilew)
 
-Retrieves the specified source file from the source server.
+Retrieves the specified source file from the source server. In `dbghelp.dll`, it accepts 6 parameter(s) (`hProcess`, `base`, `params`, `fileSpec` (+2 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SymGetSourceFileTokenByTokenNameW`, `dbghelp!SymGetSourceFileFromTokenByTokenNameW`
@@ -4624,7 +4629,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1285` | **RVA:** `0x16EEC0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetsymbolfile)
 
-Locates a symbol file in the specified symbol path.
+Locates a symbol file in the specified symbol path. In `dbghelp.dll`, it accepts 8 parameter(s) (`hProcess`, `symPath`, `imageFile`, `type` (+4 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!pMemAlloc`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FreeIt`, `dbghelp!AnsiToUnicode`, `dbghelp!SymGetSymbolFileW`, `dbghelp!wcs2ansi`
@@ -4656,7 +4661,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1286` | **RVA:** `0x16EFF0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgetsymbolfilew)
 
-Locates a symbol file in the specified symbol path.
+Locates a symbol file in the specified symbol path. In `dbghelp.dll`, it accepts 8 parameter(s) (`hProcess`, `symPath`, `imageFile`, `type` (+4 more)); transitions via `NtAllocateVirtualMemory`, `NtClose`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `dbghelp!SymbolFileName`, `dbghelp!wcscpy_s_ex`, `dbghelp!ReadImageIndexInfo`, `dbghelp!SymFindFileInPathW`, `kernelbase!CreateFileW`, `dbghelp!GetImageDebugInfo`, `kernelbase!CloseHandle`, `dbghelp!ValidGuid`
@@ -4688,7 +4693,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1287` | **RVA:** `0x168580` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgettypefromname)
 
-Retrieves a type index for the specified type name.
+Retrieves a type index for the specified type name. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `name`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~23 decompiled lines.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!CvtAnsi2Wcs`, `dbghelp!SymGetTypeFromNameW`, `dbghelp!siw2si`
@@ -4714,7 +4719,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1288` | **RVA:** `0x168650` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgettypefromnamew)
 
-Retrieves a type index for the specified type name.
+Retrieves a type index for the specified type name. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `baseOfDll`, `name`, `symbol`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForDLLBase`, `ucrtbase!wcschr`, `dbghelp!pMemAlloc`, `ucrtbase!memmove`, `dbghelp!FindModule`, `dbghelp!FreeIt`, `dbghelp!LoadSymbols`, `dbghelp!diaGetTiForUDT`
@@ -4767,7 +4772,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1290` | **RVA:** `0x1687D0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symgettypeinfoex)
 
-Retrieves multiple pieces of type information.
+Retrieves multiple pieces of type information. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `modBase`, `params`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!diaGetTypeInfoEx`, `ntdll!RtlSetLastWin32Error`
@@ -4792,7 +4797,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1291` | **RVA:** `0x168800` | **CC:** `stdcall` | **x86 stack:** `20B`
 
-Retrieves unwind info; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Retrieves unwind info within the DbgHelp symbol engine; delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `ucrtbase!memset`, `dbghelp!DbsStackUnwinder::New`, `dbghelp!PSGSI1::EnumPubsByAddr::release`
@@ -4819,7 +4824,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1292` | **RVA:** `0x9C30` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-syminitialize)
 
-Initializes the symbol handler for a process.
+Initializes the symbol handler for a process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `userSearchPath`, `fInvadeProcess`); transitions via `NtAlertThreadByThreadIdEx`, `NtContinueEx`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~13 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymInitializeW`, `dbghelp!FreeIt`
@@ -4844,7 +4849,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1293` | **RVA:** `0x9E80` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-syminitializew)
 
-Initializes the symbol handler for a process.
+Initializes the symbol handler for a process. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `userSearchPath`, `fInvadeProcess`); transitions via `NtAlertThreadByThreadIdEx`, `NtContinueEx`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `kernelbase!GetSystemTimeAsFileTime`, `rpcrt4!UuidCreate`, `dbghelp!DbgTelemetryInitializeForSession`, `kernelbase!GetEnvironmentVariableW`, `ucrtbase!_o__wcslwr`, `dbghelp!FindProcessEntry`, `dbghelp!pMemAlloc`, `ucrtbase!memset`, `dbghelp!GetPID`, `dbghelp!SymSetSearchPathW`
@@ -4925,7 +4930,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1296` | **RVA:** `0x9CD0` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symloadmoduleex)
 
-Loads the symbol table for the specified module.
+Loads the symbol table for the specified module. In `dbghelp.dll`, it accepts 8 parameter(s) (`hProcess`, `hFile`, `imageName`, `moduleName` (+4 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::uint64_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~24 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!LoadModule`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FreeIt`
@@ -4955,7 +4960,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1297` | **RVA:** `0xB230` | **CC:** `stdcall` | **x86 stack:** `36B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symloadmoduleexw)
 
-Loads the symbol table for the specified module.
+Loads the symbol table for the specified module. In `dbghelp.dll`, it accepts 8 parameter(s) (`hProcess`, `hFile`, `imageName`, `moduleName` (+4 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::uint64_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~15 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!LoadModule`, `ntdll!RtlSetLastWin32Error`
@@ -4985,7 +4990,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1298` | **RVA:** `0x1689D0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symmatchfilename)
 
-Compares a string to a file name and path.
+Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parameter(s) (`fileName`, `match`, `fileNameStop`, `matchStop`); transitions via `NtAllocateVirtualMemory`, `NtClose`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_o_tolower`, `ntdll!RtlSetLastWin32Error`
@@ -5011,7 +5016,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1299` | **RVA:** `0x265B0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symmatchfilenamew)
 
-Compares a string to a file name and path.
+Compares a string to a file name and path. In `dbghelp.dll`, it accepts 4 parameter(s) (`fileName`, `match`, `fileNameStop`, `matchStop`); transitions via `NtAllocateVirtualMemory`, `NtClose`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_o_towlower`, `ucrtbase!_o_tolower`
@@ -5037,7 +5042,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1300` | **RVA:** `0x168AE0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symmatchstring)
 
-Compares the specified string to the specified wildcard expression.
+Compares the specified string to the specified wildcard expression. In `dbghelp.dll`, it accepts 3 parameter(s) (`string`, `expression`, `fCase`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!astrcmpre`, `ntdll!RtlSetLastWin32Error`
@@ -5062,7 +5067,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1301` | **RVA:** `0x168B20` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symmatchstring)
 
-Compares the specified string to the specified wildcard expression.
+Compares the specified string to the specified wildcard expression. In `dbghelp.dll`, it accepts 3 parameter(s) (`string`, `expression`, `fCase`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!astrcmpre`, `ntdll!RtlSetLastWin32Error`
@@ -5087,7 +5092,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1302` | **RVA:** `0x2F990` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symmatchstringw)
 
-Compares the specified string to the specified wildcard expression.
+Compares the specified string to the specified wildcard expression. In `dbghelp.dll`, it accepts 3 parameter(s) (`string`, `expression`, `fCase`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!CompareRE`, `ntdll!RtlSetLastWin32Error`
@@ -5112,7 +5117,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1303` | **RVA:** `0x168B30` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symnext)
 
-Retrieves symbol information for the next symbol.
+Retrieves symbol information for the next symbol. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `si`); delegates to `ucrtbase!memset`, `dbghelp!si2siw`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!si2siw`, `dbghelp!GetSymNextPrev`, `dbghelp!siw2si`
@@ -5134,7 +5139,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1304` | **RVA:** `0x168BE0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symnextw)
 
-Retrieves symbol information for the next symbol.
+Retrieves symbol information for the next symbol. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `siw`); delegates to `dbghelp!GetSymNextPrev`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!GetSymNextPrev`
@@ -5157,7 +5162,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1305` | **RVA:** `0x168C00` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symprev)
 
-Retrieves symbol information for the previous symbol.
+Retrieves symbol information for the previous symbol. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `si`); delegates to `ucrtbase!memset`, `dbghelp!si2siw`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!si2siw`, `dbghelp!GetSymNextPrev`, `dbghelp!siw2si`
@@ -5179,7 +5184,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1306` | **RVA:** `0x168CB0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symprevw)
 
-Retrieves symbol information for the previous symbol.
+Retrieves symbol information for the previous symbol. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `siw`); delegates to `dbghelp!GetSymNextPrev`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
 - **Direct Callees:** `dbghelp!GetSymNextPrev`
@@ -5202,7 +5207,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1307` | **RVA:** `0x168CC0` | **CC:** `stdcall` | **x86 stack:** `40B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symqueryinlinetrace)
 
-Queries an inline trace.
+Queries an inline trace. In `dbghelp.dll`, it accepts 7 parameter(s) (`hProcess`, `startAddress`, `startContext`, `startRetAddress` (+3 more)); delegates to `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!LoadSymbols`, `dbghelp!diaQueryInlineFrameTrace`, `dbghelp!spew`, `dbghelp!_pwprint`
@@ -5232,7 +5237,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1308` | **RVA:** `0x169000` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symrefreshmodulelist)
 
-Refreshes the module list for the process.
+Refreshes the module list for the process. In `dbghelp.dll`, it accepts 1 parameter(s) (`hProcess`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetProcessModules`, `dbghelp!spew`, `dbghelp!_pwprint`
@@ -5254,7 +5259,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1309` | **RVA:** `0x1690D0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symregistercallback)
 
-Registers a callback function for use by the symbol handler.
+Registers a callback function for use by the symbol handler. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `callbackFunction`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`
@@ -5279,7 +5284,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1310` | **RVA:** `0x1690D0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symregistercallback64)
 
-Registers a callback function for use by the symbol handler.
+Registers a callback function for use by the symbol handler. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `callbackFunction`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`
@@ -5304,7 +5309,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1311` | **RVA:** `0x30390` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symregistercallbackw64)
 
-Registers a callback function for use by the symbol handler.
+Registers a callback function for use by the symbol handler. In `dbghelp.dll`, it accepts 3 parameter(s) (`hProcess`, `callbackFunction`, `userContext`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!FindProcessEntry`
@@ -5379,7 +5384,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1126` | **RVA:** `0x165530` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers get source path part callback; delegates to `dbghelp!srcsrvInit`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
+Registers get source path part callback within the DbgHelp symbol engine; delegates to `dbghelp!srcsrvInit`, `kernelbase!GetProcAddress`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtClose`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!srcsrvInit`, `kernelbase!GetProcAddress`
@@ -5402,7 +5407,7 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterGetSourcePathPartCallback
 
 **Kind:** `Function` | **Ordinal:** `1127` | **RVA:** `0x1655B0` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Registers source file url list callback.
+Registers source file url list callback within the DbgHelp symbol engine; invoked by `dbgeng!OneTimeInitialization`, `imagehlp!SymRegisterSourceFileUrlListCallback`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Callers (2 across corpus):** `dbgeng!OneTimeInitialization`, `imagehlp!SymRegisterSourceFileUrlListCallback`
@@ -5423,7 +5428,7 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeSymRegisterSourceFileUrlListCallback
 
 **Kind:** `Function` | **Ordinal:** `1314` | **RVA:** `0x1691D0` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsearch)
 
-Searches for PDB symbols that meet the specified criteria.
+Searches for PDB symbols that meet the specified criteria. In `dbghelp.dll`, it accepts 9 parameter(s) (`hProcess`, `baseOfDll`, `index`, `symTag` (+5 more)); delegates to `dbghelp!AnsiToUnicode`, `dbghelp!SearchSymbols`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~24 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SearchSymbols`
@@ -5453,7 +5458,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1315` | **RVA:** `0x169290` | **CC:** `stdcall` | **x86 stack:** `44B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsearchw)
 
-Searches for PDB symbols that meet the specified criteria.
+Searches for PDB symbols that meet the specified criteria. In `dbghelp.dll`, it accepts 9 parameter(s) (`hProcess`, `baseOfDll`, `index`, `symTag` (+5 more)); delegates to `dbghelp!SearchSymbols`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~32 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!SearchSymbols`
@@ -5508,19 +5513,19 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1128` | **RVA:** `0x1655D0` | **CC:** `stdcall` | **x86 stack:** `16B`
 
-Updates or configures dia session; delegates to `dbghelp!diaSetRawSession`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Updates or configures dia session within the DbgHelp symbol engine; delegates to `dbghelp!diaSetRawSession`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `dbghelp!diaSetRawSession`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `dbgeng!Debugger::TargetComposition::Host::LegacyBridgeServi`, `dbgeng!ImageInfo::ValidateSymbolLoad`, `imagehlp!SymSetDiaSession`
-- **Signature:** `std::int32_t CBNT_WINAPI SymSetDiaSession(void* arg1, std::uint64_t arg2, void* arg3)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymSetDiaSession(void* objectContext, std::uint64_t value64, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg2. |
-| 2 | `arg3` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg3 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 2 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `S_OK`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -5533,7 +5538,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1317` | **RVA:** `0x30420` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsetextendedoption)
 
-Turns the specified extended symbol option on or off.
+Turns the specified extended symbol option on or off. In `dbghelp.dll`, it accepts 2 parameter(s) (`option`, `value`); returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Callers (5 across corpus):** `dbgeng!OneTimeInitialization`, `dbgeng!Debugger::DataModel::Host::Objects::DebugAdvancedSet`, `dbgeng!Debugger::DataModel::Host::Objects::SymbolsAdvancedS`, `faultrep!UtilGetStackTrace`, `imagehlp!SymSetExtendedOption`
@@ -5555,7 +5560,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1318` | **RVA:** `0x1693D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsethomedirectory)
 
-Sets the home directory used by Dbghelp.
+Sets the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `dir`); delegates to `dbghelp!ansi2wcs`, `dbghelp!SymSetHomeDirectoryW`; returns `const`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!ansi2wcs`, `dbghelp!SymSetHomeDirectoryW`, `dbghelp!wcs2ansi`
@@ -5578,7 +5583,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1319` | **RVA:** `0x169470` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsethomedirectoryw)
 
-Sets the home directory used by Dbghelp.
+Sets the home directory used by Dbghelp. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `dir`); delegates to `dbghelp!SetHomeDirectory`; returns `wchar_t*`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!SetHomeDirectory`
@@ -5601,7 +5606,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1320` | **RVA:** `0x267F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsetoptions)
 
-Sets the options mask.
+Sets the options mask. In `dbghelp.dll`, it accepts 1 parameter(s) (`symOptions`); delegates to `dbghelp!symsrvSetOptions`, `dbghelp!SymSetHomeDirectoryW`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_SymSetOptionsState_BD6C & 0x400000`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!symsrvSetOptions`, `dbghelp!SymSetHomeDirectoryW`, `dbghelp!DoCallback`
@@ -5719,7 +5724,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1325` | **RVA:** `0x1696B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsetsearchpath)
 
-Sets the search path for the specified process.
+Sets the search path for the specified process. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `searchPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymSetSearchPathW`, `dbghelp!FreeIt`
@@ -5743,7 +5748,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1326` | **RVA:** `0xA4C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsetsearchpathw)
 
-Sets the search path for the specified process.
+Sets the search path for the specified process. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `searchPath`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_SymSetSearchPathWState_BD6C & 0x1000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!FreeIt`, `kernelbase!ExpandEnvironmentStringsW`, `dbghelp!StringDup`, `dbghelp!pMemAlloc`, `kernelbase!GetEnvironmentVariableW`, `ucrtbase!_o__errno`, `ucrtbase!_o_wcscpy_s`
@@ -5767,17 +5772,17 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1129` | **RVA:** `0x165600` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Updates or configures service manager; delegates to `dbghelp!FindProcessEntry`.
+Updates or configures service manager within the DbgHelp symbol engine; delegates to `dbghelp!FindProcessEntry`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`
 - **Callers (2 across corpus):** `dbgeng!ProcessInfo::ProcessInfo`, `imagehlp!SymSetServiceManager`
-- **Signature:** `std::int32_t CBNT_WINAPI SymSetServiceManager(void* arg1, void* arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymSetServiceManager(void* objectContext, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg1 storage. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+| 0 | `objectContext` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing object context storage. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** Returns `std::int32_t`.
 - **Possible Error / Status Codes:** `Propagates return/error status from invoked callee(s)`
@@ -5958,12 +5963,12 @@ Retrieves the indexes for the specified .pdb, .dbg, or image file that would be 
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymSrvGetFileIndexesW`, `dbghelp!FreeIt`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `imagehlp!SymSrvGetFileIndexes`
-- **Signature:** `std::int32_t CBNT_WINAPI SymSrvGetFileIndexes(const char* file, void* id, std::uint32_t* val1, std::uint32_t* val2, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymSrvGetFileIndexes(const char* file, GUID* id, std::uint32_t* val1, std::uint32_t* val2, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `file` | `const char*` | `in` | `8/4B` | The name of the file. |
-| 1 | `id` | `void*` | `out` | `8/4B` | The first of three identifying parameters. |
+| 1 | `id` | `GUID*` | `out` | `8/4B` | The first of three identifying parameters. |
 | 2 | `val1` | `std::uint32_t*` | `out` | `8/4B` | The second of three identifying parameters. |
 | 3 | `val2` | `std::uint32_t*` | `out, opt` | `8/4B` | The third of three identifying parameters. |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
@@ -5987,12 +5992,12 @@ Retrieves the indexes for the specified .pdb, .dbg, or image file that would be 
 - **Direct Callees:** `dbghelp!extmatch`, `dbghelp!diaGetPdbIndexInfo`, `dbghelp!GetMpdFileIndexInfo`, `dbghelp!GetImageFileIndexInfo`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (4 across corpus):** `dbghelp!SymSrvGetFileIndexStringW`, `dbghelp!SymSrvGetFileIndexes`, `dbghelp!SymSrvStoreFileW`, `imagehlp!SymSrvGetFileIndexesW`
-- **Signature:** `std::int32_t CBNT_WINAPI SymSrvGetFileIndexesW(const wchar_t* file, void* id, std::uint32_t* val1, std::uint32_t* val2, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI SymSrvGetFileIndexesW(const wchar_t* file, GUID* id, std::uint32_t* val1, std::uint32_t* val2, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
 | 0 | `file` | `const wchar_t*` | `in` | `8/4B` | The name of the file. |
-| 1 | `id` | `void*` | `out` | `8/4B` | The first of three identifying parameters. |
+| 1 | `id` | `GUID*` | `out` | `8/4B` | The first of three identifying parameters. |
 | 2 | `val1` | `std::uint32_t*` | `out` | `8/4B` | The second of three identifying parameters. |
 | 3 | `val2` | `std::uint32_t*` | `out, opt` | `8/4B` | The third of three identifying parameters. |
 | 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | This parameter is reserved for future use. |
@@ -6061,7 +6066,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1337` | **RVA:** `0x16FD40` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsrvisstore)
 
-Determines whether the specified path points to a symbol store.
+Determines whether the specified path points to a symbol store. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `path`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymSrvIsStoreW`, `dbghelp!FreeIt`
@@ -6084,7 +6089,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1338` | **RVA:** `0x16FD90` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsrvisstorew)
 
-Determines whether the specified path points to a symbol store.
+Determines whether the specified path points to a symbol store. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `path`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!_o__wcsnicmp`, `dbghelp!wcscpy_s_ex`, `dbghelp!wcscat_s_ex`, `dbghelp!FindProcessEntry`, `dbghelp!symsrvIsStore`, `ntdll!RtlSetLastWin32Error`
@@ -6108,7 +6113,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1339` | **RVA:** `0x16FE90` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsrvstorefile)
 
-Stores a file in the specified symbol store.
+Stores a file in the specified symbol store. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `srvPath`, `file`, `flags`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `const`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!AnsiToUnicode`, `dbghelp!SymSrvStoreFileW`, `dbghelp!FreeIt`, `dbghelp!AnsiBuffer`, `dbghelp!wcs2ansi`
@@ -6133,7 +6138,7 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1340` | **RVA:** `0x16FF30` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symsrvstorefilew)
 
-Stores a file in the specified symbol store.
+Stores a file in the specified symbol store. In `dbghelp.dll`, it accepts 4 parameter(s) (`hProcess`, `srvPath`, `file`, `flags`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `const`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!SymSrvGetFileIndexesW`, `dbghelp!UnicodeBuffer`, `dbghelp!FindProcessEntry`, `dbghelp!symsrvStoreFile`
@@ -6264,7 +6269,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1345` | **RVA:** `0xE690` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule)
 
-Unloads the symbol table.
+Unloads the symbol table. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `baseOfDll`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!FreeModuleEntry`, `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`
@@ -6288,7 +6293,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1346` | **RVA:** `0xE690` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-symunloadmodule64)
 
-Unloads the symbol table.
+Unloads the symbol table. In `dbghelp.dll`, it accepts 2 parameter(s) (`hProcess`, `baseOfDll`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!FreeModuleEntry`, `ucrtbase!memset`, `ntdll!RtlSetLastWin32Error`
@@ -6312,7 +6317,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1347` | **RVA:** `0x15ED0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolname)
 
-Undecorates the specified decorated C++ symbol name.
+Undecorates the specified decorated C++ symbol name. In `dbghelp.dll`, it accepts 4 parameter(s) (`name`, `outputString`, `maxStringLength`, `flags`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!Replicator::Replicator`, `dbghelp!DName::DName`, `dbghelp!UnDecorator::parseDecoratedName`, `dbghelp!DName::status`, `dbghelp!UnDecorator::doNameOnly`, `dbghelp!DName::operator=`, `dbghelp!DName::getString`, `dbghelp!DName::DName<1>`, `ntdll!RtlSetLastWin32Error`
@@ -6339,7 +6344,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1348` | **RVA:** `0x2B2E0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-undecoratesymbolnamew)
 
-Undecorates the specified decorated C++ symbol name.
+Undecorates the specified decorated C++ symbol name. In `dbghelp.dll`, it accepts 4 parameter(s) (`name`, `outputString`, `maxStringLength`, `flags`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::uint32_t`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!UnicodeToAnsi`, `ntdll!RtlSetLastWin32Error`, `dbghelp!pMemAlloc`, `dbghelp!UnDecorateSymbolName`, `dbghelp!ansi2wcs`, `dbghelp!FreeIt`
@@ -6366,7 +6371,7 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1349` | **RVA:** `0x153C10` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `Win Dbg Extension Dll Init`.
+Executes DbgHelp symbol/image diagnostics `win dbg extension dll init` operation in `dbghelp.dll`; operates directly in `dbghelp.dll` with `3` parameter(s).
 
 - **Internal Behavior / Modes:** Straight-line execution (~24 decompiled lines, zero internal branches).
 - **Signature:** `void CBNT_WINAPI WinDbgExtensionDllInit(void* extensionApis, std::uint16_t majorVersion, std::uint16_t minorVersion)`
@@ -6387,17 +6392,17 @@ if (auto res = CbNt::Layers::DbgHelp::InvokeWinDbgExtensionDllInit(nullptr, 0U, 
 
 **Kind:** `Function` | **Ordinal:** `1130` | **RVA:** `0x14F360` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `EFN Dump Image`; delegates to `ucrtbase!memset`, `kernelbase!GetLastError`, `dbghelp!dhReadNtHeader`, `dbghelp!dhDumpHeaders`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Executes DbgHelp symbol/image diagnostics `efn dump image` operation in `dbghelp.dll`; delegates to `ucrtbase!memset`, `kernelbase!GetLastError`, `dbghelp!dhReadNtHeader`, `dbghelp!dhDumpHeaders`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `kernelbase!GetLastError`, `dbghelp!dhReadNtHeader`, `dbghelp!dhDumpHeaders`, `ucrtbase!_o_malloc`, `dbghelp!dhDumpSections`, `ucrtbase!_o_free`, `dbghelp!dhDumpExports`, `dbghelp!dhDumpImports`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `void CBNT_WINAPI _EFN_DumpImage(std::uint64_t arg1, std::uint32_t arg2)`
+- **Signature:** `void CBNT_WINAPI _EFN_DumpImage(std::uint64_t value64, std::uint32_t flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying arg1. |
-| 1 | `arg2` | `std::uint32_t` | `in` | `4/4B` | Value parameter (`std::uint32_t`) specifying arg2. |
+| 0 | `value64` | `std::uint64_t` | `in` | `8/8B` | Value parameter (`std::uint64_t`) specifying value64. |
+| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Bitmask or mode selector (`std::uint32_t`) controlling flags behavior. |
 
 - **Returns:** None (`void`); does not return a status value.
 - **Possible Error / Status Codes:** `ENOMEM`, `EINVAL`, `ERANGE`
@@ -6409,7 +6414,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invoke_EFN_DumpImage(0ULL, 0U); !res.has_v
 
 **Kind:** `Function` | **Ordinal:** `1350` | **RVA:** `0x153C60` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `block`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `block` operation in `dbghelp.dll`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetExpressionEx`, `dbghelp!SymGetOmapBlockBase`, `kernelbase!GetLastError`, `dbghelp!spew`
@@ -6434,7 +6439,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokeblock(nullptr, nullptr, 0ULL, 0U, ""
 
 **Kind:** `Function` | **Ordinal:** `1351` | **RVA:** `0x153E20` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `chksym`; delegates to `ucrtbase!memset`, `ucrtbase!strncmp`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `chksym` operation in `dbghelp.dll`; delegates to `ucrtbase!memset`, `ucrtbase!strncmp`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `ucrtbase!strncmp`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!chksymParseArgs`, `dbghelp!doChkSym`
@@ -6459,18 +6464,18 @@ if (auto res = CbNt::Layers::DbgHelp::Invokechksym(nullptr, nullptr, 0ULL, 0U, "
 
 **Kind:** `Function` | **Ordinal:** `1352` | **RVA:** `0x169760` | **CC:** `stdcall` | **x86 stack:** `8B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `dbghelp`; delegates to `dbghelp!dbhfnModSymInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; invoked by `dbgeng!OutputVersionInformation`.
+Executes DbgHelp symbol/image diagnostics `dbghelp` operation in `dbghelp.dll`; delegates to `dbghelp!dbhfnModSymInfo`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `dbghelp!dbhfnModSymInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `dbgeng!OutputVersionInformation`
-- **Signature:** `std::int32_t CBNT_WINAPI dbghelp(std::uintptr_t arg1, void* arg2)`
+- **Signature:** `std::int32_t CBNT_WINAPI dbghelp(std::uintptr_t contextValue, void* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `arg1` | `std::uintptr_t` | `in` | `8/4B` | Value parameter (`std::uintptr_t`) specifying arg1. |
-| 1 | `arg2` | `void*` | `in` | `8/4B` | Pointer (`void*`) referencing arg2 storage. |
+| 0 | `contextValue` | `std::uintptr_t` | `in, opt` | `8/4B` | Value parameter (`std::uintptr_t`) specifying context value. |
+| 1 | `context` | `void*` | `in, opt` | `8/4B` | Pointer (`void*`) referencing context storage. |
 
 - **Returns:** `std::int32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
 - **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
@@ -6483,7 +6488,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1353` | **RVA:** `0x154000` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `dh`; delegates to `dbghelp!dhdh`.
+Executes DbgHelp symbol/image diagnostics `dh` operation in `dbghelp.dll`; delegates to `dbghelp!dhdh`.
 
 - **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
 - **Direct Callees:** `dbghelp!dhdh`
@@ -6507,7 +6512,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokedh(nullptr, nullptr, 0ULL, 0U, ""); 
 
 **Kind:** `Function` | **Ordinal:** `1354` | **RVA:** `0x154010` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `fptr`; delegates to `ucrtbase!memset`, `dbghelp!ReadFilePtr`.
+Executes DbgHelp symbol/image diagnostics `fptr` operation in `dbghelp.dll`; delegates to `ucrtbase!memset`, `dbghelp!ReadFilePtr`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!ReadFilePtr`
@@ -6531,7 +6536,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokefptr(nullptr, nullptr, 0ULL, 0U, "")
 
 **Kind:** `Function` | **Ordinal:** `1355` | **RVA:** `0x1540A0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `homedir`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!SymSetHomeDirectory`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `homedir` operation in `dbghelp.dll`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!SymSetHomeDirectory`, `kernelbase!GetLastError`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!SymSetHomeDirectory`, `kernelbase!GetLastError`, `dbghelp!SymGetHomeDirectory`
@@ -6556,7 +6561,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokehomedir(nullptr, nullptr, 0ULL, 0U, 
 
 **Kind:** `Function` | **Ordinal:** `1356` | **RVA:** `0x1541D0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `inlinedbg`.
+Executes DbgHelp symbol/image diagnostics `inlinedbg` operation in `dbghelp.dll`; operates directly in `dbghelp.dll` with `5` parameter(s).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `void CBNT_WINAPI inlinedbg(HANDLE currentProcess, HANDLE currentThread, std::uint64_t currentPc, std::uint32_t processor, const char* args)`
@@ -6579,7 +6584,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokeinlinedbg(nullptr, nullptr, 0ULL, 0U
 
 **Kind:** `Function` | **Ordinal:** `1357` | **RVA:** `0x154240` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `itoldyouso`; delegates to `ucrtbase!memset`, `ucrtbase!strncmp`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `itoldyouso` operation in `dbghelp.dll`; delegates to `ucrtbase!memset`, `ucrtbase!strncmp`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `ucrtbase!strncmp`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!chksymParseArgs`, `dbghelp!doChkSym`
@@ -6604,7 +6609,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokeitoldyouso(nullptr, nullptr, 0ULL, 0
 
 **Kind:** `Function` | **Ordinal:** `1358` | **RVA:** `0x154420` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `lmi`; delegates to `dbghelp!_alloca_probe`, `ucrtbase!memset`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `lmi` operation in `dbghelp.dll`; delegates to `dbghelp!_alloca_probe`, `ucrtbase!memset`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `ucrtbase!memset`, `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `ucrtbase!_o__splitpath_s`, `dbghelp!strcat_s_ex`, `dbghelp!aFindImage`
@@ -6629,7 +6634,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokelmi(nullptr, nullptr, 0ULL, 0U, "");
 
 **Kind:** `Function` | **Ordinal:** `1359` | **RVA:** `0x154740` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `lminfo`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!pMemAlloc`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `lminfo` operation in `dbghelp.dll`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!pMemAlloc`, `ucrtbase!memset`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!pMemAlloc`, `ucrtbase!memset`, `dbghelp!wcs2ansi`, `dbghelp!IsImageMachineType64`, `ucrtbase!_o_qsort`, `dbghelp!FormatAddr64`, `dbghelp!FreeIt`
@@ -6654,7 +6659,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokelminfo(nullptr, nullptr, 0ULL, 0U, "
 
 **Kind:** `Function` | **Ordinal:** `1360` | **RVA:** `0x154960` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `lmsourcesinfo`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `lmsourcesinfo` operation in `dbghelp.dll`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `ucrtbase!_o__splitpath_s`, `dbghelp!strcat_s_ex`, `dbghelp!aFindImage`, `dbghelp!aFindModule`
@@ -6679,7 +6684,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokelmsourcesinfo(nullptr, nullptr, 0ULL
 
 **Kind:** `Function` | **Ordinal:** `1361` | **RVA:** `0x154C90` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `omap`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `omap` operation in `dbghelp.dll`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!aFindModule`
@@ -6704,7 +6709,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokeomap(nullptr, nullptr, 0ULL, 0U, "")
 
 **Kind:** `Function` | **Ordinal:** `1362` | **RVA:** `0x154E90` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `optdbgdump`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!diaGetLocals`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `optdbgdump` operation in `dbghelp.dll`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!diaGetLocals`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!diaGetLocals`
@@ -6729,7 +6734,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokeoptdbgdump(nullptr, nullptr, 0ULL, 0
 
 **Kind:** `Function` | **Ordinal:** `1363` | **RVA:** `0x154FD0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `optdbgdumpaddr`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!diaGetSymFromAddr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `optdbgdumpaddr` operation in `dbghelp.dll`; delegates to `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `dbghelp!GetModuleForPC`, `dbghelp!diaGetSymFromAddr`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!GetModuleForPC`, `dbghelp!diaGetSymFromAddr`
@@ -6754,7 +6759,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokeoptdbgdumpaddr(nullptr, nullptr, 0UL
 
 **Kind:** `Function` | **Ordinal:** `1364` | **RVA:** `0x155120` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `srcfiles`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Executes DbgHelp symbol/image diagnostics `srcfiles` operation in `dbghelp.dll`; delegates to `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
 
 - **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!strcpy_s_ex`, `ucrtbase!_o__strlwr`, `dbghelp!TruncateArgs`, `dbghelp!GetCurrentProcessHandle`, `dbghelp!FindProcessEntry`, `ntdll!RtlSetLastWin32Error`, `dbghelp!SymEnumSourceFilesEx`
@@ -6779,7 +6784,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokesrcfiles(nullptr, nullptr, 0ULL, 0U,
 
 **Kind:** `Function` | **Ordinal:** `1365` | **RVA:** `0x155240` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `stack force ebp`; delegates to `dbghelp!GetExpressionEx`, `dbghelp!AddForceEbpRegion`, `dbghelp!FreeIt`.
+Executes DbgHelp symbol/image diagnostics `stack force ebp` operation in `dbghelp.dll`; delegates to `dbghelp!GetExpressionEx`, `dbghelp!AddForceEbpRegion`, `dbghelp!FreeIt`.
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Direct Callees:** `dbghelp!GetExpressionEx`, `dbghelp!AddForceEbpRegion`, `dbghelp!FreeIt`
@@ -6803,7 +6808,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokestack_force_ebp(nullptr, nullptr, 0U
 
 **Kind:** `Function` | **Ordinal:** `1366` | **RVA:** `0x155420` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `stackdbg`.
+Executes DbgHelp symbol/image diagnostics `stackdbg` operation in `dbghelp.dll`; operates directly in `dbghelp.dll` with `5` parameter(s).
 
 - **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
 - **Signature:** `void CBNT_WINAPI stackdbg(HANDLE currentProcess, HANDLE currentThread, std::uint64_t currentPc, std::uint32_t processor, const char* args)`
@@ -6826,7 +6831,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokestackdbg(nullptr, nullptr, 0ULL, 0U,
 
 **Kind:** `Function` | **Ordinal:** `1367` | **RVA:** `0x1555F0` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `sym`; delegates to `ucrtbase!strstr`, `dbghelp!SymSetOptions`, `dbghelp!symsrvSetCallback`, `dbghelp!symsrvSetPrompts`.
+Executes DbgHelp symbol/image diagnostics `sym` operation in `dbghelp.dll`; delegates to `ucrtbase!strstr`, `dbghelp!SymSetOptions`, `dbghelp!symsrvSetCallback`, `dbghelp!symsrvSetPrompts`.
 
 - **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `g_symState_BD6C & 0x80000`.
 - **Direct Callees:** `ucrtbase!strstr`, `dbghelp!SymSetOptions`, `dbghelp!symsrvSetCallback`, `dbghelp!symsrvSetPrompts`, `dbghelp!symsrvClose`
@@ -6850,7 +6855,7 @@ if (auto res = CbNt::Layers::DbgHelp::Invokesym(nullptr, nullptr, 0ULL, 0U, "");
 
 **Kind:** `Function` | **Ordinal:** `1368` | **RVA:** `0x155740` | **CC:** `stdcall` | **x86 stack:** `24B`
 
-Internal/undocumented `dbghelp.dll` routine implementing `vc7fpo`.
+Executes DbgHelp symbol/image diagnostics `vc7fpo` operation in `dbghelp.dll`; operates directly in `dbghelp.dll` with `5` parameter(s).
 
 - **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
 - **Signature:** `void CBNT_WINAPI vc7fpo(HANDLE currentProcess, HANDLE currentThread, std::uint64_t currentPc, std::uint32_t processor, const char* args)`

@@ -1027,7 +1027,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     EXPECT_TRUE(InvokeRtlCopyMemory(mDst.data(), mSrc.data(), 64U).has_value());
     EXPECT_EQ(mDst[0], 0x5AU);
     EXPECT_TRUE(InvokeRtlMoveMemory(mDst.data() + 8, mDst.data(), 32U).has_value());
-    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlZeroMemory(std::bit_cast<ULongPtr>(mDst.data()), 64U), "InvokeRtlZeroMemory");
+    CbNt::Testing::ExpectVoidAbiCall(InvokeRtlZeroMemory(mDst.data(), 64U), "InvokeRtlZeroMemory");
     EXPECT_EQ(mDst[0], 0U);
     EXPECT_TRUE(InvokeRtlFillMemoryNonTemporal(mDst.data(), 64U, 0x3CU).has_value());
     EXPECT_EQ(mDst[0], 0x3CU);
@@ -1718,7 +1718,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     CbNt::Testing::ExpectNtOk(InvokeRtlpQueryDefaultUILanguage(&langOut, nullptr), "InvokeRtlpQueryDefaultUILanguage");
     DYNAMIC_TIME_ZONE_INFORMATION dtzi{};
     ::GetDynamicTimeZoneInformation(&dtzi);
-    CbNt::Testing::ExpectStatusZeroOrNeg(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U), "InvokeRtlpCheckDynamicTimeZoneInformation");
+    CbNt::Testing::ExpectBoolFlag(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U), "InvokeRtlpCheckDynamicTimeZoneInformation");
     std::array<std::uint8_t, 32> tfB{}; std::uint64_t t64 = 0ULL;
     CbNt::Testing::ExpectNtOk(InvokeRtlpTimeFieldsToTime(tfB.data(), &t64, 0U), "InvokeRtlpTimeFieldsToTime");
     CbNt::Testing::ExpectVoidAbiCall(InvokeRtlpTimeToTimeFields(&t64, tfB.data(), 0U), "InvokeRtlpTimeToTimeFields");

@@ -1976,13 +1976,13 @@ using TFnAddRefActCtxWorker = void(CBNT_WINAPI*)(std::uint32_t* outputValue);
     return {};
 }
 /// @brief Dynamic wrapper for `AddResourceAttributeAce` (ord=16 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnAddResourceAttributeAce = std::int32_t(CBNT_WINAPI*)(void* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid, const void* pAttributeInfo, std::uint32_t* pReturnLength);
+using TFnAddResourceAttributeAce = std::int32_t(CBNT_WINAPI*)(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid, const void* pAttributeInfo, std::uint32_t* pReturnLength);
 [[nodiscard]] inline std::expected<TFnAddResourceAttributeAce, LoadError> ResolveAddResourceAttributeAce() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAddResourceAttributeAce>(s_cache, ModuleName, "AddResourceAttributeAce");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAddResourceAttributeAce(void* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid, const void* pAttributeInfo, std::uint32_t* pReturnLength) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAddResourceAttributeAce(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid, const void* pAttributeInfo, std::uint32_t* pReturnLength) noexcept
 {
     const auto fn = ResolveAddResourceAttributeAce();
     if (!fn)
@@ -2008,13 +2008,13 @@ using TFnAddSIDToBoundaryDescriptor = std::int32_t(CBNT_WINAPI*)(HANDLE* boundar
     return (*fn)(boundaryDescriptor, requiredSid);
 }
 /// @brief Dynamic wrapper for `AddScopedPolicyIDAce` (ord=18 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnAddScopedPolicyIDAce = std::int32_t(CBNT_WINAPI*)(void* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid);
+using TFnAddScopedPolicyIDAce = std::int32_t(CBNT_WINAPI*)(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid);
 [[nodiscard]] inline std::expected<TFnAddScopedPolicyIDAce, LoadError> ResolveAddScopedPolicyIDAce() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAddScopedPolicyIDAce>(s_cache, ModuleName, "AddScopedPolicyIDAce");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAddScopedPolicyIDAce(void* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAddScopedPolicyIDAce(ACL* pAcl, std::uint32_t dwAceRevision, std::uint32_t aceFlags, std::uint32_t accessMask, void* pSid) noexcept
 {
     const auto fn = ResolveAddScopedPolicyIDAce();
     if (!fn)
@@ -2395,13 +2395,13 @@ using TFnAttachConsole = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwProcessId);
     return (*fn)(dwProcessId);
 }
 /// @brief Dynamic wrapper for `BackupRead` (ord=42 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnBackupRead = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, std::int32_t bAbort, std::int32_t bProcessSecurity, void* context);
+using TFnBackupRead = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, std::int32_t bAbort, std::int32_t bProcessSecurity, void** context);
 [[nodiscard]] inline std::expected<TFnBackupRead, LoadError> ResolveBackupRead() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBackupRead>(s_cache, ModuleName, "BackupRead");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBackupRead(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, std::int32_t bAbort, std::int32_t bProcessSecurity, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBackupRead(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, std::int32_t bAbort, std::int32_t bProcessSecurity, void** context) noexcept
 {
     const auto fn = ResolveBackupRead();
     if (!fn)
@@ -2427,13 +2427,13 @@ using TFnBackupReadEx = std::int32_t(CBNT_WINAPI*)(HANDLE fileHandle, std::int32
     return (*fn)(fileHandle, bAbort, buffer, nNumberOfBytesToRead, numberOfBytesRead, context);
 }
 /// @brief Dynamic wrapper for `BackupSeek` (ord=44 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnBackupSeek = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwLowBytesToSeek, std::uint32_t dwHighBytesToSeek, std::uint32_t* lowByteSeeked, std::uint32_t* highByteSeeked, void* context);
+using TFnBackupSeek = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwLowBytesToSeek, std::uint32_t dwHighBytesToSeek, std::uint32_t* lowByteSeeked, std::uint32_t* highByteSeeked, void** context);
 [[nodiscard]] inline std::expected<TFnBackupSeek, LoadError> ResolveBackupSeek() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBackupSeek>(s_cache, ModuleName, "BackupSeek");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBackupSeek(HANDLE hFile, std::uint32_t dwLowBytesToSeek, std::uint32_t dwHighBytesToSeek, std::uint32_t* lowByteSeeked, std::uint32_t* highByteSeeked, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBackupSeek(HANDLE hFile, std::uint32_t dwLowBytesToSeek, std::uint32_t dwHighBytesToSeek, std::uint32_t* lowByteSeeked, std::uint32_t* highByteSeeked, void** context) noexcept
 {
     const auto fn = ResolveBackupSeek();
     if (!fn)
@@ -2443,13 +2443,13 @@ using TFnBackupSeek = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwL
     return (*fn)(hFile, dwLowBytesToSeek, dwHighBytesToSeek, lowByteSeeked, highByteSeeked, context);
 }
 /// @brief Dynamic wrapper for `BackupWrite` (ord=45 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnBackupWrite = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, std::int32_t bAbort, std::int32_t bProcessSecurity, void* context);
+using TFnBackupWrite = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, std::int32_t bAbort, std::int32_t bProcessSecurity, void** context);
 [[nodiscard]] inline std::expected<TFnBackupWrite, LoadError> ResolveBackupWrite() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBackupWrite>(s_cache, ModuleName, "BackupWrite");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBackupWrite(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, std::int32_t bAbort, std::int32_t bProcessSecurity, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBackupWrite(HANDLE hFile, std::uint8_t* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, std::int32_t bAbort, std::int32_t bProcessSecurity, void** context) noexcept
 {
     const auto fn = ResolveBackupWrite();
     if (!fn)
@@ -3215,20 +3215,20 @@ using TFnBasepCreateProcessAsUserInsideSecurityEnvironment = std::int32_t(CBNT_W
     return (*fn)(tokenOrEnv, createParams, processInfo);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 28 & Build 26340 decomp (Rule-0). (ord=93 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=28B)
-using TFnBasepFinishPackageActivation = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param, std::uintptr_t contextValue, std::int32_t value, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uint32_t* outValue);
+using TFnBasepFinishPackageActivation = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uintptr_t contextValue22, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uint32_t* outValue);
 [[nodiscard]] inline std::expected<TFnBasepFinishPackageActivation, LoadError> ResolveBasepFinishPackageActivation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBasepFinishPackageActivation>(s_cache, ModuleName, "BasepFinishPackageActivation");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeBasepFinishPackageActivation(std::uintptr_t param, std::uintptr_t contextValue, std::int32_t value, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uint32_t* outValue) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeBasepFinishPackageActivation(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value, std::uintptr_t contextValue22, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uint32_t* outValue) noexcept
 {
     const auto fn = ResolveBasepFinishPackageActivation();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, contextValue, value, contextValue2, contextValue3, contextValue4, outValue);
+    return (*fn)(contextValue, contextValue2, value, contextValue22, contextValue3, contextValue4, outValue);
 }
 /// @brief Dynamic wrapper for `BasepFinishPackageActivationForSxS` (ord=94 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=24B).
 using TFnBasepFinishPackageActivationForSxS = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::uintptr_t contextValue3, std::uintptr_t contextValue4, std::uintptr_t contextValue5, std::uint32_t* outValue);
@@ -3263,20 +3263,20 @@ using TFnBasepFreeActivationContextActivationBlock = std::uint32_t(CBNT_WINAPI*)
     return (*fn)(baseAddress);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=96 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnBasepFreeActivationTokenInfo = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param);
+using TFnBasepFreeActivationTokenInfo = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnBasepFreeActivationTokenInfo, LoadError> ResolveBasepFreeActivationTokenInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBasepFreeActivationTokenInfo>(s_cache, ModuleName, "BasepFreeActivationTokenInfo");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeBasepFreeActivationTokenInfo(std::uintptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeBasepFreeActivationTokenInfo(std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveBasepFreeActivationTokenInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param);
+    return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `BasepFreeAppCompatData` (ord=97 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnBasepFreeAppCompatData = std::uint32_t(CBNT_WINAPI*)(void* baseAddress, void* context, void* context2);
@@ -3423,20 +3423,20 @@ using TFnBasepGetPackageActivationTokenForSxS3 = std::int32_t(CBNT_WINAPI*)(void
     return (*fn)(activationContext, packageInfo, flags, outTokenInfo);
 }
 /// @brief Enriched via 103-DLL clean-room SSA caller propagation. Cross-DLL semantic thunk matching GetPackagedDataForFile (exact x86_bytes=16). (ord=106 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B)
-using TFnBasepGetPackagedAppInfoForFile = std::int32_t(CBNT_WINAPI*)(void* context, void* context2, std::int32_t value, void** outPointer);
+using TFnBasepGetPackagedAppInfoForFile = std::int32_t(CBNT_WINAPI*)(void* objectContext, void* context, std::int32_t value, void** outPointer);
 [[nodiscard]] inline std::expected<TFnBasepGetPackagedAppInfoForFile, LoadError> ResolveBasepGetPackagedAppInfoForFile() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBasepGetPackagedAppInfoForFile>(s_cache, ModuleName, "BasepGetPackagedAppInfoForFile");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBasepGetPackagedAppInfoForFile(void* context, void* context2, std::int32_t value, void** outPointer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBasepGetPackagedAppInfoForFile(void* objectContext, void* context, std::int32_t value, void** outPointer) noexcept
 {
     const auto fn = ResolveBasepGetPackagedAppInfoForFile();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, context2, value, outPointer);
+    return (*fn)(objectContext, context, value, outPointer);
 }
 /// @brief Dynamic wrapper for `BasepInitAppCompatData` (ord=107 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnBasepInitAppCompatData = std::int32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2, std::int32_t value);
@@ -3567,37 +3567,37 @@ using TFnBasepQueryModuleChpeSettings = std::uint32_t(CBNT_WINAPI*)(std::uintptr
     return (*fn)(contextValue, value, dosFileName, contextValue2, contextValue3, contextValue4, outPointer, outInt, outPointer2, outValue, outInt64);
 }
 /// @brief Cross-DLL semantic thunk matching AppXReleaseAppXContext (exact x86_bytes=4). (ord=115 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B)
-using TFnBasepReleaseAppXContext = void(CBNT_WINAPI*)(void* context);
+using TFnBasepReleaseAppXContext = void(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnBasepReleaseAppXContext, LoadError> ResolveBasepReleaseAppXContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBasepReleaseAppXContext>(s_cache, ModuleName, "BasepReleaseAppXContext");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeBasepReleaseAppXContext(void* context) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeBasepReleaseAppXContext(void* targetObject) noexcept
 {
     const auto fn = ResolveBasepReleaseAppXContext();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context);
+    (*fn)(targetObject);
     return {};
 }
 /// @brief Cross-DLL semantic thunk matching ReleasePackagedDataForFile (exact x86_bytes=4). (ord=116 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B)
-using TFnBasepReleasePackagedAppInfo = void(CBNT_WINAPI*)(void* context);
+using TFnBasepReleasePackagedAppInfo = void(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnBasepReleasePackagedAppInfo, LoadError> ResolveBasepReleasePackagedAppInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBasepReleasePackagedAppInfo>(s_cache, ModuleName, "BasepReleasePackagedAppInfo");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeBasepReleasePackagedAppInfo(void* context) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeBasepReleasePackagedAppInfo(void* targetObject) noexcept
 {
     const auto fn = ResolveBasepReleasePackagedAppInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context);
+    (*fn)(targetObject);
     return {};
 }
 /// @brief Dynamic wrapper for `BasepReleaseSxsCreateProcessUtilityStruct` (ord=117 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
@@ -3745,68 +3745,68 @@ using TFnBindIoCompletionCallback = std::int32_t(CBNT_WINAPI*)(HANDLE fileHandle
     return (*fn)(fileHandle, function, flags);
 }
 /// @brief Dynamic wrapper for `BuildCommDCBA` (ord=126 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnBuildCommDCBA = std::int32_t(CBNT_WINAPI*)(const char* def, void* context);
+using TFnBuildCommDCBA = std::int32_t(CBNT_WINAPI*)(const char* def, void* dcb);
 [[nodiscard]] inline std::expected<TFnBuildCommDCBA, LoadError> ResolveBuildCommDCBA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBuildCommDCBA>(s_cache, ModuleName, "BuildCommDCBA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBA(const char* def, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBA(const char* def, void* dcb) noexcept
 {
     const auto fn = ResolveBuildCommDCBA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(def, context);
+    return (*fn)(def, dcb);
 }
 /// @brief Dynamic wrapper for `BuildCommDCBAndTimeoutsA` (ord=127 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnBuildCommDCBAndTimeoutsA = std::int32_t(CBNT_WINAPI*)(const char* def, void* context, const void* commTimeouts);
+using TFnBuildCommDCBAndTimeoutsA = std::int32_t(CBNT_WINAPI*)(const char* def, void* dcb, const void* commTimeouts);
 [[nodiscard]] inline std::expected<TFnBuildCommDCBAndTimeoutsA, LoadError> ResolveBuildCommDCBAndTimeoutsA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBuildCommDCBAndTimeoutsA>(s_cache, ModuleName, "BuildCommDCBAndTimeoutsA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBAndTimeoutsA(const char* def, void* context, const void* commTimeouts) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBAndTimeoutsA(const char* def, void* dcb, const void* commTimeouts) noexcept
 {
     const auto fn = ResolveBuildCommDCBAndTimeoutsA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(def, context, commTimeouts);
+    return (*fn)(def, dcb, commTimeouts);
 }
 /// @brief Dynamic wrapper for `BuildCommDCBAndTimeoutsW` (ord=128 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnBuildCommDCBAndTimeoutsW = std::int32_t(CBNT_WINAPI*)(const wchar_t* def, void* context, const void* commTimeouts);
+using TFnBuildCommDCBAndTimeoutsW = std::int32_t(CBNT_WINAPI*)(const wchar_t* def, void* dcb, const void* commTimeouts);
 [[nodiscard]] inline std::expected<TFnBuildCommDCBAndTimeoutsW, LoadError> ResolveBuildCommDCBAndTimeoutsW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBuildCommDCBAndTimeoutsW>(s_cache, ModuleName, "BuildCommDCBAndTimeoutsW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBAndTimeoutsW(const wchar_t* def, void* context, const void* commTimeouts) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBAndTimeoutsW(const wchar_t* def, void* dcb, const void* commTimeouts) noexcept
 {
     const auto fn = ResolveBuildCommDCBAndTimeoutsW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(def, context, commTimeouts);
+    return (*fn)(def, dcb, commTimeouts);
 }
 /// @brief Dynamic wrapper for `BuildCommDCBW` (ord=129 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnBuildCommDCBW = std::int32_t(CBNT_WINAPI*)(const wchar_t* def, void* context);
+using TFnBuildCommDCBW = std::int32_t(CBNT_WINAPI*)(const wchar_t* def, void* dcb);
 [[nodiscard]] inline std::expected<TFnBuildCommDCBW, LoadError> ResolveBuildCommDCBW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBuildCommDCBW>(s_cache, ModuleName, "BuildCommDCBW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBW(const wchar_t* def, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeBuildCommDCBW(const wchar_t* def, void* dcb) noexcept
 {
     const auto fn = ResolveBuildCommDCBW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(def, context);
+    return (*fn)(def, dcb);
 }
 /// @brief Dynamic wrapper for `BuildIoRingCancelRequest` (ord=130 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B | fwd=api-ms-win-core-ioring-l1-1-0.BuildIoRingCancelRequest).
 using TFnBuildIoRingCancelRequest = std::int32_t(CBNT_WINAPI*)(void* ioRing, IoRingHandleRef file, std::uintptr_t opToCancel, std::uintptr_t userData);
@@ -4017,13 +4017,13 @@ using TFnCancelIo = std::int32_t(CBNT_WINAPI*)(HANDLE hFile);
     return (*fn)(hFile);
 }
 /// @brief Dynamic wrapper for `CancelIoEx` (ord=143 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCancelIoEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* overlapped);
+using TFnCancelIoEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnCancelIoEx, LoadError> ResolveCancelIoEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCancelIoEx>(s_cache, ModuleName, "CancelIoEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCancelIoEx(HANDLE hFile, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCancelIoEx(HANDLE hFile, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveCancelIoEx();
     if (!fn)
@@ -4586,36 +4586,36 @@ using TFnCmdBatNotification = std::int32_t(CBNT_WINAPI*)(std::int32_t value);
     return (*fn)(value);
 }
 /// @brief Dynamic wrapper for `CommConfigDialogA` (ord=178 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCommConfigDialogA = std::int32_t(CBNT_WINAPI*)(const char* name, HWND hWnd, const void* inputBuffer);
+using TFnCommConfigDialogA = std::int32_t(CBNT_WINAPI*)(const char* name, HWND hWnd, const void* cc);
 [[nodiscard]] inline std::expected<TFnCommConfigDialogA, LoadError> ResolveCommConfigDialogA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCommConfigDialogA>(s_cache, ModuleName, "CommConfigDialogA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCommConfigDialogA(const char* name, HWND hWnd, const void* inputBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCommConfigDialogA(const char* name, HWND hWnd, const void* cc) noexcept
 {
     const auto fn = ResolveCommConfigDialogA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name, hWnd, inputBuffer);
+    return (*fn)(name, hWnd, cc);
 }
 /// @brief Dynamic wrapper for `CommConfigDialogW` (ord=179 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCommConfigDialogW = std::int32_t(CBNT_WINAPI*)(const wchar_t* name, HWND hWnd, const void* inputBuffer);
+using TFnCommConfigDialogW = std::int32_t(CBNT_WINAPI*)(const wchar_t* name, HWND hWnd, const void* cc);
 [[nodiscard]] inline std::expected<TFnCommConfigDialogW, LoadError> ResolveCommConfigDialogW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCommConfigDialogW>(s_cache, ModuleName, "CommConfigDialogW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCommConfigDialogW(const wchar_t* name, HWND hWnd, const void* inputBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCommConfigDialogW(const wchar_t* name, HWND hWnd, const void* cc) noexcept
 {
     const auto fn = ResolveCommConfigDialogW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name, hWnd, inputBuffer);
+    return (*fn)(name, hWnd, cc);
 }
 /// @brief Dynamic wrapper for `CompareCalendarDates` (ord=180 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnCompareCalendarDates = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outValue, std::uint32_t* outValue2, std::uint32_t* outValue3);
@@ -4634,13 +4634,13 @@ using TFnCompareCalendarDates = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outVal
     return (*fn)(outValue, outValue2, outValue3);
 }
 /// @brief Dynamic wrapper for `CompareFileTime` (ord=181 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCompareFileTime = std::int32_t(CBNT_WINAPI*)(const void* fileTime1, const void* fileTime2);
+using TFnCompareFileTime = std::int32_t(CBNT_WINAPI*)(const FILETIME* fileTime1, const FILETIME* fileTime2);
 [[nodiscard]] inline std::expected<TFnCompareFileTime, LoadError> ResolveCompareFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCompareFileTime>(s_cache, ModuleName, "CompareFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCompareFileTime(const void* fileTime1, const void* fileTime2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCompareFileTime(const FILETIME* fileTime1, const FILETIME* fileTime2) noexcept
 {
     const auto fn = ResolveCompareFileTime();
     if (!fn)
@@ -4666,13 +4666,13 @@ using TFnCompareStringA = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::
     return (*fn)(locale, dwCmpFlags, string1, cchCount1, string2, cchCount2);
 }
 /// @brief Dynamic wrapper for `CompareStringEx` (ord=183 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnCompareStringEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwCmpFlags, const wchar_t* string1, std::int32_t cchCount1, const wchar_t* string2, std::int32_t cchCount2, void* versionInformation, void* reserved, std::intptr_t lParam);
+using TFnCompareStringEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwCmpFlags, const wchar_t* string1, std::int32_t cchCount1, const wchar_t* string2, std::int32_t cchCount2, NLSVERSIONINFO* versionInformation, void* reserved, std::intptr_t lParam);
 [[nodiscard]] inline std::expected<TFnCompareStringEx, LoadError> ResolveCompareStringEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCompareStringEx>(s_cache, ModuleName, "CompareStringEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCompareStringEx(const wchar_t* localeName, std::uint32_t dwCmpFlags, const wchar_t* string1, std::int32_t cchCount1, const wchar_t* string2, std::int32_t cchCount2, void* versionInformation, void* reserved, std::intptr_t lParam) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCompareStringEx(const wchar_t* localeName, std::uint32_t dwCmpFlags, const wchar_t* string1, std::int32_t cchCount1, const wchar_t* string2, std::int32_t cchCount2, NLSVERSIONINFO* versionInformation, void* reserved, std::intptr_t lParam) noexcept
 {
     const auto fn = ResolveCompareStringEx();
     if (!fn)
@@ -4714,13 +4714,13 @@ using TFnCompareStringW = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::
     return (*fn)(locale, dwCmpFlags, string1, cchCount1, string2, cchCount2);
 }
 /// @brief Dynamic wrapper for `ConnectNamedPipe` (ord=186 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnConnectNamedPipe = std::int32_t(CBNT_WINAPI*)(HANDLE hNamedPipe, void* overlapped);
+using TFnConnectNamedPipe = std::int32_t(CBNT_WINAPI*)(HANDLE hNamedPipe, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnConnectNamedPipe, LoadError> ResolveConnectNamedPipe() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnConnectNamedPipe>(s_cache, ModuleName, "ConnectNamedPipe");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConnectNamedPipe(HANDLE hNamedPipe, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeConnectNamedPipe(HANDLE hNamedPipe, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveConnectNamedPipe();
     if (!fn)
@@ -4874,13 +4874,13 @@ using TFnConvertThreadToFiberEx = void*(CBNT_WINAPI*)(void* parameter, std::uint
     return (*fn)(parameter, dwFlags);
 }
 /// @brief Dynamic wrapper for `CopyContext` (ord=196 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCopyContext = std::int32_t(CBNT_WINAPI*)(const void* destination, std::uint32_t contextFlags, const void* source);
+using TFnCopyContext = std::int32_t(CBNT_WINAPI*)(CONTEXT* destination, std::uint32_t contextFlags, CONTEXT* source);
 [[nodiscard]] inline std::expected<TFnCopyContext, LoadError> ResolveCopyContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCopyContext>(s_cache, ModuleName, "CopyContext");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCopyContext(const void* destination, std::uint32_t contextFlags, const void* source) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCopyContext(CONTEXT* destination, std::uint32_t contextFlags, CONTEXT* source) noexcept
 {
     const auto fn = ResolveCopyContext();
     if (!fn)
@@ -5098,13 +5098,13 @@ using TFnCreateBoundaryDescriptorW = HANDLE(CBNT_WINAPI*)(const wchar_t* name, s
     return (*fn)(name, flags);
 }
 /// @brief Dynamic wrapper for `CreateConsoleScreenBuffer` (ord=210 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCreateConsoleScreenBuffer = HANDLE(CBNT_WINAPI*)(std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, const void* securityAttributes, std::uint32_t dwFlags, void* screenBufferData);
+using TFnCreateConsoleScreenBuffer = HANDLE(CBNT_WINAPI*)(std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, const SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwFlags, void* screenBufferData);
 [[nodiscard]] inline std::expected<TFnCreateConsoleScreenBuffer, LoadError> ResolveCreateConsoleScreenBuffer() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateConsoleScreenBuffer>(s_cache, ModuleName, "CreateConsoleScreenBuffer");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateConsoleScreenBuffer(std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, const void* securityAttributes, std::uint32_t dwFlags, void* screenBufferData) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateConsoleScreenBuffer(std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, const SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwFlags, void* screenBufferData) noexcept
 {
     const auto fn = ResolveCreateConsoleScreenBuffer();
     if (!fn)
@@ -5114,13 +5114,13 @@ using TFnCreateConsoleScreenBuffer = HANDLE(CBNT_WINAPI*)(std::uint32_t dwDesire
     return (*fn)(dwDesiredAccess, dwShareMode, securityAttributes, dwFlags, screenBufferData);
 }
 /// @brief Dynamic wrapper for `CreateDirectory2A` (ord=211 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCreateDirectory2A = HANDLE(CBNT_WINAPI*)(const char* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, void* securityAttributes);
+using TFnCreateDirectory2A = HANDLE(CBNT_WINAPI*)(const char* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateDirectory2A, LoadError> ResolveCreateDirectory2A() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectory2A>(s_cache, ModuleName, "CreateDirectory2A");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateDirectory2A(const char* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateDirectory2A(const char* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateDirectory2A();
     if (!fn)
@@ -5130,13 +5130,13 @@ using TFnCreateDirectory2A = HANDLE(CBNT_WINAPI*)(const char* pathName, std::uin
     return (*fn)(pathName, dwDesiredAccess, dwShareMode, directoryFlags, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateDirectory2W` (ord=212 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCreateDirectory2W = HANDLE(CBNT_WINAPI*)(const wchar_t* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, void* securityAttributes);
+using TFnCreateDirectory2W = HANDLE(CBNT_WINAPI*)(const wchar_t* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateDirectory2W, LoadError> ResolveCreateDirectory2W() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectory2W>(s_cache, ModuleName, "CreateDirectory2W");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateDirectory2W(const wchar_t* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateDirectory2W(const wchar_t* pathName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, std::uint32_t directoryFlags, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateDirectory2W();
     if (!fn)
@@ -5146,13 +5146,13 @@ using TFnCreateDirectory2W = HANDLE(CBNT_WINAPI*)(const wchar_t* pathName, std::
     return (*fn)(pathName, dwDesiredAccess, dwShareMode, directoryFlags, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateDirectoryA` (ord=213 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCreateDirectoryA = std::int32_t(CBNT_WINAPI*)(const char* pathName, void* securityAttributes);
+using TFnCreateDirectoryA = std::int32_t(CBNT_WINAPI*)(const char* pathName, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateDirectoryA, LoadError> ResolveCreateDirectoryA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectoryA>(s_cache, ModuleName, "CreateDirectoryA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryA(const char* pathName, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryA(const char* pathName, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateDirectoryA();
     if (!fn)
@@ -5162,13 +5162,13 @@ using TFnCreateDirectoryA = std::int32_t(CBNT_WINAPI*)(const char* pathName, voi
     return (*fn)(pathName, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateDirectoryExA` (ord=214 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateDirectoryExA = std::int32_t(CBNT_WINAPI*)(const char* templateDirectory, const char* newDirectory, void* securityAttributes);
+using TFnCreateDirectoryExA = std::int32_t(CBNT_WINAPI*)(const char* templateDirectory, const char* newDirectory, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateDirectoryExA, LoadError> ResolveCreateDirectoryExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectoryExA>(s_cache, ModuleName, "CreateDirectoryExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryExA(const char* templateDirectory, const char* newDirectory, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryExA(const char* templateDirectory, const char* newDirectory, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateDirectoryExA();
     if (!fn)
@@ -5178,13 +5178,13 @@ using TFnCreateDirectoryExA = std::int32_t(CBNT_WINAPI*)(const char* templateDir
     return (*fn)(templateDirectory, newDirectory, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateDirectoryExW` (ord=215 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateDirectoryExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* templateDirectory, const wchar_t* newDirectory, void* securityAttributes);
+using TFnCreateDirectoryExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* templateDirectory, const wchar_t* newDirectory, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateDirectoryExW, LoadError> ResolveCreateDirectoryExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectoryExW>(s_cache, ModuleName, "CreateDirectoryExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryExW(const wchar_t* templateDirectory, const wchar_t* newDirectory, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryExW(const wchar_t* templateDirectory, const wchar_t* newDirectory, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateDirectoryExW();
     if (!fn)
@@ -5194,13 +5194,13 @@ using TFnCreateDirectoryExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* template
     return (*fn)(templateDirectory, newDirectory, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateDirectoryTransactedA` (ord=216 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateDirectoryTransactedA = std::int32_t(CBNT_WINAPI*)(const char* templateDirectory, const char* newDirectory, void* securityAttributes, HANDLE hTransaction);
+using TFnCreateDirectoryTransactedA = std::int32_t(CBNT_WINAPI*)(const char* templateDirectory, const char* newDirectory, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction);
 [[nodiscard]] inline std::expected<TFnCreateDirectoryTransactedA, LoadError> ResolveCreateDirectoryTransactedA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectoryTransactedA>(s_cache, ModuleName, "CreateDirectoryTransactedA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryTransactedA(const char* templateDirectory, const char* newDirectory, void* securityAttributes, HANDLE hTransaction) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryTransactedA(const char* templateDirectory, const char* newDirectory, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction) noexcept
 {
     const auto fn = ResolveCreateDirectoryTransactedA();
     if (!fn)
@@ -5210,13 +5210,13 @@ using TFnCreateDirectoryTransactedA = std::int32_t(CBNT_WINAPI*)(const char* tem
     return (*fn)(templateDirectory, newDirectory, securityAttributes, hTransaction);
 }
 /// @brief Dynamic wrapper for `CreateDirectoryTransactedW` (ord=217 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateDirectoryTransactedW = std::int32_t(CBNT_WINAPI*)(const wchar_t* templateDirectory, const wchar_t* newDirectory, void* securityAttributes, HANDLE hTransaction);
+using TFnCreateDirectoryTransactedW = std::int32_t(CBNT_WINAPI*)(const wchar_t* templateDirectory, const wchar_t* newDirectory, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction);
 [[nodiscard]] inline std::expected<TFnCreateDirectoryTransactedW, LoadError> ResolveCreateDirectoryTransactedW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectoryTransactedW>(s_cache, ModuleName, "CreateDirectoryTransactedW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryTransactedW(const wchar_t* templateDirectory, const wchar_t* newDirectory, void* securityAttributes, HANDLE hTransaction) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryTransactedW(const wchar_t* templateDirectory, const wchar_t* newDirectory, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction) noexcept
 {
     const auto fn = ResolveCreateDirectoryTransactedW();
     if (!fn)
@@ -5226,13 +5226,13 @@ using TFnCreateDirectoryTransactedW = std::int32_t(CBNT_WINAPI*)(const wchar_t* 
     return (*fn)(templateDirectory, newDirectory, securityAttributes, hTransaction);
 }
 /// @brief Dynamic wrapper for `CreateDirectoryW` (ord=218 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCreateDirectoryW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pathName, void* securityAttributes);
+using TFnCreateDirectoryW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pathName, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateDirectoryW, LoadError> ResolveCreateDirectoryW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateDirectoryW>(s_cache, ModuleName, "CreateDirectoryW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryW(const wchar_t* pathName, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateDirectoryW(const wchar_t* pathName, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateDirectoryW();
     if (!fn)
@@ -5258,13 +5258,13 @@ using TFnCreateEnclave = void*(CBNT_WINAPI*)(HANDLE hProcess, void* address, std
     return (*fn)(hProcess, address, dwSize, dwInitialCommitment, flEnclaveType, enclaveInformation, dwInfoLength, enclaveError);
 }
 /// @brief Dynamic wrapper for `CreateEventA` (ord=220 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateEventA = HANDLE(CBNT_WINAPI*)(void* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const char* name);
+using TFnCreateEventA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const char* name);
 [[nodiscard]] inline std::expected<TFnCreateEventA, LoadError> ResolveCreateEventA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateEventA>(s_cache, ModuleName, "CreateEventA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventA(void* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const char* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventA(SECURITY_ATTRIBUTES* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const char* name) noexcept
 {
     const auto fn = ResolveCreateEventA();
     if (!fn)
@@ -5274,13 +5274,13 @@ using TFnCreateEventA = HANDLE(CBNT_WINAPI*)(void* eventAttributes, std::int32_t
     return (*fn)(eventAttributes, bManualReset, bInitialState, name);
 }
 /// @brief Dynamic wrapper for `CreateEventExA` (ord=221 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateEventExA = HANDLE(CBNT_WINAPI*)(void* eventAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateEventExA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* eventAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateEventExA, LoadError> ResolveCreateEventExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateEventExA>(s_cache, ModuleName, "CreateEventExA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventExA(void* eventAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventExA(SECURITY_ATTRIBUTES* eventAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateEventExA();
     if (!fn)
@@ -5290,13 +5290,13 @@ using TFnCreateEventExA = HANDLE(CBNT_WINAPI*)(void* eventAttributes, const char
     return (*fn)(eventAttributes, name, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateEventExW` (ord=222 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateEventExW = HANDLE(CBNT_WINAPI*)(void* eventAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateEventExW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* eventAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateEventExW, LoadError> ResolveCreateEventExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateEventExW>(s_cache, ModuleName, "CreateEventExW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventExW(void* eventAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventExW(SECURITY_ATTRIBUTES* eventAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateEventExW();
     if (!fn)
@@ -5306,13 +5306,13 @@ using TFnCreateEventExW = HANDLE(CBNT_WINAPI*)(void* eventAttributes, const wcha
     return (*fn)(eventAttributes, name, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateEventW` (ord=223 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateEventW = HANDLE(CBNT_WINAPI*)(void* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const wchar_t* name);
+using TFnCreateEventW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const wchar_t* name);
 [[nodiscard]] inline std::expected<TFnCreateEventW, LoadError> ResolveCreateEventW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateEventW>(s_cache, ModuleName, "CreateEventW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventW(void* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const wchar_t* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateEventW(SECURITY_ATTRIBUTES* eventAttributes, std::int32_t bManualReset, std::int32_t bInitialState, const wchar_t* name) noexcept
 {
     const auto fn = ResolveCreateEventW();
     if (!fn)
@@ -5386,13 +5386,13 @@ using TFnCreateFile3 = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32
     return (*fn)(fileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, pCreateExParams);
 }
 /// @brief Dynamic wrapper for `CreateFileA` (ord=228 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCreateFileA = HANDLE(CBNT_WINAPI*)(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile);
+using TFnCreateFileA = HANDLE(CBNT_WINAPI*)(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile);
 [[nodiscard]] inline std::expected<TFnCreateFileA, LoadError> ResolveCreateFileA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileA>(s_cache, ModuleName, "CreateFileA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileA(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileA(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile) noexcept
 {
     const auto fn = ResolveCreateFileA();
     if (!fn)
@@ -5402,13 +5402,13 @@ using TFnCreateFileA = HANDLE(CBNT_WINAPI*)(const char* fileName, std::uint32_t 
     return (*fn)(fileName, dwDesiredAccess, dwShareMode, securityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
 }
 /// @brief Dynamic wrapper for `CreateFileMappingA` (ord=229 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCreateFileMappingA = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name);
+using TFnCreateFileMappingA = HANDLE(CBNT_WINAPI*)(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name);
 [[nodiscard]] inline std::expected<TFnCreateFileMappingA, LoadError> ResolveCreateFileMappingA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileMappingA>(s_cache, ModuleName, "CreateFileMappingA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingA(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingA(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name) noexcept
 {
     const auto fn = ResolveCreateFileMappingA();
     if (!fn)
@@ -5418,13 +5418,13 @@ using TFnCreateFileMappingA = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileMappi
     return (*fn)(hFile, fileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, name);
 }
 /// @brief Dynamic wrapper for `CreateFileMappingFromApp` (ord=230 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B | fwd=api-ms-win-core-memory-l1-1-1.CreateFileMappingFromApp).
-using TFnCreateFileMappingFromApp = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* securityAttributes, std::uint32_t pageProtection, std::uint64_t maximumSize, const wchar_t* name);
+using TFnCreateFileMappingFromApp = HANDLE(CBNT_WINAPI*)(HANDLE hFile, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t pageProtection, std::uint64_t maximumSize, const wchar_t* name);
 [[nodiscard]] inline std::expected<TFnCreateFileMappingFromApp, LoadError> ResolveCreateFileMappingFromApp() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileMappingFromApp>(s_cache, ModuleName, "CreateFileMappingFromApp");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingFromApp(HANDLE hFile, void* securityAttributes, std::uint32_t pageProtection, std::uint64_t maximumSize, const wchar_t* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingFromApp(HANDLE hFile, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t pageProtection, std::uint64_t maximumSize, const wchar_t* name) noexcept
 {
     const auto fn = ResolveCreateFileMappingFromApp();
     if (!fn)
@@ -5434,13 +5434,13 @@ using TFnCreateFileMappingFromApp = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* sec
     return (*fn)(hFile, securityAttributes, pageProtection, maximumSize, name);
 }
 /// @brief Dynamic wrapper for `CreateFileMappingNumaA` (ord=231 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCreateFileMappingNumaA = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name, std::uint32_t nndPreferred);
+using TFnCreateFileMappingNumaA = HANDLE(CBNT_WINAPI*)(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name, std::uint32_t nndPreferred);
 [[nodiscard]] inline std::expected<TFnCreateFileMappingNumaA, LoadError> ResolveCreateFileMappingNumaA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileMappingNumaA>(s_cache, ModuleName, "CreateFileMappingNumaA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingNumaA(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name, std::uint32_t nndPreferred) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingNumaA(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const char* name, std::uint32_t nndPreferred) noexcept
 {
     const auto fn = ResolveCreateFileMappingNumaA();
     if (!fn)
@@ -5450,13 +5450,13 @@ using TFnCreateFileMappingNumaA = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileM
     return (*fn)(hFile, fileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, name, nndPreferred);
 }
 /// @brief Dynamic wrapper for `CreateFileMappingNumaW` (ord=232 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCreateFileMappingNumaW = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name, std::uint32_t nndPreferred);
+using TFnCreateFileMappingNumaW = HANDLE(CBNT_WINAPI*)(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name, std::uint32_t nndPreferred);
 [[nodiscard]] inline std::expected<TFnCreateFileMappingNumaW, LoadError> ResolveCreateFileMappingNumaW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileMappingNumaW>(s_cache, ModuleName, "CreateFileMappingNumaW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingNumaW(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name, std::uint32_t nndPreferred) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingNumaW(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name, std::uint32_t nndPreferred) noexcept
 {
     const auto fn = ResolveCreateFileMappingNumaW();
     if (!fn)
@@ -5466,13 +5466,13 @@ using TFnCreateFileMappingNumaW = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileM
     return (*fn)(hFile, fileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, name, nndPreferred);
 }
 /// @brief Dynamic wrapper for `CreateFileMappingW` (ord=233 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCreateFileMappingW = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name);
+using TFnCreateFileMappingW = HANDLE(CBNT_WINAPI*)(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name);
 [[nodiscard]] inline std::expected<TFnCreateFileMappingW, LoadError> ResolveCreateFileMappingW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileMappingW>(s_cache, ModuleName, "CreateFileMappingW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingW(HANDLE hFile, void* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileMappingW(HANDLE hFile, SECURITY_ATTRIBUTES* fileMappingAttributes, std::uint32_t flProtect, std::uint32_t dwMaximumSizeHigh, std::uint32_t dwMaximumSizeLow, const wchar_t* name) noexcept
 {
     const auto fn = ResolveCreateFileMappingW();
     if (!fn)
@@ -5482,13 +5482,13 @@ using TFnCreateFileMappingW = HANDLE(CBNT_WINAPI*)(HANDLE hFile, void* fileMappi
     return (*fn)(hFile, fileMappingAttributes, flProtect, dwMaximumSizeHigh, dwMaximumSizeLow, name);
 }
 /// @brief Dynamic wrapper for `CreateFileTransactedA` (ord=234 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnCreateFileTransactedA = HANDLE(CBNT_WINAPI*)(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter);
+using TFnCreateFileTransactedA = HANDLE(CBNT_WINAPI*)(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter);
 [[nodiscard]] inline std::expected<TFnCreateFileTransactedA, LoadError> ResolveCreateFileTransactedA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileTransactedA>(s_cache, ModuleName, "CreateFileTransactedA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileTransactedA(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileTransactedA(const char* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter) noexcept
 {
     const auto fn = ResolveCreateFileTransactedA();
     if (!fn)
@@ -5498,13 +5498,13 @@ using TFnCreateFileTransactedA = HANDLE(CBNT_WINAPI*)(const char* fileName, std:
     return (*fn)(fileName, dwDesiredAccess, dwShareMode, securityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile, hTransaction, pusMiniVersion, extendedParameter);
 }
 /// @brief Dynamic wrapper for `CreateFileTransactedW` (ord=235 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnCreateFileTransactedW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter);
+using TFnCreateFileTransactedW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter);
 [[nodiscard]] inline std::expected<TFnCreateFileTransactedW, LoadError> ResolveCreateFileTransactedW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileTransactedW>(s_cache, ModuleName, "CreateFileTransactedW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileTransactedW(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileTransactedW(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile, HANDLE hTransaction, std::uint16_t* pusMiniVersion, void* extendedParameter) noexcept
 {
     const auto fn = ResolveCreateFileTransactedW();
     if (!fn)
@@ -5514,13 +5514,13 @@ using TFnCreateFileTransactedW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, s
     return (*fn)(fileName, dwDesiredAccess, dwShareMode, securityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile, hTransaction, pusMiniVersion, extendedParameter);
 }
 /// @brief Dynamic wrapper for `CreateFileW` (ord=236 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCreateFileW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile);
+using TFnCreateFileW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile);
 [[nodiscard]] inline std::expected<TFnCreateFileW, LoadError> ResolveCreateFileW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateFileW>(s_cache, ModuleName, "CreateFileW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileW(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateFileW(const wchar_t* fileName, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwCreationDisposition, std::uint32_t dwFlagsAndAttributes, HANDLE hTemplateFile) noexcept
 {
     const auto fn = ResolveCreateFileW();
     if (!fn)
@@ -5530,13 +5530,13 @@ using TFnCreateFileW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32
     return (*fn)(fileName, dwDesiredAccess, dwShareMode, securityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
 }
 /// @brief Dynamic wrapper for `CreateHardLinkA` (ord=237 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateHardLinkA = std::int32_t(CBNT_WINAPI*)(const char* fileName, const char* existingFileName, void* securityAttributes);
+using TFnCreateHardLinkA = std::int32_t(CBNT_WINAPI*)(const char* fileName, const char* existingFileName, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateHardLinkA, LoadError> ResolveCreateHardLinkA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateHardLinkA>(s_cache, ModuleName, "CreateHardLinkA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkA(const char* fileName, const char* existingFileName, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkA(const char* fileName, const char* existingFileName, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateHardLinkA();
     if (!fn)
@@ -5546,13 +5546,13 @@ using TFnCreateHardLinkA = std::int32_t(CBNT_WINAPI*)(const char* fileName, cons
     return (*fn)(fileName, existingFileName, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateHardLinkTransactedA` (ord=238 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateHardLinkTransactedA = std::int32_t(CBNT_WINAPI*)(const char* fileName, const char* existingFileName, void* securityAttributes, HANDLE hTransaction);
+using TFnCreateHardLinkTransactedA = std::int32_t(CBNT_WINAPI*)(const char* fileName, const char* existingFileName, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction);
 [[nodiscard]] inline std::expected<TFnCreateHardLinkTransactedA, LoadError> ResolveCreateHardLinkTransactedA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateHardLinkTransactedA>(s_cache, ModuleName, "CreateHardLinkTransactedA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkTransactedA(const char* fileName, const char* existingFileName, void* securityAttributes, HANDLE hTransaction) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkTransactedA(const char* fileName, const char* existingFileName, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction) noexcept
 {
     const auto fn = ResolveCreateHardLinkTransactedA();
     if (!fn)
@@ -5562,13 +5562,13 @@ using TFnCreateHardLinkTransactedA = std::int32_t(CBNT_WINAPI*)(const char* file
     return (*fn)(fileName, existingFileName, securityAttributes, hTransaction);
 }
 /// @brief Dynamic wrapper for `CreateHardLinkTransactedW` (ord=239 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateHardLinkTransactedW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, const wchar_t* existingFileName, void* securityAttributes, HANDLE hTransaction);
+using TFnCreateHardLinkTransactedW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, const wchar_t* existingFileName, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction);
 [[nodiscard]] inline std::expected<TFnCreateHardLinkTransactedW, LoadError> ResolveCreateHardLinkTransactedW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateHardLinkTransactedW>(s_cache, ModuleName, "CreateHardLinkTransactedW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkTransactedW(const wchar_t* fileName, const wchar_t* existingFileName, void* securityAttributes, HANDLE hTransaction) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkTransactedW(const wchar_t* fileName, const wchar_t* existingFileName, SECURITY_ATTRIBUTES* securityAttributes, HANDLE hTransaction) noexcept
 {
     const auto fn = ResolveCreateHardLinkTransactedW();
     if (!fn)
@@ -5578,13 +5578,13 @@ using TFnCreateHardLinkTransactedW = std::int32_t(CBNT_WINAPI*)(const wchar_t* f
     return (*fn)(fileName, existingFileName, securityAttributes, hTransaction);
 }
 /// @brief Dynamic wrapper for `CreateHardLinkW` (ord=240 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateHardLinkW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, const wchar_t* existingFileName, void* securityAttributes);
+using TFnCreateHardLinkW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, const wchar_t* existingFileName, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateHardLinkW, LoadError> ResolveCreateHardLinkW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateHardLinkW>(s_cache, ModuleName, "CreateHardLinkW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkW(const wchar_t* fileName, const wchar_t* existingFileName, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateHardLinkW(const wchar_t* fileName, const wchar_t* existingFileName, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateHardLinkW();
     if (!fn)
@@ -5626,13 +5626,13 @@ using TFnCreateIoRing = std::int32_t(CBNT_WINAPI*)(std::uint32_t ioringVersion, 
     return (*fn)(ioringVersion, flags, submissionQueueSize, completionQueueSize, h);
 }
 /// @brief Dynamic wrapper for `CreateJobObjectA` (ord=243 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCreateJobObjectA = HANDLE(CBNT_WINAPI*)(void* jobAttributes, const char* name);
+using TFnCreateJobObjectA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* jobAttributes, const char* name);
 [[nodiscard]] inline std::expected<TFnCreateJobObjectA, LoadError> ResolveCreateJobObjectA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateJobObjectA>(s_cache, ModuleName, "CreateJobObjectA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateJobObjectA(void* jobAttributes, const char* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateJobObjectA(SECURITY_ATTRIBUTES* jobAttributes, const char* name) noexcept
 {
     const auto fn = ResolveCreateJobObjectA();
     if (!fn)
@@ -5642,13 +5642,13 @@ using TFnCreateJobObjectA = HANDLE(CBNT_WINAPI*)(void* jobAttributes, const char
     return (*fn)(jobAttributes, name);
 }
 /// @brief Dynamic wrapper for `CreateJobObjectW` (ord=244 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnCreateJobObjectW = HANDLE(CBNT_WINAPI*)(void* jobAttributes, const wchar_t* name);
+using TFnCreateJobObjectW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* jobAttributes, const wchar_t* name);
 [[nodiscard]] inline std::expected<TFnCreateJobObjectW, LoadError> ResolveCreateJobObjectW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateJobObjectW>(s_cache, ModuleName, "CreateJobObjectW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateJobObjectW(void* jobAttributes, const wchar_t* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateJobObjectW(SECURITY_ATTRIBUTES* jobAttributes, const wchar_t* name) noexcept
 {
     const auto fn = ResolveCreateJobObjectW();
     if (!fn)
@@ -5674,13 +5674,13 @@ using TFnCreateJobSet = std::int32_t(CBNT_WINAPI*)(std::uint32_t numJob, void* u
     return (*fn)(numJob, userJobSet, flags);
 }
 /// @brief Dynamic wrapper for `CreateMailslotA` (ord=246 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateMailslotA = HANDLE(CBNT_WINAPI*)(const char* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, void* securityAttributes);
+using TFnCreateMailslotA = HANDLE(CBNT_WINAPI*)(const char* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateMailslotA, LoadError> ResolveCreateMailslotA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateMailslotA>(s_cache, ModuleName, "CreateMailslotA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMailslotA(const char* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMailslotA(const char* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateMailslotA();
     if (!fn)
@@ -5690,13 +5690,13 @@ using TFnCreateMailslotA = HANDLE(CBNT_WINAPI*)(const char* name, std::uint32_t 
     return (*fn)(name, nMaxMessageSize, lReadTimeout, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateMailslotW` (ord=247 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateMailslotW = HANDLE(CBNT_WINAPI*)(const wchar_t* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, void* securityAttributes);
+using TFnCreateMailslotW = HANDLE(CBNT_WINAPI*)(const wchar_t* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateMailslotW, LoadError> ResolveCreateMailslotW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateMailslotW>(s_cache, ModuleName, "CreateMailslotW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMailslotW(const wchar_t* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMailslotW(const wchar_t* name, std::uint32_t nMaxMessageSize, std::uint32_t lReadTimeout, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateMailslotW();
     if (!fn)
@@ -5722,13 +5722,13 @@ using TFnCreateMemoryResourceNotification = HANDLE(CBNT_WINAPI*)(std::uint32_t n
     return (*fn)(notificationType);
 }
 /// @brief Dynamic wrapper for `CreateMutexA` (ord=249 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateMutexA = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, std::int32_t bInitialOwner, const char* name);
+using TFnCreateMutexA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* mutexAttributes, std::int32_t bInitialOwner, const char* name);
 [[nodiscard]] inline std::expected<TFnCreateMutexA, LoadError> ResolveCreateMutexA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateMutexA>(s_cache, ModuleName, "CreateMutexA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexA(void* mutexAttributes, std::int32_t bInitialOwner, const char* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexA(SECURITY_ATTRIBUTES* mutexAttributes, std::int32_t bInitialOwner, const char* name) noexcept
 {
     const auto fn = ResolveCreateMutexA();
     if (!fn)
@@ -5738,13 +5738,13 @@ using TFnCreateMutexA = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, std::int32_t
     return (*fn)(mutexAttributes, bInitialOwner, name);
 }
 /// @brief Dynamic wrapper for `CreateMutexExA` (ord=250 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateMutexExA = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateMutexExA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* mutexAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateMutexExA, LoadError> ResolveCreateMutexExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateMutexExA>(s_cache, ModuleName, "CreateMutexExA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexExA(void* mutexAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexExA(SECURITY_ATTRIBUTES* mutexAttributes, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateMutexExA();
     if (!fn)
@@ -5754,13 +5754,13 @@ using TFnCreateMutexExA = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, const char
     return (*fn)(mutexAttributes, name, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateMutexExW` (ord=251 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateMutexExW = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateMutexExW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* mutexAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateMutexExW, LoadError> ResolveCreateMutexExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateMutexExW>(s_cache, ModuleName, "CreateMutexExW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexExW(void* mutexAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexExW(SECURITY_ATTRIBUTES* mutexAttributes, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateMutexExW();
     if (!fn)
@@ -5770,13 +5770,13 @@ using TFnCreateMutexExW = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, const wcha
     return (*fn)(mutexAttributes, name, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateMutexW` (ord=252 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateMutexW = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, std::int32_t bInitialOwner, const wchar_t* name);
+using TFnCreateMutexW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* mutexAttributes, std::int32_t bInitialOwner, const wchar_t* name);
 [[nodiscard]] inline std::expected<TFnCreateMutexW, LoadError> ResolveCreateMutexW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateMutexW>(s_cache, ModuleName, "CreateMutexW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexW(void* mutexAttributes, std::int32_t bInitialOwner, const wchar_t* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateMutexW(SECURITY_ATTRIBUTES* mutexAttributes, std::int32_t bInitialOwner, const wchar_t* name) noexcept
 {
     const auto fn = ResolveCreateMutexW();
     if (!fn)
@@ -5786,13 +5786,13 @@ using TFnCreateMutexW = HANDLE(CBNT_WINAPI*)(void* mutexAttributes, std::int32_t
     return (*fn)(mutexAttributes, bInitialOwner, name);
 }
 /// @brief Dynamic wrapper for `CreateNamedPipeA` (ord=253 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCreateNamedPipeA = HANDLE(CBNT_WINAPI*)(const char* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, void* securityAttributes);
+using TFnCreateNamedPipeA = HANDLE(CBNT_WINAPI*)(const char* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateNamedPipeA, LoadError> ResolveCreateNamedPipeA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateNamedPipeA>(s_cache, ModuleName, "CreateNamedPipeA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateNamedPipeA(const char* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateNamedPipeA(const char* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateNamedPipeA();
     if (!fn)
@@ -5802,13 +5802,13 @@ using TFnCreateNamedPipeA = HANDLE(CBNT_WINAPI*)(const char* name, std::uint32_t
     return (*fn)(name, dwOpenMode, dwPipeMode, nMaxInstances, nOutBufferSize, nInBufferSize, nDefaultTimeOut, securityAttributes);
 }
 /// @brief Dynamic wrapper for `CreateNamedPipeW` (ord=254 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnCreateNamedPipeW = HANDLE(CBNT_WINAPI*)(const wchar_t* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, void* securityAttributes);
+using TFnCreateNamedPipeW = HANDLE(CBNT_WINAPI*)(const wchar_t* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, SECURITY_ATTRIBUTES* securityAttributes);
 [[nodiscard]] inline std::expected<TFnCreateNamedPipeW, LoadError> ResolveCreateNamedPipeW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateNamedPipeW>(s_cache, ModuleName, "CreateNamedPipeW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateNamedPipeW(const wchar_t* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, void* securityAttributes) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateNamedPipeW(const wchar_t* name, std::uint32_t dwOpenMode, std::uint32_t dwPipeMode, std::uint32_t nMaxInstances, std::uint32_t nOutBufferSize, std::uint32_t nInBufferSize, std::uint32_t nDefaultTimeOut, SECURITY_ATTRIBUTES* securityAttributes) noexcept
 {
     const auto fn = ResolveCreateNamedPipeW();
     if (!fn)
@@ -5834,13 +5834,13 @@ using TFnCreatePackageVirtualizationContext = std::int32_t(CBNT_WINAPI*)(const w
     return (*fn)(packageFamilyName, context);
 }
 /// @brief Dynamic wrapper for `CreatePipe` (ord=256 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreatePipe = std::int32_t(CBNT_WINAPI*)(HANDLE* hReadPipe, HANDLE* hWritePipe, void* pipeAttributes, std::uint32_t nSize);
+using TFnCreatePipe = std::int32_t(CBNT_WINAPI*)(HANDLE* hReadPipe, HANDLE* hWritePipe, SECURITY_ATTRIBUTES* pipeAttributes, std::uint32_t nSize);
 [[nodiscard]] inline std::expected<TFnCreatePipe, LoadError> ResolveCreatePipe() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreatePipe>(s_cache, ModuleName, "CreatePipe");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreatePipe(HANDLE* hReadPipe, HANDLE* hWritePipe, void* pipeAttributes, std::uint32_t nSize) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreatePipe(HANDLE* hReadPipe, HANDLE* hWritePipe, SECURITY_ATTRIBUTES* pipeAttributes, std::uint32_t nSize) noexcept
 {
     const auto fn = ResolveCreatePipe();
     if (!fn)
@@ -5850,13 +5850,13 @@ using TFnCreatePipe = std::int32_t(CBNT_WINAPI*)(HANDLE* hReadPipe, HANDLE* hWri
     return (*fn)(hReadPipe, hWritePipe, pipeAttributes, nSize);
 }
 /// @brief Dynamic wrapper for `CreatePrivateNamespaceA` (ord=257 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreatePrivateNamespaceA = HANDLE(CBNT_WINAPI*)(void* privateNamespaceAttributes, void* boundaryDescriptor, const char* aliasPrefix);
+using TFnCreatePrivateNamespaceA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* privateNamespaceAttributes, void* boundaryDescriptor, const char* aliasPrefix);
 [[nodiscard]] inline std::expected<TFnCreatePrivateNamespaceA, LoadError> ResolveCreatePrivateNamespaceA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreatePrivateNamespaceA>(s_cache, ModuleName, "CreatePrivateNamespaceA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreatePrivateNamespaceA(void* privateNamespaceAttributes, void* boundaryDescriptor, const char* aliasPrefix) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreatePrivateNamespaceA(SECURITY_ATTRIBUTES* privateNamespaceAttributes, void* boundaryDescriptor, const char* aliasPrefix) noexcept
 {
     const auto fn = ResolveCreatePrivateNamespaceA();
     if (!fn)
@@ -5866,13 +5866,13 @@ using TFnCreatePrivateNamespaceA = HANDLE(CBNT_WINAPI*)(void* privateNamespaceAt
     return (*fn)(privateNamespaceAttributes, boundaryDescriptor, aliasPrefix);
 }
 /// @brief Dynamic wrapper for `CreatePrivateNamespaceW` (ord=258 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreatePrivateNamespaceW = HANDLE(CBNT_WINAPI*)(void* privateNamespaceAttributes, void* boundaryDescriptor, const wchar_t* aliasPrefix);
+using TFnCreatePrivateNamespaceW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* privateNamespaceAttributes, void* boundaryDescriptor, const wchar_t* aliasPrefix);
 [[nodiscard]] inline std::expected<TFnCreatePrivateNamespaceW, LoadError> ResolveCreatePrivateNamespaceW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreatePrivateNamespaceW>(s_cache, ModuleName, "CreatePrivateNamespaceW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreatePrivateNamespaceW(void* privateNamespaceAttributes, void* boundaryDescriptor, const wchar_t* aliasPrefix) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreatePrivateNamespaceW(SECURITY_ATTRIBUTES* privateNamespaceAttributes, void* boundaryDescriptor, const wchar_t* aliasPrefix) noexcept
 {
     const auto fn = ResolveCreatePrivateNamespaceW();
     if (!fn)
@@ -5882,13 +5882,13 @@ using TFnCreatePrivateNamespaceW = HANDLE(CBNT_WINAPI*)(void* privateNamespaceAt
     return (*fn)(privateNamespaceAttributes, boundaryDescriptor, aliasPrefix);
 }
 /// @brief Dynamic wrapper for `CreateProcessA` (ord=259 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnCreateProcessA = std::int32_t(CBNT_WINAPI*)(const char* applicationName, char* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, void* startupInfo, void* processInformation);
+using TFnCreateProcessA = std::int32_t(CBNT_WINAPI*)(const char* applicationName, char* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, STARTUPINFOA* startupInfo, PROCESS_INFORMATION* processInformation);
 [[nodiscard]] inline std::expected<TFnCreateProcessA, LoadError> ResolveCreateProcessA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateProcessA>(s_cache, ModuleName, "CreateProcessA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessA(const char* applicationName, char* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, void* startupInfo, void* processInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessA(const char* applicationName, char* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, STARTUPINFOA* startupInfo, PROCESS_INFORMATION* processInformation) noexcept
 {
     const auto fn = ResolveCreateProcessA();
     if (!fn)
@@ -5898,13 +5898,13 @@ using TFnCreateProcessA = std::int32_t(CBNT_WINAPI*)(const char* applicationName
     return (*fn)(applicationName, commandLine, processAttributes, threadAttributes, bInheritHandles, dwCreationFlags, environment, currentDirectory, startupInfo, processInformation);
 }
 /// @brief Dynamic wrapper for `CreateProcessAsUserA` (ord=260 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=44B).
-using TFnCreateProcessAsUserA = std::int32_t(CBNT_WINAPI*)(HANDLE hToken, const char* applicationName, char* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, void* startupInfo, void* processInformation);
+using TFnCreateProcessAsUserA = std::int32_t(CBNT_WINAPI*)(HANDLE hToken, const char* applicationName, char* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, STARTUPINFOA* startupInfo, PROCESS_INFORMATION* processInformation);
 [[nodiscard]] inline std::expected<TFnCreateProcessAsUserA, LoadError> ResolveCreateProcessAsUserA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateProcessAsUserA>(s_cache, ModuleName, "CreateProcessAsUserA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessAsUserA(HANDLE hToken, const char* applicationName, char* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, void* startupInfo, void* processInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessAsUserA(HANDLE hToken, const char* applicationName, char* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const char* currentDirectory, STARTUPINFOA* startupInfo, PROCESS_INFORMATION* processInformation) noexcept
 {
     const auto fn = ResolveCreateProcessAsUserA();
     if (!fn)
@@ -5914,13 +5914,13 @@ using TFnCreateProcessAsUserA = std::int32_t(CBNT_WINAPI*)(HANDLE hToken, const 
     return (*fn)(hToken, applicationName, commandLine, processAttributes, threadAttributes, bInheritHandles, dwCreationFlags, environment, currentDirectory, startupInfo, processInformation);
 }
 /// @brief Dynamic wrapper for `CreateProcessAsUserW` (ord=261 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=44B).
-using TFnCreateProcessAsUserW = std::int32_t(CBNT_WINAPI*)(HANDLE hToken, const wchar_t* applicationName, wchar_t* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, void* startupInfo, void* processInformation);
+using TFnCreateProcessAsUserW = std::int32_t(CBNT_WINAPI*)(HANDLE hToken, const wchar_t* applicationName, wchar_t* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, STARTUPINFOW* startupInfo, PROCESS_INFORMATION* processInformation);
 [[nodiscard]] inline std::expected<TFnCreateProcessAsUserW, LoadError> ResolveCreateProcessAsUserW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateProcessAsUserW>(s_cache, ModuleName, "CreateProcessAsUserW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessAsUserW(HANDLE hToken, const wchar_t* applicationName, wchar_t* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, void* startupInfo, void* processInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessAsUserW(HANDLE hToken, const wchar_t* applicationName, wchar_t* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, STARTUPINFOW* startupInfo, PROCESS_INFORMATION* processInformation) noexcept
 {
     const auto fn = ResolveCreateProcessAsUserW();
     if (!fn)
@@ -5962,13 +5962,13 @@ using TFnCreateProcessInternalW = std::int32_t(CBNT_WINAPI*)(void* token, const 
     return (*fn)(token, applicationName, commandLine, processAttributes, threadAttributes, inheritHandles, creationFlags, environment, currentDirectory, startupInfo, processInformation, newToken);
 }
 /// @brief Dynamic wrapper for `CreateProcessW` (ord=264 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnCreateProcessW = std::int32_t(CBNT_WINAPI*)(const wchar_t* applicationName, wchar_t* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, void* startupInfo, void* processInformation);
+using TFnCreateProcessW = std::int32_t(CBNT_WINAPI*)(const wchar_t* applicationName, wchar_t* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, STARTUPINFOW* startupInfo, PROCESS_INFORMATION* processInformation);
 [[nodiscard]] inline std::expected<TFnCreateProcessW, LoadError> ResolveCreateProcessW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateProcessW>(s_cache, ModuleName, "CreateProcessW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessW(const wchar_t* applicationName, wchar_t* commandLine, void* processAttributes, void* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, void* startupInfo, void* processInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCreateProcessW(const wchar_t* applicationName, wchar_t* commandLine, SECURITY_ATTRIBUTES* processAttributes, SECURITY_ATTRIBUTES* threadAttributes, std::int32_t bInheritHandles, std::uint32_t dwCreationFlags, void* environment, const wchar_t* currentDirectory, STARTUPINFOW* startupInfo, PROCESS_INFORMATION* processInformation) noexcept
 {
     const auto fn = ResolveCreateProcessW();
     if (!fn)
@@ -5994,13 +5994,13 @@ using TFnCreatePseudoConsole = std::int32_t(CBNT_WINAPI*)(COORD size, HANDLE hIn
     return (*fn)(size, hInput, hOutput, dwFlags, phPC);
 }
 /// @brief Dynamic wrapper for `CreateRemoteThread` (ord=266 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnCreateRemoteThread = HANDLE(CBNT_WINAPI*)(HANDLE hProcess, void* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId);
+using TFnCreateRemoteThread = HANDLE(CBNT_WINAPI*)(HANDLE hProcess, SECURITY_ATTRIBUTES* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId);
 [[nodiscard]] inline std::expected<TFnCreateRemoteThread, LoadError> ResolveCreateRemoteThread() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateRemoteThread>(s_cache, ModuleName, "CreateRemoteThread");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateRemoteThread(HANDLE hProcess, void* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateRemoteThread(HANDLE hProcess, SECURITY_ATTRIBUTES* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId) noexcept
 {
     const auto fn = ResolveCreateRemoteThread();
     if (!fn)
@@ -6010,13 +6010,13 @@ using TFnCreateRemoteThread = HANDLE(CBNT_WINAPI*)(HANDLE hProcess, void* thread
     return (*fn)(hProcess, threadAttributes, dwStackSize, startAddress, parameter, dwCreationFlags, threadId);
 }
 /// @brief Dynamic wrapper for `CreateRemoteThreadEx` (ord=267 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B | fwd=api-ms-win-core-processthreads-l1-1-0.CreateRemoteThreadEx).
-using TFnCreateRemoteThreadEx = HANDLE(CBNT_WINAPI*)(HANDLE hProcess, void* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, void* attributeList, std::uint32_t* threadId);
+using TFnCreateRemoteThreadEx = HANDLE(CBNT_WINAPI*)(HANDLE hProcess, SECURITY_ATTRIBUTES* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, void* attributeList, std::uint32_t* threadId);
 [[nodiscard]] inline std::expected<TFnCreateRemoteThreadEx, LoadError> ResolveCreateRemoteThreadEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateRemoteThreadEx>(s_cache, ModuleName, "CreateRemoteThreadEx");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateRemoteThreadEx(HANDLE hProcess, void* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, void* attributeList, std::uint32_t* threadId) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateRemoteThreadEx(HANDLE hProcess, SECURITY_ATTRIBUTES* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, void* attributeList, std::uint32_t* threadId) noexcept
 {
     const auto fn = ResolveCreateRemoteThreadEx();
     if (!fn)
@@ -6026,13 +6026,13 @@ using TFnCreateRemoteThreadEx = HANDLE(CBNT_WINAPI*)(HANDLE hProcess, void* thre
     return (*fn)(hProcess, threadAttributes, dwStackSize, startAddress, parameter, dwCreationFlags, attributeList, threadId);
 }
 /// @brief Dynamic wrapper for `CreateSemaphoreA` (ord=268 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateSemaphoreA = HANDLE(CBNT_WINAPI*)(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name);
+using TFnCreateSemaphoreA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name);
 [[nodiscard]] inline std::expected<TFnCreateSemaphoreA, LoadError> ResolveCreateSemaphoreA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateSemaphoreA>(s_cache, ModuleName, "CreateSemaphoreA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreA(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreA(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name) noexcept
 {
     const auto fn = ResolveCreateSemaphoreA();
     if (!fn)
@@ -6042,13 +6042,13 @@ using TFnCreateSemaphoreA = HANDLE(CBNT_WINAPI*)(void* semaphoreAttributes, std:
     return (*fn)(semaphoreAttributes, lInitialCount, lMaximumCount, name);
 }
 /// @brief Dynamic wrapper for `CreateSemaphoreExA` (ord=269 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCreateSemaphoreExA = HANDLE(CBNT_WINAPI*)(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateSemaphoreExA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateSemaphoreExA, LoadError> ResolveCreateSemaphoreExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateSemaphoreExA>(s_cache, ModuleName, "CreateSemaphoreExA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreExA(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreExA(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const char* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateSemaphoreExA();
     if (!fn)
@@ -6058,13 +6058,13 @@ using TFnCreateSemaphoreExA = HANDLE(CBNT_WINAPI*)(void* semaphoreAttributes, st
     return (*fn)(semaphoreAttributes, lInitialCount, lMaximumCount, name, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateSemaphoreExW` (ord=270 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCreateSemaphoreExW = HANDLE(CBNT_WINAPI*)(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateSemaphoreExW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateSemaphoreExW, LoadError> ResolveCreateSemaphoreExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateSemaphoreExW>(s_cache, ModuleName, "CreateSemaphoreExW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreExW(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreExW(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateSemaphoreExW();
     if (!fn)
@@ -6074,13 +6074,13 @@ using TFnCreateSemaphoreExW = HANDLE(CBNT_WINAPI*)(void* semaphoreAttributes, st
     return (*fn)(semaphoreAttributes, lInitialCount, lMaximumCount, name, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateSemaphoreW` (ord=271 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateSemaphoreW = HANDLE(CBNT_WINAPI*)(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name);
+using TFnCreateSemaphoreW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name);
 [[nodiscard]] inline std::expected<TFnCreateSemaphoreW, LoadError> ResolveCreateSemaphoreW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateSemaphoreW>(s_cache, ModuleName, "CreateSemaphoreW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreW(void* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateSemaphoreW(SECURITY_ATTRIBUTES* semaphoreAttributes, std::int32_t lInitialCount, std::int32_t lMaximumCount, const wchar_t* name) noexcept
 {
     const auto fn = ResolveCreateSemaphoreW();
     if (!fn)
@@ -6170,13 +6170,13 @@ using TFnCreateTapePartition = std::uint32_t(CBNT_WINAPI*)(HANDLE hDevice, std::
     return (*fn)(hDevice, dwPartitionMethod, dwCount, dwSize);
 }
 /// @brief Dynamic wrapper for `CreateThread` (ord=277 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnCreateThread = HANDLE(CBNT_WINAPI*)(void* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId);
+using TFnCreateThread = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId);
 [[nodiscard]] inline std::expected<TFnCreateThread, LoadError> ResolveCreateThread() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateThread>(s_cache, ModuleName, "CreateThread");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateThread(void* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateThread(SECURITY_ATTRIBUTES* threadAttributes, std::size_t dwStackSize, void* startAddress, void* parameter, std::uint32_t dwCreationFlags, std::uint32_t* threadId) noexcept
 {
     const auto fn = ResolveCreateThread();
     if (!fn)
@@ -6362,13 +6362,13 @@ using TFnCreateUmsThreadContext = std::int32_t(CBNT_WINAPI*)(void* umsThread);
     return (*fn)(umsThread);
 }
 /// @brief Dynamic wrapper for `CreateWaitableTimerA` (ord=289 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateWaitableTimerA = HANDLE(CBNT_WINAPI*)(void* timerAttributes, std::int32_t bManualReset, const char* timerName);
+using TFnCreateWaitableTimerA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* timerAttributes, std::int32_t bManualReset, const char* timerName);
 [[nodiscard]] inline std::expected<TFnCreateWaitableTimerA, LoadError> ResolveCreateWaitableTimerA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateWaitableTimerA>(s_cache, ModuleName, "CreateWaitableTimerA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerA(void* timerAttributes, std::int32_t bManualReset, const char* timerName) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerA(SECURITY_ATTRIBUTES* timerAttributes, std::int32_t bManualReset, const char* timerName) noexcept
 {
     const auto fn = ResolveCreateWaitableTimerA();
     if (!fn)
@@ -6378,13 +6378,13 @@ using TFnCreateWaitableTimerA = HANDLE(CBNT_WINAPI*)(void* timerAttributes, std:
     return (*fn)(timerAttributes, bManualReset, timerName);
 }
 /// @brief Dynamic wrapper for `CreateWaitableTimerExA` (ord=290 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateWaitableTimerExA = HANDLE(CBNT_WINAPI*)(void* timerAttributes, const char* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateWaitableTimerExA = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* timerAttributes, const char* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateWaitableTimerExA, LoadError> ResolveCreateWaitableTimerExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateWaitableTimerExA>(s_cache, ModuleName, "CreateWaitableTimerExA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerExA(void* timerAttributes, const char* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerExA(SECURITY_ATTRIBUTES* timerAttributes, const char* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateWaitableTimerExA();
     if (!fn)
@@ -6394,13 +6394,13 @@ using TFnCreateWaitableTimerExA = HANDLE(CBNT_WINAPI*)(void* timerAttributes, co
     return (*fn)(timerAttributes, timerName, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateWaitableTimerExW` (ord=291 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCreateWaitableTimerExW = HANDLE(CBNT_WINAPI*)(void* timerAttributes, const wchar_t* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
+using TFnCreateWaitableTimerExW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* timerAttributes, const wchar_t* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess);
 [[nodiscard]] inline std::expected<TFnCreateWaitableTimerExW, LoadError> ResolveCreateWaitableTimerExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateWaitableTimerExW>(s_cache, ModuleName, "CreateWaitableTimerExW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerExW(void* timerAttributes, const wchar_t* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerExW(SECURITY_ATTRIBUTES* timerAttributes, const wchar_t* timerName, std::uint32_t dwFlags, std::uint32_t dwDesiredAccess) noexcept
 {
     const auto fn = ResolveCreateWaitableTimerExW();
     if (!fn)
@@ -6410,13 +6410,13 @@ using TFnCreateWaitableTimerExW = HANDLE(CBNT_WINAPI*)(void* timerAttributes, co
     return (*fn)(timerAttributes, timerName, dwFlags, dwDesiredAccess);
 }
 /// @brief Dynamic wrapper for `CreateWaitableTimerW` (ord=292 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCreateWaitableTimerW = HANDLE(CBNT_WINAPI*)(void* timerAttributes, std::int32_t bManualReset, const wchar_t* timerName);
+using TFnCreateWaitableTimerW = HANDLE(CBNT_WINAPI*)(SECURITY_ATTRIBUTES* timerAttributes, std::int32_t bManualReset, const wchar_t* timerName);
 [[nodiscard]] inline std::expected<TFnCreateWaitableTimerW, LoadError> ResolveCreateWaitableTimerW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateWaitableTimerW>(s_cache, ModuleName, "CreateWaitableTimerW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerW(void* timerAttributes, std::int32_t bManualReset, const wchar_t* timerName) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeCreateWaitableTimerW(SECURITY_ATTRIBUTES* timerAttributes, std::int32_t bManualReset, const wchar_t* timerName) noexcept
 {
     const auto fn = ResolveCreateWaitableTimerW();
     if (!fn)
@@ -6685,13 +6685,13 @@ using TFnDeleteBoundaryDescriptor = void(CBNT_WINAPI*)(HANDLE boundaryDescriptor
     return {};
 }
 /// @brief Dynamic wrapper for `DeleteCriticalSection` (ord=309 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlDeleteCriticalSection).
-using TFnDeleteCriticalSection = std::int32_t(CBNT_WINAPI*)(void* rtlCriticalSection);
+using TFnDeleteCriticalSection = std::int32_t(CBNT_WINAPI*)(CRITICAL_SECTION* rtlCriticalSection);
 [[nodiscard]] inline std::expected<TFnDeleteCriticalSection, LoadError> ResolveDeleteCriticalSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDeleteCriticalSection>(s_cache, ModuleName, "DeleteCriticalSection");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeleteCriticalSection(void* rtlCriticalSection) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeleteCriticalSection(CRITICAL_SECTION* rtlCriticalSection) noexcept
 {
     const auto fn = ResolveDeleteCriticalSection();
     if (!fn)
@@ -6975,13 +6975,13 @@ using TFnDequeueUmsCompletionListItems = std::int32_t(CBNT_WINAPI*)(void* umsCom
     return (*fn)(umsCompletionList, waitTimeOut, umsThreadList);
 }
 /// @brief Dynamic wrapper for `DeviceIoControl` (ord=327 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnDeviceIoControl = std::int32_t(CBNT_WINAPI*)(HANDLE hDevice, std::uint32_t dwIoControlCode, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesReturned, void* overlapped);
+using TFnDeviceIoControl = std::int32_t(CBNT_WINAPI*)(HANDLE hDevice, std::uint32_t dwIoControlCode, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesReturned, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnDeviceIoControl, LoadError> ResolveDeviceIoControl() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDeviceIoControl>(s_cache, ModuleName, "DeviceIoControl");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeviceIoControl(HANDLE hDevice, std::uint32_t dwIoControlCode, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesReturned, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeviceIoControl(HANDLE hDevice, std::uint32_t dwIoControlCode, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesReturned, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveDeviceIoControl();
     if (!fn)
@@ -7120,13 +7120,13 @@ using TFnDnsHostnameToComputerNameW = std::int32_t(CBNT_WINAPI*)(const wchar_t* 
     return (*fn)(hostname, computerName, nSize);
 }
 /// @brief Dynamic wrapper for `DosDateTimeToFileTime` (ord=336 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDosDateTimeToFileTime = std::int32_t(CBNT_WINAPI*)(std::uint16_t wFatDate, std::uint16_t wFatTime, void* fileTime);
+using TFnDosDateTimeToFileTime = std::int32_t(CBNT_WINAPI*)(std::uint16_t wFatDate, std::uint16_t wFatTime, FILETIME* fileTime);
 [[nodiscard]] inline std::expected<TFnDosDateTimeToFileTime, LoadError> ResolveDosDateTimeToFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDosDateTimeToFileTime>(s_cache, ModuleName, "DosDateTimeToFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDosDateTimeToFileTime(std::uint16_t wFatDate, std::uint16_t wFatTime, void* fileTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDosDateTimeToFileTime(std::uint16_t wFatDate, std::uint16_t wFatTime, FILETIME* fileTime) noexcept
 {
     const auto fn = ResolveDosDateTimeToFileTime();
     if (!fn)
@@ -7328,13 +7328,13 @@ using TFnEndUpdateResourceW = std::int32_t(CBNT_WINAPI*)(HANDLE hUpdate, std::in
     return (*fn)(hUpdate, fDiscard);
 }
 /// @brief Dynamic wrapper for `EnterCriticalSection` (ord=349 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlEnterCriticalSection).
-using TFnEnterCriticalSection = std::int32_t(CBNT_WINAPI*)(void* rtlCriticalSection);
+using TFnEnterCriticalSection = std::int32_t(CBNT_WINAPI*)(CRITICAL_SECTION* rtlCriticalSection);
 [[nodiscard]] inline std::expected<TFnEnterCriticalSection, LoadError> ResolveEnterCriticalSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnterCriticalSection>(s_cache, ModuleName, "EnterCriticalSection");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnterCriticalSection(void* rtlCriticalSection) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnterCriticalSection(CRITICAL_SECTION* rtlCriticalSection) noexcept
 {
     const auto fn = ResolveEnterCriticalSection();
     if (!fn)
@@ -8246,13 +8246,13 @@ using TFnFatalExit = void(CBNT_WINAPI*)(std::int32_t exitStatus);
     return {};
 }
 /// @brief Dynamic wrapper for `FileTimeToDosDateTime` (ord=406 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnFileTimeToDosDateTime = std::int32_t(CBNT_WINAPI*)(const void* fileTime, std::uint16_t* fatDate, std::uint16_t* fatTime);
+using TFnFileTimeToDosDateTime = std::int32_t(CBNT_WINAPI*)(const FILETIME* fileTime, std::uint16_t* fatDate, std::uint16_t* fatTime);
 [[nodiscard]] inline std::expected<TFnFileTimeToDosDateTime, LoadError> ResolveFileTimeToDosDateTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFileTimeToDosDateTime>(s_cache, ModuleName, "FileTimeToDosDateTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFileTimeToDosDateTime(const void* fileTime, std::uint16_t* fatDate, std::uint16_t* fatTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFileTimeToDosDateTime(const FILETIME* fileTime, std::uint16_t* fatDate, std::uint16_t* fatTime) noexcept
 {
     const auto fn = ResolveFileTimeToDosDateTime();
     if (!fn)
@@ -8262,13 +8262,13 @@ using TFnFileTimeToDosDateTime = std::int32_t(CBNT_WINAPI*)(const void* fileTime
     return (*fn)(fileTime, fatDate, fatTime);
 }
 /// @brief Dynamic wrapper for `FileTimeToLocalFileTime` (ord=407 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnFileTimeToLocalFileTime = std::int32_t(CBNT_WINAPI*)(const void* fileTime, void* localFileTime);
+using TFnFileTimeToLocalFileTime = std::int32_t(CBNT_WINAPI*)(const FILETIME* fileTime, FILETIME* localFileTime);
 [[nodiscard]] inline std::expected<TFnFileTimeToLocalFileTime, LoadError> ResolveFileTimeToLocalFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFileTimeToLocalFileTime>(s_cache, ModuleName, "FileTimeToLocalFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFileTimeToLocalFileTime(const void* fileTime, void* localFileTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFileTimeToLocalFileTime(const FILETIME* fileTime, FILETIME* localFileTime) noexcept
 {
     const auto fn = ResolveFileTimeToLocalFileTime();
     if (!fn)
@@ -8278,13 +8278,13 @@ using TFnFileTimeToLocalFileTime = std::int32_t(CBNT_WINAPI*)(const void* fileTi
     return (*fn)(fileTime, localFileTime);
 }
 /// @brief Dynamic wrapper for `FileTimeToSystemTime` (ord=408 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnFileTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const void* fileTime, void* systemTime);
+using TFnFileTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const FILETIME* fileTime, SYSTEMTIME* systemTime);
 [[nodiscard]] inline std::expected<TFnFileTimeToSystemTime, LoadError> ResolveFileTimeToSystemTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFileTimeToSystemTime>(s_cache, ModuleName, "FileTimeToSystemTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFileTimeToSystemTime(const void* fileTime, void* systemTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFileTimeToSystemTime(const FILETIME* fileTime, SYSTEMTIME* systemTime) noexcept
 {
     const auto fn = ResolveFileTimeToSystemTime();
     if (!fn)
@@ -8342,13 +8342,13 @@ using TFnFillConsoleOutputCharacterW = std::int32_t(CBNT_WINAPI*)(HANDLE hConsol
     return (*fn)(hConsoleOutput, cCharacter, nLength, dwWriteCoord, numberOfCharsWritten);
 }
 /// @brief Dynamic wrapper for `FindActCtxSectionGuid` (ord=412 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnFindActCtxSectionGuid = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, const void* extensionGuid, std::uint32_t ulSectionId, const void* guidToFind, void* returnedData);
+using TFnFindActCtxSectionGuid = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, const GUID* extensionGuid, std::uint32_t ulSectionId, const GUID* guidToFind, void* returnedData);
 [[nodiscard]] inline std::expected<TFnFindActCtxSectionGuid, LoadError> ResolveFindActCtxSectionGuid() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindActCtxSectionGuid>(s_cache, ModuleName, "FindActCtxSectionGuid");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindActCtxSectionGuid(std::uint32_t dwFlags, const void* extensionGuid, std::uint32_t ulSectionId, const void* guidToFind, void* returnedData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindActCtxSectionGuid(std::uint32_t dwFlags, const GUID* extensionGuid, std::uint32_t ulSectionId, const GUID* guidToFind, void* returnedData) noexcept
 {
     const auto fn = ResolveFindActCtxSectionGuid();
     if (!fn)
@@ -8374,13 +8374,13 @@ using TFnFindActCtxSectionGuidWorker = std::int32_t(CBNT_WINAPI*)(std::int32_t v
     return (*fn)(value, extensionGuid, sectionId, guidToFind, outValue);
 }
 /// @brief Dynamic wrapper for `FindActCtxSectionStringA` (ord=414 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnFindActCtxSectionStringA = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, const void* extensionGuid, std::uint32_t ulSectionId, const char* stringToFind, void* returnedData);
+using TFnFindActCtxSectionStringA = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, const GUID* extensionGuid, std::uint32_t ulSectionId, const char* stringToFind, void* returnedData);
 [[nodiscard]] inline std::expected<TFnFindActCtxSectionStringA, LoadError> ResolveFindActCtxSectionStringA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindActCtxSectionStringA>(s_cache, ModuleName, "FindActCtxSectionStringA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindActCtxSectionStringA(std::uint32_t dwFlags, const void* extensionGuid, std::uint32_t ulSectionId, const char* stringToFind, void* returnedData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindActCtxSectionStringA(std::uint32_t dwFlags, const GUID* extensionGuid, std::uint32_t ulSectionId, const char* stringToFind, void* returnedData) noexcept
 {
     const auto fn = ResolveFindActCtxSectionStringA();
     if (!fn)
@@ -8390,13 +8390,13 @@ using TFnFindActCtxSectionStringA = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwF
     return (*fn)(dwFlags, extensionGuid, ulSectionId, stringToFind, returnedData);
 }
 /// @brief Dynamic wrapper for `FindActCtxSectionStringW` (ord=415 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnFindActCtxSectionStringW = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, const void* extensionGuid, std::uint32_t ulSectionId, const wchar_t* stringToFind, void* returnedData);
+using TFnFindActCtxSectionStringW = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, const GUID* extensionGuid, std::uint32_t ulSectionId, const wchar_t* stringToFind, void* returnedData);
 [[nodiscard]] inline std::expected<TFnFindActCtxSectionStringW, LoadError> ResolveFindActCtxSectionStringW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindActCtxSectionStringW>(s_cache, ModuleName, "FindActCtxSectionStringW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindActCtxSectionStringW(std::uint32_t dwFlags, const void* extensionGuid, std::uint32_t ulSectionId, const wchar_t* stringToFind, void* returnedData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindActCtxSectionStringW(std::uint32_t dwFlags, const GUID* extensionGuid, std::uint32_t ulSectionId, const wchar_t* stringToFind, void* returnedData) noexcept
 {
     const auto fn = ResolveFindActCtxSectionStringW();
     if (!fn)
@@ -8518,13 +8518,13 @@ using TFnFindFirstChangeNotificationW = HANDLE(CBNT_WINAPI*)(const wchar_t* path
     return (*fn)(pathName, bWatchSubtree, dwNotifyFilter);
 }
 /// @brief Dynamic wrapper for `FindFirstFileA` (ord=423 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnFindFirstFileA = HANDLE(CBNT_WINAPI*)(const char* fileName, void* findFileData);
+using TFnFindFirstFileA = HANDLE(CBNT_WINAPI*)(const char* fileName, WIN32_FIND_DATAA* findFileData);
 [[nodiscard]] inline std::expected<TFnFindFirstFileA, LoadError> ResolveFindFirstFileA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindFirstFileA>(s_cache, ModuleName, "FindFirstFileA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeFindFirstFileA(const char* fileName, void* findFileData) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeFindFirstFileA(const char* fileName, WIN32_FIND_DATAA* findFileData) noexcept
 {
     const auto fn = ResolveFindFirstFileA();
     if (!fn)
@@ -8630,13 +8630,13 @@ using TFnFindFirstFileTransactedW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName
     return (*fn)(fileName, fInfoLevelId, findFileData, fSearchOp, searchFilter, dwAdditionalFlags, hTransaction);
 }
 /// @brief Dynamic wrapper for `FindFirstFileW` (ord=430 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnFindFirstFileW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, void* findFileData);
+using TFnFindFirstFileW = HANDLE(CBNT_WINAPI*)(const wchar_t* fileName, WIN32_FIND_DATAW* findFileData);
 [[nodiscard]] inline std::expected<TFnFindFirstFileW, LoadError> ResolveFindFirstFileW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindFirstFileW>(s_cache, ModuleName, "FindFirstFileW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeFindFirstFileW(const wchar_t* fileName, void* findFileData) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeFindFirstFileW(const wchar_t* fileName, WIN32_FIND_DATAW* findFileData) noexcept
 {
     const auto fn = ResolveFindFirstFileW();
     if (!fn)
@@ -8758,13 +8758,13 @@ using TFnFindNLSString = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::u
     return (*fn)(locale, dwFindNLSStringFlags, stringSource, cchSource, stringValue, cchValue, pcchFound);
 }
 /// @brief Dynamic wrapper for `FindNLSStringEx` (ord=438 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=40B).
-using TFnFindNLSStringEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFindNLSStringFlags, const wchar_t* stringSource, std::int32_t cchSource, const wchar_t* stringValue, std::int32_t cchValue, std::int32_t* pcchFound, void* versionInformation, void* reserved, std::intptr_t sortHandle);
+using TFnFindNLSStringEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFindNLSStringFlags, const wchar_t* stringSource, std::int32_t cchSource, const wchar_t* stringValue, std::int32_t cchValue, std::int32_t* pcchFound, NLSVERSIONINFO* versionInformation, void* reserved, std::intptr_t sortHandle);
 [[nodiscard]] inline std::expected<TFnFindNLSStringEx, LoadError> ResolveFindNLSStringEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindNLSStringEx>(s_cache, ModuleName, "FindNLSStringEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindNLSStringEx(const wchar_t* localeName, std::uint32_t dwFindNLSStringFlags, const wchar_t* stringSource, std::int32_t cchSource, const wchar_t* stringValue, std::int32_t cchValue, std::int32_t* pcchFound, void* versionInformation, void* reserved, std::intptr_t sortHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindNLSStringEx(const wchar_t* localeName, std::uint32_t dwFindNLSStringFlags, const wchar_t* stringSource, std::int32_t cchSource, const wchar_t* stringValue, std::int32_t cchValue, std::int32_t* pcchFound, NLSVERSIONINFO* versionInformation, void* reserved, std::intptr_t sortHandle) noexcept
 {
     const auto fn = ResolveFindNLSStringEx();
     if (!fn)
@@ -8790,13 +8790,13 @@ using TFnFindNextChangeNotification = std::int32_t(CBNT_WINAPI*)(HANDLE hChangeH
     return (*fn)(hChangeHandle);
 }
 /// @brief Dynamic wrapper for `FindNextFileA` (ord=440 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnFindNextFileA = std::int32_t(CBNT_WINAPI*)(HANDLE hFindFile, void* findFileData);
+using TFnFindNextFileA = std::int32_t(CBNT_WINAPI*)(HANDLE hFindFile, WIN32_FIND_DATAA* findFileData);
 [[nodiscard]] inline std::expected<TFnFindNextFileA, LoadError> ResolveFindNextFileA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindNextFileA>(s_cache, ModuleName, "FindNextFileA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindNextFileA(HANDLE hFindFile, void* findFileData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindNextFileA(HANDLE hFindFile, WIN32_FIND_DATAA* findFileData) noexcept
 {
     const auto fn = ResolveFindNextFileA();
     if (!fn)
@@ -8822,13 +8822,13 @@ using TFnFindNextFileNameW = std::int32_t(CBNT_WINAPI*)(HANDLE hFindStream, std:
     return (*fn)(hFindStream, stringLength, linkName);
 }
 /// @brief Dynamic wrapper for `FindNextFileW` (ord=442 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnFindNextFileW = std::int32_t(CBNT_WINAPI*)(HANDLE hFindFile, void* findFileData);
+using TFnFindNextFileW = std::int32_t(CBNT_WINAPI*)(HANDLE hFindFile, WIN32_FIND_DATAW* findFileData);
 [[nodiscard]] inline std::expected<TFnFindNextFileW, LoadError> ResolveFindNextFileW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindNextFileW>(s_cache, ModuleName, "FindNextFileW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindNextFileW(HANDLE hFindFile, void* findFileData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeFindNextFileW(HANDLE hFindFile, WIN32_FIND_DATAW* findFileData) noexcept
 {
     const auto fn = ResolveFindNextFileW();
     if (!fn)
@@ -9498,13 +9498,13 @@ using TFnGetActiveProcessorGroupCount = std::uint16_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetAppContainerAce` (ord=484 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetAppContainerAce = std::int32_t(CBNT_WINAPI*)(void* acl, std::uint32_t startingAceIndex, void* appContainerAce, std::uint32_t* appContainerAceIndex);
+using TFnGetAppContainerAce = std::int32_t(CBNT_WINAPI*)(ACL* acl, std::uint32_t startingAceIndex, void** appContainerAce, std::uint32_t* appContainerAceIndex);
 [[nodiscard]] inline std::expected<TFnGetAppContainerAce, LoadError> ResolveGetAppContainerAce() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAppContainerAce>(s_cache, ModuleName, "GetAppContainerAce");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAppContainerAce(void* acl, std::uint32_t startingAceIndex, void* appContainerAce, std::uint32_t* appContainerAceIndex) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetAppContainerAce(ACL* acl, std::uint32_t startingAceIndex, void** appContainerAce, std::uint32_t* appContainerAceIndex) noexcept
 {
     const auto fn = ResolveGetAppContainerAce();
     if (!fn)
@@ -9530,13 +9530,13 @@ using TFnGetAppContainerNamedObjectPath = std::int32_t(CBNT_WINAPI*)(HANDLE toke
     return (*fn)(token, appContainerSid, objectPathLength, objectPath, returnLength);
 }
 /// @brief Dynamic wrapper for `GetApplicationRecoveryCallback` (ord=486 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnGetApplicationRecoveryCallback = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess, void* pRecoveryCallback, void* ppvParameter, std::uint32_t* pdwPingInterval, std::uint32_t* pdwFlags);
+using TFnGetApplicationRecoveryCallback = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess, void* pRecoveryCallback, void** ppvParameter, std::uint32_t* pdwPingInterval, std::uint32_t* pdwFlags);
 [[nodiscard]] inline std::expected<TFnGetApplicationRecoveryCallback, LoadError> ResolveGetApplicationRecoveryCallback() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetApplicationRecoveryCallback>(s_cache, ModuleName, "GetApplicationRecoveryCallback");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetApplicationRecoveryCallback(HANDLE hProcess, void* pRecoveryCallback, void* ppvParameter, std::uint32_t* pdwPingInterval, std::uint32_t* pdwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetApplicationRecoveryCallback(HANDLE hProcess, void* pRecoveryCallback, void** ppvParameter, std::uint32_t* pdwPingInterval, std::uint32_t* pdwFlags) noexcept
 {
     const auto fn = ResolveGetApplicationRecoveryCallback();
     if (!fn)
@@ -9802,20 +9802,20 @@ using TFnGetCalendarDaysInMonth = std::int32_t(CBNT_WINAPI*)(std::uint32_t calen
     return (*fn)(calendar, flags, gregorianYear, flags2);
 }
 /// @brief Dynamic wrapper for `GetCalendarDifferenceInDays` (ord=503 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnGetCalendarDifferenceInDays = std::int32_t(CBNT_WINAPI*)(void* context, void* context2, std::int32_t* outInt);
+using TFnGetCalendarDifferenceInDays = std::int32_t(CBNT_WINAPI*)(void* objectContext, void* context, std::int32_t* outInt);
 [[nodiscard]] inline std::expected<TFnGetCalendarDifferenceInDays, LoadError> ResolveGetCalendarDifferenceInDays() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCalendarDifferenceInDays>(s_cache, ModuleName, "GetCalendarDifferenceInDays");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCalendarDifferenceInDays(void* context, void* context2, std::int32_t* outInt) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCalendarDifferenceInDays(void* objectContext, void* context, std::int32_t* outInt) noexcept
 {
     const auto fn = ResolveGetCalendarDifferenceInDays();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, context2, outInt);
+    return (*fn)(objectContext, context, outInt);
 }
 /// @brief Dynamic wrapper for `GetCalendarInfoA` (ord=504 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
 using TFnGetCalendarInfoA = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t calendar, std::uint32_t calType, char* calData, std::int32_t cchData, std::uint32_t* value);
@@ -9898,20 +9898,20 @@ using TFnGetCalendarSupportedDateRange = std::int32_t(CBNT_WINAPI*)(std::uint32_
     return (*fn)(flags, contextValue, contextValue2);
 }
 /// @brief Dynamic wrapper for `GetCalendarWeekNumber` (ord=509 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnGetCalendarWeekNumber = std::int32_t(CBNT_WINAPI*)(void* context, std::uint32_t flags, std::uint32_t flags2, std::uint32_t* outValue);
+using TFnGetCalendarWeekNumber = std::int32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t flags, std::uint32_t flags2, std::uint32_t* outValue);
 [[nodiscard]] inline std::expected<TFnGetCalendarWeekNumber, LoadError> ResolveGetCalendarWeekNumber() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCalendarWeekNumber>(s_cache, ModuleName, "GetCalendarWeekNumber");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCalendarWeekNumber(void* context, std::uint32_t flags, std::uint32_t flags2, std::uint32_t* outValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCalendarWeekNumber(void* objectContext, std::uint32_t flags, std::uint32_t flags2, std::uint32_t* outValue) noexcept
 {
     const auto fn = ResolveGetCalendarWeekNumber();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags, flags2, outValue);
+    return (*fn)(objectContext, flags, flags2, outValue);
 }
 /// @brief Dynamic wrapper for `GetComPlusPackageInstallStatus` (ord=510 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B).
 using TFnGetComPlusPackageInstallStatus = std::uintptr_t(CBNT_WINAPI*)();
@@ -9930,20 +9930,20 @@ using TFnGetComPlusPackageInstallStatus = std::uintptr_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetCommConfig` (ord=511 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnGetCommConfig = std::int32_t(CBNT_WINAPI*)(HANDLE hCommDev, const void* inputBuffer, std::uint32_t* size);
+using TFnGetCommConfig = std::int32_t(CBNT_WINAPI*)(HANDLE hCommDev, const void* cc, std::uint32_t* size);
 [[nodiscard]] inline std::expected<TFnGetCommConfig, LoadError> ResolveGetCommConfig() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCommConfig>(s_cache, ModuleName, "GetCommConfig");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCommConfig(HANDLE hCommDev, const void* inputBuffer, std::uint32_t* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCommConfig(HANDLE hCommDev, const void* cc, std::uint32_t* size) noexcept
 {
     const auto fn = ResolveGetCommConfig();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hCommDev, inputBuffer, size);
+    return (*fn)(hCommDev, cc, size);
 }
 /// @brief Dynamic wrapper for `GetCommMask` (ord=512 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnGetCommMask = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t* evtMask);
@@ -9994,20 +9994,20 @@ using TFnGetCommProperties = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void
     return (*fn)(hFile, commProp);
 }
 /// @brief Dynamic wrapper for `GetCommState` (ord=515 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetCommState = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* context);
+using TFnGetCommState = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* dcb);
 [[nodiscard]] inline std::expected<TFnGetCommState, LoadError> ResolveGetCommState() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetCommState>(s_cache, ModuleName, "GetCommState");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCommState(HANDLE hFile, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetCommState(HANDLE hFile, void* dcb) noexcept
 {
     const auto fn = ResolveGetCommState();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hFile, context);
+    return (*fn)(hFile, dcb);
 }
 /// @brief Dynamic wrapper for `GetCommTimeouts` (ord=516 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnGetCommTimeouts = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* commTimeouts);
@@ -11212,13 +11212,13 @@ using TFnGetCurrentUmsThread = void*(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetDateFormatA` (ord=591 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnGetDateFormatA = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const void* date, const char* format, char* dateStr, std::int32_t cchDate);
+using TFnGetDateFormatA = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* date, const char* format, char* dateStr, std::int32_t cchDate);
 [[nodiscard]] inline std::expected<TFnGetDateFormatA, LoadError> ResolveGetDateFormatA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDateFormatA>(s_cache, ModuleName, "GetDateFormatA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDateFormatA(std::uint32_t locale, std::uint32_t dwFlags, const void* date, const char* format, char* dateStr, std::int32_t cchDate) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDateFormatA(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* date, const char* format, char* dateStr, std::int32_t cchDate) noexcept
 {
     const auto fn = ResolveGetDateFormatA();
     if (!fn)
@@ -11244,13 +11244,13 @@ using TFnGetDateFormatAWorker = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outVal
     return (*fn)(outValue, locale, dwFlags, date, text, multiByteStr, cbMultiByte);
 }
 /// @brief Dynamic wrapper for `GetDateFormatEx` (ord=593 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnGetDateFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFlags, const void* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate, const wchar_t* calendar);
+using TFnGetDateFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFlags, const SYSTEMTIME* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate, const wchar_t* calendar);
 [[nodiscard]] inline std::expected<TFnGetDateFormatEx, LoadError> ResolveGetDateFormatEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDateFormatEx>(s_cache, ModuleName, "GetDateFormatEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDateFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const void* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate, const wchar_t* calendar) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDateFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const SYSTEMTIME* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate, const wchar_t* calendar) noexcept
 {
     const auto fn = ResolveGetDateFormatEx();
     if (!fn)
@@ -11260,13 +11260,13 @@ using TFnGetDateFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName,
     return (*fn)(localeName, dwFlags, date, format, dateStr, cchDate, calendar);
 }
 /// @brief Dynamic wrapper for `GetDateFormatW` (ord=594 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnGetDateFormatW = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const void* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate);
+using TFnGetDateFormatW = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate);
 [[nodiscard]] inline std::expected<TFnGetDateFormatW, LoadError> ResolveGetDateFormatW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDateFormatW>(s_cache, ModuleName, "GetDateFormatW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDateFormatW(std::uint32_t locale, std::uint32_t dwFlags, const void* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDateFormatW(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* date, const wchar_t* format, wchar_t* dateStr, std::int32_t cchDate) noexcept
 {
     const auto fn = ResolveGetDateFormatW();
     if (!fn)
@@ -11292,36 +11292,36 @@ using TFnGetDateFormatWWorker = std::int32_t(CBNT_WINAPI*)(std::uint32_t* namedL
     return (*fn)(namedLocaleHashNode, value, outputWords, outValue, pszDest, value2, calendar);
 }
 /// @brief Dynamic wrapper for `GetDefaultCommConfigA` (ord=596 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnGetDefaultCommConfigA = std::int32_t(CBNT_WINAPI*)(const char* name, const void* inputBuffer, std::uint32_t* size);
+using TFnGetDefaultCommConfigA = std::int32_t(CBNT_WINAPI*)(const char* name, const void* cc, std::uint32_t* size);
 [[nodiscard]] inline std::expected<TFnGetDefaultCommConfigA, LoadError> ResolveGetDefaultCommConfigA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDefaultCommConfigA>(s_cache, ModuleName, "GetDefaultCommConfigA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDefaultCommConfigA(const char* name, const void* inputBuffer, std::uint32_t* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDefaultCommConfigA(const char* name, const void* cc, std::uint32_t* size) noexcept
 {
     const auto fn = ResolveGetDefaultCommConfigA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name, inputBuffer, size);
+    return (*fn)(name, cc, size);
 }
 /// @brief Dynamic wrapper for `GetDefaultCommConfigW` (ord=597 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnGetDefaultCommConfigW = std::int32_t(CBNT_WINAPI*)(const wchar_t* name, const void* inputBuffer, std::uint32_t* size);
+using TFnGetDefaultCommConfigW = std::int32_t(CBNT_WINAPI*)(const wchar_t* name, const void* cc, std::uint32_t* size);
 [[nodiscard]] inline std::expected<TFnGetDefaultCommConfigW, LoadError> ResolveGetDefaultCommConfigW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDefaultCommConfigW>(s_cache, ModuleName, "GetDefaultCommConfigW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDefaultCommConfigW(const wchar_t* name, const void* inputBuffer, std::uint32_t* size) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDefaultCommConfigW(const wchar_t* name, const void* cc, std::uint32_t* size) noexcept
 {
     const auto fn = ResolveGetDefaultCommConfigW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name, inputBuffer, size);
+    return (*fn)(name, cc, size);
 }
 /// @brief Dynamic wrapper for `GetDevicePowerState` (ord=598 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnGetDevicePowerState = std::int32_t(CBNT_WINAPI*)(HANDLE hDevice, std::int32_t* pfOn);
@@ -11356,13 +11356,13 @@ using TFnGetDiskFreeSpaceA = std::int32_t(CBNT_WINAPI*)(const char* rootPathName
     return (*fn)(rootPathName, sectorsPerCluster, bytesPerSector, numberOfFreeClusters, totalNumberOfClusters);
 }
 /// @brief Dynamic wrapper for `GetDiskFreeSpaceExA` (ord=600 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetDiskFreeSpaceExA = std::int32_t(CBNT_WINAPI*)(const char* directoryName, void* freeBytesAvailableToCaller, void* totalNumberOfBytes, void* totalNumberOfFreeBytes);
+using TFnGetDiskFreeSpaceExA = std::int32_t(CBNT_WINAPI*)(const char* directoryName, ULARGE_INTEGER* freeBytesAvailableToCaller, ULARGE_INTEGER* totalNumberOfBytes, ULARGE_INTEGER* totalNumberOfFreeBytes);
 [[nodiscard]] inline std::expected<TFnGetDiskFreeSpaceExA, LoadError> ResolveGetDiskFreeSpaceExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDiskFreeSpaceExA>(s_cache, ModuleName, "GetDiskFreeSpaceExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDiskFreeSpaceExA(const char* directoryName, void* freeBytesAvailableToCaller, void* totalNumberOfBytes, void* totalNumberOfFreeBytes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDiskFreeSpaceExA(const char* directoryName, ULARGE_INTEGER* freeBytesAvailableToCaller, ULARGE_INTEGER* totalNumberOfBytes, ULARGE_INTEGER* totalNumberOfFreeBytes) noexcept
 {
     const auto fn = ResolveGetDiskFreeSpaceExA();
     if (!fn)
@@ -11372,13 +11372,13 @@ using TFnGetDiskFreeSpaceExA = std::int32_t(CBNT_WINAPI*)(const char* directoryN
     return (*fn)(directoryName, freeBytesAvailableToCaller, totalNumberOfBytes, totalNumberOfFreeBytes);
 }
 /// @brief Dynamic wrapper for `GetDiskFreeSpaceExW` (ord=601 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetDiskFreeSpaceExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* directoryName, void* freeBytesAvailableToCaller, void* totalNumberOfBytes, void* totalNumberOfFreeBytes);
+using TFnGetDiskFreeSpaceExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* directoryName, ULARGE_INTEGER* freeBytesAvailableToCaller, ULARGE_INTEGER* totalNumberOfBytes, ULARGE_INTEGER* totalNumberOfFreeBytes);
 [[nodiscard]] inline std::expected<TFnGetDiskFreeSpaceExW, LoadError> ResolveGetDiskFreeSpaceExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDiskFreeSpaceExW>(s_cache, ModuleName, "GetDiskFreeSpaceExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDiskFreeSpaceExW(const wchar_t* directoryName, void* freeBytesAvailableToCaller, void* totalNumberOfBytes, void* totalNumberOfFreeBytes) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDiskFreeSpaceExW(const wchar_t* directoryName, ULARGE_INTEGER* freeBytesAvailableToCaller, ULARGE_INTEGER* totalNumberOfBytes, ULARGE_INTEGER* totalNumberOfFreeBytes) noexcept
 {
     const auto fn = ResolveGetDiskFreeSpaceExW();
     if (!fn)
@@ -11500,13 +11500,13 @@ using TFnGetDriveTypeW = std::uint32_t(CBNT_WINAPI*)(const wchar_t* rootPathName
     return (*fn)(rootPathName);
 }
 /// @brief Dynamic wrapper for `GetDurationFormat` (ord=609 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnGetDurationFormat = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const void* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration);
+using TFnGetDurationFormat = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration);
 [[nodiscard]] inline std::expected<TFnGetDurationFormat, LoadError> ResolveGetDurationFormat() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDurationFormat>(s_cache, ModuleName, "GetDurationFormat");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDurationFormat(std::uint32_t locale, std::uint32_t dwFlags, const void* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDurationFormat(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration) noexcept
 {
     const auto fn = ResolveGetDurationFormat();
     if (!fn)
@@ -11516,13 +11516,13 @@ using TFnGetDurationFormat = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, st
     return (*fn)(locale, dwFlags, duration, ullDuration, format, durationStr, cchDuration);
 }
 /// @brief Dynamic wrapper for `GetDurationFormatEx` (ord=610 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnGetDurationFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFlags, const void* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration);
+using TFnGetDurationFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFlags, const SYSTEMTIME* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration);
 [[nodiscard]] inline std::expected<TFnGetDurationFormatEx, LoadError> ResolveGetDurationFormatEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDurationFormatEx>(s_cache, ModuleName, "GetDurationFormatEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDurationFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const void* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDurationFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const SYSTEMTIME* duration, std::uint64_t ullDuration, const wchar_t* format, wchar_t* durationStr, std::int32_t cchDuration) noexcept
 {
     const auto fn = ResolveGetDurationFormatEx();
     if (!fn)
@@ -11868,13 +11868,13 @@ using TFnGetFileBandwidthReservation = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, 
     return (*fn)(hFile, periodMilliseconds, bytesPerPeriod, pDiscardable, transferSize, numOutstandingRequests);
 }
 /// @brief Dynamic wrapper for `GetFileInformationByHandle` (ord=632 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetFileInformationByHandle = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* fileInformation);
+using TFnGetFileInformationByHandle = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, BY_HANDLE_FILE_INFORMATION* fileInformation);
 [[nodiscard]] inline std::expected<TFnGetFileInformationByHandle, LoadError> ResolveGetFileInformationByHandle() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFileInformationByHandle>(s_cache, ModuleName, "GetFileInformationByHandle");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileInformationByHandle(HANDLE hFile, void* fileInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileInformationByHandle(HANDLE hFile, BY_HANDLE_FILE_INFORMATION* fileInformation) noexcept
 {
     const auto fn = ResolveGetFileInformationByHandle();
     if (!fn)
@@ -11964,13 +11964,13 @@ using TFnGetFileSize = std::uint32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t* 
     return (*fn)(hFile, fileSizeHigh);
 }
 /// @brief Dynamic wrapper for `GetFileSizeEx` (ord=638 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetFileSizeEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* fileSize);
+using TFnGetFileSizeEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, LARGE_INTEGER* fileSize);
 [[nodiscard]] inline std::expected<TFnGetFileSizeEx, LoadError> ResolveGetFileSizeEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFileSizeEx>(s_cache, ModuleName, "GetFileSizeEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileSizeEx(HANDLE hFile, void* fileSize) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileSizeEx(HANDLE hFile, LARGE_INTEGER* fileSize) noexcept
 {
     const auto fn = ResolveGetFileSizeEx();
     if (!fn)
@@ -11980,13 +11980,13 @@ using TFnGetFileSizeEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* fileSize
     return (*fn)(hFile, fileSize);
 }
 /// @brief Dynamic wrapper for `GetFileTime` (ord=639 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetFileTime = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* creationTime, void* lastAccessTime, void* lastWriteTime);
+using TFnGetFileTime = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, FILETIME* creationTime, FILETIME* lastAccessTime, FILETIME* lastWriteTime);
 [[nodiscard]] inline std::expected<TFnGetFileTime, LoadError> ResolveGetFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFileTime>(s_cache, ModuleName, "GetFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileTime(HANDLE hFile, void* creationTime, void* lastAccessTime, void* lastWriteTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileTime(HANDLE hFile, FILETIME* creationTime, FILETIME* lastAccessTime, FILETIME* lastWriteTime) noexcept
 {
     const auto fn = ResolveGetFileTime();
     if (!fn)
@@ -12316,13 +12316,13 @@ using TFnGetLastError = std::uint32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetLocalTime` (ord=660 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetLocalTime = void(CBNT_WINAPI*)(void* systemTime);
+using TFnGetLocalTime = void(CBNT_WINAPI*)(SYSTEMTIME* systemTime);
 [[nodiscard]] inline std::expected<TFnGetLocalTime, LoadError> ResolveGetLocalTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetLocalTime>(s_cache, ModuleName, "GetLocalTime");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetLocalTime(void* systemTime) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetLocalTime(SYSTEMTIME* systemTime) noexcept
 {
     const auto fn = ResolveGetLocalTime();
     if (!fn)
@@ -12701,13 +12701,13 @@ using TFnGetModuleHandleW = HMODULE(CBNT_WINAPI*)(const wchar_t* moduleName);
     return (*fn)(moduleName);
 }
 /// @brief Dynamic wrapper for `GetNLSVersion` (ord=684 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetNLSVersion = std::int32_t(CBNT_WINAPI*)(std::uint32_t function, std::uint32_t locale, void* versionInformation);
+using TFnGetNLSVersion = std::int32_t(CBNT_WINAPI*)(std::uint32_t function, std::uint32_t locale, NLSVERSIONINFO* versionInformation);
 [[nodiscard]] inline std::expected<TFnGetNLSVersion, LoadError> ResolveGetNLSVersion() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetNLSVersion>(s_cache, ModuleName, "GetNLSVersion");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNLSVersion(std::uint32_t function, std::uint32_t locale, void* versionInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNLSVersion(std::uint32_t function, std::uint32_t locale, NLSVERSIONINFO* versionInformation) noexcept
 {
     const auto fn = ResolveGetNLSVersion();
     if (!fn)
@@ -12893,13 +12893,13 @@ using TFnGetNamedPipeServerSessionId = std::int32_t(CBNT_WINAPI*)(HANDLE pipe, s
     return (*fn)(pipe, serverSessionId);
 }
 /// @brief Dynamic wrapper for `GetNativeSystemInfo` (ord=696 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetNativeSystemInfo = void(CBNT_WINAPI*)(void* systemInfo);
+using TFnGetNativeSystemInfo = void(CBNT_WINAPI*)(SYSTEM_INFO* systemInfo);
 [[nodiscard]] inline std::expected<TFnGetNativeSystemInfo, LoadError> ResolveGetNativeSystemInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetNativeSystemInfo>(s_cache, ModuleName, "GetNativeSystemInfo");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetNativeSystemInfo(void* systemInfo) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetNativeSystemInfo(SYSTEM_INFO* systemInfo) noexcept
 {
     const auto fn = ResolveGetNativeSystemInfo();
     if (!fn)
@@ -13022,13 +13022,13 @@ using TFnGetNumaNodeProcessorMask = std::int32_t(CBNT_WINAPI*)(std::uint8_t node
     return (*fn)(node, processorMask);
 }
 /// @brief Dynamic wrapper for `GetNumaNodeProcessorMask2` (ord=704 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=api-ms-win-core-systemtopology-l1-1-2.GetNumaNodeProcessorMask2).
-using TFnGetNumaNodeProcessorMask2 = std::int32_t(CBNT_WINAPI*)(std::uint16_t nodeNumber, void* processorMasks, std::uint16_t processorMaskCount, std::uint16_t* requiredMaskCount);
+using TFnGetNumaNodeProcessorMask2 = std::int32_t(CBNT_WINAPI*)(std::uint16_t nodeNumber, GROUP_AFFINITY* processorMasks, std::uint16_t processorMaskCount, std::uint16_t* requiredMaskCount);
 [[nodiscard]] inline std::expected<TFnGetNumaNodeProcessorMask2, LoadError> ResolveGetNumaNodeProcessorMask2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetNumaNodeProcessorMask2>(s_cache, ModuleName, "GetNumaNodeProcessorMask2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNumaNodeProcessorMask2(std::uint16_t nodeNumber, void* processorMasks, std::uint16_t processorMaskCount, std::uint16_t* requiredMaskCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNumaNodeProcessorMask2(std::uint16_t nodeNumber, GROUP_AFFINITY* processorMasks, std::uint16_t processorMaskCount, std::uint16_t* requiredMaskCount) noexcept
 {
     const auto fn = ResolveGetNumaNodeProcessorMask2();
     if (!fn)
@@ -13038,13 +13038,13 @@ using TFnGetNumaNodeProcessorMask2 = std::int32_t(CBNT_WINAPI*)(std::uint16_t no
     return (*fn)(nodeNumber, processorMasks, processorMaskCount, requiredMaskCount);
 }
 /// @brief Dynamic wrapper for `GetNumaNodeProcessorMaskEx` (ord=705 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetNumaNodeProcessorMaskEx = std::int32_t(CBNT_WINAPI*)(std::uint16_t node, void* processorMask);
+using TFnGetNumaNodeProcessorMaskEx = std::int32_t(CBNT_WINAPI*)(std::uint16_t node, GROUP_AFFINITY* processorMask);
 [[nodiscard]] inline std::expected<TFnGetNumaNodeProcessorMaskEx, LoadError> ResolveGetNumaNodeProcessorMaskEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetNumaNodeProcessorMaskEx>(s_cache, ModuleName, "GetNumaNodeProcessorMaskEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNumaNodeProcessorMaskEx(std::uint16_t node, void* processorMask) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetNumaNodeProcessorMaskEx(std::uint16_t node, GROUP_AFFINITY* processorMask) noexcept
 {
     const auto fn = ResolveGetNumaNodeProcessorMaskEx();
     if (!fn)
@@ -13230,13 +13230,13 @@ using TFnGetOEMCP = std::uint32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetOverlappedResult` (ord=717 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetOverlappedResult = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* overlapped, std::uint32_t* numberOfBytesTransferred, std::int32_t bWait);
+using TFnGetOverlappedResult = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, OVERLAPPED* overlapped, std::uint32_t* numberOfBytesTransferred, std::int32_t bWait);
 [[nodiscard]] inline std::expected<TFnGetOverlappedResult, LoadError> ResolveGetOverlappedResult() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetOverlappedResult>(s_cache, ModuleName, "GetOverlappedResult");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetOverlappedResult(HANDLE hFile, void* overlapped, std::uint32_t* numberOfBytesTransferred, std::int32_t bWait) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetOverlappedResult(HANDLE hFile, OVERLAPPED* overlapped, std::uint32_t* numberOfBytesTransferred, std::int32_t bWait) noexcept
 {
     const auto fn = ResolveGetOverlappedResult();
     if (!fn)
@@ -13246,13 +13246,13 @@ using TFnGetOverlappedResult = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* ov
     return (*fn)(hFile, overlapped, numberOfBytesTransferred, bWait);
 }
 /// @brief Dynamic wrapper for `GetOverlappedResultEx` (ord=718 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B | fwd=api-ms-win-core-io-l1-1-1.GetOverlappedResultEx).
-using TFnGetOverlappedResultEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* overlapped, std::uint32_t* numberOfBytesTransferred, std::uint32_t dwMilliseconds, std::int32_t bAlertable);
+using TFnGetOverlappedResultEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, OVERLAPPED* overlapped, std::uint32_t* numberOfBytesTransferred, std::uint32_t dwMilliseconds, std::int32_t bAlertable);
 [[nodiscard]] inline std::expected<TFnGetOverlappedResultEx, LoadError> ResolveGetOverlappedResultEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetOverlappedResultEx>(s_cache, ModuleName, "GetOverlappedResultEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetOverlappedResultEx(HANDLE hFile, void* overlapped, std::uint32_t* numberOfBytesTransferred, std::uint32_t dwMilliseconds, std::int32_t bAlertable) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetOverlappedResultEx(HANDLE hFile, OVERLAPPED* overlapped, std::uint32_t* numberOfBytesTransferred, std::uint32_t dwMilliseconds, std::int32_t bAlertable) noexcept
 {
     const auto fn = ResolveGetOverlappedResultEx();
     if (!fn)
@@ -13630,13 +13630,13 @@ using TFnGetProcessDEPPolicy = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess, std::
     return (*fn)(hProcess, flags, permanent);
 }
 /// @brief Dynamic wrapper for `GetProcessDefaultCpuSetMasks` (ord=742 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=api-ms-win-core-processthreads-l1-1-6.GetProcessDefaultCpuSetMasks).
-using TFnGetProcessDefaultCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE process, void* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount);
+using TFnGetProcessDefaultCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE process, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount);
 [[nodiscard]] inline std::expected<TFnGetProcessDefaultCpuSetMasks, LoadError> ResolveGetProcessDefaultCpuSetMasks() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetProcessDefaultCpuSetMasks>(s_cache, ModuleName, "GetProcessDefaultCpuSetMasks");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetProcessDefaultCpuSetMasks(HANDLE process, void* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetProcessDefaultCpuSetMasks(HANDLE process, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount) noexcept
 {
     const auto fn = ResolveGetProcessDefaultCpuSetMasks();
     if (!fn)
@@ -13854,13 +13854,13 @@ using TFnGetProcessShutdownParameters = std::int32_t(CBNT_WINAPI*)(std::uint32_t
     return (*fn)(level, flags);
 }
 /// @brief Dynamic wrapper for `GetProcessTimes` (ord=756 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnGetProcessTimes = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess, void* creationTime, void* exitTime, void* kernelTime, void* userTime);
+using TFnGetProcessTimes = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess, FILETIME* creationTime, FILETIME* exitTime, FILETIME* kernelTime, FILETIME* userTime);
 [[nodiscard]] inline std::expected<TFnGetProcessTimes, LoadError> ResolveGetProcessTimes() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetProcessTimes>(s_cache, ModuleName, "GetProcessTimes");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetProcessTimes(HANDLE hProcess, void* creationTime, void* exitTime, void* kernelTime, void* userTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetProcessTimes(HANDLE hProcess, FILETIME* creationTime, FILETIME* exitTime, FILETIME* kernelTime, FILETIME* userTime) noexcept
 {
     const auto fn = ResolveGetProcessTimes();
     if (!fn)
@@ -14142,13 +14142,13 @@ using TFnGetStagedPackagePathByFullName = std::int32_t(CBNT_WINAPI*)(const wchar
     return (*fn)(packageFullName, pathLength, path);
 }
 /// @brief Dynamic wrapper for `GetStartupInfoA` (ord=774 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetStartupInfoA = void(CBNT_WINAPI*)(void* startupInfo);
+using TFnGetStartupInfoA = void(CBNT_WINAPI*)(STARTUPINFOA* startupInfo);
 [[nodiscard]] inline std::expected<TFnGetStartupInfoA, LoadError> ResolveGetStartupInfoA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetStartupInfoA>(s_cache, ModuleName, "GetStartupInfoA");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetStartupInfoA(void* startupInfo) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetStartupInfoA(STARTUPINFOA* startupInfo) noexcept
 {
     const auto fn = ResolveGetStartupInfoA();
     if (!fn)
@@ -14159,13 +14159,13 @@ using TFnGetStartupInfoA = void(CBNT_WINAPI*)(void* startupInfo);
     return {};
 }
 /// @brief Dynamic wrapper for `GetStartupInfoW` (ord=775 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetStartupInfoW = void(CBNT_WINAPI*)(void* startupInfo);
+using TFnGetStartupInfoW = void(CBNT_WINAPI*)(STARTUPINFOW* startupInfo);
 [[nodiscard]] inline std::expected<TFnGetStartupInfoW, LoadError> ResolveGetStartupInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetStartupInfoW>(s_cache, ModuleName, "GetStartupInfoW");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetStartupInfoW(void* startupInfo) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetStartupInfoW(STARTUPINFOW* startupInfo) noexcept
 {
     const auto fn = ResolveGetStartupInfoW();
     if (!fn)
@@ -14464,13 +14464,13 @@ using TFnGetSystemFirmwareTable = std::uint32_t(CBNT_WINAPI*)(std::uint32_t firm
     return (*fn)(firmwareTableProviderSignature, firmwareTableID, pFirmwareTableBuffer, bufferSize);
 }
 /// @brief Dynamic wrapper for `GetSystemInfo` (ord=794 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetSystemInfo = void(CBNT_WINAPI*)(void* systemInfo);
+using TFnGetSystemInfo = void(CBNT_WINAPI*)(SYSTEM_INFO* systemInfo);
 [[nodiscard]] inline std::expected<TFnGetSystemInfo, LoadError> ResolveGetSystemInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSystemInfo>(s_cache, ModuleName, "GetSystemInfo");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemInfo(void* systemInfo) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemInfo(SYSTEM_INFO* systemInfo) noexcept
 {
     const auto fn = ResolveGetSystemInfo();
     if (!fn)
@@ -14545,13 +14545,13 @@ using TFnGetSystemRegistryQuota = std::int32_t(CBNT_WINAPI*)(std::uint32_t* pdwQ
     return (*fn)(pdwQuotaAllowed, pdwQuotaUsed);
 }
 /// @brief Dynamic wrapper for `GetSystemTime` (ord=799 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetSystemTime = void(CBNT_WINAPI*)(void* systemTime);
+using TFnGetSystemTime = void(CBNT_WINAPI*)(SYSTEMTIME* systemTime);
 [[nodiscard]] inline std::expected<TFnGetSystemTime, LoadError> ResolveGetSystemTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSystemTime>(s_cache, ModuleName, "GetSystemTime");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemTime(void* systemTime) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemTime(SYSTEMTIME* systemTime) noexcept
 {
     const auto fn = ResolveGetSystemTime();
     if (!fn)
@@ -14578,13 +14578,13 @@ using TFnGetSystemTimeAdjustment = std::int32_t(CBNT_WINAPI*)(std::uint32_t* tim
     return (*fn)(timeAdjustment, timeIncrement, timeAdjustmentDisabled);
 }
 /// @brief Dynamic wrapper for `GetSystemTimeAsFileTime` (ord=801 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetSystemTimeAsFileTime = void(CBNT_WINAPI*)(void* systemTimeAsFileTime);
+using TFnGetSystemTimeAsFileTime = void(CBNT_WINAPI*)(FILETIME* systemTimeAsFileTime);
 [[nodiscard]] inline std::expected<TFnGetSystemTimeAsFileTime, LoadError> ResolveGetSystemTimeAsFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSystemTimeAsFileTime>(s_cache, ModuleName, "GetSystemTimeAsFileTime");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemTimeAsFileTime(void* systemTimeAsFileTime) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemTimeAsFileTime(FILETIME* systemTimeAsFileTime) noexcept
 {
     const auto fn = ResolveGetSystemTimeAsFileTime();
     if (!fn)
@@ -14595,13 +14595,13 @@ using TFnGetSystemTimeAsFileTime = void(CBNT_WINAPI*)(void* systemTimeAsFileTime
     return {};
 }
 /// @brief Dynamic wrapper for `GetSystemTimePreciseAsFileTime` (ord=802 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetSystemTimePreciseAsFileTime = void(CBNT_WINAPI*)(void* systemTimeAsFileTime);
+using TFnGetSystemTimePreciseAsFileTime = void(CBNT_WINAPI*)(FILETIME* systemTimeAsFileTime);
 [[nodiscard]] inline std::expected<TFnGetSystemTimePreciseAsFileTime, LoadError> ResolveGetSystemTimePreciseAsFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSystemTimePreciseAsFileTime>(s_cache, ModuleName, "GetSystemTimePreciseAsFileTime");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemTimePreciseAsFileTime(void* systemTimeAsFileTime) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeGetSystemTimePreciseAsFileTime(FILETIME* systemTimeAsFileTime) noexcept
 {
     const auto fn = ResolveGetSystemTimePreciseAsFileTime();
     if (!fn)
@@ -14612,13 +14612,13 @@ using TFnGetSystemTimePreciseAsFileTime = void(CBNT_WINAPI*)(void* systemTimeAsF
     return {};
 }
 /// @brief Dynamic wrapper for `GetSystemTimes` (ord=803 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetSystemTimes = std::int32_t(CBNT_WINAPI*)(void* idleTime, void* kernelTime, void* userTime);
+using TFnGetSystemTimes = std::int32_t(CBNT_WINAPI*)(FILETIME* idleTime, FILETIME* kernelTime, FILETIME* userTime);
 [[nodiscard]] inline std::expected<TFnGetSystemTimes, LoadError> ResolveGetSystemTimes() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSystemTimes>(s_cache, ModuleName, "GetSystemTimes");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetSystemTimes(void* idleTime, void* kernelTime, void* userTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetSystemTimes(FILETIME* idleTime, FILETIME* kernelTime, FILETIME* userTime) noexcept
 {
     const auto fn = ResolveGetSystemTimes();
     if (!fn)
@@ -14836,13 +14836,13 @@ using TFnGetTempPathW = std::uint32_t(CBNT_WINAPI*)(std::uint32_t nBufferLength,
     return (*fn)(nBufferLength, buffer);
 }
 /// @brief Dynamic wrapper for `GetThreadContext` (ord=817 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetThreadContext = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, const void* context);
+using TFnGetThreadContext = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, CONTEXT* context);
 [[nodiscard]] inline std::expected<TFnGetThreadContext, LoadError> ResolveGetThreadContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetThreadContext>(s_cache, ModuleName, "GetThreadContext");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadContext(HANDLE hThread, const void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadContext(HANDLE hThread, CONTEXT* context) noexcept
 {
     const auto fn = ResolveGetThreadContext();
     if (!fn)
@@ -14900,13 +14900,13 @@ using TFnGetThreadErrorMode = std::uint32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetThreadGroupAffinity` (ord=821 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetThreadGroupAffinity = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, void* groupAffinity);
+using TFnGetThreadGroupAffinity = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, GROUP_AFFINITY* groupAffinity);
 [[nodiscard]] inline std::expected<TFnGetThreadGroupAffinity, LoadError> ResolveGetThreadGroupAffinity() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetThreadGroupAffinity>(s_cache, ModuleName, "GetThreadGroupAffinity");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadGroupAffinity(HANDLE hThread, void* groupAffinity) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadGroupAffinity(HANDLE hThread, GROUP_AFFINITY* groupAffinity) noexcept
 {
     const auto fn = ResolveGetThreadGroupAffinity();
     if (!fn)
@@ -15044,13 +15044,13 @@ using TFnGetThreadPriorityBoost = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, std
     return (*fn)(hThread, pDisablePriorityBoost);
 }
 /// @brief Dynamic wrapper for `GetThreadSelectedCpuSetMasks` (ord=830 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=api-ms-win-core-processthreads-l1-1-6.GetThreadSelectedCpuSetMasks).
-using TFnGetThreadSelectedCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE thread, void* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount);
+using TFnGetThreadSelectedCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE thread, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount);
 [[nodiscard]] inline std::expected<TFnGetThreadSelectedCpuSetMasks, LoadError> ResolveGetThreadSelectedCpuSetMasks() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetThreadSelectedCpuSetMasks>(s_cache, ModuleName, "GetThreadSelectedCpuSetMasks");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadSelectedCpuSetMasks(HANDLE thread, void* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadSelectedCpuSetMasks(HANDLE thread, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount, std::uint16_t* requiredMaskCount) noexcept
 {
     const auto fn = ResolveGetThreadSelectedCpuSetMasks();
     if (!fn)
@@ -15092,13 +15092,13 @@ using TFnGetThreadSelectorEntry = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, std
     return (*fn)(hThread, dwSelector, selectorEntry);
 }
 /// @brief Dynamic wrapper for `GetThreadTimes` (ord=833 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnGetThreadTimes = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, void* creationTime, void* exitTime, void* kernelTime, void* userTime);
+using TFnGetThreadTimes = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, FILETIME* creationTime, FILETIME* exitTime, FILETIME* kernelTime, FILETIME* userTime);
 [[nodiscard]] inline std::expected<TFnGetThreadTimes, LoadError> ResolveGetThreadTimes() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetThreadTimes>(s_cache, ModuleName, "GetThreadTimes");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadTimes(HANDLE hThread, void* creationTime, void* exitTime, void* kernelTime, void* userTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetThreadTimes(HANDLE hThread, FILETIME* creationTime, FILETIME* exitTime, FILETIME* kernelTime, FILETIME* userTime) noexcept
 {
     const auto fn = ResolveGetThreadTimes();
     if (!fn)
@@ -15156,13 +15156,13 @@ using TFnGetTickCount64 = std::uint64_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetTimeFormatA` (ord=837 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnGetTimeFormatA = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const void* time, const char* format, char* timeStr, std::int32_t cchTime);
+using TFnGetTimeFormatA = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* time, const char* format, char* timeStr, std::int32_t cchTime);
 [[nodiscard]] inline std::expected<TFnGetTimeFormatA, LoadError> ResolveGetTimeFormatA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTimeFormatA>(s_cache, ModuleName, "GetTimeFormatA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTimeFormatA(std::uint32_t locale, std::uint32_t dwFlags, const void* time, const char* format, char* timeStr, std::int32_t cchTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTimeFormatA(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* time, const char* format, char* timeStr, std::int32_t cchTime) noexcept
 {
     const auto fn = ResolveGetTimeFormatA();
     if (!fn)
@@ -15188,13 +15188,13 @@ using TFnGetTimeFormatAWorker = std::int32_t(CBNT_WINAPI*)(std::uint32_t* outVal
     return (*fn)(outValue, locale, dwFlags, time, text, multiByteStr, cbMultiByte);
 }
 /// @brief Dynamic wrapper for `GetTimeFormatEx` (ord=839 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnGetTimeFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFlags, const void* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime);
+using TFnGetTimeFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwFlags, const SYSTEMTIME* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime);
 [[nodiscard]] inline std::expected<TFnGetTimeFormatEx, LoadError> ResolveGetTimeFormatEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTimeFormatEx>(s_cache, ModuleName, "GetTimeFormatEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTimeFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const void* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTimeFormatEx(const wchar_t* localeName, std::uint32_t dwFlags, const SYSTEMTIME* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime) noexcept
 {
     const auto fn = ResolveGetTimeFormatEx();
     if (!fn)
@@ -15204,13 +15204,13 @@ using TFnGetTimeFormatEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName,
     return (*fn)(localeName, dwFlags, time, format, timeStr, cchTime);
 }
 /// @brief Dynamic wrapper for `GetTimeFormatW` (ord=840 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnGetTimeFormatW = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const void* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime);
+using TFnGetTimeFormatW = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime);
 [[nodiscard]] inline std::expected<TFnGetTimeFormatW, LoadError> ResolveGetTimeFormatW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTimeFormatW>(s_cache, ModuleName, "GetTimeFormatW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTimeFormatW(std::uint32_t locale, std::uint32_t dwFlags, const void* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTimeFormatW(std::uint32_t locale, std::uint32_t dwFlags, const SYSTEMTIME* time, const wchar_t* format, wchar_t* timeStr, std::int32_t cchTime) noexcept
 {
     const auto fn = ResolveGetTimeFormatW();
     if (!fn)
@@ -15684,13 +15684,13 @@ using TFnGetWriteWatch = std::uint32_t(CBNT_WINAPI*)(std::uint32_t dwFlags, void
     return (*fn)(dwFlags, baseAddress, dwRegionSize, addresses, count, granularity);
 }
 /// @brief Dynamic wrapper for `GetXStateFeaturesMask` (ord=870 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetXStateFeaturesMask = std::int32_t(CBNT_WINAPI*)(const void* context, std::uint64_t* featureMask);
+using TFnGetXStateFeaturesMask = std::int32_t(CBNT_WINAPI*)(CONTEXT* context, std::uint64_t* featureMask);
 [[nodiscard]] inline std::expected<TFnGetXStateFeaturesMask, LoadError> ResolveGetXStateFeaturesMask() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetXStateFeaturesMask>(s_cache, ModuleName, "GetXStateFeaturesMask");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetXStateFeaturesMask(const void* context, std::uint64_t* featureMask) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetXStateFeaturesMask(CONTEXT* context, std::uint64_t* featureMask) noexcept
 {
     const auto fn = ResolveGetXStateFeaturesMask();
     if (!fn)
@@ -15974,13 +15974,13 @@ using TFnGlobalMemoryStatus = void(CBNT_WINAPI*)(void* buffer);
     return {};
 }
 /// @brief Dynamic wrapper for `GlobalMemoryStatusEx` (ord=888 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGlobalMemoryStatusEx = std::int32_t(CBNT_WINAPI*)(void* buffer);
+using TFnGlobalMemoryStatusEx = std::int32_t(CBNT_WINAPI*)(MEMORYSTATUSEX* buffer);
 [[nodiscard]] inline std::expected<TFnGlobalMemoryStatusEx, LoadError> ResolveGlobalMemoryStatusEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGlobalMemoryStatusEx>(s_cache, ModuleName, "GlobalMemoryStatusEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGlobalMemoryStatusEx(void* buffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGlobalMemoryStatusEx(MEMORYSTATUSEX* buffer) noexcept
 {
     const auto fn = ResolveGlobalMemoryStatusEx();
     if (!fn)
@@ -16087,68 +16087,68 @@ using TFnGlobalWire = void*(CBNT_WINAPI*)(HGLOBAL hMem);
     return (*fn)(hMem);
 }
 /// @brief Dynamic wrapper for `Heap32First` (ord=895 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnHeap32First = std::int32_t(CBNT_WINAPI*)(void* hostEntry, std::uint32_t th32ProcessID, std::uintptr_t th32HeapID);
+using TFnHeap32First = std::int32_t(CBNT_WINAPI*)(void* he, std::uint32_t th32ProcessID, std::uintptr_t th32HeapID);
 [[nodiscard]] inline std::expected<TFnHeap32First, LoadError> ResolveHeap32First() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnHeap32First>(s_cache, ModuleName, "Heap32First");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32First(void* hostEntry, std::uint32_t th32ProcessID, std::uintptr_t th32HeapID) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32First(void* he, std::uint32_t th32ProcessID, std::uintptr_t th32HeapID) noexcept
 {
     const auto fn = ResolveHeap32First();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hostEntry, th32ProcessID, th32HeapID);
+    return (*fn)(he, th32ProcessID, th32HeapID);
 }
 /// @brief Dynamic wrapper for `Heap32ListFirst` (ord=896 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnHeap32ListFirst = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* handleList);
+using TFnHeap32ListFirst = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* hl);
 [[nodiscard]] inline std::expected<TFnHeap32ListFirst, LoadError> ResolveHeap32ListFirst() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnHeap32ListFirst>(s_cache, ModuleName, "Heap32ListFirst");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32ListFirst(HANDLE hSnapshot, void* handleList) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32ListFirst(HANDLE hSnapshot, void* hl) noexcept
 {
     const auto fn = ResolveHeap32ListFirst();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, handleList);
+    return (*fn)(hSnapshot, hl);
 }
 /// @brief Dynamic wrapper for `Heap32ListNext` (ord=897 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnHeap32ListNext = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* handleList);
+using TFnHeap32ListNext = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* hl);
 [[nodiscard]] inline std::expected<TFnHeap32ListNext, LoadError> ResolveHeap32ListNext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnHeap32ListNext>(s_cache, ModuleName, "Heap32ListNext");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32ListNext(HANDLE hSnapshot, void* handleList) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32ListNext(HANDLE hSnapshot, void* hl) noexcept
 {
     const auto fn = ResolveHeap32ListNext();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, handleList);
+    return (*fn)(hSnapshot, hl);
 }
 /// @brief Dynamic wrapper for `Heap32Next` (ord=898 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnHeap32Next = std::int32_t(CBNT_WINAPI*)(void* hostEntry);
+using TFnHeap32Next = std::int32_t(CBNT_WINAPI*)(void* he);
 [[nodiscard]] inline std::expected<TFnHeap32Next, LoadError> ResolveHeap32Next() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnHeap32Next>(s_cache, ModuleName, "Heap32Next");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32Next(void* hostEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeHeap32Next(void* he) noexcept
 {
     const auto fn = ResolveHeap32Next();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hostEntry);
+    return (*fn)(he);
 }
 /// @brief Dynamic wrapper for `HeapAlloc` (ord=899 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.RtlAllocateHeap).
 using TFnHeapAlloc = void*(CBNT_WINAPI*)(void* heapHandle, std::uint32_t flags, std::size_t size);
@@ -16439,13 +16439,13 @@ using TFnInitAtomTable = std::int32_t(CBNT_WINAPI*)(std::uint32_t nSize);
     return (*fn)(nSize);
 }
 /// @brief Dynamic wrapper for `InitOnceBeginInitialize` (ord=917 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=api-ms-win-core-synch-l1-2-0.InitOnceBeginInitialize).
-using TFnInitOnceBeginInitialize = std::int32_t(CBNT_WINAPI*)(void* initOnce, std::uint32_t dwFlags, std::int32_t* fPending, void* context);
+using TFnInitOnceBeginInitialize = std::int32_t(CBNT_WINAPI*)(void* initOnce, std::uint32_t dwFlags, std::int32_t* fPending, void** context);
 [[nodiscard]] inline std::expected<TFnInitOnceBeginInitialize, LoadError> ResolveInitOnceBeginInitialize() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitOnceBeginInitialize>(s_cache, ModuleName, "InitOnceBeginInitialize");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitOnceBeginInitialize(void* initOnce, std::uint32_t dwFlags, std::int32_t* fPending, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitOnceBeginInitialize(void* initOnce, std::uint32_t dwFlags, std::int32_t* fPending, void** context) noexcept
 {
     const auto fn = ResolveInitOnceBeginInitialize();
     if (!fn)
@@ -16471,13 +16471,13 @@ using TFnInitOnceComplete = std::int32_t(CBNT_WINAPI*)(void* initOnce, std::uint
     return (*fn)(initOnce, dwFlags, context);
 }
 /// @brief Dynamic wrapper for `InitOnceExecuteOnce` (ord=919 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=api-ms-win-core-synch-l1-2-0.InitOnceExecuteOnce).
-using TFnInitOnceExecuteOnce = std::int32_t(CBNT_WINAPI*)(void* initOnce, void* initFn, void* parameter, void* context);
+using TFnInitOnceExecuteOnce = std::int32_t(CBNT_WINAPI*)(INIT_ONCE* initOnce, void* initFn, void* parameter, void** context);
 [[nodiscard]] inline std::expected<TFnInitOnceExecuteOnce, LoadError> ResolveInitOnceExecuteOnce() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitOnceExecuteOnce>(s_cache, ModuleName, "InitOnceExecuteOnce");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitOnceExecuteOnce(void* initOnce, void* initFn, void* parameter, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitOnceExecuteOnce(INIT_ONCE* initOnce, void* initFn, void* parameter, void** context) noexcept
 {
     const auto fn = ResolveInitOnceExecuteOnce();
     if (!fn)
@@ -16504,13 +16504,13 @@ using TFnInitOnceInitialize = void(CBNT_WINAPI*)(std::uintptr_t outputBuffer);
     return {};
 }
 /// @brief Dynamic wrapper for `InitializeConditionVariable` (ord=921 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlInitializeConditionVariable).
-using TFnInitializeConditionVariable = void(CBNT_WINAPI*)(void* conditionVariable);
+using TFnInitializeConditionVariable = void(CBNT_WINAPI*)(CONDITION_VARIABLE* conditionVariable);
 [[nodiscard]] inline std::expected<TFnInitializeConditionVariable, LoadError> ResolveInitializeConditionVariable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitializeConditionVariable>(s_cache, ModuleName, "InitializeConditionVariable");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeInitializeConditionVariable(void* conditionVariable) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeInitializeConditionVariable(CONDITION_VARIABLE* conditionVariable) noexcept
 {
     const auto fn = ResolveInitializeConditionVariable();
     if (!fn)
@@ -16553,13 +16553,13 @@ using TFnInitializeContext2 = std::int32_t(CBNT_WINAPI*)(void* buffer, std::uint
     return (*fn)(buffer, contextFlags, context, contextLength, XStateCompactionMask);
 }
 /// @brief Dynamic wrapper for `InitializeCriticalSection` (ord=924 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlInitializeCriticalSection).
-using TFnInitializeCriticalSection = std::int32_t(CBNT_WINAPI*)(void* criticalSection);
+using TFnInitializeCriticalSection = std::int32_t(CBNT_WINAPI*)(CRITICAL_SECTION* criticalSection);
 [[nodiscard]] inline std::expected<TFnInitializeCriticalSection, LoadError> ResolveInitializeCriticalSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitializeCriticalSection>(s_cache, ModuleName, "InitializeCriticalSection");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitializeCriticalSection(void* criticalSection) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitializeCriticalSection(CRITICAL_SECTION* criticalSection) noexcept
 {
     const auto fn = ResolveInitializeCriticalSection();
     if (!fn)
@@ -16569,13 +16569,13 @@ using TFnInitializeCriticalSection = std::int32_t(CBNT_WINAPI*)(void* criticalSe
     return (*fn)(criticalSection);
 }
 /// @brief Dynamic wrapper for `InitializeCriticalSectionAndSpinCount` (ord=925 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnInitializeCriticalSectionAndSpinCount = std::int32_t(CBNT_WINAPI*)(const void* criticalSection, std::uint32_t dwSpinCount);
+using TFnInitializeCriticalSectionAndSpinCount = std::int32_t(CBNT_WINAPI*)(CRITICAL_SECTION* criticalSection, std::uint32_t dwSpinCount);
 [[nodiscard]] inline std::expected<TFnInitializeCriticalSectionAndSpinCount, LoadError> ResolveInitializeCriticalSectionAndSpinCount() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitializeCriticalSectionAndSpinCount>(s_cache, ModuleName, "InitializeCriticalSectionAndSpinCount");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitializeCriticalSectionAndSpinCount(const void* criticalSection, std::uint32_t dwSpinCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitializeCriticalSectionAndSpinCount(CRITICAL_SECTION* criticalSection, std::uint32_t dwSpinCount) noexcept
 {
     const auto fn = ResolveInitializeCriticalSectionAndSpinCount();
     if (!fn)
@@ -16585,13 +16585,13 @@ using TFnInitializeCriticalSectionAndSpinCount = std::int32_t(CBNT_WINAPI*)(cons
     return (*fn)(criticalSection, dwSpinCount);
 }
 /// @brief Dynamic wrapper for `InitializeCriticalSectionEx` (ord=926 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnInitializeCriticalSectionEx = std::int32_t(CBNT_WINAPI*)(const void* criticalSection, std::uint32_t dwSpinCount, std::uint32_t flags);
+using TFnInitializeCriticalSectionEx = std::int32_t(CBNT_WINAPI*)(CRITICAL_SECTION* criticalSection, std::uint32_t dwSpinCount, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnInitializeCriticalSectionEx, LoadError> ResolveInitializeCriticalSectionEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitializeCriticalSectionEx>(s_cache, ModuleName, "InitializeCriticalSectionEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitializeCriticalSectionEx(const void* criticalSection, std::uint32_t dwSpinCount, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInitializeCriticalSectionEx(CRITICAL_SECTION* criticalSection, std::uint32_t dwSpinCount, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveInitializeCriticalSectionEx();
     if (!fn)
@@ -16633,13 +16633,13 @@ using TFnInitializeProcThreadAttributeList = std::int32_t(CBNT_WINAPI*)(void* at
     return (*fn)(attributeList, dwAttributeCount, dwFlags, size);
 }
 /// @brief Dynamic wrapper for `InitializeSListHead` (ord=929 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlInitializeSListHead).
-using TFnInitializeSListHead = void(CBNT_WINAPI*)(void* listHead);
+using TFnInitializeSListHead = void(CBNT_WINAPI*)(SLIST_HEADER* listHead);
 [[nodiscard]] inline std::expected<TFnInitializeSListHead, LoadError> ResolveInitializeSListHead() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitializeSListHead>(s_cache, ModuleName, "InitializeSListHead");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeInitializeSListHead(void* listHead) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeInitializeSListHead(SLIST_HEADER* listHead) noexcept
 {
     const auto fn = ResolveInitializeSListHead();
     if (!fn)
@@ -16650,13 +16650,13 @@ using TFnInitializeSListHead = void(CBNT_WINAPI*)(void* listHead);
     return {};
 }
 /// @brief Dynamic wrapper for `InitializeSRWLock` (ord=930 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlInitializeSRWLock).
-using TFnInitializeSRWLock = void(CBNT_WINAPI*)(void* srwLock);
+using TFnInitializeSRWLock = void(CBNT_WINAPI*)(SRWLOCK* srwLock);
 [[nodiscard]] inline std::expected<TFnInitializeSRWLock, LoadError> ResolveInitializeSRWLock() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInitializeSRWLock>(s_cache, ModuleName, "InitializeSRWLock");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeInitializeSRWLock(void* srwLock) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeInitializeSRWLock(SRWLOCK* srwLock) noexcept
 {
     const auto fn = ResolveInitializeSRWLock();
     if (!fn)
@@ -16699,13 +16699,13 @@ using TFnInstallELAMCertificateInfo = std::int32_t(CBNT_WINAPI*)(HANDLE ELAMFile
     return (*fn)(ELAMFile);
 }
 /// @brief Dynamic wrapper for `InterlockedFlushSList` (ord=933 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlInterlockedFlushSList).
-using TFnInterlockedFlushSList = void*(CBNT_WINAPI*)(void* listHead);
+using TFnInterlockedFlushSList = void*(CBNT_WINAPI*)(SLIST_HEADER* listHead);
 [[nodiscard]] inline std::expected<TFnInterlockedFlushSList, LoadError> ResolveInterlockedFlushSList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInterlockedFlushSList>(s_cache, ModuleName, "InterlockedFlushSList");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedFlushSList(void* listHead) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedFlushSList(SLIST_HEADER* listHead) noexcept
 {
     const auto fn = ResolveInterlockedFlushSList();
     if (!fn)
@@ -16715,13 +16715,13 @@ using TFnInterlockedFlushSList = void*(CBNT_WINAPI*)(void* listHead);
     return (*fn)(listHead);
 }
 /// @brief Dynamic wrapper for `InterlockedPopEntrySList` (ord=934 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlInterlockedPopEntrySList).
-using TFnInterlockedPopEntrySList = void*(CBNT_WINAPI*)(void* listHead);
+using TFnInterlockedPopEntrySList = void*(CBNT_WINAPI*)(SLIST_HEADER* listHead);
 [[nodiscard]] inline std::expected<TFnInterlockedPopEntrySList, LoadError> ResolveInterlockedPopEntrySList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInterlockedPopEntrySList>(s_cache, ModuleName, "InterlockedPopEntrySList");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedPopEntrySList(void* listHead) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedPopEntrySList(SLIST_HEADER* listHead) noexcept
 {
     const auto fn = ResolveInterlockedPopEntrySList();
     if (!fn)
@@ -16731,13 +16731,13 @@ using TFnInterlockedPopEntrySList = void*(CBNT_WINAPI*)(void* listHead);
     return (*fn)(listHead);
 }
 /// @brief Dynamic wrapper for `InterlockedPushEntrySList` (ord=935 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B | fwd=NTDLL.RtlInterlockedPushEntrySList).
-using TFnInterlockedPushEntrySList = void*(CBNT_WINAPI*)(void* listHead, void* listEntry);
+using TFnInterlockedPushEntrySList = void*(CBNT_WINAPI*)(SLIST_HEADER* listHead, void* listEntry);
 [[nodiscard]] inline std::expected<TFnInterlockedPushEntrySList, LoadError> ResolveInterlockedPushEntrySList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInterlockedPushEntrySList>(s_cache, ModuleName, "InterlockedPushEntrySList");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedPushEntrySList(void* listHead, void* listEntry) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedPushEntrySList(SLIST_HEADER* listHead, void* listEntry) noexcept
 {
     const auto fn = ResolveInterlockedPushEntrySList();
     if (!fn)
@@ -16763,13 +16763,13 @@ using TFnInterlockedPushListSList = void*(__fastcall*)(void* listHead, void* lis
     return (*fn)(listHead, list, listEnd, count);
 }
 /// @brief Dynamic wrapper for `InterlockedPushListSListEx` (ord=937 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=NTDLL.RtlInterlockedPushListSListEx).
-using TFnInterlockedPushListSListEx = void*(CBNT_WINAPI*)(void* listHead, void* list, void* listEnd, std::uint32_t count);
+using TFnInterlockedPushListSListEx = void*(CBNT_WINAPI*)(SLIST_HEADER* listHead, void* list, void* listEnd, std::uint32_t count);
 [[nodiscard]] inline std::expected<TFnInterlockedPushListSListEx, LoadError> ResolveInterlockedPushListSListEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInterlockedPushListSListEx>(s_cache, ModuleName, "InterlockedPushListSListEx");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedPushListSListEx(void* listHead, void* list, void* listEnd, std::uint32_t count) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeInterlockedPushListSListEx(SLIST_HEADER* listHead, void* list, void* listEnd, std::uint32_t count) noexcept
 {
     const auto fn = ResolveInterlockedPushListSListEx();
     if (!fn)
@@ -17035,13 +17035,13 @@ using TFnIsIoRingOpSupported = std::int32_t(CBNT_WINAPI*)(void* ioRing, std::uin
     return (*fn)(ioRing, op);
 }
 /// @brief Dynamic wrapper for `IsNLSDefinedString` (ord=954 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnIsNLSDefinedString = std::int32_t(CBNT_WINAPI*)(std::uint32_t function, std::uint32_t dwFlags, void* versionInformation, const wchar_t* string, std::int32_t cchStr);
+using TFnIsNLSDefinedString = std::int32_t(CBNT_WINAPI*)(std::uint32_t function, std::uint32_t dwFlags, NLSVERSIONINFO* versionInformation, const wchar_t* string, std::int32_t cchStr);
 [[nodiscard]] inline std::expected<TFnIsNLSDefinedString, LoadError> ResolveIsNLSDefinedString() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsNLSDefinedString>(s_cache, ModuleName, "IsNLSDefinedString");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsNLSDefinedString(std::uint32_t function, std::uint32_t dwFlags, void* versionInformation, const wchar_t* string, std::int32_t cchStr) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsNLSDefinedString(std::uint32_t function, std::uint32_t dwFlags, NLSVERSIONINFO* versionInformation, const wchar_t* string, std::int32_t cchStr) noexcept
 {
     const auto fn = ResolveIsNLSDefinedString();
     if (!fn)
@@ -17611,20 +17611,20 @@ using TFnK32GetModuleFileNameExW = std::uint32_t(CBNT_WINAPI*)(HANDLE hProcess, 
     return (*fn)(hProcess, hModule, filename, nSize);
 }
 /// @brief Dynamic wrapper for `K32GetModuleInformation` (ord=990 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
-using TFnK32GetModuleInformation = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess, HMODULE hModule, void* moduleInfo, std::uint32_t cb);
+using TFnK32GetModuleInformation = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess, HMODULE hModule, void* modinfo, std::uint32_t cb);
 [[nodiscard]] inline std::expected<TFnK32GetModuleInformation, LoadError> ResolveK32GetModuleInformation() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnK32GetModuleInformation>(s_cache, ModuleName, "K32GetModuleInformation");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeK32GetModuleInformation(HANDLE hProcess, HMODULE hModule, void* moduleInfo, std::uint32_t cb) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeK32GetModuleInformation(HANDLE hProcess, HMODULE hModule, void* modinfo, std::uint32_t cb) noexcept
 {
     const auto fn = ResolveK32GetModuleInformation();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hProcess, hModule, moduleInfo, cb);
+    return (*fn)(hProcess, hModule, modinfo, cb);
 }
 /// @brief Dynamic wrapper for `K32GetPerformanceInfo` (ord=991 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
 using TFnK32GetPerformanceInfo = std::int32_t(CBNT_WINAPI*)(void* pPerformanceInformation, std::uint32_t cb);
@@ -17803,13 +17803,13 @@ using TFnLCMapStringA = std::int32_t(CBNT_WINAPI*)(std::uint32_t locale, std::ui
     return (*fn)(locale, dwMapFlags, srcStr, cchSrc, destStr, cchDest);
 }
 /// @brief Dynamic wrapper for `LCMapStringEx` (ord=1002 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnLCMapStringEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwMapFlags, const wchar_t* srcStr, std::int32_t cchSrc, wchar_t* destStr, std::int32_t cchDest, void* versionInformation, void* reserved, std::intptr_t sortHandle);
+using TFnLCMapStringEx = std::int32_t(CBNT_WINAPI*)(const wchar_t* localeName, std::uint32_t dwMapFlags, const wchar_t* srcStr, std::int32_t cchSrc, wchar_t* destStr, std::int32_t cchDest, NLSVERSIONINFO* versionInformation, void* reserved, std::intptr_t sortHandle);
 [[nodiscard]] inline std::expected<TFnLCMapStringEx, LoadError> ResolveLCMapStringEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLCMapStringEx>(s_cache, ModuleName, "LCMapStringEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLCMapStringEx(const wchar_t* localeName, std::uint32_t dwMapFlags, const wchar_t* srcStr, std::int32_t cchSrc, wchar_t* destStr, std::int32_t cchDest, void* versionInformation, void* reserved, std::intptr_t sortHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLCMapStringEx(const wchar_t* localeName, std::uint32_t dwMapFlags, const wchar_t* srcStr, std::int32_t cchSrc, wchar_t* destStr, std::int32_t cchDest, NLSVERSIONINFO* versionInformation, void* reserved, std::intptr_t sortHandle) noexcept
 {
     const auto fn = ResolveLCMapStringEx();
     if (!fn)
@@ -18014,13 +18014,13 @@ using TFnLZStart = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `LeaveCriticalSection` (ord=1015 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlLeaveCriticalSection).
-using TFnLeaveCriticalSection = std::int32_t(CBNT_WINAPI*)(void* rtlCriticalSection);
+using TFnLeaveCriticalSection = std::int32_t(CBNT_WINAPI*)(CRITICAL_SECTION* rtlCriticalSection);
 [[nodiscard]] inline std::expected<TFnLeaveCriticalSection, LoadError> ResolveLeaveCriticalSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLeaveCriticalSection>(s_cache, ModuleName, "LeaveCriticalSection");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLeaveCriticalSection(void* rtlCriticalSection) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLeaveCriticalSection(CRITICAL_SECTION* rtlCriticalSection) noexcept
 {
     const auto fn = ResolveLeaveCriticalSection();
     if (!fn)
@@ -18030,13 +18030,13 @@ using TFnLeaveCriticalSection = std::int32_t(CBNT_WINAPI*)(void* rtlCriticalSect
     return (*fn)(rtlCriticalSection);
 }
 /// @brief Dynamic wrapper for `LeaveCriticalSectionWhenCallbackReturns` (ord=1016 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=8B | fwd=NTDLL.TpCallbackLeaveCriticalSectionOnCompletion).
-using TFnLeaveCriticalSectionWhenCallbackReturns = void(CBNT_WINAPI*)(std::uintptr_t instance, const void* pcs);
+using TFnLeaveCriticalSectionWhenCallbackReturns = void(CBNT_WINAPI*)(std::uintptr_t instance, CRITICAL_SECTION* pcs);
 [[nodiscard]] inline std::expected<TFnLeaveCriticalSectionWhenCallbackReturns, LoadError> ResolveLeaveCriticalSectionWhenCallbackReturns() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLeaveCriticalSectionWhenCallbackReturns>(s_cache, ModuleName, "LeaveCriticalSectionWhenCallbackReturns");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeLeaveCriticalSectionWhenCallbackReturns(std::uintptr_t instance, const void* pcs) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeLeaveCriticalSectionWhenCallbackReturns(std::uintptr_t instance, CRITICAL_SECTION* pcs) noexcept
 {
     const auto fn = ResolveLeaveCriticalSectionWhenCallbackReturns();
     if (!fn)
@@ -18256,13 +18256,13 @@ using TFnLocalCompact = std::size_t(CBNT_WINAPI*)(std::uint32_t uMinFree);
     return (*fn)(uMinFree);
 }
 /// @brief Dynamic wrapper for `LocalFileTimeToFileTime` (ord=1030 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnLocalFileTimeToFileTime = std::int32_t(CBNT_WINAPI*)(const void* localFileTime, void* fileTime);
+using TFnLocalFileTimeToFileTime = std::int32_t(CBNT_WINAPI*)(const FILETIME* localFileTime, FILETIME* fileTime);
 [[nodiscard]] inline std::expected<TFnLocalFileTimeToFileTime, LoadError> ResolveLocalFileTimeToFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLocalFileTimeToFileTime>(s_cache, ModuleName, "LocalFileTimeToFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLocalFileTimeToFileTime(const void* localFileTime, void* fileTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLocalFileTimeToFileTime(const FILETIME* localFileTime, FILETIME* fileTime) noexcept
 {
     const auto fn = ResolveLocalFileTimeToFileTime();
     if (!fn)
@@ -18272,13 +18272,13 @@ using TFnLocalFileTimeToFileTime = std::int32_t(CBNT_WINAPI*)(const void* localF
     return (*fn)(localFileTime, fileTime);
 }
 /// @brief Dynamic wrapper for `LocalFileTimeToLocalSystemTime` (ord=1031 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-timezone-l1-1-1.LocalFileTimeToLocalSystemTime).
-using TFnLocalFileTimeToLocalSystemTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const void* localFileTime, void* localSystemTime);
+using TFnLocalFileTimeToLocalSystemTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const FILETIME* localFileTime, SYSTEMTIME* localSystemTime);
 [[nodiscard]] inline std::expected<TFnLocalFileTimeToLocalSystemTime, LoadError> ResolveLocalFileTimeToLocalSystemTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLocalFileTimeToLocalSystemTime>(s_cache, ModuleName, "LocalFileTimeToLocalSystemTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLocalFileTimeToLocalSystemTime(const void* timeZoneInformation, const void* localFileTime, void* localSystemTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLocalFileTimeToLocalSystemTime(const void* timeZoneInformation, const FILETIME* localFileTime, SYSTEMTIME* localSystemTime) noexcept
 {
     const auto fn = ResolveLocalFileTimeToLocalSystemTime();
     if (!fn)
@@ -18400,13 +18400,13 @@ using TFnLocalSize = std::size_t(CBNT_WINAPI*)(HLOCAL hMem);
     return (*fn)(hMem);
 }
 /// @brief Dynamic wrapper for `LocalSystemTimeToLocalFileTime` (ord=1039 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-timezone-l1-1-1.LocalSystemTimeToLocalFileTime).
-using TFnLocalSystemTimeToLocalFileTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const void* localSystemTime, void* localFileTime);
+using TFnLocalSystemTimeToLocalFileTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const SYSTEMTIME* localSystemTime, FILETIME* localFileTime);
 [[nodiscard]] inline std::expected<TFnLocalSystemTimeToLocalFileTime, LoadError> ResolveLocalSystemTimeToLocalFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLocalSystemTimeToLocalFileTime>(s_cache, ModuleName, "LocalSystemTimeToLocalFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLocalSystemTimeToLocalFileTime(const void* timeZoneInformation, const void* localSystemTime, void* localFileTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLocalSystemTimeToLocalFileTime(const void* timeZoneInformation, const SYSTEMTIME* localSystemTime, FILETIME* localFileTime) noexcept
 {
     const auto fn = ResolveLocalSystemTimeToLocalFileTime();
     if (!fn)
@@ -18448,13 +18448,13 @@ using TFnLocaleNameToLCID = std::uint32_t(CBNT_WINAPI*)(const wchar_t* name, std
     return (*fn)(name, dwFlags);
 }
 /// @brief Dynamic wrapper for `LocateXStateFeature` (ord=1042 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnLocateXStateFeature = void*(CBNT_WINAPI*)(const void* context, std::uint32_t featureId, std::uint32_t* length);
+using TFnLocateXStateFeature = void*(CBNT_WINAPI*)(CONTEXT* context, std::uint32_t featureId, std::uint32_t* length);
 [[nodiscard]] inline std::expected<TFnLocateXStateFeature, LoadError> ResolveLocateXStateFeature() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLocateXStateFeature>(s_cache, ModuleName, "LocateXStateFeature");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeLocateXStateFeature(const void* context, std::uint32_t featureId, std::uint32_t* length) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeLocateXStateFeature(CONTEXT* context, std::uint32_t featureId, std::uint32_t* length) noexcept
 {
     const auto fn = ResolveLocateXStateFeature();
     if (!fn)
@@ -18480,13 +18480,13 @@ using TFnLockFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwFil
     return (*fn)(hFile, dwFileOffsetLow, dwFileOffsetHigh, nNumberOfBytesToLockLow, nNumberOfBytesToLockHigh);
 }
 /// @brief Dynamic wrapper for `LockFileEx` (ord=1044 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnLockFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwFlags, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToLockLow, std::uint32_t nNumberOfBytesToLockHigh, void* overlapped);
+using TFnLockFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwFlags, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToLockLow, std::uint32_t nNumberOfBytesToLockHigh, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnLockFileEx, LoadError> ResolveLockFileEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnLockFileEx>(s_cache, ModuleName, "LockFileEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLockFileEx(HANDLE hFile, std::uint32_t dwFlags, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToLockLow, std::uint32_t nNumberOfBytesToLockHigh, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeLockFileEx(HANDLE hFile, std::uint32_t dwFlags, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToLockLow, std::uint32_t nNumberOfBytesToLockHigh, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveLockFileEx();
     if (!fn)
@@ -18545,13 +18545,13 @@ using TFnMapUserPhysicalPages = std::int32_t(CBNT_WINAPI*)(void* virtualAddress,
     return (*fn)(virtualAddress, numberOfPages, pageArray);
 }
 /// @brief Dynamic wrapper for `MapUserPhysicalPagesScatter` (ord=1048 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnMapUserPhysicalPagesScatter = std::int32_t(CBNT_WINAPI*)(void* virtualAddresses, std::uintptr_t numberOfPages, std::uintptr_t* pageArray);
+using TFnMapUserPhysicalPagesScatter = std::int32_t(CBNT_WINAPI*)(void** virtualAddresses, std::uintptr_t numberOfPages, std::uintptr_t* pageArray);
 [[nodiscard]] inline std::expected<TFnMapUserPhysicalPagesScatter, LoadError> ResolveMapUserPhysicalPagesScatter() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMapUserPhysicalPagesScatter>(s_cache, ModuleName, "MapUserPhysicalPagesScatter");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMapUserPhysicalPagesScatter(void* virtualAddresses, std::uintptr_t numberOfPages, std::uintptr_t* pageArray) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMapUserPhysicalPagesScatter(void** virtualAddresses, std::uintptr_t numberOfPages, std::uintptr_t* pageArray) noexcept
 {
     const auto fn = ResolveMapUserPhysicalPagesScatter();
     if (!fn)
@@ -18625,68 +18625,68 @@ using TFnMapViewOfFileFromApp = void*(CBNT_WINAPI*)(HANDLE hFileMappingObject, s
     return (*fn)(hFileMappingObject, desiredAccess, fileOffset, numberOfBytesToMap);
 }
 /// @brief Dynamic wrapper for `Module32First` (ord=1053 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnModule32First = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* menuEntry);
+using TFnModule32First = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* me);
 [[nodiscard]] inline std::expected<TFnModule32First, LoadError> ResolveModule32First() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnModule32First>(s_cache, ModuleName, "Module32First");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32First(HANDLE hSnapshot, void* menuEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32First(HANDLE hSnapshot, void* me) noexcept
 {
     const auto fn = ResolveModule32First();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, menuEntry);
+    return (*fn)(hSnapshot, me);
 }
 /// @brief Dynamic wrapper for `Module32FirstW` (ord=1054 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnModule32FirstW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* menuEntry);
+using TFnModule32FirstW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* me);
 [[nodiscard]] inline std::expected<TFnModule32FirstW, LoadError> ResolveModule32FirstW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnModule32FirstW>(s_cache, ModuleName, "Module32FirstW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32FirstW(HANDLE hSnapshot, void* menuEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32FirstW(HANDLE hSnapshot, void* me) noexcept
 {
     const auto fn = ResolveModule32FirstW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, menuEntry);
+    return (*fn)(hSnapshot, me);
 }
 /// @brief Dynamic wrapper for `Module32Next` (ord=1055 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnModule32Next = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* menuEntry);
+using TFnModule32Next = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* me);
 [[nodiscard]] inline std::expected<TFnModule32Next, LoadError> ResolveModule32Next() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnModule32Next>(s_cache, ModuleName, "Module32Next");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32Next(HANDLE hSnapshot, void* menuEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32Next(HANDLE hSnapshot, void* me) noexcept
 {
     const auto fn = ResolveModule32Next();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, menuEntry);
+    return (*fn)(hSnapshot, me);
 }
 /// @brief Dynamic wrapper for `Module32NextW` (ord=1056 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnModule32NextW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* menuEntry);
+using TFnModule32NextW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* me);
 [[nodiscard]] inline std::expected<TFnModule32NextW, LoadError> ResolveModule32NextW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnModule32NextW>(s_cache, ModuleName, "Module32NextW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32NextW(HANDLE hSnapshot, void* menuEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModule32NextW(HANDLE hSnapshot, void* me) noexcept
 {
     const auto fn = ResolveModule32NextW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, menuEntry);
+    return (*fn)(hSnapshot, me);
 }
 /// @brief Dynamic wrapper for `MoveFileA` (ord=1057 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnMoveFileA = std::int32_t(CBNT_WINAPI*)(const char* existingFileName, const char* newFileName);
@@ -19121,13 +19121,13 @@ using TFnOpenFile = std::int32_t(CBNT_WINAPI*)(const char* fileName, void* reOpe
     return (*fn)(fileName, reOpenBuff, uStyle);
 }
 /// @brief Dynamic wrapper for `OpenFileById` (ord=1084 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnOpenFileById = HANDLE(CBNT_WINAPI*)(HANDLE hVolumeHint, void* fileId, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwFlagsAndAttributes);
+using TFnOpenFileById = HANDLE(CBNT_WINAPI*)(HANDLE hVolumeHint, void* fileId, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwFlagsAndAttributes);
 [[nodiscard]] inline std::expected<TFnOpenFileById, LoadError> ResolveOpenFileById() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnOpenFileById>(s_cache, ModuleName, "OpenFileById");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeOpenFileById(HANDLE hVolumeHint, void* fileId, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, void* securityAttributes, std::uint32_t dwFlagsAndAttributes) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeOpenFileById(HANDLE hVolumeHint, void* fileId, std::uint32_t dwDesiredAccess, std::uint32_t dwShareMode, SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t dwFlagsAndAttributes) noexcept
 {
     const auto fn = ResolveOpenFileById();
     if (!fn)
@@ -19651,13 +19651,13 @@ using TFnPopIoRingCompletion = std::int32_t(CBNT_WINAPI*)(void* ioRing, void* cq
     return (*fn)(ioRing, cqe);
 }
 /// @brief Dynamic wrapper for `PostQueuedCompletionStatus` (ord=1117 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnPostQueuedCompletionStatus = std::int32_t(CBNT_WINAPI*)(HANDLE completionPort, std::uint32_t dwNumberOfBytesTransferred, std::uintptr_t dwCompletionKey, void* overlapped);
+using TFnPostQueuedCompletionStatus = std::int32_t(CBNT_WINAPI*)(HANDLE completionPort, std::uint32_t dwNumberOfBytesTransferred, std::uintptr_t dwCompletionKey, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnPostQueuedCompletionStatus, LoadError> ResolvePostQueuedCompletionStatus() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnPostQueuedCompletionStatus>(s_cache, ModuleName, "PostQueuedCompletionStatus");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePostQueuedCompletionStatus(HANDLE completionPort, std::uint32_t dwNumberOfBytesTransferred, std::uintptr_t dwCompletionKey, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokePostQueuedCompletionStatus(HANDLE completionPort, std::uint32_t dwNumberOfBytesTransferred, std::uintptr_t dwCompletionKey, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolvePostQueuedCompletionStatus();
     if (!fn)
@@ -19779,68 +19779,68 @@ using TFnPrivMoveFileIdentityW = std::uintptr_t(CBNT_WINAPI*)(const wchar_t* dos
     return (*fn)(dosFileName, wideText, byteValue);
 }
 /// @brief Dynamic wrapper for `Process32First` (ord=1125 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnProcess32First = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* paletteEntry);
+using TFnProcess32First = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* pe);
 [[nodiscard]] inline std::expected<TFnProcess32First, LoadError> ResolveProcess32First() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnProcess32First>(s_cache, ModuleName, "Process32First");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32First(HANDLE hSnapshot, void* paletteEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32First(HANDLE hSnapshot, void* pe) noexcept
 {
     const auto fn = ResolveProcess32First();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, paletteEntry);
+    return (*fn)(hSnapshot, pe);
 }
 /// @brief Dynamic wrapper for `Process32FirstW` (ord=1126 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnProcess32FirstW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* paletteEntry);
+using TFnProcess32FirstW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* pe);
 [[nodiscard]] inline std::expected<TFnProcess32FirstW, LoadError> ResolveProcess32FirstW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnProcess32FirstW>(s_cache, ModuleName, "Process32FirstW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32FirstW(HANDLE hSnapshot, void* paletteEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32FirstW(HANDLE hSnapshot, void* pe) noexcept
 {
     const auto fn = ResolveProcess32FirstW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, paletteEntry);
+    return (*fn)(hSnapshot, pe);
 }
 /// @brief Dynamic wrapper for `Process32Next` (ord=1127 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnProcess32Next = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* paletteEntry);
+using TFnProcess32Next = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* pe);
 [[nodiscard]] inline std::expected<TFnProcess32Next, LoadError> ResolveProcess32Next() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnProcess32Next>(s_cache, ModuleName, "Process32Next");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32Next(HANDLE hSnapshot, void* paletteEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32Next(HANDLE hSnapshot, void* pe) noexcept
 {
     const auto fn = ResolveProcess32Next();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, paletteEntry);
+    return (*fn)(hSnapshot, pe);
 }
 /// @brief Dynamic wrapper for `Process32NextW` (ord=1128 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnProcess32NextW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* paletteEntry);
+using TFnProcess32NextW = std::int32_t(CBNT_WINAPI*)(HANDLE hSnapshot, void* pe);
 [[nodiscard]] inline std::expected<TFnProcess32NextW, LoadError> ResolveProcess32NextW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnProcess32NextW>(s_cache, ModuleName, "Process32NextW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32NextW(HANDLE hSnapshot, void* paletteEntry) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeProcess32NextW(HANDLE hSnapshot, void* pe) noexcept
 {
     const auto fn = ResolveProcess32NextW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hSnapshot, paletteEntry);
+    return (*fn)(hSnapshot, pe);
 }
 /// @brief Dynamic wrapper for `ProcessIdToSessionId` (ord=1129 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnProcessIdToSessionId = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwProcessId, std::uint32_t* pSessionId);
@@ -20163,13 +20163,13 @@ using TFnQueryActCtxWWorker = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags, vo
     return (*fn)(flags, actCtx, subInstance, ulInfoClass, buffer, buffer2, writtenOrRequired);
 }
 /// @brief Dynamic wrapper for `QueryDepthSList` (ord=1149 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlQueryDepthSList).
-using TFnQueryDepthSList = std::uint16_t(CBNT_WINAPI*)(void* listHead);
+using TFnQueryDepthSList = std::uint16_t(CBNT_WINAPI*)(SLIST_HEADER* listHead);
 [[nodiscard]] inline std::expected<TFnQueryDepthSList, LoadError> ResolveQueryDepthSList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnQueryDepthSList>(s_cache, ModuleName, "QueryDepthSList");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeQueryDepthSList(void* listHead) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeQueryDepthSList(SLIST_HEADER* listHead) noexcept
 {
     const auto fn = ResolveQueryDepthSList();
     if (!fn)
@@ -20339,13 +20339,13 @@ using TFnQueryMemoryResourceNotification = std::int32_t(CBNT_WINAPI*)(HANDLE res
     return (*fn)(resourceNotificationHandle, resourceState);
 }
 /// @brief Dynamic wrapper for `QueryPerformanceCounter` (ord=1160 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnQueryPerformanceCounter = std::int32_t(CBNT_WINAPI*)(void* performanceCount);
+using TFnQueryPerformanceCounter = std::int32_t(CBNT_WINAPI*)(LARGE_INTEGER* performanceCount);
 [[nodiscard]] inline std::expected<TFnQueryPerformanceCounter, LoadError> ResolveQueryPerformanceCounter() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnQueryPerformanceCounter>(s_cache, ModuleName, "QueryPerformanceCounter");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeQueryPerformanceCounter(void* performanceCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeQueryPerformanceCounter(LARGE_INTEGER* performanceCount) noexcept
 {
     const auto fn = ResolveQueryPerformanceCounter();
     if (!fn)
@@ -20355,13 +20355,13 @@ using TFnQueryPerformanceCounter = std::int32_t(CBNT_WINAPI*)(void* performanceC
     return (*fn)(performanceCount);
 }
 /// @brief Dynamic wrapper for `QueryPerformanceFrequency` (ord=1161 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnQueryPerformanceFrequency = std::int32_t(CBNT_WINAPI*)(void* frequency);
+using TFnQueryPerformanceFrequency = std::int32_t(CBNT_WINAPI*)(LARGE_INTEGER* frequency);
 [[nodiscard]] inline std::expected<TFnQueryPerformanceFrequency, LoadError> ResolveQueryPerformanceFrequency() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnQueryPerformanceFrequency>(s_cache, ModuleName, "QueryPerformanceFrequency");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeQueryPerformanceFrequency(void* frequency) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeQueryPerformanceFrequency(LARGE_INTEGER* frequency) noexcept
 {
     const auto fn = ResolveQueryPerformanceFrequency();
     if (!fn)
@@ -20403,13 +20403,13 @@ using TFnQueryProcessCycleTime = std::int32_t(CBNT_WINAPI*)(HANDLE processHandle
     return (*fn)(processHandle, cycleTime);
 }
 /// @brief Dynamic wrapper for `QueryProtectedPolicy` (ord=1164 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B | fwd=api-ms-win-core-processthreads-l1-1-2.QueryProtectedPolicy).
-using TFnQueryProtectedPolicy = std::int32_t(CBNT_WINAPI*)(const void* policyGuid, std::uintptr_t* policyValue);
+using TFnQueryProtectedPolicy = std::int32_t(CBNT_WINAPI*)(const GUID* policyGuid, std::uintptr_t* policyValue);
 [[nodiscard]] inline std::expected<TFnQueryProtectedPolicy, LoadError> ResolveQueryProtectedPolicy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnQueryProtectedPolicy>(s_cache, ModuleName, "QueryProtectedPolicy");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeQueryProtectedPolicy(const void* policyGuid, std::uintptr_t* policyValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeQueryProtectedPolicy(const GUID* policyGuid, std::uintptr_t* policyValue) noexcept
 {
     const auto fn = ResolveQueryProtectedPolicy();
     if (!fn)
@@ -20724,13 +20724,13 @@ using TFnRaiseException = void(CBNT_WINAPI*)(std::uint32_t dwExceptionCode, std:
     return {};
 }
 /// @brief Dynamic wrapper for `RaiseFailFastException` (ord=1184 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=kernelbase.RaiseFailFastException).
-using TFnRaiseFailFastException = void(CBNT_WINAPI*)(void* pExceptionRecord, const void* pContextRecord, std::uint32_t dwFlags);
+using TFnRaiseFailFastException = void(CBNT_WINAPI*)(EXCEPTION_RECORD* pExceptionRecord, CONTEXT* pContextRecord, std::uint32_t dwFlags);
 [[nodiscard]] inline std::expected<TFnRaiseFailFastException, LoadError> ResolveRaiseFailFastException() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRaiseFailFastException>(s_cache, ModuleName, "RaiseFailFastException");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRaiseFailFastException(void* pExceptionRecord, const void* pContextRecord, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRaiseFailFastException(EXCEPTION_RECORD* pExceptionRecord, CONTEXT* pContextRecord, std::uint32_t dwFlags) noexcept
 {
     const auto fn = ResolveRaiseFailFastException();
     if (!fn)
@@ -20950,13 +20950,13 @@ using TFnReadConsoleW = std::int32_t(CBNT_WINAPI*)(HANDLE hConsoleInput, void* b
     return (*fn)(hConsoleInput, buffer, nNumberOfCharsToRead, numberOfCharsRead, pInputControl);
 }
 /// @brief Dynamic wrapper for `ReadDirectoryChangesExW` (ord=1198 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnReadDirectoryChangesExW = std::int32_t(CBNT_WINAPI*)(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, void* overlapped, void* completionRoutine, std::uint32_t readDirectoryNotifyInformationClass);
+using TFnReadDirectoryChangesExW = std::int32_t(CBNT_WINAPI*)(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, OVERLAPPED* overlapped, void* completionRoutine, std::uint32_t readDirectoryNotifyInformationClass);
 [[nodiscard]] inline std::expected<TFnReadDirectoryChangesExW, LoadError> ResolveReadDirectoryChangesExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnReadDirectoryChangesExW>(s_cache, ModuleName, "ReadDirectoryChangesExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadDirectoryChangesExW(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, void* overlapped, void* completionRoutine, std::uint32_t readDirectoryNotifyInformationClass) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadDirectoryChangesExW(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, OVERLAPPED* overlapped, void* completionRoutine, std::uint32_t readDirectoryNotifyInformationClass) noexcept
 {
     const auto fn = ResolveReadDirectoryChangesExW();
     if (!fn)
@@ -20966,13 +20966,13 @@ using TFnReadDirectoryChangesExW = std::int32_t(CBNT_WINAPI*)(HANDLE hDirectory,
     return (*fn)(hDirectory, buffer, nBufferLength, bWatchSubtree, dwNotifyFilter, bytesReturned, overlapped, completionRoutine, readDirectoryNotifyInformationClass);
 }
 /// @brief Dynamic wrapper for `ReadDirectoryChangesW` (ord=1199 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=32B).
-using TFnReadDirectoryChangesW = std::int32_t(CBNT_WINAPI*)(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, void* overlapped, void* completionRoutine);
+using TFnReadDirectoryChangesW = std::int32_t(CBNT_WINAPI*)(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, OVERLAPPED* overlapped, void* completionRoutine);
 [[nodiscard]] inline std::expected<TFnReadDirectoryChangesW, LoadError> ResolveReadDirectoryChangesW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnReadDirectoryChangesW>(s_cache, ModuleName, "ReadDirectoryChangesW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadDirectoryChangesW(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, void* overlapped, void* completionRoutine) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadDirectoryChangesW(HANDLE hDirectory, void* buffer, std::uint32_t nBufferLength, std::int32_t bWatchSubtree, std::uint32_t dwNotifyFilter, std::uint32_t* bytesReturned, OVERLAPPED* overlapped, void* completionRoutine) noexcept
 {
     const auto fn = ResolveReadDirectoryChangesW();
     if (!fn)
@@ -20982,13 +20982,13 @@ using TFnReadDirectoryChangesW = std::int32_t(CBNT_WINAPI*)(HANDLE hDirectory, v
     return (*fn)(hDirectory, buffer, nBufferLength, bWatchSubtree, dwNotifyFilter, bytesReturned, overlapped, completionRoutine);
 }
 /// @brief Dynamic wrapper for `ReadFile` (ord=1200 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnReadFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, void* overlapped);
+using TFnReadFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnReadFile, LoadError> ResolveReadFile() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnReadFile>(s_cache, ModuleName, "ReadFile");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadFile(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadFile(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, std::uint32_t* numberOfBytesRead, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveReadFile();
     if (!fn)
@@ -20998,13 +20998,13 @@ using TFnReadFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* buffer, std::
     return (*fn)(hFile, buffer, nNumberOfBytesToRead, numberOfBytesRead, overlapped);
 }
 /// @brief Dynamic wrapper for `ReadFileEx` (ord=1201 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnReadFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, void* overlapped, void* completionRoutine);
+using TFnReadFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, OVERLAPPED* overlapped, void* completionRoutine);
 [[nodiscard]] inline std::expected<TFnReadFileEx, LoadError> ResolveReadFileEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnReadFileEx>(s_cache, ModuleName, "ReadFileEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadFileEx(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, void* overlapped, void* completionRoutine) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadFileEx(HANDLE hFile, void* buffer, std::uint32_t nNumberOfBytesToRead, OVERLAPPED* overlapped, void* completionRoutine) noexcept
 {
     const auto fn = ResolveReadFileEx();
     if (!fn)
@@ -21014,13 +21014,13 @@ using TFnReadFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* buffer, std
     return (*fn)(hFile, buffer, nNumberOfBytesToRead, overlapped, completionRoutine);
 }
 /// @brief Dynamic wrapper for `ReadFileScatter` (ord=1202 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnReadFileScatter = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToRead, std::uint32_t* reserved, void* overlapped);
+using TFnReadFileScatter = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToRead, std::uint32_t* reserved, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnReadFileScatter, LoadError> ResolveReadFileScatter() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnReadFileScatter>(s_cache, ModuleName, "ReadFileScatter");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadFileScatter(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToRead, std::uint32_t* reserved, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReadFileScatter(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToRead, std::uint32_t* reserved, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveReadFileScatter();
     if (!fn)
@@ -21110,13 +21110,13 @@ using TFnRegCopyTreeW = std::int32_t(CBNT_WINAPI*)(HKEY hKeySrc, const wchar_t* 
     return (*fn)(hKeySrc, subKey, hKeyDest);
 }
 /// @brief Dynamic wrapper for `RegCreateKeyExA` (ord=1208 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnRegCreateKeyExA = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const char* subKey, std::uint32_t reserved, char* buffer, std::uint32_t dwOptions, std::uint32_t samDesired, void* securityAttributes, HKEY* phkResult, std::uint32_t* disposition);
+using TFnRegCreateKeyExA = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const char* subKey, std::uint32_t reserved, char* buffer, std::uint32_t dwOptions, std::uint32_t samDesired, const SECURITY_ATTRIBUTES* securityAttributes, HKEY* phkResult, std::uint32_t* disposition);
 [[nodiscard]] inline std::expected<TFnRegCreateKeyExA, LoadError> ResolveRegCreateKeyExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegCreateKeyExA>(s_cache, ModuleName, "RegCreateKeyExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegCreateKeyExA(HKEY hKey, const char* subKey, std::uint32_t reserved, char* buffer, std::uint32_t dwOptions, std::uint32_t samDesired, void* securityAttributes, HKEY* phkResult, std::uint32_t* disposition) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegCreateKeyExA(HKEY hKey, const char* subKey, std::uint32_t reserved, char* buffer, std::uint32_t dwOptions, std::uint32_t samDesired, const SECURITY_ATTRIBUTES* securityAttributes, HKEY* phkResult, std::uint32_t* disposition) noexcept
 {
     const auto fn = ResolveRegCreateKeyExA();
     if (!fn)
@@ -21126,13 +21126,13 @@ using TFnRegCreateKeyExA = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const char* sub
     return (*fn)(hKey, subKey, reserved, buffer, dwOptions, samDesired, securityAttributes, phkResult, disposition);
 }
 /// @brief Dynamic wrapper for `RegCreateKeyExW` (ord=1209 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=36B).
-using TFnRegCreateKeyExW = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const wchar_t* subKey, std::uint32_t reserved, wchar_t* wideBuffer, std::uint32_t dwOptions, std::uint32_t samDesired, void* securityAttributes, HKEY* phkResult, std::uint32_t* disposition);
+using TFnRegCreateKeyExW = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const wchar_t* subKey, std::uint32_t reserved, wchar_t* wideBuffer, std::uint32_t dwOptions, std::uint32_t samDesired, const SECURITY_ATTRIBUTES* securityAttributes, HKEY* phkResult, std::uint32_t* disposition);
 [[nodiscard]] inline std::expected<TFnRegCreateKeyExW, LoadError> ResolveRegCreateKeyExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegCreateKeyExW>(s_cache, ModuleName, "RegCreateKeyExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegCreateKeyExW(HKEY hKey, const wchar_t* subKey, std::uint32_t reserved, wchar_t* wideBuffer, std::uint32_t dwOptions, std::uint32_t samDesired, void* securityAttributes, HKEY* phkResult, std::uint32_t* disposition) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegCreateKeyExW(HKEY hKey, const wchar_t* subKey, std::uint32_t reserved, wchar_t* wideBuffer, std::uint32_t dwOptions, std::uint32_t samDesired, const SECURITY_ATTRIBUTES* securityAttributes, HKEY* phkResult, std::uint32_t* disposition) noexcept
 {
     const auto fn = ResolveRegCreateKeyExW();
     if (!fn)
@@ -21622,13 +21622,13 @@ using TFnRegRestoreKeyW = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const wchar_t* f
     return (*fn)(hKey, file, dwFlags);
 }
 /// @brief Dynamic wrapper for `RegSaveKeyExA` (ord=1240 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnRegSaveKeyExA = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const char* file, void* securityAttributes, std::uint32_t flags);
+using TFnRegSaveKeyExA = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const char* file, const SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnRegSaveKeyExA, LoadError> ResolveRegSaveKeyExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegSaveKeyExA>(s_cache, ModuleName, "RegSaveKeyExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegSaveKeyExA(HKEY hKey, const char* file, void* securityAttributes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegSaveKeyExA(HKEY hKey, const char* file, const SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveRegSaveKeyExA();
     if (!fn)
@@ -21638,13 +21638,13 @@ using TFnRegSaveKeyExA = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const char* file,
     return (*fn)(hKey, file, securityAttributes, flags);
 }
 /// @brief Dynamic wrapper for `RegSaveKeyExW` (ord=1241 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnRegSaveKeyExW = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const wchar_t* file, void* securityAttributes, std::uint32_t flags);
+using TFnRegSaveKeyExW = std::int32_t(CBNT_WINAPI*)(HKEY hKey, const wchar_t* file, const SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnRegSaveKeyExW, LoadError> ResolveRegSaveKeyExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegSaveKeyExW>(s_cache, ModuleName, "RegSaveKeyExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegSaveKeyExW(HKEY hKey, const wchar_t* file, void* securityAttributes, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegSaveKeyExW(HKEY hKey, const wchar_t* file, const SECURITY_ATTRIBUTES* securityAttributes, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveRegSaveKeyExW();
     if (!fn)
@@ -21879,13 +21879,13 @@ using TFnRegisterWaitForSingleObjectEx = HANDLE(CBNT_WINAPI*)(HANDLE hObject, vo
     return (*fn)(hObject, callback, context, dwMilliseconds, dwFlags);
 }
 /// @brief Dynamic wrapper for `RegisterWaitUntilOOBECompleted` (ord=1256 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnRegisterWaitUntilOOBECompleted = std::int32_t(CBNT_WINAPI*)(void* OOBECompletedCallback, void* callbackContext, void* waitHandle);
+using TFnRegisterWaitUntilOOBECompleted = std::int32_t(CBNT_WINAPI*)(void* OOBECompletedCallback, void* callbackContext, void** waitHandle);
 [[nodiscard]] inline std::expected<TFnRegisterWaitUntilOOBECompleted, LoadError> ResolveRegisterWaitUntilOOBECompleted() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegisterWaitUntilOOBECompleted>(s_cache, ModuleName, "RegisterWaitUntilOOBECompleted");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegisterWaitUntilOOBECompleted(void* OOBECompletedCallback, void* callbackContext, void* waitHandle) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRegisterWaitUntilOOBECompleted(void* OOBECompletedCallback, void* callbackContext, void** waitHandle) noexcept
 {
     const auto fn = ResolveRegisterWaitUntilOOBECompleted();
     if (!fn)
@@ -22530,13 +22530,13 @@ using TFnRtlAddFunctionTable = std::uint8_t(__cdecl*)(void* functionTable, std::
     return (*fn)(functionTable, entryCount, baseAddress);
 }
 /// @brief Dynamic wrapper for `RtlCaptureContext` (ord=1296 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRtlCaptureContext = void(CBNT_WINAPI*)(const void* contextRecord);
+using TFnRtlCaptureContext = void(CBNT_WINAPI*)(CONTEXT* contextRecord);
 [[nodiscard]] inline std::expected<TFnRtlCaptureContext, LoadError> ResolveRtlCaptureContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlCaptureContext>(s_cache, ModuleName, "RtlCaptureContext");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlCaptureContext(const void* contextRecord) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlCaptureContext(CONTEXT* contextRecord) noexcept
 {
     const auto fn = ResolveRtlCaptureContext();
     if (!fn)
@@ -22547,13 +22547,13 @@ using TFnRtlCaptureContext = void(CBNT_WINAPI*)(const void* contextRecord);
     return {};
 }
 /// @brief Dynamic wrapper for `RtlCaptureStackBackTrace` (ord=1297 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=16B | fwd=NTDLL.RtlCaptureStackBackTrace).
-using TFnRtlCaptureStackBackTrace = std::uint16_t(CBNT_WINAPI*)(std::uint32_t framesToSkip, std::uint32_t framesToCapture, void* backTrace, std::uint32_t* backTraceHash);
+using TFnRtlCaptureStackBackTrace = std::uint16_t(CBNT_WINAPI*)(std::uint32_t framesToSkip, std::uint32_t framesToCapture, void** backTrace, std::uint32_t* backTraceHash);
 [[nodiscard]] inline std::expected<TFnRtlCaptureStackBackTrace, LoadError> ResolveRtlCaptureStackBackTrace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlCaptureStackBackTrace>(s_cache, ModuleName, "RtlCaptureStackBackTrace");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRtlCaptureStackBackTrace(std::uint32_t framesToSkip, std::uint32_t framesToCapture, void* backTrace, std::uint32_t* backTraceHash) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRtlCaptureStackBackTrace(std::uint32_t framesToSkip, std::uint32_t framesToCapture, void** backTrace, std::uint32_t* backTraceHash) noexcept
 {
     const auto fn = ResolveRtlCaptureStackBackTrace();
     if (!fn)
@@ -22612,20 +22612,20 @@ using TFnRtlDeleteFunctionTable = std::uint8_t(__cdecl*)(void* functionTable);
     return (*fn)(functionTable);
 }
 /// @brief Dynamic wrapper for `RtlFillMemory` (ord=1301 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnRtlFillMemory = void(CBNT_WINAPI*)(void* context, std::size_t length, std::uint8_t fill);
+using TFnRtlFillMemory = void(CBNT_WINAPI*)(void* destination, std::size_t length, std::uint8_t fill);
 [[nodiscard]] inline std::expected<TFnRtlFillMemory, LoadError> ResolveRtlFillMemory() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlFillMemory>(s_cache, ModuleName, "RtlFillMemory");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlFillMemory(void* context, std::size_t length, std::uint8_t fill) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlFillMemory(void* destination, std::size_t length, std::uint8_t fill) noexcept
 {
     const auto fn = ResolveRtlFillMemory();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context, length, fill);
+    (*fn)(destination, length, fill);
     return {};
 }
 /// @brief Dynamic wrapper for `RtlInstallFunctionTableCallback` (ord=1302 | minBuild=26100 | abi=sdk_header_no_wow).
@@ -22694,13 +22694,13 @@ using TFnRtlMoveMemory = void(CBNT_WINAPI*)(void* destination, const void* sourc
     return {};
 }
 /// @brief Dynamic wrapper for `RtlPcToFileHeader` (ord=1306 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRtlPcToFileHeader = void*(CBNT_WINAPI*)(void* pcValue, void* baseOfImage);
+using TFnRtlPcToFileHeader = void*(CBNT_WINAPI*)(void* pcValue, void** baseOfImage);
 [[nodiscard]] inline std::expected<TFnRtlPcToFileHeader, LoadError> ResolveRtlPcToFileHeader() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlPcToFileHeader>(s_cache, ModuleName, "RtlPcToFileHeader");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeRtlPcToFileHeader(void* pcValue, void* baseOfImage) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeRtlPcToFileHeader(void* pcValue, void** baseOfImage) noexcept
 {
     const auto fn = ResolveRtlPcToFileHeader();
     if (!fn)
@@ -22710,13 +22710,13 @@ using TFnRtlPcToFileHeader = void*(CBNT_WINAPI*)(void* pcValue, void* baseOfImag
     return (*fn)(pcValue, baseOfImage);
 }
 /// @brief Dynamic wrapper for `RtlRaiseException` (ord=1307 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlRaiseException = void(CBNT_WINAPI*)(void* exceptionRecord);
+using TFnRtlRaiseException = void(CBNT_WINAPI*)(EXCEPTION_RECORD* exceptionRecord);
 [[nodiscard]] inline std::expected<TFnRtlRaiseException, LoadError> ResolveRtlRaiseException() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlRaiseException>(s_cache, ModuleName, "RtlRaiseException");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlRaiseException(void* exceptionRecord) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlRaiseException(EXCEPTION_RECORD* exceptionRecord) noexcept
 {
     const auto fn = ResolveRtlRaiseException();
     if (!fn)
@@ -22727,13 +22727,13 @@ using TFnRtlRaiseException = void(CBNT_WINAPI*)(void* exceptionRecord);
     return {};
 }
 /// @brief Dynamic wrapper for `RtlRestoreContext` (ord=1308 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlRestoreContext = void(__cdecl*)(const void* contextRecord, void* exceptionRecord);
+using TFnRtlRestoreContext = void(__cdecl*)(CONTEXT* contextRecord, void* exceptionRecord);
 [[nodiscard]] inline std::expected<TFnRtlRestoreContext, LoadError> ResolveRtlRestoreContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlRestoreContext>(s_cache, ModuleName, "RtlRestoreContext");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlRestoreContext(const void* contextRecord, void* exceptionRecord) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlRestoreContext(CONTEXT* contextRecord, void* exceptionRecord) noexcept
 {
     const auto fn = ResolveRtlRestoreContext();
     if (!fn)
@@ -22744,13 +22744,13 @@ using TFnRtlRestoreContext = void(__cdecl*)(const void* contextRecord, void* exc
     return {};
 }
 /// @brief Dynamic wrapper for `RtlUnwind` (ord=1309 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnRtlUnwind = void(CBNT_WINAPI*)(void* targetFrame, void* targetIp, void* exceptionRecord, void* returnValue);
+using TFnRtlUnwind = void(CBNT_WINAPI*)(void* targetFrame, void* targetIp, EXCEPTION_RECORD* exceptionRecord, void* returnValue);
 [[nodiscard]] inline std::expected<TFnRtlUnwind, LoadError> ResolveRtlUnwind() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlUnwind>(s_cache, ModuleName, "RtlUnwind");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlUnwind(void* targetFrame, void* targetIp, void* exceptionRecord, void* returnValue) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlUnwind(void* targetFrame, void* targetIp, EXCEPTION_RECORD* exceptionRecord, void* returnValue) noexcept
 {
     const auto fn = ResolveRtlUnwind();
     if (!fn)
@@ -22761,13 +22761,13 @@ using TFnRtlUnwind = void(CBNT_WINAPI*)(void* targetFrame, void* targetIp, void*
     return {};
 }
 /// @brief Dynamic wrapper for `RtlUnwindEx` (ord=1310 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlUnwindEx = void(CBNT_WINAPI*)(void* targetFrame, void* targetIp, void* exceptionRecord, void* returnValue, const void* contextRecord, void* historyTable);
+using TFnRtlUnwindEx = void(CBNT_WINAPI*)(void* targetFrame, void* targetIp, EXCEPTION_RECORD* exceptionRecord, void* returnValue, CONTEXT* contextRecord, void* historyTable);
 [[nodiscard]] inline std::expected<TFnRtlUnwindEx, LoadError> ResolveRtlUnwindEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlUnwindEx>(s_cache, ModuleName, "RtlUnwindEx");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlUnwindEx(void* targetFrame, void* targetIp, void* exceptionRecord, void* returnValue, const void* contextRecord, void* historyTable) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlUnwindEx(void* targetFrame, void* targetIp, EXCEPTION_RECORD* exceptionRecord, void* returnValue, CONTEXT* contextRecord, void* historyTable) noexcept
 {
     const auto fn = ResolveRtlUnwindEx();
     if (!fn)
@@ -22778,13 +22778,13 @@ using TFnRtlUnwindEx = void(CBNT_WINAPI*)(void* targetFrame, void* targetIp, voi
     return {};
 }
 /// @brief Dynamic wrapper for `RtlVirtualUnwind` (ord=1311 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlVirtualUnwind = void*(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers);
+using TFnRtlVirtualUnwind = void*(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, CONTEXT* contextRecord, void** handlerData, std::uint64_t* establisherFrame, void* contextPointers);
 [[nodiscard]] inline std::expected<TFnRtlVirtualUnwind, LoadError> ResolveRtlVirtualUnwind() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlVirtualUnwind>(s_cache, ModuleName, "RtlVirtualUnwind");
 }
-[[nodiscard]] inline std::expected<void*, LoadError> InvokeRtlVirtualUnwind(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers) noexcept
+[[nodiscard]] inline std::expected<void*, LoadError> InvokeRtlVirtualUnwind(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, CONTEXT* contextRecord, void** handlerData, std::uint64_t* establisherFrame, void* contextPointers) noexcept
 {
     const auto fn = ResolveRtlVirtualUnwind();
     if (!fn)
@@ -22794,13 +22794,13 @@ using TFnRtlVirtualUnwind = void*(CBNT_WINAPI*)(std::uint32_t handlerType, std::
     return (*fn)(handlerType, imageBase, controlPc, functionEntry, contextRecord, handlerData, establisherFrame, contextPointers);
 }
 /// @brief Dynamic wrapper for `RtlVirtualUnwind2` (ord=1312 | minBuild=26100 | abi=sdk_header_no_wow).
-using TFnRtlVirtualUnwind2 = std::int32_t(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, std::uint8_t* machineFrameUnwound, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags);
+using TFnRtlVirtualUnwind2 = std::int32_t(CBNT_WINAPI*)(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, CONTEXT* contextRecord, std::uint8_t* machineFrameUnwound, void** handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags);
 [[nodiscard]] inline std::expected<TFnRtlVirtualUnwind2, LoadError> ResolveRtlVirtualUnwind2() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlVirtualUnwind2>(s_cache, ModuleName, "RtlVirtualUnwind2");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRtlVirtualUnwind2(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, const void* contextRecord, std::uint8_t* machineFrameUnwound, void* handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRtlVirtualUnwind2(std::uint32_t handlerType, std::uint64_t imageBase, std::uint64_t controlPc, const void* functionEntry, CONTEXT* contextRecord, std::uint8_t* machineFrameUnwound, void** handlerData, std::uint64_t* establisherFrame, void* contextPointers, std::uint64_t* lowLimit, std::uint64_t* highLimit, void* handlerRoutine, std::uint32_t unwindFlags) noexcept
 {
     const auto fn = ResolveRtlVirtualUnwind2();
     if (!fn)
@@ -22810,20 +22810,20 @@ using TFnRtlVirtualUnwind2 = std::int32_t(CBNT_WINAPI*)(std::uint32_t handlerTyp
     return (*fn)(handlerType, imageBase, controlPc, functionEntry, contextRecord, machineFrameUnwound, handlerData, establisherFrame, contextPointers, lowLimit, highLimit, handlerRoutine, unwindFlags);
 }
 /// @brief Dynamic wrapper for `RtlZeroMemory` (ord=1313 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B | fwd=NTDLL.RtlZeroMemory).
-using TFnRtlZeroMemory = void(CBNT_WINAPI*)(void* context, std::size_t length);
+using TFnRtlZeroMemory = void(CBNT_WINAPI*)(void* destination, std::size_t length);
 [[nodiscard]] inline std::expected<TFnRtlZeroMemory, LoadError> ResolveRtlZeroMemory() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRtlZeroMemory>(s_cache, ModuleName, "RtlZeroMemory");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlZeroMemory(void* context, std::size_t length) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeRtlZeroMemory(void* destination, std::size_t length) noexcept
 {
     const auto fn = ResolveRtlZeroMemory();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context, length);
+    (*fn)(destination, length);
     return {};
 }
 /// @brief Dynamic wrapper for `ScrollConsoleScreenBufferA` (ord=1314 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
@@ -22971,20 +22971,20 @@ using TFnSetCommBreak = std::int32_t(CBNT_WINAPI*)(HANDLE hFile);
     return (*fn)(hFile);
 }
 /// @brief Dynamic wrapper for `SetCommConfig` (ord=1323 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetCommConfig = std::int32_t(CBNT_WINAPI*)(HANDLE hCommDev, const void* inputBuffer, std::uint32_t dwSize);
+using TFnSetCommConfig = std::int32_t(CBNT_WINAPI*)(HANDLE hCommDev, const void* cc, std::uint32_t dwSize);
 [[nodiscard]] inline std::expected<TFnSetCommConfig, LoadError> ResolveSetCommConfig() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetCommConfig>(s_cache, ModuleName, "SetCommConfig");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetCommConfig(HANDLE hCommDev, const void* inputBuffer, std::uint32_t dwSize) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetCommConfig(HANDLE hCommDev, const void* cc, std::uint32_t dwSize) noexcept
 {
     const auto fn = ResolveSetCommConfig();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hCommDev, inputBuffer, dwSize);
+    return (*fn)(hCommDev, cc, dwSize);
 }
 /// @brief Dynamic wrapper for `SetCommMask` (ord=1324 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSetCommMask = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwEvtMask);
@@ -23003,20 +23003,20 @@ using TFnSetCommMask = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dw
     return (*fn)(hFile, dwEvtMask);
 }
 /// @brief Dynamic wrapper for `SetCommState` (ord=1325 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetCommState = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* context);
+using TFnSetCommState = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, void* dcb);
 [[nodiscard]] inline std::expected<TFnSetCommState, LoadError> ResolveSetCommState() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetCommState>(s_cache, ModuleName, "SetCommState");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetCommState(HANDLE hFile, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetCommState(HANDLE hFile, void* dcb) noexcept
 {
     const auto fn = ResolveSetCommState();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hFile, context);
+    return (*fn)(hFile, dcb);
 }
 /// @brief Dynamic wrapper for `SetCommTimeouts` (ord=1326 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSetCommTimeouts = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* commTimeouts);
@@ -23611,13 +23611,13 @@ using TFnSetConsoleWindowInfo = std::int32_t(CBNT_WINAPI*)(HANDLE hConsoleOutput
     return (*fn)(hConsoleOutput, bAbsolute, consoleWindow);
 }
 /// @brief Dynamic wrapper for `SetCriticalSectionSpinCount` (ord=1363 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=8B | fwd=NTDLL.RtlSetCriticalSectionSpinCount).
-using TFnSetCriticalSectionSpinCount = std::int32_t(CBNT_WINAPI*)(void* criticalSection, std::uint32_t spinCount);
+using TFnSetCriticalSectionSpinCount = std::int32_t(CBNT_WINAPI*)(CRITICAL_SECTION* criticalSection, std::uint32_t spinCount);
 [[nodiscard]] inline std::expected<TFnSetCriticalSectionSpinCount, LoadError> ResolveSetCriticalSectionSpinCount() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetCriticalSectionSpinCount>(s_cache, ModuleName, "SetCriticalSectionSpinCount");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetCriticalSectionSpinCount(void* criticalSection, std::uint32_t spinCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetCriticalSectionSpinCount(CRITICAL_SECTION* criticalSection, std::uint32_t spinCount) noexcept
 {
     const auto fn = ResolveSetCriticalSectionSpinCount();
     if (!fn)
@@ -23675,36 +23675,36 @@ using TFnSetCurrentDirectoryW = std::int32_t(CBNT_WINAPI*)(const wchar_t* pathNa
     return (*fn)(pathName);
 }
 /// @brief Dynamic wrapper for `SetDefaultCommConfigA` (ord=1367 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetDefaultCommConfigA = std::int32_t(CBNT_WINAPI*)(const char* name, const void* inputBuffer, std::uint32_t dwSize);
+using TFnSetDefaultCommConfigA = std::int32_t(CBNT_WINAPI*)(const char* name, const void* cc, std::uint32_t dwSize);
 [[nodiscard]] inline std::expected<TFnSetDefaultCommConfigA, LoadError> ResolveSetDefaultCommConfigA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetDefaultCommConfigA>(s_cache, ModuleName, "SetDefaultCommConfigA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDefaultCommConfigA(const char* name, const void* inputBuffer, std::uint32_t dwSize) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDefaultCommConfigA(const char* name, const void* cc, std::uint32_t dwSize) noexcept
 {
     const auto fn = ResolveSetDefaultCommConfigA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name, inputBuffer, dwSize);
+    return (*fn)(name, cc, dwSize);
 }
 /// @brief Dynamic wrapper for `SetDefaultCommConfigW` (ord=1368 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetDefaultCommConfigW = std::int32_t(CBNT_WINAPI*)(const wchar_t* name, const void* inputBuffer, std::uint32_t dwSize);
+using TFnSetDefaultCommConfigW = std::int32_t(CBNT_WINAPI*)(const wchar_t* name, const void* cc, std::uint32_t dwSize);
 [[nodiscard]] inline std::expected<TFnSetDefaultCommConfigW, LoadError> ResolveSetDefaultCommConfigW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetDefaultCommConfigW>(s_cache, ModuleName, "SetDefaultCommConfigW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDefaultCommConfigW(const wchar_t* name, const void* inputBuffer, std::uint32_t dwSize) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDefaultCommConfigW(const wchar_t* name, const void* cc, std::uint32_t dwSize) noexcept
 {
     const auto fn = ResolveSetDefaultCommConfigW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(name, inputBuffer, dwSize);
+    return (*fn)(name, cc, dwSize);
 }
 /// @brief Dynamic wrapper for `SetDefaultDllDirectories` (ord=1369 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B | fwd=api-ms-win-core-libraryloader-l1-1-0.SetDefaultDllDirectories).
 using TFnSetDefaultDllDirectories = std::int32_t(CBNT_WINAPI*)(std::uint32_t directoryFlags);
@@ -24078,13 +24078,13 @@ using TFnSetFilePointer = std::uint32_t(CBNT_WINAPI*)(HANDLE hFile, std::int32_t
     return (*fn)(hFile, lDistanceToMove, distanceToMoveHigh, dwMoveMethod);
 }
 /// @brief Dynamic wrapper for `SetFilePointerEx` (ord=1392 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnSetFilePointerEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, LARGE_INTEGER liDistanceToMove, void* newFilePointer, std::uint32_t dwMoveMethod);
+using TFnSetFilePointerEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, LARGE_INTEGER liDistanceToMove, LARGE_INTEGER* newFilePointer, std::uint32_t dwMoveMethod);
 [[nodiscard]] inline std::expected<TFnSetFilePointerEx, LoadError> ResolveSetFilePointerEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetFilePointerEx>(s_cache, ModuleName, "SetFilePointerEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetFilePointerEx(HANDLE hFile, LARGE_INTEGER liDistanceToMove, void* newFilePointer, std::uint32_t dwMoveMethod) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetFilePointerEx(HANDLE hFile, LARGE_INTEGER liDistanceToMove, LARGE_INTEGER* newFilePointer, std::uint32_t dwMoveMethod) noexcept
 {
     const auto fn = ResolveSetFilePointerEx();
     if (!fn)
@@ -24126,13 +24126,13 @@ using TFnSetFileShortNameW = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const wcha
     return (*fn)(hFile, shortName);
 }
 /// @brief Dynamic wrapper for `SetFileTime` (ord=1395 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetFileTime = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* creationTime, const void* lastAccessTime, const void* lastWriteTime);
+using TFnSetFileTime = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const FILETIME* creationTime, const FILETIME* lastAccessTime, const FILETIME* lastWriteTime);
 [[nodiscard]] inline std::expected<TFnSetFileTime, LoadError> ResolveSetFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetFileTime>(s_cache, ModuleName, "SetFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetFileTime(HANDLE hFile, const void* creationTime, const void* lastAccessTime, const void* lastWriteTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetFileTime(HANDLE hFile, const FILETIME* creationTime, const FILETIME* lastAccessTime, const FILETIME* lastWriteTime) noexcept
 {
     const auto fn = ResolveSetFileTime();
     if (!fn)
@@ -24367,13 +24367,13 @@ using TFnSetLocalPrimaryComputerNameW = std::uint32_t(CBNT_WINAPI*)(wchar_t* buf
     return (*fn)(buf2, value);
 }
 /// @brief Dynamic wrapper for `SetLocalTime` (ord=1410 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnSetLocalTime = std::int32_t(CBNT_WINAPI*)(const void* systemTime);
+using TFnSetLocalTime = std::int32_t(CBNT_WINAPI*)(const SYSTEMTIME* systemTime);
 [[nodiscard]] inline std::expected<TFnSetLocalTime, LoadError> ResolveSetLocalTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetLocalTime>(s_cache, ModuleName, "SetLocalTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetLocalTime(const void* systemTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetLocalTime(const SYSTEMTIME* systemTime) noexcept
 {
     const auto fn = ResolveSetLocalTime();
     if (!fn)
@@ -24543,13 +24543,13 @@ using TFnSetProcessDEPPolicy = std::int32_t(CBNT_WINAPI*)(std::uint32_t dwFlags)
     return (*fn)(dwFlags);
 }
 /// @brief Dynamic wrapper for `SetProcessDefaultCpuSetMasks` (ord=1421 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-processthreads-l1-1-6.SetProcessDefaultCpuSetMasks).
-using TFnSetProcessDefaultCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE process, void* cpuSetMasks, std::uint16_t cpuSetMaskCount);
+using TFnSetProcessDefaultCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE process, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount);
 [[nodiscard]] inline std::expected<TFnSetProcessDefaultCpuSetMasks, LoadError> ResolveSetProcessDefaultCpuSetMasks() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetProcessDefaultCpuSetMasks>(s_cache, ModuleName, "SetProcessDefaultCpuSetMasks");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetProcessDefaultCpuSetMasks(HANDLE process, void* cpuSetMasks, std::uint16_t cpuSetMaskCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetProcessDefaultCpuSetMasks(HANDLE process, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount) noexcept
 {
     const auto fn = ResolveSetProcessDefaultCpuSetMasks();
     if (!fn)
@@ -24719,13 +24719,13 @@ using TFnSetProcessWorkingSetSizeEx = std::int32_t(CBNT_WINAPI*)(HANDLE hProcess
     return (*fn)(hProcess, dwMinimumWorkingSetSize, dwMaximumWorkingSetSize, flags);
 }
 /// @brief Dynamic wrapper for `SetProtectedPolicy` (ord=1432 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-processthreads-l1-1-2.SetProtectedPolicy).
-using TFnSetProtectedPolicy = std::int32_t(CBNT_WINAPI*)(const void* policyGuid, std::uintptr_t policyValue, std::uintptr_t* oldPolicyValue);
+using TFnSetProtectedPolicy = std::int32_t(CBNT_WINAPI*)(const GUID* policyGuid, std::uintptr_t policyValue, std::uintptr_t* oldPolicyValue);
 [[nodiscard]] inline std::expected<TFnSetProtectedPolicy, LoadError> ResolveSetProtectedPolicy() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetProtectedPolicy>(s_cache, ModuleName, "SetProtectedPolicy");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetProtectedPolicy(const void* policyGuid, std::uintptr_t policyValue, std::uintptr_t* oldPolicyValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetProtectedPolicy(const GUID* policyGuid, std::uintptr_t policyValue, std::uintptr_t* oldPolicyValue) noexcept
 {
     const auto fn = ResolveSetProtectedPolicy();
     if (!fn)
@@ -24815,13 +24815,13 @@ using TFnSetSystemPowerState = std::int32_t(CBNT_WINAPI*)(std::int32_t fSuspend,
     return (*fn)(fSuspend, fForce);
 }
 /// @brief Dynamic wrapper for `SetSystemTime` (ord=1438 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnSetSystemTime = std::int32_t(CBNT_WINAPI*)(const void* systemTime);
+using TFnSetSystemTime = std::int32_t(CBNT_WINAPI*)(const SYSTEMTIME* systemTime);
 [[nodiscard]] inline std::expected<TFnSetSystemTime, LoadError> ResolveSetSystemTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetSystemTime>(s_cache, ModuleName, "SetSystemTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetSystemTime(const void* systemTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetSystemTime(const SYSTEMTIME* systemTime) noexcept
 {
     const auto fn = ResolveSetSystemTime();
     if (!fn)
@@ -24911,13 +24911,13 @@ using TFnSetThreadAffinityMask = std::uintptr_t(CBNT_WINAPI*)(HANDLE hThread, st
     return (*fn)(hThread, dwThreadAffinityMask);
 }
 /// @brief Dynamic wrapper for `SetThreadContext` (ord=1444 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetThreadContext = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, const void* context);
+using TFnSetThreadContext = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, const CONTEXT* context);
 [[nodiscard]] inline std::expected<TFnSetThreadContext, LoadError> ResolveSetThreadContext() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetThreadContext>(s_cache, ModuleName, "SetThreadContext");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadContext(HANDLE hThread, const void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadContext(HANDLE hThread, const CONTEXT* context) noexcept
 {
     const auto fn = ResolveSetThreadContext();
     if (!fn)
@@ -24975,13 +24975,13 @@ using TFnSetThreadExecutionState = std::uint32_t(CBNT_WINAPI*)(std::uint32_t esF
     return (*fn)(esFlags);
 }
 /// @brief Dynamic wrapper for `SetThreadGroupAffinity` (ord=1448 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetThreadGroupAffinity = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, const void* groupAffinity, void* previousGroupAffinity);
+using TFnSetThreadGroupAffinity = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, const void* groupAffinity, GROUP_AFFINITY* previousGroupAffinity);
 [[nodiscard]] inline std::expected<TFnSetThreadGroupAffinity, LoadError> ResolveSetThreadGroupAffinity() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetThreadGroupAffinity>(s_cache, ModuleName, "SetThreadGroupAffinity");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadGroupAffinity(HANDLE hThread, const void* groupAffinity, void* previousGroupAffinity) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadGroupAffinity(HANDLE hThread, const void* groupAffinity, GROUP_AFFINITY* previousGroupAffinity) noexcept
 {
     const auto fn = ResolveSetThreadGroupAffinity();
     if (!fn)
@@ -25103,13 +25103,13 @@ using TFnSetThreadPriorityBoost = std::int32_t(CBNT_WINAPI*)(HANDLE hThread, std
     return (*fn)(hThread, bDisablePriorityBoost);
 }
 /// @brief Dynamic wrapper for `SetThreadSelectedCpuSetMasks` (ord=1456 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-processthreads-l1-1-6.SetThreadSelectedCpuSetMasks).
-using TFnSetThreadSelectedCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE thread, void* cpuSetMasks, std::uint16_t cpuSetMaskCount);
+using TFnSetThreadSelectedCpuSetMasks = std::int32_t(CBNT_WINAPI*)(HANDLE thread, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount);
 [[nodiscard]] inline std::expected<TFnSetThreadSelectedCpuSetMasks, LoadError> ResolveSetThreadSelectedCpuSetMasks() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetThreadSelectedCpuSetMasks>(s_cache, ModuleName, "SetThreadSelectedCpuSetMasks");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadSelectedCpuSetMasks(HANDLE thread, void* cpuSetMasks, std::uint16_t cpuSetMaskCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadSelectedCpuSetMasks(HANDLE thread, GROUP_AFFINITY* cpuSetMasks, std::uint16_t cpuSetMaskCount) noexcept
 {
     const auto fn = ResolveSetThreadSelectedCpuSetMasks();
     if (!fn)
@@ -25232,13 +25232,13 @@ using TFnSetThreadpoolThreadMinimum = std::int32_t(CBNT_WINAPI*)(void* ptpp, std
     return (*fn)(ptpp, cthrdMic);
 }
 /// @brief Dynamic wrapper for `SetThreadpoolTimer` (ord=1464 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=16B | fwd=NTDLL.TpSetTimer).
-using TFnSetThreadpoolTimer = void(CBNT_WINAPI*)(void* tpTimer, void* largeInteger, std::uint32_t unsignedlong, std::uint32_t unsignedlong2);
+using TFnSetThreadpoolTimer = void(CBNT_WINAPI*)(void* tpTimer, FILETIME* largeInteger, std::uint32_t unsignedlong, std::uint32_t unsignedlong2);
 [[nodiscard]] inline std::expected<TFnSetThreadpoolTimer, LoadError> ResolveSetThreadpoolTimer() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetThreadpoolTimer>(s_cache, ModuleName, "SetThreadpoolTimer");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeSetThreadpoolTimer(void* tpTimer, void* largeInteger, std::uint32_t unsignedlong, std::uint32_t unsignedlong2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeSetThreadpoolTimer(void* tpTimer, FILETIME* largeInteger, std::uint32_t unsignedlong, std::uint32_t unsignedlong2) noexcept
 {
     const auto fn = ResolveSetThreadpoolTimer();
     if (!fn)
@@ -25249,13 +25249,13 @@ using TFnSetThreadpoolTimer = void(CBNT_WINAPI*)(void* tpTimer, void* largeInteg
     return {};
 }
 /// @brief Dynamic wrapper for `SetThreadpoolTimerEx` (ord=1465 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=16B | fwd=NTDLL.TpSetTimerEx).
-using TFnSetThreadpoolTimerEx = std::int32_t(CBNT_WINAPI*)(void* baseAddress, void* objectPointer, std::uint32_t unsignedlong, std::uint32_t unsignedlong2);
+using TFnSetThreadpoolTimerEx = std::int32_t(CBNT_WINAPI*)(void* baseAddress, FILETIME* objectPointer, std::uint32_t unsignedlong, std::uint32_t unsignedlong2);
 [[nodiscard]] inline std::expected<TFnSetThreadpoolTimerEx, LoadError> ResolveSetThreadpoolTimerEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetThreadpoolTimerEx>(s_cache, ModuleName, "SetThreadpoolTimerEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadpoolTimerEx(void* baseAddress, void* objectPointer, std::uint32_t unsignedlong, std::uint32_t unsignedlong2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadpoolTimerEx(void* baseAddress, FILETIME* objectPointer, std::uint32_t unsignedlong, std::uint32_t unsignedlong2) noexcept
 {
     const auto fn = ResolveSetThreadpoolTimerEx();
     if (!fn)
@@ -25265,13 +25265,13 @@ using TFnSetThreadpoolTimerEx = std::int32_t(CBNT_WINAPI*)(void* baseAddress, vo
     return (*fn)(baseAddress, objectPointer, unsignedlong, unsignedlong2);
 }
 /// @brief Dynamic wrapper for `SetThreadpoolWait` (ord=1466 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.TpSetWait).
-using TFnSetThreadpoolWait = void(CBNT_WINAPI*)(void* apcContext, HANDLE targetObjectHandle, void* objectPointer);
+using TFnSetThreadpoolWait = void(CBNT_WINAPI*)(void* apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer);
 [[nodiscard]] inline std::expected<TFnSetThreadpoolWait, LoadError> ResolveSetThreadpoolWait() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetThreadpoolWait>(s_cache, ModuleName, "SetThreadpoolWait");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeSetThreadpoolWait(void* apcContext, HANDLE targetObjectHandle, void* objectPointer) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeSetThreadpoolWait(void* apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer) noexcept
 {
     const auto fn = ResolveSetThreadpoolWait();
     if (!fn)
@@ -25282,13 +25282,13 @@ using TFnSetThreadpoolWait = void(CBNT_WINAPI*)(void* apcContext, HANDLE targetO
     return {};
 }
 /// @brief Dynamic wrapper for `SetThreadpoolWaitEx` (ord=1467 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=16B | fwd=NTDLL.TpSetWaitEx).
-using TFnSetThreadpoolWaitEx = std::int32_t(CBNT_WINAPI*)(void* apcContext, HANDLE targetObjectHandle, void* objectPointer, HANDLE targetObjectHandle2);
+using TFnSetThreadpoolWaitEx = std::int32_t(CBNT_WINAPI*)(void* apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer, HANDLE targetObjectHandle2);
 [[nodiscard]] inline std::expected<TFnSetThreadpoolWaitEx, LoadError> ResolveSetThreadpoolWaitEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetThreadpoolWaitEx>(s_cache, ModuleName, "SetThreadpoolWaitEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadpoolWaitEx(void* apcContext, HANDLE targetObjectHandle, void* objectPointer, HANDLE targetObjectHandle2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetThreadpoolWaitEx(void* apcContext, HANDLE targetObjectHandle, FILETIME* objectPointer, HANDLE targetObjectHandle2) noexcept
 {
     const auto fn = ResolveSetThreadpoolWaitEx();
     if (!fn)
@@ -25490,13 +25490,13 @@ using TFnSetVolumeMountPointWStub = std::int32_t(CBNT_WINAPI*)(const wchar_t* vo
     return (*fn)(volumeMountPoint, volumeName);
 }
 /// @brief Dynamic wrapper for `SetWaitableTimer` (ord=1480 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnSetWaitableTimer = std::int32_t(CBNT_WINAPI*)(HANDLE hTimer, const void* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, std::int32_t fResume);
+using TFnSetWaitableTimer = std::int32_t(CBNT_WINAPI*)(HANDLE hTimer, const LARGE_INTEGER* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, std::int32_t fResume);
 [[nodiscard]] inline std::expected<TFnSetWaitableTimer, LoadError> ResolveSetWaitableTimer() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWaitableTimer>(s_cache, ModuleName, "SetWaitableTimer");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWaitableTimer(HANDLE hTimer, const void* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, std::int32_t fResume) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWaitableTimer(HANDLE hTimer, const LARGE_INTEGER* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, std::int32_t fResume) noexcept
 {
     const auto fn = ResolveSetWaitableTimer();
     if (!fn)
@@ -25506,13 +25506,13 @@ using TFnSetWaitableTimer = std::int32_t(CBNT_WINAPI*)(HANDLE hTimer, const void
     return (*fn)(hTimer, dueTime, lPeriod, pfnCompletionRoutine, argToCompletionRoutine, fResume);
 }
 /// @brief Dynamic wrapper for `SetWaitableTimerEx` (ord=1481 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B | fwd=api-ms-win-core-synch-l1-1-0.SetWaitableTimerEx).
-using TFnSetWaitableTimerEx = std::int32_t(CBNT_WINAPI*)(HANDLE hTimer, const void* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, void* wakeContext, std::uint32_t tolerableDelay);
+using TFnSetWaitableTimerEx = std::int32_t(CBNT_WINAPI*)(HANDLE hTimer, const LARGE_INTEGER* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, void* wakeContext, std::uint32_t tolerableDelay);
 [[nodiscard]] inline std::expected<TFnSetWaitableTimerEx, LoadError> ResolveSetWaitableTimerEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWaitableTimerEx>(s_cache, ModuleName, "SetWaitableTimerEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWaitableTimerEx(HANDLE hTimer, const void* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, void* wakeContext, std::uint32_t tolerableDelay) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWaitableTimerEx(HANDLE hTimer, const LARGE_INTEGER* dueTime, std::int32_t lPeriod, void* pfnCompletionRoutine, void* argToCompletionRoutine, void* wakeContext, std::uint32_t tolerableDelay) noexcept
 {
     const auto fn = ResolveSetWaitableTimerEx();
     if (!fn)
@@ -25522,13 +25522,13 @@ using TFnSetWaitableTimerEx = std::int32_t(CBNT_WINAPI*)(HANDLE hTimer, const vo
     return (*fn)(hTimer, dueTime, lPeriod, pfnCompletionRoutine, argToCompletionRoutine, wakeContext, tolerableDelay);
 }
 /// @brief Dynamic wrapper for `SetXStateFeaturesMask` (ord=1482 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetXStateFeaturesMask = std::int32_t(CBNT_WINAPI*)(const void* context, std::uint64_t featureMask);
+using TFnSetXStateFeaturesMask = std::int32_t(CBNT_WINAPI*)(CONTEXT* context, std::uint64_t featureMask);
 [[nodiscard]] inline std::expected<TFnSetXStateFeaturesMask, LoadError> ResolveSetXStateFeaturesMask() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetXStateFeaturesMask>(s_cache, ModuleName, "SetXStateFeaturesMask");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetXStateFeaturesMask(const void* context, std::uint64_t featureMask) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetXStateFeaturesMask(CONTEXT* context, std::uint64_t featureMask) noexcept
 {
     const auto fn = ResolveSetXStateFeaturesMask();
     if (!fn)
@@ -25619,13 +25619,13 @@ using TFnSleep = void(CBNT_WINAPI*)(std::uint32_t dwMilliseconds);
     return {};
 }
 /// @brief Dynamic wrapper for `SleepConditionVariableCS` (ord=1488 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-synch-l1-2-0.SleepConditionVariableCS).
-using TFnSleepConditionVariableCS = std::int32_t(CBNT_WINAPI*)(const void* conditionVariable, const void* criticalSection, std::uint32_t dwMilliseconds);
+using TFnSleepConditionVariableCS = std::int32_t(CBNT_WINAPI*)(CONDITION_VARIABLE* conditionVariable, CRITICAL_SECTION* criticalSection, std::uint32_t dwMilliseconds);
 [[nodiscard]] inline std::expected<TFnSleepConditionVariableCS, LoadError> ResolveSleepConditionVariableCS() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSleepConditionVariableCS>(s_cache, ModuleName, "SleepConditionVariableCS");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSleepConditionVariableCS(const void* conditionVariable, const void* criticalSection, std::uint32_t dwMilliseconds) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSleepConditionVariableCS(CONDITION_VARIABLE* conditionVariable, CRITICAL_SECTION* criticalSection, std::uint32_t dwMilliseconds) noexcept
 {
     const auto fn = ResolveSleepConditionVariableCS();
     if (!fn)
@@ -25635,13 +25635,13 @@ using TFnSleepConditionVariableCS = std::int32_t(CBNT_WINAPI*)(const void* condi
     return (*fn)(conditionVariable, criticalSection, dwMilliseconds);
 }
 /// @brief Dynamic wrapper for `SleepConditionVariableSRW` (ord=1489 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B | fwd=api-ms-win-core-synch-l1-2-0.SleepConditionVariableSRW).
-using TFnSleepConditionVariableSRW = std::int32_t(CBNT_WINAPI*)(const void* conditionVariable, void* SRWLock, std::uint32_t dwMilliseconds, std::uint32_t flags);
+using TFnSleepConditionVariableSRW = std::int32_t(CBNT_WINAPI*)(CONDITION_VARIABLE* conditionVariable, SRWLOCK* SRWLock, std::uint32_t dwMilliseconds, std::uint32_t flags);
 [[nodiscard]] inline std::expected<TFnSleepConditionVariableSRW, LoadError> ResolveSleepConditionVariableSRW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSleepConditionVariableSRW>(s_cache, ModuleName, "SleepConditionVariableSRW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSleepConditionVariableSRW(const void* conditionVariable, void* SRWLock, std::uint32_t dwMilliseconds, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSleepConditionVariableSRW(CONDITION_VARIABLE* conditionVariable, SRWLOCK* SRWLock, std::uint32_t dwMilliseconds, std::uint32_t flags) noexcept
 {
     const auto fn = ResolveSleepConditionVariableSRW();
     if (!fn)
@@ -25798,13 +25798,13 @@ using TFnSwitchToThread = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `SystemTimeToFileTime` (ord=1499 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSystemTimeToFileTime = std::int32_t(CBNT_WINAPI*)(const void* systemTime, void* fileTime);
+using TFnSystemTimeToFileTime = std::int32_t(CBNT_WINAPI*)(const SYSTEMTIME* systemTime, FILETIME* fileTime);
 [[nodiscard]] inline std::expected<TFnSystemTimeToFileTime, LoadError> ResolveSystemTimeToFileTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSystemTimeToFileTime>(s_cache, ModuleName, "SystemTimeToFileTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSystemTimeToFileTime(const void* systemTime, void* fileTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSystemTimeToFileTime(const SYSTEMTIME* systemTime, FILETIME* fileTime) noexcept
 {
     const auto fn = ResolveSystemTimeToFileTime();
     if (!fn)
@@ -25814,13 +25814,13 @@ using TFnSystemTimeToFileTime = std::int32_t(CBNT_WINAPI*)(const void* systemTim
     return (*fn)(systemTime, fileTime);
 }
 /// @brief Dynamic wrapper for `SystemTimeToTzSpecificLocalTime` (ord=1500 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSystemTimeToTzSpecificLocalTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const void* universalTime, void* localTime);
+using TFnSystemTimeToTzSpecificLocalTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const SYSTEMTIME* universalTime, SYSTEMTIME* localTime);
 [[nodiscard]] inline std::expected<TFnSystemTimeToTzSpecificLocalTime, LoadError> ResolveSystemTimeToTzSpecificLocalTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSystemTimeToTzSpecificLocalTime>(s_cache, ModuleName, "SystemTimeToTzSpecificLocalTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSystemTimeToTzSpecificLocalTime(const void* timeZoneInformation, const void* universalTime, void* localTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSystemTimeToTzSpecificLocalTime(const void* timeZoneInformation, const SYSTEMTIME* universalTime, SYSTEMTIME* localTime) noexcept
 {
     const auto fn = ResolveSystemTimeToTzSpecificLocalTime();
     if (!fn)
@@ -25830,13 +25830,13 @@ using TFnSystemTimeToTzSpecificLocalTime = std::int32_t(CBNT_WINAPI*)(const void
     return (*fn)(timeZoneInformation, universalTime, localTime);
 }
 /// @brief Dynamic wrapper for `SystemTimeToTzSpecificLocalTimeEx` (ord=1501 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-timezone-l1-1-0.SystemTimeToTzSpecificLocalTimeEx).
-using TFnSystemTimeToTzSpecificLocalTimeEx = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const void* universalTime, void* localTime);
+using TFnSystemTimeToTzSpecificLocalTimeEx = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const SYSTEMTIME* universalTime, SYSTEMTIME* localTime);
 [[nodiscard]] inline std::expected<TFnSystemTimeToTzSpecificLocalTimeEx, LoadError> ResolveSystemTimeToTzSpecificLocalTimeEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSystemTimeToTzSpecificLocalTimeEx>(s_cache, ModuleName, "SystemTimeToTzSpecificLocalTimeEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSystemTimeToTzSpecificLocalTimeEx(const void* timeZoneInformation, const void* universalTime, void* localTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSystemTimeToTzSpecificLocalTimeEx(const void* timeZoneInformation, const SYSTEMTIME* universalTime, SYSTEMTIME* localTime) noexcept
 {
     const auto fn = ResolveSystemTimeToTzSpecificLocalTimeEx();
     if (!fn)
@@ -26246,13 +26246,13 @@ using TFnToolhelp32ReadProcessMemory = std::int32_t(CBNT_WINAPI*)(std::uint32_t 
     return (*fn)(th32ProcessID, baseAddress, buffer, cbRead, numberOfBytesRead);
 }
 /// @brief Dynamic wrapper for `TransactNamedPipe` (ord=1527 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnTransactNamedPipe = std::int32_t(CBNT_WINAPI*)(HANDLE hNamedPipe, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesRead, void* overlapped);
+using TFnTransactNamedPipe = std::int32_t(CBNT_WINAPI*)(HANDLE hNamedPipe, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesRead, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnTransactNamedPipe, LoadError> ResolveTransactNamedPipe() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnTransactNamedPipe>(s_cache, ModuleName, "TransactNamedPipe");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeTransactNamedPipe(HANDLE hNamedPipe, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesRead, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeTransactNamedPipe(HANDLE hNamedPipe, void* inBuffer, std::uint32_t nInBufferSize, void* outBuffer, std::uint32_t nOutBufferSize, std::uint32_t* bytesRead, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveTransactNamedPipe();
     if (!fn)
@@ -26310,13 +26310,13 @@ using TFnTryAcquireSRWLockShared = std::uint8_t(CBNT_WINAPI*)(void* rtlSrwlock);
     return (*fn)(rtlSrwlock);
 }
 /// @brief Dynamic wrapper for `TryEnterCriticalSection` (ord=1531 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlTryEnterCriticalSection).
-using TFnTryEnterCriticalSection = std::uint32_t(CBNT_WINAPI*)(void* rtlCriticalSection);
+using TFnTryEnterCriticalSection = std::uint32_t(CBNT_WINAPI*)(CRITICAL_SECTION* rtlCriticalSection);
 [[nodiscard]] inline std::expected<TFnTryEnterCriticalSection, LoadError> ResolveTryEnterCriticalSection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnTryEnterCriticalSection>(s_cache, ModuleName, "TryEnterCriticalSection");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeTryEnterCriticalSection(void* rtlCriticalSection) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeTryEnterCriticalSection(CRITICAL_SECTION* rtlCriticalSection) noexcept
 {
     const auto fn = ResolveTryEnterCriticalSection();
     if (!fn)
@@ -26342,13 +26342,13 @@ using TFnTrySubmitThreadpoolCallback = std::int32_t(CBNT_WINAPI*)(void* pfns, vo
     return (*fn)(pfns, pv, pcbe);
 }
 /// @brief Dynamic wrapper for `TzSpecificLocalTimeToSystemTime` (ord=1533 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnTzSpecificLocalTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const void* localTime, void* universalTime);
+using TFnTzSpecificLocalTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const SYSTEMTIME* localTime, SYSTEMTIME* universalTime);
 [[nodiscard]] inline std::expected<TFnTzSpecificLocalTimeToSystemTime, LoadError> ResolveTzSpecificLocalTimeToSystemTime() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnTzSpecificLocalTimeToSystemTime>(s_cache, ModuleName, "TzSpecificLocalTimeToSystemTime");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeTzSpecificLocalTimeToSystemTime(const void* timeZoneInformation, const void* localTime, void* universalTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeTzSpecificLocalTimeToSystemTime(const void* timeZoneInformation, const SYSTEMTIME* localTime, SYSTEMTIME* universalTime) noexcept
 {
     const auto fn = ResolveTzSpecificLocalTimeToSystemTime();
     if (!fn)
@@ -26358,13 +26358,13 @@ using TFnTzSpecificLocalTimeToSystemTime = std::int32_t(CBNT_WINAPI*)(const void
     return (*fn)(timeZoneInformation, localTime, universalTime);
 }
 /// @brief Dynamic wrapper for `TzSpecificLocalTimeToSystemTimeEx` (ord=1534 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B | fwd=api-ms-win-core-timezone-l1-1-0.TzSpecificLocalTimeToSystemTimeEx).
-using TFnTzSpecificLocalTimeToSystemTimeEx = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const void* localTime, void* universalTime);
+using TFnTzSpecificLocalTimeToSystemTimeEx = std::int32_t(CBNT_WINAPI*)(const void* timeZoneInformation, const SYSTEMTIME* localTime, SYSTEMTIME* universalTime);
 [[nodiscard]] inline std::expected<TFnTzSpecificLocalTimeToSystemTimeEx, LoadError> ResolveTzSpecificLocalTimeToSystemTimeEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnTzSpecificLocalTimeToSystemTimeEx>(s_cache, ModuleName, "TzSpecificLocalTimeToSystemTimeEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeTzSpecificLocalTimeToSystemTimeEx(const void* timeZoneInformation, const void* localTime, void* universalTime) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeTzSpecificLocalTimeToSystemTimeEx(const void* timeZoneInformation, const SYSTEMTIME* localTime, SYSTEMTIME* universalTime) noexcept
 {
     const auto fn = ResolveTzSpecificLocalTimeToSystemTimeEx();
     if (!fn)
@@ -26455,13 +26455,13 @@ using TFnUnlockFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwF
     return (*fn)(hFile, dwFileOffsetLow, dwFileOffsetHigh, nNumberOfBytesToUnlockLow, nNumberOfBytesToUnlockHigh);
 }
 /// @brief Dynamic wrapper for `UnlockFileEx` (ord=1540 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnUnlockFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToUnlockLow, std::uint32_t nNumberOfBytesToUnlockHigh, void* overlapped);
+using TFnUnlockFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToUnlockLow, std::uint32_t nNumberOfBytesToUnlockHigh, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnUnlockFileEx, LoadError> ResolveUnlockFileEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnUnlockFileEx>(s_cache, ModuleName, "UnlockFileEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUnlockFileEx(HANDLE hFile, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToUnlockLow, std::uint32_t nNumberOfBytesToUnlockHigh, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUnlockFileEx(HANDLE hFile, std::uint32_t dwReserved, std::uint32_t nNumberOfBytesToUnlockLow, std::uint32_t nNumberOfBytesToUnlockHigh, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveUnlockFileEx();
     if (!fn)
@@ -27015,13 +27015,13 @@ using TFnWTSGetActiveConsoleSessionId = std::uint32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `WaitCommEvent` (ord=1575 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnWaitCommEvent = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t* evtMask, void* overlapped);
+using TFnWaitCommEvent = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint32_t* evtMask, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnWaitCommEvent, LoadError> ResolveWaitCommEvent() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWaitCommEvent>(s_cache, ModuleName, "WaitCommEvent");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWaitCommEvent(HANDLE hFile, std::uint32_t* evtMask, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWaitCommEvent(HANDLE hFile, std::uint32_t* evtMask, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveWaitCommEvent();
     if (!fn)
@@ -27227,13 +27227,13 @@ using TFnWaitNamedPipeW = std::int32_t(CBNT_WINAPI*)(const wchar_t* namedPipeNam
     return (*fn)(namedPipeName, nTimeOut);
 }
 /// @brief Dynamic wrapper for `WakeAllConditionVariable` (ord=1588 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlWakeAllConditionVariable).
-using TFnWakeAllConditionVariable = void(CBNT_WINAPI*)(void* rtlConditionVariable);
+using TFnWakeAllConditionVariable = void(CBNT_WINAPI*)(CONDITION_VARIABLE* rtlConditionVariable);
 [[nodiscard]] inline std::expected<TFnWakeAllConditionVariable, LoadError> ResolveWakeAllConditionVariable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWakeAllConditionVariable>(s_cache, ModuleName, "WakeAllConditionVariable");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeWakeAllConditionVariable(void* rtlConditionVariable) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeWakeAllConditionVariable(CONDITION_VARIABLE* rtlConditionVariable) noexcept
 {
     const auto fn = ResolveWakeAllConditionVariable();
     if (!fn)
@@ -27244,13 +27244,13 @@ using TFnWakeAllConditionVariable = void(CBNT_WINAPI*)(void* rtlConditionVariabl
     return {};
 }
 /// @brief Dynamic wrapper for `WakeConditionVariable` (ord=1589 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.RtlWakeConditionVariable).
-using TFnWakeConditionVariable = void(CBNT_WINAPI*)(void* conditionVariable);
+using TFnWakeConditionVariable = void(CBNT_WINAPI*)(CONDITION_VARIABLE* conditionVariable);
 [[nodiscard]] inline std::expected<TFnWakeConditionVariable, LoadError> ResolveWakeConditionVariable() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWakeConditionVariable>(s_cache, ModuleName, "WakeConditionVariable");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeWakeConditionVariable(void* conditionVariable) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeWakeConditionVariable(CONDITION_VARIABLE* conditionVariable) noexcept
 {
     const auto fn = ResolveWakeConditionVariable();
     if (!fn)
@@ -27757,13 +27757,13 @@ using TFnWinExec = std::uint32_t(CBNT_WINAPI*)(const char* cmdLine, std::uint32_
     return (*fn)(cmdLine, uCmdShow);
 }
 /// @brief Dynamic wrapper for `Wow64DisableWow64FsRedirection` (ord=1621 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnWow64DisableWow64FsRedirection = std::int32_t(CBNT_WINAPI*)(void* oldValue);
+using TFnWow64DisableWow64FsRedirection = std::int32_t(CBNT_WINAPI*)(void** oldValue);
 [[nodiscard]] inline std::expected<TFnWow64DisableWow64FsRedirection, LoadError> ResolveWow64DisableWow64FsRedirection() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWow64DisableWow64FsRedirection>(s_cache, ModuleName, "Wow64DisableWow64FsRedirection");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWow64DisableWow64FsRedirection(void* oldValue) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWow64DisableWow64FsRedirection(void** oldValue) noexcept
 {
     const auto fn = ResolveWow64DisableWow64FsRedirection();
     if (!fn)
@@ -28045,13 +28045,13 @@ using TFnWriteConsoleW = std::int32_t(CBNT_WINAPI*)(HANDLE hConsoleOutput, const
     return (*fn)(hConsoleOutput, buffer, nNumberOfCharsToWrite, numberOfCharsWritten, reserved);
 }
 /// @brief Dynamic wrapper for `WriteFile` (ord=1639 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWriteFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, void* overlapped);
+using TFnWriteFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnWriteFile, LoadError> ResolveWriteFile() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWriteFile>(s_cache, ModuleName, "WriteFile");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWriteFile(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWriteFile(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* numberOfBytesWritten, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveWriteFile();
     if (!fn)
@@ -28061,13 +28061,13 @@ using TFnWriteFile = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* buffer
     return (*fn)(hFile, buffer, nNumberOfBytesToWrite, numberOfBytesWritten, overlapped);
 }
 /// @brief Dynamic wrapper for `WriteFileEx` (ord=1640 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWriteFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, void* overlapped, void* completionRoutine);
+using TFnWriteFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, OVERLAPPED* overlapped, void* completionRoutine);
 [[nodiscard]] inline std::expected<TFnWriteFileEx, LoadError> ResolveWriteFileEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWriteFileEx>(s_cache, ModuleName, "WriteFileEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWriteFileEx(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, void* overlapped, void* completionRoutine) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWriteFileEx(HANDLE hFile, const void* buffer, std::uint32_t nNumberOfBytesToWrite, OVERLAPPED* overlapped, void* completionRoutine) noexcept
 {
     const auto fn = ResolveWriteFileEx();
     if (!fn)
@@ -28077,13 +28077,13 @@ using TFnWriteFileEx = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, const void* buff
     return (*fn)(hFile, buffer, nNumberOfBytesToWrite, overlapped, completionRoutine);
 }
 /// @brief Dynamic wrapper for `WriteFileGather` (ord=1641 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnWriteFileGather = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* reserved, void* overlapped);
+using TFnWriteFileGather = std::int32_t(CBNT_WINAPI*)(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* reserved, OVERLAPPED* overlapped);
 [[nodiscard]] inline std::expected<TFnWriteFileGather, LoadError> ResolveWriteFileGather() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWriteFileGather>(s_cache, ModuleName, "WriteFileGather");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWriteFileGather(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* reserved, void* overlapped) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeWriteFileGather(HANDLE hFile, std::uint64_t* aSegmentArray, std::uint32_t nNumberOfBytesToWrite, std::uint32_t* reserved, OVERLAPPED* overlapped) noexcept
 {
     const auto fn = ResolveWriteFileGather();
     if (!fn)

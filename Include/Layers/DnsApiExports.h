@@ -1310,20 +1310,20 @@ using TFnDnsDeleteWellKnownServerProperty = std::uint32_t(CBNT_WINAPI*)(std::uin
     return (*fn)(contextValue, value);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=68 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnDnsDhcpRegisterAddrs = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t param);
+using TFnDnsDhcpRegisterAddrs = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnDnsDhcpRegisterAddrs, LoadError> ResolveDnsDhcpRegisterAddrs() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsDhcpRegisterAddrs>(s_cache, ModuleName, "DnsDhcpRegisterAddrs");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsDhcpRegisterAddrs(std::uintptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeDnsDhcpRegisterAddrs(std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveDnsDhcpRegisterAddrs();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param);
+    return (*fn)(contextValue);
 }
 /// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 40). (ord=69 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=40B)
 using TFnDnsDhcpRegisterHostAddrs = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1, std::uintptr_t unused2, std::uintptr_t unused3, std::uintptr_t unused4, std::uintptr_t unused5, std::uintptr_t unused6, std::uintptr_t unused7, std::uintptr_t unused8, std::uintptr_t unused9, std::uintptr_t unused10);
@@ -1470,20 +1470,20 @@ using TFnDnsDhcpSrvRegisterInit = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unus
     return (*fn)(unused1, unused2);
 }
 /// @brief Dynamic wrapper for `DnsDhcpSrvRegisterInitEx` (ord=78 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnDnsDhcpSrvRegisterInitEx = std::int32_t(CBNT_WINAPI*)(void* context, std::uint32_t flags, std::uint32_t flags2);
+using TFnDnsDhcpSrvRegisterInitEx = std::int32_t(CBNT_WINAPI*)(void* objectContext, std::uint32_t flags, std::uint32_t flags2);
 [[nodiscard]] inline std::expected<TFnDnsDhcpSrvRegisterInitEx, LoadError> ResolveDnsDhcpSrvRegisterInitEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsDhcpSrvRegisterInitEx>(s_cache, ModuleName, "DnsDhcpSrvRegisterInitEx");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsDhcpSrvRegisterInitEx(void* context, std::uint32_t flags, std::uint32_t flags2) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsDhcpSrvRegisterInitEx(void* objectContext, std::uint32_t flags, std::uint32_t flags2) noexcept
 {
     const auto fn = ResolveDnsDhcpSrvRegisterInitEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(context, flags, flags2);
+    return (*fn)(objectContext, flags, flags2);
 }
 /// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=79 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)
 using TFnDnsDhcpSrvRegisterInitialize = std::int32_t(CBNT_WINAPI*)(std::uintptr_t unused1);
@@ -1762,20 +1762,20 @@ using TFnDnsFreeNrptRule = void(CBNT_WINAPI*)(std::uintptr_t mem);
     return {};
 }
 /// @brief Dynamic wrapper for `DnsFreeNrptRuleNamesList` (ord=96 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
-using TFnDnsFreeNrptRuleNamesList = void(CBNT_WINAPI*)(void* context, std::uint32_t cSubKeys);
+using TFnDnsFreeNrptRuleNamesList = void(CBNT_WINAPI*)(void* targetObject, std::uint32_t cSubKeys);
 [[nodiscard]] inline std::expected<TFnDnsFreeNrptRuleNamesList, LoadError> ResolveDnsFreeNrptRuleNamesList() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsFreeNrptRuleNamesList>(s_cache, ModuleName, "DnsFreeNrptRuleNamesList");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsFreeNrptRuleNamesList(void* context, std::uint32_t cSubKeys) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsFreeNrptRuleNamesList(void* targetObject, std::uint32_t cSubKeys) noexcept
 {
     const auto fn = ResolveDnsFreeNrptRuleNamesList();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context, cSubKeys);
+    (*fn)(targetObject, cSubKeys);
     return {};
 }
 /// @brief Dynamic wrapper for `DnsFreePolicyConfig` (ord=97 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
@@ -1881,20 +1881,20 @@ using TFnDnsFreeZtClientCertConfig = void(CBNT_WINAPI*)(void* mem);
     return {};
 }
 /// @brief Dynamic wrapper for `DnsFreeZtConfig` (ord=103 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
-using TFnDnsFreeZtConfig = void(CBNT_WINAPI*)(void* context);
+using TFnDnsFreeZtConfig = void(CBNT_WINAPI*)(void* targetObject);
 [[nodiscard]] inline std::expected<TFnDnsFreeZtConfig, LoadError> ResolveDnsFreeZtConfig() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsFreeZtConfig>(s_cache, ModuleName, "DnsFreeZtConfig");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsFreeZtConfig(void* context) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeDnsFreeZtConfig(void* targetObject) noexcept
 {
     const auto fn = ResolveDnsFreeZtConfig();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(context);
+    (*fn)(targetObject);
     return {};
 }
 /// @brief Dynamic wrapper for `DnsFreeZtRules` (ord=104 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
@@ -3147,13 +3147,13 @@ using TFnDnsQueryRawResultFree = void(CBNT_WINAPI*)(void* queryResults);
     return {};
 }
 /// @brief Dynamic wrapper for `DnsQuery_A` (ord=181 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnDnsQuery_A = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved);
+using TFnDnsQuery_A = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved);
 [[nodiscard]] inline std::expected<TFnDnsQuery_A, LoadError> ResolveDnsQuery_A() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsQuery_A>(s_cache, ModuleName, "DnsQuery_A");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_A(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_A(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved) noexcept
 {
     const auto fn = ResolveDnsQuery_A();
     if (!fn)
@@ -3163,13 +3163,13 @@ using TFnDnsQuery_A = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint1
     return (*fn)(pszName, wType, options, pExtra, ppQueryResults, pReserved);
 }
 /// @brief Dynamic wrapper for `DnsQuery_UTF8` (ord=182 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnDnsQuery_UTF8 = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved);
+using TFnDnsQuery_UTF8 = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved);
 [[nodiscard]] inline std::expected<TFnDnsQuery_UTF8, LoadError> ResolveDnsQuery_UTF8() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsQuery_UTF8>(s_cache, ModuleName, "DnsQuery_UTF8");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_UTF8(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_UTF8(const char* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved) noexcept
 {
     const auto fn = ResolveDnsQuery_UTF8();
     if (!fn)
@@ -3179,13 +3179,13 @@ using TFnDnsQuery_UTF8 = std::int32_t(CBNT_WINAPI*)(const char* pszName, std::ui
     return (*fn)(pszName, wType, options, pExtra, ppQueryResults, pReserved);
 }
 /// @brief Dynamic wrapper for `DnsQuery_W` (ord=183 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnDnsQuery_W = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved);
+using TFnDnsQuery_W = std::int32_t(CBNT_WINAPI*)(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved);
 [[nodiscard]] inline std::expected<TFnDnsQuery_W, LoadError> ResolveDnsQuery_W() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsQuery_W>(s_cache, ModuleName, "DnsQuery_W");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_W(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void* pReserved) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDnsQuery_W(const wchar_t* pszName, std::uint16_t wType, std::uint32_t options, void* pExtra, void* ppQueryResults, void** pReserved) noexcept
 {
     const auto fn = ResolveDnsQuery_W();
     if (!fn)
@@ -3276,20 +3276,20 @@ using TFnDnsRecordListFree = void(CBNT_WINAPI*)(void* pRecordList, std::uint32_t
     return {};
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=189 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
-using TFnDnsRecordListUnmapV4MappedAAAAInPlace = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param);
+using TFnDnsRecordListUnmapV4MappedAAAAInPlace = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
 [[nodiscard]] inline std::expected<TFnDnsRecordListUnmapV4MappedAAAAInPlace, LoadError> ResolveDnsRecordListUnmapV4MappedAAAAInPlace() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsRecordListUnmapV4MappedAAAAInPlace>(s_cache, ModuleName, "DnsRecordListUnmapV4MappedAAAAInPlace");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeDnsRecordListUnmapV4MappedAAAAInPlace(std::uintptr_t param) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeDnsRecordListUnmapV4MappedAAAAInPlace(std::uintptr_t contextValue) noexcept
 {
     const auto fn = ResolveDnsRecordListUnmapV4MappedAAAAInPlace();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param);
+    return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `DnsRecordSetCompare` (ord=190 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnDnsRecordSetCompare = std::int32_t(CBNT_WINAPI*)(void* pRR1, void* pRR2, void* ppDiff1, void* ppDiff2);
@@ -4384,20 +4384,20 @@ using TFnDnsZtHelperProcessClientCerts = std::uintptr_t(CBNT_WINAPI*)(std::uint3
     return (*fn)(flags, contextValue);
 }
 /// @brief Exact x86 ABI verified via OneCore.Lib:_DnsZtHelperPromoteConfig@8. Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=258 | minBuild=26340 | abi=decomp_oracle_verified)
-using TFnDnsZtHelperPromoteConfig = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t param, std::uint32_t* outValue);
+using TFnDnsZtHelperPromoteConfig = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uint32_t* outValue);
 [[nodiscard]] inline std::expected<TFnDnsZtHelperPromoteConfig, LoadError> ResolveDnsZtHelperPromoteConfig() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDnsZtHelperPromoteConfig>(s_cache, ModuleName, "DnsZtHelperPromoteConfig");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeDnsZtHelperPromoteConfig(std::uintptr_t param, std::uint32_t* outValue) noexcept
+[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeDnsZtHelperPromoteConfig(std::uintptr_t contextValue, std::uint32_t* outValue) noexcept
 {
     const auto fn = ResolveDnsZtHelperPromoteConfig();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(param, outValue);
+    return (*fn)(contextValue, outValue);
 }
 /// @brief Dynamic wrapper for `DnsZtNotifyDnscache` (ord=259 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnDnsZtNotifyDnscache = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contextValue, const wchar_t* wideText, std::uintptr_t contextValue2);
@@ -5800,20 +5800,20 @@ using TFnSocket_ClearMessageSockets = void(CBNT_WINAPI*)(std::uint64_t* outQword
     return {};
 }
 /// @brief Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=346 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
-using TFnSocket_CloseEx = void(CBNT_WINAPI*)(std::uintptr_t param, std::uintptr_t contextValue);
+using TFnSocket_CloseEx = void(CBNT_WINAPI*)(std::uintptr_t contextValue, std::uintptr_t contextValue2);
 [[nodiscard]] inline std::expected<TFnSocket_CloseEx, LoadError> ResolveSocket_CloseEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSocket_CloseEx>(s_cache, ModuleName, "Socket_CloseEx");
 }
-[[nodiscard]] inline std::expected<void, LoadError> InvokeSocket_CloseEx(std::uintptr_t param, std::uintptr_t contextValue) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeSocket_CloseEx(std::uintptr_t contextValue, std::uintptr_t contextValue2) noexcept
 {
     const auto fn = ResolveSocket_CloseEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    (*fn)(param, contextValue);
+    (*fn)(contextValue, contextValue2);
     return {};
 }
 /// @brief Retired Build 26340 ETW TraceLogging stub (reads 0 args; SysWOW64 ret 4). (ord=347 | minBuild=26100 | abi=retired_stub_oracle_verified | syswow64Ret=4B)

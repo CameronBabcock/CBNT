@@ -677,7 +677,10 @@ TEST(Func_CapNet_DnsApi, HeapReverseIp6QueriesInstancesConfigAndData)
     EXPECT_TRUE(DNS::InvokeDnsApiFree(pz).has_value());
 
     // C. Pure utility, time, IPv6/IPv4 reverse name round-trip, name compare Ex/UTF8, status string
-    EXPECT_GT(DNS::InvokeGetCurrentTimeInSeconds().value_or(0U), 0U);
+    const auto rDnsTime1 = DNS::InvokeGetCurrentTimeInSeconds();
+    const auto rDnsTime2 = DNS::InvokeGetCurrentTimeInSeconds();
+    ASSERT_TRUE(rDnsTime1.has_value() && rDnsTime2.has_value());
+    EXPECT_GE(*rDnsTime2, *rDnsTime1);
     CbNt::Testing::ExpectBoolFlag(DNS::InvokeUtil_IsIp6Running(), "InvokeUtil_IsIp6Running");
     EXPECT_EQ(DNS::InvokeUtil_IsRunningOnXboxOne().value_or(1U), 0U);
     CbNt::Testing::ExpectValEq(DNS::InvokeDnsIsZtEnabled(), 0ULL, "InvokeDnsIsZtEnabled");
