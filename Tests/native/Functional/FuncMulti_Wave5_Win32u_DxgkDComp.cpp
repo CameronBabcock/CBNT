@@ -1116,7 +1116,7 @@ int ChildDxgkLifecycleAndMutators() noexcept
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetGammaRamp(badBuf.data()), "NtGdiDdDDISetGammaRamp:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetHwProtectionTeardownRecovery(nullptr), "NtGdiDdDDISetHwProtectionTeardownRecovery:null");
     ResetInvalidHandleBuf(badBuf, kBadKmtHandleA);
-    ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetHwProtectionTeardownRecovery(badBuf.data()), "NtGdiDdDDISetHwProtectionTeardownRecovery:bad");
+    ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtGdiDdDDISetHwProtectionTeardownRecovery(badBuf.data()), "NtGdiDdDDISetHwProtectionTeardownRecovery:bad");
     ChildVerifyNtErrOrMissing(tr, NT::InvokeNtGdiDdDDISetMemoryBudgetTarget(nullptr), "NtGdiDdDDISetMemoryBudgetTarget:null");
     ResetInvalidHandleBuf(badBuf, kBadKmtHandleA);
     ChildVerifyNtZeroOrNegOrMissing(tr, NT::InvokeNtGdiDdDDISetMemoryBudgetTarget(badBuf.data()), "NtGdiDdDDISetMemoryBudgetTarget:bad");

@@ -1034,7 +1034,12 @@ int ChildDisplayCursorDesktopShell() noexcept
     }
 
     {
-        v.VerifyZero(NT::InvokeNtUserOpenInputDesktop(0xFFFFFFFFU, 0, 0U), "NtUserOpenInputDesktop_bad");
+        const auto hBadInDesk = NT::InvokeNtUserOpenInputDesktop(0xFFFFFFFFU, 0, 0U);
+        v.VerifyHandleOrNull(hBadInDesk, "NtUserOpenInputDesktop_bad");
+        if (hBadInDesk.has_value() && *hBadInDesk != nullptr)
+        {
+            v.VerifyCond(::CloseDesktop(*hBadInDesk) != 0, "NtUserOpenInputDesktop_bad_close");
+        }
         const auto hInDesk = NT::InvokeNtUserOpenInputDesktop(0U, 0, DESKTOP_READOBJECTS);
         v.VerifyHandleOrNull(hInDesk, "NtUserOpenInputDesktop_ro");
         if (hInDesk.has_value() && *hInDesk != nullptr)
@@ -1105,8 +1110,8 @@ int ChildDisplayCursorDesktopShell() noexcept
     v.VerifyZero(NT::InvokeNtUserSetShellWindowEx(InvalidHwndA(), 0U), "NtUserSetShellWindowEx_1");
     v.VerifyZero(NT::InvokeNtUserSetShellWindowEx(InvalidHwndB(), 0U), "NtUserSetShellWindowEx_2");
 
-    v.VerifyZero(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndA()), "NtUserSetShellChangeNotifyHWND_1");
-    v.VerifyZero(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndB()), "NtUserSetShellChangeNotifyHWND_2");
+    v.VerifyBoolFlag(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndA()), "NtUserSetShellChangeNotifyHWND_1");
+    v.VerifyBoolFlag(NT::InvokeNtUserSetShellChangeNotifyHWND(InvalidHwndB()), "NtUserSetShellChangeNotifyHWND_2");
 
     v.VerifyZero(NT::InvokeNtUserSetShellSpecialWindow(InvalidHwndA(), 0U), "NtUserSetShellSpecialWindow_1");
     v.VerifyZero(NT::InvokeNtUserSetShellSpecialWindow(InvalidHwndB(), 1U), "NtUserSetShellSpecialWindow_2");

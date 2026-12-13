@@ -4001,13 +4001,15 @@ TEST(FuncMulti_Wave5_NtDll_RtlB, TimeRegistryPackageWnfFeatureSkuAndMiscQueries)
             EXPECT_GT(qpc1.QuadPart, 0LL);
             EXPECT_GE(qpc2.QuadPart, qpc1.QuadPart);
 
-            std::uint64_t sysTime = 0ULL;
-            std::uint64_t tzBias = 0ULL;
-            std::uint64_t extraTime = 0ULL;
+            std::int64_t tzBiasOut = 0LL;
+            std::uint64_t biasStart = 0ULL;
+            std::uint64_t biasEnd = 0ULL;
             ExpectVoidAbiCall(
-                NT::InvokeRtlGetSystemTimeAndBias(&sysTime, &tzBias, &extraTime),
+                NT::InvokeRtlGetSystemTimeAndBias(&tzBiasOut, &biasStart, &biasEnd),
                 "RtlGetSystemTimeAndBias[1]");
-            EXPECT_GT(sysTime, 0ULL);
+            constexpr std::int64_t kMaxTzBias100Ns = 14LL * 3600LL * 10000000LL;
+            EXPECT_GE(tzBiasOut, -kMaxTzBias100Ns);
+            EXPECT_LE(tzBiasOut, kMaxTzBias100Ns);
 
             const auto rSt1 = NT::InvokeRtlGetSystemTimePrecise();
             const auto rSt2 = NT::InvokeRtlGetSystemTimePrecise();

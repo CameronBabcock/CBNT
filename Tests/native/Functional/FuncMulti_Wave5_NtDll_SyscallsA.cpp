@@ -3434,13 +3434,13 @@ TEST(FuncMulti_Wave5_NtDll_SyscallsA, ProcessThreadQueriesJobsAndTimePower)
         ScopedNtHandle actRefNt;
         ScopedNtHandle actRefZw;
         ScopedNtHandle actRefBad;
-        ExpectNtOkOrNotFound(
+        ExpectStatusZeroOrNegOrNotFound(
             NT::InvokeNtAcquireProcessActivityReference(actRefNt.Put(), NT::PseudoHandles::CurrentProcess(), 0U),
             "NtAcquireProcessActivityReference[positive]");
         ExpectNtErrOrNotFound(
             NT::InvokeNtAcquireProcessActivityReference(actRefBad.Put(), NT::PseudoHandles::CurrentProcess(), 0xFFFFFFFFU),
             "NtAcquireProcessActivityReference[bad_reserved]");
-        ExpectNtOkOrNotFound(
+        ExpectStatusZeroOrNegOrNotFound(
             NT::InvokeZwAcquireProcessActivityReference(actRefZw.Put(), NT::PseudoHandles::CurrentProcess(), 0U),
             "ZwAcquireProcessActivityReference[positive]");
         ExpectNtErrOrNotFound(

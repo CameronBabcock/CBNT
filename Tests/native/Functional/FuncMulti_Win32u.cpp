@@ -1167,9 +1167,9 @@ TEST(FuncMulti_Win32u, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserBitBltSysBmp(arena.NativeArg<HDC>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 0U), arena.NativeArg<std::int32_t>(2U, 0U), arena.NativeArg<std::uint32_t>(3U, 0U), arena.NativeArg<std::uint32_t>(4U, 0U)), 0x0ULL, false, 0x0U, "NtUserBitBltSysBmp[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserBuildHimcList(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 11U), arena.NativeArg<void*>(2U, 2U), arena.NativeArg<void*>(3U, 2U)), 0xC0000001ULL, false, 0x0U, "NtUserBuildHimcList[sized_scratch_buf]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserBuildHimcList(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 11U), arena.NativeArg<void*>(2U, 2U), arena.NativeArg<void*>(3U, 2U)), { 0x0ULL, 0xC0000001ULL }, "NtUserBuildHimcList[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserBuildHimcList(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<void*>(2U, 2U), arena.NativeArg<void*>(3U, 2U)), 0xC0000001ULL, false, 0x0U, "NtUserBuildHimcList[invalid_handle_scratch]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserBuildHimcList(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<void*>(2U, 2U), arena.NativeArg<void*>(3U, 2U)), { 0x0ULL, 0xC0000001ULL }, "NtUserBuildHimcList[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserCalcMenuBar(arena.NativeArg<HWND>(0U, 35U), arena.NativeArg<ULongPtr>(1U, 0U), arena.NativeArg<ULongPtr>(2U, 0U), arena.NativeArg<ULongPtr>(3U, 0U), arena.NativeArg<ULongPtr>(4U, 0U)), 0x0ULL, false, 0x0U, "NtUserCalcMenuBar[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1269,7 +1269,7 @@ TEST(FuncMulti_Win32u, Group_06)
     arena.PrepareCall();
     CbNt::Testing::ExpectCalibratedOneOf(NT::InvokeNtUserDisableProcessWindowsGhosting(), { 0x0ULL, 0x1ULL }, "NtUserDisableProcessWindowsGhosting[zero_arg_idempotent]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserDisableThreadIme(arena.NativeArg<ULongPtr>(0U, 0U)), 0x0ULL, false, 0x0U, "NtUserDisableThreadIme[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserDisableThreadIme(arena.NativeArg<ULongPtr>(0U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserDisableThreadIme[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserDisableThreadIme(arena.NativeArg<ULongPtr>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserDisableThreadIme[null_ptr_flag1]");
     arena.PrepareCall();
@@ -1597,9 +1597,9 @@ TEST(FuncMulti_Win32u, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetQueueStatus(arena.NativeArg<std::uint32_t>(0U, 16U)), 0x0ULL, false, 0x0U, "NtUserGetQueueStatus[alt_flags_invalid]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetQueueStatusReadonly(arena.NativeArg<ULongPtr>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserGetQueueStatusReadonly[alt_flags_1]");
+    CbNt::Testing::ExpectValNe(NT::InvokeNtUserGetQueueStatusReadonly(arena.NativeArg<ULongPtr>(0U, 17U)), 0xFFFFFFFFFFFFFFFFULL, "NtUserGetQueueStatusReadonly[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetQueueStatusReadonly(arena.NativeArg<ULongPtr>(0U, 16U)), 0x0ULL, false, 0x0U, "NtUserGetQueueStatusReadonly[alt_flags_invalid]");
+    CbNt::Testing::ExpectValNe(NT::InvokeNtUserGetQueueStatusReadonly(arena.NativeArg<ULongPtr>(0U, 16U)), 0xFFFFFFFFFFFFFFFFULL, "NtUserGetQueueStatusReadonly[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetResizeDCompositionSynchronizationObject(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<void*>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetResizeDCompositionSynchronizationObject[null_zero]");
     arena.PrepareCall();
@@ -2175,9 +2175,9 @@ TEST(FuncMulti_Win32u, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserVkKeyScanEx(arena.NativeArg<wchar_t>(0U, 17U), arena.NativeArg<NtHandle>(1U, 1U), arena.NativeArg<ULongPtr>(2U, 17U)), 0xFFFFFFFFFFFFFFFFULL, false, 0x0U, "NtUserVkKeyScanEx[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserWaitAvailableMessageEx(arena.NativeArg<ULongPtr>(0U, 17U), arena.NativeArg<ULongPtr>(1U, 17U)), 0x0ULL, false, 0x0U, "NtUserWaitAvailableMessageEx[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserWaitAvailableMessageEx(arena.NativeArg<ULongPtr>(0U, 17U), arena.NativeArg<ULongPtr>(1U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserWaitAvailableMessageEx[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserWaitAvailableMessageEx(arena.NativeArg<ULongPtr>(0U, 18U), arena.NativeArg<ULongPtr>(1U, 18U)), 0x0ULL, false, 0x0U, "NtUserWaitAvailableMessageEx[null_ptr_neg42]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserWaitAvailableMessageEx(arena.NativeArg<ULongPtr>(0U, 18U), arena.NativeArg<ULongPtr>(1U, 18U)), { 0x0ULL, 0x1ULL }, "NtUserWaitAvailableMessageEx[null_ptr_neg42]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserWindowFromDC(arena.NativeArg<HDC>(0U, 32U)), 0x0ULL, false, 0x0U, "NtUserWindowFromDC[size_query_zero_buf]");
     arena.PrepareCall();

@@ -3500,8 +3500,16 @@ int ChildW5NtRcExcDebugWow64()
                 ::ResumeThread(workerTh.Get());
             }
 
+            tscH.Reset();
             ::SetEvent(stopEv.Get());
-            ::ResumeThread(workerTh.Get());
+            for (int resumeAttempt = 0; resumeAttempt < 16; ++resumeAttempt)
+            {
+                const DWORD prevCount = ::ResumeThread(workerTh.Get());
+                if (prevCount <= 1U || prevCount == static_cast<DWORD>(-1))
+                {
+                    break;
+                }
+            }
             tracker.VerifyCond(::WaitForSingleObject(workerTh.Get(), 5000U) == WAIT_OBJECT_0, "Join[wow64_worker]");
         }
 
