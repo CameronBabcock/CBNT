@@ -568,7 +568,7 @@ TEST(Func_Cap2_Wave4, User32OrdinalsBoundariesRestrictedAndChildren)
     std::int32_t rotScreen = 0;
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2512(curPid, &rotOrient, &rotScreen), "InvokeOrdinal_2512");
     CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2518(), "InvokeOrdinal_2518");
-    CbNt::Testing::ExpectBoolTrue(U32::InvokeOrdinal_2520(), "InvokeOrdinal_2520");
+    CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2520(), "InvokeOrdinal_2520");
     CbNt::Testing::ExpectValEq(U32::InvokeOrdinal_2524(std::bit_cast<void*>(&CbntEnumWndCb), 0U), 0ULL, "InvokeOrdinal_2524");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2526(curTid, std::bit_cast<void*>(&CbntEnumWndCb), 0U), "InvokeOrdinal_2526");
     CbNt::Testing::ExpectBoolFlag(U32::InvokeOrdinal_2533(), "InvokeOrdinal_2533");

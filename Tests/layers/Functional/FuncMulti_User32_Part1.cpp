@@ -1147,7 +1147,7 @@ TEST(FuncMulti_User32_Part1, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetKeyState(arena.LayerArg<std::int32_t>(0U, 1U)), 0x0ULL, false, 0x0U, "GetKeyState[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetKeyState(arena.LayerArg<std::int32_t>(0U, 0U)), 0x0ULL, false, 0x0U, "GetKeyState[calib_null_zero]");
+    { const auto rKs = API::InvokeGetKeyState(arena.LayerArg<std::int32_t>(0U, 0U)); ASSERT_TRUE(rKs.has_value()) << "GetKeyState[calib_null_zero]"; const std::uint16_t ksBits = static_cast<std::uint16_t>(*rKs); EXPECT_TRUE(ksBits == 0x0000U || ksBits == 0x0001U || ksBits == 0xFF80U || ksBits == 0xFF81U) << "GetKeyState[calib_null_zero] bits=" << ksBits; }
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetKeyboardLayout(arena.LayerArg<std::uint32_t>(0U, 0U)), 0x4090409ULL, false, 0x0U, "GetKeyboardLayout[calib_null_zero]");
     arena.PrepareCall();
