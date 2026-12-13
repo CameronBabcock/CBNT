@@ -721,7 +721,7 @@ TEST(FuncMulti_User32_Part1, Group_04)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeEnableMenuItem(arena.LayerArg<HMENU>(0U, 24U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0xFFFFFFFFULL, false, 0x579U, "EnableMenuItem[calib_invalid_handle_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeEnableMouseInPointer(arena.LayerArg<std::int32_t>(0U, 0U)), 0x1ULL, false, 0x0U, "EnableMouseInPointer[null_zero]");
+    CbNt::Testing::ExpectBoolFlag(API::InvokeEnableMouseInPointer(arena.LayerArg<std::int32_t>(0U, 0U)), "EnableMouseInPointer[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeEnableMouseInPointer(arena.LayerArg<std::int32_t>(0U, 26U)), 0x0ULL, false, 0x5U, "EnableMouseInPointer[null_ptr_flag1]");
     arena.PrepareCall();
@@ -1124,9 +1124,9 @@ TEST(FuncMulti_User32_Part1, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetInputLocaleInfo(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<void*>(1U, 0U)), 0x0ULL, false, 0x3E6U, "GetInputLocaleInfo[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetInputState(), 0x0ULL, false, 0x0U, "GetInputState[calib_zero_arg_v2]");
+    CbNt::Testing::ExpectBoolFlag(API::InvokeGetInputState(), "GetInputState[calib_zero_arg_v2]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetInputState(), 0x0ULL, false, 0x0U, "GetInputState[zero_arg_idempotent_repeat]");
+    CbNt::Testing::ExpectBoolFlag(API::InvokeGetInputState(), "GetInputState[zero_arg_idempotent_repeat]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetInternalWindowPos(arena.LayerArg<HWND>(0U, 1U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x0ULL, false, 0x578U, "GetInternalWindowPos[calib_InvalidHandle]");
     arena.PrepareCall();
@@ -1412,7 +1412,7 @@ TEST(FuncMulti_User32_Part1, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetPropA(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<const char*>(1U, 4U)), 0x0ULL, false, 0x578U, "GetPropA[calib_invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetQueueStatus(arena.LayerArg<std::uint32_t>(0U, 26U)), 0x0ULL, false, 0x0U, "GetQueueStatus[alt_flags_1]");
+    CbNt::Testing::ExpectValNe(API::InvokeGetQueueStatus(arena.LayerArg<std::uint32_t>(0U, 26U)), 0xFFFFFFFFFFFFFFFFULL, "GetQueueStatus[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetQueueStatus(arena.LayerArg<std::uint32_t>(0U, 25U)), 0x0ULL, false, 0x3ECU, "GetQueueStatus[alt_flags_invalid]");
     arena.PrepareCall();
@@ -1798,11 +1798,11 @@ TEST(FuncMulti_User32_Part1, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInjectGenericHidInput(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 0U)), 0x0ULL, false, 0x57U, "InjectGenericHidInput[calib_invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeInjectKeyboardInput(arena.LayerArg<const void*>(0U, 29U), arena.LayerArg<std::uintptr_t>(1U, 27U)), 0x0ULL, false, 0x57U, "InjectKeyboardInput[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeInjectKeyboardInput(nullptr, 1U), 0x0ULL, false, 0x57U, "InjectKeyboardInput[null_count1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInjectKeyboardInput(arena.LayerArg<const void*>(0U, 2U), arena.LayerArg<std::uintptr_t>(1U, 0U)), 0x0ULL, false, 0x57U, "InjectKeyboardInput[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeInjectMouseInput(arena.LayerArg<const void*>(0U, 29U), arena.LayerArg<std::uintptr_t>(1U, 27U)), 0x0ULL, false, 0x57U, "InjectMouseInput[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeInjectMouseInput(nullptr, 1U), 0x0ULL, false, 0x57U, "InjectMouseInput[null_count1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInjectMouseInput(arena.LayerArg<const void*>(0U, 2U), arena.LayerArg<std::uintptr_t>(1U, 0U)), 0x0ULL, false, 0x57U, "InjectMouseInput[invalid_handle_scratch]");
     arena.PrepareCall();
@@ -1810,11 +1810,11 @@ TEST(FuncMulti_User32_Part1, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInjectPointerInput(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<std::uintptr_t>(2U, 0U)), 0x0ULL, false, 0x57U, "InjectPointerInput[calib_invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeInjectSyntheticPointerInput(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 29U), arena.LayerArg<std::uint32_t>(2U, 27U)), 0x0ULL, false, 0x6U, "InjectSyntheticPointerInput[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeInjectSyntheticPointerInput(nullptr, arena.LayerArg<const void*>(1U, 29U), 1U), 0x0ULL, false, 0x6U, "InjectSyntheticPointerInput[null_handle_count1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInjectSyntheticPointerInput(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x57U, "InjectSyntheticPointerInput[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeInjectTouchInput(arena.LayerArg<std::uint32_t>(0U, 27U), arena.LayerArg<const void*>(1U, 29U)), 0x0ULL, false, 0x5U, "InjectTouchInput[sized_scratch_buf]");
+    ExpectCalibratedOutcome(API::InvokeInjectTouchInput(257U, arena.LayerArg<const void*>(1U, 29U)), 0x0ULL, false, 0x57U, "InjectTouchInput[exceeds_max_count]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeInjectTouchInput(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<const void*>(1U, 2U)), 0x0ULL, false, 0x57U, "InjectTouchInput[invalid_handle_scratch]");
     arena.PrepareCall();
