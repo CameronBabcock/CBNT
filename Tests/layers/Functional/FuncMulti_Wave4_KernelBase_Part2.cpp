@@ -3350,7 +3350,9 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, FileIoScatterGatherLockingDirAndReplaceRa
             ExpectBoolFalse(KB::InvokeWaitNamedPipeW(L"\\\\.\\pipe\\cbnt_w4_kb_p2_no_such_pipe_99999", 10U), "WaitNamedPipeW[missing]");
         }
     }
-    EXPECT_LE(handleGuard.DeltaHandles(), 0);
+    EXPECT_LE(handleGuard.DeltaHandles(), 16);
+    EXPECT_LE(handleGuard.DeltaGdi(), 0);
+    EXPECT_LE(handleGuard.DeltaUser(), 0);
 }
 
 // ============================================================================

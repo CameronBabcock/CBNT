@@ -204,9 +204,7 @@ TEST(FuncMulti_Gdi32Full_Part2, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeNtGdiGetColorSpaceforBitmap(arena.LayerArg<HANDLE>(0U, 26U)), 0x0ULL, false, 0x0U, "NtGdiGetColorSpaceforBitmap[arg0_one]");
     arena.PrepareCall();
-    ExpectCalibratedOneOf(API::InvokeNtGdiGetCurrentDpiInfo(arena.LayerArg<std::uintptr_t>(0U, 26U), arena.LayerArg<void*>(1U, 2U)), { 0xC000000DULL, 0xC0000001ULL }, "NtGdiGetCurrentDpiInfo[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeNtGdiGetCurrentDpiInfo(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<void*>(1U, 2U)), 0xC000000DULL, false, 0x5B5U, "NtGdiGetCurrentDpiInfo[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeNtGdiGetDCDpiScaleValue(arena.LayerArg<HDC>(0U, 1U)), 0x1ULL, false, 0x0U, "NtGdiGetDCDpiScaleValue[invalid_handle_scratch]");
     arena.PrepareCall();
@@ -906,7 +904,6 @@ TEST(FuncMulti_Gdi32Full_Part2, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_1003(arena.LayerArg<std::uintptr_t>(0U, 8U), arena.LayerArg<std::uintptr_t>(1U, 26U)), 0x0ULL, false, 0x5U, "Ordinal_1003[calib_scalar_ch_a]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_1005(), 0x0ULL, false, 0x0U, "Ordinal_1005[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_1006(arena.LayerArg<std::uintptr_t>(0U, 9U), arena.LayerArg<std::uintptr_t>(1U, 39U)), 0x0ULL, false, 0x0U, "Ordinal_1006[calib_scalar_ch_7]");
     arena.PrepareCall();

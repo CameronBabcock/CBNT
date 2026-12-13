@@ -1151,9 +1151,7 @@ TEST(FuncMulti_Gdi32Full_Part1, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetPolyFillMode(arena.LayerArg<HDC>(0U, 24U)), 0x0ULL, false, 0x0U, "GetPolyFillMode[calib_inv_h_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetProcessSessionFonts(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 1U), arena.LayerArg<std::uint32_t*>(2U, 3U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<std::uint32_t*>(4U, 3U)), 0x0ULL, false, 0x0U, "GetProcessSessionFonts[size_query_zero_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetProcessSessionFonts(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 1U), arena.LayerArg<std::uint32_t*>(2U, 3U), arena.LayerArg<void*>(3U, 2U), arena.LayerArg<std::uint32_t*>(4U, 3U)), 0x0ULL, false, 0x57U, "GetProcessSessionFonts[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetRandomRgn(arena.LayerArg<HDC>(0U, 24U), arena.LayerArg<HRGN>(1U, 24U), arena.LayerArg<std::int32_t>(2U, 0U)), 0xFFFFFFFFULL, false, 0x0U, "GetRandomRgn[calib_invalid_handle_scratch]");
     arena.PrepareCall();

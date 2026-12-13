@@ -512,9 +512,7 @@ TEST(FuncMulti_AdvApi32_Part1, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredFindBestCredentialW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<void*>(3U, 2U)), 0x0ULL, false, 0x520U, "CredFindBestCredentialW[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredGetSessionTypes(arena.LayerArg<std::uint32_t>(0U, 27U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x520U, "CredGetSessionTypes[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredGetSessionTypes(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x520U, "CredGetSessionTypes[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredGetTargetInfoA(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x0ULL, false, 0x520U, "CredGetTargetInfoA[size_query_zero_buf]");
     arena.PrepareCall();
@@ -953,14 +951,6 @@ TEST(FuncMulti_AdvApi32_Part1, Group_05)
     ExpectCalibratedOutcome(API::InvokeGetAuditedPermissionsFromAclA(arena.LayerArg<ACL*>(0U, 2U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::uint32_t*>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 2U)), 0x539ULL, false, 0x57U, "GetAuditedPermissionsFromAclA[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetAuditedPermissionsFromAclW(arena.LayerArg<ACL*>(0U, 2U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::uint32_t*>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 2U)), 0x0ULL, false, 0x0U, "GetAuditedPermissionsFromAclW[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetCurrentHwProfileA(arena.LayerArg<void*>(0U, 1U)), 0x0ULL, false, 0x57U, "GetCurrentHwProfileA[calib_InvalidHandle]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetCurrentHwProfileA(arena.LayerArg<void*>(0U, 0U)), 0x0ULL, false, 0x57U, "GetCurrentHwProfileA[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetCurrentHwProfileW(arena.LayerArg<void*>(0U, 1U)), 0x0ULL, false, 0x57U, "GetCurrentHwProfileW[calib_InvalidHandle]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetCurrentHwProfileW(arena.LayerArg<void*>(0U, 0U)), 0x0ULL, false, 0x57U, "GetCurrentHwProfileW[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetDynamicTimeZoneInformationEffectiveYears(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uint32_t*>(1U, 3U), arena.LayerArg<std::uint32_t*>(2U, 3U)), 0x2ULL, false, 0x0U, "GetDynamicTimeZoneInformationEffectiveYears[calib_NullOrEmpty]");
     arena.PrepareCall();

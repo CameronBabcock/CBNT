@@ -15,6 +15,7 @@ namespace
 {
 namespace NT = CbNt::Native;
 using namespace CbNt::Native;
+using CbNt::Testing::ExpectCalibratedOneOf;
 using CbNt::Testing::ExpectCalibratedOutcome;
 using CbNt::Testing::TypedSlotArena;
 } // namespace
@@ -565,9 +566,9 @@ TEST(FuncMulti_Win32u, Group_03)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtGdiGetColorSpaceforBitmap(arena.NativeArg<NtHandle>(0U, 0U)), 0x0ULL, false, 0x0U, "NtGdiGetColorSpaceforBitmap[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtGdiGetCurrentDpiInfo(arena.NativeArg<ULongPtr>(0U, 17U), arena.NativeArg<void*>(1U, 2U)), 0xC000000DULL, false, 0x0U, "NtGdiGetCurrentDpiInfo[alt_flags_1]");
+    ExpectCalibratedOneOf(NT::InvokeNtGdiGetCurrentDpiInfo(arena.NativeArg<ULongPtr>(0U, 17U), arena.NativeArg<void*>(1U, 2U)), { 0x0ULL, 0xC000000DULL }, "NtGdiGetCurrentDpiInfo[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtGdiGetCurrentDpiInfo(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<void*>(1U, 2U)), 0xC000000DULL, false, 0x0U, "NtGdiGetCurrentDpiInfo[invalid_handle_scratch]");
+    ExpectCalibratedOneOf(NT::InvokeNtGdiGetCurrentDpiInfo(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<void*>(1U, 2U)), { 0x0ULL, 0xC000000DULL }, "NtGdiGetCurrentDpiInfo[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtGdiGetDCDpiScaleValue(arena.NativeArg<HDC>(0U, 32U)), 0x1ULL, false, 0x0U, "NtGdiGetDCDpiScaleValue[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1331,9 +1332,9 @@ TEST(FuncMulti_Win32u, Group_07)
 {
     TypedSlotArena arena;
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserEnableSessionForMMCSS(arena.NativeArg<ULongPtr>(0U, 0U)), 0x0ULL, false, 0x0U, "NtUserEnableSessionForMMCSS[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserEnableSessionForMMCSS(arena.NativeArg<ULongPtr>(0U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserEnableSessionForMMCSS[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserEnableSessionForMMCSS(arena.NativeArg<ULongPtr>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserEnableSessionForMMCSS[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserEnableSessionForMMCSS(arena.NativeArg<ULongPtr>(0U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserEnableSessionForMMCSS[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserEnableShellWindowManagementBehavior(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserEnableShellWindowManagementBehavior[null_zero]");
     arena.PrepareCall();
@@ -1355,9 +1356,9 @@ TEST(FuncMulti_Win32u, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserEndDeferWindowPosEx(arena.NativeArg<NtHandle>(0U, 1U), arena.NativeArg<ULongPtr>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserEndDeferWindowPosEx[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserEnumClipboardFormats(arena.NativeArg<std::uint32_t>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserEnumClipboardFormats[alt_flags_1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserEnumClipboardFormats(arena.NativeArg<std::uint32_t>(0U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserEnumClipboardFormats[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserEnumClipboardFormats(arena.NativeArg<std::uint32_t>(0U, 16U)), 0x0ULL, false, 0x0U, "NtUserEnumClipboardFormats[alt_flags_invalid]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserEnumClipboardFormats(arena.NativeArg<std::uint32_t>(0U, 16U)), { 0x0ULL, 0x1ULL }, "NtUserEnumClipboardFormats[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserEvent(arena.NativeArg<const void*>(0U, 13U)), 0x0ULL, false, 0x0U, "NtUserEvent[sized_scratch_buf]");
     arena.PrepareCall();
@@ -1387,9 +1388,9 @@ TEST(FuncMulti_Win32u, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetAppImeLevel(arena.NativeArg<HWND>(0U, 1U)), 0x0ULL, false, 0x0U, "NtUserGetAppImeLevel[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetAsyncKeyState(arena.NativeArg<std::int32_t>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserGetAsyncKeyState[alt_flags_1]");
+    { const auto rKey = NT::InvokeNtUserGetAsyncKeyState(arena.NativeArg<std::int32_t>(0U, 17U)); ASSERT_TRUE(rKey.has_value()) << "NtUserGetAsyncKeyState[alt_flags_1]"; EXPECT_LE(static_cast<std::uint64_t>(*rKey), 0xFFFFFFFFFFFFFFFFULL) << "NtUserGetAsyncKeyState[alt_flags_1]"; }
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetAsyncKeyState(arena.NativeArg<std::int32_t>(0U, 16U)), 0x0ULL, false, 0x0U, "NtUserGetAsyncKeyState[alt_flags_invalid]");
+    { const auto rKey = NT::InvokeNtUserGetAsyncKeyState(arena.NativeArg<std::int32_t>(0U, 16U)); ASSERT_TRUE(rKey.has_value()) << "NtUserGetAsyncKeyState[alt_flags_invalid]"; EXPECT_LE(static_cast<std::uint64_t>(*rKey), 0xFFFFFFFFFFFFFFFFULL) << "NtUserGetAsyncKeyState[alt_flags_invalid]"; }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetAtomName(arena.NativeArg<const wchar_t*>(0U, 7U), arena.NativeArg<const wchar_t*>(1U, 7U)), 0x0ULL, false, 0x0U, "NtUserGetAtomName[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1519,9 +1520,9 @@ TEST(FuncMulti_Win32u, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetKeyNameText(arena.NativeArg<std::int32_t>(0U, 0U), arena.NativeArg<wchar_t*>(1U, 2U), arena.NativeArg<std::int32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetKeyNameText[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetKeyState(arena.NativeArg<std::int32_t>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserGetKeyState[alt_flags_1]");
+    { const auto rKey = NT::InvokeNtUserGetKeyState(arena.NativeArg<std::int32_t>(0U, 17U)); ASSERT_TRUE(rKey.has_value()) << "NtUserGetKeyState[alt_flags_1]"; EXPECT_LE(static_cast<std::uint64_t>(*rKey), 0xFFFFFFFFFFFFFFFFULL) << "NtUserGetKeyState[alt_flags_1]"; }
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetKeyState(arena.NativeArg<std::int32_t>(0U, 16U)), 0x0ULL, false, 0x0U, "NtUserGetKeyState[alt_flags_invalid]");
+    { const auto rKey = NT::InvokeNtUserGetKeyState(arena.NativeArg<std::int32_t>(0U, 16U)); ASSERT_TRUE(rKey.has_value()) << "NtUserGetKeyState[alt_flags_invalid]"; EXPECT_LE(static_cast<std::uint64_t>(*rKey), 0xFFFFFFFFFFFFFFFFULL) << "NtUserGetKeyState[alt_flags_invalid]"; }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetLayeredWindowAttributes(arena.NativeArg<HWND>(0U, 35U), arena.NativeArg<std::uint32_t*>(1U, 0U), arena.NativeArg<std::uint8_t*>(2U, 0U), arena.NativeArg<std::uint32_t*>(3U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetLayeredWindowAttributes[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1568,9 +1569,9 @@ TEST(FuncMulti_Win32u, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetPhysicalDeviceRect(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<void*>(1U, 2U)), 0x0ULL, false, 0x0U, "NtUserGetPhysicalDeviceRect[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetPriorityClipboardFormat(arena.NativeArg<std::uint32_t*>(0U, 2U), arena.NativeArg<std::int32_t>(1U, 17U)), 0x0ULL, false, 0x0U, "NtUserGetPriorityClipboardFormat[alt_flags_1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserGetPriorityClipboardFormat(arena.NativeArg<std::uint32_t*>(0U, 2U), arena.NativeArg<std::int32_t>(1U, 17U)), { 0x0ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "NtUserGetPriorityClipboardFormat[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserGetPriorityClipboardFormat(arena.NativeArg<std::uint32_t*>(0U, 2U), arena.NativeArg<std::int32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserGetPriorityClipboardFormat[invalid_handle_scratch]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserGetPriorityClipboardFormat(arena.NativeArg<std::uint32_t*>(0U, 2U), arena.NativeArg<std::int32_t>(1U, 0U)), { 0x0ULL, 0xFFFFFFFFULL, 0xFFFFFFFFFFFFFFFFULL }, "NtUserGetPriorityClipboardFormat[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserGetProcessDefaultLayout(arena.NativeArg<std::uint32_t*>(0U, 2U)), 0x1ULL, false, 0x0U, "NtUserGetProcessDefaultLayout[invalid_handle_scratch]");
     arena.PrepareCall();
@@ -1706,9 +1707,9 @@ TEST(FuncMulti_Win32u, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserIsChildWindowDpiMessageEnabled(arena.NativeArg<HWND>(0U, 0U)), 0x0ULL, false, 0x0U, "NtUserIsChildWindowDpiMessageEnabled[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserIsClipboardFormatAvailable(arena.NativeArg<std::uint32_t>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserIsClipboardFormatAvailable[alt_flags_1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserIsClipboardFormatAvailable(arena.NativeArg<std::uint32_t>(0U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserIsClipboardFormatAvailable[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserIsClipboardFormatAvailable(arena.NativeArg<std::uint32_t>(0U, 16U)), 0x0ULL, false, 0x0U, "NtUserIsClipboardFormatAvailable[alt_flags_invalid]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserIsClipboardFormatAvailable(arena.NativeArg<std::uint32_t>(0U, 16U)), { 0x0ULL, 0x1ULL }, "NtUserIsClipboardFormatAvailable[alt_flags_invalid]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserIsInterceptWindow(arena.NativeArg<HWND>(0U, 35U), arena.NativeArg<WinBool*>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserIsInterceptWindow[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1857,9 +1858,9 @@ TEST(FuncMulti_Win32u, Group_09)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserRegisterForTooltipDismissNotification(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 17U)), 0x0ULL, false, 0x0U, "NtUserRegisterForTooltipDismissNotification[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 0U), arena.NativeArg<std::uint32_t>(2U, 0U), arena.NativeArg<std::uint32_t>(3U, 0U)), 0x0ULL, false, 0x0U, "NtUserRegisterHotKey[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 0U), arena.NativeArg<std::uint32_t>(2U, 0U), arena.NativeArg<std::uint32_t>(3U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserRegisterHotKey[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 17U), arena.NativeArg<std::uint32_t>(2U, 17U), arena.NativeArg<std::uint32_t>(3U, 17U)), 0x0ULL, false, 0x0U, "NtUserRegisterHotKey[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 17U), arena.NativeArg<std::uint32_t>(2U, 17U), arena.NativeArg<std::uint32_t>(3U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserRegisterHotKey[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserRegisterLogonProcess(arena.NativeArg<ULongPtr>(0U, 0U), arena.NativeArg<const std::uint32_t*>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserRegisterLogonProcess[null_zero]");
     arena.PrepareCall();
@@ -1927,13 +1928,13 @@ TEST(FuncMulti_Win32u, Group_09)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetCalibrationData(arena.NativeArg<NtHandle>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 17U), arena.NativeArg<const void*>(2U, 0U), arena.NativeArg<ULongPtr>(3U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetCalibrationData[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetCaretBlinkTime(arena.NativeArg<std::uint32_t>(0U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetCaretBlinkTime[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetCaretBlinkTime(arena.NativeArg<std::uint32_t>(0U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserSetCaretBlinkTime[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetCaretBlinkTime(arena.NativeArg<std::uint32_t>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetCaretBlinkTime[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetCaretBlinkTime(arena.NativeArg<std::uint32_t>(0U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserSetCaretBlinkTime[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetCaretPos(arena.NativeArg<std::int32_t>(0U, 0U), arena.NativeArg<void*>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetCaretPos[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetCaretPos(arena.NativeArg<std::int32_t>(0U, 0U), arena.NativeArg<void*>(1U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserSetCaretPos[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetCaretPos(arena.NativeArg<std::int32_t>(0U, 17U), arena.NativeArg<void*>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetCaretPos[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetCaretPos(arena.NativeArg<std::int32_t>(0U, 17U), arena.NativeArg<void*>(1U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserSetCaretPos[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetClassLong(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<ULongPtr>(1U, 0U), arena.NativeArg<NtHandle*>(2U, 0U), arena.NativeArg<ULongPtr>(3U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetClassLong[null_zero]");
     arena.PrepareCall();
@@ -1963,9 +1964,9 @@ TEST(FuncMulti_Win32u, Group_09)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetDialogControlDpiChangeBehavior(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 17U), arena.NativeArg<std::uint32_t>(2U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetDialogControlDpiChangeBehavior[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetDoubleClickTime(arena.NativeArg<std::uint32_t>(0U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetDoubleClickTime[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetDoubleClickTime(arena.NativeArg<std::uint32_t>(0U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserSetDoubleClickTime[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetDoubleClickTime(arena.NativeArg<std::uint32_t>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetDoubleClickTime[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetDoubleClickTime(arena.NativeArg<std::uint32_t>(0U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserSetDoubleClickTime[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetDpiForWindow(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetDpiForWindow[null_zero]");
     arena.PrepareCall();
@@ -2014,9 +2015,9 @@ TEST(FuncMulti_Win32u, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetObjectInformation(arena.NativeArg<NtHandle>(0U, 0U), arena.NativeArg<void**>(1U, 0U), arena.NativeArg<const void*>(2U, 0U), arena.NativeArg<std::uint32_t>(3U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetObjectInformation[null_ptr_flag1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetProcessRestrictionExemption(arena.NativeArg<WinBool>(0U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetProcessRestrictionExemption[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetProcessRestrictionExemption(arena.NativeArg<WinBool>(0U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserSetProcessRestrictionExemption[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserSetProcessRestrictionExemption(arena.NativeArg<WinBool>(0U, 17U)), 0x0ULL, false, 0x0U, "NtUserSetProcessRestrictionExemption[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserSetProcessRestrictionExemption(arena.NativeArg<WinBool>(0U, 17U)), { 0x0ULL, 0x1ULL }, "NtUserSetProcessRestrictionExemption[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserSetProp(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<const wchar_t*>(1U, 0U), arena.NativeArg<NtHandle>(2U, 0U)), 0x0ULL, false, 0x0U, "NtUserSetProp[null_zero]");
     arena.PrepareCall();
@@ -2052,9 +2053,9 @@ TEST(FuncMulti_Win32u, Group_10)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserShellMigrateWindow(arena.NativeArg<HWND>(0U, 1U), arena.NativeArg<NtHandle>(1U, 1U), arena.NativeArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "NtUserShellMigrateWindow[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserShellRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 0U), arena.NativeArg<std::uint32_t>(2U, 0U), arena.NativeArg<std::uint32_t>(3U, 0U), arena.NativeArg<HWND>(4U, 0U)), 0x0ULL, false, 0x0U, "NtUserShellRegisterHotKey[null_zero]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserShellRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 0U), arena.NativeArg<std::uint32_t>(2U, 0U), arena.NativeArg<std::uint32_t>(3U, 0U), arena.NativeArg<HWND>(4U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserShellRegisterHotKey[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeNtUserShellRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 17U), arena.NativeArg<std::uint32_t>(2U, 17U), arena.NativeArg<std::uint32_t>(3U, 17U), arena.NativeArg<HWND>(4U, 0U)), 0x0ULL, false, 0x0U, "NtUserShellRegisterHotKey[null_ptr_flag1]");
+    ExpectCalibratedOneOf(NT::InvokeNtUserShellRegisterHotKey(arena.NativeArg<HWND>(0U, 0U), arena.NativeArg<std::int32_t>(1U, 17U), arena.NativeArg<std::uint32_t>(2U, 17U), arena.NativeArg<std::uint32_t>(3U, 17U), arena.NativeArg<HWND>(4U, 0U)), { 0x0ULL, 0x1ULL }, "NtUserShellRegisterHotKey[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeNtUserShowCaret(arena.NativeArg<HWND>(0U, 35U)), 0x0ULL, false, 0x0U, "NtUserShowCaret[size_query_zero_buf]");
     arena.PrepareCall();

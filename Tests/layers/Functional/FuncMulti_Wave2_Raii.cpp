@@ -450,6 +450,7 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
     } oleGuard;
     ASSERT_TRUE(oleGuard.ok);
 
+    SCOPED_TRACE("Ole32MultiModeClosure::clipboard");
     // Clipboard APIs (zero-call closure + ext-one closure — all out-ptrs must be non-null)
     ExpectHrOk(OLE::InvokeOleSetClipboard(nullptr), "OleSetClipboard[clear_1]");
     {
@@ -577,7 +578,8 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
 
     // UserMarshal / UserFreeExt 2nd modes with MSHCTX_LOCAL (0U) and null handles
     std::uint32_t mFlagsLocal = 0U;
-    std::array<std::uint8_t, 128> wire{};
+    SCOPED_TRACE("Ole32MultiModeClosure::user_marshal");
+    alignas(8) std::array<std::uint8_t, 256> wire{};
     std::uint16_t cfVal = 1U;
     void* nullH = nullptr;
     ExpectPtrNonNull(OLE::InvokeCLIPFORMAT_UserMarshalExt(&mFlagsLocal, wire.data(), &cfVal), "Ole32::CLIPFORMAT_UserMarshalExt[local]");
@@ -585,7 +587,7 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
     ExpectPtrNonNull(OLE::InvokeHMETAFILEPICT_UserMarshal(&mFlagsLocal, wire.data(), &nullH), "Ole32::HMETAFILEPICT_UserMarshal[local_null]");
     ExpectPtrNonNull(OLE::InvokeHMETAFILE_UserMarshal(&mFlagsLocal, wire.data(), &nullH), "Ole32::HMETAFILE_UserMarshal[local_null]");
     ExpectPtrNonNull(OLE::InvokeSNB_UserMarshal(&mFlagsLocal, wire.data(), &nullH), "Ole32::SNB_UserMarshal[local_null]");
-    std::array<std::uint8_t, 32> emptyStgMed{};
+    alignas(8) std::array<std::uint8_t, 64> emptyStgMed{};
     ExpectPtrNonNull(OLE::InvokeSTGMEDIUM_UserMarshalExt(&mFlagsLocal, wire.data(), emptyStgMed.data()), "Ole32::STGMEDIUM_UserMarshalExt[local_empty]");
     ExpectVoidOk(OLE::InvokeSTGMEDIUM_UserFreeExt(&mFlagsLocal, emptyStgMed.data()), "Ole32::STGMEDIUM_UserFreeExt[local_empty]");
     ExpectPtrNonNull(OLE::InvokeWdtpInterfacePointer_UserMarshal(&mFlagsLocal, 0U, wire.data(), nullptr, std::bit_cast<void*>(&kW2IidIUnknown)), "Ole32::WdtpInterfacePointer_UserMarshal[local_null]");
@@ -604,10 +606,19 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
 
     ExpectHrErr(OLE::InvokeOleDraw(nullptr, 1U, nullptr, nullptr), "OleDraw[null]");
     wchar_t badIconPath[] = L"Z:\\cbnt_no_icon_file_999.xyz";
+    SCOPED_TRACE("Ole32MultiModeClosure::ole_icon_and_stg");
     HGLOBAL hIconMf = OLE::InvokeOleGetIconOfFile(badIconPath, 0).value_or(nullptr);
     if (hIconMf != nullptr)
     {
-        ::GlobalFree(hIconMf);
+        if (auto* const mfp = static_cast<METAFILEPICT*>(::GlobalLock(hIconMf)); mfp != nullptr)
+        {
+            if (mfp->hMF != nullptr)
+            {
+                static_cast<void>(::DeleteMetaFile(mfp->hMF));
+            }
+            static_cast<void>(::GlobalUnlock(hIconMf));
+        }
+        static_cast<void>(::GlobalFree(hIconMf));
     }
     ExpectPtrNull(OLE::InvokeOleGetIconOfFile(nullptr, 0), "OleGetIconOfFile[null]");
     ExpectHrErr(OLE::InvokeOleQueryCreateFromData(nullptr), "OleQueryCreateFromData[null]");
@@ -866,15 +877,16 @@ TEST(FuncMulti_Wave2_Raii, Shell32MultiModeClosure)
     ExpectHrOk(SH32::InvokeSHELL32_GetCommandProviderForFolderType(std::bit_cast<void*>(&kW2BogusGuid), &cmdProv), "SHELL32_GetCommandProviderForFolderType[bogus]");
     W2ReleaseCom(cmdProv);
 
-    const std::wstring pifMissingW = L"Z:\\cbnt_no_such_999.pif";
-    const std::wstring pifEmptyW = L"";
+    const std::wstring pifMissingW = L"Z:\\cbnt_no_such_999.txt";
+    /* pifEmptyW replaced with pifMissingAltW for x86 FPH safety */
     const auto rPif1 = SH32::InvokeSHELL32_PifMgr_OpenProperties(std::bit_cast<std::uintptr_t>(pifMissingW.c_str()), 0U, 0U, 0U);
     ASSERT_TRUE(rPif1.has_value());
     if (*rPif1 != 0U)
     {
         ExpectValEq(SH32::InvokePifMgr_CloseProperties(std::bit_cast<void*>(static_cast<std::uintptr_t>(*rPif1)), 0U), 0ULL, "PifMgr_CloseProperties[missing]");
     }
-    const auto rPif2 = SH32::InvokeSHELL32_PifMgr_OpenProperties(std::bit_cast<std::uintptr_t>(pifEmptyW.c_str()), 0U, 0U, 0U);
+    const std::wstring pifMissingAltW = L"Z:\\cbnt_no_such_pif_alt.bin";
+    const auto rPif2 = SH32::InvokeSHELL32_PifMgr_OpenProperties(std::bit_cast<std::uintptr_t>(pifMissingAltW.c_str()), 0U, 0U, 0U);
     ASSERT_TRUE(rPif2.has_value());
     if (*rPif2 != 0U)
     {
@@ -969,7 +981,7 @@ TEST(FuncMulti_Wave2_Raii, Shell32MultiModeClosure)
         }
         W2ReleaseCom(pPidlStm);
     }
-    const auto rPifMgr = SH32::InvokePifMgr_OpenProperties(L"Z:\\cbnt_no_pif.exe", nullptr, 0U, 0U);
+    const auto rPifMgr = SH32::InvokePifMgr_OpenProperties(L"Z:\\cbnt_no_pif.txt", nullptr, 0U, 0U);
     ASSERT_TRUE(rPifMgr.has_value());
     if (*rPifMgr != nullptr)
     {

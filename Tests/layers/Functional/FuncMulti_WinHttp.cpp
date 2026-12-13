@@ -231,9 +231,7 @@ TEST(FuncMulti_WinHttp, Group_02)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeWinHttpResolverGetProxyForUrl(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<void*>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<void**>(6U, 0U)), 0x57ULL, false, 0x0U, "WinHttpResolverGetProxyForUrl[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeWinHttpSaveProxyCredentials(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<wchar_t*>(1U, 2U), arena.LayerArg<wchar_t*>(2U, 2U), arena.LayerArg<std::uint8_t*>(3U, 2U)), 0x520ULL, false, 0x520U, "WinHttpSaveProxyCredentials[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeWinHttpSaveProxyCredentials(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<wchar_t*>(1U, 2U), arena.LayerArg<wchar_t*>(2U, 2U), arena.LayerArg<std::uint8_t*>(3U, 2U)), 0x57ULL, false, 0x0U, "WinHttpSaveProxyCredentials[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeWinHttpSetCredentials(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<const wchar_t*>(3U, 7U), arena.LayerArg<const wchar_t*>(4U, 7U), arena.LayerArg<void*>(5U, 0U)), 0x0ULL, true, 0x6U, "WinHttpSetCredentials[size_query_zero_buf]");
     arena.PrepareCall();

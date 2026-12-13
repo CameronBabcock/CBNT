@@ -6,8 +6,8 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 
 | Status | Verification Tier | Exports | Notes |
 | :---: | :--- | ---: | :--- |
-| `[x]` | **RAII & Multi-Mode Functional Verified (`Func_*` / `FuncMulti_*`)** | **15,346** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, all 175 Build-26100 retired stubs/tombstones, and >= 2 live calling modes for every parameterized export |
-| `[x]` | **Child-Process Isolated (`--child-exec`)** | **3,071** | Isolated subprocess workers verifying exact exit code / signal / global state / Low-IL privilege boundaries / failfast without polluting parent state |
+| `[x]` | **RAII & Multi-Mode Functional Verified (`Func_*` / `FuncMulti_*`)** | **15,299** | Real files, pipes, mailslots, IoRing, ConPTY, PSS, loopback TCP/UDP/HTTP/RPC, DIB pixels, `HWND_MESSAGE`, volatile HKCU registry, ephemeral CNG/CryptoAPI/X.509/PFX, COM/IStream/IStorage/HSTRING/USER_MARSHAL, DbgHelp/MiniDump, PnP tree, UCRT, all 27 PE data exports, all 175 Build-26100 retired stubs/tombstones, and >= 2 live calling modes for every parameterized export |
+| `[x]` | **Child-Process Isolated (`--child-exec`)** | **3,118** | Isolated subprocess workers verifying exact exit code / signal / global state / Low-IL privilege boundaries / failfast without polluting parent state |
 | `[x]` | **Enum Upper-Bound Drift Swept** | **62** *(69 enums)* | Live probes above cataloged `NtEnums.h` & Win32 SDK bounds emitting `enum_bound_alerts` |
 | `[x]` | **Tier-2-Only Multi-Mode Calibrated** | **0** | `0` remaining (100% promoted into `Func_*` / `FuncMulti_*` C++23 functional suites) |
 | `[x]` | **Tier-2-Only Single-Mode Calibrated** | **0** | `0` remaining (`0` single-mode parameterized exports across all 22 DLLs) |
@@ -31,7 +31,7 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 | `win32u.dll` | 1,555 | 1,328 | 196 | 0 | 0 | **1,524** | 31 |
 | `kernelbase.dll` | 2,037 | 1,570 | 460 | 0 | 0 | **2,030** | 7 |
 | `kernel32.dll` | 1,698 | 1,346 | 339 | 0 | 0 | **1,685** | 13 |
-| `user32.dll` | 1,211 | 1,079 | 115 | 0 | 0 | **1,194** | 17 |
+| `user32.dll` | 1,211 | 1,064 | 130 | 0 | 0 | **1,194** | 17 |
 | `advapi32.dll` | 854 | 769 | 72 | 0 | 0 | **841** | 13 |
 | `sechost.dll` | 246 | 217 | 24 | 0 | 0 | **241** | 5 |
 | `bcrypt.dll` | 60 | 58 | 0 | 0 | 0 | **58** | 2 |
@@ -48,7 +48,7 @@ Every single callable non-destructive user-mode export across all **22 DLLs** on
 | `dnsapi.dll` | 353 | 186 | 164 | 0 | 0 | **350** | 3 |
 | `winhttp.dll` | 92 | 83 | 8 | 0 | 0 | **91** | 1 |
 | `shlwapi.dll` | 931 | 760 | 47 | 0 | 0 | **807** | 124 |
-| `shell32.dll` | 843 | 524 | 169 | 0 | 0 | **693** | 150 |
+| `shell32.dll` | 843 | 492 | 201 | 0 | 0 | **693** | 150 |
 
 ## Explicit Destructive / Non-C-ABI Per-Symbol Allowlist (84 / 150 Cap)
 

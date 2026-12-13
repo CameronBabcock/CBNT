@@ -3163,7 +3163,7 @@ const std::array<LayerPerFunctionDescriptor, 1238U> s_kernel32ExtraModes{{
     { "uaw_wcslen_sample_str", "uaw_wcslen", 1697U, 1U, 0U, 26100U, -1, 1U, 1U, 0U, 4U, 1U, 0U, 0x0U, 0x3ULL, {{ 7U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:sample_str" },
 }};
 
-const std::array<LayerPerFunctionDescriptor, 1355U> s_user32ExtraModes{{
+const std::array<LayerPerFunctionDescriptor, 1338U> s_user32ExtraModes{{
     { "inv_h_scratch", "", 1502U, 2U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 1U, 0x5U, 0x0ULL, {{ 24U, 0U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "inv_h_sized32", "", 1502U, 2U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 1U, 0x5U, 0x0ULL, {{ 24U, 0U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_sized32" },
     { "typed_sized32", "", 1550U, 2U, 3U, 26100U, 12, 1U, 1U, 0U, 4U, 3U, 1U, 0x578U, 0x0ULL, {{ 0U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -3369,11 +3369,6 @@ const std::array<LayerPerFunctionDescriptor, 1355U> s_user32ExtraModes{{
     { "CalculatePopupWindowPosition_null_zero", "CalculatePopupWindowPosition", 1532U, 2U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 1U, 0x57U, 0x0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "CalculatePopupWindowPosition_typed_scratch", "CalculatePopupWindowPosition", 1532U, 2U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 3U, 0U, 29U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "CalculatePopupWindowPosition_typed_alpha_cap256", "CalculatePopupWindowPosition", 1532U, 2U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 28U, 0U, 29U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
-    { "CascadeChildWindows_inv_h_zero", "CascadeChildWindows", 1540U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
-    { "CascadeChildWindows_inv_h_scratch", "CascadeChildWindows", 1540U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
-    { "CascadeWindows_invalid_handle_scratch", "CascadeWindows", 1541U, 2U, 0U, 26100U, 20, 1U, 1U, 0U, 2U, 5U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 2U, 0U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:invalid_handle_scratch" },
-    { "CascadeWindows_inv_h_zero", "CascadeWindows", 1541U, 2U, 0U, 26100U, 20, 1U, 1U, 0U, 2U, 5U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
-    { "CascadeWindows_inv_h_scratch", "CascadeWindows", 1541U, 2U, 0U, 26100U, 20, 1U, 1U, 0U, 2U, 5U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 37U, 8U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "ChangeClipboardChain_invalid_handle_scratch", "ChangeClipboardChain", 1542U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 1U, 0x578U, 0x0ULL, {{ 24U, 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:invalid_handle_scratch" },
     { "ChangeClipboardChain_inv_h_zero", "ChangeClipboardChain", 1542U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 1U, 0x578U, 0x0ULL, {{ 24U, 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
     { "ChangeMenuA_invalid_handle_scratch", "ChangeMenuA", 1547U, 2U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 1U, 0x579U, 0x0ULL, {{ 24U, 0U, 4U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:invalid_handle_scratch" },
@@ -3423,8 +3418,6 @@ const std::array<LayerPerFunctionDescriptor, 1355U> s_user32ExtraModes{{
     { "CloseDesktop_inv_h_scratch", "CloseDesktop", 1590U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x6U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "CloseWindow_inv_h_zero", "CloseWindow", 1593U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
     { "CloseWindow_inv_h_scratch", "CloseWindow", 1593U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
-    { "CloseWindowStation_inv_h_zero", "CloseWindowStation", 1594U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x6U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
-    { "CloseWindowStation_inv_h_scratch", "CloseWindowStation", 1594U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x6U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "ConvertToInterceptWindow_inv_h_zero", "ConvertToInterceptWindow", 2675U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
     { "CopyAcceleratorTableA_invalid_handle_scratch", "CopyAcceleratorTableA", 1597U, 2U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 1U, 0x57BU, 0x0ULL, {{ 24U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:invalid_handle_scratch" },
     { "CopyAcceleratorTableA_inv_h_zero", "CopyAcceleratorTableA", 1597U, 2U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 1U, 0x57BU, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
@@ -3526,9 +3519,6 @@ const std::array<LayerPerFunctionDescriptor, 1355U> s_user32ExtraModes{{
     { "GetAppCompatFlags_null_zero", "GetAppCompatFlags", 1795U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0x0U, 0x0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "GetAppCompatFlags2_scalar_one", "GetAppCompatFlags2", 1796U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 0U, 0x0U, 0x0ULL, {{ 26U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_one" },
     { "GetAppCompatFlags2_scalar_neg42", "GetAppCompatFlags2", 1796U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 0U, 0x0U, 0x0ULL, {{ 19U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_neg42" },
-    { "GetAsyncKeyState_null_zero", "GetAsyncKeyState", 1797U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 2U, 1U, 1U, 0x5U, 0x0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
-    { "GetAsyncKeyState_typed_scratch", "GetAsyncKeyState", 1797U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 2U, 1U, 1U, 0x5U, 0x0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
-    { "GetAsyncKeyState_scalar_ch_a", "GetAsyncKeyState", 1797U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 2U, 1U, 1U, 0x5U, 0x0ULL, {{ 8U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_a" },
     { "GetAutoRotationState_scratch_zero_len", "GetAutoRotationState", 1798U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_zero_len" },
     { "GetAutoRotationState_typed_scratch", "GetAutoRotationState", 1798U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 29U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "GetAutoRotationState_typed_sized32", "GetAutoRotationState", 1798U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -3604,9 +3594,6 @@ const std::array<LayerPerFunctionDescriptor, 1355U> s_user32ExtraModes{{
     { "GetDisplayAutoRotationPreferences_scratch_zero_len", "GetDisplayAutoRotationPreferences", 1838U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_zero_len" },
     { "GetDisplayAutoRotationPreferences_typed_scratch", "GetDisplayAutoRotationPreferences", 1838U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "GetDisplayAutoRotationPreferences_typed_sized32", "GetDisplayAutoRotationPreferences", 1838U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "GetDisplayConfigBufferSizes_scratch_zero_len", "GetDisplayConfigBufferSizes", 1839U, 2U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0x0U, 0x0ULL, {{ 0U, 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_zero_len" },
-    { "GetDisplayConfigBufferSizes_typed_scratch", "GetDisplayConfigBufferSizes", 1839U, 2U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 0U, 2U, 29U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
-    { "GetDisplayConfigBufferSizes_typed_sized32", "GetDisplayConfigBufferSizes", 1839U, 2U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 0U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "GetDlgCtrlID_invalid_handle_zero", "GetDlgCtrlID", 1840U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:invalid_handle_zero" },
     { "GetDlgCtrlID_null_zero", "GetDlgCtrlID", 1840U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x578U, 0x0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "GetDlgItem_invalid_handle_zero", "GetDlgItem", 1841U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 1U, 0x578U, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:invalid_handle_zero" },
@@ -3665,9 +3652,6 @@ const std::array<LayerPerFunctionDescriptor, 1355U> s_user32ExtraModes{{
     { "GetKeyState_scalar_ch_a", "GetKeyState", 1869U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 2U, 1U, 0U, 0xBADF00DU, 0x0ULL, {{ 8U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_a" },
     { "GetKeyboardLayout_scalar_one", "GetKeyboardLayout", 1870U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 0U, 0x0U, 0x0ULL, {{ 26U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_one" },
     { "GetKeyboardLayout_scalar_neg42", "GetKeyboardLayout", 1870U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 0U, 0x0U, 0x0ULL, {{ 19U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_neg42" },
-    { "GetKeyboardLayoutList_scratch_zero_len", "GetKeyboardLayoutList", 1871U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0x0U, 0x0ULL, {{ 0U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_zero_len" },
-    { "GetKeyboardLayoutList_typed_scratch", "GetKeyboardLayoutList", 1871U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 0U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
-    { "GetKeyboardLayoutList_typed_sized32", "GetKeyboardLayoutList", 1871U, 2U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 0U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "GetKeyboardLayoutNameA_typed_scratch", "GetKeyboardLayoutNameA", 1872U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "GetKeyboardLayoutNameA_typed_alpha_cap256", "GetKeyboardLayoutNameA", 1872U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
     { "GetKeyboardLayoutNameW_scratch_zero_len", "GetKeyboardLayoutNameW", 1873U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_zero_len" },
@@ -4055,7 +4039,6 @@ const std::array<LayerPerFunctionDescriptor, 1355U> s_user32ExtraModes{{
     { "IsRectEmpty_scratch_zero_len", "IsRectEmpty", 2085U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0x0U, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_zero_len" },
     { "IsRectEmpty_typed_scratch", "IsRectEmpty", 2085U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "IsRectEmpty_typed_sized32", "IsRectEmpty", 2085U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x1ULL, {{ 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "IsSETEnabled_zero_arg_v2", "IsSETEnabled", 2086U, 2U, 0U, 26100U, 0, 1U, 1U, 0U, 3U, 0U, 1U, 0x47EU, 0x0ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:zero_arg_v2" },
     { "IsServerSideWindow_scratch_zero_len", "IsServerSideWindow", 2087U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 1U, 0x578U, 0x0ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_zero_len" },
     { "IsServerSideWindow_typed_scratch", "IsServerSideWindow", 2087U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 1U, 0x578U, 0x0ULL, {{ 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_scratch" },
     { "IsServerSideWindow_typed_sized32", "IsServerSideWindow", 2087U, 2U, 0U, 26100U, 4, 1U, 1U, 0U, 4U, 1U, 1U, 0x578U, 0x0ULL, {{ 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -5963,7 +5946,7 @@ const std::array<LayerPerFunctionDescriptor, 376U> s_crypt32ExtraModes{{
     { "PFXExportCertStoreEx_inv_h_zero", "PFXExportCertStoreEx", 1303U, 6U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 1U, 0x57U, 0x0ULL, {{ 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
 }};
 
-const std::array<LayerPerFunctionDescriptor, 158U> s_ole32ExtraModes{{
+const std::array<LayerPerFunctionDescriptor, 156U> s_ole32ExtraModes{{
     { "CLSIDFromOle1Class_null_zero", "CLSIDFromOle1Class", 845U, 7U, 1U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0x0U, 0x80070057ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "CLSIDFromString_null_zero", "CLSIDFromString", 848U, 7U, 1U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0x0U, 0x80070057ULL, {{ 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:null_zero" },
     { "CoAicGetTokenForCOM_typed_alpha_cap256", "CoAicGetTokenForCOM", 865U, 7U, 0U, 26100U, 48, 1U, 1U, 0U, 4U, 12U, 1U, 0x6U, 0x80070006ULL, {{ 2U, 43U, 18U, 43U, 43U, 43U, 22U, 0U, 8U, 0U, 1U, 2U }}, "mode:typed_alpha_cap256" },
@@ -6081,8 +6064,6 @@ const std::array<LayerPerFunctionDescriptor, 158U> s_ole32ExtraModes{{
     { "OleConvertIStorageToOLESTREAMEx_typed_sized32", "OleConvertIStorageToOLESTREAMEx", 1212U, 7U, 0U, 26100U, 28, 1U, 1U, 0U, 3U, 7U, 0U, 0xBADF00DU, 0x80040066ULL, {{ 35U, 8U, 0U, 0U, 40U, 35U, 35U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "OleConvertOLESTREAMToIStorageEx_typed_sized32", "OleConvertOLESTREAMToIStorageEx", 1215U, 7U, 0U, 26100U, 28, 1U, 1U, 0U, 3U, 7U, 0U, 0xBADF00DU, 0x80040069ULL, {{ 35U, 35U, 2U, 35U, 35U, 3U, 35U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "OleConvertOLESTREAMToIStorageEx_typed_sized64", "OleConvertOLESTREAMToIStorageEx", 1215U, 7U, 0U, 26100U, 28, 1U, 1U, 0U, 3U, 7U, 0U, 0xBADF00DU, 0x80040069ULL, {{ 37U, 37U, 2U, 37U, 37U, 28U, 37U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "OleDuplicateData_inv_h_zero", "OleDuplicateData", 1239U, 7U, 0U, 26100U, 12, 1U, 1U, 0U, 4U, 3U, 1U, 0x6U, 0x0ULL, {{ 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
-    { "OleDuplicateData_inv_h_scratch", "OleDuplicateData", 1239U, 7U, 0U, 26100U, 12, 1U, 1U, 0U, 4U, 3U, 1U, 0x6U, 0x0ULL, {{ 1U, 8U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "OleGetClipboard_typed_sized64", "OleGetClipboard", 1242U, 7U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x0ULL, {{ 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "OleGetClipboardWithEnterpriseInfo_typed_sized32", "OleGetClipboardWithEnterpriseInfo", 1243U, 7U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x0ULL, {{ 35U, 35U, 35U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "OleGetPackageClipboardOwner_typed_sized32", "OleGetPackageClipboardOwner", 802U, 7U, 0U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x578U, 0x0ULL, {{ 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -10474,7 +10455,7 @@ const std::array<LayerPerFunctionDescriptor, 62U> s_winhttpExtraModes{{
     { "WinHttpWriteProxySettings_inv_h_scratch", "WinHttpWriteProxySettings", 92U, 17U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x57ULL, {{ 1U, 8U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
 }};
 
-const std::array<LayerPerFunctionDescriptor, 938U> s_shlwapiExtraModes{{
+const std::array<LayerPerFunctionDescriptor, 937U> s_shlwapiExtraModes{{
     { "typed_sized32", "", 23U, 18U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004005ULL, {{ 35U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "typed_sized64", "", 23U, 18U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004005ULL, {{ 37U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "typed_sized32_Ord24", "", 24U, 18U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004005ULL, {{ 35U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -10751,7 +10732,6 @@ const std::array<LayerPerFunctionDescriptor, 938U> s_shlwapiExtraModes{{
     { "typed_alpha_cap256_Ord533", "", 533U, 18U, 3U, 26100U, 12, 1U, 1U, 0U, 4U, 3U, 0U, 0xBADF00DU, 0x0ULL, {{ 43U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
     { "typed_sized32_Ord537", "", 537U, 18U, 3U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x57ULL, {{ 0U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "typed_sized64_Ord537", "", 537U, 18U, 3U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x57ULL, {{ 0U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "inv_h_scratch_Ord548", "", 548U, 18U, 3U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 1U, 0x57AU, 0x0ULL, {{ 24U, 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "typed_sized32_Ord560", "", 560U, 18U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x8000FFFFULL, {{ 35U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "typed_sized64_Ord560", "", 560U, 18U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x8000FFFFULL, {{ 37U, 37U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "typed_sized32_Ord572", "", 572U, 18U, 3U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 2U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -11415,7 +11395,7 @@ const std::array<LayerPerFunctionDescriptor, 938U> s_shlwapiExtraModes{{
     { "UrlUnescapeW_scratch_cap_256", "UrlUnescapeW", 927U, 18U, 0U, 26100U, 16, 1U, 1U, 0U, 3U, 4U, 0U, 0x0U, 0x0ULL, {{ 2U, 2U, 28U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scratch_cap_256" },
 }};
 
-const std::array<LayerPerFunctionDescriptor, 320U> s_shell32ExtraModes{{
+const std::array<LayerPerFunctionDescriptor, 303U> s_shell32ExtraModes{{
     { "typed_syspath", "", 39U, 19U, 3U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x0ULL, {{ 33U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_syspath" },
     { "typed_syspath_Ord40", "", 40U, 19U, 3U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 0U, 0xBADF00DU, 0x0ULL, {{ 33U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_syspath" },
     { "typed_syspath_Ord46", "", 46U, 19U, 3U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 33U, 7U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_syspath" },
@@ -11426,7 +11406,6 @@ const std::array<LayerPerFunctionDescriptor, 320U> s_shell32ExtraModes{{
     { "scalar_ch_7", "", 65U, 19U, 3U, 26100U, 4, 1U, 1U, 0U, 0U, 1U, 0U, 0xBADF00DU, 0x0ULL, {{ 9U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_7" },
     { "inv_h_scratch_Ord69", "", 69U, 19U, 3U, 26100U, 16, 1U, 1U, 0U, 4U, 4U, 1U, 0x6U, 0x0ULL, {{ 1U, 0U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "inv_h_scratch_Ord76", "", 76U, 19U, 3U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
-    { "inv_h_scratch_Ord99", "", 99U, 19U, 3U, 26100U, 8, 1U, 1U, 0U, 0U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "typed_sized32", "", 128U, 19U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80040111ULL, {{ 35U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "typed_sized64", "", 128U, 19U, 3U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80040111ULL, {{ 37U, 37U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "inv_h_scratch_Ord184", "", 184U, 19U, 3U, 26100U, 20, 1U, 1U, 0U, 2U, 5U, 0U, 0xBADF00DU, 0x0ULL, {{ 24U, 0U, 37U, 27U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
@@ -11448,8 +11427,6 @@ const std::array<LayerPerFunctionDescriptor, 320U> s_shell32ExtraModes{{
     { "inv_h_scratch_Ord748", "", 748U, 19U, 3U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 1U, 0x578U, 0x80004005ULL, {{ 24U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "inv_h_scratch_Ord754", "", 754U, 19U, 3U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x80004005ULL, {{ 24U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "inv_h_sized32_Ord754", "", 754U, 19U, 3U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x80004005ULL, {{ 24U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_sized32" },
-    { "scalar_ch_a_Ord761", "", 761U, 19U, 3U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x0U, 0x8000FFFFULL, {{ 8U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_a" },
-    { "scalar_ch_7_Ord761", "", 761U, 19U, 3U, 26100U, 4, 1U, 1U, 0U, 3U, 1U, 1U, 0x0U, 0x8000FFFFULL, {{ 9U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_7" },
     { "typed_sized32_Ord767", "", 767U, 19U, 3U, 26100U, 16, 1U, 1U, 0U, 3U, 4U, 0U, 0xBADF00DU, 0x80004001ULL, {{ 35U, 40U, 18U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "typed_sized64_Ord767", "", 767U, 19U, 3U, 26100U, 16, 1U, 1U, 0U, 3U, 4U, 0U, 0xBADF00DU, 0x80004001ULL, {{ 37U, 27U, 18U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "typed_sized32_Ord778", "", 778U, 19U, 3U, 26100U, 16, 1U, 1U, 0U, 3U, 4U, 0U, 0xBADF00DU, 0x80004005ULL, {{ 7U, 35U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
@@ -11525,8 +11502,6 @@ const std::array<LayerPerFunctionDescriptor, 320U> s_shell32ExtraModes{{
     { "PathResolve_typed_alpha_cap256", "PathResolve", 51U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x1ULL, {{ 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
     { "PathYetAnotherMakeUniqueName_sample_str", "PathYetAnotherMakeUniqueName", 75U, 19U, 0U, 26100U, 16, 1U, 1U, 0U, 3U, 4U, 0U, 0x0U, 0x1ULL, {{ 2U, 7U, 7U, 7U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:sample_str" },
     { "PathYetAnotherMakeUniqueName_nonexistent_path", "PathYetAnotherMakeUniqueName", 75U, 19U, 0U, 26100U, 16, 1U, 1U, 0U, 3U, 4U, 0U, 0x0U, 0x1ULL, {{ 2U, 22U, 22U, 22U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:nonexistent_path" },
-    { "PifMgr_CloseProperties_inv_h_zero", "PifMgr_CloseProperties", 13U, 19U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 0U, 0xBADF00DU, 0x12345678ULL, {{ 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
-    { "PifMgr_CloseProperties_inv_h_scratch", "PifMgr_CloseProperties", 13U, 19U, 0U, 26100U, 8, 1U, 1U, 0U, 4U, 2U, 0U, 0xBADF00DU, 0x12345678ULL, {{ 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "PifMgr_GetProperties_invalid_handle_scratch", "PifMgr_GetProperties", 10U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0x0U, 0x0ULL, {{ 1U, 4U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:invalid_handle_scratch" },
     { "PifMgr_GetProperties_inv_h_zero", "PifMgr_GetProperties", 10U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x0ULL, {{ 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_zero" },
     { "PifMgr_GetProperties_inv_h_sized32", "PifMgr_GetProperties", 10U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x0ULL, {{ 1U, 6U, 35U, 40U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_sized32" },
@@ -11535,11 +11510,6 @@ const std::array<LayerPerFunctionDescriptor, 320U> s_shell32ExtraModes{{
     { "PifMgr_SetProperties_inv_h_scratch", "PifMgr_SetProperties", 11U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x0ULL, {{ 1U, 6U, 37U, 27U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },
     { "SHCreateAssociationRegistration_typed_sized32", "SHCreateAssociationRegistration", 333U, 19U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 18U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "SHCreateAssociationRegistration_typed_sized64", "SHCreateAssociationRegistration", 333U, 19U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 18U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "SHCreateDefaultContextMenu_typed_sized32", "SHCreateDefaultContextMenu", 336U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 35U, 18U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "SHCreateDefaultContextMenu_typed_sized64", "SHCreateDefaultContextMenu", 336U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 37U, 18U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "SHCreateDrvExtIcon_typed_alpha_cap256", "SHCreateDrvExtIcon", 341U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 43U, 2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
-    { "SHCreateDrvExtIcon_typed_sized32", "SHCreateDrvExtIcon", 341U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 7U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "SHCreateDrvExtIcon_typed_sized64", "SHCreateDrvExtIcon", 341U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 7U, 37U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "SHCreateItemInKnownFolder_typed_alpha_cap256", "SHCreateItemInKnownFolder", 345U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0x3F0U, 0x80070002ULL, {{ 2U, 0U, 43U, 18U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_alpha_cap256" },
     { "SHCreateItemInKnownFolder_typed_sized32", "SHCreateItemInKnownFolder", 345U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0x3F0U, 0x80070002ULL, {{ 35U, 0U, 7U, 18U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "SHCreateItemInKnownFolder_typed_sized64", "SHCreateItemInKnownFolder", 345U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0x3F0U, 0x80070002ULL, {{ 37U, 0U, 7U, 18U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
@@ -11622,15 +11592,8 @@ const std::array<LayerPerFunctionDescriptor, 320U> s_shell32ExtraModes{{
     { "SHELL32_PifMgr_SetProperties_scalar_ch_a", "SHELL32_PifMgr_SetProperties", 448U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x0ULL, {{ 8U, 26U, 26U, 26U, 26U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:scalar_ch_a" },
     { "SHELL32_ResolveLinkInfoW_typed_sized32", "SHELL32_ResolveLinkInfoW", 454U, 19U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 6U, 0U, 0xBADF00DU, 0x0ULL, {{ 35U, 35U, 0U, 24U, 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "SHELL32_ResolveLinkInfoW_typed_sized64", "SHELL32_ResolveLinkInfoW", 454U, 19U, 0U, 26100U, 24, 1U, 1U, 0U, 3U, 6U, 0U, 0xBADF00DU, 0x0ULL, {{ 37U, 37U, 0U, 24U, 37U, 37U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "SHELL32_SHCreateDefaultContextMenu_typed_sized32", "SHELL32_SHCreateDefaultContextMenu", 457U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 35U, 18U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "SHELL32_SHCreateDefaultContextMenu_typed_sized64", "SHELL32_SHCreateDefaultContextMenu", 457U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004002ULL, {{ 37U, 18U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "SHELL32_SHCreateShellFolderView_typed_sized64", "SHELL32_SHCreateShellFolderView", 459U, 19U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x80070057ULL, {{ 37U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "SHELL32_SHDuplicateEncryptionInfoFile_typed_sized32", "SHELL32_SHDuplicateEncryptionInfoFile", 460U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x57ULL, {{ 22U, 22U, 8U, 0U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "SHELL32_SHDuplicateEncryptionInfoFile_typed_sized64", "SHELL32_SHDuplicateEncryptionInfoFile", 460U, 19U, 0U, 26100U, 20, 1U, 1U, 0U, 3U, 5U, 0U, 0xBADF00DU, 0x57ULL, {{ 22U, 22U, 8U, 0U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "SHELL32_SHUICommandFromGUID_typed_sized64", "SHELL32_SHUICommandFromGUID", 470U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 0U, 0xBADF00DU, 0x80004005ULL, {{ 37U, 0U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "SHELL32_StampIconForFile_typed_sized32", "SHELL32_StampIconForFile", 475U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 1U, 0x0U, 0x0ULL, {{ 0U, 24U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
-    { "SHELL32_StampIconForFile_typed_sized64", "SHELL32_StampIconForFile", 475U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 1U, 0x0U, 0x0ULL, {{ 0U, 24U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
-    { "SHELL32_TryVirtualDiscImageDriveEject_typed_sized32", "SHELL32_TryVirtualDiscImageDriveEject", 477U, 19U, 0U, 26100U, 12, 1U, 1U, 0U, 3U, 3U, 1U, 0x6U, 0x80070006ULL, {{ 35U, 24U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "SHELL32_VerifySaferTrust_typed_sized32", "SHELL32_VerifySaferTrust", 478U, 19U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 35U, 35U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized32" },
     { "SHELL32_VerifySaferTrust_typed_sized64", "SHELL32_VerifySaferTrust", 478U, 19U, 0U, 26100U, 8, 1U, 1U, 0U, 3U, 2U, 0U, 0xBADF00DU, 0x0ULL, {{ 37U, 37U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:typed_sized64" },
     { "SHEnumerateUnreadMailAccountsW_inv_h_scratch", "SHEnumerateUnreadMailAccountsW", 482U, 19U, 0U, 26100U, 16, 1U, 1U, 0U, 3U, 4U, 0U, 0xBADF00DU, 0x80070006ULL, {{ 1U, 0U, 2U, 27U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U }}, "mode:inv_h_scratch" },

@@ -1718,7 +1718,7 @@ TEST(Func_Cap2_Wave5, NtDllRtlStructuresMemorySyncSecurityWnfMuiAndChildren)
     CbNt::Testing::ExpectNtOk(InvokeRtlpQueryDefaultUILanguage(&langOut, nullptr), "InvokeRtlpQueryDefaultUILanguage");
     DYNAMIC_TIME_ZONE_INFORMATION dtzi{};
     ::GetDynamicTimeZoneInformation(&dtzi);
-    CbNt::Testing::ExpectBoolFlag(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U), "InvokeRtlpCheckDynamicTimeZoneInformation");
+    CbNt::Testing::ExpectLowByteBoolFlag(InvokeRtlpCheckDynamicTimeZoneInformation(&dtzi, 2026U), "InvokeRtlpCheckDynamicTimeZoneInformation");
     std::array<std::uint8_t, 32> tfB{}; std::uint64_t t64 = 0ULL;
     CbNt::Testing::ExpectNtOk(InvokeRtlpTimeFieldsToTime(tfB.data(), &t64, 0U), "InvokeRtlpTimeFieldsToTime");
     CbNt::Testing::ExpectVoidAbiCall(InvokeRtlpTimeToTimeFields(&t64, tfB.data(), 0U), "InvokeRtlpTimeToTimeFields");

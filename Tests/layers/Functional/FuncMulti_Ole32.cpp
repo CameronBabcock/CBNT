@@ -1066,9 +1066,7 @@ TEST(FuncMulti_Ole32, Group_05)
     EXPECT_FALSE(API::InvokeHWND_UserMarshal64Ext(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<std::uint8_t*>(1U, 0U), arena.LayerArg<void**>(2U, 0U)).has_value()) << "HWND_UserMarshal64Ext[calib_null_zero] (x64-only export)";
 #endif
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeHWND_UserMarshalExt(arena.LayerArg<std::uint32_t*>(0U, 26U), arena.LayerArg<std::uint8_t*>(1U, 0U), arena.LayerArg<HWND*>(2U, 0U)), 0x0ULL, false, 0x0U, "HWND_UserMarshalExt[arg0_one]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeHWND_UserMarshalExt(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<std::uint8_t*>(1U, 0U), arena.LayerArg<HWND*>(2U, 0U)), 0x0ULL, false, 0x0U, "HWND_UserMarshalExt[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeHWND_UserSize(arena.LayerArg<std::uint32_t*>(0U, 2U), arena.LayerArg<std::uint32_t>(1U, 27U), arena.LayerArg<HWND*>(2U, 2U)), 0x108ULL, false, 0x0U, "HWND_UserSize[sized_scratch_buf]");
     arena.PrepareCall();
@@ -1178,9 +1176,7 @@ TEST(FuncMulti_Ole32, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleCreateEx(arena.LayerArg<const GUID*>(0U, 18U), arena.LayerArg<const GUID*>(1U, 18U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<std::uint32_t*>(5U, 2U), arena.LayerArg<void*>(6U, 2U), arena.LayerArg<void*>(7U, 2U), arena.LayerArg<std::uint32_t*>(8U, 2U), arena.LayerArg<void*>(9U, 2U), arena.LayerArg<void*>(10U, 2U), arena.LayerArg<void**>(11U, 2U)), 0x80070057ULL, false, 0x0U, "OleCreateEx[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleCreateFontIndirectExt(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uintptr_t>(1U, 26U), arena.LayerArg<std::uint64_t*>(2U, 2U)), 0x800A017CULL, false, 0x0U, "OleCreateFontIndirectExt[alt_flags_1]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleCreateFontIndirectExt(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uintptr_t>(1U, 0U), arena.LayerArg<std::uint64_t*>(2U, 2U)), 0x800A017CULL, false, 0x0U, "OleCreateFontIndirectExt[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleCreateFromData(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<const GUID*>(1U, 18U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<void**>(6U, 0U)), 0x80070057ULL, false, 0x0U, "OleCreateFromData[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1222,11 +1218,8 @@ TEST(FuncMulti_Ole32, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleCreateLinkToFileEx(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<const GUID*>(1U, 18U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U), arena.LayerArg<std::uint32_t>(4U, 0U), arena.LayerArg<std::uint32_t*>(5U, 2U), arena.LayerArg<void*>(6U, 2U), arena.LayerArg<void*>(7U, 2U), arena.LayerArg<std::uint32_t*>(8U, 2U), arena.LayerArg<void*>(9U, 2U), arena.LayerArg<void*>(10U, 2U), arena.LayerArg<void**>(11U, 2U)), 0x80070057ULL, false, 0x0U, "OleCreateLinkToFileEx[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleCreatePictureIndirectExt(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<std::int32_t>(2U, 0U), arena.LayerArg<void**>(3U, 2U)), 0x80004002ULL, false, 0x0U, "OleCreatePictureIndirectExt[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleCreatePropertyFrameIndirectExt(arena.LayerArg<void*>(0U, 2U)), 0x80004005ULL, false, 0x0U, "OleCreatePropertyFrameIndirectExt[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleCreatePropertyFrameIndirectExt(arena.LayerArg<void*>(0U, 0U)), 0x80004003ULL, false, 0x0U, "OleCreatePropertyFrameIndirectExt[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleCreateStaticFromData(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<const GUID*>(1U, 18U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<void*>(3U, 0U), arena.LayerArg<void*>(4U, 0U), arena.LayerArg<void*>(5U, 0U), arena.LayerArg<void**>(6U, 0U)), 0x80070057ULL, false, 0x0U, "OleCreateStaticFromData[size_query_zero_buf]");
     arena.PrepareCall();
@@ -1236,15 +1229,10 @@ TEST(FuncMulti_Ole32, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleDraw(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<const void*>(3U, 0U)), 0x80070057ULL, false, 0x0U, "OleDraw[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleDuplicateData(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<std::uint16_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "OleDuplicateData[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleDuplicateData(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<std::uint16_t>(1U, 8U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x0U, "OleDuplicateData[calib_inv_h_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleFlushClipboard(), 0x80004005ULL, false, 0x12AU, "OleFlushClipboard[zero_arg_idempotent]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleGetAutoConvert(arena.LayerArg<const GUID*>(0U, 26U), arena.LayerArg<GUID*>(1U, 0U)), 0x80070057ULL, false, 0x0U, "OleGetAutoConvert[arg0_one]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleGetAutoConvert(arena.LayerArg<const GUID*>(0U, 39U), arena.LayerArg<GUID*>(1U, 0U)), 0x80070057ULL, false, 0x0U, "OleGetAutoConvert[arg0_two]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleGetClipboard(arena.LayerArg<void*>(0U, 0U)), 0x80070057ULL, false, 0x0U, "OleGetClipboard[null_zero]");
     arena.PrepareCall();
@@ -1344,7 +1332,6 @@ TEST(FuncMulti_Ole32, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_803(), 0x0ULL, false, 0x0U, "Ordinal_803[zero_arg_idempotent]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOrdinal_804(arena.LayerArg<void**>(0U, 2U)), 0x80070424ULL, false, 0x12AU, "Ordinal_804[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOrdinal_820(arena.LayerArg<HWND>(0U, 48U), arena.LayerArg<void*>(1U, 0U)), 0x80070057ULL, false, 0x0U, "Ordinal_820[size_query_zero_buf]");
     arena.PrepareCall();

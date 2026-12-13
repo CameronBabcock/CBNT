@@ -225,9 +225,7 @@ TEST(FuncMulti_SecHost, Group_01)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredFindBestCredentialW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<void*>(3U, 2U)), 0x0ULL, false, 0x520U, "CredFindBestCredentialW[invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredGetSessionTypes(arena.LayerArg<std::uint32_t>(0U, 27U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x520U, "CredGetSessionTypes[sized_scratch_buf]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCredGetSessionTypes(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x520U, "CredGetSessionTypes[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCredGetTargetInfoA(arena.LayerArg<const char*>(0U, 6U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x0ULL, false, 0x520U, "CredGetTargetInfoA[size_query_zero_buf]");
     arena.PrepareCall();

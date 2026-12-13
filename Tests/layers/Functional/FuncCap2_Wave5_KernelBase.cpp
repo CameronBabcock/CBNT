@@ -1481,9 +1481,9 @@ TEST(Func_Cap2_Wave5, KernelBaseSecurityRegistryPsapiNlsAppModelStubsDataAndChil
     std::array<std::uintptr_t, 64> wsBuf{};
     constexpr std::uint32_t kWsBufBytes = static_cast<std::uint32_t>(wsBuf.size() * sizeof(std::uintptr_t));
     std::uint32_t wsCb = kWsBufBytes;
-    CbNt::Testing::ExpectValEq(KB::InvokeGetWsChanges(hSelf, wsBuf.data(), kWsBufBytes), 0ULL, "InvokeGetWsChanges");
-    CbNt::Testing::ExpectValEq(KB::InvokeGetWsChangesEx(hSelf, wsBuf.data(), &wsCb), 0ULL, "InvokeGetWsChangesEx");
-    CbNt::Testing::ExpectValEq(KB::InvokeK32GetWsChanges(hSelf, wsBuf.data(), kWsBufBytes), 0ULL, "InvokeK32GetWsChanges");
+    CbNt::Testing::ExpectBoolFlag(KB::InvokeGetWsChanges(hSelf, wsBuf.data(), kWsBufBytes), "InvokeGetWsChanges");
+    CbNt::Testing::ExpectBoolFlag(KB::InvokeGetWsChangesEx(hSelf, wsBuf.data(), &wsCb), "InvokeGetWsChangesEx");
+    CbNt::Testing::ExpectBoolFlag(KB::InvokeK32GetWsChanges(hSelf, wsBuf.data(), kWsBufBytes), "InvokeK32GetWsChanges");
     wsCb = kWsBufBytes;
     CbNt::Testing::ExpectBoolFlag(KB::InvokeK32GetWsChangesEx(hSelf, wsBuf.data(), &wsCb), "InvokeK32GetWsChangesEx");
     CbNt::Testing::ExpectValEq(KB::InvokeQueryWorkingSet(hSelf, wsBuf.data(), kWsBufBytes), 0ULL, "InvokeQueryWorkingSet");

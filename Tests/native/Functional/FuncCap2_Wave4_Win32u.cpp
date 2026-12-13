@@ -532,11 +532,19 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
 
     // Clipboard syscalls without mutating user clipboard: open invalid hwnd fails, empty/set/close with unopened clipboard return 0!
     std::uint32_t clipEmpty = 0U;
-    EXPECT_EQ(InvokeNtUserOpenClipboard(std::bit_cast<HWND>(static_cast<std::uintptr_t>(0x1234U)), &clipEmpty).value_or(1), 0);
+    EXPECT_EQ(InvokeNtUserOpenClipboard(std::bit_cast<HWND>(static_cast<std::uintptr_t>(0x0FADE004U)), &clipEmpty).value_or(1), 0);
     EXPECT_EQ(InvokeNtUserEmptyClipboard().value_or(1), 0);
     EXPECT_EQ(InvokeNtUserSetClipboardData(CF_TEXT, nullptr, nullptr).value_or(1), 0);
     EXPECT_EQ(InvokeNtUserCloseClipboard().value_or(1), 0);
-    EXPECT_EQ(InvokeNtUserSetClipboardViewer(nullptr).value_or(hwnd), nullptr);
+    {
+        const auto rPrevViewer = InvokeNtUserSetClipboardViewer(nullptr);
+        ASSERT_TRUE(rPrevViewer.has_value());
+        EXPECT_TRUE(*rPrevViewer == nullptr || ::IsWindow(*rPrevViewer) != 0);
+        if (*rPrevViewer != nullptr)
+        {
+            static_cast<void>(InvokeNtUserSetClipboardViewer(*rPrevViewer));
+        }
+    }
 
     // Hooks / WinEvents (null callback fails cleanly; unhook null returns 0)
     EXPECT_EQ(InvokeNtUserSetWinEventHook(EVENT_MIN, EVENT_MAX, nullptr, 0U, 0U, ::GetCurrentProcessId(), curTid, WINEVENT_OUTOFCONTEXT).value_or(1), 0);
