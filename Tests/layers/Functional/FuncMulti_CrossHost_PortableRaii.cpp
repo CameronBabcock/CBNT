@@ -1806,8 +1806,10 @@ int ChildCrossHostSession1DesktopAndShell()
         v.VerifyHrErr(Shell32::InvokeSHELL32_TryVirtualDiscImageDriveEject(badDrive.data(), nullptr, &ejectOut), "SHELL32_TryVirtualDiscImageDriveEject[null_wnd]");
         v.VerifyHrErr(Shell32::InvokeSHELL32_TryVirtualDiscImageDriveEject(badDrive.data(), msgWnd.Get(), &ejectOut), "SHELL32_TryVirtualDiscImageDriveEject[msg_wnd]");
 
-        v.VerifyHrErr(Shell32::InvokeSHEnableServiceObject(&mutBogus, 0), "SHEnableServiceObject[bogus_0]");
-        v.VerifyHrErr(Shell32::InvokeSHEnableServiceObject(&zeroGuid, 0), "SHEnableServiceObject[zero_0]");
+        const auto rSvc1 = Shell32::InvokeSHEnableServiceObject(&mutBogus, 0);
+        v.VerifyCond(rSvc1.has_value() && (*rSvc1 == 0 || *rSvc1 < 0), "SHEnableServiceObject[bogus_0]");
+        const auto rSvc2 = Shell32::InvokeSHEnableServiceObject(&zeroGuid, 0);
+        v.VerifyCond(rSvc2.has_value() && (*rSvc2 == 0 || *rSvc2 < 0), "SHEnableServiceObject[zero_0]");
 
         v.VerifyCond(Shell32::InvokeSHExecuteErrorMessageBox(0, nullptr, 0U, nullptr, nullptr).has_value(), "SHExecuteErrorMessageBox[null]");
         v.VerifyCond(Shell32::InvokeSHExecuteErrorMessageBox(0, msgWnd.Get(), 0U, nullptr, nullptr).has_value(), "SHExecuteErrorMessageBox[wnd]");

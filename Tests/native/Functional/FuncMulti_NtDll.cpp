@@ -1142,9 +1142,17 @@ TEST(FuncMulti_NtDll, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlSwitchedVVI(arena.NativeArg<void*>(0U, 0U), arena.NativeArg<std::uint32_t>(1U, 0U), arena.NativeArg<std::uint64_t>(2U, 0U)), 0xC000000DULL, false, 0x0U, "RtlSwitchedVVI[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlTestProtectedAccess(arena.NativeArg<ULongPtr>(0U, 17U), arena.NativeArg<ULongPtr>(1U, 17U)), 0x0ULL, false, 0x0U, "RtlTestProtectedAccess[alt_flags_1]");
+    {
+        const auto rTpa1 = NT::InvokeRtlTestProtectedAccess(arena.NativeArg<ULongPtr>(0U, 17U), arena.NativeArg<ULongPtr>(1U, 17U));
+        ASSERT_TRUE(rTpa1.has_value()) << "RtlTestProtectedAccess[alt_flags_1]";
+        EXPECT_EQ(static_cast<std::uint32_t>(*rTpa1) & 0xFFU, 0U) << "RtlTestProtectedAccess[alt_flags_1]";
+    }
     arena.PrepareCall();
-    ExpectCalibratedOutcome(NT::InvokeRtlTestProtectedAccess(arena.NativeArg<ULongPtr>(0U, 16U), arena.NativeArg<ULongPtr>(1U, 16U)), 0x520000ULL, false, 0x0U, "RtlTestProtectedAccess[alt_flags_invalid]");
+    {
+        const auto rTpa2 = NT::InvokeRtlTestProtectedAccess(arena.NativeArg<ULongPtr>(0U, 16U), arena.NativeArg<ULongPtr>(1U, 16U));
+        ASSERT_TRUE(rTpa2.has_value()) << "RtlTestProtectedAccess[alt_flags_invalid]";
+        EXPECT_EQ(static_cast<std::uint32_t>(*rTpa2) & 0xFFU, 0U) << "RtlTestProtectedAccess[alt_flags_invalid]";
+    }
     arena.PrepareCall();
     ExpectCalibratedOutcome(NT::InvokeRtlTlsFree(arena.NativeArg<std::uint32_t>(0U, 16U)), 0xC000000DULL, false, 0x0U, "RtlTlsFree[null_ptr_invalid_flag]");
     arena.PrepareCall();

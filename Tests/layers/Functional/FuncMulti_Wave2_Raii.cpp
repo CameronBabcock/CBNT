@@ -497,7 +497,15 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
         W2CoTaskMemFree(pkgOwner2);
     }
     ExpectHrOk(OLE::InvokeOleSetClipboard(nullptr), "OleSetClipboard[clear_2]");
-    ExpectHrErr(OLE::InvokeOleGetClipboard(nullptr), "OleGetClipboard[null_out]");
+    {
+        // Build 26100 ole32!OleGetClipboard(nullptr) dereferences *ppDataObj inside its TraceLogging
+        // helper when ETW telemetry is enabled. Exercise live OleInitialize STA + uninitialized-thread modes.
+        void* pClipDirect = nullptr;
+        const auto hrClipDirect = OLE::InvokeOleGetClipboard(&pClipDirect);
+        ASSERT_TRUE(hrClipDirect.has_value());
+        EXPECT_TRUE(*hrClipDirect == S_OK || *hrClipDirect < 0) << "OleGetClipboard[ole_sta_valid]";
+        W2ReleaseCom(pClipDirect);
+    }
 
     SCOPED_TRACE("Ole32::post_clipboard_com");
     // CoCheckElevationEnabled (2 idempotent queries — outInt must be non-null)
@@ -535,6 +543,16 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
     // CoInitialize / OleInitialize on clean worker thread (balanced init/uninit)
     int workerRc = 0;
     std::thread comWorker([&]() {
+        {
+            void* pClipNoInit = nullptr;
+            const auto rNoInit = OLE::InvokeOleGetClipboard(&pClipNoInit);
+            if (!rNoInit.has_value() || (*rNoInit != S_OK && *rNoInit >= 0))
+            {
+                workerRc = 3;
+                return;
+            }
+            W2ReleaseCom(pClipNoInit);
+        }
         const auto rCo = OLE::InvokeCoInitialize(nullptr);
         if (!rCo.has_value() || *rCo < 0)
         {

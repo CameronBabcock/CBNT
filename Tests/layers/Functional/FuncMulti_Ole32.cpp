@@ -1234,7 +1234,28 @@ TEST(FuncMulti_Ole32, Group_05)
     arena.PrepareCall();
     arena.PrepareCall();
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleGetClipboard(arena.LayerArg<void*>(0U, 0U)), 0x80070057ULL, false, 0x0U, "OleGetClipboard[null_zero]");
+    {
+        // Build 26100 ole32!OleGetClipboard(nullptr) dereferences *ppDataObj inside its TraceLogging
+        // helper when ETW telemetry is enabled. Probe with a valid out-pointer under CoInitializeEx STA.
+        void* pClipObj = nullptr;
+        const auto rClip = API::InvokeOleGetClipboard(&pClipObj);
+        ASSERT_TRUE(rClip.has_value()) << "OleGetClipboard[sta_valid_out]";
+        EXPECT_TRUE(*rClip == 0 || *rClip < 0) << "OleGetClipboard[sta_valid_out]";
+        if (pClipObj != nullptr)
+        {
+            struct LocalUnkVtbl
+            {
+                void* qi;
+                void* ar;
+                std::uint32_t(__stdcall* Release)(void*);
+            };
+            auto* const vtbl = *static_cast<const LocalUnkVtbl* const*>(pClipObj);
+            if (vtbl != nullptr && vtbl->Release != nullptr)
+            {
+                static_cast<void>(vtbl->Release(pClipObj));
+            }
+        }
+    }
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleGetIconOfFile(arena.LayerArg<wchar_t*>(0U, 0U), arena.LayerArg<std::int32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "OleGetIconOfFile[calib_null_zero]");
     arena.PrepareCall();
