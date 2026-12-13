@@ -1242,10 +1242,6 @@ TEST(FuncMulti_Ole32, Group_05)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleIconToCursorExt(arena.LayerArg<HINSTANCE>(0U, 0U), arena.LayerArg<HICON>(1U, 0U)), 0x0ULL, false, 0x57AU, "OleIconToCursorExt[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleIsCurrentClipboard(arena.LayerArg<void*>(0U, 0U)), 0x1ULL, false, 0x0U, "OleIsCurrentClipboard[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeOleIsCurrentClipboard(arena.LayerArg<void*>(0U, 2U)), 0x1ULL, false, 0x0U, "OleIsCurrentClipboard[calib_scratch_zero_len]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleIsRunning(arena.LayerArg<void*>(0U, 0U)), 0x0ULL, false, 0x0U, "OleIsRunning[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeOleLoad(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<const GUID*>(1U, 18U), arena.LayerArg<void*>(2U, 0U), arena.LayerArg<void**>(3U, 0U)), 0x80070057ULL, false, 0x0U, "OleLoad[size_query_zero_buf]");

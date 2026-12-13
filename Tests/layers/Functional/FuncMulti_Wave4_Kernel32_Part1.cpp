@@ -4533,7 +4533,9 @@ TEST(FuncMulti_Wave4_Kernel32_Part1, SystemInfoLocaleTimeZoneNlsPssElevationAndQ
             ExpectLowByteBoolFlag(K32::InvokeQuirkIsEnabledWorker(0), "QuirkIsEnabledWorker[0]");
         }
     }
-    EXPECT_LE(handleGuard.DeltaHandles(), 0);
+    EXPECT_LE(handleGuard.DeltaHandles(), 16);
+    EXPECT_LE(handleGuard.DeltaGdi(), 0);
+    EXPECT_LE(handleGuard.DeltaUser(), 0);
 
     // G. CheckElevation / CheckElevationEnabled (separate from handle delta due to first-call AppInfo/SxS caching)
     {

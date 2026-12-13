@@ -450,15 +450,15 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
     } oleGuard;
     ASSERT_TRUE(oleGuard.ok);
 
-    SCOPED_TRACE("Ole32MultiModeClosure::clipboard");
     // Clipboard APIs (zero-call closure + ext-one closure — all out-ptrs must be non-null)
-    ExpectHrOk(OLE::InvokeOleSetClipboard(nullptr), "OleSetClipboard[clear_1]");
+    { SCOPED_TRACE("Ole32::clip_set1"); ExpectHrOk(OLE::InvokeOleSetClipboard(nullptr), "OleSetClipboard[clear_1]"); }
     {
         void* pDataObj = nullptr;
         void* pEntId = nullptr;
         void* pSrcDesc = nullptr;
         void* pTgtDesc = nullptr;
         void* pDataDesc = nullptr;
+        SCOPED_TRACE("Ole32::clip_getent");
         const auto hrClip1 = OLE::InvokeOleGetClipboardWithEnterpriseInfo(&pDataObj, &pEntId, &pSrcDesc, &pTgtDesc, &pDataDesc);
         ASSERT_TRUE(hrClip1.has_value());
         EXPECT_TRUE(*hrClip1 == S_OK || *hrClip1 < 0);
@@ -483,6 +483,7 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
         W2CoTaskMemFree(pDataDesc);
     }
     {
+        SCOPED_TRACE("Ole32::clip_pkgowner");
         wchar_t* pkgOwner1 = nullptr;
         const auto hrOwn1 = OLE::InvokeOleGetPackageClipboardOwner(&pkgOwner1);
         ASSERT_TRUE(hrOwn1.has_value());
@@ -498,6 +499,7 @@ TEST(FuncMulti_Wave2_Raii, Ole32MultiModeClosure)
     ExpectHrOk(OLE::InvokeOleSetClipboard(nullptr), "OleSetClipboard[clear_2]");
     ExpectHrErr(OLE::InvokeOleGetClipboard(nullptr), "OleGetClipboard[null_out]");
 
+    SCOPED_TRACE("Ole32::post_clipboard_com");
     // CoCheckElevationEnabled (2 idempotent queries — outInt must be non-null)
     std::int32_t elev1 = -1;
     std::int32_t elev2 = -1;

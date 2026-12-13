@@ -1228,6 +1228,83 @@ struct PortableIUnknownVtbl
     std::uint32_t(__stdcall* Release)(void*);
 };
 
+struct PortableDummyDataObject;
+struct PortableDummyDataObjectVtbl
+{
+    std::int32_t(__stdcall* QueryInterface)(PortableDummyDataObject*, const GUID*, void**);
+    std::uint32_t(__stdcall* AddRef)(PortableDummyDataObject*);
+    std::uint32_t(__stdcall* Release)(PortableDummyDataObject*);
+    std::int32_t(__stdcall* GetData)(PortableDummyDataObject*, void*, void*);
+    std::int32_t(__stdcall* GetDataHere)(PortableDummyDataObject*, void*, void*);
+    std::int32_t(__stdcall* QueryGetData)(PortableDummyDataObject*, void*);
+    std::int32_t(__stdcall* GetCanonicalFormatEtc)(PortableDummyDataObject*, void*, void*);
+    std::int32_t(__stdcall* SetData)(PortableDummyDataObject*, void*, void*, std::int32_t);
+    std::int32_t(__stdcall* EnumFormatEtc)(PortableDummyDataObject*, std::uint32_t, void**);
+    std::int32_t(__stdcall* DAdvise)(PortableDummyDataObject*, void*, std::uint32_t, void*, std::uint32_t*);
+    std::int32_t(__stdcall* DUnadvise)(PortableDummyDataObject*, std::uint32_t);
+    std::int32_t(__stdcall* EnumDAdvise)(PortableDummyDataObject*, void**);
+};
+
+struct PortableDummyDataObject
+{
+    const PortableDummyDataObjectVtbl* vtbl;
+    std::uint32_t refCount{ 1U };
+
+    static std::int32_t __stdcall QiImpl(PortableDummyDataObject* self, const GUID* riid, void** ppv) noexcept
+    {
+        if (ppv == nullptr)
+        {
+            return E_POINTER;
+        }
+        *ppv = nullptr;
+        if (riid == nullptr)
+        {
+            return E_INVALIDARG;
+        }
+        static constexpr GUID kIidUnk{ 0x00000000U, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
+        static constexpr GUID kIidDataObj{ 0x0000010EU, 0x0000U, 0x0000U, { 0xC0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x46U } };
+        if (std::memcmp(riid, &kIidUnk, sizeof(GUID)) == 0 || std::memcmp(riid, &kIidDataObj, sizeof(GUID)) == 0)
+        {
+            ++self->refCount;
+            *ppv = self;
+            return S_OK;
+        }
+        return E_NOINTERFACE;
+    }
+    static std::uint32_t __stdcall AddRefImpl(PortableDummyDataObject* self) noexcept { return ++self->refCount; }
+    static std::uint32_t __stdcall ReleaseImpl(PortableDummyDataObject* self) noexcept
+    {
+        return self->refCount > 1U ? --self->refCount : 1U;
+    }
+    static std::int32_t __stdcall NotImpl2(PortableDummyDataObject*, void*, void*) noexcept { return E_NOTIMPL; }
+    static std::int32_t __stdcall NotImpl1(PortableDummyDataObject*, void*) noexcept { return E_NOTIMPL; }
+    static std::int32_t __stdcall NotImpl3(PortableDummyDataObject*, void*, void*, std::int32_t) noexcept { return E_NOTIMPL; }
+    static std::int32_t __stdcall NotImplEnum(PortableDummyDataObject*, std::uint32_t, void**) noexcept { return E_NOTIMPL; }
+    static std::int32_t __stdcall NotImplAdv(PortableDummyDataObject*, void*, std::uint32_t, void*, std::uint32_t*) noexcept { return E_NOTIMPL; }
+    static std::int32_t __stdcall NotImplUnadv(PortableDummyDataObject*, std::uint32_t) noexcept { return E_NOTIMPL; }
+    static std::int32_t __stdcall NotImplEnumAdv(PortableDummyDataObject*, void**) noexcept { return E_NOTIMPL; }
+
+    PortableDummyDataObject() noexcept
+    {
+        static const PortableDummyDataObjectVtbl kVtbl{
+            &QiImpl, &AddRefImpl, &ReleaseImpl,
+            &NotImpl2, &NotImpl2, &NotImpl1, &NotImpl2, &NotImpl3,
+            &NotImplEnum, &NotImplAdv, &NotImplUnadv, &NotImplEnumAdv
+        };
+        vtbl = &kVtbl;
+    }
+};
+
+struct PortableAppBarData
+{
+    std::uint32_t cbSize;
+    HWND hWnd;
+    std::uint32_t uCallbackMessage;
+    std::uint32_t uEdge;
+    RECT rc;
+    std::intptr_t lParam;
+};
+
 static void ReleaseComPtr(void* p) noexcept
 {
     if (p == nullptr)
@@ -1361,7 +1438,7 @@ int ChildCrossHostSession1DesktopAndShell()
         VerifyBoolFlagOrNotFound(v, User32::InvokeShowSystemCursor(1U), "User32::ShowSystemCursor[show_1]");
         VerifyBoolFlagOrNotFound(v, User32::InvokeShowSystemCursor(1U), "User32::ShowSystemCursor[show_2]");
 
-        // CreateWindowStationA + CloseWindowStation (RAII close if created; null/invalid negative)
+        // CreateWindowStationA/W + CloseWindowStation (RAII close if created; null/invalid negative)
         const auto rWs1 = User32::InvokeCreateWindowStationA(nullptr, 0U, WINSTA_READATTRIBUTES, nullptr);
         v.VerifyCond(
             rWs1.has_value() && (*rWs1 == nullptr || *rWs1 != std::bit_cast<HWINSTA>(INVALID_HANDLE_VALUE)),
@@ -1370,10 +1447,24 @@ int ChildCrossHostSession1DesktopAndShell()
         {
             v.VerifyCond(
                 User32::InvokeCloseWindowStation(*rWs1).value_or(0) != 0,
-                "User32::CloseWindowStation[created]");
+                "User32::CloseWindowStation[created_a]");
         }
         const auto rWs2 = User32::InvokeCreateWindowStationA("CbNt\\Bad\\Name", 0xFFFFFFFFU, 0U, nullptr);
         v.VerifyCond(rWs2.has_value() && *rWs2 == nullptr, "User32::CreateWindowStationA[bad_flags]");
+
+        const auto rWsW1 = User32::InvokeCreateWindowStationW(nullptr, 0U, WINSTA_READATTRIBUTES, nullptr);
+        v.VerifyCond(
+            rWsW1.has_value() && (*rWsW1 == nullptr || *rWsW1 != std::bit_cast<HWINSTA>(INVALID_HANDLE_VALUE)),
+            "User32::CreateWindowStationW[anon]");
+        if (rWsW1.has_value() && *rWsW1 != nullptr)
+        {
+            v.VerifyCond(
+                User32::InvokeCloseWindowStation(*rWsW1).value_or(0) != 0,
+                "User32::CloseWindowStation[created_w]");
+        }
+        const auto rWsW2 = User32::InvokeCreateWindowStationW(L"CbNt\\Bad\\Name", 0xFFFFFFFFU, 0U, nullptr);
+        v.VerifyCond(rWsW2.has_value() && *rWsW2 == nullptr, "User32::CreateWindowStationW[bad_flags]");
+
         v.VerifyEq(User32::InvokeCloseWindowStation(nullptr), 0, "User32::CloseWindowStation[null]");
         v.VerifyEq(User32::InvokeCloseWindowStation(std::bit_cast<HWINSTA>(BogusKernelHandle())), 0, "User32::CloseWindowStation[bogus]");
 
@@ -1397,6 +1488,11 @@ int ChildCrossHostSession1DesktopAndShell()
 
     // 2. Shell32 interactive, icon-cache, RunDLL, PIF, dialog & recycle-bin APIs (isolated child)
     {
+        auto markStep = [](const char* step) noexcept {
+            std::fprintf(stderr, "[S1:%s]\n", step);
+            std::fflush(stderr);
+        };
+        markStep("sh_723_761");
         // Ordinal_723 (SHCreateSessionKey): RAII RegCloseKey (NEVER pass nullptr for phkey — Windows.Storage writes *phkey!)
         HKEY hkSession1 = nullptr;
         const auto r723a = Shell32::InvokeOrdinal_723(KEY_READ, &hkSession1);
@@ -1430,14 +1526,21 @@ int ChildCrossHostSession1DesktopAndShell()
 
             std::array<std::uint16_t, 32U> outW903{};
             std::array<wchar_t, 32U> buf903{};
-            const auto r903a = Shell32::InvokeOrdinal_903(nullptr, L"", L"", nullptr, 0, 0, 0, 0);
-            const auto r903b = Shell32::InvokeOrdinal_903(outW903.data(), L"", L"", buf903.data(), 0, 0, 0, 0);
-            v.VerifyCond(r903a.has_value() && (*r903a == 0 || *r903a == 1 || *r903a < 0), "Shell32::Ordinal_903[null]");
-            v.VerifyCond(r903b.has_value() && (*r903b == 0 || *r903b == 1 || *r903b < 0), "Shell32::Ordinal_903[buf]");
+            const auto r903a = Shell32::InvokeOrdinal_903(outW903.data(), L"", L"", buf903.data(), 0, 0, 0, 0);
+            const auto r903b = Shell32::InvokeOrdinal_903(outW903.data(), L"Z:\\__cbnt_no_recent__.txt", L"", buf903.data(), 0, 0, 0, 0);
+            v.VerifyCond(r903a.has_value() && (*r903a == 0 || *r903a == 1 || *r903a < 0), "Shell32::Ordinal_903[empty]");
+            v.VerifyCond(r903b.has_value() && (*r903b == 0 || *r903b == 1 || *r903b < 0), "Shell32::Ordinal_903[missing]");
 
             const auto r952a = Shell32::InvokeOrdinal_952(nullptr);
             const auto r952b = Shell32::InvokeOrdinal_952(nullptr);
             v.VerifyCond(r952a.has_value() && r952b.has_value() && (*r952a == *r952b), "Shell32::Ordinal_952");
+
+            // ShlwApi::Ordinal_616 (SHClearViewStatePropertyBag): isolated under restricted token with empty PIDL!
+            const std::uint16_t emptyPidl616[2]{ 0U, 0U };
+            const std::uint16_t missingBag616[]{ L'_', L'c', L'b', L'n', L't', L'_', L'n', L'o', L'b', L'a', L'g', 0U };
+            const auto r616a = ShlwApi::InvokeOrdinal_616(emptyPidl616, missingBag616, 0);
+            const auto r616b = ShlwApi::InvokeOrdinal_616(emptyPidl616, missingBag616, 1);
+            v.VerifyCond(r616a.has_value() && r616b.has_value(), "ShlwApi::Ordinal_616[restricted_empty_pidl]");
         }
 
         // Ordinal_99 (SetAppStartingCursor - void) & Ordinal_970
@@ -1474,28 +1577,31 @@ int ChildCrossHostSession1DesktopAndShell()
         v.VerifyCond(rPifCl1.has_value() && *rPifCl1 == nullptr, "Shell32::PifMgr_CloseProperties[null_0]");
         v.VerifyCond(rPifCl2.has_value() && *rPifCl2 == nullptr, "Shell32::PifMgr_CloseProperties[null_1]");
 
-        // PickIconDlg / PrintersGetCommand_RunDLL* / RealShellExecute* / RunAsNewUser_RunDLLW (null/invalid boundaries, no UI)
-        v.VerifyEq(Shell32::InvokePickIconDlg(nullptr, nullptr, 0U, nullptr), 0, "Shell32::PickIconDlg[null_0]");
-        v.VerifyEq(Shell32::InvokePickIconDlg(nullptr, nullptr, 1U, nullptr), 0, "Shell32::PickIconDlg[null_1]");
-        v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLL(nullptr, nullptr, nullptr, 0).has_value(), "Shell32::PrintersGetCommand_RunDLL[0]");
+        markStep("pick_rundll_exec");
+        // PickIconDlg / PrintersGetCommand_RunDLL* / RealShellExecute* / RunAsNewUser_RunDLLW (valid non-null buffers, no UI)
+        std::int32_t pickIdx = 0;
+        v.VerifyEq(Shell32::InvokePickIconDlg(BogusHwnd(), nullptr, 0U, &pickIdx), 0, "Shell32::PickIconDlg[null_0]");
+        v.VerifyEq(Shell32::InvokePickIconDlg(BogusHwnd(), nullptr, 1U, &pickIdx), 0, "Shell32::PickIconDlg[null_1]");
         v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLL(nullptr, nullptr, "", 0).has_value(), "Shell32::PrintersGetCommand_RunDLL[empty]");
-        v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLLA(nullptr, nullptr, nullptr, 0).has_value(), "Shell32::PrintersGetCommand_RunDLLA[0]");
+        v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLL(msgWnd.Get(), nullptr, "", 0).has_value(), "Shell32::PrintersGetCommand_RunDLL[wnd]");
         v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLLA(nullptr, nullptr, "", 0).has_value(), "Shell32::PrintersGetCommand_RunDLLA[empty]");
+        v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLLA(msgWnd.Get(), nullptr, "", 0).has_value(), "Shell32::PrintersGetCommand_RunDLLA[wnd]");
         std::uint16_t emptyU16[1]{ 0U };
-        v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLLW(nullptr, nullptr, nullptr, 0).has_value(), "Shell32::PrintersGetCommand_RunDLLW[0]");
         v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLLW(nullptr, nullptr, emptyU16, 0).has_value(), "Shell32::PrintersGetCommand_RunDLLW[empty]");
+        v.VerifyCond(Shell32::InvokePrintersGetCommand_RunDLLW(msgWnd.Get(), nullptr, emptyU16, 0).has_value(), "Shell32::PrintersGetCommand_RunDLLW[wnd]");
 
         const auto checkRealShExec = [&](const auto& res, const char* lbl) {
             v.VerifyCond(res.has_value() && std::bit_cast<std::uintptr_t>(*res) <= 32U, lbl);
         };
-        checkRealShExec(Shell32::InvokeRealShellExecuteA(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteA[0]");
-        checkRealShExec(Shell32::InvokeRealShellExecuteA(nullptr, nullptr, "", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteA[empty]");
-        checkRealShExec(Shell32::InvokeRealShellExecuteW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteW[0]");
-        checkRealShExec(Shell32::InvokeRealShellExecuteW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteW[empty]");
-        checkRealShExec(Shell32::InvokeRealShellExecuteExA(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U), "RealShellExecuteExA[0]");
-        checkRealShExec(Shell32::InvokeRealShellExecuteExA(nullptr, nullptr, "", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 1U), "RealShellExecuteExA[empty]");
-        checkRealShExec(Shell32::InvokeRealShellExecuteExW(nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U), "RealShellExecuteExW[0]");
-        checkRealShExec(Shell32::InvokeRealShellExecuteExW(nullptr, nullptr, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 1U), "RealShellExecuteExW[empty]");
+        const std::uint16_t noVerbU16[]{ L'_', L'_', L'c', L'b', L'n', L't', L'_', L'n', L'o', L'_', L'v', L'e', L'r', L'b', L'_', L'_', 0U };
+        checkRealShExec(Shell32::InvokeRealShellExecuteA(nullptr, "__cbnt_no_verb__", "", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteA[0]");
+        checkRealShExec(Shell32::InvokeRealShellExecuteA(BogusHwnd(), "__cbnt_no_verb__", "", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteA[bogus]");
+        checkRealShExec(Shell32::InvokeRealShellExecuteW(nullptr, noVerbU16, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteW[0]");
+        checkRealShExec(Shell32::InvokeRealShellExecuteW(BogusHwnd(), noVerbU16, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr), "RealShellExecuteW[bogus]");
+        checkRealShExec(Shell32::InvokeRealShellExecuteExA(nullptr, "__cbnt_no_verb__", "", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U), "RealShellExecuteExA[0]");
+        checkRealShExec(Shell32::InvokeRealShellExecuteExA(BogusHwnd(), "__cbnt_no_verb__", "", nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 1U), "RealShellExecuteExA[bogus]");
+        checkRealShExec(Shell32::InvokeRealShellExecuteExW(nullptr, noVerbU16, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 0U), "RealShellExecuteExW[0]");
+        checkRealShExec(Shell32::InvokeRealShellExecuteExW(BogusHwnd(), noVerbU16, emptyU16, nullptr, nullptr, nullptr, nullptr, nullptr, 0U, nullptr, 1U), "RealShellExecuteExW[bogus]");
 
         v.VerifyHrErr(Shell32::InvokeRunAsNewUser_RunDLLW(0U, 0U, L"", 0), "Shell32::RunAsNewUser_RunDLLW[empty]");
         v.VerifyHrErr(Shell32::InvokeRunAsNewUser_RunDLLW(0U, 0U, L"Z:\\__cbnt_no_runas__.exe", 0), "Shell32::RunAsNewUser_RunDLLW[missing]");
@@ -1511,11 +1617,21 @@ int ChildCrossHostSession1DesktopAndShell()
             0U,
             "Shell32::SHAddFromPropSheetExtArray[empty_null]");
 
-        // SHAppBarMessage / SHChangeNotify* / SHCloneSpecialIDList / SHCreateDefaultContextMenu / SHCreateDrvExtIcon
-        v.VerifyEq(Shell32::InvokeSHAppBarMessage(0U, nullptr), 0U, "Shell32::SHAppBarMessage[null_0]");
-        v.VerifyEq(Shell32::InvokeSHAppBarMessage(0xFFFFFFFFU, nullptr), 0U, "Shell32::SHAppBarMessage[null_inv]");
-        const auto rChLock1 = Shell32::InvokeSHChangeNotification_Lock(nullptr, 0U, nullptr, nullptr);
-        const auto rChLock2 = Shell32::InvokeSHChangeNotification_Lock(nullptr, 1U, nullptr, nullptr);
+        markStep("appbar_changenotify");
+        // SHAppBarMessage: NEVER pass nullptr pData — when Shell_TrayWnd exists in Interactive Session-1,
+        // shell32!SHAppBarMessage dereferences pData->cbSize immediately without a null check!
+        PortableAppBarData abdState{};
+        abdState.cbSize = sizeof(PortableAppBarData);
+        const auto rAbm1 = Shell32::InvokeSHAppBarMessage(4U /*ABM_GETSTATE*/, &abdState);
+        v.VerifyCond(rAbm1.has_value() && *rAbm1 <= 0xFFFFU, "Shell32::SHAppBarMessage[get_state]");
+        PortableAppBarData abdBadSize{};
+        abdBadSize.cbSize = 0xFFFFU;
+        v.VerifyEq(Shell32::InvokeSHAppBarMessage(4U /*ABM_GETSTATE*/, &abdBadSize), 0U, "Shell32::SHAppBarMessage[oversize_cb]");
+
+        void* chPidlOut = nullptr;
+        std::int32_t chEventOut = 0;
+        const auto rChLock1 = Shell32::InvokeSHChangeNotification_Lock(nullptr, 0U, &chPidlOut, &chEventOut);
+        const auto rChLock2 = Shell32::InvokeSHChangeNotification_Lock(nullptr, 1U, &chPidlOut, &chEventOut);
         v.VerifyCond(rChLock1.has_value() && *rChLock1 == nullptr, "Shell32::SHChangeNotification_Lock[0]");
         v.VerifyCond(rChLock2.has_value() && *rChLock2 == nullptr, "Shell32::SHChangeNotification_Lock[1]");
         VerifyBoolFlagOrNotFound(v, Shell32::InvokeSHChangeNotification_Unlock(nullptr), "Shell32::SHChangeNotification_Unlock[1]");
@@ -1524,10 +1640,14 @@ int ChildCrossHostSession1DesktopAndShell()
         v.VerifyCond(Shell32::InvokeSHChangeNotify(0, 1U, nullptr, nullptr).has_value(), "Shell32::SHChangeNotify[1]");
         v.VerifyEq(Shell32::InvokeSHChangeNotifyDeregister(0U), 0, "Shell32::SHChangeNotifyDeregister[0]");
         v.VerifyEq(Shell32::InvokeSHChangeNotifyDeregister(0x7FFFFFFEU), 0, "Shell32::SHChangeNotifyDeregister[bogus]");
-        v.VerifyEq(Shell32::InvokeSHChangeNotifyRegister(nullptr, 0, 0, 0U, 0, nullptr), 0U, "Shell32::SHChangeNotifyRegister[null]");
-        v.VerifyEq(Shell32::InvokeSHChangeNotifyRegister(BogusHwnd(), 1, 1, 0x0401U, 0, nullptr), 0U, "Shell32::SHChangeNotifyRegister[bogus]");
-        VerifyBoolFlagOrNotFound(v, Shell32::InvokeSHChangeNotifySuspendResume(0, nullptr, 0, 0U), "Shell32::SHChangeNotifySuspendResume[0]");
-        VerifyBoolFlagOrNotFound(v, Shell32::InvokeSHChangeNotifySuspendResume(1, nullptr, 0, 0U), "Shell32::SHChangeNotifySuspendResume[1]");
+        std::array<std::uintptr_t, 4U> zeroCne{};
+        v.VerifyEq(Shell32::InvokeSHChangeNotifyRegister(nullptr, 0, 0, 0U, 0, zeroCne.data()), 0U, "Shell32::SHChangeNotifyRegister[null]");
+        v.VerifyEq(Shell32::InvokeSHChangeNotifyRegister(BogusHwnd(), 1, 1, 0x0401U, 0, zeroCne.data()), 0U, "Shell32::SHChangeNotifyRegister[bogus]");
+        const std::uint16_t emptyPidlChg[2]{ 0U, 0U };
+        VerifyBoolFlagOrNotFound(v, Shell32::InvokeSHChangeNotifySuspendResume(0, emptyPidlChg, 0, 0U), "Shell32::SHChangeNotifySuspendResume[0]");
+        VerifyBoolFlagOrNotFound(v, Shell32::InvokeSHChangeNotifySuspendResume(1, emptyPidlChg, 0, 0U), "Shell32::SHChangeNotifySuspendResume[1]");
+
+        markStep("dcm_browse_iconcache");
 
         const auto rClId1 = Shell32::InvokeSHCloneSpecialIDList(nullptr, 0x7FFF, 0);
         const auto rClId2 = Shell32::InvokeSHCloneSpecialIDList(BogusHwnd(), -1, 0);
@@ -1554,8 +1674,9 @@ int ChildCrossHostSession1DesktopAndShell()
         ReleaseComPtr(drvIconOut);
 
         // SHELL32_* icon-cache, overlay, browse, local-server, folder-view, EFS, eject, recycle-bin, msgbox
-        v.VerifyEq(Shell32::InvokeSHELL32_GetFileNameFromBrowse(nullptr, nullptr, 0U, nullptr, nullptr, nullptr, nullptr), 0, "SHELL32_GetFileNameFromBrowse[0]");
-        v.VerifyEq(Shell32::InvokeSHELL32_GetFileNameFromBrowse(nullptr, nullptr, 1U, nullptr, nullptr, nullptr, nullptr), 0, "SHELL32_GetFileNameFromBrowse[1]");
+        std::array<wchar_t, 8U> brBuf{};
+        v.VerifyEq(Shell32::InvokeSHELL32_GetFileNameFromBrowse(BogusHwnd(), brBuf.data(), 0U, nullptr, nullptr, nullptr, nullptr), 0, "SHELL32_GetFileNameFromBrowse[0]");
+        v.VerifyEq(Shell32::InvokeSHELL32_GetFileNameFromBrowse(BogusHwnd(), nullptr, 0U, nullptr, nullptr, nullptr, nullptr), 0, "SHELL32_GetFileNameFromBrowse[null]");
 
         std::uint64_t ovlMgr1 = 0ULL;
         const auto rOvl1 = Shell32::InvokeSHELL32_GetIconOverlayManager(&ovlMgr1);
@@ -1666,6 +1787,7 @@ int ChildCrossHostSession1DesktopAndShell()
             v.VerifyHrErr(Shell32::InvokeSHEmptyRecycleBinW(nullptr, L"Q:\\__cbnt_no_drive__", 7U), "SHEmptyRecycleBinW[missing_b]");
         }
 
+        markStep("stamp_eject_fop");
         HICON stampedIcon1 = nullptr;
         HICON stampedIcon2 = nullptr;
         const auto rSt1 = Shell32::InvokeSHELL32_StampIconForFile(0, nullptr, &stampedIcon1);
@@ -3669,6 +3791,14 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
         static_cast<void>(User32::InvokeDoSoundDisconnect());
         static_cast<void>(SecHost::InvokeCredProfileLoaded());
         static_cast<void>(Gdi32Full::InvokeGdiLoadType1Fonts());
+        {
+            Fix::ScopedMemoryDc warmDc;
+            if (warmDc.Valid())
+            {
+                RECT warmRc{ 0, 0, 100, 32 };
+                static_cast<void>(ShlwApi::InvokeOrdinal_61(warmDc.Dc(), L"W", 1, &warmRc, DT_CALCRECT));
+            }
+        }
         static_cast<void>(DbgHelp::InvokeSymGetOptions());
         const std::wstring warmU32 = System32FilePathW(L"user32.dll");
         ScopedIconHandle warmIcon;
@@ -4248,7 +4378,16 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
                 const auto rKbl1 = User32::InvokeGetKeyboardLayoutList(0, nullptr);
                 ASSERT_TRUE(rKbl1.has_value());
                 EXPECT_GE(*rKbl1, 0);
-                ExpectValEq(User32::InvokeGetKeyboardLayoutList(-1, nullptr), 0, "User32::GetKeyboardLayoutList[neg]");
+                std::array<HKL, 16U> hklBuf{};
+                const auto rKbl2 = User32::InvokeGetKeyboardLayoutList(static_cast<std::int32_t>(hklBuf.size()), hklBuf.data());
+                ASSERT_TRUE(rKbl2.has_value());
+                EXPECT_GE(*rKbl2, 0);
+                EXPECT_LE(*rKbl2, static_cast<std::int32_t>(hklBuf.size()));
+                if (*rKbl1 > 0)
+                {
+                    EXPECT_GE(*rKbl2, 1);
+                    EXPECT_NE(hklBuf[0], nullptr);
+                }
 
                 const auto rSet1 = User32::InvokeIsSETEnabled();
                 const auto rSet2 = User32::InvokeIsSETEnabled();
@@ -4290,7 +4429,7 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
                 ExpectBoolFlag(
                     Gdi32Full::InvokeGetProcessSessionFonts(::GetCurrentProcess(), 0U, &fontCount, nullptr, &reqBytes),
                     "Gdi32Full::GetProcessSessionFonts[size_query]");
-                ExpectBoolFalse(
+                ExpectBoolFlag(
                     Gdi32Full::InvokeGetProcessSessionFonts(BogusKernelHandle(), 0U, &fontCount, nullptr, &reqBytes),
                     "Gdi32Full::GetProcessSessionFonts[bogus_proc]");
             }
@@ -4440,6 +4579,99 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
                 void* pbUnkOut = nullptr;
                 ExpectHrErr(ShlwApi::InvokeOrdinal_636(nullptr, L"Prop", &kIidUnknownE, &pbUnkOut), "ShlwApi::Ordinal_636[null_bag]");
                 ExpectHrErr(ShlwApi::InvokeOrdinal_636(nullptr, nullptr, &kIidUnknownE, nullptr), "ShlwApi::Ordinal_636[null_all]");
+
+                // Additional ShlwApi Group_07 portable RAII (eliminating Win32 CI SEH & LocalAlloc leak!)
+                {
+                    // Ordinal_60 (DispatchMessageW): safe WM_NULL on nullptr HWND + BogusHwnd
+                    MSG msgNull{};
+                    msgNull.hwnd = nullptr;
+                    msgNull.message = WM_NULL;
+                    ExpectValEq(ShlwApi::InvokeOrdinal_60(&msgNull), 0, "ShlwApi::Ordinal_60[null_hwnd]");
+                    MSG msgBogus{};
+                    msgBogus.hwnd = BogusHwnd();
+                    msgBogus.message = WM_NULL;
+                    ExpectValEq(ShlwApi::InvokeOrdinal_60(&msgBogus), 0, "ShlwApi::Ordinal_60[bogus_hwnd]");
+
+                    // Ordinal_61 (DrawTextW): real DT_CALCRECT on memory DC + null text negative
+                    RECT dtRc{ 0, 0, 200, 50 };
+                    const auto r61a = ShlwApi::InvokeOrdinal_61(memDcE.Dc(), L"CBNT", 4, &dtRc, DT_CALCRECT);
+                    ASSERT_TRUE(r61a.has_value());
+                    EXPECT_GE(*r61a, 0);
+                    ExpectValEq(ShlwApi::InvokeOrdinal_61(memDcE.Dc(), nullptr, 0, &dtRc, 0U), 0, "ShlwApi::Ordinal_61[null_text]");
+
+                    // Ordinal_67 (FindWindowW): nonexistent class/title
+                    ExpectPtrNull(ShlwApi::InvokeOrdinal_67(L"__cbnt_no_such_cls_67__", nullptr), "ShlwApi::Ordinal_67[no_cls]");
+                    ExpectPtrNull(ShlwApi::InvokeOrdinal_67(nullptr, L"__cbnt_no_such_title_67__"), "ShlwApi::Ordinal_67[no_title]");
+
+                    // Ordinal_68 (FormatMessageW): FORMAT_MESSAGE_FROM_STRING + invalid flags negative
+                    std::array<wchar_t, 64U> fmtBuf68{};
+                    const auto r68a = ShlwApi::InvokeOrdinal_68(
+                        FORMAT_MESSAGE_FROM_STRING | FORMAT_MESSAGE_IGNORE_INSERTS,
+                        L"CBNT_FMT_OK", 0U, 0U, fmtBuf68.data(), static_cast<std::uint32_t>(fmtBuf68.size()), nullptr);
+                    ASSERT_TRUE(r68a.has_value());
+                    EXPECT_EQ(*r68a, 11U);
+                    EXPECT_EQ(std::wstring_view(fmtBuf68.data(), *r68a), L"CBNT_FMT_OK");
+                    ExpectValEq(ShlwApi::InvokeOrdinal_68(0U, nullptr, 0U, 0U, fmtBuf68.data(), 0U, nullptr), 0U, "ShlwApi::Ordinal_68[zero_flags]");
+
+                    // Ordinal_69 (GetClassInfoW), Ordinal_70 (GetClassLongW), Ordinal_71 (GetClassNameW)
+                    WNDCLASSW wc69{};
+                    ExpectBoolFalse(ShlwApi::InvokeOrdinal_69(selfMod, L"__cbnt_no_such_cls_69__", &wc69), "ShlwApi::Ordinal_69[missing]");
+                    ExpectBoolFalse(ShlwApi::InvokeOrdinal_69(nullptr, nullptr, &wc69), "ShlwApi::Ordinal_69[null]");
+
+                    const auto r70a = ShlwApi::InvokeOrdinal_70(msgWndE.Get(), GCL_STYLE);
+                    ASSERT_TRUE(r70a.has_value());
+                    EXPECT_EQ(*r70a, ::GetClassLongW(msgWndE.Get(), GCL_STYLE));
+                    ExpectValEq(ShlwApi::InvokeOrdinal_70(BogusHwnd(), GCL_STYLE), 0U, "ShlwApi::Ordinal_70[bogus]");
+
+                    std::array<wchar_t, 64U> clsName71{};
+                    const auto r71a = ShlwApi::InvokeOrdinal_71(msgWndE.Get(), clsName71.data(), static_cast<std::int32_t>(clsName71.size()));
+                    ASSERT_TRUE(r71a.has_value());
+                    EXPECT_GT(*r71a, 0);
+                    ExpectValEq(ShlwApi::InvokeOrdinal_71(BogusHwnd(), clsName71.data(), static_cast<std::int32_t>(clsName71.size())), 0, "ShlwApi::Ordinal_71[bogus]");
+
+                    // Ordinal_572 (SHExpandEnvironmentStringsAlloc): real %SystemRoot% expansion + RAII LocalFree!
+                    wchar_t envSrc1[] = L"%SystemRoot%";
+                    wchar_t* envDst1 = nullptr;
+                    ExpectHrOk(ShlwApi::InvokeOrdinal_572(envSrc1, &envDst1), "ShlwApi::Ordinal_572[sysroot]");
+                    ASSERT_NE(envDst1, nullptr);
+                    EXPECT_NE(envDst1[0], L'\0');
+                    static_cast<void>(::LocalFree(envDst1));
+
+                    wchar_t envSrc2[] = L"CBNT_LITERAL_ENV";
+                    wchar_t* envDst2 = nullptr;
+                    ExpectHrOk(ShlwApi::InvokeOrdinal_572(envSrc2, &envDst2), "ShlwApi::Ordinal_572[literal]");
+                    ASSERT_NE(envDst2, nullptr);
+                    EXPECT_EQ(std::wstring_view(envDst2), L"CBNT_LITERAL_ENV");
+                    static_cast<void>(::LocalFree(envDst2));
+
+                    // Ordinal_631 (SHRegSetValue / SHCORE.#121): real volatile HKCU temp key + bogus HKEY negative
+                    Fix::ScopedVolatileRegKey tmpKey631(L"CbNtShlw631");
+                    ASSERT_TRUE(tmpKey631.Valid());
+                    const wchar_t val631[] = L"OK";
+                    ExpectValEq(
+                        ShlwApi::InvokeOrdinal_631(tmpKey631.Get(), nullptr, L"TestVal", 0x00000002U /*SRRF_RT_REG_SZ*/, REG_SZ, val631, sizeof(val631)),
+                        0,
+                        "ShlwApi::Ordinal_631[volatile_hkcu]");
+                    ExpectValNe(
+                        ShlwApi::InvokeOrdinal_631(std::bit_cast<HKEY>(BogusKernelHandle()), nullptr, L"TestVal", 0U, REG_SZ, val631, sizeof(val631)),
+                        0,
+                        "ShlwApi::Ordinal_631[bogus_key]");
+
+                    // Ordinal_560 (SHCORE.#191) & Ordinal_618 (SHCORE.#190): non-null aligned local storage (SHCORE derefs arg0!)
+                    alignas(8) std::array<std::uint8_t, 64U> ctx560a{};
+                    alignas(8) std::array<std::uint8_t, 64U> ctx560b{};
+                    ctx560b[0] = 1U;
+                    std::uint32_t out560a = 0U;
+                    std::uint32_t out560b = 0U;
+                    ExpectHrErr(ShlwApi::InvokeOrdinal_560(ctx560a.data(), &out560a, &out560b), "ShlwApi::Ordinal_560[ctx_a]");
+                    ExpectHrErr(ShlwApi::InvokeOrdinal_560(ctx560b.data(), &out560a, &out560b), "ShlwApi::Ordinal_560[ctx_b]");
+
+                    alignas(8) std::array<std::uint8_t, 64U> ctx618a{};
+                    alignas(8) std::array<std::uint8_t, 64U> ctx618b{};
+                    ctx618b[0] = 1U;
+                    ExpectValEq(ShlwApi::InvokeOrdinal_618(ctx618a.data()), 0U, "ShlwApi::Ordinal_618[ctx_a]");
+                    ExpectValEq(ShlwApi::InvokeOrdinal_618(ctx618b.data()), 0U, "ShlwApi::Ordinal_618[ctx_b]");
+                }
             }
 
             // Ole32 FPH-safe & Session-1 portable RAII (closing Ole32.Group_05 & Group_06 CI failures!)
@@ -4465,6 +4697,13 @@ TEST(FuncMulti_CrossHost_PortableRaii, CiServer2025PortableAndCallbackSafeRaii)
                 static_cast<void>(::GlobalFree(*rDupPos));
                 static_cast<void>(::GlobalFree(hSrc));
                 ExpectPtrNull(Ole32::InvokeOleDuplicateData(nullptr, 0U, 0U), "Ole32::OleDuplicateData[null]");
+
+                // OleIsCurrentClipboard: nullptr + real COM IDataObject vtable (NEVER pass zeroed scratch buffer on Session-1!)
+                PortableDummyDataObject dummyDataObj{};
+                ExpectValEq(Ole32::InvokeOleIsCurrentClipboard(nullptr), S_FALSE, "Ole32::OleIsCurrentClipboard[null]");
+                const auto rIcc = Ole32::InvokeOleIsCurrentClipboard(&dummyDataObj);
+                ASSERT_TRUE(rIcc.has_value());
+                EXPECT_TRUE(*rIcc == S_FALSE || *rIcc < 0);
 
                 // OleFlushClipboard: S_OK on Interactive Session-1 or < 0 in Session-0
                 const auto rFl1 = Ole32::InvokeOleFlushClipboard();

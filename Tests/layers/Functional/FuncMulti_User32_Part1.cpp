@@ -388,10 +388,6 @@ TEST(FuncMulti_User32_Part1, Group_03)
     arena.PrepareCall();
     arena.PrepareCall();
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateWindowStationW(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<SECURITY_ATTRIBUTES*>(3U, 0U)), 0x0ULL, false, 0x5U, "CreateWindowStationW[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeCreateWindowStationW(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 26U), arena.LayerArg<std::uint32_t>(2U, 26U), arena.LayerArg<SECURITY_ATTRIBUTES*>(3U, 0U)), 0x0ULL, false, 0xB7U, "CreateWindowStationW[null_ptr_flag1]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeCtxInitUser32(), 0x1ULL, false, 0x0U, "CtxInitUser32[zero_arg_idempotent]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeDdeAbandonTransaction(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<HCONV>(1U, 26U), arena.LayerArg<std::uint32_t>(2U, 26U)), 0x0ULL, false, 0x0U, "DdeAbandonTransaction[alt_flags_1]");
