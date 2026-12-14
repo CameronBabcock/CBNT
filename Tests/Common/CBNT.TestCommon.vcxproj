@@ -86,6 +86,7 @@
     <ClInclude Include="EnumDriftDetector.h" />
     <ClInclude Include="ChildProbeCheck.h" />
     <ClInclude Include="IntegerTextChecks.h" />
+    <ClInclude Include="LegacyDigestChecks.h" />
     <ClInclude Include="TestFixtures.h" />
     <ClInclude Include="SubsystemFixtures.h" />
     <ClInclude Include="ObservedData.h" />

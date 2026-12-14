@@ -16,6 +16,7 @@ module;
     #define STRICT
 #endif
 #include "../CBNT/Common.h"
+#include "../CBNT/LegacyDigest.h"
 
 export module cbnt.core;
 
@@ -33,4 +34,7 @@ export namespace CbNt
     using ::CbNt::ScopedModule;
     using ::CbNt::ResolveExport;
     using ::CbNt::ResolveOrdinalExport;
+    using ::CbNt::Sha1Context;
+    using ::CbNt::Md4Context;
+    using ::CbNt::Md5Context;
 }

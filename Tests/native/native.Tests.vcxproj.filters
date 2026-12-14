@@ -26,6 +26,9 @@
     <ClCompile Include="Functional\Func_Arguments_NativeIntegerText.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_NativeDigest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_RtlScheduling.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

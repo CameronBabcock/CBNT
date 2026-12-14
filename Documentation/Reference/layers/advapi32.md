@@ -30,71 +30,80 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `advapi32!A_SHAFinal`
 
-**Kind:** `Forwarded` | **Ordinal:** `1002` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `NTDLL.A_SHAFinal`
+**Kind:** `Forwarded` | **Ordinal:** `1002` | **CC:** `stdcall` | **x86 stack:** `8B` | **Forwards to:** `NTDLL.A_SHAFinal` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccrypto/a-shafinal)
 
-Executes NtCrt `a sha final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptSha1Result`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (Forwarded directly from `advapi32!A_SHAFinal` to `NTDLL.A_SHAFinal`.)
+Completes the SHA-1 digest of the bytes already supplied through A_SHAUpdate. Final padding is included internally. Read 20 bytes in the caller's digest buffer. The routine has no status return. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!A_SHAFinal`; Straight-line execution (~48 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** Microsoft describes A_SHA_CTX in Sha.h. Sha1Context models its layout on the inspected builds.
+- **Internal Behavior / Modes:** Finalize the empty stream; finalize a short message; finalize a stream spanning multiple blocks.
 - **Direct Callees:** `ntdll!A_SHAFinal`
-- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI A_SHAFinal(void* outputPointer, std::uint32_t* outputValue)`
+- **Signature:** `void CBNT_WINAPI A_SHAFinal(Sha1Context* context, std::uint8_t* digest)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
-| 1 | `outputValue` | `std::uint32_t*` | `out` | `8/4B` | Pointer (`std::uint32_t*`) to caller-supplied storage receiving output value on output. |
+| 0 | `context` | `Sha1Context*` | `inout` | `8/4B` | Initialized stream, including the empty stream. Call A_SHAInit again before hashing another message. |
+| 1 | `digest` | `std::uint8_t*` | `out` | `8/4B` | Writable, separate buffer for the 20 SHA-1 digest bytes. No terminator is added. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_BTH_ATT_UNSUPPORTED_GROUP_TYPE`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_USER_APC`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-std::uint32_t outputValueVal{};
-const auto res = CbNt::Layers::AdvApi32::InvokeA_SHAFinal(nullptr, &outputValueVal);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Sha1Context context{};
+if (CbNt::Layers::AdvApi32::InvokeA_SHAInit(&context)) {
+    std::uint8_t digest[20]{};
+    const auto completed = CbNt::Layers::AdvApi32::InvokeA_SHAFinal(&context, digest);
+}
 ```
 
 ### `advapi32!A_SHAInit`
 
-**Kind:** `Forwarded` | **Ordinal:** `1003` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.A_SHAInit`
+**Kind:** `Forwarded` | **Ordinal:** `1003` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.A_SHAInit` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccrypto/a-shainit)
 
-Executes NtCrt `a sha init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!SymCryptSha1Init`. (Forwarded directly from `advapi32!A_SHAInit` to `NTDLL.A_SHAInit`.)
+Starts a new SHA-1 stream in the caller's Sha1Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!A_SHAInit`; Straight-line execution (~29 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** Microsoft describes A_SHA_CTX in Sha.h. Sha1Context models its layout on the inspected builds.
+- **Internal Behavior / Modes:** Initialize fresh storage; restart a context after a partial message.
 - **Direct Callees:** `ntdll!A_SHAInit`
-- **Signature:** `std::uintptr_t CBNT_WINAPI A_SHAInit(void* outputStruct)`
+- **Signature:** `void CBNT_WINAPI A_SHAInit(Sha1Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
+| 0 | `context` | `Sha1Context*` | `inout` | `8/4B` | Writable, suitably aligned storage for a new or restarted stream. The 92-byte context keeps a 64-byte block, five chaining words and the high then low byte count. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_BTH_ATT_UNSUPPORTED_GROUP_TYPE`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_USER_APC`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeA_SHAInit(nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Sha1Context context{};
+const auto started = CbNt::Layers::AdvApi32::InvokeA_SHAInit(&context);
 ```
 
 ### `advapi32!A_SHAUpdate`
 
-**Kind:** `Forwarded` | **Ordinal:** `1004` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `NTDLL.A_SHAUpdate`
+**Kind:** `Forwarded` | **Ordinal:** `1004` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `NTDLL.A_SHAUpdate` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccrypto/a-shaupdate)
 
-Executes NtCrt `a sha update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptSha1Append`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (Forwarded directly from `advapi32!A_SHAUpdate` to `NTDLL.A_SHAUpdate`.)
+Appends exactly byteCount bytes from data to the SHA-1 stream. It advances the byte count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!A_SHAUpdate`; Straight-line execution (~48 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** Microsoft describes A_SHA_CTX in Sha.h. Sha1Context models its layout on the inspected builds.
+- **Internal Behavior / Modes:** Append zero bytes; append one chunk; split a message at a block boundary.
 - **Direct Callees:** `ntdll!A_SHAUpdate`
-- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI A_SHAUpdate(void* outputPointer, const void* source, const void* source2)`
+- **Signature:** `void CBNT_WINAPI A_SHAUpdate(Sha1Context* context, std::uint8_t* data, std::uint32_t byteCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
-| 1 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `source2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source2 input data. |
+| 0 | `context` | `Sha1Context*` | `inout` | `8/4B` | Live stream initialized by A_SHAInit. Keep the updated state for the next update or final call. |
+| 1 | `data` | `std::uint8_t*` | `in` | `8/4B` | Readable input bytes. Embedded zero bytes are ordinary data. The input is not retained. |
+| 2 | `byteCount` | `std::uint32_t` | `in` | `4/4B` | Number of input bytes to consume, as an unsigned 32-bit count on both architectures. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeA_SHAUpdate(nullptr, nullptr, nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Sha1Context context{};
+if (CbNt::Layers::AdvApi32::InvokeA_SHAInit(&context)) {
+    std::uint8_t data[]{0x61, 0x62, 0x63};
+    const auto appended = CbNt::Layers::AdvApi32::InvokeA_SHAUpdate(&context, data, 3U);
+}
 ```
 
 ### `advapi32!AbortSystemShutdownA`
@@ -12783,134 +12792,156 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Forwarded` | **Ordinal:** `1497` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.MD4Final`
 
-Executes NtCrt `md4 final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptMd4Result`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (Forwarded directly from `advapi32!MD4Final` to `NTDLL.MD4Final`.)
+Completes the MD4 digest of the bytes already supplied through MD4Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!MD4Final`; Straight-line execution (~51 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Finalize the empty stream; finalize a short message; finalize a stream spanning multiple blocks.
 - **Direct Callees:** `ntdll!MD4Final`
-- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MD4Final(void* outputStruct)`
+- **Signature:** `void CBNT_WINAPI MD4Final(Md4Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
+| 0 | `context` | `Md4Context*` | `inout` | `8/4B` | Initialized stream, including the empty stream. Call MD4Init again before hashing another message. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeMD4Final(nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md4Context context{};
+if (CbNt::Layers::AdvApi32::InvokeMD4Init(&context)) {
+    if (CbNt::Layers::AdvApi32::InvokeMD4Final(&context)) {
+        const auto firstByte = context.digest[0];
+    }
+}
 ```
 
 ### `advapi32!MD4Init`
 
 **Kind:** `Forwarded` | **Ordinal:** `1498` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.MD4Init`
 
-Executes NtCrt `md4 init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`. (Forwarded directly from `advapi32!MD4Init` to `NTDLL.MD4Init`.)
+Starts a new MD4 stream in the caller's Md4Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!MD4Init`; Straight-line execution (~19 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Initialize fresh storage; restart a context after a partial message.
 - **Direct Callees:** `ntdll!MD4Init`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MD4Init(void* outputStruct)`
+- **Signature:** `void CBNT_WINAPI MD4Init(Md4Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
+| 0 | `context` | `Md4Context*` | `out` | `8/4B` | Writable, suitably aligned storage for a new or restarted stream. The 104-byte context stores the four state words before the low and high bit-count words. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeMD4Init(nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md4Context context{};
+const auto started = CbNt::Layers::AdvApi32::InvokeMD4Init(&context);
 ```
 
 ### `advapi32!MD4Update`
 
 **Kind:** `Forwarded` | **Ordinal:** `1499` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `NTDLL.MD4Update`
 
-Executes NtCrt `md4 update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (Forwarded directly from `advapi32!MD4Update` to `NTDLL.MD4Update`.)
+Appends exactly byteCount bytes from data to the MD4 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!MD4Update`; Straight-line execution (~31 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Append zero bytes; append one chunk; split a message at a block boundary.
 - **Direct Callees:** `ntdll!MD4Update`
-- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MD4Update(void* outputStruct, const void* source, std::size_t length)`
+- **Signature:** `void CBNT_WINAPI MD4Update(Md4Context* context, const std::uint8_t* data, std::uint32_t byteCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
-| 1 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
+| 0 | `context` | `Md4Context*` | `inout` | `8/4B` | Live stream initialized by MD4Init. Keep the updated state for the next update or final call. |
+| 1 | `data` | `const std::uint8_t*` | `in` | `8/4B` | Readable input bytes. Embedded zero bytes are ordinary data. The input is not retained. |
+| 2 | `byteCount` | `std::uint32_t` | `in` | `4/4B` | Number of input bytes to consume, as an unsigned 32-bit count on both architectures. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeMD4Update(nullptr, nullptr, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md4Context context{};
+if (CbNt::Layers::AdvApi32::InvokeMD4Init(&context)) {
+    std::uint8_t data[]{0x61, 0x62, 0x63};
+    const auto appended = CbNt::Layers::AdvApi32::InvokeMD4Update(&context, data, 3U);
+}
 ```
 
 ### `advapi32!MD5Final`
 
 **Kind:** `Forwarded` | **Ordinal:** `1500` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.MD5Final`
 
-Executes NtCrt `md5 final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashCommonPaddingMd4Style`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (Forwarded directly from `advapi32!MD5Final` to `NTDLL.MD5Final`.)
+Completes the MD5 digest of the bytes already supplied through MD5Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!MD5Final`; Straight-line execution (~51 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Finalize the empty stream; finalize a short message; finalize a stream spanning multiple blocks.
 - **Direct Callees:** `ntdll!MD5Final`
-- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MD5Final(void* outputPointer)`
+- **Signature:** `void CBNT_WINAPI MD5Final(Md5Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputPointer` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output pointer on output. |
+| 0 | `context` | `Md5Context*` | `inout` | `8/4B` | Initialized stream, including the empty stream. Call MD5Init again before hashing another message. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeMD5Final(nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md5Context context{};
+if (CbNt::Layers::AdvApi32::InvokeMD5Init(&context)) {
+    if (CbNt::Layers::AdvApi32::InvokeMD5Final(&context)) {
+        const auto firstByte = context.digest[0];
+    }
+}
 ```
 
 ### `advapi32!MD5Init`
 
 **Kind:** `Forwarded` | **Ordinal:** `1501` | **CC:** `stdcall` | **x86 stack:** `4B` | **Forwards to:** `NTDLL.MD5Init`
 
-Executes NtCrt `md5 init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`. (Forwarded directly from `advapi32!MD5Init` to `NTDLL.MD5Init`.)
+Starts a new MD5 stream in the caller's Md5Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!MD5Init`; Straight-line execution (~19 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Initialize fresh storage; restart a context after a partial message.
 - **Direct Callees:** `ntdll!MD5Init`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MD5Init(void* outputStruct)`
+- **Signature:** `void CBNT_WINAPI MD5Init(Md5Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
+| 0 | `context` | `Md5Context*` | `out` | `8/4B` | Writable, suitably aligned storage for a new or restarted stream. The 104-byte context stores the low and high bit-count words before the four state words. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeMD5Init(nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md5Context context{};
+const auto started = CbNt::Layers::AdvApi32::InvokeMD5Init(&context);
 ```
 
 ### `advapi32!MD5Update`
 
 **Kind:** `Forwarded` | **Ordinal:** `1502` | **CC:** `stdcall` | **x86 stack:** `12B` | **Forwards to:** `NTDLL.MD5Update`
 
-Executes NtCrt `md5 update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`. (Forwarded directly from `advapi32!MD5Update` to `NTDLL.MD5Update`.)
+Appends exactly byteCount bytes from data to the MD5 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned. Advapi32 resolves the call to Ntdll through its PE forwarder.
 
-- **Internal Behavior / Modes:** PE export forwarder resolving to `ntdll!MD5Update`; Straight-line execution (~31 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Append zero bytes; append one chunk; split a message at a block boundary.
 - **Direct Callees:** `ntdll!MD5Update`
-- **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
-- **Signature:** `std::uintptr_t CBNT_WINAPI MD5Update(void* outputStruct, const void* source, std::size_t length)`
+- **Signature:** `void CBNT_WINAPI MD5Update(Md5Context* context, const std::uint8_t* data, std::uint32_t byteCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `outputStruct` | `void*` | `out` | `8/4B` | Pointer (`void*`) to caller-supplied storage receiving output struct on output. |
-| 1 | `source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `length` | `std::size_t` | `in` | `8/4B` | Count or size value (`std::size_t`) specifying the extent of length. |
+| 0 | `context` | `Md5Context*` | `inout` | `8/4B` | Live stream initialized by MD5Init. Keep the updated state for the next update or final call. |
+| 1 | `data` | `const std::uint8_t*` | `in` | `8/4B` | Readable input bytes. Embedded zero bytes are ordinary data. The input is not retained. |
+| 2 | `byteCount` | `std::uint32_t` | `in` | `4/4B` | Number of input bytes to consume, as an unsigned 32-bit count on both architectures. |
 
-- **Returns:** Returns `std::uintptr_t`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Layers::AdvApi32::InvokeMD5Update(nullptr, nullptr, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md5Context context{};
+if (CbNt::Layers::AdvApi32::InvokeMD5Init(&context)) {
+    std::uint8_t data[]{0x61, 0x62, 0x63};
+    const auto appended = CbNt::Layers::AdvApi32::InvokeMD5Update(&context, data, 3U);
+}
 ```
 
 ### `advapi32!MIDL_user_free_Ext`

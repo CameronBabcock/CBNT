@@ -10970,509 +10970,689 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `39` | **RVA:** `0x2362A0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `10` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 10 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 10 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe10 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (19 across corpus):** `actxprxy!NdrProxyForwardingFunction10_0`, `comsvcs!NdrProxyForwardingFunction10_0`, `edgecontent!NdrProxyForwardingFunction10_0`, `es!NdrProxyForwardingFunction10_0`, `execmodelproxy!NdrProxyForwardingFunction10`, `ieproxy!NdrProxyForwardingFunction10`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction10()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction10(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction10();
+if (entry && *entry != nullptr) {
+    // Invoke slot 10 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction11`
 
 **Kind:** `Function` | **Ordinal:** `40` | **RVA:** `0x2362F0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `11` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 11 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 11 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe11 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (17 across corpus):** `actxprxy!NdrProxyForwardingFunction11_0`, `comsvcs!NdrProxyForwardingFunction11_0`, `edgecontent!NdrProxyForwardingFunction11_0`, `es!NdrProxyForwardingFunction11_0`, `execmodelproxy!NdrProxyForwardingFunction11`, `ieproxy!NdrProxyForwardingFunction11`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction11()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction11(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction11();
+if (entry && *entry != nullptr) {
+    // Invoke slot 11 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction12`
 
 **Kind:** `Function` | **Ordinal:** `41` | **RVA:** `0x236340` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `12` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 12 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 12 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe12 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (13 across corpus):** `actxprxy!NdrProxyForwardingFunction12_0`, `comsvcs!NdrProxyForwardingFunction12_0`, `es!NdrProxyForwardingFunction12_0`, `ieproxy!NdrProxyForwardingFunction12`, `locationframeworkinternalps!NdrProxyForwardingFunction12`, `mmcndmgr!NdrProxyForwardingFunction12_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction12()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction12(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction12();
+if (entry && *entry != nullptr) {
+    // Invoke slot 12 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction13`
 
 **Kind:** `Function` | **Ordinal:** `42` | **RVA:** `0x236390` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `13` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 13 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 13 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe13 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (11 across corpus):** `actxprxy!NdrProxyForwardingFunction13_0`, `ieproxy!NdrProxyForwardingFunction13`, `locationframeworkinternalps!NdrProxyForwardingFunction13`, `mmcndmgr!NdrProxyForwardingFunction13_0`, `mmgaproxystub!NdrProxyForwardingFunction13`, `msctfp!NdrProxyForwardingFunction13`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction13()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction13(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction13();
+if (entry && *entry != nullptr) {
+    // Invoke slot 13 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction14`
 
 **Kind:** `Function` | **Ordinal:** `43` | **RVA:** `0x2363E0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `14` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 14 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 14 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe14 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (10 across corpus):** `actxprxy!NdrProxyForwardingFunction14_0`, `fhengine!NdrProxyForwardingFunction14_0`, `ieproxy!NdrProxyForwardingFunction14`, `locationframeworkinternalps!NdrProxyForwardingFunction14`, `msctfp!NdrProxyForwardingFunction14`, `mssprxy!NdrProxyForwardingFunction14_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction14()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction14(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction14();
+if (entry && *entry != nullptr) {
+    // Invoke slot 14 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction15`
 
 **Kind:** `Function` | **Ordinal:** `44` | **RVA:** `0x236430` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `15` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 15 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 15 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe15 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (9 across corpus):** `actxprxy!NdrProxyForwardingFunction15_0`, `execmodelproxy!NdrProxyForwardingFunction15`, `gpedit!NdrProxyForwardingFunction15`, `locationframeworkinternalps!NdrProxyForwardingFunction15`, `msctfp!NdrProxyForwardingFunction15`, `mssprxy!NdrProxyForwardingFunction15_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction15()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction15(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction15();
+if (entry && *entry != nullptr) {
+    // Invoke slot 15 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction16`
 
 **Kind:** `Function` | **Ordinal:** `45` | **RVA:** `0x236480` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `16` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 16 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 16 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe16 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (7 across corpus):** `actxprxy!NdrProxyForwardingFunction16_0`, `locationframeworkinternalps!NdrProxyForwardingFunction16`, `msctfp!NdrProxyForwardingFunction16`, `mssprxy!NdrProxyForwardingFunction16_0`, `msvidctl!NdrProxyForwardingFunction16_0`, `onecoreuapcommonproxystub!NdrProxyForwardingFunction16_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction16()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction16(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction16();
+if (entry && *entry != nullptr) {
+    // Invoke slot 16 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction17`
 
 **Kind:** `Function` | **Ordinal:** `46` | **RVA:** `0x2364D0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `17` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 17 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 17 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe17 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (7 across corpus):** `actxprxy!NdrProxyForwardingFunction17_0`, `locationframeworkinternalps!NdrProxyForwardingFunction17`, `msctfp!NdrProxyForwardingFunction17`, `mssprxy!NdrProxyForwardingFunction17_0`, `msvidctl!NdrProxyForwardingFunction17_0`, `onecoreuapcommonproxystub!NdrProxyForwardingFunction17_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction17()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction17(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction17();
+if (entry && *entry != nullptr) {
+    // Invoke slot 17 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction18`
 
 **Kind:** `Function` | **Ordinal:** `47` | **RVA:** `0x236520` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `18` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 18 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 18 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe18 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (7 across corpus):** `actxprxy!NdrProxyForwardingFunction18_0`, `locationframeworkinternalps!NdrProxyForwardingFunction18`, `msctfp!NdrProxyForwardingFunction18`, `mssprxy!NdrProxyForwardingFunction18_0`, `msvidctl!NdrProxyForwardingFunction18_0`, `onecoreuapcommonproxystub!NdrProxyForwardingFunction18_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction18()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction18(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction18();
+if (entry && *entry != nullptr) {
+    // Invoke slot 18 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction19`
 
 **Kind:** `Function` | **Ordinal:** `48` | **RVA:** `0x236570` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `19` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 19 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 19 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe19 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (7 across corpus):** `actxprxy!NdrProxyForwardingFunction19_0`, `locationframeworkinternalps!NdrProxyForwardingFunction19`, `msctfp!NdrProxyForwardingFunction19`, `mssprxy!NdrProxyForwardingFunction19_0`, `msvidctl!NdrProxyForwardingFunction19_0`, `onecoreuapcommonproxystub!NdrProxyForwardingFunction19_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction19()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction19(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction19();
+if (entry && *entry != nullptr) {
+    // Invoke slot 19 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction20`
 
 **Kind:** `Function` | **Ordinal:** `49` | **RVA:** `0x2365C0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `20` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 20 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 20 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe20 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (9 across corpus):** `actxprxy!NdrProxyForwardingFunction20_0`, `cscobj!NdrProxyForwardingFunction20_0`, `gpedit!NdrProxyForwardingFunction20`, `locationframeworkinternalps!NdrProxyForwardingFunction20`, `msctfp!NdrProxyForwardingFunction20`, `mssprxy!NdrProxyForwardingFunction20_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction20()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction20(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction20();
+if (entry && *entry != nullptr) {
+    // Invoke slot 20 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction21`
 
 **Kind:** `Function` | **Ordinal:** `50` | **RVA:** `0x236610` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `21` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 21 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 21 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe21 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (7 across corpus):** `actxprxy!NdrProxyForwardingFunction21_0`, `locationframeworkinternalps!NdrProxyForwardingFunction21`, `msctfp!NdrProxyForwardingFunction21`, `mssprxy!NdrProxyForwardingFunction21_0`, `msvidctl!NdrProxyForwardingFunction21_0`, `onecoreuapcommonproxystub!NdrProxyForwardingFunction21_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction21()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction21(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction21();
+if (entry && *entry != nullptr) {
+    // Invoke slot 21 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction22`
 
 **Kind:** `Function` | **Ordinal:** `51` | **RVA:** `0x236660` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `22` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 22 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 22 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe22 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (6 across corpus):** `actxprxy!NdrProxyForwardingFunction22_0`, `locationframeworkinternalps!NdrProxyForwardingFunction22`, `msctfp!NdrProxyForwardingFunction22`, `mssprxy!NdrProxyForwardingFunction22_0`, `msvidctl!NdrProxyForwardingFunction22_0`, `semgrps!NdrProxyForwardingFunction22`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction22()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction22(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction22();
+if (entry && *entry != nullptr) {
+    // Invoke slot 22 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction23`
 
 **Kind:** `Function` | **Ordinal:** `52` | **RVA:** `0x2366B0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `23` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 23 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 23 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe23 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (6 across corpus):** `actxprxy!NdrProxyForwardingFunction23_0`, `locationframeworkinternalps!NdrProxyForwardingFunction23`, `msctfp!NdrProxyForwardingFunction23`, `mssprxy!NdrProxyForwardingFunction23_0`, `msvidctl!NdrProxyForwardingFunction23_0`, `semgrps!NdrProxyForwardingFunction23`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction23()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction23(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction23();
+if (entry && *entry != nullptr) {
+    // Invoke slot 23 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction24`
 
 **Kind:** `Function` | **Ordinal:** `53` | **RVA:** `0x236700` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `24` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 24 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 24 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe24 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (6 across corpus):** `actxprxy!NdrProxyForwardingFunction24_0`, `locationframeworkinternalps!NdrProxyForwardingFunction24`, `mfps!NdrProxyForwardingFunction24`, `msctfp!NdrProxyForwardingFunction24`, `msvidctl!NdrProxyForwardingFunction24_0`, `semgrps!NdrProxyForwardingFunction24`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction24()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction24(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction24();
+if (entry && *entry != nullptr) {
+    // Invoke slot 24 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction25`
 
 **Kind:** `Function` | **Ordinal:** `54` | **RVA:** `0x236750` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `25` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 25 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 25 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe25 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (5 across corpus):** `actxprxy!NdrProxyForwardingFunction25_0`, `mfps!NdrProxyForwardingFunction25`, `mfsvr!NdrProxyForwardingFunction25_0`, `msvidctl!NdrProxyForwardingFunction25_0`, `semgrps!NdrProxyForwardingFunction25`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction25()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction25(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction25();
+if (entry && *entry != nullptr) {
+    // Invoke slot 25 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction26`
 
 **Kind:** `Function` | **Ordinal:** `55` | **RVA:** `0x2367A0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `26` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 26 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 26 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe26 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (4 across corpus):** `actxprxy!NdrProxyForwardingFunction26_0`, `mfsvr!NdrProxyForwardingFunction26_0`, `msvidctl!NdrProxyForwardingFunction26_0`, `semgrps!NdrProxyForwardingFunction26`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction26()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction26(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction26();
+if (entry && *entry != nullptr) {
+    // Invoke slot 26 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction27`
 
 **Kind:** `Function` | **Ordinal:** `56` | **RVA:** `0x2367F0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `27` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 27 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 27 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe27 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (3 across corpus):** `actxprxy!NdrProxyForwardingFunction27_0`, `msvidctl!NdrProxyForwardingFunction27_0`, `semgrps!NdrProxyForwardingFunction27`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction27()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction27(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction27();
+if (entry && *entry != nullptr) {
+    // Invoke slot 27 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction28`
 
 **Kind:** `Function` | **Ordinal:** `57` | **RVA:** `0x236840` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `28` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 28 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 28 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe28 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (3 across corpus):** `actxprxy!NdrProxyForwardingFunction28_0`, `msvidctl!NdrProxyForwardingFunction28_0`, `semgrps!NdrProxyForwardingFunction28`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction28()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction28(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction28();
+if (entry && *entry != nullptr) {
+    // Invoke slot 28 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction29`
 
 **Kind:** `Function` | **Ordinal:** `58` | **RVA:** `0x236890` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `29` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 29 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 29 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe29 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (3 across corpus):** `actxprxy!NdrProxyForwardingFunction29_0`, `msvidctl!NdrProxyForwardingFunction29_0`, `semgrps!NdrProxyForwardingFunction29`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction29()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction29(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction29();
+if (entry && *entry != nullptr) {
+    // Invoke slot 29 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction3`
 
 **Kind:** `Function` | **Ordinal:** `32` | **RVA:** `0x236070` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `3` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 3 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 3 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe3 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (57 across corpus):** `actxprxy!NdrProxyForwardingFunction3_0`, `comsvcs!NdrProxyForwardingFunction3_0`, `cscobj!NdrProxyForwardingFunction3_0`, `devicecompanionappinstall!NdrProxyForwardingFunction3`, `devicesetupmanagerapi!NdrProxyForwardingFunction3_0`, `dispex!NdrProxyForwardingFunction3_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction3()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction3(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction3();
+if (entry && *entry != nullptr) {
+    // Invoke slot 3 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction30`
 
 **Kind:** `Function` | **Ordinal:** `59` | **RVA:** `0x2368E0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `30` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 30 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 30 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe30 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (2 across corpus):** `actxprxy!NdrProxyForwardingFunction30_0`, `msvidctl!NdrProxyForwardingFunction30_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction30()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction30(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction30();
+if (entry && *entry != nullptr) {
+    // Invoke slot 30 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction31`
 
 **Kind:** `Function` | **Ordinal:** `60` | **RVA:** `0x236930` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `31` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 31 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 31 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe31 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (2 across corpus):** `actxprxy!NdrProxyForwardingFunction31_0`, `msvidctl!NdrProxyForwardingFunction31_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction31()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction31(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction31();
+if (entry && *entry != nullptr) {
+    // Invoke slot 31 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction32`
 
 **Kind:** `Function` | **Ordinal:** `61` | **RVA:** `0x236980` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `32` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 32 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 32 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe32 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction32()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction32(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction32();
+if (entry && *entry != nullptr) {
+    // Invoke slot 32 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction4`
 
 **Kind:** `Function` | **Ordinal:** `33` | **RVA:** `0x2360C0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `4` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 4 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 4 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe4 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (52 across corpus):** `actxprxy!NdrProxyForwardingFunction4_0`, `comsvcs!NdrProxyForwardingFunction4_0`, `cscobj!NdrProxyForwardingFunction4_0`, `devicecompanionappinstall!NdrProxyForwardingFunction4`, `devicesetupmanagerapi!NdrProxyForwardingFunction4_0`, `dispex!NdrProxyForwardingFunction4_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction4()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction4(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction4();
+if (entry && *entry != nullptr) {
+    // Invoke slot 4 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction5`
 
 **Kind:** `Function` | **Ordinal:** `34` | **RVA:** `0x236110` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `5` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 5 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 5 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe5 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (51 across corpus):** `actxprxy!NdrProxyForwardingFunction5_0`, `comsvcs!NdrProxyForwardingFunction5_0`, `cscobj!NdrProxyForwardingFunction5_0`, `devicecompanionappinstall!NdrProxyForwardingFunction5`, `devicesetupmanagerapi!NdrProxyForwardingFunction5_0`, `dispex!NdrProxyForwardingFunction5_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction5()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction5(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction5();
+if (entry && *entry != nullptr) {
+    // Invoke slot 5 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction6`
 
 **Kind:** `Function` | **Ordinal:** `35` | **RVA:** `0x236160` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `6` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 6 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 6 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe6 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (49 across corpus):** `actxprxy!NdrProxyForwardingFunction6_0`, `comsvcs!NdrProxyForwardingFunction6_0`, `cscobj!NdrProxyForwardingFunction6_0`, `devicecompanionappinstall!NdrProxyForwardingFunction6`, `devicesetupmanagerapi!NdrProxyForwardingFunction6_0`, `dispex!NdrProxyForwardingFunction6_0`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction6()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction6(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction6();
+if (entry && *entry != nullptr) {
+    // Invoke slot 6 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction7`
 
 **Kind:** `Function` | **Ordinal:** `36` | **RVA:** `0x2361B0` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `7` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 7 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 7 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe7 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (27 across corpus):** `actxprxy!NdrProxyForwardingFunction7_0`, `comsvcs!NdrProxyForwardingFunction7_0`, `cscobj!NdrProxyForwardingFunction7_0`, `edgecontent!NdrProxyForwardingFunction7_0`, `es!NdrProxyForwardingFunction7_0`, `execmodelproxy!NdrProxyForwardingFunction7`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction7()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction7(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction7();
+if (entry && *entry != nullptr) {
+    // Invoke slot 7 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction8`
 
 **Kind:** `Function` | **Ordinal:** `37` | **RVA:** `0x236200` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `8` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 8 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 8 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe8 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (23 across corpus):** `actxprxy!NdrProxyForwardingFunction8_0`, `comsvcs!NdrProxyForwardingFunction8_0`, `edgecontent!NdrProxyForwardingFunction8_0`, `es!NdrProxyForwardingFunction8_0`, `execmodelproxy!NdrProxyForwardingFunction8`, `ieproxy!NdrProxyForwardingFunction8`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction8()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction8(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction8();
+if (entry && *entry != nullptr) {
+    // Invoke slot 8 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrProxyForwardingFunction9`
 
 **Kind:** `Function` | **Ordinal:** `38` | **RVA:** `0x236250` | **CC:** `stdcall`
 
-COM/NDR proxy forwarding vtable thunk in `combase.dll` forwarding interface method slot `9` to the delegated base proxy; delegates to `combase!_guard_check_icall_nop`.
+Delegates COM method slot 9 to the base interface held by the proxy. The entry substitutes the receiver and transfers the caller's arguments to slot 9 of the delegate's vtable. The delegated method supplies the result, including any failure HRESULT.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe9 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** The delegation pointer is four pointer widths into the proxy view. The forwarding routine uses the same slot index for the receiving interface on x64 and Win32.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!_guard_check_icall_nop`
 - **Callers (22 across corpus):** `actxprxy!NdrProxyForwardingFunction9_0`, `comsvcs!NdrProxyForwardingFunction9_0`, `edgecontent!NdrProxyForwardingFunction9_0`, `es!NdrProxyForwardingFunction9_0`, `execmodelproxy!NdrProxyForwardingFunction9`, `ieproxy!NdrProxyForwardingFunction9`
 - **Signature:** `void CBNT_WINAPI NdrProxyForwardingFunction9()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** The original method's result passes through the delegate. The entry has no independent status.
+- **Status and boundary behavior** The chosen delegate determines which method failures can be returned.
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeNdrProxyForwardingFunction9(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveNdrProxyForwardingFunction9();
+if (entry && *entry != nullptr) {
+    // Invoke slot 9 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!NdrpFindInterface`
@@ -11507,509 +11687,689 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `9` | **RVA:** `0x25E000` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `10` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 10 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 10, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe10 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (47 across corpus):** `actxprxy!ObjectStublessClient10_0`, `blb_ps!ObjectStublessClient10_0`, `comsvcs!ObjectStublessClient10_0`, `cscobj!ObjectStublessClient10_0`, `ddp_ps!ObjectStublessClient10`, `dispex!ObjectStublessClient10_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient10()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient10(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient10();
+if (entry && *entry != nullptr) {
+    // Invoke slot 10 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient11`
 
 **Kind:** `Function` | **Ordinal:** `10` | **RVA:** `0x25E010` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `11` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 11 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 11, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe11 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (46 across corpus):** `actxprxy!ObjectStublessClient11_0`, `blb_ps!ObjectStublessClient11_0`, `comsvcs!ObjectStublessClient11_0`, `cscobj!ObjectStublessClient11_0`, `ddp_ps!ObjectStublessClient11`, `dispex!ObjectStublessClient11_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient11()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient11(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient11();
+if (entry && *entry != nullptr) {
+    // Invoke slot 11 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient12`
 
 **Kind:** `Function` | **Ordinal:** `11` | **RVA:** `0x25E020` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `12` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 12 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 12, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe12 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (47 across corpus):** `actxprxy!ObjectStublessClient12_0`, `blb_ps!ObjectStublessClient12_0`, `comsvcs!ObjectStublessClient12_0`, `cscobj!ObjectStublessClient12_0`, `ddp_ps!ObjectStublessClient12`, `dispex!ObjectStublessClient12_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient12()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient12(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient12();
+if (entry && *entry != nullptr) {
+    // Invoke slot 12 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient13`
 
 **Kind:** `Function` | **Ordinal:** `12` | **RVA:** `0x25E030` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `13` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 13 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 13, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe13 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (46 across corpus):** `actxprxy!ObjectStublessClient13_0`, `blb_ps!ObjectStublessClient13_0`, `comsvcs!ObjectStublessClient13_0`, `cscobj!ObjectStublessClient13_0`, `ddp_ps!ObjectStublessClient13`, `dispex!ObjectStublessClient13_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient13()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient13(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient13();
+if (entry && *entry != nullptr) {
+    // Invoke slot 13 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient14`
 
 **Kind:** `Function` | **Ordinal:** `13` | **RVA:** `0x25E040` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `14` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 14 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 14, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe14 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (43 across corpus):** `actxprxy!ObjectStublessClient14_0`, `blb_ps!ObjectStublessClient14_0`, `comsvcs!ObjectStublessClient14_0`, `cscobj!ObjectStublessClient14_0`, `ddp_ps!ObjectStublessClient14`, `dispex!ObjectStublessClient14_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient14()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient14(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient14();
+if (entry && *entry != nullptr) {
+    // Invoke slot 14 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient15`
 
 **Kind:** `Function` | **Ordinal:** `14` | **RVA:** `0x25E050` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `15` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 15 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 15, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe15 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (37 across corpus):** `actxprxy!ObjectStublessClient15_0`, `blb_ps!ObjectStublessClient15_0`, `comsvcs!ObjectStublessClient15_0`, `cscobj!ObjectStublessClient15_0`, `edgecontent!ObjectStublessClient15_0`, `es!ObjectStublessClient15_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient15()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient15(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient15();
+if (entry && *entry != nullptr) {
+    // Invoke slot 15 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient16`
 
 **Kind:** `Function` | **Ordinal:** `15` | **RVA:** `0x25E060` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `16` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 16 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 16, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe16 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (35 across corpus):** `actxprxy!ObjectStublessClient16_0`, `blb_ps!ObjectStublessClient16_0`, `comsvcs!ObjectStublessClient16_0`, `cscobj!ObjectStublessClient16_0`, `edgecontent!ObjectStublessClient16_0`, `es!ObjectStublessClient16_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient16()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient16(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient16();
+if (entry && *entry != nullptr) {
+    // Invoke slot 16 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient17`
 
 **Kind:** `Function` | **Ordinal:** `16` | **RVA:** `0x25E070` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `17` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 17 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 17, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe17 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (32 across corpus):** `actxprxy!ObjectStublessClient17_0`, `blb_ps!ObjectStublessClient17_0`, `comsvcs!ObjectStublessClient17_0`, `cscobj!ObjectStublessClient17_0`, `edgecontent!ObjectStublessClient17_0`, `es!ObjectStublessClient17_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient17()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient17(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient17();
+if (entry && *entry != nullptr) {
+    // Invoke slot 17 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient18`
 
 **Kind:** `Function` | **Ordinal:** `17` | **RVA:** `0x25E080` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `18` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 18 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 18, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe18 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (30 across corpus):** `actxprxy!ObjectStublessClient18_0`, `blb_ps!ObjectStublessClient18_0`, `comsvcs!ObjectStublessClient18_0`, `cscobj!ObjectStublessClient18_0`, `edgecontent!ObjectStublessClient18_0`, `es!ObjectStublessClient18_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient18()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient18(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient18();
+if (entry && *entry != nullptr) {
+    // Invoke slot 18 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient19`
 
 **Kind:** `Function` | **Ordinal:** `18` | **RVA:** `0x25E090` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `19` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 19 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 19, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe19 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (28 across corpus):** `actxprxy!ObjectStublessClient19_0`, `blb_ps!ObjectStublessClient19_0`, `comsvcs!ObjectStublessClient19_0`, `cscobj!ObjectStublessClient19_0`, `edgecontent!ObjectStublessClient19_0`, `es!ObjectStublessClient19_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient19()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient19(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient19();
+if (entry && *entry != nullptr) {
+    // Invoke slot 19 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient20`
 
 **Kind:** `Function` | **Ordinal:** `19` | **RVA:** `0x25E0A0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `20` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 20 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 20, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe20 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (26 across corpus):** `actxprxy!ObjectStublessClient20_0`, `blb_ps!ObjectStublessClient20_0`, `comsvcs!ObjectStublessClient20_0`, `edgecontent!ObjectStublessClient20_0`, `es!ObjectStublessClient20_0`, `firewallapi!ObjectStublessClient20_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient20()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient20(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient20();
+if (entry && *entry != nullptr) {
+    // Invoke slot 20 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient21`
 
 **Kind:** `Function` | **Ordinal:** `20` | **RVA:** `0x25E0B0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `21` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 21 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 21, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe21 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (25 across corpus):** `actxprxy!ObjectStublessClient21_0`, `blb_ps!ObjectStublessClient21_0`, `comsvcs!ObjectStublessClient21_0`, `cscobj!ObjectStublessClient21_0`, `edgecontent!ObjectStublessClient21_0`, `es!ObjectStublessClient21_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient21()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient21(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient21();
+if (entry && *entry != nullptr) {
+    // Invoke slot 21 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient22`
 
 **Kind:** `Function` | **Ordinal:** `21` | **RVA:** `0x25E0C0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `22` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 22 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 22, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe22 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (25 across corpus):** `actxprxy!ObjectStublessClient22_0`, `blb_ps!ObjectStublessClient22_0`, `comsvcs!ObjectStublessClient22_0`, `edgecontent!ObjectStublessClient22_0`, `es!ObjectStublessClient22_0`, `firewallapi!ObjectStublessClient22_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient22()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient22(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient22();
+if (entry && *entry != nullptr) {
+    // Invoke slot 22 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient23`
 
 **Kind:** `Function` | **Ordinal:** `22` | **RVA:** `0x25E0D0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `23` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 23 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 23, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe23 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (23 across corpus):** `actxprxy!ObjectStublessClient23_0`, `blb_ps!ObjectStublessClient23_0`, `comsvcs!ObjectStublessClient23_0`, `edgecontent!ObjectStublessClient23_0`, `es!ObjectStublessClient23_0`, `firewallapi!ObjectStublessClient23_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient23()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient23(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient23();
+if (entry && *entry != nullptr) {
+    // Invoke slot 23 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient24`
 
 **Kind:** `Function` | **Ordinal:** `23` | **RVA:** `0x25E0E0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `24` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 24 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 24, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe24 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (22 across corpus):** `actxprxy!ObjectStublessClient24_0`, `comsvcs!ObjectStublessClient24_0`, `edgecontent!ObjectStublessClient24_0`, `es!ObjectStublessClient24_0`, `firewallapi!ObjectStublessClient24_0`, `ieproxy!ObjectStublessClient24`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient24()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient24(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient24();
+if (entry && *entry != nullptr) {
+    // Invoke slot 24 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient25`
 
 **Kind:** `Function` | **Ordinal:** `24` | **RVA:** `0x25E0F0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `25` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 25 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 25, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe25 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (21 across corpus):** `actxprxy!ObjectStublessClient25_0`, `comsvcs!ObjectStublessClient25_0`, `edgecontent!ObjectStublessClient25_0`, `es!ObjectStublessClient25_0`, `firewallapi!ObjectStublessClient25_0`, `ieproxy!ObjectStublessClient25`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient25()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient25(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient25();
+if (entry && *entry != nullptr) {
+    // Invoke slot 25 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient26`
 
 **Kind:** `Function` | **Ordinal:** `25` | **RVA:** `0x25E100` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `26` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 26 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 26, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe26 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (19 across corpus):** `comsvcs!ObjectStublessClient26_0`, `edgecontent!ObjectStublessClient26_0`, `es!ObjectStublessClient26_0`, `firewallapi!ObjectStublessClient26_0`, `ieproxy!ObjectStublessClient26`, `locationframeworkinternalps!ObjectStublessClient26`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient26()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient26(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient26();
+if (entry && *entry != nullptr) {
+    // Invoke slot 26 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient27`
 
 **Kind:** `Function` | **Ordinal:** `26` | **RVA:** `0x25E110` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `27` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 27 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 27, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe27 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (18 across corpus):** `actxprxy!ObjectStublessClient27_0`, `comsvcs!ObjectStublessClient27_0`, `edgecontent!ObjectStublessClient27_0`, `es!ObjectStublessClient27_0`, `ieproxy!ObjectStublessClient27`, `locationframeworkinternalps!ObjectStublessClient27`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient27()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient27(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient27();
+if (entry && *entry != nullptr) {
+    // Invoke slot 27 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient28`
 
 **Kind:** `Function` | **Ordinal:** `27` | **RVA:** `0x25E120` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `28` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 28 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 28, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe28 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (14 across corpus):** `actxprxy!ObjectStublessClient28_0`, `comsvcs!ObjectStublessClient28_0`, `edgecontent!ObjectStublessClient28_0`, `es!ObjectStublessClient28_0`, `ieproxy!ObjectStublessClient28`, `locationframeworkinternalps!ObjectStublessClient28`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient28()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient28(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient28();
+if (entry && *entry != nullptr) {
+    // Invoke slot 28 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient29`
 
 **Kind:** `Function` | **Ordinal:** `28` | **RVA:** `0x25E130` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `29` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 29 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 29, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe29 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (12 across corpus):** `actxprxy!ObjectStublessClient29_0`, `edgecontent!ObjectStublessClient29_0`, `ieproxy!ObjectStublessClient29`, `locationframeworkinternalps!ObjectStublessClient29`, `mfsvr!ObjectStublessClient29_0`, `msvidctl!ObjectStublessClient29_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient29()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient29(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient29();
+if (entry && *entry != nullptr) {
+    // Invoke slot 29 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient3`
 
 **Kind:** `Function` | **Ordinal:** `2` | **RVA:** `0x25DF90` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `3` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 3 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 3, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe3 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (32 across corpus):** `actxprxy!ObjectStublessClient3_0`, `blb_ps!ObjectStublessClient3_0`, `cdp!ObjectStublessClient3_0`, `comsvcs!ObjectStublessClient3_0`, `cscobj!ObjectStublessClient3_0`, `ddp_ps!ObjectStublessClient3`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient3()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient3(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient3();
+if (entry && *entry != nullptr) {
+    // Invoke slot 3 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient30`
 
 **Kind:** `Function` | **Ordinal:** `29` | **RVA:** `0x25E140` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `30` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 30 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 30, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe30 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (8 across corpus):** `actxprxy!ObjectStublessClient30_0`, `edgecontent!ObjectStublessClient30_0`, `ieproxy!ObjectStublessClient30`, `msvidctl!ObjectStublessClient30_0`, `onecoreuapcommonproxystub!ObjectStublessClient30_0`, `semgrps!ObjectStublessClient30`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient30()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient30(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient30();
+if (entry && *entry != nullptr) {
+    // Invoke slot 30 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient31`
 
 **Kind:** `Function` | **Ordinal:** `30` | **RVA:** `0x25E150` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `31` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 31 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 31, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe31 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (7 across corpus):** `actxprxy!ObjectStublessClient31_0`, `edgecontent!ObjectStublessClient31_0`, `ieproxy!ObjectStublessClient31`, `msvidctl!ObjectStublessClient31_0`, `onecoreuapcommonproxystub!ObjectStublessClient31_0`, `semgrps!ObjectStublessClient31`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient31()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient31(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient31();
+if (entry && *entry != nullptr) {
+    // Invoke slot 31 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient32`
 
 **Kind:** `Function` | **Ordinal:** `31` | **RVA:** `0x25E160` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `32` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 32 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 32, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe32 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient32()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient32(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient32();
+if (entry && *entry != nullptr) {
+    // Invoke slot 32 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient4`
 
 **Kind:** `Function` | **Ordinal:** `3` | **RVA:** `0x25DFA0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `4` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 4 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 4, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe4 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (36 across corpus):** `actxprxy!ObjectStublessClient4_0`, `blb_ps!ObjectStublessClient4_0`, `comsvcs!ObjectStublessClient4_0`, `cscobj!ObjectStublessClient4_0`, `ddp_ps!ObjectStublessClient4`, `edgecontent!ObjectStublessClient4_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient4()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient4(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient4();
+if (entry && *entry != nullptr) {
+    // Invoke slot 4 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient5`
 
 **Kind:** `Function` | **Ordinal:** `4` | **RVA:** `0x25DFB0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `5` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 5 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 5, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe5 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (38 across corpus):** `actxprxy!ObjectStublessClient5_0`, `blb_ps!ObjectStublessClient5_0`, `cdp!ObjectStublessClient5_0`, `comsvcs!ObjectStublessClient5_0`, `cscobj!ObjectStublessClient5_0`, `ddp_ps!ObjectStublessClient5`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient5()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient5(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient5();
+if (entry && *entry != nullptr) {
+    // Invoke slot 5 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient6`
 
 **Kind:** `Function` | **Ordinal:** `5` | **RVA:** `0x25DFC0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `6` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 6 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 6, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe6 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (36 across corpus):** `actxprxy!ObjectStublessClient6_0`, `blb_ps!ObjectStublessClient6_0`, `cdp!ObjectStublessClient6_0`, `comsvcs!ObjectStublessClient6_0`, `cscobj!ObjectStublessClient6_0`, `ddp_ps!ObjectStublessClient6`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient6()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient6(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient6();
+if (entry && *entry != nullptr) {
+    // Invoke slot 6 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient7`
 
 **Kind:** `Function` | **Ordinal:** `6` | **RVA:** `0x25DFD0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `7` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 7 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 7, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe7 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (56 across corpus):** `actxprxy!ObjectStublessClient7_0`, `blb_ps!ObjectStublessClient7_0`, `comsvcs!ObjectStublessClient7_0`, `cscobj!ObjectStublessClient7_0`, `ddp_ps!ObjectStublessClient7`, `devicecompanionappinstall!ObjectStublessClient7`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient7()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient7(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient7();
+if (entry && *entry != nullptr) {
+    // Invoke slot 7 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient8`
 
 **Kind:** `Function` | **Ordinal:** `7` | **RVA:** `0x25DFE0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `8` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 8 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 8, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe8 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (53 across corpus):** `actxprxy!ObjectStublessClient8_0`, `blb_ps!ObjectStublessClient8_0`, `comsvcs!ObjectStublessClient8_0`, `cscobj!ObjectStublessClient8_0`, `ddp_ps!ObjectStublessClient8`, `devicecompanionappinstall!ObjectStublessClient8`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient8()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient8(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient8();
+if (entry && *entry != nullptr) {
+    // Invoke slot 8 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ObjectStublessClient9`
 
 **Kind:** `Function` | **Ordinal:** `8` | **RVA:** `0x25DFF0` | **CC:** `stdcall` | **x86 stack:** `0B`
 
-COM stubless client proxy vtable thunk in `combase.dll` dispatching virtual method slot `9` through `NdrClientCall` / `NdrStubCall`; delegates to `combase!ObjectStubless`.
+Selects method 9 of a stubless COM proxy. The shared client entry uses the proxy's MIDL metadata and the caller's arguments to marshal slot 9, then propagates the method result or a marshaling failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** The void declaration in the SDK's RpcProxy.h names a vtable entry. It cannot be invoked as a free function. Use the corresponding interface method with a valid receiver and the argument types defined by that interface.
+- **Observed behavior:** For this slot the test IDL declares Probe9 with two LONG inputs and one LONG output. The server returns S_OK for addition and subtraction and E_INVALIDARG with a zero output for an invalid selector. Those method semantics belong to the test interface.
+- **Observed behavior:** On x64 the thunk sets the method index in EAX. The common entry saves the integer and floating-point argument registers before consulting the procedure description. The Win32 entry instead places the method index in ECX.
+- **Internal Behavior / Modes:** Return a successful method result and positive input sum; subtract a negative method input; propagate the server's argument error.
 - **Direct Callees:** `combase!ObjectStubless`
 - **Callers (51 across corpus):** `actxprxy!ObjectStublessClient9_0`, `blb_ps!ObjectStublessClient9_0`, `comsvcs!ObjectStublessClient9_0`, `cscobj!ObjectStublessClient9_0`, `ddp_ps!ObjectStublessClient9`, `dispex!ObjectStublessClient9_0`
 - **Signature:** `void CBNT_WINAPI ObjectStublessClient9()`
 
-- **Returns:** None (`void`); does not return a status value.
-- **Status and boundary behavior** None (void return; no error channel observed in Build 26340).
+- **Returns:** A result in the format specified by the interface. The SDK entry declaration is only a dispatch placeholder.
+- **Status and boundary behavior** On x64 an empty transfer-syntax list returned HRESULT_FROM_WIN32(RPC_S_UNSUPPORTED_TRANS_SYN) (0x800706C2).
 ```cpp
-if (auto res = CbNt::Layers::ComBase::InvokeObjectStublessClient9(); !res.has_value()) { /* handle load error */ }
+const auto entry = CbNt::Layers::ComBase::ResolveObjectStublessClient9();
+if (entry && *entry != nullptr) {
+    // Invoke slot 9 via its typed interface, never as a zero-argument routine.
+}
 ```
 
 ### `combase!ProgIDFromCLSID`

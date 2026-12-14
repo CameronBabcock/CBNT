@@ -8,73 +8,83 @@ Bottom-up documentation for all `1,534` non-syscall exported functions and `9` d
 
 ### `ntdll!A_SHAFinal`
 
-**Kind:** `NtdllExport` | **Ordinal:** `9` | **RVA:** `0x10B840`
+**Kind:** `NtdllExport` | **Ordinal:** `9` | **RVA:** `0x10B840` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccrypto/a-shafinal)
 
-Executes NtCrt `a sha final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptSha1Result`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Completes the SHA-1 digest of the bytes already supplied through A_SHAUpdate. Final padding is included internally. Read 20 bytes in the caller's digest buffer. The routine has no status return.
 
-- **Internal Behavior / Modes:** Straight-line execution (~48 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** Microsoft describes A_SHA_CTX in Sha.h. Sha1Context models its layout on the inspected builds.
+- **Internal Behavior / Modes:** Finalize the empty stream; finalize a short message; finalize a stream spanning multiple blocks.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptSha1Result`, `ntdll!SymCryptWipeAsm`
-- **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
 - **Callers (2 across corpus):** `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`
-- **Signature:** `ULONG_PTR A_SHAFinal(PVOID OutputPointer, PULONG OutputValue)`
+- **Signature:** `void CBNT_NTAPI A_SHAFinal(Sha1Context* context, std::uint8_t* digest)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
-| 1 | `OutputValue` | `PULONG` | `out` | `8/4B` | Pointer (`PULONG`) to caller-supplied storage receiving output value on output. |
+| 0 | `context` | `Sha1Context*` | `inout` | `8/4B` | Initialized stream, including the empty stream. Call A_SHAInit again before hashing another message. |
+| 1 | `digest` | `std::uint8_t*` | `out` | `8/4B` | Writable, separate buffer for the 20 SHA-1 digest bytes. No terminator is added. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `STATUS_BTH_ATT_UNSUPPORTED_GROUP_TYPE`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_USER_APC`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeA_SHAFinal({}, nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Sha1Context context{};
+if (CbNt::Native::InvokeA_SHAInit(&context)) {
+    std::uint8_t digest[20]{};
+    const auto completed = CbNt::Native::InvokeA_SHAFinal(&context, digest);
+}
 ```
 
 ### `ntdll!A_SHAInit`
 
-**Kind:** `NtdllExport` | **Ordinal:** `10` | **RVA:** `0x10B3B0`
+**Kind:** `NtdllExport` | **Ordinal:** `10` | **RVA:** `0x10B3B0` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccrypto/a-shainit)
 
-Executes NtCrt `a sha init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!SymCryptSha1Init`.
+Starts a new SHA-1 stream in the caller's Sha1Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result.
 
-- **Internal Behavior / Modes:** Straight-line execution (~29 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** Microsoft describes A_SHA_CTX in Sha.h. Sha1Context models its layout on the inspected builds.
+- **Internal Behavior / Modes:** Initialize fresh storage; restart a context after a partial message.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptWipeAsm`, `ntdll!SymCryptSha1Init`
 - **Callers (2 across corpus):** `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`
-- **Signature:** `ULONG_PTR A_SHAInit(PVOID OutputStruct)`
+- **Signature:** `void CBNT_NTAPI A_SHAInit(Sha1Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
+| 0 | `context` | `Sha1Context*` | `inout` | `8/4B` | Writable, suitably aligned storage for a new or restarted stream. The 92-byte context keeps a 64-byte block, five chaining words and the high then low byte count. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `STATUS_BTH_ATT_UNSUPPORTED_GROUP_TYPE`, `STATUS_TRANSLATION_COMPLETE`, `STATUS_USER_APC`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeA_SHAInit({});
-if (res.has_value()) { /* consume *res */ }
+CbNt::Sha1Context context{};
+const auto started = CbNt::Native::InvokeA_SHAInit(&context);
 ```
 
 ### `ntdll!A_SHAUpdate`
 
-**Kind:** `NtdllExport` | **Ordinal:** `11` | **RVA:** `0x10BB00`
+**Kind:** `NtdllExport` | **Ordinal:** `11` | **RVA:** `0x10BB00` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/seccrypto/a-shaupdate)
 
-Executes NtCrt `a sha update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptSha1Append`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Appends exactly byteCount bytes from data to the SHA-1 stream. It advances the byte count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned.
 
-- **Internal Behavior / Modes:** Straight-line execution (~48 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** Microsoft describes A_SHA_CTX in Sha.h. Sha1Context models its layout on the inspected builds.
+- **Internal Behavior / Modes:** Append zero bytes; append one chunk; split a message at a block boundary.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptSha1Append`, `ntdll!SymCryptWipeAsm`
-- **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
 - **Callers (2 across corpus):** `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`
-- **Signature:** `ULONG_PTR A_SHAUpdate(PVOID OutputPointer, const void* Source, const void* Source2)`
+- **Signature:** `void CBNT_NTAPI A_SHAUpdate(Sha1Context* context, std::uint8_t* data, std::uint32_t byteCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
-| 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `Source2` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source2 input data. |
+| 0 | `context` | `Sha1Context*` | `inout` | `8/4B` | Live stream initialized by A_SHAInit. Keep the updated state for the next update or final call. |
+| 1 | `data` | `std::uint8_t*` | `in` | `8/4B` | Readable input bytes. Embedded zero bytes are ordinary data. The input is not retained. |
+| 2 | `byteCount` | `std::uint32_t` | `in` | `4/4B` | Number of input bytes to consume, as an unsigned 32-bit count on both architectures. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeA_SHAUpdate({}, nullptr, nullptr);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Sha1Context context{};
+if (CbNt::Native::InvokeA_SHAInit(&context)) {
+    std::uint8_t data[]{0x61, 0x62, 0x63};
+    const auto appended = CbNt::Native::InvokeA_SHAUpdate(&context, data, 3U);
+}
 ```
 
 ### `ntdll!AlpcAdjustCompletionListConcurrencyCount`
@@ -4416,137 +4426,159 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtdllExport` | **Ordinal:** `193` | **RVA:** `0x15F350`
 
-Executes NtCrt `md4 final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptMd4Result`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Completes the MD4 digest of the bytes already supplied through MD4Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return.
 
-- **Internal Behavior / Modes:** Straight-line execution (~51 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Finalize the empty stream; finalize a short message; finalize a stream spanning multiple blocks.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptMd4Result`
-- **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
-- **Signature:** `ULONG_PTR MD4Final(PVOID OutputStruct)`
+- **Signature:** `void CBNT_NTAPI MD4Final(Md4Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
+| 0 | `context` | `Md4Context*` | `inout` | `8/4B` | Initialized stream, including the empty stream. Call MD4Init again before hashing another message. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeMD4Final({});
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md4Context context{};
+if (CbNt::Native::InvokeMD4Init(&context)) {
+    if (CbNt::Native::InvokeMD4Final(&context)) {
+        const auto firstByte = context.digest[0];
+    }
+}
 ```
 
 ### `ntdll!MD4Init`
 
 **Kind:** `NtdllExport` | **Ordinal:** `194` | **RVA:** `0x15F490`
 
-Executes NtCrt `md4 init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`.
+Starts a new MD4 stream in the caller's Md4Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result.
 
-- **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Initialize fresh storage; restart a context after a partial message.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`
-- **Signature:** `ULONG_PTR MD4Init(PVOID OutputStruct)`
+- **Signature:** `void CBNT_NTAPI MD4Init(Md4Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
+| 0 | `context` | `Md4Context*` | `out` | `8/4B` | Writable, suitably aligned storage for a new or restarted stream. The 104-byte context stores the four state words before the low and high bit-count words. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeMD4Init({});
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md4Context context{};
+const auto started = CbNt::Native::InvokeMD4Init(&context);
 ```
 
 ### `ntdll!MD4Update`
 
 **Kind:** `NtdllExport` | **Ordinal:** `195` | **RVA:** `0x15F520`
 
-Executes NtCrt `md4 update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Appends exactly byteCount bytes from data to the MD4 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned.
 
-- **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Append zero bytes; append one chunk; split a message at a block boundary.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md4ExportAndWipe`
-- **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
-- **Signature:** `ULONG_PTR MD4Update(PVOID OutputStruct, const void* Source, SIZE_T Length)`
+- **Signature:** `void CBNT_NTAPI MD4Update(Md4Context* context, const std::uint8_t* data, std::uint32_t byteCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
-| 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
+| 0 | `context` | `Md4Context*` | `inout` | `8/4B` | Live stream initialized by MD4Init. Keep the updated state for the next update or final call. |
+| 1 | `data` | `const std::uint8_t*` | `in` | `8/4B` | Readable input bytes. Embedded zero bytes are ordinary data. The input is not retained. |
+| 2 | `byteCount` | `std::uint32_t` | `in` | `4/4B` | Number of input bytes to consume, as an unsigned 32-bit count on both architectures. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeMD4Update({}, nullptr, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md4Context context{};
+if (CbNt::Native::InvokeMD4Init(&context)) {
+    std::uint8_t data[]{0x61, 0x62, 0x63};
+    const auto appended = CbNt::Native::InvokeMD4Update(&context, data, 3U);
+}
 ```
 
 ### `ntdll!MD5Final`
 
 **Kind:** `NtdllExport` | **Ordinal:** `196` | **RVA:** `0x10C810`
 
-Executes NtCrt `md5 final` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashCommonPaddingMd4Style`, `ntdll!SymCryptWipeAsm`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Completes the MD5 digest of the bytes already supplied through MD5Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return.
 
-- **Internal Behavior / Modes:** Straight-line execution (~51 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Finalize the empty stream; finalize a short message; finalize a stream spanning multiple blocks.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptHashCommonPaddingMd4Style`, `ntdll!SymCryptWipeAsm`
-- **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
 - **Callers (16 across corpus):** `crypt32!ChainCreateCertificateObjectIdentifier`, `crypt32!CCertObject::GetIssuerNameMatchHash`, `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`, `crypt32!I_CryptObjectElementHashIdentifier`, `crypt32!_HashChainCertificates`
-- **Signature:** `ULONG_PTR MD5Final(PVOID OutputPointer)`
+- **Signature:** `void CBNT_NTAPI MD5Final(Md5Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputPointer` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output pointer. |
+| 0 | `context` | `Md5Context*` | `inout` | `8/4B` | Initialized stream, including the empty stream. Call MD5Init again before hashing another message. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeMD5Final({});
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md5Context context{};
+if (CbNt::Native::InvokeMD5Init(&context)) {
+    if (CbNt::Native::InvokeMD5Final(&context)) {
+        const auto firstByte = context.digest[0];
+    }
+}
 ```
 
 ### `ntdll!MD5Init`
 
 **Kind:** `NtdllExport` | **Ordinal:** `197` | **RVA:** `0x10AE50`
 
-Executes NtCrt `md5 init` operation in `ntdll.dll`; delegates to `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`.
+Starts a new MD5 stream in the caller's Md5Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result.
 
-- **Internal Behavior / Modes:** Straight-line execution (~19 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Initialize fresh storage; restart a context after a partial message.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptWipeAsm`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`
 - **Callers (16 across corpus):** `crypt32!ChainCreateCertificateObjectIdentifier`, `crypt32!CCertObject::GetIssuerNameMatchHash`, `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`, `crypt32!I_CryptObjectElementHashIdentifier`, `crypt32!_HashChainCertificates`
-- **Signature:** `ULONG_PTR MD5Init(PVOID OutputStruct)`
+- **Signature:** `void CBNT_NTAPI MD5Init(Md5Context* context)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
+| 0 | `context` | `Md5Context*` | `out` | `8/4B` | Writable, suitably aligned storage for a new or restarted stream. The 104-byte context stores the low and high bit-count words before the four state words. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeMD5Init({});
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md5Context context{};
+const auto started = CbNt::Native::InvokeMD5Init(&context);
 ```
 
 ### `ntdll!MD5Update`
 
 **Kind:** `NtdllExport` | **Ordinal:** `198` | **RVA:** `0x10D7D0`
 
-Executes NtCrt `md5 update` operation in `ntdll.dll`; delegates to `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`.
+Appends exactly byteCount bytes from data to the MD5 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned.
 
-- **Internal Behavior / Modes:** Straight-line execution (~31 decompiled lines, zero internal branches).
+- **Observed behavior:** These are compatibility routines. The context layout is an observed implementation detail.
+- **Observed behavior:** The implementation writes through the context. Return-register residue is not a result code.
+- **Internal Behavior / Modes:** Append zero bytes; append one chunk; split a message at a block boundary.
 - **Direct Callees:** `ntdll!memset`, `ntdll!SymCryptHashAppendInternal`, `ntdll!ScRsa32Compat_Md5ExportAndWipe`
-- **Syscall Reach:** `ntdll!NtAlertThreadByThreadIdEx`, `ntdll!NtQueryVirtualMemory`, `ntdll!NtSetInformationThread`, `ntdll!NtTerminateProcess`, `ntdll!NtWaitForAlertByThreadId`, `ntdll!NtRaiseException`, `ntdll!NtContinue`, `ntdll!NtContinueEx`
 - **Callers (16 across corpus):** `crypt32!ChainCreateCertificateObjectIdentifier`, `crypt32!CCertObject::GetIssuerNameMatchHash`, `crypt32!CryptHashCertificate`, `crypt32!DefaultHashCertificate`, `crypt32!I_CryptObjectElementHashIdentifier`, `crypt32!_HashChainCertificates`
-- **Signature:** `ULONG_PTR MD5Update(PVOID OutputStruct, const void* Source, SIZE_T Length)`
+- **Signature:** `void CBNT_NTAPI MD5Update(Md5Context* context, const std::uint8_t* data, std::uint32_t byteCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `OutputStruct` | `PVOID` | `in` | `4/4B` | Value parameter (`PVOID`) specifying output struct. |
-| 1 | `Source` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying source input data. |
-| 2 | `Length` | `SIZE_T` | `in` | `8/4B` | Count or size value (`SIZE_T`) specifying the extent of length. |
+| 0 | `context` | `Md5Context*` | `inout` | `8/4B` | Live stream initialized by MD5Init. Keep the updated state for the next update or final call. |
+| 1 | `data` | `const std::uint8_t*` | `in` | `8/4B` | Readable input bytes. Embedded zero bytes are ordinary data. The input is not retained. |
+| 2 | `byteCount` | `std::uint32_t` | `in` | `4/4B` | Number of input bytes to consume, as an unsigned 32-bit count on both architectures. |
 
-- **Returns:** Returns `ULONG_PTR`.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** No value. The wrapper reports resolution failure separately from the call.
+- **Status and boundary behavior** No status or required-size query is defined. Supply valid storage for every pointer.
 ```cpp
-const auto res = CbNt::Native::InvokeMD5Update({}, nullptr, 0ULL);
-if (res.has_value()) { /* consume *res */ }
+CbNt::Md5Context context{};
+if (CbNt::Native::InvokeMD5Init(&context)) {
+    std::uint8_t data[]{0x61, 0x62, 0x63};
+    const auto appended = CbNt::Native::InvokeMD5Update(&context, data, 3U);
+}
 ```
 
 ### `ntdll!MicrosoftTelemetryAssertTriggeredUM`

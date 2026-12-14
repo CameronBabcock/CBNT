@@ -2605,39 +2605,39 @@ TEST(FuncMulti_Wave5_NtDll_LdrTpEtwCrt, NtDllCrtHashFormatScanPathSortStringAndM
 {
     // A. Crypto hash known-answer tests ("abc" RFC 3174 SHA-1, RFC 1320 MD4, RFC 1321 MD5)
     {
-        const char msg[] = "abc";
-        alignas(16) std::array<std::uint8_t, 256> shaCtx{};
-        std::array<std::uint32_t, 8> shaDigestWords{};
-        ExpectVoidAbiOrNotFound(NT::InvokeA_SHAInit(shaCtx.data()), "A_SHAInit");
-        ExpectVoidAbiOrNotFound(
-            NT::InvokeA_SHAUpdate(shaCtx.data(), msg, std::bit_cast<const void*>(static_cast<std::uintptr_t>(3U))),
-            "A_SHAUpdate");
-        ExpectVoidAbiOrNotFound(NT::InvokeA_SHAFinal(shaCtx.data(), shaDigestWords.data()), "A_SHAFinal");
+        std::uint8_t msg[]{ 'a', 'b', 'c' };
+        CbNt::Sha1Context shaCtx{};
+        std::array<std::uint8_t, 20> shaDigest{};
+        ASSERT_TRUE(NT::InvokeA_SHAInit(&shaCtx));
+        ASSERT_TRUE(NT::InvokeA_SHAUpdate(&shaCtx, msg, 3U));
+        ASSERT_TRUE(NT::InvokeA_SHAFinal(&shaCtx, shaDigest.data()));
         const std::array<std::uint8_t, 20> expectedSha1{
             0xA9U, 0x99U, 0x3EU, 0x36U, 0x47U, 0x06U, 0x81U, 0x6AU, 0xBAU, 0x3EU,
             0x25U, 0x71U, 0x78U, 0x50U, 0xC2U, 0x6CU, 0x9CU, 0xD0U, 0xD8U, 0x9DU
         };
-        EXPECT_EQ(std::memcmp(shaDigestWords.data(), expectedSha1.data(), expectedSha1.size()), 0);
+        EXPECT_EQ(shaDigest, expectedSha1);
 
-        alignas(16) std::array<std::uint8_t, 256> md4Ctx{};
-        ExpectVoidAbiOrNotFound(NT::InvokeMD4Init(md4Ctx.data()), "MD4Init");
-        ExpectVoidAbiOrNotFound(NT::InvokeMD4Update(md4Ctx.data(), msg, 3U), "MD4Update");
-        ExpectVoidAbiOrNotFound(NT::InvokeMD4Final(md4Ctx.data()), "MD4Final");
+        CbNt::Md4Context md4Ctx{};
+        ASSERT_TRUE(NT::InvokeMD4Init(&md4Ctx));
+        ASSERT_TRUE(NT::InvokeMD4Update(&md4Ctx, msg, 1U));
+        ASSERT_TRUE(NT::InvokeMD4Update(&md4Ctx, msg + 1, 2U));
+        ASSERT_TRUE(NT::InvokeMD4Final(&md4Ctx));
         const std::array<std::uint8_t, 16> expectedMd4{
             0xA4U, 0x48U, 0x01U, 0x7AU, 0xAFU, 0x21U, 0xD8U, 0x52U,
             0x5FU, 0xC1U, 0x0AU, 0xE8U, 0x7AU, 0xA6U, 0x72U, 0x9DU
         };
-        EXPECT_EQ(std::memcmp(md4Ctx.data() + 88U, expectedMd4.data(), expectedMd4.size()), 0);
+        EXPECT_EQ(std::to_array(md4Ctx.digest), expectedMd4);
 
-        alignas(16) std::array<std::uint8_t, 256> md5Ctx{};
-        ExpectVoidAbiOrNotFound(NT::InvokeMD5Init(md5Ctx.data()), "MD5Init");
-        ExpectVoidAbiOrNotFound(NT::InvokeMD5Update(md5Ctx.data(), msg, 3U), "MD5Update");
-        ExpectVoidAbiOrNotFound(NT::InvokeMD5Final(md5Ctx.data()), "MD5Final");
+        CbNt::Md5Context md5Ctx{};
+        ASSERT_TRUE(NT::InvokeMD5Init(&md5Ctx));
+        ASSERT_TRUE(NT::InvokeMD5Update(&md5Ctx, msg, 1U));
+        ASSERT_TRUE(NT::InvokeMD5Update(&md5Ctx, msg + 1, 2U));
+        ASSERT_TRUE(NT::InvokeMD5Final(&md5Ctx));
         const std::array<std::uint8_t, 16> expectedMd5{
             0x90U, 0x01U, 0x50U, 0x98U, 0x3CU, 0xD2U, 0x4FU, 0xB0U,
             0xD6U, 0x96U, 0x3FU, 0x7DU, 0x28U, 0xE1U, 0x7FU, 0x72U
         };
-        EXPECT_EQ(std::memcmp(md5Ctx.data() + 88U, expectedMd5.data(), expectedMd5.size()), 0);
+        EXPECT_EQ(std::to_array(md5Ctx.digest), expectedMd5);
     }
 
     // B. __C_specific_handler, __misaligned_access (x2), _setjmp, _setjmpex

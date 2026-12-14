@@ -165,6 +165,19 @@
     <ClCompile Include="GeneratedChecks\Validate_CBNT_Common_h.cpp" />
     <ClCompile Include="GeneratedChecks\Validate_CBNT_h.cpp" />
     <ClCompile Include="GeneratedChecks\Validate_ws2_32_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_AdvApi32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_BCryptExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Crypt32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Kernel32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_KernelBaseExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_LayerCommon_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Ole32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_SecHostExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_UcrtBaseExports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_User32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_WindowsLayers_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Ws2_32Exports_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_CBNT_LegacyDigest_h.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

@@ -22,6 +22,9 @@
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp"><Filter>Source Files</Filter></ClCompile>
     <ClCompile Include="SdkAbiProofTests.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_ComProxy.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_ComEvents.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -44,6 +47,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_UcrtIntegerText.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_ForwardedDigest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_PackageIdentity.cpp">
@@ -304,5 +310,11 @@
     <ClCompile Include="Functional\FuncMulti_BCrypt.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="Functional\LocalSlotProbe.idl"><Filter>Source Files</Filter></Midl>
+    <ClCompile Include="$(IntDir)LocalSlotProbe_i.c"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="$(IntDir)LocalSlotProbe_p.c"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="$(IntDir)LocalSlotProbe_data.c"><Filter>Source Files</Filter></ClCompile>
   </ItemGroup>
 </Project>

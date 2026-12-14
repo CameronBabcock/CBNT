@@ -811,27 +811,17 @@ TEST(FuncMulti_Wave3_AdvApi32_Raii, RegistryPerfCredAndCryptoClosure)
 {
     // A. A_SHAUpdate real NIST FIPS 180-1 SHA-1("abc") chunked round-trip
     {
-        const HMODULE hAdv = ::GetModuleHandleW(L"advapi32.dll");
-        ASSERT_NE(hAdv, nullptr);
-        using TFnShaInit = void(__stdcall*)(void*);
-        using TFnShaFinal = void(__stdcall*)(void*, std::uint8_t*);
-        const auto fnShaInit = std::bit_cast<TFnShaInit>(::GetProcAddress(hAdv, "A_SHAInit"));
-        const auto fnShaFinal = std::bit_cast<TFnShaFinal>(::GetProcAddress(hAdv, "A_SHAFinal"));
-        ASSERT_NE(fnShaInit, nullptr);
-        ASSERT_NE(fnShaFinal, nullptr);
-
-        std::array<std::uint8_t, 128> shaCtx{};
-        fnShaInit(shaCtx.data());
-        constexpr char kChunk1[] = "a";
-        constexpr char kChunk2[] = "bc";
-        ExpectVoidAbiCall(
-            ADV::InvokeA_SHAUpdate(shaCtx.data(), kChunk1, std::bit_cast<const void*>(static_cast<std::uintptr_t>(1U))),
-            "A_SHAUpdate[chunk_a]");
-        ExpectVoidAbiCall(
-            ADV::InvokeA_SHAUpdate(shaCtx.data(), kChunk2, std::bit_cast<const void*>(static_cast<std::uintptr_t>(2U))),
-            "A_SHAUpdate[chunk_bc]");
+        CbNt::Sha1Context context{};
+        std::uint8_t first[]{ 'a' };
+        std::uint8_t rest[]{ 'b', 'c' };
+        ASSERT_TRUE(ADV::InvokeA_SHAInit(&context));
+        EXPECT_EQ(context.byteCountLow, 0U);
+        ASSERT_TRUE(ADV::InvokeA_SHAUpdate(&context, first, 1U));
+        EXPECT_EQ(context.byteCountLow, 1U);
+        ASSERT_TRUE(ADV::InvokeA_SHAUpdate(&context, rest, 2U));
+        EXPECT_EQ(context.byteCountLow, 3U);
         std::array<std::uint8_t, 20> digest{};
-        fnShaFinal(shaCtx.data(), digest.data());
+        ASSERT_TRUE(ADV::InvokeA_SHAFinal(&context, digest.data()));
         constexpr std::array<std::uint8_t, 20> kExpectedSha1Abc{
             0xA9U, 0x99U, 0x3EU, 0x36U, 0x47U, 0x06U, 0x81U, 0x6AU, 0xBAU, 0x3EU,
             0x25U, 0x71U, 0x78U, 0x50U, 0xC2U, 0x6CU, 0x9CU, 0xD0U, 0xD8U, 0x9DU

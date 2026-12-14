@@ -59,27 +59,6 @@ struct LocalUString
     std::uint8_t* buffer;
 };
 
-struct LocalMd4Ctx
-{
-    std::uint32_t buf[4];
-    std::uint32_t i[2];
-    std::uint8_t in[64];
-    std::uint8_t digest[16];
-};
-
-struct LocalMd5Ctx
-{
-    std::uint32_t i[2];
-    std::uint32_t buf[4];
-    std::uint8_t in[64];
-    std::uint8_t digest[16];
-};
-
-struct LocalShaCtx
-{
-    std::uint8_t data[256];
-};
-
 struct LocalTrusteeA
 {
     void* pMultipleTrustee;
@@ -379,10 +358,10 @@ TEST(Func_CapSecHost, AuditScmCredLsaAccountCapabilityAndTraces)
 // ============================================================================
 TEST(Func_CapAdvApi32, HashVectorsAndSystemFunctionCrypto)
 {
-    const char abc[] = "abc";
+    std::uint8_t abc[]{ 'a', 'b', 'c' };
 
     // RFC 1320 MD4("abc") = a448017aaf21d8525fc10ae87aa6729d
-    LocalMd4Ctx md4{};
+    CbNt::Md4Context md4{};
     ASSERT_TRUE(A32::InvokeMD4Init(&md4).has_value());
     ASSERT_TRUE(A32::InvokeMD4Update(&md4, abc, 3U).has_value());
     ASSERT_TRUE(A32::InvokeMD4Final(&md4).has_value());
@@ -393,7 +372,7 @@ TEST(Func_CapAdvApi32, HashVectorsAndSystemFunctionCrypto)
     EXPECT_EQ(std::memcmp(md4.digest, expMd4.data(), 16U), 0);
 
     // RFC 1321 MD5("abc") = 900150983cd24fb0d6963f7d28e17f72
-    LocalMd5Ctx md5{};
+    CbNt::Md5Context md5{};
     ASSERT_TRUE(A32::InvokeMD5Init(&md5).has_value());
     ASSERT_TRUE(A32::InvokeMD5Update(&md5, abc, 3U).has_value());
     ASSERT_TRUE(A32::InvokeMD5Final(&md5).has_value());
@@ -404,10 +383,10 @@ TEST(Func_CapAdvApi32, HashVectorsAndSystemFunctionCrypto)
     EXPECT_EQ(std::memcmp(md5.digest, expMd5.data(), 16U), 0);
 
     // FIPS 180-4 SHA-1("abc") = a9993e364706816aba3e25717850c26c9cd0d89d
-    LocalShaCtx sha{};
+    CbNt::Sha1Context sha{};
     ASSERT_TRUE(A32::InvokeA_SHAInit(&sha).has_value());
-    ASSERT_TRUE(A32::InvokeA_SHAUpdate(&sha, abc, std::bit_cast<const void*>(static_cast<std::uintptr_t>(3U))).has_value());
-    std::array<std::uint32_t, 5> shaOut{};
+    ASSERT_TRUE(A32::InvokeA_SHAUpdate(&sha, abc, 3U).has_value());
+    std::array<std::uint8_t, 20> shaOut{};
     ASSERT_TRUE(A32::InvokeA_SHAFinal(&sha, shaOut.data()).has_value());
     const std::array<std::uint8_t, 20> expSha1 = {
         0xA9U, 0x99U, 0x3EU, 0x36U, 0x47U, 0x06U, 0x81U, 0x6AU, 0xBAU, 0x3EU,

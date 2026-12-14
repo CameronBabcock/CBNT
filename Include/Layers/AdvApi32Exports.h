@@ -8,6 +8,8 @@
 
 #include "LayerCommon.h"
 
+#include "../CBNT/LegacyDigest.h"
+
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -903,53 +905,56 @@ using TFnOrdinal_1000 = std::uint32_t(CBNT_WINAPI*)(std::uintptr_t contextValue,
     }
     return (*fn)(contextValue, value);
 }
-/// @brief Dynamic wrapper for `A_SHAFinal` (ord=1002 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=8B | fwd=NTDLL.A_SHAFinal).
-using TFnA_SHAFinal = std::uintptr_t(CBNT_WINAPI*)(void* outputPointer, std::uint32_t* outputValue);
+/// @brief Completes the SHA-1 digest of the bytes already supplied through A_SHAUpdate. Final padding is included internally. Read 20 bytes in the caller's digest buffer. The routine has no status return. (ord=1002 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=8B | fwd=NTDLL.A_SHAFinal)
+using TFnA_SHAFinal = void(CBNT_WINAPI*)(Sha1Context* context, std::uint8_t* digest);
 [[nodiscard]] inline std::expected<TFnA_SHAFinal, LoadError> ResolveA_SHAFinal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnA_SHAFinal>(s_cache, ModuleName, "A_SHAFinal");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeA_SHAFinal(void* outputPointer, std::uint32_t* outputValue) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeA_SHAFinal(Sha1Context* context, std::uint8_t* digest) noexcept
 {
     const auto fn = ResolveA_SHAFinal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputPointer, outputValue);
+    (*fn)(context, digest);
+    return {};
 }
-/// @brief Dynamic wrapper for `A_SHAInit` (ord=1003 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.A_SHAInit).
-using TFnA_SHAInit = std::uintptr_t(CBNT_WINAPI*)(void* outputStruct);
+/// @brief Starts a new SHA-1 stream in the caller's Sha1Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result. (ord=1003 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.A_SHAInit)
+using TFnA_SHAInit = void(CBNT_WINAPI*)(Sha1Context* context);
 [[nodiscard]] inline std::expected<TFnA_SHAInit, LoadError> ResolveA_SHAInit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnA_SHAInit>(s_cache, ModuleName, "A_SHAInit");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeA_SHAInit(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeA_SHAInit(Sha1Context* context) noexcept
 {
     const auto fn = ResolveA_SHAInit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
-/// @brief Dynamic wrapper for `A_SHAUpdate` (ord=1004 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.A_SHAUpdate).
-using TFnA_SHAUpdate = std::uintptr_t(CBNT_WINAPI*)(void* outputPointer, const void* source, const void* source2);
+/// @brief Appends exactly byteCount bytes from data to the SHA-1 stream. It advances the byte count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned. (ord=1004 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.A_SHAUpdate)
+using TFnA_SHAUpdate = void(CBNT_WINAPI*)(Sha1Context* context, std::uint8_t* data, std::uint32_t byteCount);
 [[nodiscard]] inline std::expected<TFnA_SHAUpdate, LoadError> ResolveA_SHAUpdate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnA_SHAUpdate>(s_cache, ModuleName, "A_SHAUpdate");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeA_SHAUpdate(void* outputPointer, const void* source, const void* source2) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeA_SHAUpdate(Sha1Context* context, std::uint8_t* data, std::uint32_t byteCount) noexcept
 {
     const auto fn = ResolveA_SHAUpdate();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputPointer, source, source2);
+    (*fn)(context, data, byteCount);
+    return {};
 }
 /// @brief Dynamic wrapper for `AbortSystemShutdownA` (ord=1005 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnAbortSystemShutdownA = std::int32_t(CBNT_WINAPI*)(char* machineName);
@@ -8861,101 +8866,107 @@ using TFnLsaValidateProcUniqueLuid = std::int32_t(CBNT_WINAPI*)(const void* proc
     }
     return (*fn)(processLuid);
 }
-/// @brief Dynamic wrapper for `MD4Final` (ord=1497 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD4Final).
-using TFnMD4Final = std::uintptr_t(CBNT_WINAPI*)(void* outputStruct);
+/// @brief Completes the MD4 digest of the bytes already supplied through MD4Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return. (ord=1497 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD4Final)
+using TFnMD4Final = void(CBNT_WINAPI*)(Md4Context* context);
 [[nodiscard]] inline std::expected<TFnMD4Final, LoadError> ResolveMD4Final() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMD4Final>(s_cache, ModuleName, "MD4Final");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeMD4Final(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeMD4Final(Md4Context* context) noexcept
 {
     const auto fn = ResolveMD4Final();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
-/// @brief Dynamic wrapper for `MD4Init` (ord=1498 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD4Init).
-using TFnMD4Init = std::uintptr_t(CBNT_WINAPI*)(void* outputStruct);
+/// @brief Starts a new MD4 stream in the caller's Md4Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result. (ord=1498 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD4Init)
+using TFnMD4Init = void(CBNT_WINAPI*)(Md4Context* context);
 [[nodiscard]] inline std::expected<TFnMD4Init, LoadError> ResolveMD4Init() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMD4Init>(s_cache, ModuleName, "MD4Init");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeMD4Init(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeMD4Init(Md4Context* context) noexcept
 {
     const auto fn = ResolveMD4Init();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
-/// @brief Dynamic wrapper for `MD4Update` (ord=1499 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.MD4Update).
-using TFnMD4Update = std::uintptr_t(CBNT_WINAPI*)(void* outputStruct, const void* source, std::size_t length);
+/// @brief Appends exactly byteCount bytes from data to the MD4 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned. (ord=1499 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.MD4Update)
+using TFnMD4Update = void(CBNT_WINAPI*)(Md4Context* context, const std::uint8_t* data, std::uint32_t byteCount);
 [[nodiscard]] inline std::expected<TFnMD4Update, LoadError> ResolveMD4Update() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMD4Update>(s_cache, ModuleName, "MD4Update");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeMD4Update(void* outputStruct, const void* source, std::size_t length) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeMD4Update(Md4Context* context, const std::uint8_t* data, std::uint32_t byteCount) noexcept
 {
     const auto fn = ResolveMD4Update();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct, source, length);
+    (*fn)(context, data, byteCount);
+    return {};
 }
-/// @brief Dynamic wrapper for `MD5Final` (ord=1500 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD5Final).
-using TFnMD5Final = std::uintptr_t(CBNT_WINAPI*)(void* outputPointer);
+/// @brief Completes the MD5 digest of the bytes already supplied through MD5Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return. (ord=1500 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD5Final)
+using TFnMD5Final = void(CBNT_WINAPI*)(Md5Context* context);
 [[nodiscard]] inline std::expected<TFnMD5Final, LoadError> ResolveMD5Final() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMD5Final>(s_cache, ModuleName, "MD5Final");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeMD5Final(void* outputPointer) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeMD5Final(Md5Context* context) noexcept
 {
     const auto fn = ResolveMD5Final();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputPointer);
+    (*fn)(context);
+    return {};
 }
-/// @brief Dynamic wrapper for `MD5Init` (ord=1501 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD5Init).
-using TFnMD5Init = std::uintptr_t(CBNT_WINAPI*)(void* outputStruct);
+/// @brief Starts a new MD5 stream in the caller's Md5Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result. (ord=1501 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=4B | fwd=NTDLL.MD5Init)
+using TFnMD5Init = void(CBNT_WINAPI*)(Md5Context* context);
 [[nodiscard]] inline std::expected<TFnMD5Init, LoadError> ResolveMD5Init() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMD5Init>(s_cache, ModuleName, "MD5Init");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeMD5Init(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeMD5Init(Md5Context* context) noexcept
 {
     const auto fn = ResolveMD5Init();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
-/// @brief Dynamic wrapper for `MD5Update` (ord=1502 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.MD5Update).
-using TFnMD5Update = std::uintptr_t(CBNT_WINAPI*)(void* outputStruct, const void* source, std::size_t length);
+/// @brief Appends exactly byteCount bytes from data to the MD5 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned. (ord=1502 | minBuild=26100 | abi=ntdll_forwarder_verified | syswow64Ret=12B | fwd=NTDLL.MD5Update)
+using TFnMD5Update = void(CBNT_WINAPI*)(Md5Context* context, const std::uint8_t* data, std::uint32_t byteCount);
 [[nodiscard]] inline std::expected<TFnMD5Update, LoadError> ResolveMD5Update() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMD5Update>(s_cache, ModuleName, "MD5Update");
 }
-[[nodiscard]] inline std::expected<std::uintptr_t, LoadError> InvokeMD5Update(void* outputStruct, const void* source, std::size_t length) noexcept
+[[nodiscard]] inline std::expected<void, LoadError> InvokeMD5Update(Md5Context* context, const std::uint8_t* data, std::uint32_t byteCount) noexcept
 {
     const auto fn = ResolveMD5Update();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct, source, length);
+    (*fn)(context, data, byteCount);
+    return {};
 }
 /// @brief Dynamic wrapper for `MIDL_user_free_Ext` (ord=1503 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnMIDL_user_free_Ext = HLOCAL(CBNT_WINAPI*)(HLOCAL hMem);

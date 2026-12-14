@@ -24,14 +24,6 @@ TEST(FuncMulti_AdvApi32_Part1, Group_01)
 {
     TypedSlotArena arena;
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeA_SHAFinal(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x0U, "A_SHAFinal[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeA_SHAFinal(arena.LayerArg<void*>(0U, 35U), arena.LayerArg<std::uint32_t*>(1U, 35U)), 0x0ULL, false, 0x0U, "A_SHAFinal[calib_typed_sized32]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeA_SHAInit(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "A_SHAInit[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeA_SHAInit(arena.LayerArg<void*>(0U, 35U)), 0x0ULL, false, 0x0U, "A_SHAInit[calib_typed_sized32]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeAbortSystemShutdownA(arena.LayerArg<char*>(0U, 0U)), 0x0ULL, false, 0x5U, "AbortSystemShutdownA[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeAbortSystemShutdownW(arena.LayerArg<wchar_t*>(0U, 0U)), 0x0ULL, false, 0x5U, "AbortSystemShutdownW[null_zero]");
@@ -1576,35 +1568,11 @@ TEST(FuncMulti_AdvApi32_Part1, Group_08)
     ExpectCalibratedOutcome(API::InvokeLsaStorePrivateData(arena.LayerArg<void*>(0U, 0U), arena.LayerArg<void*>(1U, 2U), arena.LayerArg<void*>(2U, 2U)), 0xC0000008ULL, false, 0x0U, "LsaStorePrivateData[null_first_out_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeLsaValidateProcUniqueLuid(arena.LayerArg<const void*>(0U, 0U)), 0xC0030009ULL, false, 0x0U, "LsaValidateProcUniqueLuid[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD4Final(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "MD4Final[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD4Final(arena.LayerArg<void*>(0U, 35U)), 0x0ULL, false, 0x0U, "MD4Final[calib_typed_sized32]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD4Init(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "MD4Init[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD4Init(arena.LayerArg<void*>(0U, 35U)), 0x0ULL, false, 0x0U, "MD4Init[calib_typed_sized32]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD4Update(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 27U)), 0x0ULL, false, 0x0U, "MD4Update[calib_typed_alpha_cap256]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD4Update(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 40U)), 0x0ULL, false, 0x0U, "MD4Update[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOneOf(API::InvokeMD5Final(arena.LayerArg<void*>(0U, 2U)), { 0xDDCD986DULL, 0x0ULL }, "MD5Final[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOneOf(API::InvokeMD5Final(arena.LayerArg<void*>(0U, 35U)), { 0x1BE9272EULL, 0x0ULL }, "MD5Final[calib_typed_sized32]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD5Init(arena.LayerArg<void*>(0U, 2U)), 0x0ULL, false, 0x0U, "MD5Init[calib_typed_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD5Init(arena.LayerArg<void*>(0U, 35U)), 0x0ULL, false, 0x0U, "MD5Init[calib_typed_sized32]");
 }
 
 TEST(FuncMulti_AdvApi32_Part1, Group_09)
 {
     TypedSlotArena arena;
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD5Update(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 27U)), 0x0ULL, false, 0x0U, "MD5Update[calib_typed_alpha_cap256]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeMD5Update(arena.LayerArg<void*>(0U, 2U), arena.LayerArg<const void*>(1U, 2U), arena.LayerArg<std::size_t>(2U, 40U)), 0x0ULL, false, 0x0U, "MD5Update[calib_typed_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeMIDL_user_free_Ext(arena.LayerArg<HLOCAL>(0U, 0U)), 0x0ULL, false, 0x0U, "MIDL_user_free_Ext[null_zero]");
     arena.PrepareCall();

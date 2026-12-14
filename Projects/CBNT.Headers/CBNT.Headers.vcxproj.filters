@@ -4,6 +4,9 @@
     <Filter Include="Header Files">
       <UniqueIdentifier>{A762B7D4-AF40-568F-9480-DCB804CE0185}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Layers">
+      <UniqueIdentifier>{C0193CE2-948C-596E-B1C1-A69E728F5A69}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Header Files\Native">
       <UniqueIdentifier>{A0061976-7E08-53FB-A942-64F1FECEC1E2}</UniqueIdentifier>
     </Filter>
@@ -192,8 +195,110 @@
     <ClInclude Include="..\..\Include\\CBNT\Common.h">
       <Filter>Header Files\CBNT</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Include\\CBNT\LegacyDigest.h">
+      <Filter>Header Files\CBNT</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Include\\ws2_32.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\AdvApi32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\BCryptExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\CfgMgr32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\ComBaseExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\Crypt32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\DbgHelpExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\DnsApiExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\Gdi32FullExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\Kernel32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\KernelBaseExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\LayerCommon.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\NCryptExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\Ole32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\RpcRt4Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\SecHostExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\Shell32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\ShlwApiExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\UcrtBaseExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\User32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\WindowsLayers.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\WinHttpExports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Layers\Ws2_32Exports.h">
+      <Filter>Header Files\Layers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtBuildDrift.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtConstants.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtDllGlobals.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtDllInternals.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtHypercalls.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtInfoStructs.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtIum.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtKernelExports.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtRuntimeStructs.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\NtSecureCalls.h">
+      <Filter>Header Files\Native</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Include\Native\WindowsKernelNative.h">
+      <Filter>Header Files\Native</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

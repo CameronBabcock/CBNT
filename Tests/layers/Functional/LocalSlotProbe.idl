@@ -1,0 +1,41 @@
+// Local marshaling contract for the 30 SDK proxy slots after IUnknown.
+import "unknwn.idl";
+
+[
+    object,
+    uuid(D7798ED1-661B-41FB-9661-08159C0DC393),
+    pointer_default(unique)
+]
+interface ILocalSlotProbe : IUnknown
+{
+    HRESULT Probe3([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe4([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe5([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe6([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe7([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe8([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe9([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe10([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe11([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe12([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe13([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe14([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe15([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe16([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe17([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe18([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe19([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe20([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe21([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe22([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe23([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe24([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe25([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe26([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe27([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe28([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe29([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe30([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe31([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+    HRESULT Probe32([in] LONG selector, [in] LONG value, [out, ref] LONG* result);
+}

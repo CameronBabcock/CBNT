@@ -4,6 +4,7 @@
 ///        SRW/CS/CV sync, SID/ACL/SD security, TimeFields/Epoch/IPv4/IPv6/NtStatus/Version/Path/Random,
 ///        Tp* native threadpool, Ldr* queries, MD4/MD5/A_SHA1 exact test vectors, and ntdll CRT exports.
 
+#include "LegacyDigestChecks.h"
 #include <gtest/gtest.h>
 #include "../Common/OutcomeAssertions.h"
 
@@ -368,37 +369,28 @@ TEST(Func_NtDll_RtlCrtTpLdr, NativeThreadPoolLdrCryptoHashesAndNtCrtExports)
 
     // 3. Exact NIST / RFC crypto test vectors: MD5("abc"), MD4("abc"), A_SHA1("abc")
     {
-        struct MdCtx { std::uint32_t i[2]; std::uint32_t buf[4]; std::uint8_t in[64]; std::uint8_t digest[16]; };
-        MdCtx md5{};
-        CbNt::Testing::ExpectVoidAbiCall(InvokeMD5Init(&md5), "InvokeMD5Init");
-        CbNt::Testing::ExpectVoidAbiCall(InvokeMD5Update(&md5, "abc", 3U), "InvokeMD5Update");
-        CbNt::Testing::ExpectVoidAbiCall(InvokeMD5Final(&md5), "InvokeMD5Final");
-        // RFC 1321 MD5("abc") = 90 01 50 98 3c d2 4f b0 d6 96 3f 7d 28 e1 7f 72
-        EXPECT_EQ(md5.digest[0], 0x90U);
-        EXPECT_EQ(md5.digest[1], 0x01U);
-        EXPECT_EQ(md5.digest[2], 0x50U);
-        EXPECT_EQ(md5.digest[15], 0x72U);
+        std::uint8_t message[]{ 'a', 'b', 'c' };
+        CbNt::Md5Context md5{};
+        ASSERT_TRUE(InvokeMD5Init(&md5));
+        ASSERT_TRUE(InvokeMD5Update(&md5, message, 3U));
+        EXPECT_EQ(md5.bitCountLow, 24U);
+        ASSERT_TRUE(InvokeMD5Final(&md5));
+        EXPECT_EQ(std::to_array(md5.digest), CbNt::Testing::LegacyDigest::Answer("900150983cd24fb0d6963f7d28e17f72"));
 
-        MdCtx md4{};
-        CbNt::Testing::ExpectVoidAbiCall(InvokeMD4Init(&md4), "InvokeMD4Init");
-        CbNt::Testing::ExpectVoidAbiCall(InvokeMD4Update(&md4, "abc", 3U), "InvokeMD4Update");
-        CbNt::Testing::ExpectVoidAbiCall(InvokeMD4Final(&md4), "InvokeMD4Final");
-        // RFC 1320 MD4("abc") = a4 48 01 7a af 21 d8 52 5f c1 0a e8 7a a6 72 9d
-        EXPECT_EQ(md4.digest[0], 0xA4U);
-        EXPECT_EQ(md4.digest[1], 0x48U);
-        EXPECT_EQ(md4.digest[15], 0x9DU);
+        CbNt::Md4Context md4{};
+        ASSERT_TRUE(InvokeMD4Init(&md4));
+        ASSERT_TRUE(InvokeMD4Update(&md4, message, 3U));
+        EXPECT_EQ(md4.bitCountLow, 24U);
+        ASSERT_TRUE(InvokeMD4Final(&md4));
+        EXPECT_EQ(std::to_array(md4.digest), CbNt::Testing::LegacyDigest::Answer("a448017aaf21d8525fc10ae87aa6729d"));
 
-        std::array<std::uint8_t, 128U> shaCtx{};
-        std::array<std::uint32_t, 5U> shaOut{};
-        CbNt::Testing::ExpectVoidAbiCall(InvokeA_SHAInit(shaCtx.data()), "InvokeA_SHAInit");
-        CbNt::Testing::ExpectVoidAbiCall(InvokeA_SHAUpdate(shaCtx.data(), "abc", std::bit_cast<const void*>(static_cast<std::uintptr_t>(3U))), "InvokeA_SHAUpdate");
-        CbNt::Testing::ExpectVoidAbiCall(InvokeA_SHAFinal(shaCtx.data(), shaOut.data()), "InvokeA_SHAFinal");
-        // FIPS 180-4 SHA-1("abc") = a9 99 3e 36 ...
-        const auto* shaBytes = std::bit_cast<const std::uint8_t*>(shaOut.data());
-        EXPECT_EQ(shaBytes[0], 0xA9U);
-        EXPECT_EQ(shaBytes[1], 0x99U);
-        EXPECT_EQ(shaBytes[2], 0x3EU);
-        EXPECT_EQ(shaBytes[3], 0x36U);
+        CbNt::Sha1Context sha{};
+        std::array<std::uint8_t, 20> shaOut{};
+        ASSERT_TRUE(InvokeA_SHAInit(&sha));
+        ASSERT_TRUE(InvokeA_SHAUpdate(&sha, message, 3U));
+        EXPECT_EQ(sha.byteCountLow, 3U);
+        ASSERT_TRUE(InvokeA_SHAFinal(&sha, shaOut.data()));
+        EXPECT_EQ(shaOut, CbNt::Testing::LegacyDigest::Answer("a9993e364706816aba3e25717850c26c9cd0d89d"));
     }
 
     // 4. ntdll.dll CRT exports (math, ctype, mem, str, wcs, int formatting/parsing, qsort/bsearch)

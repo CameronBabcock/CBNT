@@ -8,209 +8,219 @@
 #include "NtEnums.h"
 #include "NtPebTeb.h"
 #include "NtStructs.h"
+#include "../CBNT/LegacyDigest.h"
 
 namespace CbNt::Native
 {
-/// @brief Exported ntdll routine `A_SHAFinal` (clean-room binary inference, ordinal 9, RVA 0x10B840).
-/// @param outputPointer [in,out] Source type `PVOID`.
-/// @param outputValue [out] Source type `PULONG`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=8B, callconv=NTAPI).
+/// @brief Exported ntdll routine `A_SHAFinal` (manual-audited, ordinal 9, RVA 0x10B840).
+/// @param context [in,out] Source type `Sha1Context*`.
+/// @param digest [out] Source type `unsigned char*`.
+/// @return `void`.
+/// @note Completes the SHA-1 digest of the bytes already supplied through A_SHAUpdate. Final padding is included internally. Read 20 bytes in the caller's digest buffer. The routine has no status return.
 /// @note Win32 callers: `crypt32!CryptHashCertificate`
-using TFnA_SHAFinal = ULongPtr(CBNT_NTAPI*)(void* outputPointer, std::uint32_t* outputValue);
+using TFnA_SHAFinal = void(CBNT_NTAPI*)(Sha1Context* context, std::uint8_t* digest);
 /// @brief Dynamically resolves `A_SHAFinal` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnA_SHAFinal, NativeError> ResolveA_SHAFinal() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnA_SHAFinal>(s_cache, ModuleNames::NtDll, "A_SHAFinal");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeA_SHAFinal(void* outputPointer, std::uint32_t* outputValue) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeA_SHAFinal(Sha1Context* context, std::uint8_t* digest) noexcept
 {
     const auto fn = ResolveA_SHAFinal();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputPointer, outputValue);
+    (*fn)(context, digest);
+    return {};
 }
 
-/// @brief Exported ntdll routine `A_SHAInit` (clean-room binary inference, ordinal 10, RVA 0x10B3B0).
-/// @param outputStruct [out] Source type `PVOID`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @brief Exported ntdll routine `A_SHAInit` (manual-audited, ordinal 10, RVA 0x10B3B0).
+/// @param context [in,out] Source type `Sha1Context*`.
+/// @return `void`.
+/// @note Starts a new SHA-1 stream in the caller's Sha1Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result.
 /// @note Win32 callers: `crypt32!CryptHashCertificate`
-using TFnA_SHAInit = ULongPtr(CBNT_NTAPI*)(void* outputStruct);
+using TFnA_SHAInit = void(CBNT_NTAPI*)(Sha1Context* context);
 /// @brief Dynamically resolves `A_SHAInit` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnA_SHAInit, NativeError> ResolveA_SHAInit() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnA_SHAInit>(s_cache, ModuleNames::NtDll, "A_SHAInit");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeA_SHAInit(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeA_SHAInit(Sha1Context* context) noexcept
 {
     const auto fn = ResolveA_SHAInit();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
 
-/// @brief Exported ntdll routine `A_SHAUpdate` (clean-room binary inference, ordinal 11, RVA 0x10BB00).
-/// @param outputPointer [in,out] Source type `PVOID`.
-/// @param source [in] Source type `const void*`.
-/// @param source2 [in] Source type `const void*`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
+/// @brief Exported ntdll routine `A_SHAUpdate` (manual-audited, ordinal 11, RVA 0x10BB00).
+/// @param context [in,out] Source type `Sha1Context*`.
+/// @param data [in] Source type `unsigned char*`.
+/// @param byteCount [in] Source type `unsigned int`.
+/// @return `void`.
+/// @note Appends exactly byteCount bytes from data to the SHA-1 stream. It advances the byte count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned.
 /// @note Win32 callers: `crypt32!CryptHashCertificate`
-using TFnA_SHAUpdate = ULongPtr(CBNT_NTAPI*)(void* outputPointer, const void* source, const void* source2);
+using TFnA_SHAUpdate = void(CBNT_NTAPI*)(Sha1Context* context, std::uint8_t* data, std::uint32_t byteCount);
 /// @brief Dynamically resolves `A_SHAUpdate` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnA_SHAUpdate, NativeError> ResolveA_SHAUpdate() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnA_SHAUpdate>(s_cache, ModuleNames::NtDll, "A_SHAUpdate");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeA_SHAUpdate(void* outputPointer, const void* source, const void* source2) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeA_SHAUpdate(Sha1Context* context, std::uint8_t* data, std::uint32_t byteCount) noexcept
 {
     const auto fn = ResolveA_SHAUpdate();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputPointer, source, source2);
+    (*fn)(context, data, byteCount);
+    return {};
 }
 
-/// @brief Exported ntdll routine `MD4Final` (clean-room binary inference, ordinal 193, RVA 0x15F350).
-/// @param outputStruct [in,out] Source type `PVOID`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnMD4Final = ULongPtr(CBNT_NTAPI*)(void* outputStruct);
+/// @brief Exported ntdll routine `MD4Final` (manual-audited, ordinal 193, RVA 0x15F350).
+/// @param context [in,out] Source type `Md4Context*`.
+/// @return `void`.
+/// @note Completes the MD4 digest of the bytes already supplied through MD4Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return.
+using TFnMD4Final = void(CBNT_NTAPI*)(Md4Context* context);
 /// @brief Dynamically resolves `MD4Final` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnMD4Final, NativeError> ResolveMD4Final() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnMD4Final>(s_cache, ModuleNames::NtDll, "MD4Final");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeMD4Final(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeMD4Final(Md4Context* context) noexcept
 {
     const auto fn = ResolveMD4Final();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
 
-/// @brief Exported ntdll routine `MD4Init` (clean-room binary inference, ordinal 194, RVA 0x15F490).
-/// @param outputStruct [out] Source type `PVOID`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
-using TFnMD4Init = ULongPtr(CBNT_NTAPI*)(void* outputStruct);
+/// @brief Exported ntdll routine `MD4Init` (manual-audited, ordinal 194, RVA 0x15F490).
+/// @param context [out] Source type `Md4Context*`.
+/// @return `void`.
+/// @note Starts a new MD4 stream in the caller's Md4Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result.
+using TFnMD4Init = void(CBNT_NTAPI*)(Md4Context* context);
 /// @brief Dynamically resolves `MD4Init` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnMD4Init, NativeError> ResolveMD4Init() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnMD4Init>(s_cache, ModuleNames::NtDll, "MD4Init");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeMD4Init(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeMD4Init(Md4Context* context) noexcept
 {
     const auto fn = ResolveMD4Init();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
 
-/// @brief Exported ntdll routine `MD4Update` (clean-room binary inference, ordinal 195, RVA 0x15F520).
-/// @param outputStruct [out] Source type `PVOID`.
-/// @param source [in] Source type `const void*`.
-/// @param length [in] Source type `SIZE_T`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
-using TFnMD4Update = ULongPtr(CBNT_NTAPI*)(void* outputStruct, const void* source, SizeT length);
+/// @brief Exported ntdll routine `MD4Update` (manual-audited, ordinal 195, RVA 0x15F520).
+/// @param context [in,out] Source type `Md4Context*`.
+/// @param data [in] Source type `const unsigned char*`.
+/// @param byteCount [in] Source type `unsigned int`.
+/// @return `void`.
+/// @note Appends exactly byteCount bytes from data to the MD4 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned.
+using TFnMD4Update = void(CBNT_NTAPI*)(Md4Context* context, const std::uint8_t* data, std::uint32_t byteCount);
 /// @brief Dynamically resolves `MD4Update` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnMD4Update, NativeError> ResolveMD4Update() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnMD4Update>(s_cache, ModuleNames::NtDll, "MD4Update");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeMD4Update(void* outputStruct, const void* source, SizeT length) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeMD4Update(Md4Context* context, const std::uint8_t* data, std::uint32_t byteCount) noexcept
 {
     const auto fn = ResolveMD4Update();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct, source, length);
+    (*fn)(context, data, byteCount);
+    return {};
 }
 
-/// @brief Exported ntdll routine `MD5Final` (clean-room binary inference, ordinal 196, RVA 0x10C810).
-/// @param outputPointer [out] Source type `PVOID`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @brief Exported ntdll routine `MD5Final` (manual-audited, ordinal 196, RVA 0x10C810).
+/// @param context [in,out] Source type `Md5Context*`.
+/// @return `void`.
+/// @note Completes the MD5 digest of the bytes already supplied through MD5Update. Final padding is included internally. Read 16 bytes in context->digest at offset 88. The routine has no status return.
 /// @note Win32 callers: `crypt32!CryptHashCertificate`
-using TFnMD5Final = ULongPtr(CBNT_NTAPI*)(void* outputPointer);
+using TFnMD5Final = void(CBNT_NTAPI*)(Md5Context* context);
 /// @brief Dynamically resolves `MD5Final` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnMD5Final, NativeError> ResolveMD5Final() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnMD5Final>(s_cache, ModuleNames::NtDll, "MD5Final");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeMD5Final(void* outputPointer) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeMD5Final(Md5Context* context) noexcept
 {
     const auto fn = ResolveMD5Final();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputPointer);
+    (*fn)(context);
+    return {};
 }
 
-/// @brief Exported ntdll routine `MD5Init` (clean-room binary inference, ordinal 197, RVA 0x10AE50).
-/// @param outputStruct [out] Source type `PVOID`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=4B, callconv=NTAPI).
+/// @brief Exported ntdll routine `MD5Init` (manual-audited, ordinal 197, RVA 0x10AE50).
+/// @param context [out] Source type `Md5Context*`.
+/// @return `void`.
+/// @note Starts a new MD5 stream in the caller's Md5Context. Resets the count to zero and installs the initial chaining words, discarding any partial message. There is no status result.
 /// @note Win32 callers: `crypt32!CryptHashCertificate`
-using TFnMD5Init = ULongPtr(CBNT_NTAPI*)(void* outputStruct);
+using TFnMD5Init = void(CBNT_NTAPI*)(Md5Context* context);
 /// @brief Dynamically resolves `MD5Init` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnMD5Init, NativeError> ResolveMD5Init() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnMD5Init>(s_cache, ModuleNames::NtDll, "MD5Init");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeMD5Init(void* outputStruct) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeMD5Init(Md5Context* context) noexcept
 {
     const auto fn = ResolveMD5Init();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct);
+    (*fn)(context);
+    return {};
 }
 
-/// @brief Exported ntdll routine `MD5Update` (clean-room binary inference, ordinal 198, RVA 0x10D7D0).
-/// @param outputStruct [out] Source type `PVOID`.
-/// @param source [in] Source type `const void*`.
-/// @param length [in] Source type `SIZE_T`.
-/// @return `ULongPtr`.
-/// @note Clean-room binary reconstruction (SysWOW64 ret=12B, callconv=NTAPI).
+/// @brief Exported ntdll routine `MD5Update` (manual-audited, ordinal 198, RVA 0x10D7D0).
+/// @param context [in,out] Source type `Md5Context*`.
+/// @param data [in] Source type `const unsigned char*`.
+/// @param byteCount [in] Source type `unsigned int`.
+/// @return `void`.
+/// @note Appends exactly byteCount bytes from data to the MD5 stream. It advances the bit count, processes full 64-byte blocks and keeps the remaining bytes in context. A zero-byte update leaves the message unchanged. No status is returned.
 /// @note Win32 callers: `crypt32!CryptHashCertificate`
-using TFnMD5Update = ULongPtr(CBNT_NTAPI*)(void* outputStruct, const void* source, SizeT length);
+using TFnMD5Update = void(CBNT_NTAPI*)(Md5Context* context, const std::uint8_t* data, std::uint32_t byteCount);
 /// @brief Dynamically resolves `MD5Update` (build-adaptive, lock-free cached).
 [[nodiscard]] inline std::expected<TFnMD5Update, NativeError> ResolveMD5Update() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveExportCached<TFnMD5Update>(s_cache, ModuleNames::NtDll, "MD5Update");
 }
-[[nodiscard]] inline std::expected<ULongPtr, NativeError> InvokeMD5Update(void* outputStruct, const void* source, SizeT length) noexcept
+[[nodiscard]] inline std::expected<void, NativeError> InvokeMD5Update(Md5Context* context, const std::uint8_t* data, std::uint32_t byteCount) noexcept
 {
     const auto fn = ResolveMD5Update();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(outputStruct, source, length);
+    (*fn)(context, data, byteCount);
+    return {};
 }
 
 /// @brief Exported ntdll routine `_C_specific_handler` (SDK-verified, ordinal 2346, RVA 0x1276A0).

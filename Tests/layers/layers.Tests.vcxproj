@@ -66,6 +66,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_ComProxy.cpp" />
     <ClCompile Include="Functional\Func_Arguments_ComEvents.cpp" />
     <ClCompile Include="Functional\Func_Arguments_LocalRpc.cpp" />
     <ClCompile Include="Functional\Func_Arguments_DnsCfg.cpp" />
@@ -74,6 +75,7 @@
     <ClCompile Include="Functional\Func_Arguments_Retired.cpp" />
     <ClCompile Include="Functional\Func_Arguments_Console.cpp" />
     <ClCompile Include="Functional\Func_Arguments_UcrtIntegerText.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_ForwardedDigest.cpp" />
     <ClCompile Include="Functional\Func_Arguments_PackageIdentity.cpp" />
     <ClCompile Include="Functional\Func_Arguments_Nls.cpp" />
     <ClCompile Include="Functional\Func_Arguments_NCrypt_Provider.cpp" />
@@ -179,6 +181,32 @@
     <ProjectReference Include="..\Common\CBNT.TestCommon.vcxproj">
       <Project>{F8CDF6A5-AD4F-5513-8121-2D99867BA2C4}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <Midl>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+      <HeaderFileName>LocalSlotProbe_h.h</HeaderFileName>
+      <InterfaceIdentifierFileName>LocalSlotProbe_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>LocalSlotProbe_p.c</ProxyFileName>
+      <DllDataFileName>LocalSlotProbe_data.c</DllDataFileName>
+      <AdditionalOptions>/Oicf /robust %(AdditionalOptions)</AdditionalOptions>
+    </Midl>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>rpcrt4.lib;ole32.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Midl Include="Functional\LocalSlotProbe.idl" />
+    <ClCompile Include="$(IntDir)LocalSlotProbe_i.c" />
+    <ClCompile Include="$(IntDir)LocalSlotProbe_p.c">
+      <PreprocessorDefinitions>WIN32=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="$(IntDir)LocalSlotProbe_data.c">
+      <PreprocessorDefinitions>WIN32=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

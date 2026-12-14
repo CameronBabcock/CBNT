@@ -4,7 +4,7 @@
   "third_party_sources": 0,
   "total_documented_entries": 25566,
   "total_parameters_documented": 65256,
-  "total_msdn_backed": 9279,
+  "total_msdn_backed": 9285,
   "domains": {
     "hypercalls": {
       "count": 228,
@@ -63,11 +63,11 @@
     "ntdll_exports": {
       "count": 1543,
       "params": 4031,
-      "msdn_backed": 292,
+      "msdn_backed": 295,
       "json_gz": "ntdll_docs.json.gz",
-      "json_gz_bytes": 357910,
+      "json_gz_bytes": 359776,
       "md": "ntdll_exports.md",
-      "md_bytes": 2742818
+      "md_bytes": 2744946
     },
     "ntdll_internals": {
       "count": 2781,
@@ -117,11 +117,11 @@
     "advapi32": {
       "count": 854,
       "params": 3449,
-      "msdn_backed": 577,
+      "msdn_backed": 580,
       "json_gz": "layers/advapi32_docs.json.gz",
-      "json_gz_bytes": 245411,
+      "json_gz_bytes": 231377,
       "md": "layers/advapi32.md",
-      "md_bytes": 2051532
+      "md_bytes": 2052963
     },
     "bcrypt": {
       "count": 60,
@@ -200,18 +200,18 @@
       "params": 1266,
       "msdn_backed": 189,
       "json_gz": "layers/combase_docs.json.gz",
-      "json_gz_bytes": 118208,
+      "json_gz_bytes": 120695,
       "md": "layers/combase.md",
-      "md_bytes": 1029471
+      "md_bytes": 1090149
     },
     "ole32": {
       "count": 557,
       "params": 1377,
       "msdn_backed": 237,
       "json_gz": "layers/ole32_docs.json.gz",
-      "json_gz_bytes": 116435,
+      "json_gz_bytes": 110730,
       "md": "layers/ole32.md",
-      "md_bytes": 969305
+      "md_bytes": 1021925
     },
     "winhttp": {
       "count": 92,

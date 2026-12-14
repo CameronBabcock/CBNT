@@ -24,6 +24,75 @@
     <ClCompile Include="GeneratedChecks\Validate_kernelbase_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_AdvApi32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_BCryptExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_CfgMgr32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_ComBaseExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Crypt32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_DbgHelpExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_DnsApiExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Gdi32FullExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Kernel32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_KernelBaseExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_LayerCommon_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_NCryptExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Ole32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_RpcRt4Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_SecHostExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Shell32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_ShlwApiExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_UcrtBaseExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_User32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_WindowsLayers_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_WinHttpExports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Layers_Ws2_32Exports_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_KernelMode.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtAlpc_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
@@ -33,7 +102,13 @@
     <ClCompile Include="GeneratedChecks\Validate_Native_NtBootFirmware_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtBuildDrift_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtCommon_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtConstants_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtCrt_h.cpp">
@@ -48,6 +123,12 @@
     <ClCompile Include="GeneratedChecks\Validate_Native_NtDebugTrace_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDllGlobals_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtDllInternals_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtEnclave_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
@@ -60,10 +141,22 @@
     <ClCompile Include="GeneratedChecks\Validate_Native_NtExportsMisc_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtHypercalls_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtInfoStructs_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtIo_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtIum_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtJobSilo_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtKernelExports_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtKernelStructs_h.cpp">
@@ -106,6 +199,12 @@
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtRtlSync_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtRuntimeStructs_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_NtSecureCalls_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_NtSecurity_h.cpp">
@@ -162,6 +261,9 @@
     <ClCompile Include="GeneratedChecks\Validate_Native_Win32uUser_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_Native_WindowsKernelNative_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_Native_WindowsNative_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
@@ -187,6 +289,9 @@
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_CBNT_h.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_CBNT_LegacyDigest_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_ws2_32_h.cpp">

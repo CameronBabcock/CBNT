@@ -13,8 +13,8 @@ The runtime proof tag requires both live execution and a reviewed functional con
 | Inventory | 18,842 |
 | Eligible exports observed, including calibration | 18,417 |
 | Eligible exports observed in functional fixtures | 15,568 |
-| Reviewed contracts | 1,426 |
-| Pending review or additional tests | 16,991 |
+| Reviewed contracts | 1,564 |
+| Pending review or additional tests | 16,853 |
 | Calibration only, included in pending | 2,849 |
 | Explicit barriers | 425 |
 
@@ -61,7 +61,7 @@ The inventory records the available evidence per declaration. An ABI match can e
 | **L3 — MSVC C++23 Compiler AST** | `SdkAbiProofTests.cpp`: **`8,833`** proofs (`6,750` Win32/UCRT SDK + `516` forwarder + `1,060` `_o_*` alias + `490` `Nt==Zw` + `17` `Etw*` AST `static_assert`s) on x64 & Win32 | **0** |
 | **L4 — Raw Binary PDB TPI Layout** | `9,821` compile-time `sizeof`/`offsetof` `static_assert`s + independent raw MSF 7.0 pytest re-check | **0** |
 | **L5 — Binary Body Memory Invariants** | `must_be_ptr`, `must_be_write`, `min_write_width >= 8`, non-const write, x64 `XMM` float ABI checks | **0** *(note 1)* |
-| **L6 — Reviewed runtime evidence** | 1,426 reviewed contracts across both test projects | 16,991 pending |
+| **L6 — Reviewed runtime evidence** | 1,564 reviewed contracts across both test projects | 16,853 pending |
 | **L7 — Source checks** | The verification suite checks the published records and local inputs for source leaks. | See verification results |
 
 > *(note 1)* `RtlVirtualUnwind[2]` and `RtlVirtualUnwind2[2]` declare `DWORD64 ControlPc` per official `um/winnt.h` (64-bit integer instruction pointer intentionally dereferenced by the x64 unwinder).
