@@ -10,133 +10,156 @@ All `1,501` `W32pServiceTable` GUI/GDI/DXGK syscalls (with `syscall` vs `int 0x2
 
 **Kind:** `Win32uHelper` | **Ordinal:** `1` | **RVA:** `0x10A0`
 
-User-mode Win32u ABI query helper `win32u!ABI_Get_DpiMetricsArray` (reads/queries Win32k ABI field offset `0x1DE8`).
+Locates the per-DPI metrics table in a shared server record. User32 selects an entry by its DPI cache index using an 80-byte stride. Borrows the address at offset +0x1DE8 on x64 build 26340.10032.
 
-- **Internal Behavior / Modes:** Direct branchless Win32u ABI offset/constant query helper (reads/queries Win32k ABI field offset `0x1DE8`)..
+- **Observed behavior:** The record name denotes a partial view of the x64 layout. It does not specify a Win32 offset.
+- **Observed behavior:** Func_Arguments_DesktopFields.AdditionalTables checks two independent records and a changed field.
+- **Observed behavior:** Present in build 26340.10032 and absent from the 26100.6584 x64 export table.
+- **Internal Behavior / Modes:** checked the interior address in a first input; verified the same offset in a second input; changed the target byte and checked address stability.
+- **Signature:** `const Win32uDpiMetrics26340 * __cdecl ABI_Get_DpiMetricsArray(const Win32uServerInfo26340 *serverInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
+| 0 | `serverInfo` | `const Win32uServerInfo26340*` | `in` | `8/4B` | Readable server record with storage at +0x1DE8. This layout view describes only the observed field. |
 
-- **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Status and boundary behavior** None (infallible constant/offset accessor).
+- **Returns:** Returns the start of the DPI metrics table. The pointer remains valid only as long as the input record.
+- **Status and boundary behavior** No error code or validation branch was present in the helper. The caller must supply valid storage for this build.
 ```cpp
-const auto res = CbNt::Native::InvokeABI_Get_DpiMetricsArray(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+alignas(16) std::array<std::uint8_t, 0x2500> record{};
+const auto result = CbNt::Native::InvokeABI_Get_DpiMetricsArray(record.data()).value();
 ```
 
 ### `win32u!ABI_Get_ForegroundWindow`
 
 **Kind:** `Win32uHelper` | **Ordinal:** `2` | **RVA:** `0x1090`
 
-User-mode Win32u ABI query helper `win32u!ABI_Get_ForegroundWindow` (reads/queries Win32k ABI field offset `0x1DE0`).
+Reads the foreground window handle from the supplied server record. The caller can observe a null field. This read does not activate a window or transfer ownership. Reads the value at offset +0x1DE0 on x64 build 26340.10032.
 
-- **Internal Behavior / Modes:** Direct branchless Win32u ABI offset/constant query helper (reads/queries Win32k ABI field offset `0x1DE0`)..
+- **Observed behavior:** The record name denotes a partial view of the x64 layout. It does not specify a Win32 offset.
+- **Observed behavior:** Func_Arguments_DesktopFields.Scalars checks two independent records and a changed field.
+- **Internal Behavior / Modes:** read a distinct first field value; compared an independent input record; cleared the first record and verified zero.
+- **Signature:** `HWND __cdecl ABI_Get_ForegroundWindow(const Win32uServerInfo26340 *serverInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
+| 0 | `serverInfo` | `const Win32uServerInfo26340*` | `in` | `8/4B` | Readable server record with storage at +0x1DE0. This layout view describes only the observed field. |
 
-- **Returns:** Returns `HWND` (constant ABI offset/value).
-- **Status and boundary behavior** None (infallible constant/offset accessor).
+- **Returns:** Returns the stored window handle, including null.
+- **Status and boundary behavior** No error code or validation branch was present in the helper. The caller must supply valid storage for this build.
 ```cpp
-const auto res = CbNt::Native::InvokeABI_Get_ForegroundWindow(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+alignas(16) std::array<std::uint8_t, 0x2500> record{};
+const auto result = CbNt::Native::InvokeABI_Get_ForegroundWindow(record.data()).value();
 ```
 
 ### `win32u!ABI_Get_OemBitmapSetArray`
 
 **Kind:** `Win32uHelper` | **Ordinal:** `3` | **RVA:** `0x10B0`
 
-User-mode Win32u ABI query helper `win32u!ABI_Get_OemBitmapSetArray` (reads/queries Win32k ABI field offset `0x2388`).
+Locates the first OEM bitmap set. User32 selects a set by the thread's DPI index at a 760-byte stride. The helper itself performs no indexing or bitmap allocation. Borrows the address at offset +0x2388 on x64 build 26340.10032.
 
-- **Internal Behavior / Modes:** Direct branchless Win32u ABI offset/constant query helper (reads/queries Win32k ABI field offset `0x2388`)..
+- **Observed behavior:** The record name denotes a partial view of the x64 layout. It does not specify a Win32 offset.
+- **Observed behavior:** Func_Arguments_DesktopFields.AdditionalTables checks two independent records and a changed field.
+- **Observed behavior:** Present in build 26340.10032 and absent from the 26100.6584 x64 export table.
+- **Internal Behavior / Modes:** checked the interior address in a first input; verified the same offset in a second input; changed the target byte and checked address stability.
+- **Signature:** `const tagOEMBITMAPSET * __cdecl ABI_Get_OemBitmapSetArray(const Win32uServerInfo26340 *serverInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
+| 0 | `serverInfo` | `const Win32uServerInfo26340*` | `in` | `8/4B` | Readable server record with storage at +0x2388. This layout view describes only the observed field. |
 
-- **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Status and boundary behavior** None (infallible constant/offset accessor).
+- **Returns:** Returns the first bitmap set. The pointer remains valid only as long as the input record.
+- **Status and boundary behavior** No error code or validation branch was present in the helper. The caller must supply valid storage for this build.
 ```cpp
-const auto res = CbNt::Native::InvokeABI_Get_OemBitmapSetArray(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+alignas(16) std::array<std::uint8_t, 0x2500> record{};
+const auto result = CbNt::Native::InvokeABI_Get_OemBitmapSetArray(record.data()).value();
 ```
 
 ### `win32u!ABI_Get_apfnClientWorkerNtDll`
 
 **Kind:** `Win32uHelper` | **Ordinal:** `4` | **RVA:** `0x1080`
 
-User-mode Win32u ABI query helper `win32u!ABI_Get_apfnClientWorkerNtDll` (reads/queries Win32k ABI field offset `0x1D50`).
+Locates the client worker table used by the message dispatcher. The helper returns the table address without running any of the workers. Borrows the address at offset +0x1D50 on x64 build 26340.10032.
 
-- **Internal Behavior / Modes:** Direct branchless Win32u ABI offset/constant query helper (reads/queries Win32k ABI field offset `0x1D50`)..
+- **Observed behavior:** The record name denotes a partial view of the x64 layout. It does not specify a Win32 offset.
+- **Observed behavior:** Func_Arguments_DesktopFields.Tables checks two independent records and a changed field.
+- **Internal Behavior / Modes:** checked the interior address in a first input; verified the same offset in a second input; changed the target byte and checked address stability.
+- **Signature:** `const Win32uClientWorkerTable26340 * __cdecl ABI_Get_apfnClientWorkerNtDll(const Win32uServerInfo26340 *serverInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
+| 0 | `serverInfo` | `const Win32uServerInfo26340*` | `in` | `8/4B` | Readable server record with storage at +0x1D50. This layout view describes only the observed field. |
 
-- **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Status and boundary behavior** None (infallible constant/offset accessor).
+- **Returns:** Returns the beginning of the client worker table. The pointer remains valid only as long as the input record.
+- **Status and boundary behavior** No error code or validation branch was present in the helper. The caller must supply valid storage for this build.
 ```cpp
-const auto res = CbNt::Native::InvokeABI_Get_apfnClientWorkerNtDll(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+alignas(16) std::array<std::uint8_t, 0x2500> record{};
+const auto result = CbNt::Native::InvokeABI_Get_apfnClientWorkerNtDll(record.data()).value();
 ```
 
 ### `win32u!ABI_Get_cbwndExtraInternal`
 
 **Kind:** `Win32uHelper` | **Ordinal:** `5` | **RVA:** `0x10C0`
 
-User-mode Win32u ABI query helper `win32u!ABI_Get_cbwndExtraInternal` (reads/queries Win32k ABI field offset `0x150`).
+Reads the 32-bit internal extra-window-storage field from a caller-supplied window record. The helper returns the stored field without normalizing or allocating it. Reads the value at offset +0x150 on x64 build 26340.10032.
 
-- **Internal Behavior / Modes:** Direct branchless Win32u ABI offset/constant query helper (reads/queries Win32k ABI field offset `0x150`)..
+- **Observed behavior:** The record name denotes a partial view of the x64 layout. It does not specify a Win32 offset.
+- **Observed behavior:** Func_Arguments_DesktopFields.Scalars checks two independent records and a changed field.
+- **Internal Behavior / Modes:** read a distinct first field value; compared an independent input record; cleared the first record and verified zero.
+- **Signature:** `ULONG __cdecl ABI_Get_cbwndExtraInternal(const Win32uWindowInfo26340 *windowInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
+| 0 | `windowInfo` | `const Win32uWindowInfo26340*` | `in` | `8/4B` | Readable window record with storage at +0x150. This layout view describes only the observed field. |
 
-- **Returns:** Returns `ULONG` (constant ABI offset/value).
-- **Status and boundary behavior** None (infallible constant/offset accessor).
+- **Returns:** Returns the stored unsigned 32-bit field.
+- **Status and boundary behavior** No error code or validation branch was present in the helper. The caller must supply valid storage for this build.
 ```cpp
-const auto res = CbNt::Native::InvokeABI_Get_cbwndExtraInternal(nullptr);
-if (res.has_value()) { /* consume *res */ }
+alignas(16) std::array<std::uint8_t, 0x2500> record{};
+const auto result = CbNt::Native::InvokeABI_Get_cbwndExtraInternal(record.data()).value();
 ```
 
 ### `win32u!ABI_Get_currentMonitorTopologyId`
 
 **Kind:** `Win32uHelper` | **Ordinal:** `6` | **RVA:** `0x1070`
 
-User-mode Win32u ABI query helper `win32u!ABI_Get_currentMonitorTopologyId` (reads/queries Win32k ABI field offset `0x1D4C`).
+Reads the monitor topology identifier from the supplied server record. A zero value and values with the high bit set were returned without reinterpretation. Reads the value at offset +0x1D4C on x64 build 26340.10032.
 
-- **Internal Behavior / Modes:** Direct branchless Win32u ABI offset/constant query helper (reads/queries Win32k ABI field offset `0x1D4C`)..
+- **Observed behavior:** The record name denotes a partial view of the x64 layout. It does not specify a Win32 offset.
+- **Observed behavior:** Func_Arguments_DesktopFields.Scalars checks two independent records and a changed field.
+- **Internal Behavior / Modes:** read a distinct first field value; compared an independent input record; cleared the first record and verified zero.
+- **Signature:** `ULONG __cdecl ABI_Get_currentMonitorTopologyId(const Win32uServerInfo26340 *serverInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
+| 0 | `serverInfo` | `const Win32uServerInfo26340*` | `in` | `8/4B` | Readable server record with storage at +0x1D4C. This layout view describes only the observed field. |
 
-- **Returns:** Returns `ULONG` (constant ABI offset/value).
-- **Status and boundary behavior** None (infallible constant/offset accessor).
+- **Returns:** Returns the stored unsigned topology identifier.
+- **Status and boundary behavior** No error code or validation branch was present in the helper. The caller must supply valid storage for this build.
 ```cpp
-const auto res = CbNt::Native::InvokeABI_Get_currentMonitorTopologyId(nullptr);
-if (res.has_value()) { /* consume *res */ }
+alignas(16) std::array<std::uint8_t, 0x2500> record{};
+const auto result = CbNt::Native::InvokeABI_Get_currentMonitorTopologyId(record.data()).value();
 ```
 
 ### `win32u!ABI_Get_tooltipStrings`
 
 **Kind:** `Win32uHelper` | **Ordinal:** `7` | **RVA:** `0x1060`
 
-User-mode Win32u ABI query helper `win32u!ABI_Get_tooltipStrings` (reads/queries Win32k ABI field offset `0x1BB0`).
+Locates the UTF-16 tooltip text table. User32 adds a tooltip-specific character offset to the returned address. The helper neither selects a string nor copies text. Borrows the address at offset +0x1BB0 on x64 build 26340.10032.
 
-- **Internal Behavior / Modes:** Direct branchless Win32u ABI offset/constant query helper (reads/queries Win32k ABI field offset `0x1BB0`)..
+- **Observed behavior:** The record name denotes a partial view of the x64 layout. It does not specify a Win32 offset.
+- **Observed behavior:** Func_Arguments_DesktopFields.Tables checks two independent records and a changed field.
+- **Internal Behavior / Modes:** checked the interior address in a first input; verified the same offset in a second input; changed the target byte and checked address stability.
+- **Signature:** `const USHORT * __cdecl ABI_Get_tooltipStrings(const Win32uServerInfo26340 *serverInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `serverInfoBase` | `const void*` | `in` | `8/4B` | Read-only pointer (`const void*`) supplying server info base input data. |
+| 0 | `serverInfo` | `const Win32uServerInfo26340*` | `in` | `8/4B` | Readable server record with storage at +0x1BB0. This layout view describes only the observed field. |
 
-- **Returns:** Returns `const void*` (constant ABI offset/value).
-- **Status and boundary behavior** None (infallible constant/offset accessor).
+- **Returns:** Returns the first code unit in the shared table. The pointer remains valid only as long as the input record.
+- **Status and boundary behavior** No error code or validation branch was present in the helper. The caller must supply valid storage for this build.
 ```cpp
-const auto res = CbNt::Native::InvokeABI_Get_tooltipStrings(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+alignas(16) std::array<std::uint8_t, 0x2500> record{};
+const auto result = CbNt::Native::InvokeABI_Get_tooltipStrings(record.data()).value();
 ```
 
 ### `win32u!NtBindCompositionSurface`
@@ -23636,26 +23659,26 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Win32kSyscall` | **SSN:** `0x1415` | **Ordinal:** `944` | **RVA:** `0x9570` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `win32kfull.sys!NtUserEnableShellWindowManagementBehavior`
 
-Enables shell window management behavior within the USER window manager; delegates to `win32kfull!PtiCurrent`, `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!IAMThreadAccessGranted`, `win32kfull!UserSetLastError`; synchronizes via `EnterCrit`; propagates failure codes via `SetLastError()`.
+Updates selected shell window-management options. Bits selected by the change mask take their values from the desired flags, while unselected bits retain their previous values. A nonzero set of options needs a registered shell-management object.
 
+- **Observed behavior:** Based on the x64 USER handler in build 26340.10032. These branches are implementation observations.
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kfull.sys!NtUserEnableShellWindowManagementBehavior` (`W32pServiceTable` SSN `0x1415`). Executes `mov r10, rcx; mov eax, 0x1415; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserEnableShellWindowManagementBehavior` (`8B` stack cleanup).
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Param2 & 0xC`, `Param2 & 0x8FFFF800`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCrit`.
+- **Internal Behavior / Modes:** clear selected options; update selected options for registered management; reject an unsupported flag combination.
 - **Synchronization / Locks:** `EnterCrit`
 - **Direct Callees:** `win32kfull!?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ`, `win32kfull!MicrosoftTelemetryAssertTriggeredArgsKM`, `win32kfull!IAMThreadAccessGranted`, `win32kfull!UserSetLastError`, `win32kfull!?Registered@ShellWindowManagement@@YA_NXZ`
 - **Syscall Reach:** `win32u!NtUserEnableShellWindowManagementBehavior`
 - **Callers (1 across corpus):** `user32!EnableShellWindowManagementBehavior`
-- **Signature:** `BOOL NTAPI NtUserEnableShellWindowManagementBehavior(ULONG_PTR Parameter, ULONG Flags)`
+- **Signature:** `BOOL NTAPI NtUserEnableShellWindowManagementBehavior(ULONG_PTR changeMask, ULONG desiredFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Parameter` | `ULONG_PTR` | `in` | `8/4B` | Value parameter (`ULONG_PTR`) specifying parameter. |
-| 1 | `Flags` | `ULONG` | `in` | `4/4B` | Bitmask or mode selector (`ULONG`) controlling flags behavior. |
+| 0 | `changeMask` | `ULONG_PTR` | `in` | `8/4B` | Low 32 bits select the stored options to replace. |
+| 1 | `desiredFlags` | `ULONG` | `in` | `4/4B` | Proposed option bits. Unselected bits do not replace the stored options. |
 
-- **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Status and boundary behavior** Reports Win32 error via SetLastError() on failure.
+- **Returns:** Returns TRUE after storing an accepted state and FALSE when the request is rejected.
+- **Status and boundary behavior** The handler records ERROR_ACCESS_DENIED (5) when access is refused, ERROR_INVALID_PARAMETER (87) for unsupported flags and ERROR_INVALID_STATE (5023) when registration is required but missing.
 ```cpp
-const auto res = CbNt::Native::InvokeNtUserEnableShellWindowManagementBehavior(0ULL, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveNtUserEnableShellWindowManagementBehavior();
 ```
 
 ### `win32u!NtUserEnableSoftwareCursorForScreenCapture`
@@ -30500,32 +30523,33 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `win32u!NtUserMoveWindow`
 
-**Kind:** `Win32kSyscall` | **SSN:** `0x1058` | **Ordinal:** `1220` | **RVA:** `0x1DD0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `win32kfull.sys!NtUserMoveWindow`
+**Kind:** `Win32kSyscall` | **SSN:** `0x1058` | **Ordinal:** `1220` | **RVA:** `0x1DD0` | **CC:** `stdcall` | **x86 stack:** `24B` | **Kernel Handler:** `win32kfull.sys!NtUserMoveWindow` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-movewindow)
 
-Moves window within the USER window manager; delegates to `win32kfull!xxxSetWindowPos`, `win32kfull!Win32HMThreadLockAlways<...>::~Win32HMThreadLockAlways<.`; synchronizes via `EnterCrit`.
+Moves and resizes a window. A child position is relative to its parent's client area. A top-level position uses screen coordinates. The repaint argument controls whether the move redraws the window.
 
+- **Observed behavior:** Based on the x64 USER handler in build 26340.10032. These branches are implementation observations.
+- **Observed behavior:** The linked Microsoft Learn page covers the public MoveWindow counterpart.
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kfull.sys!NtUserMoveWindow` (`W32pServiceTable` SSN `0x1058`). Executes `mov r10, rcx; mov eax, 0x1058; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserMoveWindow` (`24B` stack cleanup).
-- **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCrit`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** change the rectangle with repaint; change the rectangle without repaint.
 - **Synchronization / Locks:** `EnterCrit`
 - **Direct Callees:** `win32kfull!xxxSetWindowPos`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!__security_check_cookie`
 - **Syscall Reach:** `win32u!NtUserMoveWindow`
 - **Callers (7 across corpus):** `user32!DefFrameProcWorker`, `user32!Scrollbar::Control::WndProcWorker`, `user32!xxxCBPosition`, `user32!xxxCBSetDroppedSize`, `user32!xxxCBSetEditItemHeight`, `user32!MDIClientWndProcWorkerImpl`
-- **Signature:** `BOOL NTAPI NtUserMoveWindow(HWND Wnd, int X, int Y, int Width, int Height, BOOL Repaint)`
+- **Signature:** `BOOL NTAPI NtUserMoveWindow(HWND window, int x, int y, int width, int height, BOOL repaint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
-| 1 | `X` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying x. |
-| 2 | `Y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
-| 3 | `Width` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying width. |
-| 4 | `Height` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying height. |
-| 5 | `Repaint` | `BOOL` | `in` | `4/4B` | Value parameter (`BOOL`) specifying repaint. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Window to reposition. The caller retains ownership of the handle. |
+| 1 | `x` | `int` | `in` | `4/4B` | Horizontal coordinate of the new upper-left corner, in pixels. |
+| 2 | `y` | `int` | `in` | `4/4B` | Vertical coordinate of the new upper-left corner, in pixels. |
+| 3 | `width` | `int` | `in` | `4/4B` | Requested window width in pixels. |
+| 4 | `height` | `int` | `in` | `4/4B` | Requested window height in pixels. |
+| 5 | `repaint` | `BOOL` | `in` | `4/4B` | Nonzero requests repainting after the move. |
 
-- **Returns:** Returns `BOOL`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success. The handler starts with a false result and validates the target before moving it.
+- **Status and boundary behavior** A rejected window handle leaves a false result. No single last-error value is asserted here.
 ```cpp
-const auto res = CbNt::Native::InvokeNtUserMoveWindow(nullptr, {}, {}, {}, {}, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveNtUserMoveWindow();
 ```
 
 ### `win32u!NtUserMsgWaitForMultipleObjectsEx`
@@ -34202,28 +34226,29 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 ### `win32u!NtUserSetCursorPos`
 
-**Kind:** `Win32kSyscall` | **SSN:** `0x1551` | **Ordinal:** `1367` | **RVA:** `0xBCF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `win32kfull.sys!NtUserSetCursorPos`
+**Kind:** `Win32kSyscall` | **SSN:** `0x1551` | **Ordinal:** `1367` | **RVA:** `0xBCF0` | **CC:** `stdcall` | **x86 stack:** `8B` | **Kernel Handler:** `win32kfull.sys!NtUserSetCursorPos` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setcursorpos)
 
-Updates or configures cursor pos within the USER window manager; delegates to `win32kfull!WPP_RECORDER_AND_TRACE_SF_DD`, `win32kfull!zzzSetCursorPos`, `win32kfull!UserGetLastError`, `win32kfull!WPP_RECORDER_AND_TRACE_SF_D`; synchronizes via `EnterCrit`.
+Requests a new screen position for the shared mouse pointer. A clipping rectangle can constrain the resulting position. The coordinates represent pixels in screen space.
 
+- **Observed behavior:** Based on the x64 USER handler in build 26340.10032. These branches are implementation observations.
+- **Observed behavior:** The linked Microsoft Learn page covers the public SetCursorPos counterpart.
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kfull.sys!NtUserSetCursorPos` (`W32pServiceTable` SSN `0x1551`). Executes `mov r10, rcx; mov eax, 0x1551; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetCursorPos` (`8B` stack cleanup).
-- **Internal Behavior / Modes:** Acquires synchronization primitive(s): `EnterCrit`; Validates nullable/required pointer parameter(s) before body execution.
+- **Internal Behavior / Modes:** position inside the clipping rectangle; position limited by the current clipping rectangle.
 - **Synchronization / Locks:** `EnterCrit`
 - **Direct Callees:** `win32kfull!WPP_RECORDER_AND_TRACE_SF_DD`, `win32kfull!??0ThreadLockedPerfRegion@InputTraceLogging@@QEAA@PEBDPEBU01@@Z`, `win32kfull!?zzzSetCursorPos@@YA_NHH@Z`, `win32kfull!??1ThreadLockedPerfRegion@InputTraceLogging@@QEAA@XZ`, `win32kfull!UserGetLastError`, `win32kfull!WPP_RECORDER_AND_TRACE_SF_D`
 - **Syscall Reach:** `win32u!NtUserSetCursorPos`
 - **Callers (2 across corpus):** `user32!DefDlgProcWorker`, `user32!NtUserSetCursorPos_0`
-- **Signature:** `BOOL NTAPI NtUserSetCursorPos(int X, int Y)`
+- **Signature:** `BOOL NTAPI NtUserSetCursorPos(int x, int y)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `X` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying x. |
-| 1 | `Y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
+| 0 | `x` | `int` | `in` | `4/4B` | Screen-space horizontal coordinate in pixels. |
+| 1 | `y` | `int` | `in` | `4/4B` | Screen-space vertical coordinate in pixels. |
 
-- **Returns:** Returns `BOOL`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the success indicator of the cursor-position operation, with zero for failure.
+- **Status and boundary behavior** The public interface requires the active input desktop and write access to the window station. A successful request need not place the cursor outside the clip rectangle.
 ```cpp
-const auto res = CbNt::Native::InvokeNtUserSetCursorPos({}, {});
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveNtUserSetCursorPos();
 ```
 
 ### `win32u!NtUserSetDesktopColorTransform`
@@ -36643,33 +36668,34 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 ### `win32u!NtUserSetWindowPos`
 
-**Kind:** `Win32kSyscall` | **SSN:** `0x1021` | **Ordinal:** `1462` | **RVA:** `0x16F0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `win32kfull.sys!NtUserSetWindowPos`
+**Kind:** `Win32kSyscall` | **SSN:** `0x1021` | **Ordinal:** `1462` | **RVA:** `0x16F0` | **CC:** `stdcall` | **x86 stack:** `28B` | **Kernel Handler:** `win32kfull.sys!NtUserSetWindowPos` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowpos)
 
-Updates or configures window pos within the USER window manager; delegates to `win32kfull!Win32HM_LockIntoThread<0>`, `win32kfull!ValidateHWNDIA`, `win32kfull!Win32HM_LockIntoThread<1>`, `win32kfull!xxxSetWindowPos`; synchronizes via `EnterCrit`; propagates failure codes via `SetLastError()`.
+Changes a window's position, size or stacking order. SWP_NOMOVE and SWP_NOSIZE preserve the corresponding parts of the rectangle. SWP_NOZORDER ignores the insertion target.
 
+- **Observed behavior:** Based on the x64 USER handler in build 26340.10032. These branches are implementation observations.
+- **Observed behavior:** The linked Microsoft Learn page covers the public SetWindowPos counterpart.
 - **Boundary Transition:** Transitions to graphical kernel handler `win32kfull.sys!NtUserSetWindowPos` (`W32pServiceTable` SSN `0x1021`). Executes `mov r10, rcx; mov eax, 0x1021; test byte ptr [0x7FFE0308], 1; jne int2e` — uses fast direct `syscall` when `KUSER_SHARED_DATA.SystemCall` bit 0 is `0`, or `int 0x2e` when bit 0 is `1` (first GUI syscall converts the thread via `KiConvertToGuiThread`). Under WoW64 (x86), routes through `win32u!Wow64SystemServiceCall` -> `wow64win!whNtUserSetWindowPos` (`28B` stack cleanup).
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Flags & 0xFFFD9800`, `Flags & 0x43`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Acquires synchronization primitive(s): `EnterCrit`.
+- **Internal Behavior / Modes:** position without resizing; resize without repositioning; preserve the stacking order.
 - **Synchronization / Locks:** `EnterCrit`
 - **Direct Callees:** `win32kfull!??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!?ValidateHWNDIA@@YAHPEAUHWND__@@PEAPEAUtagWND@@@Z`, `win32kfull!??$Win32HM_LockIntoThread@$00@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z`, `win32kfull!xxxSetWindowPos`, `win32kfull!??1?$Win32HMThreadLock@UtagCURSOR@@@@QEAA@XZ`, `win32kfull!??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ`, `win32kfull!UserSetLastError`, `win32kfull!ConstrainWindowPos`
 - **Syscall Reach:** `win32u!NtUserSetWindowPos`
 - **Callers (26 across corpus):** `user32!AnimateBlend`, `user32!Menus::DrawMenuBar`, `user32!MB_DlgProc`, `user32!MDIActivateDlgInit`, `user32!MDICompleteChildCreation`, `user32!Menus::MenuWndProc`
-- **Signature:** `BOOL NTAPI NtUserSetWindowPos(HWND Wnd, HWND WndInsertAfter, int X, int Y, int Width, int Height, UINT Flags)`
+- **Signature:** `BOOL NTAPI NtUserSetWindowPos(HWND window, HWND insertAfter, int x, int y, int width, int height, UINT flags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `Wnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
-| 1 | `WndInsertAfter` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd insert after. |
-| 2 | `X` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying x. |
-| 3 | `Y` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying y. |
-| 4 | `Width` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying width. |
-| 5 | `Height` | `int` | `in` | `4/4B` | Value parameter (`int`) specifying height. |
-| 6 | `Flags` | `UINT` | `in` | `4/4B` | Bitmask or mode selector (`UINT`) controlling flags behavior. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Window to reposition. The caller retains ownership of the handle. |
+| 1 | `insertAfter` | `HWND` | `in` | `8/4B` | Preceding window in the stacking order or a special placement constant. |
+| 2 | `x` | `int` | `in` | `4/4B` | Horizontal coordinate of the new upper-left corner, in pixels. |
+| 3 | `y` | `int` | `in` | `4/4B` | Vertical coordinate of the new upper-left corner, in pixels. |
+| 4 | `width` | `int` | `in` | `4/4B` | Requested window width in pixels. |
+| 5 | `height` | `int` | `in` | `4/4B` | Requested window height in pixels. |
+| 6 | `flags` | `UINT` | `in` | `4/4B` | SWP options controlling movement, resizing, stacking, activation and repainting. |
 
-- **Returns:** `BOOL`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** Returns nonzero when the requested placement succeeds and zero if the request fails.
+- **Status and boundary behavior** The handler validates the target window before changing placement. Read the last error after a failure.
 ```cpp
-const auto res = CbNt::Native::InvokeNtUserSetWindowPos(nullptr, nullptr, {}, {}, {}, {}, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+const auto entry = CbNt::Native::ResolveNtUserSetWindowPos();
 ```
 
 ### `win32u!NtUserSetWindowRgn`

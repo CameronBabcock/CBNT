@@ -1478,9 +1478,9 @@ TEST(FuncMulti_KernelBase_Part1, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetFileAttributesA(arena.LayerArg<const char*>(0U, 0U)), 0xFFFFFFFFULL, false, 0x3U, "GetFileAttributesA[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_empty_str]");
+    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<WIN32_FILE_ATTRIBUTE_DATA*>(2U, 2U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_empty_str]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_null_zero]");
+    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<WIN32_FILE_ATTRIBUTE_DATA*>(2U, 0U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetFileAttributesExFromAppW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U)), 0x0ULL, false, 0x3U, "GetFileAttributesExFromAppW[calib_empty_str]");
     arena.PrepareCall();
@@ -1562,9 +1562,9 @@ TEST(FuncMulti_KernelBase_Part1, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetFinalPathNameByHandleW(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<wchar_t*>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<std::uint32_t>(3U, 0U)), 0x0ULL, false, 0x6U, "GetFinalPathNameByHandleW[calib_invalid_handle_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFullPathNameA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<char*>(2U, 2U), arena.LayerArg<void*>(3U, 2U)), 0x0ULL, false, 0x7BU, "GetFullPathNameA[calib_empty_str]");
+    ExpectCalibratedOutcome(API::InvokeGetFullPathNameA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<char*>(2U, 2U), arena.LayerArg<char**>(3U, 2U)), 0x0ULL, false, 0x7BU, "GetFullPathNameA[calib_empty_str]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFullPathNameA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<char*>(2U, 0U), arena.LayerArg<void*>(3U, 0U)), 0x0ULL, false, 0x7BU, "GetFullPathNameA[calib_null_zero]");
+    ExpectCalibratedOutcome(API::InvokeGetFullPathNameA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<char*>(2U, 0U), arena.LayerArg<char**>(3U, 0U)), 0x0ULL, false, 0x7BU, "GetFullPathNameA[calib_null_zero]");
     arena.PrepareCall();
     arena.PrepareCall();
     arena.PrepareCall();

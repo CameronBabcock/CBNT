@@ -90,6 +90,7 @@
   <ItemGroup>
     <ClCompile Include="CoexistenceAndAbiTests.cpp" />
     <ClCompile Include="Functional\Func_Arguments_RtlSid.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_DesktopFields.cpp" />
     <ClCompile Include="Functional\Func_Arguments_NativeIntegerText.cpp" />
     <ClCompile Include="Functional\Func_Arguments_NativeDigest.cpp" />
     <ClCompile Include="Functional\Func_Arguments_RtlScheduling.cpp" />

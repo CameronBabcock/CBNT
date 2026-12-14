@@ -67,6 +67,9 @@
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp" />
     <ClCompile Include="Functional\Func_Arguments_Characters.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Paths.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Volumes.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_Environment.cpp" />
     <ClCompile Include="Functional\Func_Arguments_GdiRecords.cpp" />
     <ClCompile Include="Functional\Func_Arguments_UcrtCharacters.cpp" />
     <ClCompile Include="Functional\Func_Arguments_UcrtNumbers.cpp" />

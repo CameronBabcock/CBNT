@@ -9688,9 +9688,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `387` | **RVA:** `0xCB2A0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsa)
 
-Expands environment-variable strings and replaces them with the values defined for the current user. To specify the environment block for a particular user or the system, use the ExpandEnvironmentStringsForUser function.
+Replaces percent-delimited environment names in a source string. The test expanded two spellings of the same variable and retained both literal references once that variable was deleted.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried expansion length; retried with a smaller buffer; expanded mixed-case names twice; expanded empty text; preserved unknown names after deletion.
 - **Direct Callees:** `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlAllocateHeap`, `ntdll!RtlExpandEnvironmentStrings_U`, `ntdll!RtlFreeHeap`, `ntdll!RtlxUnicodeStringToOemSize`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlUnicodeStringToAnsiString`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (44 across corpus):** `acgenral!NS_PreCopyFile::CopySingleFile`, `acwinrt!NS_Arm64PreloadLibrary::LoadSingleModule`, `aidd!DbAccess::OpenDatabase`, `appfootprint!Windows::Compat::Encapsulation::DatabaseLogCache::In`, `certenrollui!GetRegisteredLocation`, `cryptsp!CryptAcquireContextA`
@@ -9698,25 +9699,24 @@ Expands environment-variable strings and replaces them with the values defined f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `src` | `const char*` | `in` | `8/4B` | A buffer that contains one or more environment-variable strings in the form: % variableName %. |
-| 1 | `dst` | `char*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the result of expanding the environment variable strings in the lpSrc buffer. Note that this buffer cannot be the same as the lpSrc buffer. |
-| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The maximum number of characters that can be stored in the buffer pointed to by the lpDst parameter. |
+| 0 | `src` | `const char*` | `in` | `8/4B` | Source text that may contain percent-delimited names. |
+| 1 | `dst` | `char*` | `out, opt` | `8/4B` | Separate destination for the expanded text. Pass null with a zero capacity to query. |
+| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the number of TCHARs stored in the destination buffer, including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_GEN_FAILURE`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`
+- **Returns:** The copy returned the byte count including the terminal zero. For the tested ASCII substitution the initial size request returned one byte more than the completed count.
+- **Status and boundary behavior** A destination one byte smaller than the queried requirement returned that requirement. An unknown variable was copied literally.
 ```cpp
-char dstBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeExpandEnvironmentStringsA("", dstBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeExpandEnvironmentStringsA("%SystemRoot%", nullptr, 0).value();
 ```
 
 ### `kernelbase!ExpandEnvironmentStringsW`
 
 **Kind:** `Function` | **Ordinal:** `388` | **RVA:** `0xC9040` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsw)
 
-Expands environment-variable strings and replaces them with the values defined for the current user. To specify the environment block for a particular user or the system, use the ExpandEnvironmentStringsForUser function.
+Replaces percent-delimited environment names in a source string. The test expanded two spellings of the same variable and retained both literal references once that variable was deleted.
 
-- **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried expansion length; retried with a smaller buffer; expanded mixed-case names twice; expanded empty text; preserved unknown names after deletion.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlExpandEnvironmentStrings`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`
 - **Callers (1,132 across corpus):** `abovelockapphost!sub_18000A7FC`, `accessibilitycpl!StartList::CreateATProcess`, `accessibilitycpl!StartList::CreateBreakawayATProcess`, `accessibilitycpl!HubPage::DashboardActions`, `accessibilitycpl!AdminElevate::LinktoSystemRestorePoint`, `accessibilitycpl!AccessibilityCplCore::OnActionInitiated`
@@ -9724,16 +9724,14 @@ Expands environment-variable strings and replaces them with the values defined f
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `src` | `const wchar_t*` | `in` | `8/4B` | A buffer that contains one or more environment-variable strings in the form: % variableName %. |
-| 1 | `dst` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the result of expanding the environment variable strings in the lpSrc buffer. Note that this buffer cannot be the same as the lpSrc buffer. |
-| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The maximum number of characters that can be stored in the buffer pointed to by the lpDst parameter. |
+| 0 | `src` | `const wchar_t*` | `in` | `8/4B` | Source text that may contain percent-delimited names. |
+| 1 | `dst` | `wchar_t*` | `out, opt` | `8/4B` | Separate destination for the expanded text. Pass null with a zero capacity to query. |
+| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the number of TCHARs stored in the destination buffer, including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`
+- **Returns:** Both the query and the completed copy counted the final zero. Empty input required one code unit.
+- **Status and boundary behavior** A destination one UTF-16 code unit smaller than the queried requirement returned that requirement. An unknown variable was copied literally.
 ```cpp
-wchar_t dstBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeExpandEnvironmentStringsW(L"", dstBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeExpandEnvironmentStringsW(L"%SystemRoot%", nullptr, 0).value();
 ```
 
 ### `kernelbase!ExpungeConsoleCommandHistoryA`
@@ -11171,9 +11169,10 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `445` | **RVA:** `0x65AC0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsa)
 
-Frees a block of environment strings. In `kernelbase.dll`, it accepts 1 parameter(s) (`penv`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Releases an environment block allocated by the matching environment query. The two snapshots remained independently readable before scope exit and were each released once in reverse order.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** released the post-change block; released the independent pre-change block.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (114 across corpus):** `acwinrt!__crtGetEnvironmentStringsA`, `apphelp!SdbGetMatchingExe`, `applicationtargetedfeaturedatabase!winrt::Windows::Internal::ApplicationTargetedFeature`, `appventsubsystems64!softricity::shared::environment_block_editor<...>::~`, `appventsubsystems64!CreateProcessCommandBase::SetCurrentDirAndEnvBlock`
@@ -11181,23 +11180,25 @@ Frees a block of environment strings. In `kernelbase.dll`, it accepts 1 paramete
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `penv` | `char*` | `in` | `8/4B` | A pointer to a block of environment strings. The pointer to the block must be obtained by calling the GetEnvironmentStrings function. |
+| 0 | `penv` | `char*` | `in` | `8/4B` | Original block pointer returned by the corresponding getter. Do not use it after release. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** TRUE for each owned block. FALSE indicates failure.
+- **Status and boundary behavior** The test never frees a foreign pointer or uses an already released block.
 ```cpp
-char penvBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeFreeEnvironmentStringsA(penvBuf);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto* block = CbNt::Layers::KernelBase::InvokeGetEnvironmentStringsA().value();
+if (block) {
+    const auto result = CbNt::Layers::KernelBase::InvokeFreeEnvironmentStringsA(block).value();
+}
 ```
 
 ### `kernelbase!FreeEnvironmentStringsW`
 
 **Kind:** `Function` | **Ordinal:** `446` | **RVA:** `0x65AC0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsw)
 
-Frees a block of environment strings. In `kernelbase.dll`, it accepts 1 parameter(s) (`penv`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::int32_t`.
+Releases an environment block allocated by the matching environment query. The two snapshots remained independently readable before scope exit and were each released once in reverse order.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** released the post-change block; released the independent pre-change block.
 - **Direct Callees:** `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (114 across corpus):** `acwinrt!__crtGetEnvironmentStringsA`, `apphelp!SdbGetMatchingExe`, `applicationtargetedfeaturedatabase!winrt::Windows::Internal::ApplicationTargetedFeature`, `appventsubsystems64!softricity::shared::environment_block_editor<...>::~`, `appventsubsystems64!CreateProcessCommandBase::SetCurrentDirAndEnvBlock`
@@ -11205,14 +11206,15 @@ Frees a block of environment strings. In `kernelbase.dll`, it accepts 1 paramete
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `penv` | `wchar_t*` | `in` | `8/4B` | A pointer to a block of environment strings. The pointer to the block must be obtained by calling the GetEnvironmentStringsW function. |
+| 0 | `penv` | `wchar_t*` | `in` | `8/4B` | Original block pointer returned by the corresponding getter. Do not use it after release. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** TRUE for each owned block. FALSE indicates failure.
+- **Status and boundary behavior** The test never frees a foreign pointer or uses an already released block.
 ```cpp
-wchar_t penvBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeFreeEnvironmentStringsW(penvBuf);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto* block = CbNt::Layers::KernelBase::InvokeGetEnvironmentStringsW().value();
+if (block) {
+    const auto result = CbNt::Layers::KernelBase::InvokeFreeEnvironmentStringsW(block).value();
+}
 ```
 
 ### `kernelbase!FreeGPOListInternalA`
@@ -12306,34 +12308,34 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `490` | **RVA:** `0xFD820` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getcommandlinea)
 
-Retrieves the command-line string for the current process. In `kernelbase.dll`, it takes no parameters; returns `char*`.
+Borrows the command-line string for the current process. Both reads returned the same address and unchanged text. Converting the wide command line with the process ANSI code page matched the narrow text.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Observed behavior:** Verified by Func_Arguments_Environment.BorrowedCommandLine on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** compared the pointer with the process command line; rechecked the address and complete contents.
 - **Callers (43 across corpus):** `acgenral!NS_InstallComponent::NotifyFn`, `acwinrt!__CRT_INIT`, `devobj!pSetupCreateTextLogSectionA`, `devrtl!pSetupCreateTextLogSectionA`, `dmrcdecoder!GetCommandLineA`, `dmrcdecoder!__acrt_initialize_command_line`
 - **Signature:** `char* CBNT_WINAPI GetCommandLineA()`
 
-- **Returns:** The return value is a pointer to the command-line string for the current process.
-- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
+- **Returns:** A pointer to terminated process-owned storage. Do not free or modify it.
+- **Status and boundary behavior** No size or status is returned. The observed pointer was non-null and its string was nonempty.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetCommandLineA();
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetCommandLineA().value();
 ```
 
 ### `kernelbase!GetCommandLineW`
 
 **Kind:** `Function` | **Ordinal:** `491` | **RVA:** `0xF4490` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getcommandlinew)
 
-Retrieves the command-line string for the current process. In `kernelbase.dll`, it takes no parameters; returns `wchar_t*`.
+Borrows the command-line string for the current process. Both reads returned the same address and unchanged text. Converting the wide command line with the process ANSI code page matched the narrow text.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Observed behavior:** Verified by Func_Arguments_Environment.BorrowedCommandLine on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** compared the pointer with the process command line; rechecked the address and complete contents.
 - **Callers (261 across corpus):** `acgenral!NS_ConditionalApphelp::NotifyFn`, `acgenral!NS_RelaunchElevated::RelaunchElevated`, `acgenral!NS_RelaunchElevated::CmdLineMatch`, `adrclient!sub_18000EB3C`, `adrclient!sub_180011314`, `aemarebackup!File::SaveFileToCache`
 - **Signature:** `wchar_t* CBNT_WINAPI GetCommandLineW()`
 
-- **Returns:** The return value is a pointer to the command-line string for the current process.
-- **Status and boundary behavior** None observed in Build 26340 binary control flow (direct scalar/pointer return).
+- **Returns:** A pointer to terminated process-owned storage. Do not free or modify it.
+- **Status and boundary behavior** No size or status is returned. The observed pointer was non-null and its string was nonempty.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetCommandLineW();
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetCommandLineW().value();
 ```
 
 ### `kernelbase!GetCompressedFileSizeA`
@@ -12390,9 +12392,10 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `494` | **RVA:** `0xC8270` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexa)
 
-Retrieves a NetBIOS or DNS name associated with the local computer. The names are established at system startup, when the system reads them from the registry.
+Returns the computer name in a selected naming format. The fixture sized and copied the NetBIOS name and DNS host label independently, then compared the complete strings across both encodings.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Environment.NameFormats on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** NetBIOS name; DNS host name; queried and undersized each format; verified both copies; rejected the enumeration limit.
 - **Direct Callees:** `kernelbase!GetComputerNameExW`, `kernelbase!BasepUnicodeToAnsi`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (6 across corpus):** `advapi32!ReportEventA_Client`, `doclient!CDnsPeerRegistrar::GetDnsHostName`, `inetmib1!GetSysInfo`, `iscsiexe!DiscpGetEID`, `kernel32!GetComputerNameExAStub`, `ws2_32!gethostname`
@@ -12400,26 +12403,25 @@ Retrieves a NetBIOS or DNS name associated with the local computer. The names ar
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nameType` | `std::uint32_t` | `in` | `4/4B` | The type of name to be retrieved. This parameter is a value from the COMPUTER_NAME_FORMAT enumeration type. The following table provides additional information. |
-| 1 | `buffer` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the computer name or the cluster virtual server name. |
-| 2 | `nSize` | `std::uint32_t*` | `inout` | `8/4B` | On input, specifies the size of the buffer, in TCHARs . On output, receives the number of TCHARs copied to the destination buffer, not including the terminating null character. |
+| 0 | `nameType` | `std::uint32_t` | `in` | `4/4B` | COMPUTER_NAME_FORMAT selector such as ComputerNameNetBIOS or ComputerNameDnsHostname. |
+| 1 | `buffer` | `char*` | `out, opt` | `8/4B` | Destination for the selected name. May be null during the size query. |
+| 2 | `nSize` | `std::uint32_t*` | `inout` | `8/4B` | Supply space in bytes. On shortage this includes room for a terminator. On success it counts the name alone. |
 
-- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError . Possible values include the following.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_INTERNAL_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ENVVAR_NOT_FOUND`, `STATUS_INVALID_PARAMETER`, `STATUS_UNSUCCESSFUL`, `STATUS_BUFFER_OVERFLOW`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_ACCESS_DENIED`, `STATUS_INTERNAL_ERROR`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_VARIABLE_NOT_FOUND`
+- **Returns:** TRUE when the selected name is copied, FALSE on shortage or an invalid format.
+- **Status and boundary behavior** A null size query and one-unit shortage returned ERROR_MORE_DATA (234) with the required count. ComputerNameMax returned ERROR_INVALID_PARAMETER (87).
 ```cpp
-char bufferBuf[64]{};
-std::uint32_t nSizeVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetComputerNameExA(0U, bufferBuf, &nSizeVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+std::uint32_t size{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetComputerNameExA(ComputerNameDnsHostname, nullptr, &size).value();
 ```
 
 ### `kernelbase!GetComputerNameExW`
 
 **Kind:** `Function` | **Ordinal:** `495` | **RVA:** `0xC83A0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw)
 
-Retrieves a NetBIOS or DNS name associated with the local computer. The names are established at system startup, when the system reads them from the registry.
+Returns the computer name in a selected naming format. The fixture sized and copied the NetBIOS name and DNS host label independently, then compared the complete strings across both encodings.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `NameType & 0xFFFFFFFB`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlEnterCriticalSection`.
+- **Observed behavior:** Verified by Func_Arguments_Environment.NameFormats on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** NetBIOS name; DNS host name; queried and undersized each format; verified both copies; rejected the enumeration limit.
 - **Synchronization / Locks:** `RtlEnterCriticalSection`, `Critical Section`
 - **Direct Callees:** `ntdll!memmove`, `kernelbase!BasepGetValueFromReg`, `kernelbase!BasepGetNameFromReg`, `ntdll!wcslen`, `ntdll!RtlQueryEnvironmentVariable`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`, `kernelbase!GetComputerNameExW`, `kernelbase!BaseCreateVolatileNameInReg`, `ntdll!RtlEnterCriticalSection`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`
@@ -12428,17 +12430,15 @@ Retrieves a NetBIOS or DNS name associated with the local computer. The names ar
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nameType` | `std::uint32_t` | `in` | `4/4B` | The type of name to be retrieved. This parameter is a value from the COMPUTER_NAME_FORMAT enumeration type. The following table provides additional information. |
-| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the computer name or the cluster virtual server name. |
-| 2 | `nSize` | `std::uint32_t*` | `inout` | `8/4B` | On input, specifies the size of the buffer, in TCHARs . On output, receives the number of TCHARs copied to the destination buffer, not including the terminating null character. |
+| 0 | `nameType` | `std::uint32_t` | `in` | `4/4B` | COMPUTER_NAME_FORMAT selector such as ComputerNameNetBIOS or ComputerNameDnsHostname. |
+| 1 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Destination for the selected name. May be null during the size query. |
+| 2 | `nSize` | `std::uint32_t*` | `inout` | `8/4B` | Supply space in UTF-16 code units. On shortage this includes room for a terminator. On success it counts the name alone. |
 
-- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero. To get extended error information, call GetLastError . Possible values include the following.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_GEN_FAILURE`, `ERROR_FILE_NOT_FOUND`, `ERROR_ACCESS_DENIED`, `ERROR_INTERNAL_ERROR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`, `ERROR_STACK_BUFFER_OVERRUN`
+- **Returns:** TRUE when the selected name is copied, FALSE on shortage or an invalid format.
+- **Status and boundary behavior** A null size query and one-unit shortage returned ERROR_MORE_DATA (234) with the required count. ComputerNameMax returned ERROR_INVALID_PARAMETER (87).
 ```cpp
-wchar_t bufferBuf[64]{};
-std::uint32_t nSizeVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetComputerNameExW(0U, bufferBuf, &nSizeVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+std::uint32_t size{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetComputerNameExW(ComputerNameDnsHostname, nullptr, &size).value();
 ```
 
 ### `kernelbase!GetConsoleAliasA`
@@ -13428,9 +13428,10 @@ return result && *result != FALSE;
 
 **Kind:** `Function` | **Ordinal:** `534` | **RVA:** `0x1056B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getcurrentdirectory)
 
-Retrieves the current directory for the current process. In `kernelbase.dll`, it accepts 2 parameter(s) (`nBufferLength`, `buffer`); transitions via `NtClose`, `NtAlertThreadByThreadIdEx`; returns `std::uint32_t`.
+Copies the process working directory at the instant of the call. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.CurrentDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one byte short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `ntdll!RtlGetCurrentDirectory_U`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!RtlAllocateHeap`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (6 across corpus):** `kernel32!GetCurrentDirectoryAStub`, `mfc42!CRecentFileList::UpdateMenu`, `msvcrt!_chdir`, `msvcrt!_getdcwd_lk`, `msvcrt!_getdrive`, `sdengin2!sd_dzip_init`
@@ -13438,24 +13439,23 @@ Retrieves the current directory for the current process. In `kernelbase.dll`, it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | The length of the buffer for the current directory string, in TCHARs . The buffer length must include room for a terminating null character. |
-| 1 | `buffer` | `char*` | `out` | `8/4B` | A pointer to the buffer that receives the current directory string. This null-terminated string specifies the absolute path to the current directory. To determine the required buffer size, set this parameter to NULL and the nBufferLength parameter to 0. |
+| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
+| 1 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
 
-- **Returns:** If the function succeeds, the return value specifies the number of characters that are written to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ACCESS_DENIED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetCurrentDirectoryA(0U, bufferBuf);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetCurrentDirectoryA(0, nullptr).value();
 ```
 
 ### `kernelbase!GetCurrentDirectoryW`
 
 **Kind:** `Function` | **Ordinal:** `535` | **RVA:** `0xEA410` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getcurrentdirectory)
 
-Retrieves the current directory for the current process. In `kernelbase.dll`, it accepts 2 parameter(s) (`nBufferLength`, `buffer`); transitions via `NtClose`, `NtAlertThreadByThreadIdEx`; returns `std::uint32_t`.
+Copies the process working directory at the instant of the call. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Paths.CurrentDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one UTF-16 code unit short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `ntdll!RtlGetCurrentDirectory_U`
 - **Syscall Reach:** `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (95 across corpus):** `acgenral!AicLaunchAdminProcess`, `activationmanager!AicLaunchProcessWithIdentity`, `aemarebackup!Utility::VerifyAndNormalizeFilePath`, `aepic!Utility::VerifyAndNormalizeFilePath`, `apphelp!SdbGrabMatchingInfoEx`, `appmgmts!SupportLongFileName`
@@ -13463,15 +13463,13 @@ Retrieves the current directory for the current process. In `kernelbase.dll`, it
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | The length of the buffer for the current directory string, in TCHARs . The buffer length must include room for a terminating null character. |
-| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer that receives the current directory string. This null-terminated string specifies the absolute path to the current directory. To determine the required buffer size, set this parameter to NULL and the nBufferLength parameter to 0. |
+| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 1 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
 
-- **Returns:** If the function succeeds, the return value specifies the number of characters that are written to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetCurrentDirectoryW(0U, bufferBuf);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetCurrentDirectoryW(0, nullptr).value();
 ```
 
 ### `kernelbase!GetCurrentPackageApplicationContext`
@@ -14254,9 +14252,10 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `567` | **RVA:** `0xFAF70` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdiskfreespacea)
 
-Retrieves information about the specified disk, including the amount of free space on the disk.
+Returns the cluster geometry of a drive and its free and total cluster counts. The sector size, sectors per cluster and total cluster count matched the reference. Free clusters did not exceed the total.
 
-- **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.GeometryAndSpace on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried the system volume; selected the current drive with null; looked up a missing directory.
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!GetDiskFreeSpaceW`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (20 across corpus):** `adpsvc!GetDiskFreeSpaceA`, `aemarebackup!GetDiskFreeSpaceA_0`, `aepic!GetDiskFreeSpaceA_0`, `aidd!GetDiskFreeSpaceA_0`, `appfootprint!GetDiskFreeSpaceA_0`, `capabilityaccessmanager.desktop.storage!GetDiskFreeSpaceA_0`
@@ -14264,30 +14263,27 @@ Retrieves information about the specified disk, including the amount of free spa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rootPathName` | `const char*` | `in` | `8/4B` | The root directory of the disk for which information is to be returned. If this parameter is NULL , the function uses the root of the current disk. |
-| 1 | `sectorsPerCluster` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of sectors per cluster. |
-| 2 | `bytesPerSector` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes per sector. |
-| 3 | `numberOfFreeClusters` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the total number of free clusters on the disk that are available to the user who is associated with the calling thread. |
-| 4 | `totalNumberOfClusters` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the total number of clusters on the disk that are available to the user who is associated with the calling thread. If per-user disk quotas are in use, this value may be less than the total number of clusters on the disk. |
+| 0 | `rootPathName` | `const char*` | `in, opt` | `8/4B` | Root directory ending in a backslash. Null selects the drive of the process working directory. |
+| 1 | `sectorsPerCluster` | `std::uint32_t*` | `out` | `8/4B` | Sectors in each allocation unit. |
+| 2 | `bytesPerSector` | `std::uint32_t*` | `out` | `8/4B` | Number of bytes in each sector. |
+| 3 | `numberOfFreeClusters` | `std::uint32_t*` | `out` | `8/4B` | Free allocation units available to the caller at query time. |
+| 4 | `totalNumberOfClusters` | `std::uint32_t*` | `out` | `8/4B` | Total allocation units available to the caller. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REPARSE_POINT_NOT_RESOLVED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Returns:** TRUE when the requested drive data is available. FALSE on failure.
+- **Status and boundary behavior** A missing path beneath a temporary directory returned FALSE and ERROR_PATH_NOT_FOUND (3).
 ```cpp
-std::uint32_t sectorsPerClusterVal{};
-std::uint32_t bytesPerSectorVal{};
-std::uint32_t numberOfFreeClustersVal{};
-std::uint32_t totalNumberOfClustersVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceA("", &sectorsPerClusterVal, &bytesPerSectorVal, &numberOfFreeClustersVal, &totalNumberOfClustersVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+std::uint32_t sectors{}, sectorBytes{}, available{}, total{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceA(nullptr, &sectors, &sectorBytes, &available, &total).value();
 ```
 
 ### `kernelbase!GetDiskFreeSpaceExA`
 
 **Kind:** `Function` | **Ordinal:** `568` | **RVA:** `0x69FE0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdiskfreespaceexa)
 
-Retrieves information about the amount of space that is available on a disk volume, which is the total amount of space, the total amount of free space, and the total amount of free space available to the user that is associated with the calling thread.
+Measures caller-available space, capacity and free bytes on the volume that contains a directory. Capacity matched the independent query. Free-space counters can change during the query and were checked for alignment and bounds.
 
-- **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.GeometryAndSpace on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried the system volume; selected the current drive with null; looked up a missing directory; capacity only; free bytes only.
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!GetDiskFreeSpaceExW`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (5 across corpus):** `doclient!CDeviceProfile::_SetOptionsUnderLock`, `domiprov!CDeviceProfile::_SetOptionsUnderLock`, `kernel32!GetDiskFreeSpaceExA`, `sdengin2!RemainingDiskSpace`, `wininet!GetDiskInfoA`
@@ -14295,25 +14291,26 @@ Retrieves information about the amount of space that is available on a disk volu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `directoryName` | `const char*` | `in, opt` | `8/4B` | A directory on the disk. If this parameter is NULL , the function uses the root of the current disk. |
-| 1 | `freeBytesAvailableToCaller` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | A pointer to a variable that receives the total number of free bytes on a disk that are available to the user who is associated with the calling thread. |
-| 2 | `totalNumberOfBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | A pointer to a variable that receives the total number of bytes on a disk that are available to the user who is associated with the calling thread. |
-| 3 | `totalNumberOfFreeBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | A pointer to a variable that receives the total number of free bytes on a disk. This parameter can be NULL . |
+| 0 | `directoryName` | `const char*` | `in, opt` | `8/4B` | Directory on the selected volume. Null selects the working directory. |
+| 1 | `freeBytesAvailableToCaller` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Free bytes currently available to this caller, subject to quota. |
+| 2 | `totalNumberOfBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Total bytes available to this caller on the volume. |
+| 3 | `totalNumberOfFreeBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Free bytes across the volume, independent of this caller's quota. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero (0). To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_SUCCESS`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_IO_REPARSE_TAG_NOT_HANDLED`, `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_REPARSE_POINT_NOT_RESOLVED`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Returns:** TRUE on success, FALSE on failure.
+- **Status and boundary behavior** A missing path beneath a temporary directory returned FALSE and ERROR_PATH_NOT_FOUND (3).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceExA("", nullptr, nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+ULARGE_INTEGER capacity{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceExA(nullptr, nullptr, &capacity, nullptr).value();
 ```
 
 ### `kernelbase!GetDiskFreeSpaceExW`
 
 **Kind:** `Function` | **Ordinal:** `569` | **RVA:** `0x6A4A0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdiskfreespaceexw)
 
-Retrieves information about the amount of space that is available on a disk volume, which is the total amount of space, the total amount of free space, and the total amount of free space available to the user that is associated with the calling thread.
+Measures caller-available space, capacity and free bytes on the volume that contains a directory. Capacity matched the independent query. Free-space counters can change during the query and were checked for alignment and bounds.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.GeometryAndSpace on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried the system volume; selected the current drive with null; looked up a missing directory; capacity only; free bytes only.
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!RtlFreeHeap`, `ntdll!NtQueryVolumeInformationFile`, `ntdll!NtClose`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (146 across corpus):** `aidd!ConfigurationControl::GetSystemFreeDiskMB`, `appfootprint!LoggerBase_CheckMinimumDiskRequirement`, `appxdeploymentclient!<lambda_fe673da846213d940114cea95ca22254>::operator(`, `appxdeploymentclient!StateRepository::ErrorHandling::details::OnSqliteErr`, `appxdeploymentextensions.desktop!sub_18010E568`, `appxdeploymentextensions.onecore!StateRepository::ErrorHandling::details::OnSqliteErr`
@@ -14321,25 +14318,26 @@ Retrieves information about the amount of space that is available on a disk volu
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `directoryName` | `const wchar_t*` | `in, opt` | `8/4B` | A directory on the disk. If this parameter is NULL , the function uses the root of the current disk. |
-| 1 | `freeBytesAvailableToCaller` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | A pointer to a variable that receives the total number of free bytes on a disk that are available to the user who is associated with the calling thread. |
-| 2 | `totalNumberOfBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | A pointer to a variable that receives the total number of bytes on a disk that are available to the user who is associated with the calling thread. |
-| 3 | `totalNumberOfFreeBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | A pointer to a variable that receives the total number of free bytes on a disk. This parameter can be NULL . |
+| 0 | `directoryName` | `const wchar_t*` | `in, opt` | `8/4B` | Directory on the selected volume. Null selects the working directory. |
+| 1 | `freeBytesAvailableToCaller` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Free bytes currently available to this caller, subject to quota. |
+| 2 | `totalNumberOfBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Total bytes available to this caller on the volume. |
+| 3 | `totalNumberOfFreeBytes` | `ULARGE_INTEGER*` | `out, opt` | `8/4B` | Free bytes across the volume, independent of this caller's quota. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero (0). To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`
+- **Returns:** TRUE on success, FALSE on failure.
+- **Status and boundary behavior** A missing path beneath a temporary directory returned FALSE and ERROR_PATH_NOT_FOUND (3).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceExW(L"", nullptr, nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+ULARGE_INTEGER capacity{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceExW(nullptr, nullptr, &capacity, nullptr).value();
 ```
 
 ### `kernelbase!GetDiskFreeSpaceW`
 
 **Kind:** `Function` | **Ordinal:** `570` | **RVA:** `0xFB000` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdiskfreespacew)
 
-Retrieves information about the specified disk, including the amount of free space on the disk.
+Returns the cluster geometry of a drive and its free and total cluster counts. The sector size, sectors per cluster and total cluster count matched the reference. Free clusters did not exceed the total.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.GeometryAndSpace on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried the system volume; selected the current drive with null; looked up a missing directory.
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!RtlFreeHeap`, `ntdll!NtQueryVolumeInformationFile`, `ntdll!NtClose`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (73 across corpus):** `adpsvc!GetDiskFreeSpaceW`, `aemarebackup!GetDiskFreeSpaceW_0`, `aepic!GetDiskFreeSpaceW_0`, `aidd!GetDiskFreeSpaceW_0`, `appfootprint!GetDiskFreeSpaceW_0`, `appxdeploymentclient!Common::Deployment::VolumeManager::GetVolumeClusterS`
@@ -14347,21 +14345,17 @@ Retrieves information about the specified disk, including the amount of free spa
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rootPathName` | `const wchar_t*` | `in` | `8/4B` | The root directory of the disk for which information is to be returned. If this parameter is NULL , the function uses the root of the current disk. |
-| 1 | `sectorsPerCluster` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of sectors per cluster. |
-| 2 | `bytesPerSector` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the number of bytes per sector. |
-| 3 | `numberOfFreeClusters` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the total number of free clusters on the disk that are available to the user who is associated with the calling thread. |
-| 4 | `totalNumberOfClusters` | `std::uint32_t*` | `out` | `8/4B` | A pointer to a variable that receives the total number of clusters on the disk that are available to the user who is associated with the calling thread. If per-user disk quotas are in use, this value may be less than the total number of clusters on the disk. |
+| 0 | `rootPathName` | `const wchar_t*` | `in, opt` | `8/4B` | Root directory ending in a backslash. Null selects the drive of the process working directory. |
+| 1 | `sectorsPerCluster` | `std::uint32_t*` | `out` | `8/4B` | Sectors in each allocation unit. |
+| 2 | `bytesPerSector` | `std::uint32_t*` | `out` | `8/4B` | Number of bytes in each sector. |
+| 3 | `numberOfFreeClusters` | `std::uint32_t*` | `out` | `8/4B` | Free allocation units available to the caller at query time. |
+| 4 | `totalNumberOfClusters` | `std::uint32_t*` | `out` | `8/4B` | Total allocation units available to the caller. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_INVALID_PARAMETER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`
+- **Returns:** TRUE when the requested drive data is available. FALSE on failure.
+- **Status and boundary behavior** A missing path beneath a temporary directory returned FALSE and ERROR_PATH_NOT_FOUND (3).
 ```cpp
-std::uint32_t sectorsPerClusterVal{};
-std::uint32_t bytesPerSectorVal{};
-std::uint32_t numberOfFreeClustersVal{};
-std::uint32_t totalNumberOfClustersVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceW(L"", &sectorsPerClusterVal, &bytesPerSectorVal, &numberOfFreeClustersVal, &totalNumberOfClustersVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+std::uint32_t sectors{}, sectorBytes{}, available{}, total{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetDiskFreeSpaceW(nullptr, &sectors, &sectorBytes, &available, &total).value();
 ```
 
 ### `kernelbase!GetDiskSpaceInformationA`
@@ -14444,9 +14438,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `574` | **RVA:** `0x6A110` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdrivetypea)
 
-Determines whether a disk drive is a removable, fixed, CD-ROM, RAM disk, or network drive. To determine whether a drive is a USB-type drive, call SetupDiGetDeviceRegistryProperty and specify the SPDRP_REMOVAL_POLICY property.
+Classifies the device associated with a drive root. The system volume reported DRIVE_FIXED. Passing null matched the independent lookup of the current drive.
 
-- **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.DriveTypes on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** system drive root; current drive via null; invalid drive root.
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!GetDriveTypeW`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`
 - **Callers (9 across corpus):** `kernel32!GetDriveTypeA`, `msvcrt!_stat64`, `msvcrt!_stat64i32`, `msvcrt!_validdrive`, `sdengin2!IsMediaRemovable`, `sdengin2!IsMediaWritable`
@@ -14454,22 +14449,22 @@ Determines whether a disk drive is a removable, fixed, CD-ROM, RAM disk, or netw
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rootPathName` | `const char*` | `in, opt` | `8/4B` | The root directory for the drive. A trailing backslash is required. If this parameter is NULL , the function uses the root of the current directory. |
+| 0 | `rootPathName` | `const char*` | `in, opt` | `8/4B` | Root directory ending in a backslash. Null selects the drive of the process working directory. |
 
-- **Returns:** The return value specifies the type of drive, which can be one of the following values.
-- **Possible Error / Status Codes:** `STATUS_FILE_IS_A_DIRECTORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** A drive-type code. DRIVE_NO_ROOT_DIR distinguishes an unresolvable root from a fixed drive.
+- **Status and boundary behavior** A question mark in place of the drive letter returned DRIVE_NO_ROOT_DIR (1).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetDriveTypeA("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetDriveTypeA(nullptr).value();
 ```
 
 ### `kernelbase!GetDriveTypeW`
 
 **Kind:** `Function` | **Ordinal:** `575` | **RVA:** `0x1D7A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdrivetypew)
 
-Determines whether a disk drive is a removable, fixed, CD-ROM, RAM disk, or network drive. To determine whether a drive is a USB-type drive, call SetupDiGetDeviceRegistryProperty and specify the SPDRP_REMOVAL_POLICY property.
+Classifies the device associated with a drive root. The system volume reported DRIVE_FIXED. Passing null matched the independent lookup of the current drive.
 
-- **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Reads process state from `PEB` (`NtCurrentPeb()`); Dispatches `switch ((int)FsInformation)` across 6 case(s) (incl. `2`, `3`, `7`, `18`, `20`, `36`).
+- **Observed behavior:** Verified by Func_Arguments_Volumes.DriveTypes on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** system drive root; current drive via null; invalid drive root.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlUpcaseUnicodeChar`, `ntdll!NtQueryInformationProcess`, `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!NtOpenFile`, `ntdll!NtOpenSymbolicLinkObject`, `ntdll!NtQuerySymbolicLinkObject`, `ntdll!NtClose`, `ntdll!RtlFreeHeap`, `kernelbase!BasepGetVolumeNameFromReparsePoint`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`
 - **Callers (306 across corpus):** `acgenral!AicpExpandMappedDrive`, `activationmanager!AicpExpandMappedDrive`, `adrclient!sub_18000B060`, `apphelp!AllowPermLayer`, `apphelp!AslPathIsOnRemovableMedia`, `apphelp!GetDriveTypeW_0`
@@ -14477,13 +14472,12 @@ Determines whether a disk drive is a removable, fixed, CD-ROM, RAM disk, or netw
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rootPathName` | `const wchar_t*` | `in, opt` | `8/4B` | The root directory for the drive. A trailing backslash is required. If this parameter is NULL , the function uses the root of the current directory. |
+| 0 | `rootPathName` | `const wchar_t*` | `in, opt` | `8/4B` | Root directory ending in a backslash. Null selects the drive of the process working directory. |
 
-- **Returns:** The return value specifies the type of drive, which can be one of the following values.
-- **Possible Error / Status Codes:** `STATUS_FILE_IS_A_DIRECTORY`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Returns:** A drive-type code. DRIVE_NO_ROOT_DIR distinguishes an unresolvable root from a fixed drive.
+- **Status and boundary behavior** A question mark in place of the drive letter returned DRIVE_NO_ROOT_DIR (1).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetDriveTypeW(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetDriveTypeW(nullptr).value();
 ```
 
 ### `kernelbase!GetDurationFormatEx`
@@ -14674,69 +14668,79 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `584` | **RVA:** `0x111B10` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentstrings)
 
-Retrieves the environment variables for the current process. In `kernelbase.dll`, it takes no parameters; transitions via `NtAlertThreadByThreadIdEx`, `NtClose`; returns `char*`.
+The undecorated export produced a narrow environment snapshot. Copies the process environment into a block of terminated name-value strings with an additional zero at the end. A previously retrieved block retained its original entry after the variable changed.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquirePebLock`.
+- **Observed behavior:** Verified by Func_Arguments_Environment.LegacySnapshot on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** captured the initial variable assignment; compared the original and replacement snapshots.
 - **Synchronization / Locks:** `RtlAcquirePebLock`
 - **Direct Callees:** `ntdll!RtlAcquirePebLock`, `ntdll!wcslen`, `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!RtlReleasePebLock`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlAllocateHeap`, `ntdll!RtlUnicodeToOemN`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtQueryDebugFilterState`, `NtRaiseException`, `NtSetEventEx`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `kernel32!GetEnvironmentStringsStub`, `kernel32!GetEnvironmentStrings_1`
 - **Signature:** `char* CBNT_WINAPI GetEnvironmentStrings()`
 
-- **Returns:** If the function succeeds, the return value is a pointer to the environment block of the current process. If the function fails, the return value is NULL.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_OWNER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_MORE_DATA`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Returns:** Returns a block of narrow strings. Release this block with FreeEnvironmentStringsA.
+- **Status and boundary behavior** A null pointer signals failure. Both independently acquired blocks contained the expected entry.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetEnvironmentStrings();
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetEnvironmentStrings().value();
+if (result) {
+    const auto released = CbNt::Layers::KernelBase::InvokeFreeEnvironmentStringsA(result).value();
+}
 ```
 
 ### `kernelbase!GetEnvironmentStringsA`
 
 **Kind:** `Function` | **Ordinal:** `585` | **RVA:** `0x111B10` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentstrings)
 
-Retrieves the environment variables for the current process. In `kernelbase.dll`, it takes no parameters; transitions via `NtAlertThreadByThreadIdEx`, `NtClose`; returns `char*`.
+Copies the process environment into a block of terminated name-value strings with an additional zero at the end. A previously retrieved block retained its original entry after the variable changed.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquirePebLock`.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** captured the initial variable assignment; compared the original and replacement snapshots.
 - **Synchronization / Locks:** `RtlAcquirePebLock`
 - **Direct Callees:** `ntdll!RtlAcquirePebLock`, `ntdll!wcslen`, `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!RtlReleasePebLock`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlAllocateHeap`, `ntdll!RtlUnicodeToOemN`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinue`, `NtCreateEvent`, `NtQueryDebugFilterState`, `NtRaiseException`, `NtSetEventEx`, `NtSetInformationThread`
 - **Callers (2 across corpus):** `kernel32!GetEnvironmentStringsStub`, `kernel32!GetEnvironmentStrings_1`
 - **Signature:** `char* CBNT_WINAPI GetEnvironmentStringsA()`
 
-- **Returns:** If the function succeeds, the return value is a pointer to the environment block of the current process. If the function fails, the return value is NULL.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_OWNER`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_MORE_DATA`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Returns:** Returns a pointer to the block. Release it exactly once using the matching FreeEnvironmentStrings variant.
+- **Status and boundary behavior** A null pointer signals failure. Both independently acquired blocks contained the expected entry.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetEnvironmentStringsA();
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetEnvironmentStringsA().value();
+if (result) {
+    const auto released = CbNt::Layers::KernelBase::InvokeFreeEnvironmentStringsA(result).value();
+}
 ```
 
 ### `kernelbase!GetEnvironmentStringsW`
 
 **Kind:** `Function` | **Ordinal:** `586` | **RVA:** `0xDC8A0` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentstringsw)
 
-Retrieves the environment variables for the current process. In `kernelbase.dll`, it takes no parameters; transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `wchar_t*`.
+Copies the process environment into a block of terminated name-value strings with an additional zero at the end. A previously retrieved block retained its original entry after the variable changed.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory; Acquires synchronization primitive(s): `RtlAcquirePebLock`.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** captured the initial variable assignment; compared the original and replacement snapshots.
 - **Synchronization / Locks:** `RtlAcquirePebLock`
 - **Direct Callees:** `ntdll!RtlAcquirePebLock`, `ntdll!wcslen`, `ntdll!RtlAllocateHeap`, `ntdll!memmove`, `ntdll!RtlReleasePebLock`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (48 across corpus):** `acwinrt!__crtGetEnvironmentStringsA`, `apphelp!SdbGetMatchingExe`, `apphelp!SdbpFindPlatformMatch`, `applicationtargetedfeaturedatabase!winrt::Windows::Internal::ApplicationTargetedFeature`, `appventsubsystems64!CreateProcessCommandBase::SetCurrentDirAndEnvBlock`, `audiokse!sub_180042038`
 - **Signature:** `wchar_t* CBNT_WINAPI GetEnvironmentStringsW()`
 
-- **Returns:** If the function succeeds, the return value is a pointer to the environment block of the current process. If the function fails, the return value is NULL.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`
+- **Returns:** Returns a pointer to the block. Release it exactly once using the matching FreeEnvironmentStrings variant.
+- **Status and boundary behavior** A null pointer signals failure. Both independently acquired blocks contained the expected entry.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetEnvironmentStringsW();
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetEnvironmentStringsW().value();
+if (result) {
+    const auto released = CbNt::Layers::KernelBase::InvokeFreeEnvironmentStringsW(result).value();
+}
 ```
 
 ### `kernelbase!GetEnvironmentVariableA`
 
 **Kind:** `Function` | **Ordinal:** `587` | **RVA:** `0xDEE70` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea)
 
-Retrieves the contents of the specified variable from the environment block of the calling process.
+Reads a named process environment variable. The test matched the name across case, checked each replacement and distinguished the empty string from a missing variable.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried size; one unit short; copied by lower-case name; read a replacement value; read an empty value; queried after deletion.
 - **Direct Callees:** `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlAllocateHeap`, `ntdll!RtlQueryEnvironmentVariable_U`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlFreeHeap`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlxUnicodeStringToOemSize`, `ntdll!RtlUnicodeStringToAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (25 across corpus):** `acgenral!NS_ProcessorCountLie2::SetEnvVar`, `acgenral!NS_ProcessorCountLieForHybridCPU::SetEnvVar`, `actionqueue!EvaluateExeName`, `crypt32!I_CryptIsProcessDetachFreeLibrary`, `cryptnet!I_CryptnetIsProcessDetachFreeLibrary`, `crypttpmeksvc!eksvcGetLogFileNameA`
@@ -14744,25 +14748,24 @@ Retrieves the contents of the specified variable from the environment block of t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `name` | `const char*` | `in, opt` | `8/4B` | The name of the environment variable. |
-| 1 | `buffer` | `char*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the contents of the specified environment variable as a null-terminated string. An environment variable has a maximum size limit of 32,767 characters, including the null-terminating character. |
-| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the *lpBuffer* parameter, including the null-terminating character, in characters. |
+| 0 | `name` | `const char*` | `in` | `8/4B` | Environment variable name without percent delimiters or an equals sign. Lookup ignores case. |
+| 1 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the value and a trailing zero. Pass null for the zero-capacity query. |
+| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the number of characters stored in the buffer pointed to by *lpBuffer*, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it. Empty and missing values both returned zero.
+- **Status and boundary behavior** An empty value wrote a terminating zero and left the preloaded last error unchanged. After deletion the query returned zero with ERROR_ENVVAR_NOT_FOUND (203).
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetEnvironmentVariableA("", bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetEnvironmentVariableA("SystemRoot", nullptr, 0).value();
 ```
 
 ### `kernelbase!GetEnvironmentVariableW`
 
 **Kind:** `Function` | **Ordinal:** `588` | **RVA:** `0xDD9C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-getenvironmentvariablew)
 
-Retrieves the contents of the specified variable from the environment block of the calling process.
+Reads a named process environment variable. The test matched the name across case, checked each replacement and distinguished the empty string from a missing variable.
 
-- **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried size; one unit short; copied by lower-case name; read a replacement value; read an empty value; queried after deletion.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlQueryEnvironmentVariable`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (201 across corpus):** `aadtb!FileSystem::GetRequiredEnvVar`, `acgenral!NS_DisableWindowsDefender::APIHook_RegisterServiceCt`, `acgenral!ShimLib::IsRunLevelManifested`, `acgenral!NS_InstallComponent::NotifyFn`, `acgenral!NS_RedirectShortCut::NotifyFn`, `acwinrt!NS_Arm64WowProcess2Lie::ShimMain`
@@ -14770,16 +14773,14 @@ Retrieves the contents of the specified variable from the environment block of t
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `name` | `const wchar_t*` | `in, opt` | `8/4B` | The name of the environment variable. |
-| 1 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the contents of the specified environment variable as a null-terminated string. |
-| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer pointed to by the lpBuffer parameter, including the null-terminating character, in characters. |
+| 0 | `name` | `const wchar_t*` | `in` | `8/4B` | Environment variable name without percent delimiters or an equals sign. Lookup ignores case. |
+| 1 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the value and a trailing zero. Pass null for the zero-capacity query. |
+| 2 | `nSize` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the number of characters stored in the buffer pointed to by lpBuffer , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_ENVVAR_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_GEN_FAILURE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_NOACCESS`, `ERROR_BAD_LENGTH`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it. Empty and missing values both returned zero.
+- **Status and boundary behavior** An empty value wrote a terminating zero and left the preloaded last error unchanged. After deletion the query returned zero with ERROR_ENVVAR_NOT_FOUND (203).
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetEnvironmentVariableW(L"", bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetEnvironmentVariableW(L"SystemRoot", nullptr, 0).value();
 ```
 
 ### `kernelbase!GetEraNameCountedString`
@@ -15058,9 +15059,10 @@ if (auto res = CbNt::Layers::KernelBase::InvokeGetFeatureTogglesChangeToken(); !
 
 **Kind:** `Function` | **Ordinal:** `600` | **RVA:** `0x5B2B0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileattributesa)
 
-Retrieves file system attributes for a specified file or directory. To get more attribute information, use the GetFileAttributesEx function. To perform this operation as a transacted operation, use the GetFileAttributesTransacted function.
+Reads the attribute mask of a named file or directory. The file mask matched the extended query and the parent directory had FILE_ATTRIBUTE_DIRECTORY set.
 
-- **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Paths.Attributes on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** read file attributes; checked the directory bit on the parent; missing file set error 2.
 - **Direct Callees:** `ntdll!RtlInitAnsiStringEx`, `kernelbase!GetFileAttributesW`, `ntdll!RtlFreeAnsiString`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (61 across corpus):** `acgenral!NS_CorrectFilePaths::APIHook_MoveFileA`, `acgenral!NS_CorrectFilePaths::APIHook_MoveFileExA`, `acgenral!NS_CorrectFilePaths::APIHook_MoveFileWithProgressA`, `acgenral!NS_PreCopyFile::CopySingleFile`, `adpsvc!GetFileAttributesA`, `aemarebackup!GetFileAttributesA_0`
@@ -15068,38 +15070,38 @@ Retrieves file system attributes for a specified file or directory. To get more 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const char*` | `in` | `8/4B` | The name of the file or directory. By default, the name is limited to MAX_PATH characters. |
+| 0 | `fileName` | `const char*` | `in` | `8/4B` | Terminated filesystem path supplied by the caller. |
 
-- **Returns:** If the function succeeds, the return value contains the attributes of the specified file or directory.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_PATH_NOT_FOUND`
+- **Returns:** A 32-bit attribute mask, or INVALID_FILE_ATTRIBUTES on failure.
+- **Status and boundary behavior** A missing leaf returned INVALID_FILE_ATTRIBUTES and ERROR_FILE_NOT_FOUND (2).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetFileAttributesA("");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetFileAttributesA(".").value();
 ```
 
 ### `kernelbase!GetFileAttributesExA`
 
 **Kind:** `Function` | **Ordinal:** `601` | **RVA:** `0x696E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileattributesexa)
 
-Retrieves attributes for a specified file or directory. To perform this operation as a transacted operation, use the GetFileAttributesTransacted function.
+Reads attributes, file times and the 64-bit length of a path into a WIN32_FILE_ATTRIBUTE_DATA record. The test verified a seven-byte file, its creation and write times, and its parent directory.
 
-- **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation.
+- **Observed behavior:** Verified by Func_Arguments_Paths.Attributes on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** read file attributes; checked the directory bit on the parent; missing file set error 2; rejected the enumeration limit.
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!GetFileAttributesExW`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (5 across corpus):** `kernel32!GetFileAttributesExA`, `sdengin2!GetTheFileTime`, `sdengin2!filetime`, `sdengin2!stat32`, `zipfldr!filetime`
-- **Signature:** `std::int32_t CBNT_WINAPI GetFileAttributesExA(const char* fileName, std::uint32_t fInfoLevelId, void* fileInformation)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetFileAttributesExA(const char* fileName, std::uint32_t fInfoLevelId, WIN32_FILE_ATTRIBUTE_DATA* fileInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const char*` | `in` | `8/4B` | The name of the file or directory. By default, the name is limited to MAX_PATH characters. |
-| 1 | `fInfoLevelId` | `std::uint32_t` | `in` | `4/4B` | A class of attribute information to retrieve. This parameter can be the following value from the GET_FILEEX_INFO_LEVELS enumeration. |
-| 2 | `fileInformation` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the attribute information. The type of attribute information that is stored into this buffer is determined by the value of fInfoLevelId . |
+| 0 | `fileName` | `const char*` | `in` | `8/4B` | Terminated filesystem path supplied by the caller. |
+| 1 | `fInfoLevelId` | `std::uint32_t` | `in` | `4/4B` | GetFileExInfoStandard selects the file attribute record. The upper-bound enumerator is invalid. |
+| 2 | `fileInformation` | `WIN32_FILE_ATTRIBUTE_DATA*` | `out` | `8/4B` | Receives the file attributes, timestamps, and high and low words of the file size. |
 
-- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero (0). To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `STATUS_NO_MEMORY`, `STATUS_INSUFFICIENT_RESOURCES`, `STATUS_NAME_TOO_LONG`, `STATUS_SUCCESS`, `STATUS_OBJECT_TYPE_MISMATCH`, `STATUS_DATATYPE_MISALIGNMENT`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_SECURITY_DESCR`
+- **Returns:** TRUE after writing the standard information record. FALSE indicates failure.
+- **Status and boundary behavior** A missing file produced ERROR_FILE_NOT_FOUND (2). GetFileExMaxInfoLevel produced ERROR_INVALID_PARAMETER (87). GetFileExInfoStandard is the sole supported information level tested.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetFileAttributesExA("", 0U, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+WIN32_FILE_ATTRIBUTE_DATA info{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetFileAttributesExA(".", GetFileExInfoStandard, &info).value();
 ```
 
 ### `kernelbase!GetFileAttributesExFromAppW`
@@ -15131,34 +15133,36 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `603` | **RVA:** `0x1C320` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileattributesexw)
 
-Retrieves attributes for a specified file or directory. To perform this operation as a transacted operation, use the GetFileAttributesTransacted function.
+Reads attributes, file times and the 64-bit length of a path into a WIN32_FILE_ATTRIBUTE_DATA record. The test verified a seven-byte file, its creation and write times, and its parent directory.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Paths.Attributes on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** read file attributes; checked the directory bit on the parent; missing file set error 2; rejected the enumeration limit.
 - **Direct Callees:** `ntdll!RtlDosPathNameToRelativeNtPathName_U_WithStatus`, `ntdll!NtQueryFullAttributesFile`, `ntdll!RtlReleaseRelativeName`, `ntdll!RtlFreeHeap`, `kernelbase!BaseSetLastNTError`, `kernelbase!IsBrokeredCreateDirectoryWPresent`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (261 across corpus):** `admtmpl!CreateNestedDirectoryEx`, `adpsvc!GetFileAttributesExW`, `aemarebackup!Windows::Compat::Inventory::MareDataWriter::UpdateCa`, `aemarebackup!GetFileAttributesExW_0`, `aepic!GetFileAttributesExW_0`, `aidd!GetFileAttributesExW_0`
-- **Signature:** `std::int32_t CBNT_WINAPI GetFileAttributesExW(const wchar_t* fileName, std::uint32_t fInfoLevelId, void* fileInformation)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetFileAttributesExW(const wchar_t* fileName, std::uint32_t fInfoLevelId, WIN32_FILE_ATTRIBUTE_DATA* fileInformation)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The name of the file or directory. By default, the name is limited to MAX_PATH characters. |
-| 1 | `fInfoLevelId` | `std::uint32_t` | `in` | `4/4B` | A class of attribute information to retrieve. This parameter can be the following value from the GET_FILEEX_INFO_LEVELS enumeration. |
-| 2 | `fileInformation` | `void*` | `out` | `8/4B` | A pointer to a buffer that receives the attribute information. The type of attribute information that is stored into this buffer is determined by the value of fInfoLevelId . |
+| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Terminated filesystem path supplied by the caller. |
+| 1 | `fInfoLevelId` | `std::uint32_t` | `in` | `4/4B` | GetFileExInfoStandard selects the file attribute record. The upper-bound enumerator is invalid. |
+| 2 | `fileInformation` | `WIN32_FILE_ATTRIBUTE_DATA*` | `out` | `8/4B` | Receives the file attributes, timestamps, and high and low words of the file size. |
 
-- **Returns:** If the function succeeds, the return value is a nonzero value. If the function fails, the return value is zero (0). To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`
+- **Returns:** TRUE after writing the standard information record. FALSE indicates failure.
+- **Status and boundary behavior** A missing file produced ERROR_FILE_NOT_FOUND (2). GetFileExMaxInfoLevel produced ERROR_INVALID_PARAMETER (87). GetFileExInfoStandard is the sole supported information level tested.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetFileAttributesExW(L"", 0U, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+WIN32_FILE_ATTRIBUTE_DATA info{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetFileAttributesExW(L".", GetFileExInfoStandard, &info).value();
 ```
 
 ### `kernelbase!GetFileAttributesW`
 
 **Kind:** `Function` | **Ordinal:** `604` | **RVA:** `0x5B360` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileattributesw)
 
-Retrieves file system attributes for a specified file or directory. To get more attribute information, use the GetFileAttributesEx function. To perform this operation as a transacted operation, use the GetFileAttributesTransacted function.
+Reads the attribute mask of a named file or directory. The file mask matched the extended query and the parent directory had FILE_ATTRIBUTE_DIRECTORY set.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Paths.Attributes on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** read file attributes; checked the directory bit on the parent; missing file set error 2.
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U_WithStatus`, `ntdll!NtQueryAttributesFile`, `ntdll!RtlFreeHeap`, `ntdll!RtlIsDosDeviceName_U`, `kernelbase!BaseSetLastNTError`, `kernelbase!IsBrokeredCreateDirectoryWPresent`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (1,443 across corpus):** `acgenral!NS_CorrectFilePaths::APIHook_MoveFileExW`, `acgenral!NS_CorrectFilePaths::APIHook_MoveFileW`, `acgenral!NS_CorrectFilePaths::APIHook_MoveFileWithProgressW`, `acgenral!ShimLib::AppAndCommandLine::GetAppnameAndCommandline`, `acgenral!ShimLib::CorrectPathChangesBase::RedirectRootW`, `actionqueue!CheckFileExistence`
@@ -15166,13 +15170,12 @@ Retrieves file system attributes for a specified file or directory. To get more 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The name of the file or directory. By default, the name is limited to MAX_PATH characters. |
+| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Terminated filesystem path supplied by the caller. |
 
-- **Returns:** If the function succeeds, the return value contains the attributes of the specified file or directory.
-- **Possible Error / Status Codes:** `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `ERROR_PATH_NOT_FOUND`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`, `ERROR_NOACCESS`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`
+- **Returns:** A 32-bit attribute mask, or INVALID_FILE_ATTRIBUTES on failure.
+- **Status and boundary behavior** A missing leaf returned INVALID_FILE_ATTRIBUTES and ERROR_FILE_NOT_FOUND (2).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetFileAttributesW(L"");
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetFileAttributesW(L".").value();
 ```
 
 ### `kernelbase!GetFileInformationByHandle`
@@ -15678,9 +15681,11 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `624` | **RVA:** `0x10AB90` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfinalpathnamebyhandlea)
 
-Retrieves the final path for the specified file. For more information about file and path names, see Naming a File .
+Resolves a live file handle to a path with the requested name and volume format. Both DOS forms, the NT device form and the volume-relative form identified the same temporary file.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.FinalPathFromOpenFile on build 26340.10032 in x64 and Win32 processes.
+- **Documentation difference** Microsoft Learn includes the final zero in the short-buffer count. For all four tested modes on build 26340 the ANSI result excluded it. A buffer of that exact length was unchanged.
+- **Internal Behavior / Modes:** normalized DOS path; opened DOS path; native volume prefix; volume-relative path; queried, undersized and filled buffers; conflicting volume flags; null file handle.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `kernelbase!GetFinalPathNameByHandleW`, `ntdll!wcslen`, `ntdll!memmove`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (3 across corpus):** `kernel32!GetFinalPathNameByHandleA`, `rtutils!CreateTracingDirectoryA`, `rtutils!TraceVerifyFileIsNotALinkA`
@@ -15688,26 +15693,28 @@ Retrieves the final path for the specified file. For more information about file
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hFile` | `HANDLE` | `in` | `8/4B` | A handle to a file or directory. |
-| 1 | `filePath` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the path of hFile . |
-| 2 | `cchFilePath` | `std::uint32_t` | `in` | `4/4B` | The size of lpszFilePath , in TCHAR s. This value must include a NULL termination character. |
-| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The type of result to return. This parameter can be one of the following values. This parameter can also include one of the following values. |
+| 0 | `hFile` | `HANDLE` | `in` | `8/4B` | Open file handle retained by the caller during the query. |
+| 1 | `filePath` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 2 | `cchFilePath` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
+| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Select the opened or normalized name and exactly one volume representation. |
 
-- **Returns:** If the function succeeds, the return value is the length of the string received by lpszFilePath , in TCHAR s.
-- **Possible Error / Status Codes:** `ERROR_PATH_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** On this build both the size query and the full copy returned the byte length without NUL. Allow one extra byte for the terminator.
+- **Status and boundary behavior** Combining VOLUME_NAME_GUID and VOLUME_NAME_NT returned zero with ERROR_INVALID_PARAMETER (87). A null file handle returned zero with ERROR_INVALID_HANDLE (6).
 ```cpp
-char filePathBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetFinalPathNameByHandleA(nullptr, filePathBuf, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+auto invoke = [](HANDLE file) {
+    const auto result = CbNt::Layers::KernelBase::InvokeGetFinalPathNameByHandleA(file, nullptr, 0, VOLUME_NAME_DOS).value();
+    return result;
+};
 ```
 
 ### `kernelbase!GetFinalPathNameByHandleW`
 
 **Kind:** `Function` | **Ordinal:** `625` | **RVA:** `0x20EA0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfinalpathnamebyhandlew)
 
-Retrieves the final path for the specified file. For more information about file and path names, see Naming a File .
+Resolves a live file handle to a path with the requested name and volume format. Both DOS forms, the NT device form and the volume-relative form identified the same temporary file.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.FinalPathFromOpenFile on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** normalized DOS path; opened DOS path; native volume prefix; volume-relative path; queried, undersized and filled buffers; conflicting volume flags; null file handle.
 - **Direct Callees:** `ntdll!memmove`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!NtQueryInformationFile`, `ntdll!wcslen`, `ntdll!NtQueryObject`, `kernelbase!BasepGetVolumeDosLetterNameFromNTName`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`, `kernelbase!BasepGetVolumeGUIDFromNTName`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
 - **Callers (177 across corpus):** `aepic!PicRetrieveFileInfoHandle`, `apphelp!Insp_SendNewFileEvent`, `appidapi!AiGetFullImagePath`, `appidsvc!sub_180005810`, `appinfo!sub_18000FECC`, `appinfo!sub_1800142B4`
@@ -15715,71 +15722,70 @@ Retrieves the final path for the specified file. For more information about file
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hFile` | `HANDLE` | `in` | `8/4B` | A handle to a file or directory. |
-| 1 | `filePath` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the path of hFile . |
-| 2 | `cchFilePath` | `std::uint32_t` | `in` | `4/4B` | The size of lpszFilePath , in TCHAR s. This value must include a NULL termination character. |
-| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | The type of result to return. This parameter can be one of the following values. This parameter can also include one of the following values. |
+| 0 | `hFile` | `HANDLE` | `in` | `8/4B` | Open file handle retained by the caller during the query. |
+| 1 | `filePath` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 2 | `cchFilePath` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Select the opened or normalized name and exactly one volume representation. |
 
-- **Returns:** If the function succeeds, the return value is the length of the string received by lpszFilePath , in TCHAR s.
-- **Possible Error / Status Codes:** `ERROR_PATH_NOT_FOUND`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `INVALID_HANDLE_VALUE`, `ERROR_INVALID_HANDLE`, `ERROR_SUCCESS`, `ERROR_MORE_DATA`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`, `ERROR_OBJECT_NAME_EXISTS`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** Combining VOLUME_NAME_GUID and VOLUME_NAME_NT returned zero with ERROR_INVALID_PARAMETER (87). A null file handle returned zero with ERROR_INVALID_HANDLE (6).
 ```cpp
-wchar_t filePathBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetFinalPathNameByHandleW(nullptr, filePathBuf, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+auto invoke = [](HANDLE file) {
+    const auto result = CbNt::Layers::KernelBase::InvokeGetFinalPathNameByHandleW(file, nullptr, 0, VOLUME_NAME_DOS).value();
+    return result;
+};
 ```
 
 ### `kernelbase!GetFullPathNameA`
 
 **Kind:** `Function` | **Ordinal:** `626` | **RVA:** `0xED870` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfullpathnamea)
 
-Retrieves the full path and file name of the specified file. To perform this operation as a transacted operation, use the GetFullPathNameTransacted function.
+Resolves a path to its absolute form and can point the caller at its last component. The fixture removed a nonexistent intermediate component followed by two dots without creating a file.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.FullPath on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried a path containing dot components; queried its collapsed form; short buffer for the collapsed path; read the leaf address in the output; omitted the leaf address; empty input set error 123.
 - **Direct Callees:** `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAllocateHeap`, `ntdll!RtlGetFullPathName_UEx`, `ntdll!RtlUnicodeToMultiByteSize`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlFreeHeap`, `ntdll!RtlInitUnicodeString`, `ntdll!memmove`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (41 across corpus):** `adpsvc!GetFullPathNameA`, `aemarebackup!GetFullPathNameA_0`, `aepic!GetFullPathNameA_0`, `agentgovernancecsp!flatbuffers::AbsolutePath`, `aidd!GetFullPathNameA_0`, `appfootprint!GetFullPathNameA_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetFullPathNameA(const char* fileName, std::uint32_t nBufferLength, char* buffer, void* filePart)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetFullPathNameA(const char* fileName, std::uint32_t nBufferLength, char* buffer, char** filePart)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const char*` | `in` | `8/4B` | The name of the file. This parameter can be a short (the 8.3 form) or long file name. This string can also be a share or volume name. |
-| 1 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer to receive the null-terminated string for the drive and path, in TCHARs . |
-| 2 | `buffer` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the null-terminated string for the drive and path. |
-| 3 | `filePart` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the address (within lpBuffer ) of the final file name component in the path. This parameter can be NULL . If lpBuffer refers to a directory and not a file, lpFilePart receives zero. |
+| 0 | `fileName` | `const char*` | `in` | `8/4B` | Terminated filesystem path supplied by the caller. |
+| 1 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
+| 2 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 3 | `filePart` | `char**` | `out, opt` | `8/4B` | Receives an address inside the output at the start of the final component. The address remains valid only while that storage is retained. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpBuffer , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_MORE_DATA`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_NAME`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`
+- **Returns:** The query reported the collapsed length plus the terminator. Success returned the byte length alone.
+- **Status and boundary behavior** Empty input returned zero with ERROR_INVALID_NAME (123). A short destination returned the required capacity.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetFullPathNameA("", 0U, bufferBuf, nullptr);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetFullPathNameA(".", 0, nullptr, nullptr).value();
 ```
 
 ### `kernelbase!GetFullPathNameW`
 
 **Kind:** `Function` | **Ordinal:** `627` | **RVA:** `0x1B270` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfullpathnamew)
 
-Retrieves the full path and file name of the specified file. To perform this operation as a transacted operation, use the GetFullPathNameTransacted function.
+Resolves a path to its absolute form and can point the caller at its last component. The fixture removed a nonexistent intermediate component followed by two dots without creating a file.
 
-- **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Paths.FullPath on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried a path containing dot components; queried its collapsed form; short buffer for the collapsed path; read the leaf address in the output; omitted the leaf address; empty input set error 123.
 - **Direct Callees:** `ntdll!RtlGetFullPathName_UEx`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtSetInformationThread`, `NtTraceEvent`
 - **Callers (379 across corpus):** `acgenral!ShimLib::CString::GetFullPathNameW`, `acgenral!ShimLib::CorrectPathChangesBase::RedirectRootW`, `actionqueue!FormFullPathName`, `adpsvc!GetFullPathNameW`, `aemarebackup!GetFullPathNameW_0`, `aepic!GetFullPathNameW_0`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetFullPathNameW(const wchar_t* fileName, std::uint32_t nBufferLength, wchar_t* buffer, void* filePart)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetFullPathNameW(const wchar_t* fileName, std::uint32_t nBufferLength, wchar_t* buffer, wchar_t** filePart)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | The name of the file. This parameter can be a short (the 8.3 form) or long file name. |
-| 1 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer to receive the null-terminated string for the drive and path, in TCHARs . |
-| 2 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the null-terminated string for the drive and path. |
-| 3 | `filePart` | `void*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the address (within lpBuffer ) of the final file name component in the path. This parameter can be NULL . If lpBuffer refers to a directory and not a file, lpFilePart receives zero. |
+| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Terminated filesystem path supplied by the caller. |
+| 1 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 2 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 3 | `filePart` | `wchar_t**` | `out, opt` | `8/4B` | Receives an address inside the output at the start of the final component. The address remains valid only while that storage is retained. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpBuffer , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_NAME`
+- **Returns:** The first query reserved the length before removing dot components, plus the terminator. The completed result counted only the collapsed path, excluding its terminator.
+- **Status and boundary behavior** Empty input returned zero with ERROR_INVALID_NAME (123). A short destination returned the required capacity.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetFullPathNameW(L"", 0U, bufferBuf, nullptr);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetFullPathNameW(L".", 0, nullptr, nullptr).value();
 ```
 
 ### `kernelbase!GetGPOListInternalA`
@@ -16331,9 +16337,10 @@ const bool ok = result && *result == 3 && text[0] == 'e' && text[1] == 'n' && !t
 
 **Kind:** `Function` | **Ordinal:** `650` | **RVA:** `0xDD850` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getlogicaldrivestringsw)
 
-Fills a buffer with strings that specify valid drives in the system.
+Lists the drive roots visible to this process as adjacent terminated strings followed by one extra zero. The test checked each drive letter, colon, backslash and terminator against the live drive mask.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.DriveList on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried total storage; passed a one-unit destination; parsed the complete list.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `kernelbase!GetLogicalDrives`, `ntdll!memmove`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (33 across corpus):** `aemarebackup!ConvertDevicePathToDrivePath`, `aepic!ConvertDevicePathToDrivePath`, `appfootprint!Windows::Compat::Encapsulation::LoggerEvents::LogEve`, `appsruprov!sub_18001A38C`, `appventsubsystems64!shared::device_path_to_dos_path`, `bootux!Boot::UsbBitlockerKeyPage::s_CheckForUsbDrives`
@@ -16341,34 +16348,32 @@ Fills a buffer with strings that specify valid drives in the system.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer pointed to by lpBuffer , in TCHARs . This value includes space for the terminating null character. If this parameter is zero, lpBuffer is not used. |
-| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives a series of null-terminated strings, one for each valid drive in the system, plus with an additional null character. Each string is a device name. |
+| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 1 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the drive list with its double terminator. Null is used for a size query. |
 
-- **Returns:** If the function succeeds, the return value is the length, in characters, of the strings copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Returns:** The query includes the extra terminal zero. A successful copy returns one UTF-16 code unit less.
+- **Status and boundary behavior** A one-unit destination returned the full storage requirement without crossing its boundary.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetLogicalDriveStringsW(0U, bufferBuf);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetLogicalDriveStringsW(0, nullptr).value();
 ```
 
 ### `kernelbase!GetLogicalDrives`
 
 **Kind:** `Function` | **Ordinal:** `651` | **RVA:** `0xDD950` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getlogicaldrives)
 
-Retrieves a bitmask representing the currently available disk drives.
+Returns the process-visible drive-letter assignments as a bit mask, with A at bit zero. Each listed root set one distinct bit. Combining the bits reconstructed the original mask.
 
-- **Internal Behavior / Modes:** Handles standard pseudo-handle(s): `NtCurrentProcess`; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.DriveList on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** read the initial drive mask; rechecked it after enumerating all drive strings.
 - **Direct Callees:** `ntdll!NtQueryInformationProcess`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (45 across corpus):** `dcntel!EnterpriseInfo::GetDeviceDataProtectionStateForWin7`, `eeprov!EeppGetDriveLetterFromDeviceNumber`, `fveapi!EnsureNoBootableCdDvdInserted`, `fveapibase!EnsureNoBootableCdDvdInserted`, `kernelbase!GetLogicalDriveStringsW`, `linkinfo!SearchForLocalPath`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetLogicalDrives()`
 
-- **Returns:** If the function succeeds, the return value is a bitmask representing the currently available disk drives.
-- **Possible Error / Status Codes:** `ERROR_SUCCESS`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_INVALID_PARAMETER`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`
+- **Returns:** The mask included the system drive and stayed identical across both queries.
+- **Status and boundary behavior** Zero denotes failure. The fixture observed a nonzero mask in each module.
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeGetLogicalDrives();
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetLogicalDrives().value();
 ```
 
 ### `kernelbase!GetLogicalProcessorInformation`
@@ -16426,9 +16431,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `654` | **RVA:** `0x138850` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getlongpathnamea)
 
-Converts the specified path to its long form. To perform this operation as a transacted operation, use the GetLongPathNameTransacted function. For more information about file and path names, see Naming Files, Paths, and Namespaces .
+Obtains the long spelling of an existing filesystem path. The tests converted the name of a temporary file in both directions and checked the result in separate and shared storage.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.AliasRoundTrip on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried the converted length; tested a buffer one unit short; copied to exact capacity; converted in place; looked up a missing file.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `kernelbase!Basep8BitStringToDynamicUnicodeString`, `kernelbase!GetLongPathNameW`, `ntdll!RtlAllocateHeap`, `kernelbase!BaseSetLastNTError`, `ntdll!memmove`, `ntdll!RtlFreeAnsiString`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `urlmon!CModuleUsage::CModuleUsage`, `urlmon!CDLGetLongPathNameA`
@@ -16436,25 +16442,24 @@ Converts the specified path to its long form. To perform this operation as a tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `shortPath` | `const char*` | `in` | `8/4B` | The path to be converted. |
-| 1 | `longPath` | `char*` | `out` | `8/4B` | A pointer to the buffer to receive the long path. You can use the same buffer you used for the lpszShortPath parameter. |
-| 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer lpszLongPath points to, in TCHARs . |
+| 0 | `shortPath` | `const char*` | `in` | `8/4B` | Existing short path, terminated by a zero. |
+| 1 | `longPath` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpszLongPath , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_LENGTH`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NO_SYSTEM_RESOURCES`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it. A volume can preserve the original spelling when no short alias exists.
+- **Status and boundary behavior** An absent file in the existing test directory returned zero with ERROR_FILE_NOT_FOUND (2).
 ```cpp
-char longPathBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetLongPathNameA("", longPathBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetLongPathNameA(".", nullptr, 0).value();
 ```
 
 ### `kernelbase!GetLongPathNameW`
 
 **Kind:** `Function` | **Ordinal:** `655` | **RVA:** `0x5A1F0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getlongpathnamew)
 
-Converts the specified path to its long form. To perform this operation as a transacted operation, use the GetLongPathNameTransacted function.
+Obtains the long spelling of an existing filesystem path. The tests converted the name of a temporary file in both directions and checked the result in separate and shared storage.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.AliasRoundTrip on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried the converted length; tested a buffer one unit short; copied to exact capacity; converted in place; looked up a missing file.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!SkipPathTypeIndicator_U`, `ntdll!memmove`, `kernelbase!InternalFindFirstFileExW`, `kernelbase!FindClose`, `ntdll!wcslen`, `kernelbase!IsBrokeredCreateDirectoryWPresent`, `ntdll!RtlAllocateHeap`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
 - **Callers (82 across corpus):** `acgenral!ShimLib::CString::GetLongPathNameW`, `aemarebackup!Utility::GetLongPath`, `aepic!Utility::GetLongPath`, `apphelp!AslPathGetLongFileNameLongpath`, `applicationtargetedfeaturedatabase!AslPathBuildSignatureLongpath`, `appresolver!sub_180009E40`
@@ -16462,16 +16467,14 @@ Converts the specified path to its long form. To perform this operation as a tra
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `shortPath` | `const wchar_t*` | `in` | `8/4B` | The path to be converted. By default, the name is limited to MAX_PATH characters. |
-| 1 | `longPath` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer to receive the long path. You can use the same buffer you used for the lpszShortPath parameter. |
-| 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer lpszLongPath points to, in TCHARs . |
+| 0 | `shortPath` | `const wchar_t*` | `in` | `8/4B` | Existing short path, terminated by a zero. |
+| 1 | `longPath` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpszLongPath , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it. A volume can preserve the original spelling when no short alias exists.
+- **Status and boundary behavior** An absent file in the existing test directory returned zero with ERROR_FILE_NOT_FOUND (2).
 ```cpp
-wchar_t longPathBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetLongPathNameW(L"", longPathBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetLongPathNameW(L".", nullptr, 0).value();
 ```
 
 ### `kernelbase!GetMachineTypeAttributes`
@@ -19964,9 +19967,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `791` | **RVA:** `0x5B8C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getshortpathnamew)
 
-Retrieves the short path form of the specified path. For more information about file and path names, see Naming Files, Paths, and Namespaces .
+Obtains the short spelling of an existing filesystem path. The tests converted the name of a temporary file in both directions and checked the result in separate and shared storage.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.AliasRoundTrip on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried the converted length; tested a buffer one unit short; copied to exact capacity; converted in place; looked up a missing file.
 - **Direct Callees:** `ntdll!memset`, `kernelbase!SetErrorMode`, `kernelbase!GetFileAttributesW`, `kernelbase!SkipPathTypeIndicator_U`, `kernelbase!FindLFNorSFN_U`, `ntdll!wcslen`, `ntdll!memmove`, `ntdll!RtlAllocateHeap`, `ntdll!RtlSetLastWin32Error`, `kernelbase!StringCchCopyNW`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtSetInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`
 - **Callers (48 across corpus):** `acgenral!ShimLib::CorrectPathChangesBase::AddPathChangeW`, `acgenral!ShimLib::CString::GetShortPathNameW`, `appventsubsystems64!SWGetShortPathname`, `cabview!CCabFolder::GetPath`, `catsrv!CGenerateMSI::GenerateMSIFileName`, `catsrvut!WinlogonHandlePendingInfOperations`
@@ -19974,16 +19978,14 @@ Retrieves the short path form of the specified path. For more information about 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `longPath` | `const wchar_t*` | `in` | `8/4B` | The path string. By default, the name is limited to MAX_PATH characters. To extend this limit to 32,767 wide characters, prepend "\\\\?\\" to the path. |
-| 1 | `shortPath` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer to receive the null-terminated short form of the path that lpszLongPath specifies. Passing NULL for this parameter and zero for cchBuffer will always return the required buffer size for a specified lpszLongPath . |
-| 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | The size of the buffer that lpszShortPath points to, in TCHARs . Set this parameter to zero if lpszShortPath is set to NULL . |
+| 0 | `longPath` | `const wchar_t*` | `in` | `8/4B` | Existing long path, terminated by a zero. |
+| 1 | `shortPath` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 2 | `cchBuffer` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string that is copied to lpszShortPath , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_BAD_NETPATH`, `ERROR_TRANSACTIONAL_CONFLICT`, `STATUS_SUCCESS`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_PROCESS_IS_TERMINATING`, `STATUS_NOT_SUPPORTED`, `STATUS_INVALID_INFO_CLASS`, `STATUS_INVALID_PARAMETER`, `STATUS_OBJECT_NAME_EXISTS`, `STATUS_ACCESS_DENIED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it. A volume can preserve the original spelling when no short alias exists.
+- **Status and boundary behavior** An absent file in the existing test directory returned zero with ERROR_FILE_NOT_FOUND (2).
 ```cpp
-wchar_t shortPathBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetShortPathNameW(L"", shortPathBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetShortPathNameW(L".", nullptr, 0).value();
 ```
 
 ### `kernelbase!GetSidIdentifierAuthority`
@@ -20686,48 +20688,46 @@ const bool ok = result && *result == ::GetSystemDefaultUILanguage();
 
 **Kind:** `Function` | **Ordinal:** `820` | **RVA:** `0x10AFD0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectorya)
 
-Retrieves the path of the system directory. The system directory contains system files such as dynamic-link libraries and drivers.
+Returns the system directory used by Windows for system files. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
+- **Observed behavior:** Verified by Func_Arguments_Paths.SystemDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one byte short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `ntdll!RtlUnicodeToMultiByteSize`
 - **Callers (31 across corpus):** `d3d10warp!WARPJITOOPServerGetConnectionUUID2`, `dfshim!isowin32_GetSystemDirectoryA`, `dnsapi!HostsFile_OpenRESLIB`, `dnsrslvr!HostsFile_OpenRESLIB`, `dxgi!GetDSRDeviceFactory`, `eshims!sub_1800073B0`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetSystemDirectoryA(char* buffer, std::uint32_t uSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `char*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash unless the system directory is the root directory. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
+| 0 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemDirectoryA(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemDirectoryA(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetSystemDirectoryW`
 
 **Kind:** `Function` | **Ordinal:** `821` | **RVA:** `0xDE520` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectoryw)
 
-Retrieves the path of the system directory. The system directory contains system files such as dynamic-link libraries and drivers.
+Returns the system directory used by Windows for system files. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~11 decompiled lines.
+- **Observed behavior:** Verified by Func_Arguments_Paths.SystemDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one UTF-16 code unit short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `ntdll!memmove`
 - **Callers (676 across corpus):** `aadtb!DesktopAPI::CallGetSystemDirectory`, `acgenral!NS_CUASAppFix::CUASAppFix`, `acgenral!ShimLib::CString::GetSystemDirectoryW`, `acgenral!ShimLib::EnvironmentValues::Initialize`, `activationmanager!wistd::__function::__func<<...>,long __cdecl(unsigne`, `activationmanager!VerifyFileIsInApprovedSystemList`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetSystemDirectoryW(wchar_t* buffer, std::uint32_t uSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash unless the system directory is the root directory. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
+| 0 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemDirectoryW(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemDirectoryW(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetSystemFileCacheSize`
@@ -21116,57 +21116,56 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `837` | **RVA:** `0x107BA0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemwindowsdirectorya)
 
-Retrieves the path of the shared Windows directory on a multi-user system. This function is provided primarily for compatibility. Applications should store code in the Program Files folder and persistent data in the Application Data folder in the user's profile. For more information, see ShGetFolderPath .
+Finds the system-wide Windows installation directory, independent of a per-user Windows directory. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Executes 3 conditional branch(es) and 0 loop(s) across ~26 decompiled lines.
+- **Observed behavior:** Verified by Func_Arguments_Paths.SystemWindowsDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one byte short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `ntdll!RtlUnicodeToMultiByteSize`
 - **Callers (10 across corpus):** `kernelbase!GetWindowsDirectoryA`, `msdtckrm!sub_18002132C`, `msdtclog!sub_18000DCB8`, `msdtcprx!sub_18000F9F8`, `msdtcspoffln!sub_180002298`, `msdtctm!OpenTraceFile`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetSystemWindowsDirectoryA(char* buffer, std::uint32_t uSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `char*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash unless the Windows directory is the root directory. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer specified by the lpBuffer parameter, in TCHARs . |
+| 0 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length of the string copied to the buffer, in TCHARs , not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemWindowsDirectoryA(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemWindowsDirectoryA(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetSystemWindowsDirectoryW`
 
 **Kind:** `Function` | **Ordinal:** `838` | **RVA:** `0xE9510` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemwindowsdirectoryw)
 
-Retrieves the path of the shared Windows directory on a multi-user system. This function is provided primarily for compatibility. Applications should store code in the Program Files folder and persistent data in the Application Data folder in the user's profile. For more information, see ShGetFolderPath .
+Finds the system-wide Windows installation directory, independent of a per-user Windows directory. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
+- **Observed behavior:** Verified by Func_Arguments_Paths.SystemWindowsDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one UTF-16 code unit short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `ntdll!memmove`
 - **Callers (288 across corpus):** `actionqueue!CActionQueueGenerator::GetSettingsManifestPath`, `advapi32!PerflibciLoadString`, `advapi32!SaferpIsV2PolicyPresent`, `aemarebackup!Windows::Compat::Inventory::SqliteInvCache::OpenDb`, `aepic!Windows::Compat::Inventory::SqliteInvCache::OpenDb`, `aepic!AmiRegGetStoreFullPath`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetSystemWindowsDirectoryW(wchar_t* buffer, std::uint32_t uSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash unless the Windows directory is the root directory. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer specified by the lpBuffer parameter, in TCHARs . |
+| 0 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length of the string copied to the buffer, in TCHARs , not including the terminating null character.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemWindowsDirectoryW(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemWindowsDirectoryW(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetSystemWow64Directory2A`
 
 **Kind:** `Function` | **Ordinal:** `839` | **RVA:** `0xE9130` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2a)
 
-Retrieves the path of the system directory used by WOW64 , using the specified image file machine type. This directory is not present on 32-bit Windows.
+Selects a WOW64 system directory by machine code and copies its path. I386 and ARMNT both returned paths on the tested system. A directory name alone does not establish that the machine type can execute.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.MachineDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** I386 query and copy; ARMNT query and copy; short and exact buffers for both selectors; invalid machine 0xFFFF returned zero with error 160.
 - **Direct Callees:** `kernelbase!GetSystemWow64Directory2W`, `ntdll!RtlAllocateHeap`, `ntdll!RtlUnicodeStringToAnsiString`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `d3d10warp!WARPJITOOPServerGetConnectionUUID2`, `kernelbase!GetSystemWow64DirectoryA`
@@ -21174,25 +21173,24 @@ Retrieves the path of the system directory used by WOW64 , using the specified i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `char*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
-| 2 | `imageFileMachineType` | `std::uint16_t` | `in` | `2/2B` | An IMAGE_FILE_MACHINE_* value that specifies the machine to test. |
+| 0 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
+| 2 | `imageFileMachineType` | `std::uint16_t` | `in` | `2/2B` | PE machine code. The two tested selectors were IMAGE_FILE_MACHINE_I386 and IMAGE_FILE_MACHINE_ARMNT. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_OUTOFMEMORY`, `ERROR_BAD_ARGUMENTS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** Machine code 0xFFFF left the destination unchanged and returned zero with ERROR_BAD_ARGUMENTS (160).
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemWow64Directory2A(bufferBuf, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemWow64Directory2A(nullptr, 0, IMAGE_FILE_MACHINE_I386).value();
 ```
 
 ### `kernelbase!GetSystemWow64Directory2W`
 
 **Kind:** `Function` | **Ordinal:** `840` | **RVA:** `0xE9420` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2w)
 
-Retrieves the path of the system directory used by WOW64 , using the specified image file machine type. This directory is not present on 32-bit Windows.
+Selects a WOW64 system directory by machine code and copies its path. I386 and ARMNT both returned paths on the tested system. A directory name alone does not establish that the machine type can execute.
 
-- **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Verified by Func_Arguments_Paths.MachineDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** I386 query and copy; ARMNT query and copy; short and exact buffers for both selectors; invalid machine 0xFFFF returned zero with error 160.
 - **Direct Callees:** `kernelbase!GetSystemWindowsDirectoryW`, `ntdll!RtlAppendUnicodeStringToString`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (25 across corpus):** `activationmanager!VerifyFileIsInApprovedSystemList`, `appxdeploymentextensions.desktop!sub_18014B678`, `appxdeploymentextensions.desktop!sub_18017BE04`, `appxdeploymentextensions.onecore!Common::Deployment::GetSystemBinaryForArchitecture`, `appxdeploymentextensions.onecore!OSIntegration::DEH::Internal::GetSystemFileAbsoluteP`, `appxdeploymentserver!sub_1803FB198`
@@ -21200,25 +21198,24 @@ Retrieves the path of the system directory used by WOW64 , using the specified i
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
-| 2 | `imageFileMachineType` | `std::uint16_t` | `in` | `2/2B` | An IMAGE_FILE_MACHINE_* value that specifies the machine to test. |
+| 0 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 2 | `imageFileMachineType` | `std::uint16_t` | `in` | `2/2B` | PE machine code. The two tested selectors were IMAGE_FILE_MACHINE_I386 and IMAGE_FILE_MACHINE_ARMNT. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_BAD_ARGUMENTS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** Machine code 0xFFFF left the destination unchanged and returned zero with ERROR_BAD_ARGUMENTS (160).
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemWow64Directory2W(bufferBuf, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemWow64Directory2W(nullptr, 0, IMAGE_FILE_MACHINE_I386).value();
 ```
 
 ### `kernelbase!GetSystemWow64DirectoryA`
 
 **Kind:** `Function` | **Ordinal:** `841` | **RVA:** `0xC65F0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directorya)
 
-Retrieves the path of the system directory used by WOW64. This directory is not present on 32-bit Windows.
+Returns the system directory associated with the default WOW64 machine type. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Paths.SystemWow64Directory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one byte short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `kernelbase!Wow64DetectMachineTypeInternal`, `kernelbase!GetSystemWow64Directory2A`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (1 across corpus):** `kernel32!GetSystemWow64DirectoryA`
@@ -21226,24 +21223,23 @@ Retrieves the path of the system directory used by WOW64. This directory is not 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `char*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
+| 0 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_OUTOFMEMORY`, `ERROR_BAD_ARGUMENTS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemWow64DirectoryA(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemWow64DirectoryA(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetSystemWow64DirectoryW`
 
 **Kind:** `Function` | **Ordinal:** `842` | **RVA:** `0xC6630` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directoryw)
 
-Retrieves the path of the system directory used by WOW64. This directory is not present on 32-bit Windows.
+Returns the system directory associated with the default WOW64 machine type. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Contains WoW64 / 32-bit compatibility path; Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Paths.SystemWow64Directory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one UTF-16 code unit short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `kernelbase!Wow64DetectMachineTypeInternal`, `kernelbase!GetSystemWow64Directory2W`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (30 across corpus):** `appinfo!ServiceMain`, `appxdeploymentserver!sub_18030BC34`, `capabilityaccessmanager!Windows::Internal::CapabilityAccess::Private::Capabi`, `catsrv!ExecuteManagedRequestBitnessAware`, `catsrv!GetModules`, `catsrvut!CLTApp::BuildAppCmdLine`
@@ -21251,15 +21247,13 @@ Retrieves the path of the system directory used by WOW64. This directory is not 
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to the buffer to receive the path. This path does not end with a backslash. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer, in TCHARs . |
+| 0 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to the buffer, not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_BAD_ARGUMENTS`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_ACCESS_DENIED`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetSystemWow64DirectoryW(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetSystemWow64DirectoryW(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetTargetPlatformContext`
@@ -21342,35 +21336,35 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `kernelbase!GetTempPath2A`
 
-**Kind:** `Function` | **Ordinal:** `846` | **RVA:** `0x1926D0` | **CC:** `stdcall` | **x86 stack:** `8B`
+**Kind:** `Function` | **Ordinal:** `846` | **RVA:** `0x1926D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2a)
 
-Retrieves temp path2 a within the Win32 Base subsystem; delegates to `kernelbase!GetTempPathFamilyUnicodeToAnsiHelper`.
+Obtains the temporary directory chosen for the caller, with a distinct selection rule for system accounts. The result ended in a backslash. The query did not check whether the directory was writable.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Paths.TempPath2 on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one byte short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `kernelbase!GetTempPathFamilyUnicodeToAnsiHelper`
 - **Callers (3 across corpus):** `kernel32!GetTempPath2A`, `pnpdiag!FciGetTempFile`, `wlancfg!CabGetTempFileName`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetTempPath2A(std::uint32_t bufferLength, char* buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer length. |
-| 1 | `buffer` | `char*` | `inout` | `8/4B` | Pointer to a writable narrow character buffer for buffer. |
+| 0 | `bufferLength` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
+| 1 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
 
-- **Returns:** Returns `std::uint32_t`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** A buffer one byte short returned the required length and left the test range unchanged.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetTempPath2A(0U, bufferBuf);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetTempPath2A(0, nullptr).value();
 ```
 
 ### `kernelbase!GetTempPath2W`
 
-**Kind:** `Function` | **Ordinal:** `847` | **RVA:** `0x11E150` | **CC:** `stdcall` | **x86 stack:** `8B`
+**Kind:** `Function` | **Ordinal:** `847` | **RVA:** `0x11E150` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w)
 
-Retrieves temp path2 w within the Win32 Base subsystem; delegates to `kernelbase!RunningInSystem`, `kernelbase!GetTempPathW`, `ntdll!RtlQueryEnvironmentVariable_U`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`; propagates failure codes via `SetLastError()`.
+Obtains the temporary directory chosen for the caller, with a distinct selection rule for system accounts. The result ended in a backslash. The query did not check whether the directory was writable.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.TempPath2 on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one UTF-16 code unit short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `kernelbase!RunningInSystem`, `ntdll!RtlSetLastWin32Error`, `kernelbase!GetTempPathW`, `ntdll!RtlQueryEnvironmentVariable_U`, `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlIsStateSeparationEnabled`, `kernelbase!RtlStringCchCopyNW`, `kernelbase!RtlStringCchCatNW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (158 across corpus):** `appfootprint!Windows::Compat::Encapsulation::FileOutputter::FileO`, `apphelp!Insp_SendNewFileEvent`, `apphlpdm!sub_180001908`, `appinfo!ServiceMain`, `appmgr!sub_18002CB30`, `appreadiness!AppReadiness::Tasks::Store::DumpStoreMetdataXmTolFil`
@@ -21378,48 +21372,46 @@ Retrieves temp path2 w within the Win32 Base subsystem; delegates to `kernelbase
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `bufferLength` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of buffer length. |
-| 1 | `buffer` | `wchar_t*` | `inout` | `8/4B` | Pointer to a writable UTF-16LE wide-character buffer for buffer. |
+| 0 | `bufferLength` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 1 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
 
-- **Returns:** `std::uint32_t`: non-zero on success; `0` on failure with `GetLastError()` populated.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_ENVVAR_NOT_FOUND`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** A buffer one unit short returned the required length and held a terminated prefix.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetTempPath2W(0U, bufferBuf);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetTempPath2W(0, nullptr).value();
 ```
 
 ### `kernelbase!GetTempPathA`
 
 **Kind:** `Function` | **Ordinal:** `848` | **RVA:** `0x1119B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppatha)
 
-Retrieves the path of the directory designated for temporary files. In `kernelbase.dll`, it accepts 2 parameter(s) (`nBufferLength`, `buffer`); delegates to `kernelbase!GetTempPathFamilyUnicodeToAnsiHelper`; returns `std::uint32_t`.
+Obtains the temporary directory selected from the calling process environment. The result ended in a backslash. The query did not check whether the directory was writable.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Paths.TempPath on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one byte short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `kernelbase!GetTempPathFamilyUnicodeToAnsiHelper`
 - **Callers (22 across corpus):** `adpsvc!GetTempPathA`, `aemarebackup!GetTempPathA_0`, `aepic!GetTempPathA_0`, `aidd!GetTempPathA_0`, `appfootprint!GetTempPathA_0`, `capabilityaccessmanager.desktop.storage!GetTempPathA_0`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetTempPathA(std::uint32_t nBufferLength, char* buffer)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | The size of the string buffer identified by lpBuffer , in TCHARs . |
-| 1 | `buffer` | `char*` | `out` | `8/4B` | A pointer to a string buffer that receives the null-terminated string specifying the temporary file path. The returned string ends with a backslash, for example, "C:\\TEMP\\". |
+| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
+| 1 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpBuffer , not including the terminating null character.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** A buffer one byte short returned the required length and left the test range unchanged.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetTempPathA(0U, bufferBuf);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetTempPathA(0, nullptr).value();
 ```
 
 ### `kernelbase!GetTempPathW`
 
 **Kind:** `Function` | **Ordinal:** `849` | **RVA:** `0xEF5E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppathw)
 
-Retrieves the path of the directory designated for temporary files. In `kernelbase.dll`, it accepts 2 parameter(s) (`nBufferLength`, `buffer`); transitions via `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`; returns `std::uint32_t`.
+Obtains the temporary directory selected from the calling process environment. The result ended in a backslash. The query did not check whether the directory was writable.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Paths.TempPath on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one UTF-16 code unit short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!RtlQueryEnvironmentVariable_U`, `ntdll!RtlGetFullPathName_U`, `kernelbase!BaseSetLastNTError`, `kernelbase!RtlAreLongPathsEnabled`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (120 across corpus):** `adpsvc!GetTempPathW`, `aemarebackup!GetTempPathW_0`, `aepic!GetTempPathW_0`, `aidd!GetTempPathW_0`, `appfootprint!GetTempPathW_0`, `appinfo!sub_180026E94`
@@ -21427,15 +21419,13 @@ Retrieves the path of the directory designated for temporary files. In `kernelba
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | The size of the string buffer identified by lpBuffer , in TCHARs . |
-| 1 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to a string buffer that receives the null-terminated string specifying the temporary file path. The returned string ends with a backslash, for example, "C:\\TEMP\\". |
+| 0 | `nBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 1 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
 
-- **Returns:** If the function succeeds, the return value is the length, in TCHARs , of the string copied to lpBuffer , not including the terminating null character.
-- **Possible Error / Status Codes:** `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** A buffer one unit short returned the required length and held a terminated prefix.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetTempPathW(0U, bufferBuf);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetTempPathW(0, nullptr).value();
 ```
 
 ### `kernelbase!GetThreadContext`
@@ -22514,9 +22504,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `895` | **RVA:** `0x2C310` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getvolumeinformationa)
 
-Retrieves information about the file system and volume associated with the specified root directory. To specify a handle when retrieving this information, use the GetVolumeInformationByHandleW function. To retrieve the current compression state of a file or directory, use FSCTL_GET_COMPRESSION.
+Reads metadata and filesystem limits for the specified volume root. The label, serial number, component limit, feature mask and filesystem name matched an independent root query. Omitting every output still succeeded.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.VolumeInformation on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** populated all fields; omitted every output; returned the serial alone; short filesystem buffer; current root via null; non-root directory.
 - **Direct Callees:** `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAllocateHeap`, `kernelbase!GetVolumeInformationW`, `ntdll!RtlInitUnicodeString`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeHeap`, `ntdll!RtlFreeAnsiString`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (4 across corpus):** `kernel32!GetVolumeInformationA`, `mfc42!AfxFullPath`, `sdengin2!IsDriveVolumeOK`, `sdengin2!getVolumeLabel`
@@ -22524,34 +22515,30 @@ Retrieves information about the file system and volume associated with the speci
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rootPathName` | `const char*` | `in, opt` | `8/4B` | A pointer to a string that contains the root directory of the volume to be described. |
-| 1 | `volumeNameBuffer` | `char*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the name of a specified volume. The buffer size is specified by the _nVolumeNameSize_ parameter. |
-| 2 | `nVolumeNameSize` | `std::uint32_t` | `in` | `4/4B` | The length of a volume name buffer, in TCHARs. The maximum buffer size is MAX_PATH+1. This parameter is ignored if the volume name buffer is not supplied. |
-| 3 | `volumeSerialNumber` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the volume serial number. This parameter can be NULL if the serial number is not required. |
-| 4 | `maximumComponentLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the maximum length, in TCHARs, of a file name component that a specified file system supports. |
-| 5 | `fileSystemFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives flags associated with the specified file system. |
-| 6 | `fileSystemNameBuffer` | `char*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the name of the file system, for example, the FAT file system or the NTFS file system. The buffer size is specified by the _nFileSystemNameSize_ parameter. |
-| 7 | `nFileSystemNameSize` | `std::uint32_t` | `in` | `4/4B` | The length of the file system name buffer, in TCHARs. The maximum buffer size is MAX_PATH+1. This parameter is ignored if the file system name buffer is not supplied. |
+| 0 | `rootPathName` | `const char*` | `in, opt` | `8/4B` | Root directory ending in a backslash. Null selects the drive of the process working directory. |
+| 1 | `volumeNameBuffer` | `char*` | `out, opt` | `8/4B` | Volume label, terminated even when the label is empty. Pass null to omit. |
+| 2 | `nVolumeNameSize` | `std::uint32_t` | `in` | `4/4B` | Maximum label length in bytes, including space for its trailing zero. Use zero to omit. |
+| 3 | `volumeSerialNumber` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives the volume serial number assigned at format time. |
+| 4 | `maximumComponentLength` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives the maximum length of a single filename component. |
+| 5 | `fileSystemFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives filesystem capability flags for the volume. |
+| 6 | `fileSystemNameBuffer` | `char*` | `out, opt` | `8/4B` | Receives the terminated filesystem name. |
+| 7 | `nFileSystemNameSize` | `std::uint32_t` | `in` | `4/4B` | Filesystem-name capacity in bytes including the terminator. Use zero to omit. |
 
-- **Returns:** If all the requested information is retrieved, the return value is nonzero. If not all the requested information is retrieved, the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_NAME`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_DIR_NOT_ROOT`, `ERROR_PATH_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`
+- **Returns:** TRUE on success. FALSE indicates that the request could not be completed.
+- **Status and boundary behavior** A one-unit filesystem buffer returned FALSE with ERROR_MORE_DATA (234). A Windows subdirectory produced ERROR_DIR_NOT_ROOT (144).
 ```cpp
-char volumeNameBufferBuf[64]{};
-std::uint32_t volumeSerialNumberVal{};
-std::uint32_t maximumComponentLengthVal{};
-std::uint32_t fileSystemFlagsVal{};
-char fileSystemNameBufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetVolumeInformationA("", volumeNameBufferBuf, 0U, &volumeSerialNumberVal, &maximumComponentLengthVal, &fileSystemFlagsVal, fileSystemNameBufferBuf, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+std::uint32_t serial{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetVolumeInformationA(nullptr, nullptr, 0, &serial, nullptr, nullptr, nullptr, 0).value();
 ```
 
 ### `kernelbase!GetVolumeInformationByHandleW`
 
 **Kind:** `Function` | **Ordinal:** `896` | **RVA:** `0x2C9A0` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getvolumeinformationbyhandlew)
 
-Retrieves information about the file system and volume associated with the specified file. To retrieve the current compression state of a file or directory, use FSCTL_GET_COMPRESSION.
+Reads metadata for the volume containing an open file or directory. The label, serial number, component limit, feature mask and filesystem name matched an independent root query. Omitting every output still succeeded.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.VolumeInformation on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** populated all fields; omitted every output; returned the serial alone; short filesystem buffer; invalid handle.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `ntdll!NtQueryVolumeInformationFile`, `ntdll!memmove`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (33 across corpus):** `aemarebackup!File::QueryUsn`, `aemarebackup!_IsOsComponent`, `aemarebackup!GetVolumeInformationByHandleW_0`, `aepic!File::QueryUsn`, `aepic!_IsOsComponent`, `aepic!GetVolumeInformationByHandleW_0`
@@ -22559,34 +22546,33 @@ Retrieves information about the file system and volume associated with the speci
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hFile` | `HANDLE` | `in` | `8/4B` | A handle to the file. |
-| 1 | `volumeNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the name of a specified volume. The maximum buffer size is MAX_PATH+1. |
-| 2 | `nVolumeNameSize` | `std::uint32_t` | `in` | `4/4B` | The length of a volume name buffer, in WCHARs. The maximum buffer size is MAX_PATH+1. This parameter is ignored if the volume name buffer is not supplied. |
-| 3 | `volumeSerialNumber` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the volume serial number. This parameter can be NULL if the serial number is not required. |
-| 4 | `maximumComponentLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the maximum length, in WCHARs, of a file name component that a specified file system supports. |
-| 5 | `fileSystemFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives flags associated with the specified file system. This parameter can be one or more of the following flags. However, FILE_FILE_COMPRESSION and FILE_VOL_IS_COMPRESSED are mutually exclusive. |
-| 6 | `fileSystemNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the name of the file system, for example, the FAT file system or the NTFS file system. The buffer size is specified by the _nFileSystemNameSize_ parameter. |
-| 7 | `nFileSystemNameSize` | `std::uint32_t` | `in` | `4/4B` | The length of the file system name buffer, in WCHARs. The maximum buffer size is MAX_PATH+1. This parameter is ignored if the file system name buffer is not supplied. |
+| 0 | `hFile` | `HANDLE` | `in` | `8/4B` | Open directory or file handle. The caller retains ownership. |
+| 1 | `volumeNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | Volume label, terminated even when the label is empty. Pass null to omit. |
+| 2 | `nVolumeNameSize` | `std::uint32_t` | `in` | `4/4B` | Maximum label length in bytes, including space for its trailing zero. Use zero to omit. |
+| 3 | `volumeSerialNumber` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives the volume serial number assigned at format time. |
+| 4 | `maximumComponentLength` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives the maximum length of a single filename component. |
+| 5 | `fileSystemFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives filesystem capability flags for the volume. |
+| 6 | `fileSystemNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the terminated filesystem name. |
+| 7 | `nFileSystemNameSize` | `std::uint32_t` | `in` | `4/4B` | Filesystem-name capacity in bytes including the terminator. Use zero to omit. |
 
-- **Returns:** If all the requested information is retrieved, the return value is nonzero. If not all the requested information is retrieved, the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_BAD_LENGTH`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_FUNCTION`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_FILE_HANDLE_REVOKED`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`
+- **Returns:** TRUE on success. FALSE indicates that the request could not be completed.
+- **Status and boundary behavior** A one-unit filesystem buffer returned FALSE with ERROR_MORE_DATA (234). A null handle produced ERROR_INVALID_HANDLE (6).
 ```cpp
-wchar_t volumeNameBufferBuf[64]{};
-std::uint32_t volumeSerialNumberVal{};
-std::uint32_t maximumComponentLengthVal{};
-std::uint32_t fileSystemFlagsVal{};
-wchar_t fileSystemNameBufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetVolumeInformationByHandleW(nullptr, volumeNameBufferBuf, 0U, &volumeSerialNumberVal, &maximumComponentLengthVal, &fileSystemFlagsVal, fileSystemNameBufferBuf, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto invoke = [](HANDLE file) {
+    std::uint32_t serial{};
+    const auto result = CbNt::Layers::KernelBase::InvokeGetVolumeInformationByHandleW(file, nullptr, 0, &serial, nullptr, nullptr, nullptr, 0).value();
+    return result;
+};
 ```
 
 ### `kernelbase!GetVolumeInformationW`
 
 **Kind:** `Function` | **Ordinal:** `897` | **RVA:** `0x2C620` | **CC:** `stdcall` | **x86 stack:** `32B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getvolumeinformationw)
 
-Retrieves information about the file system and volume associated with the specified root directory. To specify a handle when retrieving this information, use the GetVolumeInformationByHandleW function. To retrieve the current compression state of a file or directory, use FSCTL_GET_COMPRESSION.
+Reads metadata and filesystem limits for the specified volume root. The label, serial number, component limit, feature mask and filesystem name matched an independent root query. Omitting every output still succeeded.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.VolumeInformation on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** populated all fields; omitted every output; returned the serial alone; short filesystem buffer; current root via null; non-root directory.
 - **Direct Callees:** `ntdll!RtlDosPathNameToNtPathName_U`, `ntdll!RtlSetThreadErrorMode`, `ntdll!NtOpenFile`, `ntdll!NtOpenSymbolicLinkObject`, `ntdll!NtQuerySymbolicLinkObject`, `ntdll!NtClose`, `ntdll!RtlSetLastWin32Error`, `ntdll!RtlFreeHeap`, `ntdll!NtQueryInformationFile`, `kernelbase!GetVolumeInformationByHandleW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtTraceEvent`
 - **Callers (147 across corpus):** `appxdeploymentclient!Common::Deployment::VolumeManager::GetVolumeInformat`, `appxdeploymentserver!sub_180119BC4`, `appxdeploymentserver!sub_18012B42C`, `appxdeploymentserver!sub_18025775C`, `appxdeploymentserver!sub_1802579CC`, `appxdeploymentserver!sub_18030D560`
@@ -22594,34 +22580,30 @@ Retrieves information about the file system and volume associated with the speci
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `rootPathName` | `const wchar_t*` | `in, opt` | `8/4B` | A pointer to a string that contains the root directory of the volume to be described. |
-| 1 | `volumeNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the name of a specified volume. The buffer size is specified by the _nVolumeNameSize_ parameter. |
-| 2 | `nVolumeNameSize` | `std::uint32_t` | `in` | `4/4B` | The length of a volume name buffer, in TCHARs. The maximum buffer size is MAX_PATH+1. This parameter is ignored if the volume name buffer is not supplied. |
-| 3 | `volumeSerialNumber` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the volume serial number. This parameter can be NULL if the serial number is not required. |
-| 4 | `maximumComponentLength` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives the maximum length, in TCHARs, of a file name component that a specified file system supports. |
-| 5 | `fileSystemFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | A pointer to a variable that receives flags associated with the specified file system. |
-| 6 | `fileSystemNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | A pointer to a buffer that receives the name of the file system, for example, the FAT file system or the NTFS file system. The buffer size is specified by the _nFileSystemNameSize_ parameter. |
-| 7 | `nFileSystemNameSize` | `std::uint32_t` | `in` | `4/4B` | The length of the file system name buffer, in TCHARs. The maximum buffer size is MAX_PATH+1. This parameter is ignored if the file system name buffer is not supplied. |
+| 0 | `rootPathName` | `const wchar_t*` | `in, opt` | `8/4B` | Root directory ending in a backslash. Null selects the drive of the process working directory. |
+| 1 | `volumeNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | Volume label, terminated even when the label is empty. Pass null to omit. |
+| 2 | `nVolumeNameSize` | `std::uint32_t` | `in` | `4/4B` | Maximum label length in UTF-16 code units, including space for its trailing zero. Use zero to omit. |
+| 3 | `volumeSerialNumber` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives the volume serial number assigned at format time. |
+| 4 | `maximumComponentLength` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives the maximum length of a single filename component. |
+| 5 | `fileSystemFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | Receives filesystem capability flags for the volume. |
+| 6 | `fileSystemNameBuffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the terminated filesystem name. |
+| 7 | `nFileSystemNameSize` | `std::uint32_t` | `in` | `4/4B` | Filesystem-name capacity in UTF-16 code units including the terminator. Use zero to omit. |
 
-- **Returns:** If all the requested information is retrieved, the return value is nonzero. If not all the requested information is retrieved, the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_DIR_NOT_ROOT`, `ERROR_PATH_NOT_FOUND`, `ERROR_INVALID_NAME`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `ERROR_CANT_ACCESS_FILE`, `ERROR_FILE_NOT_FOUND`, `ERROR_CANT_RESOLVE_FILENAME`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_SECURITY_DESCR`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_BAD_LENGTH`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ACCESS_DENIED`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_INVALID_FUNCTION`, `ERROR_FILE_HANDLE_REVOKED`
+- **Returns:** TRUE on success. FALSE indicates that the request could not be completed.
+- **Status and boundary behavior** A one-unit filesystem buffer returned FALSE with ERROR_MORE_DATA (234). A Windows subdirectory produced ERROR_DIR_NOT_ROOT (144).
 ```cpp
-wchar_t volumeNameBufferBuf[64]{};
-std::uint32_t volumeSerialNumberVal{};
-std::uint32_t maximumComponentLengthVal{};
-std::uint32_t fileSystemFlagsVal{};
-wchar_t fileSystemNameBufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetVolumeInformationW(L"", volumeNameBufferBuf, 0U, &volumeSerialNumberVal, &maximumComponentLengthVal, &fileSystemFlagsVal, fileSystemNameBufferBuf, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+std::uint32_t serial{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetVolumeInformationW(nullptr, nullptr, 0, &serial, nullptr, nullptr, nullptr, 0).value();
 ```
 
 ### `kernelbase!GetVolumeNameForVolumeMountPointW`
 
 **Kind:** `Function` | **Ordinal:** `898` | **RVA:** `0x1ECD0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getvolumenameforvolumemountpointw)
 
-Retrieves a volume GUID path for the volume that is associated with the specified volume mount point ( drive letter, volume GUID path, or mounted folder).
+Translates a mounted root to a volume GUID path. The complete name, braces and trailing backslash matched the Unicode lookup for the system volume.
 
-- **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.MountPoints on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** tried a two-unit buffer; retrieved and compared the terminated volume GUID path.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `kernelbase!GetDriveTypeW`, `ntdll!_wcsicmp`, `kernelbase!GetVolumeNameForRoot`, `kernelbase!BasepGetVolumeNameFromReparsePoint`, `ntdll!RtlSetLastWin32Error`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtQueryInformationProcess`, `NtAlertThreadByThreadIdEx`, `NtClose`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`
 - **Callers (184 across corpus):** `appxdeploymentclient!Common::Deployment::VolumeManager::GetVolumeName`, `appxdeploymentextensions.onecore!Common::Deployment::VolumeManager::GetVolumeName`, `appxdeploymentserver!sub_1800A93A0`, `appxdeploymentserver!sub_18011F55C`, `appxsysprep!AppxSysprep::GetVolumeNameForPath`, `bdeui!BuiVolume::Init`
@@ -22629,50 +22611,50 @@ Retrieves a volume GUID path for the volume that is associated with the specifie
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `volumeMountPoint` | `const wchar_t*` | `in` | `8/4B` | A pointer to a string that contains the path of a mounted folder (for example, "Y:\MountX\\") or a drive letter (for example, "X:\\"). The string must end with a trailing backslash ('\\'). |
-| 1 | `volumeName` | `wchar_t*` | `out` | `8/4B` | A pointer to a string that receives the volume GUID path. This path is of the form "\\\\?\Volume{ GUID }\\" where GUID is a GUID that identifies the volume. |
-| 2 | `cchBufferLength` | `std::uint32_t` | `in` | `4/4B` | The length of the output buffer, in TCHARs . A reasonable size for the buffer to accommodate the largest possible volume GUID path is 50 characters. |
+| 0 | `volumeMountPoint` | `const wchar_t*` | `in` | `8/4B` | A drive root or an existing mount-point path ending in a backslash. |
+| 1 | `volumeName` | `wchar_t*` | `out` | `8/4B` | Receives the volume GUID path and trailing zero. |
+| 2 | `cchBufferLength` | `std::uint32_t` | `in` | `4/4B` | Capacity of the caller's destination, counted in UTF-16 code units including its terminator. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_NAME`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`
+- **Returns:** TRUE when the destination holds the volume name and its terminator. FALSE on failure.
+- **Status and boundary behavior** Insufficient space returned FALSE with ERROR_FILENAME_EXCED_RANGE (206).
 ```cpp
-wchar_t volumeNameBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetVolumeNameForVolumeMountPointW(L"", volumeNameBuf, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+wchar_t id[64]{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetVolumeNameForVolumeMountPointW(L"C:\\", id, 64).value();
 ```
 
 ### `kernelbase!GetVolumePathNameW`
 
 **Kind:** `Function` | **Ordinal:** `899` | **RVA:** `0xFEE50` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getvolumepathnamew)
 
-Retrieves the volume mount point where the specified path is mounted.
+Finds the mount point for a filesystem path. The system root and a nonexistent child resolved to the same drive root, including its trailing separator.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Verified by Func_Arguments_Volumes.MountPoints on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** one-unit output; exact root capacity; nonexistent leaf on that volume.
 - **Direct Callees:** `kernelbase!GetVolumePathNameInternalW`
 - **Callers (160 across corpus):** `appventsubsystems64!AppV::VFS::Filesys::virtual_rename::get_normalized_v`, `appxdeploymentclient!Common::Deployment::VolumeManager::FindByPath`, `appxdeploymentclient!Common::Deployment::VolumeManager::GetVolumeInformat`, `appxdeploymentserver!sub_18010A13C`, `appxdeploymentserver!sub_180111F80`, `appxdeploymentserver!sub_18012B42C`
 - **Signature:** `std::int32_t CBNT_WINAPI GetVolumePathNameW(const wchar_t* fileName, wchar_t* volumePathName, std::uint32_t cchBufferLength)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | A pointer to the input path string. Both absolute and relative file and directory names, for example, "..", are acceptable in this path. |
-| 1 | `volumePathName` | `wchar_t*` | `out` | `8/4B` | A pointer to a string that receives the volume mount point for the input path. |
-| 2 | `cchBufferLength` | `std::uint32_t` | `in` | `4/4B` | The length of the output buffer, in TCHARs. |
+| 0 | `fileName` | `const wchar_t*` | `in` | `8/4B` | Terminated filesystem path supplied by the caller. |
+| 1 | `volumePathName` | `wchar_t*` | `out` | `8/4B` | Receives the full mounted root path, including a trailing backslash. |
+| 2 | `cchBufferLength` | `std::uint32_t` | `in` | `4/4B` | Capacity of the caller's destination, counted in UTF-16 code units including its terminator. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** TRUE after copying the root and a zero terminator. FALSE on failure.
+- **Status and boundary behavior** Insufficient space returned FALSE with ERROR_FILENAME_EXCED_RANGE (206).
 ```cpp
-wchar_t volumePathNameBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetVolumePathNameW(L"", volumePathNameBuf, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+wchar_t path[MAX_PATH]{};
+const auto result = CbNt::Layers::KernelBase::InvokeGetVolumePathNameW(L".", path, MAX_PATH).value();
 ```
 
 ### `kernelbase!GetVolumePathNamesForVolumeNameW`
 
 **Kind:** `Function` | **Ordinal:** `900` | **RVA:** `0xE4930` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getvolumepathnamesforvolumenamew)
 
-Retrieves a list of drive letters and mounted folder paths for the specified volume.
+Enumerates drive roots and mounted folders belonging to a volume GUID. The returned multi-string included the original drive root and ended in two zeroes.
 
-- **Internal Behavior / Modes:** Reads process state from `PEB` (`NtCurrentPeb()`); Accesses per-thread `TEB` state (`NtCurrentTeb()`); Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Dynamically allocates temporary or output heap memory; Consults Windows feature-staging gate (`Feature_*` / WIL).
+- **Observed behavior:** Verified by Func_Arguments_Volumes.MountPoints on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** queried with null; retried with capacity one; checked the complete multi-string and counts.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlAllocateHeap`, `ntdll!memset`, `ntdll!memmove`, `kernelbase!Feature_Servicing_CD_PathRedirectionAPI_2503__private_Is`, `kernelbase!CreateFileInternal`, `kernelbase!DeviceIoControl`, `kernelbase!CloseHandle`, `ntdll!RtlFreeHeap`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
 - **Callers (64 across corpus):** `appventsubsystems64!AppV::shared::NtUtils::map_nt_object_name`, `appxdeploymentclient!Common::Deployment::VolumeManager::GetFirstMountPoin`, `appxdeploymentserver!sub_18013C5D4`, `bdesvc!BdeSvcLogEventResumeFailure`, `bdesvc!EnumVolumes`, `bdesvc!GetVolumeMountPoint`
@@ -22680,18 +22662,19 @@ Retrieves a list of drive letters and mounted folder paths for the specified vol
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `volumeName` | `const wchar_t*` | `in` | `8/4B` | A volume GUID path for the volume. A volume GUID path is of the form "\\\\?\\Volume{ xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx }\\". |
-| 1 | `volumePathNames` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the list of drive letters and mounted folder paths. |
-| 2 | `cchBufferLength` | `std::uint32_t` | `in` | `4/4B` | The length of the lpszVolumePathNames buffer, in WCHARs , including all NULL characters. |
-| 3 | `returnLength` | `std::uint32_t*` | `out` | `8/4B` | If the call is successful, this parameter is the number of WCHARs copied to the lpszVolumePathNames buffer. Otherwise, this parameter is the size of the buffer required to hold the complete list, in WCHARs . |
+| 0 | `volumeName` | `const wchar_t*` | `in` | `8/4B` | Terminated volume GUID path, including its final backslash. |
+| 1 | `volumePathNames` | `wchar_t*` | `out, opt` | `8/4B` | Receives adjacent terminated mount paths and a final zero. May be null with zero capacity. |
+| 2 | `cchBufferLength` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
+| 3 | `returnLength` | `std::uint32_t*` | `out` | `8/4B` | Receives required space on shortage or the length of the completed list on success. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_MORE_DATA`, `ERROR_INVALID_NAME`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_INVALID_PARAMETER`, `ERROR_ACCESS_DENIED`, `ERROR_BAD_LENGTH`, `ERROR_PRIVILEGE_NOT_HELD`, `ERROR_IO_PENDING`, `ERROR_OFFLOAD_READ_FLT_NOT_SUPPORTED`, `ERROR_OFFLOAD_WRITE_FLT_NOT_SUPPORTED`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_INVALID_HANDLE`, `WAIT_TIMEOUT`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`
+- **Returns:** TRUE after filling the list. The returned size included both terminal zeroes on sizing and success.
+- **Status and boundary behavior** Both the null probe and the one-unit destination returned FALSE with ERROR_MORE_DATA (234) and supplied the same required capacity.
 ```cpp
-wchar_t volumePathNamesBuf[64]{};
-std::uint32_t returnLengthVal{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetVolumePathNamesForVolumeNameW(L"", volumePathNamesBuf, 0U, &returnLengthVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto invoke = [](const wchar_t* volumeId) {
+    std::uint32_t required{};
+    const auto result = CbNt::Layers::KernelBase::InvokeGetVolumePathNamesForVolumeNameW(volumeId, nullptr, 0, &required).value();
+    return result;
+};
 ```
 
 ### `kernelbase!GetWindowsAccountDomainSid`
@@ -22724,48 +22707,46 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `902` | **RVA:** `0x107B50` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getwindowsdirectorya)
 
-Retrieves the path of the Windows directory. This function is provided primarily for compatibility with legacy applications. New applications should store code in the Program Files folder and persistent data in the Application Data folder in the user's profile. For more information, see ShGetFolderPath .
+Finds the Windows directory for the calling application and session. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Paths.WindowsDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one byte short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `kernelbase!IsTermsrvDeleteKeyPresent`, `kernel32!TermsrvGetWindowsDirectoryA`, `kernelbase!GetSystemWindowsDirectoryA`
 - **Callers (9 across corpus):** `kernel32!GetWindowsDirectoryAStub`, `kernelbase!LoadLibraryA`, `rasppp!GetRouterPhoneBook`, `rtutils!TraceVerifyDirectoryPathA`, `shlwapi!IsSystemSpecialCase_0`, `shlwapi!PathFindOnPathExA`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetWindowsDirectoryA(char* buffer, std::uint32_t uSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `char*` | `out` | `8/4B` | A pointer to a buffer that receives the path. This path does not end with a backslash unless the Windows directory is the root directory. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer specified by the lpBuffer parameter, in TCHARs . This value should be set to MAX_PATH . |
+| 0 | `buffer` | `char*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available bytes, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length of the string copied to the buffer, in TCHARs , not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER_4`, `STATUS_INVALID_PARAMETER`, `STATUS_INVALID_PARAMETER_5`, `STATUS_SOME_NOT_MAPPED`, `STATUS_BUFFER_TOO_SMALL`, `STATUS_SUCCESS`
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough bytes to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-char bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetWindowsDirectoryA(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetWindowsDirectoryA(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetWindowsDirectoryW`
 
 **Kind:** `Function` | **Ordinal:** `903` | **RVA:** `0xF3F10` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getwindowsdirectoryw)
 
-Retrieves the path of the Windows directory. This function is provided primarily for compatibility with legacy applications. New applications should store code in the Program Files folder and persistent data in the Application Data folder in the user's profile. For more information, see ShGetFolderPath .
+Finds the Windows directory for the calling application and session. Both accepted capacities reproduced the reference path and a trailing zero.
 
-- **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
+- **Observed behavior:** Verified by Func_Arguments_Paths.WindowsDirectory on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** null size query; non-null probe with zero capacity; one UTF-16 code unit short; exactly enough space including the terminator; spare capacity and untouched trailing sentinel.
 - **Direct Callees:** `kernelbase!IsTermsrvDeleteKeyPresent`, `kernel32!TermsrvGetWindowsDirectoryW`, `ntdll!memmove`
 - **Callers (223 across corpus):** `acgenral!ShimLib::EnvironmentValues::Initialize`, `actionqueue!CActionQueueGenerator::GetManifestPath`, `activationmanager!PackagedApplicationErrorTransformation::TransformErr`, `admtmpl!CPolicyDefinitionLocator::GetLocalStoreLocation`, `aidd!AiddNormalizeDriverPath`, `aidd!ConfigurationControl::GetSystemFreeDiskMB`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetWindowsDirectoryW(wchar_t* buffer, std::uint32_t uSize)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `buffer` | `wchar_t*` | `out` | `8/4B` | A pointer to a buffer that receives the path. This path does not end with a backslash unless the Windows directory is the root directory. |
-| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | The maximum size of the buffer specified by the lpBuffer parameter, in TCHARs . This value should be set to MAX_PATH . |
+| 0 | `buffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the path and terminator. The tests pass null when querying the size. |
+| 1 | `uSize` | `std::uint32_t` | `in` | `4/4B` | Available UTF-16 code units, including room for the final zero. A zero capacity queries the required length. |
 
-- **Returns:** If the function succeeds, the return value is the length of the string copied to the buffer, in TCHARs , not including the terminating null character.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** On success the count excludes the terminator. The sizing call returned enough UTF-16 code units to include it.
+- **Status and boundary behavior** A short buffer returned the required count without changing the tested output range.
 ```cpp
-wchar_t bufferBuf[64]{};
-const auto res = CbNt::Layers::KernelBase::InvokeGetWindowsDirectoryW(bufferBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+const auto result = CbNt::Layers::KernelBase::InvokeGetWindowsDirectoryW(nullptr, 0).value();
 ```
 
 ### `kernelbase!GetWriteWatch`
@@ -40857,9 +40838,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1621` | **RVA:** `0x1103A0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setcurrentdirectory)
 
-Changes the current directory for the current process. In `kernelbase.dll`, it accepts 1 parameter(s) (`pathName`); transitions via `NtAlertThreadByThreadIdEx`, `NtClose`; returns `std::int32_t`.
+Changes the working directory shared by the threads of the current process. An isolated child verified both transitions, the unchanged state after failure and the return to the parent directory.
 
-- **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Environment.DirectoryState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** entered a temporary directory; selected a child; rejected a missing directory without changing state; returned to the first directory.
 - **Direct Callees:** `kernelbase!Basep8BitStringToDynamicUnicodeString`, `ntdll!RtlSetCurrentDirectory_U`, `ntdll!RtlFreeAnsiString`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtSetInformationThread`, `NtTraceEvent`
 - **Callers (4 across corpus):** `kernel32!SetCurrentDirectoryAStub`, `msvcrt!_chdir`, `msvcrt!_chdrive`, `sdengin2!WipeFilesOnVolume`
@@ -40867,22 +40849,25 @@ Changes the current directory for the current process. In `kernelbase.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pathName` | `const char*` | `in` | `8/4B` | The path to the new current directory. This parameter may specify a relative path or a full path. |
+| 0 | `pathName` | `const char*` | `in` | `8/4B` | Path of an existing directory to make current. |
 
-- **Returns:** If the function succeeds, then the return value is non-zero. If the function fails, then the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_DIRECTORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_NAME`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_INVALID_HANDLE`
+- **Returns:** TRUE when the new directory became current and FALSE on failure.
+- **Status and boundary behavior** A missing nested directory produced ERROR_PATH_NOT_FOUND (3).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetCurrentDirectoryA("");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto invoke = []() {
+    const auto result = CbNt::Layers::KernelBase::InvokeSetCurrentDirectoryA(".").value();
+    return result;
+};
 ```
 
 ### `kernelbase!SetCurrentDirectoryW`
 
 **Kind:** `Function` | **Ordinal:** `1622` | **RVA:** `0x74470` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setcurrentdirectory)
 
-Changes the current directory for the current process. In `kernelbase.dll`, it accepts 1 parameter(s) (`pathName`); transitions via `NtAlertThreadByThreadIdEx`, `NtClose`; returns `std::int32_t`.
+Changes the working directory shared by the threads of the current process. An isolated child verified both transitions, the unchanged state after failure and the return to the parent directory.
 
-- **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Environment.DirectoryState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** entered a temporary directory; selected a child; rejected a missing directory without changing state; returned to the first directory.
 - **Direct Callees:** `ntdll!RtlInitUnicodeStringEx`, `ntdll!RtlSetCurrentDirectory_U`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtClose`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQuerySystemInformation`, `NtQuerySystemInformationEx`, `NtSetInformationThread`, `NtTraceEvent`
 - **Callers (36 across corpus):** `apisampling!SamplePackager::SetDirectoryName`, `appventsubsystems64!vfs_process_runtime::start_runtime`, `capisp!NukeTempCryptoFiles`, `capisp!RemoveDir`, `comdlg32!CFileOpenSave::OnNavigationComplete`, `comdlg32!CFileOpenSave::_CleanupDialog`
@@ -40890,13 +40875,15 @@ Changes the current directory for the current process. In `kernelbase.dll`, it a
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `pathName` | `const wchar_t*` | `in` | `8/4B` | The path to the new current directory. This parameter may specify a relative path or a full path. |
+| 0 | `pathName` | `const wchar_t*` | `in` | `8/4B` | Path of an existing directory to make current. |
 
-- **Returns:** If the function succeeds, then the return value is non-zero. If the function fails, then the return value is zero. To get extended error information, call GetLastError.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_FILENAME_EXCED_RANGE`, `ERROR_DIRECTORY`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_ARITHMETIC_OVERFLOW`, `ERROR_INVALID_NAME`, `ERROR_INVALID_HANDLE`
+- **Returns:** TRUE when the new directory became current and FALSE on failure.
+- **Status and boundary behavior** A missing nested directory produced ERROR_PATH_NOT_FOUND (3).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetCurrentDirectoryW(L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto invoke = []() {
+    const auto result = CbNt::Layers::KernelBase::InvokeSetCurrentDirectoryW(L".").value();
+    return result;
+};
 ```
 
 ### `kernelbase!SetDefaultDllDirectories`
@@ -40995,9 +40982,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1627` | **RVA:** `0xFDED0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-setenvironmentvariablea)
 
-Sets the contents of the specified environment variable for the current process.
+Changes one name in the calling process environment. A replacement appeared in the next snapshot while the earlier block retained the old value. An empty string kept the name and null removed it.
 
-- **Internal Behavior / Modes:** Converts narrow/ANSI string input to UTF-16 `UNICODE_STRING` before delegating to the wide implementation; Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** created a private variable; replaced the value; stored an empty string; deleted with null; rejected an equals sign in the name.
 - **Direct Callees:** `ntdll!RtlInitAnsiStringEx`, `ntdll!RtlAnsiStringToUnicodeString`, `ntdll!RtlSetEnvironmentVariable`, `ntdll!RtlFreeAnsiString`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtTraceEvent`
 - **Callers (8 across corpus):** `acgenral!NS_SetEnvironmentVariable::NotifyFn`, `acgenral!NS_ProcessorCountLie2::SetEnvVar`, `acgenral!NS_ProcessorCountLieForHybridCPU::SetEnvVar`, `dbgeng!LiveUserDebugServices::CreateProcessW`, `dbghelp!symsrvLoadLib`, `kernel32!SetEnvironmentVariableAStub`
@@ -41005,23 +40993,26 @@ Sets the contents of the specified environment variable for the current process.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `name` | `const char*` | `in` | `8/4B` | The name of the environment variable. The operating system creates the environment variable if it does not exist and lpValue is not NULL. |
-| 1 | `value` | `const char*` | `in, opt` | `8/4B` | The contents of the environment variable. The maximum size of a user-defined environment variable is 32,767 characters. |
+| 0 | `name` | `const char*` | `in` | `8/4B` | Environment variable name without percent delimiters or an equals sign. Lookup ignores case. |
+| 1 | `value` | `const char*` | `in, opt` | `8/4B` | New terminated value. An empty value and deletion via null are different operations. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_FILENAME_EXCED_RANGE`, `ERROR_NOT_ENOUGH_MEMORY`, `ERROR_MORE_DATA`, `ERROR_INVALID_PARAMETER`, `ERROR_SOME_NOT_MAPPED`, `ERROR_INSUFFICIENT_BUFFER`
+- **Returns:** TRUE for the four state changes. FALSE if the name was rejected.
+- **Status and boundary behavior** An embedded equals sign in the name produced ERROR_INVALID_PARAMETER (87).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetEnvironmentVariableA("", "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto invoke = []() {
+    const auto result = CbNt::Layers::KernelBase::InvokeSetEnvironmentVariableA("CBNT_Example", "ready").value();
+    return result;
+};
 ```
 
 ### `kernelbase!SetEnvironmentVariableW`
 
 **Kind:** `Function` | **Ordinal:** `1628` | **RVA:** `0xFD9C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-setenvironmentvariablew)
 
-Sets the contents of the specified environment variable for the current process.
+Changes one name in the calling process environment. A replacement appeared in the next snapshot while the earlier block retained the old value. An empty string kept the name and null removed it.
 
-- **Internal Behavior / Modes:** Translates failing `NTSTATUS` into Win32 `GetLastError()` via `BaseSetLastNTError`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Verified by Func_Arguments_Environment.VariableState on build 26340.10032 in x64 and Win32 processes.
+- **Internal Behavior / Modes:** created a private variable; replaced the value; stored an empty string; deleted with null; rejected an equals sign in the name.
 - **Direct Callees:** `ntdll!wcslen`, `ntdll!RtlSetEnvironmentVar`, `kernelbase!BaseSetLastNTError`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtRaiseException`
 - **Callers (58 across corpus):** `acgenral!ShimLib::IsRunLevelManifested`, `acgenral!NS_InstallComponent::NotifyFn`, `acgenral!NS_RedirectShortCut::NotifyFn`, `appventsubsystems64!VEnvVarRewriter::try_set_envVar`, `dbgeng!<lambda_cd3d604634c82d022d4791c0cf9cf0f9>::operator(`, `dbgeng!<lambda_e4c4db67e7e4b527f6eeb5a4d47096d7>::operator(`
@@ -41029,14 +41020,16 @@ Sets the contents of the specified environment variable for the current process.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `name` | `const wchar_t*` | `in` | `8/4B` | The name of the environment variable. The operating system creates the environment variable if it does not exist and lpValue is not NULL. |
-| 1 | `value` | `const wchar_t*` | `in, opt` | `8/4B` | The contents of the environment variable. The maximum size of a user-defined environment variable is 32,767 characters. |
+| 0 | `name` | `const wchar_t*` | `in` | `8/4B` | Environment variable name without percent delimiters or an equals sign. Lookup ignores case. |
+| 1 | `value` | `const wchar_t*` | `in, opt` | `8/4B` | New terminated value. An empty value and deletion via null are different operations. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_SYSTEM_RESOURCES`, `ERROR_RETURN_ADDRESS_HIJACK_ATTEMPT`, `ERROR_NOT_SUPPORTED`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`
+- **Returns:** TRUE for the four state changes. FALSE if the name was rejected.
+- **Status and boundary behavior** An embedded equals sign in the name produced ERROR_INVALID_PARAMETER (87).
 ```cpp
-const auto res = CbNt::Layers::KernelBase::InvokeSetEnvironmentVariableW(L"", L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+auto invoke = []() {
+    const auto result = CbNt::Layers::KernelBase::InvokeSetEnvironmentVariableW(L"CBNT_Example", L"ready").value();
+    return result;
+};
 ```
 
 ### `kernelbase!SetErrorMode`

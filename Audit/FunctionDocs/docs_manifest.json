@@ -4,7 +4,7 @@
   "third_party_sources": 0,
   "total_documented_entries": 25566,
   "total_parameters_documented": 65256,
-  "total_msdn_backed": 9594,
+  "total_msdn_backed": 9601,
   "domains": {
     "hypercalls": {
       "count": 228,
@@ -54,11 +54,11 @@
     "win32u": {
       "count": 1555,
       "params": 3644,
-      "msdn_backed": 156,
+      "msdn_backed": 159,
       "json_gz": "win32k_syscalls_docs.json.gz",
-      "json_gz_bytes": 330697,
+      "json_gz_bytes": 333590,
       "md": "win32u.md",
-      "md_bytes": 3607889
+      "md_bytes": 3613467
     },
     "ntdll_exports": {
       "count": 1543,
@@ -90,11 +90,11 @@
     "kernelbase": {
       "count": 2037,
       "params": 5969,
-      "msdn_backed": 1402,
+      "msdn_backed": 1404,
       "json_gz": "layers/kernelbase_docs.json.gz",
-      "json_gz_bytes": 635323,
+      "json_gz_bytes": 637791,
       "md": "layers/kernelbase.md",
-      "md_bytes": 4611761
+      "md_bytes": 4596316
     },
     "sechost": {
       "count": 246,
@@ -108,11 +108,11 @@
     "kernel32": {
       "count": 1698,
       "params": 4931,
-      "msdn_backed": 1270,
+      "msdn_backed": 1272,
       "json_gz": "layers/kernel32_docs.json.gz",
-      "json_gz_bytes": 496159,
+      "json_gz_bytes": 499114,
       "md": "layers/kernel32.md",
-      "md_bytes": 3773920
+      "md_bytes": 3756130
     },
     "advapi32": {
       "count": 854,

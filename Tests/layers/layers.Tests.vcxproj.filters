@@ -25,6 +25,15 @@
     <ClCompile Include="Functional\Func_Arguments_Characters.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Paths.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Volumes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Functional\Func_Arguments_Environment.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Functional\Func_Arguments_GdiRecords.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

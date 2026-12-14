@@ -1030,7 +1030,7 @@ TEST(Func_InstrumentedLayerEnumDrift, ExtendedWin32EnumUpperBounds)
         [](std::uint32_t ic, void* buf, std::uint32_t, std::uint32_t* gle, void* ctx) noexcept -> bool
         {
             ::SetLastError(0U);
-            const auto r = KernelBase::InvokeGetFileAttributesExW(std::bit_cast<const wchar_t*>(ctx), ic, buf);
+            const auto r = KernelBase::InvokeGetFileAttributesExW(std::bit_cast<const wchar_t*>(ctx), ic, static_cast<WIN32_FILE_ATTRIBUTE_DATA*>(buf));
             *gle = ::GetLastError();
             return r.has_value() && (*r != 0);
         }, selfPath.data()).probedCount;

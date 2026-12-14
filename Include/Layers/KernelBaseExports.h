@@ -11692,13 +11692,13 @@ using TFnGetFileAttributesA = std::uint32_t(CBNT_WINAPI*)(const char* fileName);
     return (*fn)(fileName);
 }
 /// @brief Dynamic wrapper for `GetFileAttributesExA` (ord=601 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnGetFileAttributesExA = std::int32_t(CBNT_WINAPI*)(const char* fileName, std::uint32_t fInfoLevelId, void* fileInformation);
+using TFnGetFileAttributesExA = std::int32_t(CBNT_WINAPI*)(const char* fileName, std::uint32_t fInfoLevelId, WIN32_FILE_ATTRIBUTE_DATA* fileInformation);
 [[nodiscard]] inline std::expected<TFnGetFileAttributesExA, LoadError> ResolveGetFileAttributesExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFileAttributesExA>(s_cache, ModuleName, "GetFileAttributesExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileAttributesExA(const char* fileName, std::uint32_t fInfoLevelId, void* fileInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileAttributesExA(const char* fileName, std::uint32_t fInfoLevelId, WIN32_FILE_ATTRIBUTE_DATA* fileInformation) noexcept
 {
     const auto fn = ResolveGetFileAttributesExA();
     if (!fn)
@@ -11724,13 +11724,13 @@ using TFnGetFileAttributesExFromAppW = std::int32_t(CBNT_WINAPI*)(const wchar_t*
     return (*fn)(fileName, fInfoLevelId, fileInformation);
 }
 /// @brief Dynamic wrapper for `GetFileAttributesExW` (ord=603 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
-using TFnGetFileAttributesExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t fInfoLevelId, void* fileInformation);
+using TFnGetFileAttributesExW = std::int32_t(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t fInfoLevelId, WIN32_FILE_ATTRIBUTE_DATA* fileInformation);
 [[nodiscard]] inline std::expected<TFnGetFileAttributesExW, LoadError> ResolveGetFileAttributesExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFileAttributesExW>(s_cache, ModuleName, "GetFileAttributesExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileAttributesExW(const wchar_t* fileName, std::uint32_t fInfoLevelId, void* fileInformation) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetFileAttributesExW(const wchar_t* fileName, std::uint32_t fInfoLevelId, WIN32_FILE_ATTRIBUTE_DATA* fileInformation) noexcept
 {
     const auto fn = ResolveGetFileAttributesExW();
     if (!fn)
@@ -12092,13 +12092,13 @@ using TFnGetFinalPathNameByHandleW = std::uint32_t(CBNT_WINAPI*)(HANDLE hFile, w
     return (*fn)(hFile, filePath, cchFilePath, dwFlags);
 }
 /// @brief Dynamic wrapper for `GetFullPathNameA` (ord=626 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetFullPathNameA = std::uint32_t(CBNT_WINAPI*)(const char* fileName, std::uint32_t nBufferLength, char* buffer, void* filePart);
+using TFnGetFullPathNameA = std::uint32_t(CBNT_WINAPI*)(const char* fileName, std::uint32_t nBufferLength, char* buffer, char** filePart);
 [[nodiscard]] inline std::expected<TFnGetFullPathNameA, LoadError> ResolveGetFullPathNameA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFullPathNameA>(s_cache, ModuleName, "GetFullPathNameA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFullPathNameA(const char* fileName, std::uint32_t nBufferLength, char* buffer, void* filePart) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFullPathNameA(const char* fileName, std::uint32_t nBufferLength, char* buffer, char** filePart) noexcept
 {
     const auto fn = ResolveGetFullPathNameA();
     if (!fn)
@@ -12108,13 +12108,13 @@ using TFnGetFullPathNameA = std::uint32_t(CBNT_WINAPI*)(const char* fileName, st
     return (*fn)(fileName, nBufferLength, buffer, filePart);
 }
 /// @brief Dynamic wrapper for `GetFullPathNameW` (ord=627 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetFullPathNameW = std::uint32_t(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t nBufferLength, wchar_t* buffer, void* filePart);
+using TFnGetFullPathNameW = std::uint32_t(CBNT_WINAPI*)(const wchar_t* fileName, std::uint32_t nBufferLength, wchar_t* buffer, wchar_t** filePart);
 [[nodiscard]] inline std::expected<TFnGetFullPathNameW, LoadError> ResolveGetFullPathNameW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetFullPathNameW>(s_cache, ModuleName, "GetFullPathNameW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFullPathNameW(const wchar_t* fileName, std::uint32_t nBufferLength, wchar_t* buffer, void* filePart) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetFullPathNameW(const wchar_t* fileName, std::uint32_t nBufferLength, wchar_t* buffer, wchar_t** filePart) noexcept
 {
     const auto fn = ResolveGetFullPathNameW();
     if (!fn)

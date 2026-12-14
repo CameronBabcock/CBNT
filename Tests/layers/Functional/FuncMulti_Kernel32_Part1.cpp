@@ -1521,13 +1521,13 @@ TEST(FuncMulti_Kernel32_Part1, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetFileAttributesA(arena.LayerArg<const char*>(0U, 0U)), 0xFFFFFFFFULL, false, 0x3U, "GetFileAttributesA[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_empty_str]");
+    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<WIN32_FILE_ATTRIBUTE_DATA*>(2U, 2U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_empty_str]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_null_zero]");
+    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExA(arena.LayerArg<const char*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<WIN32_FILE_ATTRIBUTE_DATA*>(2U, 0U)), 0x0ULL, false, 0x3U, "GetFileAttributesExA[calib_null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U)), 0x0ULL, false, 0x3U, "GetFileAttributesExW[calib_empty_str]");
+    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExW(arena.LayerArg<const wchar_t*>(0U, 5U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<WIN32_FILE_ATTRIBUTE_DATA*>(2U, 2U)), 0x0ULL, false, 0x3U, "GetFileAttributesExW[calib_empty_str]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExW(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 0U)), 0x0ULL, false, 0x3U, "GetFileAttributesExW[calib_null_zero]");
+    ExpectCalibratedOutcome(API::InvokeGetFileAttributesExW(arena.LayerArg<const wchar_t*>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<WIN32_FILE_ATTRIBUTE_DATA*>(2U, 0U)), 0x0ULL, false, 0x3U, "GetFileAttributesExW[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetFileAttributesTransactedA(arena.LayerArg<const char*>(0U, 4U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<void*>(2U, 2U), arena.LayerArg<HANDLE>(3U, 0U)), 0x0ULL, false, 0x1A2CU, "GetFileAttributesTransactedA[calib_empty_str]");
     arena.PrepareCall();
