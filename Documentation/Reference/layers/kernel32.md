@@ -33834,7 +33834,7 @@ return result && *result != FALSE;
 
 Moves or resizes the visible window within its screen buffer. Absolute mode takes inclusive bounds. Relative mode adds a signed adjustment to each existing edge.
 
-- **Observed behavior:** Build 26340, x64 and Win32. A relative move increased both vertical edges by one row and absolute coordinates restored them. An inverted rectangle failed with error 87.
+- **Observed behavior:** Build 26340, x64 and Win32. On build 26340 a relative move advanced both vertical edges by one row. The active console on a 26100 server accepted the same request without moving the viewport. Query the actual bounds after a successful call. An inverted rectangle failed with error 87.
 - **Internal Behavior / Modes:** inverted rectangle; relative move down; absolute restore; Delegates to kernelbase!SetConsoleWindowInfo on this build.
 - **Direct Callees:** `kernelbase!SetConsoleWindowInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`

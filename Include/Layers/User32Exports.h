@@ -4001,36 +4001,36 @@ using TFnAnyPopup = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `AppendMenuA` (ord=1516 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnAppendMenuA = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem);
+using TFnAppendMenuA = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel);
 [[nodiscard]] inline std::expected<TFnAppendMenuA, LoadError> ResolveAppendMenuA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAppendMenuA>(s_cache, ModuleName, "AppendMenuA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAppendMenuA(HMENU hMenu, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAppendMenuA(HMENU menu, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel) noexcept
 {
     const auto fn = ResolveAppendMenuA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uFlags, uIDNewItem, newItem);
+    return (*fn)(menu, entryFlags, newIdOrPopup, newLabel);
 }
 /// @brief Dynamic wrapper for `AppendMenuW` (ord=1517 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnAppendMenuW = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem);
+using TFnAppendMenuW = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel);
 [[nodiscard]] inline std::expected<TFnAppendMenuW, LoadError> ResolveAppendMenuW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnAppendMenuW>(s_cache, ModuleName, "AppendMenuW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAppendMenuW(HMENU hMenu, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeAppendMenuW(HMENU menu, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel) noexcept
 {
     const auto fn = ResolveAppendMenuW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uFlags, uIDNewItem, newItem);
+    return (*fn)(menu, entryFlags, newIdOrPopup, newLabel);
 }
 /// @brief Dynamic wrapper for `ApplyWindowAction` (ord=2681 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnApplyWindowAction = std::int32_t(CBNT_WINAPI*)(HWND hwnd, void* pAction);
@@ -4113,20 +4113,20 @@ using TFnBeginDeferWindowPos = HDWP(CBNT_WINAPI*)(std::int32_t nNumWindows);
     return (*fn)(nNumWindows);
 }
 /// @brief Dynamic wrapper for `BeginPaint` (ord=1522 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnBeginPaint = HDC(CBNT_WINAPI*)(HWND hWnd, PAINTSTRUCT* paint);
+using TFnBeginPaint = HDC(CBNT_WINAPI*)(HWND window, PAINTSTRUCT* paint);
 [[nodiscard]] inline std::expected<TFnBeginPaint, LoadError> ResolveBeginPaint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnBeginPaint>(s_cache, ModuleName, "BeginPaint");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeBeginPaint(HWND hWnd, PAINTSTRUCT* paint) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeBeginPaint(HWND window, PAINTSTRUCT* paint) noexcept
 {
     const auto fn = ResolveBeginPaint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, paint);
+    return (*fn)(window, paint);
 }
 /// @brief Dynamic wrapper for `BlockInput` (ord=1523 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnBlockInput = std::int32_t(CBNT_WINAPI*)(std::int32_t fBlockIt);
@@ -4898,52 +4898,52 @@ using TFnCheckDBCSEnabledExt = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `CheckDlgButton` (ord=1576 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCheckDlgButton = std::int32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDButton, std::uint32_t uCheck);
+using TFnCheckDlgButton = std::int32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, std::uint32_t checkState);
 [[nodiscard]] inline std::expected<TFnCheckDlgButton, LoadError> ResolveCheckDlgButton() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCheckDlgButton>(s_cache, ModuleName, "CheckDlgButton");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCheckDlgButton(HWND hDlg, std::int32_t nIDButton, std::uint32_t uCheck) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCheckDlgButton(HWND dialog, std::int32_t controlId, std::uint32_t checkState) noexcept
 {
     const auto fn = ResolveCheckDlgButton();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDButton, uCheck);
+    return (*fn)(dialog, controlId, checkState);
 }
 /// @brief Dynamic wrapper for `CheckMenuItem` (ord=1577 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnCheckMenuItem = std::uint32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uIDCheckItem, std::uint32_t uCheck);
+using TFnCheckMenuItem = std::uint32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t checkFlags);
 [[nodiscard]] inline std::expected<TFnCheckMenuItem, LoadError> ResolveCheckMenuItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCheckMenuItem>(s_cache, ModuleName, "CheckMenuItem");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCheckMenuItem(HMENU hMenu, std::uint32_t uIDCheckItem, std::uint32_t uCheck) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeCheckMenuItem(HMENU menu, std::uint32_t item, std::uint32_t checkFlags) noexcept
 {
     const auto fn = ResolveCheckMenuItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uIDCheckItem, uCheck);
+    return (*fn)(menu, item, checkFlags);
 }
 /// @brief Dynamic wrapper for `CheckMenuRadioItem` (ord=1578 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnCheckMenuRadioItem = std::int32_t(CBNT_WINAPI*)(HMENU hmenu, std::uint32_t first, std::uint32_t last, std::uint32_t check, std::uint32_t flags);
+using TFnCheckMenuRadioItem = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t firstItem, std::uint32_t lastItem, std::uint32_t selectedItem, std::uint32_t lookupFlags);
 [[nodiscard]] inline std::expected<TFnCheckMenuRadioItem, LoadError> ResolveCheckMenuRadioItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCheckMenuRadioItem>(s_cache, ModuleName, "CheckMenuRadioItem");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCheckMenuRadioItem(HMENU hmenu, std::uint32_t first, std::uint32_t last, std::uint32_t check, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCheckMenuRadioItem(HMENU menu, std::uint32_t firstItem, std::uint32_t lastItem, std::uint32_t selectedItem, std::uint32_t lookupFlags) noexcept
 {
     const auto fn = ResolveCheckMenuRadioItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hmenu, first, last, check, flags);
+    return (*fn)(menu, firstItem, lastItem, selectedItem, lookupFlags);
 }
 /// @brief Dynamic wrapper for `CheckProcessForClipboardAccess` (ord=1579 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
 using TFnCheckProcessForClipboardAccess = std::int32_t(CBNT_WINAPI*)(std::uint32_t processId, std::uint32_t* grantedAccess);
@@ -4978,20 +4978,20 @@ using TFnCheckProcessSession = std::uintptr_t(CBNT_WINAPI*)(void* outputBuffer);
     return (*fn)(outputBuffer);
 }
 /// @brief Dynamic wrapper for `CheckRadioButton` (ord=1581 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnCheckRadioButton = std::int32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDFirstButton, std::int32_t nIDLastButton, std::int32_t nIDCheckButton);
+using TFnCheckRadioButton = std::int32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t firstButtonId, std::int32_t lastButtonId, std::int32_t selectedButtonId);
 [[nodiscard]] inline std::expected<TFnCheckRadioButton, LoadError> ResolveCheckRadioButton() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCheckRadioButton>(s_cache, ModuleName, "CheckRadioButton");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCheckRadioButton(HWND hDlg, std::int32_t nIDFirstButton, std::int32_t nIDLastButton, std::int32_t nIDCheckButton) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeCheckRadioButton(HWND dialog, std::int32_t firstButtonId, std::int32_t lastButtonId, std::int32_t selectedButtonId) noexcept
 {
     const auto fn = ResolveCheckRadioButton();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDFirstButton, nIDLastButton, nIDCheckButton);
+    return (*fn)(dialog, firstButtonId, lastButtonId, selectedButtonId);
 }
 /// @brief Direct thunk to win32u!NtUserCheckWindowThreadDesktop (exact x86_bytes=8). (ord=1582 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
 using TFnCheckWindowThreadDesktop = std::uintptr_t(CBNT_WINAPI*)(HWND windowHandle, HANDLE threadId);
@@ -5010,36 +5010,36 @@ using TFnCheckWindowThreadDesktop = std::uintptr_t(CBNT_WINAPI*)(HWND windowHand
     return (*fn)(windowHandle, threadId);
 }
 /// @brief Dynamic wrapper for `ChildWindowFromPoint` (ord=1583 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnChildWindowFromPoint = HWND(CBNT_WINAPI*)(HWND hWndParent, POINT point);
+using TFnChildWindowFromPoint = HWND(CBNT_WINAPI*)(HWND parent, POINT clientPoint);
 [[nodiscard]] inline std::expected<TFnChildWindowFromPoint, LoadError> ResolveChildWindowFromPoint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnChildWindowFromPoint>(s_cache, ModuleName, "ChildWindowFromPoint");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeChildWindowFromPoint(HWND hWndParent, POINT point) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeChildWindowFromPoint(HWND parent, POINT clientPoint) noexcept
 {
     const auto fn = ResolveChildWindowFromPoint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWndParent, point);
+    return (*fn)(parent, clientPoint);
 }
 /// @brief Dynamic wrapper for `ChildWindowFromPointEx` (ord=1584 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnChildWindowFromPointEx = HWND(CBNT_WINAPI*)(HWND hwnd, POINT pt, std::uint32_t flags);
+using TFnChildWindowFromPointEx = HWND(CBNT_WINAPI*)(HWND parent, POINT clientPoint, std::uint32_t skipFlags);
 [[nodiscard]] inline std::expected<TFnChildWindowFromPointEx, LoadError> ResolveChildWindowFromPointEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnChildWindowFromPointEx>(s_cache, ModuleName, "ChildWindowFromPointEx");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeChildWindowFromPointEx(HWND hwnd, POINT pt, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeChildWindowFromPointEx(HWND parent, POINT clientPoint, std::uint32_t skipFlags) noexcept
 {
     const auto fn = ResolveChildWindowFromPointEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, pt, flags);
+    return (*fn)(parent, clientPoint, skipFlags);
 }
 /// @brief Dynamic wrapper for `CliImmSetHotKey` (ord=1585 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B).
 using TFnCliImmSetHotKey = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t flags, std::uint32_t flags2, std::uint32_t flags3, HKL item);
@@ -5074,20 +5074,20 @@ using TFnClientThreadSetup = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `ClientToScreen` (ord=1587 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnClientToScreen = std::int32_t(CBNT_WINAPI*)(HWND hWnd, POINT* point);
+using TFnClientToScreen = std::int32_t(CBNT_WINAPI*)(HWND window, POINT* point);
 [[nodiscard]] inline std::expected<TFnClientToScreen, LoadError> ResolveClientToScreen() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnClientToScreen>(s_cache, ModuleName, "ClientToScreen");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeClientToScreen(HWND hWnd, POINT* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeClientToScreen(HWND window, POINT* point) noexcept
 {
     const auto fn = ResolveClientToScreen();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, point);
+    return (*fn)(window, point);
 }
 /// @brief Dynamic wrapper for `ClipCursor` (ord=1588 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnClipCursor = std::int32_t(CBNT_WINAPI*)(const RECT* rect);
@@ -5778,36 +5778,36 @@ using TFnCreateSystemThreads = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags);
     return (*fn)(flags);
 }
 /// @brief Dynamic wrapper for `CreateWindowExA` (ord=1627 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
-using TFnCreateWindowExA = HWND(CBNT_WINAPI*)(std::uint32_t dwExStyle, const char* className, const char* windowName, std::uint32_t dwStyle, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, void* context);
+using TFnCreateWindowExA = HWND(CBNT_WINAPI*)(std::uint32_t extendedStyle, const char* className, const char* windowTitle, std::uint32_t style, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, HWND parentOrOwner, HMENU menuOrChildId, HINSTANCE instance, LPVOID creationData);
 [[nodiscard]] inline std::expected<TFnCreateWindowExA, LoadError> ResolveCreateWindowExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateWindowExA>(s_cache, ModuleName, "CreateWindowExA");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeCreateWindowExA(std::uint32_t dwExStyle, const char* className, const char* windowName, std::uint32_t dwStyle, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, void* context) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeCreateWindowExA(std::uint32_t extendedStyle, const char* className, const char* windowTitle, std::uint32_t style, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, HWND parentOrOwner, HMENU menuOrChildId, HINSTANCE instance, LPVOID creationData) noexcept
 {
     const auto fn = ResolveCreateWindowExA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dwExStyle, className, windowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, context);
+    return (*fn)(extendedStyle, className, windowTitle, style, x, y, width, height, parentOrOwner, menuOrChildId, instance, creationData);
 }
 /// @brief Dynamic wrapper for `CreateWindowExW` (ord=1628 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=48B).
-using TFnCreateWindowExW = HWND(CBNT_WINAPI*)(std::uint32_t dwExStyle, const wchar_t* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, void* context);
+using TFnCreateWindowExW = HWND(CBNT_WINAPI*)(std::uint32_t extendedStyle, const wchar_t* className, const wchar_t* windowTitle, std::uint32_t style, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, HWND parentOrOwner, HMENU menuOrChildId, HINSTANCE instance, LPVOID creationData);
 [[nodiscard]] inline std::expected<TFnCreateWindowExW, LoadError> ResolveCreateWindowExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnCreateWindowExW>(s_cache, ModuleName, "CreateWindowExW");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeCreateWindowExW(std::uint32_t dwExStyle, const wchar_t* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, void* context) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeCreateWindowExW(std::uint32_t extendedStyle, const wchar_t* className, const wchar_t* windowTitle, std::uint32_t style, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, HWND parentOrOwner, HMENU menuOrChildId, HINSTANCE instance, LPVOID creationData) noexcept
 {
     const auto fn = ResolveCreateWindowExW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(dwExStyle, className, windowName, dwStyle, x, y, nWidth, nHeight, hWndParent, hMenu, hInstance, context);
+    return (*fn)(extendedStyle, className, windowTitle, style, x, y, width, height, parentOrOwner, menuOrChildId, instance, creationData);
 }
 /// @brief Dynamic wrapper for `CreateWindowInBand` (ord=1629 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=52B).
 using TFnCreateWindowInBand = HWND(CBNT_WINAPI*)(std::uint32_t dwExStyle, const char* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t value, std::int32_t value2, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HMODULE hInstance, void* context, std::uint32_t flags);
@@ -6642,20 +6642,20 @@ using TFnDelegateInput = std::int32_t(CBNT_WINAPI*)(std::uint32_t sourceThreadId
     return (*fn)(sourceThreadId, sourceInputId, targetInputId, receivingHwnd, flags, reserved);
 }
 /// @brief Dynamic wrapper for `DeleteMenu` (ord=1680 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnDeleteMenu = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags);
+using TFnDeleteMenu = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags);
 [[nodiscard]] inline std::expected<TFnDeleteMenu, LoadError> ResolveDeleteMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDeleteMenu>(s_cache, ModuleName, "DeleteMenu");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeleteMenu(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDeleteMenu(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags) noexcept
 {
     const auto fn = ResolveDeleteMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uPosition, uFlags);
+    return (*fn)(menu, item, lookupFlags);
 }
 /// @brief Dynamic wrapper for `DeregisterShellHookWindow` (ord=1681 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnDeregisterShellHookWindow = std::int32_t(CBNT_WINAPI*)(HWND hwnd);
@@ -6754,20 +6754,20 @@ using TFnDestroyIcon = std::int32_t(CBNT_WINAPI*)(HICON hIcon);
     return (*fn)(hIcon);
 }
 /// @brief Dynamic wrapper for `DestroyMenu` (ord=1687 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnDestroyMenu = std::int32_t(CBNT_WINAPI*)(HMENU hMenu);
+using TFnDestroyMenu = std::int32_t(CBNT_WINAPI*)(HMENU menu);
 [[nodiscard]] inline std::expected<TFnDestroyMenu, LoadError> ResolveDestroyMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDestroyMenu>(s_cache, ModuleName, "DestroyMenu");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDestroyMenu(HMENU hMenu) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDestroyMenu(HMENU menu) noexcept
 {
     const auto fn = ResolveDestroyMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu);
+    return (*fn)(menu);
 }
 /// @brief Dynamic wrapper for `DestroyReasons` (ord=1688 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnDestroyReasons = std::uint32_t(CBNT_WINAPI*)(void* targetObject);
@@ -6803,20 +6803,20 @@ using TFnDestroySyntheticPointerDevice = void(CBNT_WINAPI*)(HSYNTHETICPOINTERDEV
     return {};
 }
 /// @brief Dynamic wrapper for `DestroyWindow` (ord=1690 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnDestroyWindow = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnDestroyWindow = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnDestroyWindow, LoadError> ResolveDestroyWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDestroyWindow>(s_cache, ModuleName, "DestroyWindow");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDestroyWindow(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDestroyWindow(HWND window) noexcept
 {
     const auto fn = ResolveDestroyWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `DialogBoxIndirectParamA` (ord=1691 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnDialogBoxIndirectParamA = std::intptr_t(CBNT_WINAPI*)(HINSTANCE hInstance, const void* hDialogTemplate, HWND hWndParent, void* dialogFunc, std::intptr_t dwInitParam);
@@ -7348,20 +7348,20 @@ using TFnDrawIconEx = std::int32_t(CBNT_WINAPI*)(HDC hdc, std::int32_t xLeft, st
     return (*fn)(hdc, xLeft, yTop, hIcon, cxWidth, cyWidth, istepIfAniCur, hbrFlickerFreeDraw, diFlags);
 }
 /// @brief Dynamic wrapper for `DrawMenuBar` (ord=1724 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnDrawMenuBar = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnDrawMenuBar = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnDrawMenuBar, LoadError> ResolveDrawMenuBar() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnDrawMenuBar>(s_cache, ModuleName, "DrawMenuBar");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDrawMenuBar(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeDrawMenuBar(HWND window) noexcept
 {
     const auto fn = ResolveDrawMenuBar();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `DrawMenuBarTemp` (ord=1725 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=20B).
 using TFnDrawMenuBarTemp = std::uintptr_t(CBNT_WINAPI*)(HWND window, HDC deviceContext, void* context, HMENU menu, HFONT font);
@@ -7652,20 +7652,20 @@ using TFnEmptyClipboard = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `EnableMenuItem` (ord=1741 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnEnableMenuItem = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uIDEnableItem, std::uint32_t uEnable);
+using TFnEnableMenuItem = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t enableFlags);
 [[nodiscard]] inline std::expected<TFnEnableMenuItem, LoadError> ResolveEnableMenuItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnableMenuItem>(s_cache, ModuleName, "EnableMenuItem");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnableMenuItem(HMENU hMenu, std::uint32_t uIDEnableItem, std::uint32_t uEnable) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnableMenuItem(HMENU menu, std::uint32_t item, std::uint32_t enableFlags) noexcept
 {
     const auto fn = ResolveEnableMenuItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uIDEnableItem, uEnable);
+    return (*fn)(menu, item, enableFlags);
 }
 /// @brief Dynamic wrapper for `EnableMouseInPointer` (ord=1742 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnEnableMouseInPointer = std::int32_t(CBNT_WINAPI*)(std::int32_t fEnable);
@@ -7716,20 +7716,20 @@ using TFnEnableOneCoreTransformMode = std::uintptr_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `EnableScrollBar` (ord=1745 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnEnableScrollBar = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t wSBflags, std::uint32_t wArrows);
+using TFnEnableScrollBar = std::int32_t(CBNT_WINAPI*)(HWND window, std::uint32_t bar, std::uint32_t arrowMask);
 [[nodiscard]] inline std::expected<TFnEnableScrollBar, LoadError> ResolveEnableScrollBar() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnableScrollBar>(s_cache, ModuleName, "EnableScrollBar");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnableScrollBar(HWND hWnd, std::uint32_t wSBflags, std::uint32_t wArrows) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnableScrollBar(HWND window, std::uint32_t bar, std::uint32_t arrowMask) noexcept
 {
     const auto fn = ResolveEnableScrollBar();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, wSBflags, wArrows);
+    return (*fn)(window, bar, arrowMask);
 }
 /// @brief Dynamic wrapper for `EnableSessionForMMCSS` (ord=1746 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnEnableSessionForMMCSS = std::uintptr_t(CBNT_WINAPI*)(std::uint32_t enable);
@@ -7764,20 +7764,20 @@ using TFnEnableSynchronizedLayout = std::int32_t(CBNT_WINAPI*)(HWND windowHandle
     return (*fn)(windowHandle);
 }
 /// @brief Dynamic wrapper for `EnableWindow` (ord=1747 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnEnableWindow = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t bEnable);
+using TFnEnableWindow = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t enable);
 [[nodiscard]] inline std::expected<TFnEnableWindow, LoadError> ResolveEnableWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEnableWindow>(s_cache, ModuleName, "EnableWindow");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnableWindow(HWND hWnd, std::int32_t bEnable) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEnableWindow(HWND window, std::int32_t enable) noexcept
 {
     const auto fn = ResolveEnableWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, bEnable);
+    return (*fn)(window, enable);
 }
 /// @brief Direct thunk to win32u!NtUserEnableWindowShellWindowManagementBehavior (exact x86_bytes=12). (ord=2804 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B)
 using TFnEnableWindowShellWindowManagementBehavior = std::int32_t(CBNT_WINAPI*)(HWND windowHandle, std::uintptr_t flags, std::uintptr_t parameter);
@@ -7860,20 +7860,20 @@ using TFnEndMenu = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `EndPaint` (ord=1752 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnEndPaint = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const PAINTSTRUCT* paint);
+using TFnEndPaint = std::int32_t(CBNT_WINAPI*)(HWND window, const PAINTSTRUCT* paint);
 [[nodiscard]] inline std::expected<TFnEndPaint, LoadError> ResolveEndPaint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnEndPaint>(s_cache, ModuleName, "EndPaint");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEndPaint(HWND hWnd, const PAINTSTRUCT* paint) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeEndPaint(HWND window, const PAINTSTRUCT* paint) noexcept
 {
     const auto fn = ResolveEndPaint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, paint);
+    return (*fn)(window, paint);
 }
 /// @brief Dynamic wrapper for `EndTask` (ord=1753 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
 using TFnEndTask = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t fShutDown, std::int32_t fForce);
@@ -8292,20 +8292,20 @@ using TFnEvaluateProximityToRect = std::int32_t(CBNT_WINAPI*)(const RECT* contro
     return (*fn)(controlBoundingBox, pHitTestingInput, pProximityEval);
 }
 /// @brief Dynamic wrapper for `ExcludeUpdateRgn` (ord=1778 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnExcludeUpdateRgn = std::int32_t(CBNT_WINAPI*)(HDC hDC, HWND hWnd);
+using TFnExcludeUpdateRgn = std::int32_t(CBNT_WINAPI*)(HDC deviceContext, HWND window);
 [[nodiscard]] inline std::expected<TFnExcludeUpdateRgn, LoadError> ResolveExcludeUpdateRgn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnExcludeUpdateRgn>(s_cache, ModuleName, "ExcludeUpdateRgn");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeExcludeUpdateRgn(HDC hDC, HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeExcludeUpdateRgn(HDC deviceContext, HWND window) noexcept
 {
     const auto fn = ResolveExcludeUpdateRgn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDC, hWnd);
+    return (*fn)(deviceContext, window);
 }
 /// @brief Dynamic wrapper for `ExitWindowsEx` (ord=1779 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnExitWindowsEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t uFlags, std::uint32_t dwReason);
@@ -8356,36 +8356,36 @@ using TFnFindWindowA = HWND(CBNT_WINAPI*)(const char* className, const char* win
     return (*fn)(className, windowName);
 }
 /// @brief Dynamic wrapper for `FindWindowExA` (ord=1782 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnFindWindowExA = HWND(CBNT_WINAPI*)(HWND hWndParent, HWND hWndChildAfter, const char* text, const char* window);
+using TFnFindWindowExA = HWND(CBNT_WINAPI*)(HWND parent, HWND afterChild, const char* className, const char* windowTitle);
 [[nodiscard]] inline std::expected<TFnFindWindowExA, LoadError> ResolveFindWindowExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindWindowExA>(s_cache, ModuleName, "FindWindowExA");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeFindWindowExA(HWND hWndParent, HWND hWndChildAfter, const char* text, const char* window) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeFindWindowExA(HWND parent, HWND afterChild, const char* className, const char* windowTitle) noexcept
 {
     const auto fn = ResolveFindWindowExA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWndParent, hWndChildAfter, text, window);
+    return (*fn)(parent, afterChild, className, windowTitle);
 }
 /// @brief Dynamic wrapper for `FindWindowExW` (ord=1783 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnFindWindowExW = HWND(CBNT_WINAPI*)(HWND hWndParent, HWND hWndChildAfter, const wchar_t* wideText, const wchar_t* window);
+using TFnFindWindowExW = HWND(CBNT_WINAPI*)(HWND parent, HWND afterChild, const wchar_t* className, const wchar_t* windowTitle);
 [[nodiscard]] inline std::expected<TFnFindWindowExW, LoadError> ResolveFindWindowExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnFindWindowExW>(s_cache, ModuleName, "FindWindowExW");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeFindWindowExW(HWND hWndParent, HWND hWndChildAfter, const wchar_t* wideText, const wchar_t* window) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeFindWindowExW(HWND parent, HWND afterChild, const wchar_t* className, const wchar_t* windowTitle) noexcept
 {
     const auto fn = ResolveFindWindowExW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWndParent, hWndChildAfter, wideText, window);
+    return (*fn)(parent, afterChild, className, windowTitle);
 }
 /// @brief Dynamic wrapper for `FindWindowW` (ord=1784 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnFindWindowW = HWND(CBNT_WINAPI*)(const wchar_t* className, const wchar_t* windowName);
@@ -8548,20 +8548,20 @@ using TFnGetAltTabInfoW = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::int32_t iIt
     return (*fn)(hwnd, iItem, pati, pszItemText, cchItemText);
 }
 /// @brief Dynamic wrapper for `GetAncestor` (ord=1794 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetAncestor = HWND(CBNT_WINAPI*)(HWND hwnd, std::uint32_t gaFlags);
+using TFnGetAncestor = HWND(CBNT_WINAPI*)(HWND window, std::uint32_t ancestorKind);
 [[nodiscard]] inline std::expected<TFnGetAncestor, LoadError> ResolveGetAncestor() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetAncestor>(s_cache, ModuleName, "GetAncestor");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetAncestor(HWND hwnd, std::uint32_t gaFlags) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetAncestor(HWND window, std::uint32_t ancestorKind) noexcept
 {
     const auto fn = ResolveGetAncestor();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, gaFlags);
+    return (*fn)(window, ancestorKind);
 }
 /// @brief Calls NtUserGetThreadState (8B stdcall). (ord=1795 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=8B)
 using TFnGetAppCompatFlags = std::uint32_t(CBNT_WINAPI*)(void* taskHandle, std::uint32_t flags);
@@ -8708,84 +8708,84 @@ using TFnGetCaretPos = std::int32_t(CBNT_WINAPI*)(POINT* point);
     return (*fn)(point);
 }
 /// @brief Dynamic wrapper for `GetClassInfoA` (ord=1804 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetClassInfoA = std::int32_t(CBNT_WINAPI*)(HINSTANCE hInstance, const char* className, WNDCLASSA* wndClass);
+using TFnGetClassInfoA = std::int32_t(CBNT_WINAPI*)(HINSTANCE instance, const char* className, WNDCLASSA* classInfo);
 [[nodiscard]] inline std::expected<TFnGetClassInfoA, LoadError> ResolveGetClassInfoA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassInfoA>(s_cache, ModuleName, "GetClassInfoA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoA(HINSTANCE hInstance, const char* className, WNDCLASSA* wndClass) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoA(HINSTANCE instance, const char* className, WNDCLASSA* classInfo) noexcept
 {
     const auto fn = ResolveGetClassInfoA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hInstance, className, wndClass);
+    return (*fn)(instance, className, classInfo);
 }
 /// @brief Dynamic wrapper for `GetClassInfoExA` (ord=1805 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetClassInfoExA = std::int32_t(CBNT_WINAPI*)(HINSTANCE hInstance, const char* text, WNDCLASSEXA* wndClassEx);
+using TFnGetClassInfoExA = std::int32_t(CBNT_WINAPI*)(HINSTANCE instance, const char* className, WNDCLASSEXA* classInfo);
 [[nodiscard]] inline std::expected<TFnGetClassInfoExA, LoadError> ResolveGetClassInfoExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassInfoExA>(s_cache, ModuleName, "GetClassInfoExA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoExA(HINSTANCE hInstance, const char* text, WNDCLASSEXA* wndClassEx) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoExA(HINSTANCE instance, const char* className, WNDCLASSEXA* classInfo) noexcept
 {
     const auto fn = ResolveGetClassInfoExA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hInstance, text, wndClassEx);
+    return (*fn)(instance, className, classInfo);
 }
 /// @brief Dynamic wrapper for `GetClassInfoExW` (ord=1806 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetClassInfoExW = std::int32_t(CBNT_WINAPI*)(HINSTANCE hInstance, const wchar_t* wideText, WNDCLASSEXW* wndClassEx);
+using TFnGetClassInfoExW = std::int32_t(CBNT_WINAPI*)(HINSTANCE instance, const wchar_t* className, WNDCLASSEXW* classInfo);
 [[nodiscard]] inline std::expected<TFnGetClassInfoExW, LoadError> ResolveGetClassInfoExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassInfoExW>(s_cache, ModuleName, "GetClassInfoExW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoExW(HINSTANCE hInstance, const wchar_t* wideText, WNDCLASSEXW* wndClassEx) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoExW(HINSTANCE instance, const wchar_t* className, WNDCLASSEXW* classInfo) noexcept
 {
     const auto fn = ResolveGetClassInfoExW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hInstance, wideText, wndClassEx);
+    return (*fn)(instance, className, classInfo);
 }
 /// @brief Dynamic wrapper for `GetClassInfoW` (ord=1807 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetClassInfoW = std::int32_t(CBNT_WINAPI*)(HINSTANCE hInstance, const wchar_t* className, WNDCLASSW* wndClass);
+using TFnGetClassInfoW = std::int32_t(CBNT_WINAPI*)(HINSTANCE instance, const wchar_t* className, WNDCLASSW* classInfo);
 [[nodiscard]] inline std::expected<TFnGetClassInfoW, LoadError> ResolveGetClassInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassInfoW>(s_cache, ModuleName, "GetClassInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoW(HINSTANCE hInstance, const wchar_t* className, WNDCLASSW* wndClass) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassInfoW(HINSTANCE instance, const wchar_t* className, WNDCLASSW* classInfo) noexcept
 {
     const auto fn = ResolveGetClassInfoW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hInstance, className, wndClass);
+    return (*fn)(instance, className, classInfo);
 }
 /// @brief Dynamic wrapper for `GetClassLongA` (ord=1808 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetClassLongA = std::uint32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
+using TFnGetClassLongA = std::uint32_t(CBNT_WINAPI*)(HWND window, std::int32_t attributeIndex);
 [[nodiscard]] inline std::expected<TFnGetClassLongA, LoadError> ResolveGetClassLongA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassLongA>(s_cache, ModuleName, "GetClassLongA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetClassLongA(HWND hWnd, std::int32_t nIndex) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetClassLongA(HWND window, std::int32_t attributeIndex) noexcept
 {
     const auto fn = ResolveGetClassLongA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex);
+    return (*fn)(window, attributeIndex);
 }
 /// @brief Dynamic wrapper for `GetClassLongPtrA` (ord=1809 | minBuild=26100 | abi=sdk_header_no_wow).
 using TFnGetClassLongPtrA = std::uintptr_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
@@ -8820,84 +8820,84 @@ using TFnGetClassLongPtrW = std::uintptr_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t
     return (*fn)(hWnd, nIndex);
 }
 /// @brief Dynamic wrapper for `GetClassLongW` (ord=1811 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetClassLongW = std::uint32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
+using TFnGetClassLongW = std::uint32_t(CBNT_WINAPI*)(HWND window, std::int32_t attributeIndex);
 [[nodiscard]] inline std::expected<TFnGetClassLongW, LoadError> ResolveGetClassLongW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassLongW>(s_cache, ModuleName, "GetClassLongW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetClassLongW(HWND hWnd, std::int32_t nIndex) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetClassLongW(HWND window, std::int32_t attributeIndex) noexcept
 {
     const auto fn = ResolveGetClassLongW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex);
+    return (*fn)(window, attributeIndex);
 }
 /// @brief Dynamic wrapper for `GetClassNameA` (ord=1812 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetClassNameA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, char* className, std::int32_t nMaxCount);
+using TFnGetClassNameA = std::int32_t(CBNT_WINAPI*)(HWND window, char* classBuffer, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnGetClassNameA, LoadError> ResolveGetClassNameA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassNameA>(s_cache, ModuleName, "GetClassNameA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassNameA(HWND hWnd, char* className, std::int32_t nMaxCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassNameA(HWND window, char* classBuffer, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveGetClassNameA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, className, nMaxCount);
+    return (*fn)(window, classBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `GetClassNameW` (ord=1813 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetClassNameW = std::int32_t(CBNT_WINAPI*)(HWND hWnd, wchar_t* className, std::int32_t nMaxCount);
+using TFnGetClassNameW = std::int32_t(CBNT_WINAPI*)(HWND window, wchar_t* classBuffer, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnGetClassNameW, LoadError> ResolveGetClassNameW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassNameW>(s_cache, ModuleName, "GetClassNameW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassNameW(HWND hWnd, wchar_t* className, std::int32_t nMaxCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClassNameW(HWND window, wchar_t* classBuffer, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveGetClassNameW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, className, nMaxCount);
+    return (*fn)(window, classBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `GetClassWord` (ord=1814 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetClassWord = std::uint16_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
+using TFnGetClassWord = std::uint16_t(CBNT_WINAPI*)(HWND window, std::int32_t byteOffset);
 [[nodiscard]] inline std::expected<TFnGetClassWord, LoadError> ResolveGetClassWord() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClassWord>(s_cache, ModuleName, "GetClassWord");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeGetClassWord(HWND hWnd, std::int32_t nIndex) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeGetClassWord(HWND window, std::int32_t byteOffset) noexcept
 {
     const auto fn = ResolveGetClassWord();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex);
+    return (*fn)(window, byteOffset);
 }
 /// @brief Dynamic wrapper for `GetClientRect` (ord=1815 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetClientRect = std::int32_t(CBNT_WINAPI*)(HWND hWnd, RECT* rect);
+using TFnGetClientRect = std::int32_t(CBNT_WINAPI*)(HWND window, RECT* clientRect);
 [[nodiscard]] inline std::expected<TFnGetClientRect, LoadError> ResolveGetClientRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetClientRect>(s_cache, ModuleName, "GetClientRect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClientRect(HWND hWnd, RECT* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetClientRect(HWND window, RECT* clientRect) noexcept
 {
     const auto fn = ResolveGetClientRect();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, rect);
+    return (*fn)(window, clientRect);
 }
 /// @brief Dynamic wrapper for `GetClipCursor` (ord=1816 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetClipCursor = std::int32_t(CBNT_WINAPI*)(RECT* rect);
@@ -9044,20 +9044,20 @@ using TFnGetClipboardViewer = HWND(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetComboBoxInfo` (ord=1824 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetComboBoxInfo = std::int32_t(CBNT_WINAPI*)(HWND hwndCombo, COMBOBOXINFO* pcbi);
+using TFnGetComboBoxInfo = std::int32_t(CBNT_WINAPI*)(HWND comboBox, COMBOBOXINFO* comboInfo);
 [[nodiscard]] inline std::expected<TFnGetComboBoxInfo, LoadError> ResolveGetComboBoxInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetComboBoxInfo>(s_cache, ModuleName, "GetComboBoxInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetComboBoxInfo(HWND hwndCombo, COMBOBOXINFO* pcbi) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetComboBoxInfo(HWND comboBox, COMBOBOXINFO* comboInfo) noexcept
 {
     const auto fn = ResolveGetComboBoxInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwndCombo, pcbi);
+    return (*fn)(comboBox, comboInfo);
 }
 /// @brief Dynamic wrapper for `GetCurrentInputMessageSource` (ord=1825 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetCurrentInputMessageSource = std::int32_t(CBNT_WINAPI*)(void* inputMessageSource);
@@ -9156,36 +9156,36 @@ using TFnGetCursorPos = std::int32_t(CBNT_WINAPI*)(POINT* point);
     return (*fn)(point);
 }
 /// @brief Dynamic wrapper for `GetDC` (ord=1830 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetDC = HDC(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetDC = HDC(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetDC, LoadError> ResolveGetDC() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDC>(s_cache, ModuleName, "GetDC");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeGetDC(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeGetDC(HWND window) noexcept
 {
     const auto fn = ResolveGetDC();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetDCEx` (ord=1831 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetDCEx = HDC(CBNT_WINAPI*)(HWND hWnd, HRGN hrgnClip, std::uint32_t flags);
+using TFnGetDCEx = HDC(CBNT_WINAPI*)(HWND window, HRGN clipRegion, std::uint32_t dcFlags);
 [[nodiscard]] inline std::expected<TFnGetDCEx, LoadError> ResolveGetDCEx() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDCEx>(s_cache, ModuleName, "GetDCEx");
 }
-[[nodiscard]] inline std::expected<HDC, LoadError> InvokeGetDCEx(HWND hWnd, HRGN hrgnClip, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<HDC, LoadError> InvokeGetDCEx(HWND window, HRGN clipRegion, std::uint32_t dcFlags) noexcept
 {
     const auto fn = ResolveGetDCEx();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hrgnClip, flags);
+    return (*fn)(window, clipRegion, dcFlags);
 }
 /// @brief Direct thunk to win32u!NtUserGetDCompositionHwndBitmap (exact x86_bytes=8). (ord=1832 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
 using TFnGetDCompositionHwndBitmap = HANDLE(CBNT_WINAPI*)(HWND windowHandle, void* outputPointer);
@@ -9316,84 +9316,84 @@ using TFnGetDisplayConfigBufferSizes = std::int32_t(CBNT_WINAPI*)(std::uint32_t 
     return (*fn)(flags, numPathArrayElements, numModeInfoArrayElements);
 }
 /// @brief Dynamic wrapper for `GetDlgCtrlID` (ord=1840 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetDlgCtrlID = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetDlgCtrlID = std::int32_t(CBNT_WINAPI*)(HWND control);
 [[nodiscard]] inline std::expected<TFnGetDlgCtrlID, LoadError> ResolveGetDlgCtrlID() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDlgCtrlID>(s_cache, ModuleName, "GetDlgCtrlID");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDlgCtrlID(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetDlgCtrlID(HWND control) noexcept
 {
     const auto fn = ResolveGetDlgCtrlID();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(control);
 }
 /// @brief Dynamic wrapper for `GetDlgItem` (ord=1841 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetDlgItem = HWND(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem);
+using TFnGetDlgItem = HWND(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId);
 [[nodiscard]] inline std::expected<TFnGetDlgItem, LoadError> ResolveGetDlgItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDlgItem>(s_cache, ModuleName, "GetDlgItem");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetDlgItem(HWND hDlg, std::int32_t nIDDlgItem) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetDlgItem(HWND dialog, std::int32_t controlId) noexcept
 {
     const auto fn = ResolveGetDlgItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem);
+    return (*fn)(dialog, controlId);
 }
 /// @brief Dynamic wrapper for `GetDlgItemInt` (ord=1842 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetDlgItemInt = std::uint32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, std::int32_t* translated, std::int32_t bSigned);
+using TFnGetDlgItemInt = std::uint32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, BOOL* translated, std::int32_t signedValue);
 [[nodiscard]] inline std::expected<TFnGetDlgItemInt, LoadError> ResolveGetDlgItemInt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDlgItemInt>(s_cache, ModuleName, "GetDlgItemInt");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDlgItemInt(HWND hDlg, std::int32_t nIDDlgItem, std::int32_t* translated, std::int32_t bSigned) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDlgItemInt(HWND dialog, std::int32_t controlId, BOOL* translated, std::int32_t signedValue) noexcept
 {
     const auto fn = ResolveGetDlgItemInt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, translated, bSigned);
+    return (*fn)(dialog, controlId, translated, signedValue);
 }
 /// @brief Dynamic wrapper for `GetDlgItemTextA` (ord=1843 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetDlgItemTextA = std::uint32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, char* string, std::int32_t cchMax);
+using TFnGetDlgItemTextA = std::uint32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, char* textBuffer, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnGetDlgItemTextA, LoadError> ResolveGetDlgItemTextA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDlgItemTextA>(s_cache, ModuleName, "GetDlgItemTextA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDlgItemTextA(HWND hDlg, std::int32_t nIDDlgItem, char* string, std::int32_t cchMax) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDlgItemTextA(HWND dialog, std::int32_t controlId, char* textBuffer, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveGetDlgItemTextA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, string, cchMax);
+    return (*fn)(dialog, controlId, textBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `GetDlgItemTextW` (ord=1844 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetDlgItemTextW = std::uint32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, wchar_t* string, std::int32_t cchMax);
+using TFnGetDlgItemTextW = std::uint32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, wchar_t* textBuffer, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnGetDlgItemTextW, LoadError> ResolveGetDlgItemTextW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDlgItemTextW>(s_cache, ModuleName, "GetDlgItemTextW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDlgItemTextW(HWND hDlg, std::int32_t nIDDlgItem, wchar_t* string, std::int32_t cchMax) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDlgItemTextW(HWND dialog, std::int32_t controlId, wchar_t* textBuffer, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveGetDlgItemTextW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, string, cchMax);
+    return (*fn)(dialog, controlId, textBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `GetDoubleClickTime` (ord=1845 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=0B).
 using TFnGetDoubleClickTime = std::uint32_t(CBNT_WINAPI*)();
@@ -9460,20 +9460,20 @@ using TFnGetDpiForSystem = std::uint32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetDpiForWindow` (ord=1849 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetDpiForWindow = std::uint32_t(CBNT_WINAPI*)(HWND hwnd);
+using TFnGetDpiForWindow = std::uint32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetDpiForWindow, LoadError> ResolveGetDpiForWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetDpiForWindow>(s_cache, ModuleName, "GetDpiForWindow");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDpiForWindow(HWND hwnd) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetDpiForWindow(HWND window) noexcept
 {
     const auto fn = ResolveGetDpiForWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetDpiFromDpiAwarenessContext` (ord=1850 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetDpiFromDpiAwarenessContext = std::uint32_t(CBNT_WINAPI*)(DPI_AWARENESS_CONTEXT value);
@@ -9540,20 +9540,20 @@ using TFnGetForegroundWindow = HWND(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetGUIThreadInfo` (ord=1854 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetGUIThreadInfo = std::int32_t(CBNT_WINAPI*)(std::uint32_t idThread, void* pgui);
+using TFnGetGUIThreadInfo = std::int32_t(CBNT_WINAPI*)(std::uint32_t threadId, GUITHREADINFO* guiInfo);
 [[nodiscard]] inline std::expected<TFnGetGUIThreadInfo, LoadError> ResolveGetGUIThreadInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetGUIThreadInfo>(s_cache, ModuleName, "GetGUIThreadInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetGUIThreadInfo(std::uint32_t idThread, void* pgui) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetGUIThreadInfo(std::uint32_t threadId, GUITHREADINFO* guiInfo) noexcept
 {
     const auto fn = ResolveGetGUIThreadInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(idThread, pgui);
+    return (*fn)(threadId, guiInfo);
 }
 /// @brief Dynamic wrapper for `GetGestureConfig` (ord=1855 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=24B).
 using TFnGetGestureConfig = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::uint32_t dwReserved, std::uint32_t dwFlags, std::uint32_t* pcIDs, GESTURECONFIG* pGestureConfig, std::uint32_t cbSize);
@@ -9892,20 +9892,20 @@ using TFnGetKeyboardType = std::int32_t(CBNT_WINAPI*)(std::int32_t nTypeFlag);
     return (*fn)(nTypeFlag);
 }
 /// @brief Dynamic wrapper for `GetLastActivePopup` (ord=1876 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetLastActivePopup = HWND(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetLastActivePopup = HWND(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetLastActivePopup, LoadError> ResolveGetLastActivePopup() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetLastActivePopup>(s_cache, ModuleName, "GetLastActivePopup");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetLastActivePopup(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetLastActivePopup(HWND window) noexcept
 {
     const auto fn = ResolveGetLastActivePopup();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetLastInputInfo` (ord=1877 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetLastInputInfo = std::int32_t(CBNT_WINAPI*)(LASTINPUTINFO* plii);
@@ -9924,36 +9924,36 @@ using TFnGetLastInputInfo = std::int32_t(CBNT_WINAPI*)(LASTINPUTINFO* plii);
     return (*fn)(plii);
 }
 /// @brief Dynamic wrapper for `GetLayeredWindowAttributes` (ord=1878 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetLayeredWindowAttributes = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::uint32_t* pcrKey, std::uint8_t* pbAlpha, std::uint32_t* pdwFlags);
+using TFnGetLayeredWindowAttributes = std::int32_t(CBNT_WINAPI*)(HWND window, COLORREF* colorKey, BYTE* opacity, DWORD* layerFlags);
 [[nodiscard]] inline std::expected<TFnGetLayeredWindowAttributes, LoadError> ResolveGetLayeredWindowAttributes() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetLayeredWindowAttributes>(s_cache, ModuleName, "GetLayeredWindowAttributes");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetLayeredWindowAttributes(HWND hwnd, std::uint32_t* pcrKey, std::uint8_t* pbAlpha, std::uint32_t* pdwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetLayeredWindowAttributes(HWND window, COLORREF* colorKey, BYTE* opacity, DWORD* layerFlags) noexcept
 {
     const auto fn = ResolveGetLayeredWindowAttributes();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, pcrKey, pbAlpha, pdwFlags);
+    return (*fn)(window, colorKey, opacity, layerFlags);
 }
 /// @brief Dynamic wrapper for `GetListBoxInfo` (ord=1879 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetListBoxInfo = std::uint32_t(CBNT_WINAPI*)(HWND hwnd);
+using TFnGetListBoxInfo = std::uint32_t(CBNT_WINAPI*)(HWND control);
 [[nodiscard]] inline std::expected<TFnGetListBoxInfo, LoadError> ResolveGetListBoxInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetListBoxInfo>(s_cache, ModuleName, "GetListBoxInfo");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetListBoxInfo(HWND hwnd) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetListBoxInfo(HWND control) noexcept
 {
     const auto fn = ResolveGetListBoxInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd);
+    return (*fn)(control);
 }
 /// @brief Dynamic wrapper for `GetMagnificationDesktopColorEffect` (ord=1880 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
 using TFnGetMagnificationDesktopColorEffect = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t contextValue);
@@ -10052,36 +10052,36 @@ using TFnGetMagnificationLensCtxInformation = std::uintptr_t(CBNT_WINAPI*)(HWND 
     return (*fn)(windowHandle, operationClass, inputBuffer, outputPointer);
 }
 /// @brief Dynamic wrapper for `GetMenu` (ord=1886 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetMenu = HMENU(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetMenu = HMENU(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetMenu, LoadError> ResolveGetMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenu>(s_cache, ModuleName, "GetMenu");
 }
-[[nodiscard]] inline std::expected<HMENU, LoadError> InvokeGetMenu(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<HMENU, LoadError> InvokeGetMenu(HWND window) noexcept
 {
     const auto fn = ResolveGetMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetMenuBarInfo` (ord=1887 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetMenuBarInfo = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::int32_t idObject, std::int32_t idItem, MENUBARINFO* pmbi);
+using TFnGetMenuBarInfo = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t menuObject, std::int32_t barItem, MENUBARINFO* menuBarInfo);
 [[nodiscard]] inline std::expected<TFnGetMenuBarInfo, LoadError> ResolveGetMenuBarInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuBarInfo>(s_cache, ModuleName, "GetMenuBarInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuBarInfo(HWND hwnd, std::int32_t idObject, std::int32_t idItem, MENUBARINFO* pmbi) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuBarInfo(HWND window, std::int32_t menuObject, std::int32_t barItem, MENUBARINFO* menuBarInfo) noexcept
 {
     const auto fn = ResolveGetMenuBarInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, idObject, idItem, pmbi);
+    return (*fn)(window, menuObject, barItem, menuBarInfo);
 }
 /// @brief Dynamic wrapper for `GetMenuCheckMarkDimensions` (ord=1888 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=0B).
 using TFnGetMenuCheckMarkDimensions = std::int32_t(CBNT_WINAPI*)();
@@ -10116,164 +10116,164 @@ using TFnGetMenuContextHelpId = std::uint32_t(CBNT_WINAPI*)(HMENU menu);
     return (*fn)(menu);
 }
 /// @brief Dynamic wrapper for `GetMenuDefaultItem` (ord=1890 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetMenuDefaultItem = std::uint32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t fByPos, std::uint32_t gmdiFlags);
+using TFnGetMenuDefaultItem = std::uint32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t returnPosition, std::uint32_t searchFlags);
 [[nodiscard]] inline std::expected<TFnGetMenuDefaultItem, LoadError> ResolveGetMenuDefaultItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuDefaultItem>(s_cache, ModuleName, "GetMenuDefaultItem");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetMenuDefaultItem(HMENU hMenu, std::uint32_t fByPos, std::uint32_t gmdiFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetMenuDefaultItem(HMENU menu, std::uint32_t returnPosition, std::uint32_t searchFlags) noexcept
 {
     const auto fn = ResolveGetMenuDefaultItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, fByPos, gmdiFlags);
+    return (*fn)(menu, returnPosition, searchFlags);
 }
 /// @brief Dynamic wrapper for `GetMenuInfo` (ord=1891 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetMenuInfo = std::int32_t(CBNT_WINAPI*)(HMENU menu, void* context);
+using TFnGetMenuInfo = std::int32_t(CBNT_WINAPI*)(HMENU menu, MENUINFO* menuInfo);
 [[nodiscard]] inline std::expected<TFnGetMenuInfo, LoadError> ResolveGetMenuInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuInfo>(s_cache, ModuleName, "GetMenuInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuInfo(HMENU menu, void* context) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuInfo(HMENU menu, MENUINFO* menuInfo) noexcept
 {
     const auto fn = ResolveGetMenuInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(menu, context);
+    return (*fn)(menu, menuInfo);
 }
 /// @brief Dynamic wrapper for `GetMenuItemCount` (ord=1892 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetMenuItemCount = std::int32_t(CBNT_WINAPI*)(HMENU hMenu);
+using TFnGetMenuItemCount = std::int32_t(CBNT_WINAPI*)(HMENU menu);
 [[nodiscard]] inline std::expected<TFnGetMenuItemCount, LoadError> ResolveGetMenuItemCount() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuItemCount>(s_cache, ModuleName, "GetMenuItemCount");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemCount(HMENU hMenu) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemCount(HMENU menu) noexcept
 {
     const auto fn = ResolveGetMenuItemCount();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu);
+    return (*fn)(menu);
 }
 /// @brief Dynamic wrapper for `GetMenuItemID` (ord=1893 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetMenuItemID = std::uint32_t(CBNT_WINAPI*)(HMENU hMenu, std::int32_t nPos);
+using TFnGetMenuItemID = std::uint32_t(CBNT_WINAPI*)(HMENU menu, std::int32_t position);
 [[nodiscard]] inline std::expected<TFnGetMenuItemID, LoadError> ResolveGetMenuItemID() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuItemID>(s_cache, ModuleName, "GetMenuItemID");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetMenuItemID(HMENU hMenu, std::int32_t nPos) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetMenuItemID(HMENU menu, std::int32_t position) noexcept
 {
     const auto fn = ResolveGetMenuItemID();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, nPos);
+    return (*fn)(menu, position);
 }
 /// @brief Dynamic wrapper for `GetMenuItemInfoA` (ord=1894 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetMenuItemInfoA = std::int32_t(CBNT_WINAPI*)(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, MENUITEMINFOA* mii);
+using TFnGetMenuItemInfoA = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::int32_t byPosition, MENUITEMINFOA* itemInfo);
 [[nodiscard]] inline std::expected<TFnGetMenuItemInfoA, LoadError> ResolveGetMenuItemInfoA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuItemInfoA>(s_cache, ModuleName, "GetMenuItemInfoA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemInfoA(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, MENUITEMINFOA* mii) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemInfoA(HMENU menu, std::uint32_t item, std::int32_t byPosition, MENUITEMINFOA* itemInfo) noexcept
 {
     const auto fn = ResolveGetMenuItemInfoA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hmenu, item, fByPosition, mii);
+    return (*fn)(menu, item, byPosition, itemInfo);
 }
 /// @brief Dynamic wrapper for `GetMenuItemInfoW` (ord=1895 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetMenuItemInfoW = std::int32_t(CBNT_WINAPI*)(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, MENUITEMINFOW* mii);
+using TFnGetMenuItemInfoW = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::int32_t byPosition, MENUITEMINFOW* itemInfo);
 [[nodiscard]] inline std::expected<TFnGetMenuItemInfoW, LoadError> ResolveGetMenuItemInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuItemInfoW>(s_cache, ModuleName, "GetMenuItemInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemInfoW(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, MENUITEMINFOW* mii) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemInfoW(HMENU menu, std::uint32_t item, std::int32_t byPosition, MENUITEMINFOW* itemInfo) noexcept
 {
     const auto fn = ResolveGetMenuItemInfoW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hmenu, item, fByPosition, mii);
+    return (*fn)(menu, item, byPosition, itemInfo);
 }
 /// @brief Dynamic wrapper for `GetMenuItemRect` (ord=1896 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetMenuItemRect = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HMENU hMenu, std::uint32_t uItem, RECT* item);
+using TFnGetMenuItemRect = std::int32_t(CBNT_WINAPI*)(HWND window, HMENU menu, std::uint32_t position, RECT* itemRect);
 [[nodiscard]] inline std::expected<TFnGetMenuItemRect, LoadError> ResolveGetMenuItemRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuItemRect>(s_cache, ModuleName, "GetMenuItemRect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemRect(HWND hWnd, HMENU hMenu, std::uint32_t uItem, RECT* item) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuItemRect(HWND window, HMENU menu, std::uint32_t position, RECT* itemRect) noexcept
 {
     const auto fn = ResolveGetMenuItemRect();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hMenu, uItem, item);
+    return (*fn)(window, menu, position, itemRect);
 }
 /// @brief Dynamic wrapper for `GetMenuState` (ord=1897 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetMenuState = std::uint32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uId, std::uint32_t uFlags);
+using TFnGetMenuState = std::uint32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags);
 [[nodiscard]] inline std::expected<TFnGetMenuState, LoadError> ResolveGetMenuState() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuState>(s_cache, ModuleName, "GetMenuState");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetMenuState(HMENU hMenu, std::uint32_t uId, std::uint32_t uFlags) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetMenuState(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags) noexcept
 {
     const auto fn = ResolveGetMenuState();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uId, uFlags);
+    return (*fn)(menu, item, lookupFlags);
 }
 /// @brief Dynamic wrapper for `GetMenuStringA` (ord=1898 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnGetMenuStringA = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uIDItem, char* string, std::int32_t cchMax, std::uint32_t flags);
+using TFnGetMenuStringA = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, char* labelBuffer, std::int32_t capacity, std::uint32_t lookupFlags);
 [[nodiscard]] inline std::expected<TFnGetMenuStringA, LoadError> ResolveGetMenuStringA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuStringA>(s_cache, ModuleName, "GetMenuStringA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuStringA(HMENU hMenu, std::uint32_t uIDItem, char* string, std::int32_t cchMax, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuStringA(HMENU menu, std::uint32_t item, char* labelBuffer, std::int32_t capacity, std::uint32_t lookupFlags) noexcept
 {
     const auto fn = ResolveGetMenuStringA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uIDItem, string, cchMax, flags);
+    return (*fn)(menu, item, labelBuffer, capacity, lookupFlags);
 }
 /// @brief Dynamic wrapper for `GetMenuStringW` (ord=1899 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnGetMenuStringW = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uIDItem, wchar_t* string, std::int32_t cchMax, std::uint32_t flags);
+using TFnGetMenuStringW = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, wchar_t* labelBuffer, std::int32_t capacity, std::uint32_t lookupFlags);
 [[nodiscard]] inline std::expected<TFnGetMenuStringW, LoadError> ResolveGetMenuStringW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetMenuStringW>(s_cache, ModuleName, "GetMenuStringW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuStringW(HMENU hMenu, std::uint32_t uIDItem, wchar_t* string, std::int32_t cchMax, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetMenuStringW(HMENU menu, std::uint32_t item, wchar_t* labelBuffer, std::int32_t capacity, std::uint32_t lookupFlags) noexcept
 {
     const auto fn = ResolveGetMenuStringW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uIDItem, string, cchMax, flags);
+    return (*fn)(menu, item, labelBuffer, capacity, lookupFlags);
 }
 /// @brief Dynamic wrapper for `GetMessageA` (ord=1900 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnGetMessageA = std::int32_t(CBNT_WINAPI*)(MSG* msg, HWND hWnd, std::uint32_t wMsgFilterMin, std::uint32_t wMsgFilterMax);
@@ -10404,36 +10404,36 @@ using TFnGetMouseMovePointsEx = std::int32_t(CBNT_WINAPI*)(std::uint32_t cbSize,
     return (*fn)(cbSize, point, buf, nBufPoints, resolution);
 }
 /// @brief Dynamic wrapper for `GetNextDlgGroupItem` (ord=1908 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetNextDlgGroupItem = HWND(CBNT_WINAPI*)(HWND hDlg, HWND hCtl, std::int32_t bPrevious);
+using TFnGetNextDlgGroupItem = HWND(CBNT_WINAPI*)(HWND dialog, HWND startControl, std::int32_t previous);
 [[nodiscard]] inline std::expected<TFnGetNextDlgGroupItem, LoadError> ResolveGetNextDlgGroupItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetNextDlgGroupItem>(s_cache, ModuleName, "GetNextDlgGroupItem");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetNextDlgGroupItem(HWND hDlg, HWND hCtl, std::int32_t bPrevious) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetNextDlgGroupItem(HWND dialog, HWND startControl, std::int32_t previous) noexcept
 {
     const auto fn = ResolveGetNextDlgGroupItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, hCtl, bPrevious);
+    return (*fn)(dialog, startControl, previous);
 }
 /// @brief Dynamic wrapper for `GetNextDlgTabItem` (ord=1909 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetNextDlgTabItem = HWND(CBNT_WINAPI*)(HWND hDlg, HWND hCtl, std::int32_t bPrevious);
+using TFnGetNextDlgTabItem = HWND(CBNT_WINAPI*)(HWND dialog, HWND startControl, std::int32_t previous);
 [[nodiscard]] inline std::expected<TFnGetNextDlgTabItem, LoadError> ResolveGetNextDlgTabItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetNextDlgTabItem>(s_cache, ModuleName, "GetNextDlgTabItem");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetNextDlgTabItem(HWND hDlg, HWND hCtl, std::int32_t bPrevious) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetNextDlgTabItem(HWND dialog, HWND startControl, std::int32_t previous) noexcept
 {
     const auto fn = ResolveGetNextDlgTabItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, hCtl, bPrevious);
+    return (*fn)(dialog, startControl, previous);
 }
 /// @brief Dynamic wrapper for `GetOpenClipboardWindow` (ord=1910 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=0B).
 using TFnGetOpenClipboardWindow = HWND(CBNT_WINAPI*)();
@@ -10452,20 +10452,20 @@ using TFnGetOpenClipboardWindow = HWND(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetParent` (ord=1911 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetParent = HWND(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetParent = HWND(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetParent, LoadError> ResolveGetParent() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetParent>(s_cache, ModuleName, "GetParent");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetParent(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetParent(HWND window) noexcept
 {
     const auto fn = ResolveGetParent();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetPhysicalCursorPos` (ord=1912 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetPhysicalCursorPos = std::int32_t(CBNT_WINAPI*)(POINT* point);
@@ -11028,36 +11028,36 @@ using TFnGetProgmanWindow = std::uintptr_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetPropA` (ord=1941 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetPropA = HANDLE(CBNT_WINAPI*)(HWND hWnd, const char* string);
+using TFnGetPropA = HANDLE(CBNT_WINAPI*)(HWND window, const char* propertyName);
 [[nodiscard]] inline std::expected<TFnGetPropA, LoadError> ResolveGetPropA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetPropA>(s_cache, ModuleName, "GetPropA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeGetPropA(HWND hWnd, const char* string) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeGetPropA(HWND window, const char* propertyName) noexcept
 {
     const auto fn = ResolveGetPropA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string);
+    return (*fn)(window, propertyName);
 }
 /// @brief Dynamic wrapper for `GetPropW` (ord=1942 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetPropW = HANDLE(CBNT_WINAPI*)(HWND hWnd, const wchar_t* string);
+using TFnGetPropW = HANDLE(CBNT_WINAPI*)(HWND window, const wchar_t* propertyName);
 [[nodiscard]] inline std::expected<TFnGetPropW, LoadError> ResolveGetPropW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetPropW>(s_cache, ModuleName, "GetPropW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeGetPropW(HWND hWnd, const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeGetPropW(HWND window, const wchar_t* propertyName) noexcept
 {
     const auto fn = ResolveGetPropW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string);
+    return (*fn)(window, propertyName);
 }
 /// @brief Dynamic wrapper for `GetQueueStatus` (ord=1943 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetQueueStatus = std::uint32_t(CBNT_WINAPI*)(std::uint32_t flags);
@@ -11204,68 +11204,68 @@ using TFnGetRegisteredRawInputDevices = std::uint32_t(CBNT_WINAPI*)(RAWINPUTDEVI
     return (*fn)(pRawInputDevices, puiNumDevices, cbSize);
 }
 /// @brief Dynamic wrapper for `GetScrollBarInfo` (ord=1952 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetScrollBarInfo = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::int32_t idObject, SCROLLBARINFO* psbi);
+using TFnGetScrollBarInfo = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t scrollObject, SCROLLBARINFO* barInfo);
 [[nodiscard]] inline std::expected<TFnGetScrollBarInfo, LoadError> ResolveGetScrollBarInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetScrollBarInfo>(s_cache, ModuleName, "GetScrollBarInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollBarInfo(HWND hwnd, std::int32_t idObject, SCROLLBARINFO* psbi) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollBarInfo(HWND window, std::int32_t scrollObject, SCROLLBARINFO* barInfo) noexcept
 {
     const auto fn = ResolveGetScrollBarInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, idObject, psbi);
+    return (*fn)(window, scrollObject, barInfo);
 }
 /// @brief Dynamic wrapper for `GetScrollInfo` (ord=1953 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetScrollInfo = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::int32_t nBar, SCROLLINFO* scrollInfo);
+using TFnGetScrollInfo = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t bar, SCROLLINFO* scrollInfo);
 [[nodiscard]] inline std::expected<TFnGetScrollInfo, LoadError> ResolveGetScrollInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetScrollInfo>(s_cache, ModuleName, "GetScrollInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollInfo(HWND hwnd, std::int32_t nBar, SCROLLINFO* scrollInfo) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollInfo(HWND window, std::int32_t bar, SCROLLINFO* scrollInfo) noexcept
 {
     const auto fn = ResolveGetScrollInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, nBar, scrollInfo);
+    return (*fn)(window, bar, scrollInfo);
 }
 /// @brief Dynamic wrapper for `GetScrollPos` (ord=1954 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetScrollPos = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nBar);
+using TFnGetScrollPos = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t bar);
 [[nodiscard]] inline std::expected<TFnGetScrollPos, LoadError> ResolveGetScrollPos() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetScrollPos>(s_cache, ModuleName, "GetScrollPos");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollPos(HWND hWnd, std::int32_t nBar) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollPos(HWND window, std::int32_t bar) noexcept
 {
     const auto fn = ResolveGetScrollPos();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nBar);
+    return (*fn)(window, bar);
 }
 /// @brief Dynamic wrapper for `GetScrollRange` (ord=1955 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnGetScrollRange = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nBar, std::int32_t* minPos, std::int32_t* maxPos);
+using TFnGetScrollRange = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t bar, std::int32_t* minimum, std::int32_t* maximum);
 [[nodiscard]] inline std::expected<TFnGetScrollRange, LoadError> ResolveGetScrollRange() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetScrollRange>(s_cache, ModuleName, "GetScrollRange");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollRange(HWND hWnd, std::int32_t nBar, std::int32_t* minPos, std::int32_t* maxPos) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetScrollRange(HWND window, std::int32_t bar, std::int32_t* minimum, std::int32_t* maximum) noexcept
 {
     const auto fn = ResolveGetScrollRange();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nBar, minPos, maxPos);
+    return (*fn)(window, bar, minimum, maximum);
 }
 /// @brief Dynamic wrapper for `GetSendMessageReceiver` (ord=1956 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnGetSendMessageReceiver = HWND(CBNT_WINAPI*)(std::uint32_t threadIdSender);
@@ -11316,20 +11316,20 @@ using TFnGetShellWindow = HWND(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetSubMenu` (ord=1959 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetSubMenu = HMENU(CBNT_WINAPI*)(HMENU hMenu, std::int32_t nPos);
+using TFnGetSubMenu = HMENU(CBNT_WINAPI*)(HMENU menu, std::int32_t position);
 [[nodiscard]] inline std::expected<TFnGetSubMenu, LoadError> ResolveGetSubMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSubMenu>(s_cache, ModuleName, "GetSubMenu");
 }
-[[nodiscard]] inline std::expected<HMENU, LoadError> InvokeGetSubMenu(HMENU hMenu, std::int32_t nPos) noexcept
+[[nodiscard]] inline std::expected<HMENU, LoadError> InvokeGetSubMenu(HMENU menu, std::int32_t position) noexcept
 {
     const auto fn = ResolveGetSubMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, nPos);
+    return (*fn)(menu, position);
 }
 /// @brief Dynamic wrapper for `GetSysColor` (ord=1960 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetSysColor = std::uint32_t(CBNT_WINAPI*)(std::int32_t nIndex);
@@ -11380,20 +11380,20 @@ using TFnGetSystemDpiForProcess = std::uint32_t(CBNT_WINAPI*)(HANDLE hProcess);
     return (*fn)(hProcess);
 }
 /// @brief Dynamic wrapper for `GetSystemMenu` (ord=1963 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetSystemMenu = HMENU(CBNT_WINAPI*)(HWND hWnd, std::int32_t bRevert);
+using TFnGetSystemMenu = HMENU(CBNT_WINAPI*)(HWND window, std::int32_t revert);
 [[nodiscard]] inline std::expected<TFnGetSystemMenu, LoadError> ResolveGetSystemMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetSystemMenu>(s_cache, ModuleName, "GetSystemMenu");
 }
-[[nodiscard]] inline std::expected<HMENU, LoadError> InvokeGetSystemMenu(HWND hWnd, std::int32_t bRevert) noexcept
+[[nodiscard]] inline std::expected<HMENU, LoadError> InvokeGetSystemMenu(HWND window, std::int32_t revert) noexcept
 {
     const auto fn = ResolveGetSystemMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, bRevert);
+    return (*fn)(window, revert);
 }
 /// @brief Dynamic wrapper for `GetSystemMetrics` (ord=1964 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnGetSystemMetrics = std::int32_t(CBNT_WINAPI*)(std::int32_t nIndex);
@@ -11524,20 +11524,20 @@ using TFnGetThreadDpiHostingBehavior = std::uint32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetTitleBarInfo` (ord=1972 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetTitleBarInfo = std::int32_t(CBNT_WINAPI*)(HWND hwnd, TITLEBARINFO* pti);
+using TFnGetTitleBarInfo = std::int32_t(CBNT_WINAPI*)(HWND window, TITLEBARINFO* titleBarInfo);
 [[nodiscard]] inline std::expected<TFnGetTitleBarInfo, LoadError> ResolveGetTitleBarInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTitleBarInfo>(s_cache, ModuleName, "GetTitleBarInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTitleBarInfo(HWND hwnd, TITLEBARINFO* pti) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetTitleBarInfo(HWND window, TITLEBARINFO* titleBarInfo) noexcept
 {
     const auto fn = ResolveGetTitleBarInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, pti);
+    return (*fn)(window, titleBarInfo);
 }
 /// @brief Direct thunk to win32u!NtUserGetTopLevelWindow (exact x86_bytes=4). (ord=1973 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B)
 using TFnGetTopLevelWindow = std::uintptr_t(CBNT_WINAPI*)(HWND windowHandle);
@@ -11556,20 +11556,20 @@ using TFnGetTopLevelWindow = std::uintptr_t(CBNT_WINAPI*)(HWND windowHandle);
     return (*fn)(windowHandle);
 }
 /// @brief Dynamic wrapper for `GetTopWindow` (ord=1974 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetTopWindow = HWND(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetTopWindow = HWND(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetTopWindow, LoadError> ResolveGetTopWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetTopWindow>(s_cache, ModuleName, "GetTopWindow");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetTopWindow(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetTopWindow(HWND window) noexcept
 {
     const auto fn = ResolveGetTopWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetTouchInputInfo` (ord=1975 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnGetTouchInputInfo = std::int32_t(CBNT_WINAPI*)(void* hTouchInput, std::uint32_t cInputs, void* pInputs, std::int32_t cbSize);
@@ -11604,36 +11604,36 @@ using TFnGetUnpredictedMessagePos = std::uint32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `GetUpdateRect` (ord=1977 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetUpdateRect = std::int32_t(CBNT_WINAPI*)(HWND hWnd, RECT* rect, std::int32_t bErase);
+using TFnGetUpdateRect = std::int32_t(CBNT_WINAPI*)(HWND window, RECT* updateRect, std::int32_t erase);
 [[nodiscard]] inline std::expected<TFnGetUpdateRect, LoadError> ResolveGetUpdateRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetUpdateRect>(s_cache, ModuleName, "GetUpdateRect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetUpdateRect(HWND hWnd, RECT* rect, std::int32_t bErase) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetUpdateRect(HWND window, RECT* updateRect, std::int32_t erase) noexcept
 {
     const auto fn = ResolveGetUpdateRect();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, rect, bErase);
+    return (*fn)(window, updateRect, erase);
 }
 /// @brief Dynamic wrapper for `GetUpdateRgn` (ord=1978 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetUpdateRgn = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HRGN hRgn, std::int32_t bErase);
+using TFnGetUpdateRgn = std::int32_t(CBNT_WINAPI*)(HWND window, HRGN updateRegion, std::int32_t erase);
 [[nodiscard]] inline std::expected<TFnGetUpdateRgn, LoadError> ResolveGetUpdateRgn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetUpdateRgn>(s_cache, ModuleName, "GetUpdateRgn");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetUpdateRgn(HWND hWnd, HRGN hRgn, std::int32_t bErase) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetUpdateRgn(HWND window, HRGN updateRegion, std::int32_t erase) noexcept
 {
     const auto fn = ResolveGetUpdateRgn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hRgn, bErase);
+    return (*fn)(window, updateRegion, erase);
 }
 /// @brief Dynamic wrapper for `GetUpdatedClipboardFormats` (ord=1979 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
 using TFnGetUpdatedClipboardFormats = std::int32_t(CBNT_WINAPI*)(std::uint32_t* formats, std::uint32_t cFormats, std::uint32_t* pcFormatsOut);
@@ -11716,20 +11716,20 @@ using TFnGetWinStationInfo = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t winStat
     return (*fn)(winStationInfo);
 }
 /// @brief Dynamic wrapper for `GetWindow` (ord=1984 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindow = HWND(CBNT_WINAPI*)(HWND hWnd, std::uint32_t uCmd);
+using TFnGetWindow = HWND(CBNT_WINAPI*)(HWND window, std::uint32_t relationship);
 [[nodiscard]] inline std::expected<TFnGetWindow, LoadError> ResolveGetWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindow>(s_cache, ModuleName, "GetWindow");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetWindow(HWND hWnd, std::uint32_t uCmd) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeGetWindow(HWND window, std::uint32_t relationship) noexcept
 {
     const auto fn = ResolveGetWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, uCmd);
+    return (*fn)(window, relationship);
 }
 /// @brief Enriched via 103-DLL clean-room SSA caller propagation. Exact-width types verified against SysWOW64 ret 8 & Build 26340 decomp (Rule-0). (ord=1985 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=8B)
 using TFnGetWindowBand = std::int32_t(CBNT_WINAPI*)(void* hwnd, void* hwnd2);
@@ -11876,36 +11876,36 @@ using TFnGetWindowFeedbackSetting = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::u
     return (*fn)(hwnd, feedback, dwFlags, pSize, config);
 }
 /// @brief Dynamic wrapper for `GetWindowInfo` (ord=1994 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowInfo = std::int32_t(CBNT_WINAPI*)(HWND hwnd, WINDOWINFO* pwi);
+using TFnGetWindowInfo = std::int32_t(CBNT_WINAPI*)(HWND window, WINDOWINFO* windowInfo);
 [[nodiscard]] inline std::expected<TFnGetWindowInfo, LoadError> ResolveGetWindowInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowInfo>(s_cache, ModuleName, "GetWindowInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowInfo(HWND hwnd, WINDOWINFO* pwi) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowInfo(HWND window, WINDOWINFO* windowInfo) noexcept
 {
     const auto fn = ResolveGetWindowInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, pwi);
+    return (*fn)(window, windowInfo);
 }
 /// @brief Dynamic wrapper for `GetWindowLongA` (ord=1995 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowLongA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
+using TFnGetWindowLongA = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t attributeIndex);
 [[nodiscard]] inline std::expected<TFnGetWindowLongA, LoadError> ResolveGetWindowLongA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowLongA>(s_cache, ModuleName, "GetWindowLongA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowLongA(HWND hWnd, std::int32_t nIndex) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowLongA(HWND window, std::int32_t attributeIndex) noexcept
 {
     const auto fn = ResolveGetWindowLongA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex);
+    return (*fn)(window, attributeIndex);
 }
 /// @brief Dynamic wrapper for `GetWindowLongPtrA` (ord=1996 | minBuild=26100 | abi=sdk_header_no_wow).
 using TFnGetWindowLongPtrA = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
@@ -11940,20 +11940,20 @@ using TFnGetWindowLongPtrW = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t
     return (*fn)(hWnd, nIndex);
 }
 /// @brief Dynamic wrapper for `GetWindowLongW` (ord=1998 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowLongW = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
+using TFnGetWindowLongW = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t attributeIndex);
 [[nodiscard]] inline std::expected<TFnGetWindowLongW, LoadError> ResolveGetWindowLongW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowLongW>(s_cache, ModuleName, "GetWindowLongW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowLongW(HWND hWnd, std::int32_t nIndex) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowLongW(HWND window, std::int32_t attributeIndex) noexcept
 {
     const auto fn = ResolveGetWindowLongW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex);
+    return (*fn)(window, attributeIndex);
 }
 /// @brief Direct thunk to win32u!NtUserGetWindowMinimizeRect (exact x86_bytes=8). (ord=1999 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
 using TFnGetWindowMinimizeRect = std::uintptr_t(CBNT_WINAPI*)(HWND windowHandle, void* outputPointer);
@@ -12020,20 +12020,20 @@ using TFnGetWindowModuleFileNameW = std::uint32_t(CBNT_WINAPI*)(HWND hwnd, wchar
     return (*fn)(hwnd, pszFileName, cchFileNameMax);
 }
 /// @brief Dynamic wrapper for `GetWindowPlacement` (ord=2006 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowPlacement = std::int32_t(CBNT_WINAPI*)(HWND hWnd, void* windowPlacement);
+using TFnGetWindowPlacement = std::int32_t(CBNT_WINAPI*)(HWND window, WINDOWPLACEMENT* placement);
 [[nodiscard]] inline std::expected<TFnGetWindowPlacement, LoadError> ResolveGetWindowPlacement() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowPlacement>(s_cache, ModuleName, "GetWindowPlacement");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowPlacement(HWND hWnd, void* windowPlacement) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowPlacement(HWND window, WINDOWPLACEMENT* placement) noexcept
 {
     const auto fn = ResolveGetWindowPlacement();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, windowPlacement);
+    return (*fn)(window, placement);
 }
 /// @brief Dynamic wrapper for `GetWindowProcessHandle` (ord=2007 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
 using TFnGetWindowProcessHandle = HANDLE(CBNT_WINAPI*)(HWND windowHandle, std::uint32_t desiredAccess);
@@ -12052,52 +12052,52 @@ using TFnGetWindowProcessHandle = HANDLE(CBNT_WINAPI*)(HWND windowHandle, std::u
     return (*fn)(windowHandle, desiredAccess);
 }
 /// @brief Dynamic wrapper for `GetWindowRect` (ord=2008 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowRect = std::int32_t(CBNT_WINAPI*)(HWND hWnd, RECT* rect);
+using TFnGetWindowRect = std::int32_t(CBNT_WINAPI*)(HWND window, RECT* screenRect);
 [[nodiscard]] inline std::expected<TFnGetWindowRect, LoadError> ResolveGetWindowRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowRect>(s_cache, ModuleName, "GetWindowRect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowRect(HWND hWnd, RECT* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowRect(HWND window, RECT* screenRect) noexcept
 {
     const auto fn = ResolveGetWindowRect();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, rect);
+    return (*fn)(window, screenRect);
 }
 /// @brief Dynamic wrapper for `GetWindowRgn` (ord=2009 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowRgn = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HRGN hRgn);
+using TFnGetWindowRgn = std::int32_t(CBNT_WINAPI*)(HWND window, HRGN shape);
 [[nodiscard]] inline std::expected<TFnGetWindowRgn, LoadError> ResolveGetWindowRgn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowRgn>(s_cache, ModuleName, "GetWindowRgn");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowRgn(HWND hWnd, HRGN hRgn) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowRgn(HWND window, HRGN shape) noexcept
 {
     const auto fn = ResolveGetWindowRgn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hRgn);
+    return (*fn)(window, shape);
 }
 /// @brief Dynamic wrapper for `GetWindowRgnBox` (ord=2011 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowRgnBox = std::int32_t(CBNT_WINAPI*)(HWND hWnd, RECT* rect);
+using TFnGetWindowRgnBox = std::int32_t(CBNT_WINAPI*)(HWND window, RECT* bounds);
 [[nodiscard]] inline std::expected<TFnGetWindowRgnBox, LoadError> ResolveGetWindowRgnBox() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowRgnBox>(s_cache, ModuleName, "GetWindowRgnBox");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowRgnBox(HWND hWnd, RECT* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowRgnBox(HWND window, RECT* bounds) noexcept
 {
     const auto fn = ResolveGetWindowRgnBox();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, rect);
+    return (*fn)(window, bounds);
 }
 /// @brief Direct thunk to win32u!NtUserGetWindowRgnEx (exact x86_bytes=12). (ord=2012 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B)
 using TFnGetWindowRgnEx = std::uintptr_t(CBNT_WINAPI*)(HWND windowHandle, HRGN regionHandle, std::uint32_t flags);
@@ -12116,100 +12116,100 @@ using TFnGetWindowRgnEx = std::uintptr_t(CBNT_WINAPI*)(HWND windowHandle, HRGN r
     return (*fn)(windowHandle, regionHandle, flags);
 }
 /// @brief Dynamic wrapper for `GetWindowTextA` (ord=2013 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetWindowTextA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, char* string, std::int32_t nMaxCount);
+using TFnGetWindowTextA = std::int32_t(CBNT_WINAPI*)(HWND window, char* textBuffer, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnGetWindowTextA, LoadError> ResolveGetWindowTextA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowTextA>(s_cache, ModuleName, "GetWindowTextA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextA(HWND hWnd, char* string, std::int32_t nMaxCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextA(HWND window, char* textBuffer, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveGetWindowTextA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string, nMaxCount);
+    return (*fn)(window, textBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `GetWindowTextLengthA` (ord=2014 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetWindowTextLengthA = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetWindowTextLengthA = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetWindowTextLengthA, LoadError> ResolveGetWindowTextLengthA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowTextLengthA>(s_cache, ModuleName, "GetWindowTextLengthA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextLengthA(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextLengthA(HWND window) noexcept
 {
     const auto fn = ResolveGetWindowTextLengthA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetWindowTextLengthW` (ord=2015 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnGetWindowTextLengthW = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnGetWindowTextLengthW = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnGetWindowTextLengthW, LoadError> ResolveGetWindowTextLengthW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowTextLengthW>(s_cache, ModuleName, "GetWindowTextLengthW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextLengthW(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextLengthW(HWND window) noexcept
 {
     const auto fn = ResolveGetWindowTextLengthW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `GetWindowTextW` (ord=2016 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnGetWindowTextW = std::int32_t(CBNT_WINAPI*)(HWND hWnd, wchar_t* string, std::int32_t nMaxCount);
+using TFnGetWindowTextW = std::int32_t(CBNT_WINAPI*)(HWND window, wchar_t* textBuffer, std::int32_t capacity);
 [[nodiscard]] inline std::expected<TFnGetWindowTextW, LoadError> ResolveGetWindowTextW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowTextW>(s_cache, ModuleName, "GetWindowTextW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextW(HWND hWnd, wchar_t* string, std::int32_t nMaxCount) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeGetWindowTextW(HWND window, wchar_t* textBuffer, std::int32_t capacity) noexcept
 {
     const auto fn = ResolveGetWindowTextW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string, nMaxCount);
+    return (*fn)(window, textBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `GetWindowThreadProcessId` (ord=2017 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowThreadProcessId = std::uint32_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t* processId);
+using TFnGetWindowThreadProcessId = std::uint32_t(CBNT_WINAPI*)(HWND window, DWORD* processId);
 [[nodiscard]] inline std::expected<TFnGetWindowThreadProcessId, LoadError> ResolveGetWindowThreadProcessId() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowThreadProcessId>(s_cache, ModuleName, "GetWindowThreadProcessId");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetWindowThreadProcessId(HWND hWnd, std::uint32_t* processId) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeGetWindowThreadProcessId(HWND window, DWORD* processId) noexcept
 {
     const auto fn = ResolveGetWindowThreadProcessId();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, processId);
+    return (*fn)(window, processId);
 }
 /// @brief Dynamic wrapper for `GetWindowWord` (ord=2018 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnGetWindowWord = std::uint16_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex);
+using TFnGetWindowWord = std::uint16_t(CBNT_WINAPI*)(HWND window, std::int32_t byteOffset);
 [[nodiscard]] inline std::expected<TFnGetWindowWord, LoadError> ResolveGetWindowWord() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnGetWindowWord>(s_cache, ModuleName, "GetWindowWord");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeGetWindowWord(HWND hWnd, std::int32_t nIndex) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeGetWindowWord(HWND window, std::int32_t byteOffset) noexcept
 {
     const auto fn = ResolveGetWindowWord();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex);
+    return (*fn)(window, byteOffset);
 }
 /// @brief Dynamic wrapper for `GhostWindowFromHungWindow` (ord=2019 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnGhostWindowFromHungWindow = HWND(CBNT_WINAPI*)(HWND windowHandle);
@@ -12756,68 +12756,68 @@ using TFnInputSpaceRegionFromPoint = std::int32_t(CBNT_WINAPI*)(LUID inputSpaceI
     return (*fn)(inputSpaceId, point, regionOut);
 }
 /// @brief Dynamic wrapper for `InsertMenuA` (ord=2051 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnInsertMenuA = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem);
+using TFnInsertMenuA = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel);
 [[nodiscard]] inline std::expected<TFnInsertMenuA, LoadError> ResolveInsertMenuA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInsertMenuA>(s_cache, ModuleName, "InsertMenuA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuA(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuA(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel) noexcept
 {
     const auto fn = ResolveInsertMenuA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uPosition, uFlags, uIDNewItem, newItem);
+    return (*fn)(menu, item, entryFlags, newIdOrPopup, newLabel);
 }
 /// @brief Dynamic wrapper for `InsertMenuItemA` (ord=2052 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnInsertMenuItemA = std::int32_t(CBNT_WINAPI*)(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, const MENUITEMINFOA* mi);
+using TFnInsertMenuItemA = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOA* itemInfo);
 [[nodiscard]] inline std::expected<TFnInsertMenuItemA, LoadError> ResolveInsertMenuItemA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInsertMenuItemA>(s_cache, ModuleName, "InsertMenuItemA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuItemA(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, const MENUITEMINFOA* mi) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuItemA(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOA* itemInfo) noexcept
 {
     const auto fn = ResolveInsertMenuItemA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hmenu, item, fByPosition, mi);
+    return (*fn)(menu, item, byPosition, itemInfo);
 }
 /// @brief Dynamic wrapper for `InsertMenuItemW` (ord=2053 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnInsertMenuItemW = std::int32_t(CBNT_WINAPI*)(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, const MENUITEMINFOW* mi);
+using TFnInsertMenuItemW = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOW* itemInfo);
 [[nodiscard]] inline std::expected<TFnInsertMenuItemW, LoadError> ResolveInsertMenuItemW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInsertMenuItemW>(s_cache, ModuleName, "InsertMenuItemW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuItemW(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, const MENUITEMINFOW* mi) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuItemW(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOW* itemInfo) noexcept
 {
     const auto fn = ResolveInsertMenuItemW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hmenu, item, fByPosition, mi);
+    return (*fn)(menu, item, byPosition, itemInfo);
 }
 /// @brief Dynamic wrapper for `InsertMenuW` (ord=2054 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnInsertMenuW = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem);
+using TFnInsertMenuW = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel);
 [[nodiscard]] inline std::expected<TFnInsertMenuW, LoadError> ResolveInsertMenuW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInsertMenuW>(s_cache, ModuleName, "InsertMenuW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuW(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInsertMenuW(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel) noexcept
 {
     const auto fn = ResolveInsertMenuW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uPosition, uFlags, uIDNewItem, newItem);
+    return (*fn)(menu, item, entryFlags, newIdOrPopup, newLabel);
 }
 /// @brief Dynamic wrapper for `InternalGetWindowIcon` (ord=2055 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B).
 using TFnInternalGetWindowIcon = HICON(CBNT_WINAPI*)(HWND windowHandle, std::uint32_t iconType);
@@ -12868,36 +12868,36 @@ using TFnIntersectRect = std::int32_t(CBNT_WINAPI*)(RECT* dst, const RECT* src1,
     return (*fn)(dst, src1, src2);
 }
 /// @brief Dynamic wrapper for `InvalidateRect` (ord=2058 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnInvalidateRect = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const RECT* rect, std::int32_t bErase);
+using TFnInvalidateRect = std::int32_t(CBNT_WINAPI*)(HWND window, const RECT* updateRect, std::int32_t erase);
 [[nodiscard]] inline std::expected<TFnInvalidateRect, LoadError> ResolveInvalidateRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInvalidateRect>(s_cache, ModuleName, "InvalidateRect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInvalidateRect(HWND hWnd, const RECT* rect, std::int32_t bErase) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInvalidateRect(HWND window, const RECT* updateRect, std::int32_t erase) noexcept
 {
     const auto fn = ResolveInvalidateRect();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, rect, bErase);
+    return (*fn)(window, updateRect, erase);
 }
 /// @brief Dynamic wrapper for `InvalidateRgn` (ord=2059 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnInvalidateRgn = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HRGN hRgn, std::int32_t bErase);
+using TFnInvalidateRgn = std::int32_t(CBNT_WINAPI*)(HWND window, HRGN updateRegion, std::int32_t erase);
 [[nodiscard]] inline std::expected<TFnInvalidateRgn, LoadError> ResolveInvalidateRgn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnInvalidateRgn>(s_cache, ModuleName, "InvalidateRgn");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInvalidateRgn(HWND hWnd, HRGN hRgn, std::int32_t bErase) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeInvalidateRgn(HWND window, HRGN updateRegion, std::int32_t erase) noexcept
 {
     const auto fn = ResolveInvalidateRgn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hRgn, bErase);
+    return (*fn)(window, updateRegion, erase);
 }
 /// @brief Dynamic wrapper for `InvertRect` (ord=2060 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnInvertRect = std::int32_t(CBNT_WINAPI*)(HDC hDC, const RECT* rect);
@@ -13044,20 +13044,20 @@ using TFnIsCharUpperW = std::int32_t(CBNT_WINAPI*)(wchar_t ch);
     return (*fn)(ch);
 }
 /// @brief Dynamic wrapper for `IsChild` (ord=2069 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnIsChild = std::int32_t(CBNT_WINAPI*)(HWND hWndParent, HWND hWnd);
+using TFnIsChild = std::int32_t(CBNT_WINAPI*)(HWND parent, HWND candidate);
 [[nodiscard]] inline std::expected<TFnIsChild, LoadError> ResolveIsChild() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsChild>(s_cache, ModuleName, "IsChild");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsChild(HWND hWndParent, HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsChild(HWND parent, HWND candidate) noexcept
 {
     const auto fn = ResolveIsChild();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWndParent, hWnd);
+    return (*fn)(parent, candidate);
 }
 /// @brief Dynamic wrapper for `IsClipboardFormatAvailable` (ord=2070 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnIsClipboardFormatAvailable = std::int32_t(CBNT_WINAPI*)(std::uint32_t format);
@@ -13124,20 +13124,20 @@ using TFnIsDialogMessageW = std::int32_t(CBNT_WINAPI*)(HWND hDlg, MSG* msg);
     return (*fn)(hDlg, msg);
 }
 /// @brief Dynamic wrapper for `IsDlgButtonChecked` (ord=2074 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnIsDlgButtonChecked = std::uint32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDButton);
+using TFnIsDlgButtonChecked = std::uint32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId);
 [[nodiscard]] inline std::expected<TFnIsDlgButtonChecked, LoadError> ResolveIsDlgButtonChecked() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsDlgButtonChecked>(s_cache, ModuleName, "IsDlgButtonChecked");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeIsDlgButtonChecked(HWND hDlg, std::int32_t nIDButton) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeIsDlgButtonChecked(HWND dialog, std::int32_t controlId) noexcept
 {
     const auto fn = ResolveIsDlgButtonChecked();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDButton);
+    return (*fn)(dialog, controlId);
 }
 /// @brief Dynamic wrapper for `IsGUIThread` (ord=2075 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnIsGUIThread = std::int32_t(CBNT_WINAPI*)(std::int32_t bConvert);
@@ -13236,20 +13236,20 @@ using TFnIsInterceptWindow = std::int32_t(CBNT_WINAPI*)(HWND topLevelWindow, std
     return (*fn)(topLevelWindow, isIntercept);
 }
 /// @brief Dynamic wrapper for `IsMenu` (ord=2081 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnIsMenu = std::int32_t(CBNT_WINAPI*)(HMENU hMenu);
+using TFnIsMenu = std::int32_t(CBNT_WINAPI*)(HMENU menu);
 [[nodiscard]] inline std::expected<TFnIsMenu, LoadError> ResolveIsMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsMenu>(s_cache, ModuleName, "IsMenu");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsMenu(HMENU hMenu) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsMenu(HMENU menu) noexcept
 {
     const auto fn = ResolveIsMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu);
+    return (*fn)(menu);
 }
 /// @brief Dynamic wrapper for `IsMouseInPointerEnabled` (ord=2082 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=0B).
 using TFnIsMouseInPointerEnabled = std::int32_t(CBNT_WINAPI*)();
@@ -13460,20 +13460,20 @@ using TFnIsWinEventHookInstalled = std::int32_t(CBNT_WINAPI*)(std::uint32_t even
     return (*fn)(event);
 }
 /// @brief Dynamic wrapper for `IsWindow` (ord=2094 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnIsWindow = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnIsWindow = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnIsWindow, LoadError> ResolveIsWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsWindow>(s_cache, ModuleName, "IsWindow");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindow(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindow(HWND window) noexcept
 {
     const auto fn = ResolveIsWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `IsWindowArranged` (ord=2095 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnIsWindowArranged = std::int32_t(CBNT_WINAPI*)(HWND hwnd);
@@ -13508,20 +13508,20 @@ using TFnIsWindowDisplayChangeSuppressed = std::int32_t(CBNT_WINAPI*)(HWND windo
     return (*fn)(windowHandle);
 }
 /// @brief Dynamic wrapper for `IsWindowEnabled` (ord=2096 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnIsWindowEnabled = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnIsWindowEnabled = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnIsWindowEnabled, LoadError> ResolveIsWindowEnabled() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsWindowEnabled>(s_cache, ModuleName, "IsWindowEnabled");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindowEnabled(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindowEnabled(HWND window) noexcept
 {
     const auto fn = ResolveIsWindowEnabled();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Exact-width types verified against SysWOW64 ret 4 & Build 26340 decomp (Rule-0). (ord=2097 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B)
 using TFnIsWindowInDestroy = void*(CBNT_WINAPI*)(void* context);
@@ -13556,36 +13556,36 @@ using TFnIsWindowRedirectedForPrint = std::int32_t(CBNT_WINAPI*)(HWND window);
     return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `IsWindowUnicode` (ord=2099 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnIsWindowUnicode = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnIsWindowUnicode = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnIsWindowUnicode, LoadError> ResolveIsWindowUnicode() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsWindowUnicode>(s_cache, ModuleName, "IsWindowUnicode");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindowUnicode(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindowUnicode(HWND window) noexcept
 {
     const auto fn = ResolveIsWindowUnicode();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `IsWindowVisible` (ord=2100 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnIsWindowVisible = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnIsWindowVisible = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnIsWindowVisible, LoadError> ResolveIsWindowVisible() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnIsWindowVisible>(s_cache, ModuleName, "IsWindowVisible");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindowVisible(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeIsWindowVisible(HWND window) noexcept
 {
     const auto fn = ResolveIsWindowVisible();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Dynamic wrapper for `IsWow64Message` (ord=2101 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=0B).
 using TFnIsWow64Message = std::int32_t(CBNT_WINAPI*)();
@@ -14356,20 +14356,20 @@ using TFnMapVisualRelativePoints = std::int32_t(CBNT_WINAPI*)(const void* fromVi
     return (*fn)(fromVisual, toVisual, pointCount, pointsIn, pointsOut, reserved1, reserved2);
 }
 /// @brief Dynamic wrapper for `MapWindowPoints` (ord=2149 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnMapWindowPoints = std::int32_t(CBNT_WINAPI*)(HWND hWndFrom, HWND hWndTo, POINT* points, std::uint32_t cPoints);
+using TFnMapWindowPoints = std::int32_t(CBNT_WINAPI*)(HWND sourceWindow, HWND destinationWindow, POINT* points, std::uint32_t pointCount);
 [[nodiscard]] inline std::expected<TFnMapWindowPoints, LoadError> ResolveMapWindowPoints() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMapWindowPoints>(s_cache, ModuleName, "MapWindowPoints");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMapWindowPoints(HWND hWndFrom, HWND hWndTo, POINT* points, std::uint32_t cPoints) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMapWindowPoints(HWND sourceWindow, HWND destinationWindow, POINT* points, std::uint32_t pointCount) noexcept
 {
     const auto fn = ResolveMapWindowPoints();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWndFrom, hWndTo, points, cPoints);
+    return (*fn)(sourceWindow, destinationWindow, points, pointCount);
 }
 /// @brief Dynamic wrapper for `MenuItemFromPoint` (ord=2150 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnMenuItemFromPoint = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HMENU hMenu, POINT ptScreen);
@@ -14564,36 +14564,36 @@ using TFnMessageBoxW = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const wchar_t* text
     return (*fn)(hWnd, text, caption, uType);
 }
 /// @brief Dynamic wrapper for `ModifyMenuA` (ord=2162 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnModifyMenuA = std::int32_t(CBNT_WINAPI*)(HMENU hMnu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem);
+using TFnModifyMenuA = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel);
 [[nodiscard]] inline std::expected<TFnModifyMenuA, LoadError> ResolveModifyMenuA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnModifyMenuA>(s_cache, ModuleName, "ModifyMenuA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModifyMenuA(HMENU hMnu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModifyMenuA(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel) noexcept
 {
     const auto fn = ResolveModifyMenuA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMnu, uPosition, uFlags, uIDNewItem, newItem);
+    return (*fn)(menu, item, entryFlags, newIdOrPopup, newLabel);
 }
 /// @brief Dynamic wrapper for `ModifyMenuW` (ord=2163 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnModifyMenuW = std::int32_t(CBNT_WINAPI*)(HMENU hMnu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem);
+using TFnModifyMenuW = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel);
 [[nodiscard]] inline std::expected<TFnModifyMenuW, LoadError> ResolveModifyMenuW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnModifyMenuW>(s_cache, ModuleName, "ModifyMenuW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModifyMenuW(HMENU hMnu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeModifyMenuW(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel) noexcept
 {
     const auto fn = ResolveModifyMenuW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMnu, uPosition, uFlags, uIDNewItem, newItem);
+    return (*fn)(menu, item, entryFlags, newIdOrPopup, newLabel);
 }
 /// @brief Dynamic wrapper for `MonitorFromPoint` (ord=2164 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
 using TFnMonitorFromPoint = HMONITOR(CBNT_WINAPI*)(POINT pt, std::uint32_t dwFlags);
@@ -14644,20 +14644,20 @@ using TFnMonitorFromWindow = HMONITOR(CBNT_WINAPI*)(HWND hwnd, std::uint32_t dwF
     return (*fn)(hwnd, dwFlags);
 }
 /// @brief Dynamic wrapper for `MoveWindow` (ord=2167 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
-using TFnMoveWindow = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, std::int32_t bRepaint);
+using TFnMoveWindow = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, std::int32_t repaint);
 [[nodiscard]] inline std::expected<TFnMoveWindow, LoadError> ResolveMoveWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnMoveWindow>(s_cache, ModuleName, "MoveWindow");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMoveWindow(HWND hWnd, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, std::int32_t bRepaint) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeMoveWindow(HWND window, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, std::int32_t repaint) noexcept
 {
     const auto fn = ResolveMoveWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, x, y, nWidth, nHeight, bRepaint);
+    return (*fn)(window, x, y, width, height, repaint);
 }
 /// @brief Dynamic wrapper for `MsgWaitForMultipleObjects` (ord=2168 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnMsgWaitForMultipleObjects = std::uint32_t(CBNT_WINAPI*)(std::uint32_t nCount, const HANDLE* pHandles, std::int32_t fWaitAll, std::uint32_t dwMilliseconds, std::uint32_t dwWakeMask);
@@ -15734,20 +15734,20 @@ using TFnRaiseLowerShellWindow = std::int32_t(CBNT_WINAPI*)(HWND windowHandle, s
     return (*fn)(windowHandle, setWithOptions);
 }
 /// @brief Dynamic wrapper for `RealChildWindowFromPoint` (ord=2231 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnRealChildWindowFromPoint = HWND(CBNT_WINAPI*)(HWND hwndParent, POINT ptParentClientCoords);
+using TFnRealChildWindowFromPoint = HWND(CBNT_WINAPI*)(HWND parent, POINT clientPoint);
 [[nodiscard]] inline std::expected<TFnRealChildWindowFromPoint, LoadError> ResolveRealChildWindowFromPoint() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRealChildWindowFromPoint>(s_cache, ModuleName, "RealChildWindowFromPoint");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeRealChildWindowFromPoint(HWND hwndParent, POINT ptParentClientCoords) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeRealChildWindowFromPoint(HWND parent, POINT clientPoint) noexcept
 {
     const auto fn = ResolveRealChildWindowFromPoint();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwndParent, ptParentClientCoords);
+    return (*fn)(parent, clientPoint);
 }
 /// @brief Dynamic wrapper for `RealGetWindowClass` (ord=2232 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnRealGetWindowClass = std::uint32_t(CBNT_WINAPI*)(HWND hwnd, char* ptszClassName, std::uint32_t cchClassNameMax);
@@ -15766,36 +15766,36 @@ using TFnRealGetWindowClass = std::uint32_t(CBNT_WINAPI*)(HWND hwnd, char* ptszC
     return (*fn)(hwnd, ptszClassName, cchClassNameMax);
 }
 /// @brief Dynamic wrapper for `RealGetWindowClassA` (ord=2233 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnRealGetWindowClassA = std::uint32_t(CBNT_WINAPI*)(HWND hwnd, char* ptszClassName, std::uint32_t cchClassNameMax);
+using TFnRealGetWindowClassA = std::uint32_t(CBNT_WINAPI*)(HWND window, char* classBuffer, std::uint32_t capacity);
 [[nodiscard]] inline std::expected<TFnRealGetWindowClassA, LoadError> ResolveRealGetWindowClassA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRealGetWindowClassA>(s_cache, ModuleName, "RealGetWindowClassA");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeRealGetWindowClassA(HWND hwnd, char* ptszClassName, std::uint32_t cchClassNameMax) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeRealGetWindowClassA(HWND window, char* classBuffer, std::uint32_t capacity) noexcept
 {
     const auto fn = ResolveRealGetWindowClassA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, ptszClassName, cchClassNameMax);
+    return (*fn)(window, classBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `RealGetWindowClassW` (ord=2234 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnRealGetWindowClassW = std::uint32_t(CBNT_WINAPI*)(HWND hwnd, wchar_t* ptszClassName, std::uint32_t cchClassNameMax);
+using TFnRealGetWindowClassW = std::uint32_t(CBNT_WINAPI*)(HWND window, wchar_t* classBuffer, std::uint32_t capacity);
 [[nodiscard]] inline std::expected<TFnRealGetWindowClassW, LoadError> ResolveRealGetWindowClassW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRealGetWindowClassW>(s_cache, ModuleName, "RealGetWindowClassW");
 }
-[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeRealGetWindowClassW(HWND hwnd, wchar_t* ptszClassName, std::uint32_t cchClassNameMax) noexcept
+[[nodiscard]] inline std::expected<std::uint32_t, LoadError> InvokeRealGetWindowClassW(HWND window, wchar_t* classBuffer, std::uint32_t capacity) noexcept
 {
     const auto fn = ResolveRealGetWindowClassW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, ptszClassName, cchClassNameMax);
+    return (*fn)(window, classBuffer, capacity);
 }
 /// @brief Dynamic wrapper for `ReasonCodeNeedsBugID` (ord=2235 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnReasonCodeNeedsBugID = std::int32_t(CBNT_WINAPI*)(std::int32_t value);
@@ -15846,20 +15846,20 @@ using TFnRecordShutdownReason = std::uintptr_t(CBNT_WINAPI*)(std::uintptr_t cont
     return (*fn)(contextValue);
 }
 /// @brief Dynamic wrapper for `RedrawWindow` (ord=2238 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnRedrawWindow = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const RECT* update, HRGN hrgnUpdate, std::uint32_t flags);
+using TFnRedrawWindow = std::int32_t(CBNT_WINAPI*)(HWND window, const RECT* updateRect, HRGN updateRegion, std::uint32_t redrawFlags);
 [[nodiscard]] inline std::expected<TFnRedrawWindow, LoadError> ResolveRedrawWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRedrawWindow>(s_cache, ModuleName, "RedrawWindow");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRedrawWindow(HWND hWnd, const RECT* update, HRGN hrgnUpdate, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRedrawWindow(HWND window, const RECT* updateRect, HRGN updateRegion, std::uint32_t redrawFlags) noexcept
 {
     const auto fn = ResolveRedrawWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, update, hrgnUpdate, flags);
+    return (*fn)(window, updateRect, updateRegion, redrawFlags);
 }
 /// @brief Direct thunk to win32u!NtUserRegisterBSDRWindow (exact x86_bytes=8). (ord=2239 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
 using TFnRegisterBSDRWindow = std::int32_t(CBNT_WINAPI*)(HWND windowHandle, std::uint32_t optionValue);
@@ -15878,68 +15878,68 @@ using TFnRegisterBSDRWindow = std::int32_t(CBNT_WINAPI*)(HWND windowHandle, std:
     return (*fn)(windowHandle, optionValue);
 }
 /// @brief Dynamic wrapper for `RegisterClassA` (ord=2240 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRegisterClassA = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSA* wndClass);
+using TFnRegisterClassA = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSA* classDefinition);
 [[nodiscard]] inline std::expected<TFnRegisterClassA, LoadError> ResolveRegisterClassA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegisterClassA>(s_cache, ModuleName, "RegisterClassA");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassA(const WNDCLASSA* wndClass) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassA(const WNDCLASSA* classDefinition) noexcept
 {
     const auto fn = ResolveRegisterClassA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wndClass);
+    return (*fn)(classDefinition);
 }
 /// @brief Dynamic wrapper for `RegisterClassExA` (ord=2241 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRegisterClassExA = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSEXA* wndClassEx);
+using TFnRegisterClassExA = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSEXA* classDefinition);
 [[nodiscard]] inline std::expected<TFnRegisterClassExA, LoadError> ResolveRegisterClassExA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegisterClassExA>(s_cache, ModuleName, "RegisterClassExA");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassExA(const WNDCLASSEXA* wndClassEx) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassExA(const WNDCLASSEXA* classDefinition) noexcept
 {
     const auto fn = ResolveRegisterClassExA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wndClassEx);
+    return (*fn)(classDefinition);
 }
 /// @brief Dynamic wrapper for `RegisterClassExW` (ord=2242 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRegisterClassExW = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSEXW* wndClassEx);
+using TFnRegisterClassExW = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSEXW* classDefinition);
 [[nodiscard]] inline std::expected<TFnRegisterClassExW, LoadError> ResolveRegisterClassExW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegisterClassExW>(s_cache, ModuleName, "RegisterClassExW");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassExW(const WNDCLASSEXW* wndClassEx) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassExW(const WNDCLASSEXW* classDefinition) noexcept
 {
     const auto fn = ResolveRegisterClassExW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wndClassEx);
+    return (*fn)(classDefinition);
 }
 /// @brief Dynamic wrapper for `RegisterClassW` (ord=2243 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnRegisterClassW = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSW* wndClass);
+using TFnRegisterClassW = std::uint16_t(CBNT_WINAPI*)(const WNDCLASSW* classDefinition);
 [[nodiscard]] inline std::expected<TFnRegisterClassW, LoadError> ResolveRegisterClassW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRegisterClassW>(s_cache, ModuleName, "RegisterClassW");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassW(const WNDCLASSW* wndClass) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeRegisterClassW(const WNDCLASSW* classDefinition) noexcept
 {
     const auto fn = ResolveRegisterClassW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(wndClass);
+    return (*fn)(classDefinition);
 }
 /// @brief Dynamic wrapper for `RegisterClipboardFormatA` (ord=2244 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnRegisterClipboardFormatA = std::uint32_t(CBNT_WINAPI*)(const char* format);
@@ -16470,20 +16470,20 @@ using TFnReleaseCapture = std::int32_t(CBNT_WINAPI*)();
     return (*fn)();
 }
 /// @brief Dynamic wrapper for `ReleaseDC` (ord=2272 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnReleaseDC = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HDC hDC);
+using TFnReleaseDC = std::int32_t(CBNT_WINAPI*)(HWND window, HDC deviceContext);
 [[nodiscard]] inline std::expected<TFnReleaseDC, LoadError> ResolveReleaseDC() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnReleaseDC>(s_cache, ModuleName, "ReleaseDC");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReleaseDC(HWND hWnd, HDC hDC) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeReleaseDC(HWND window, HDC deviceContext) noexcept
 {
     const auto fn = ResolveReleaseDC();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hDC);
+    return (*fn)(window, deviceContext);
 }
 /// @brief Zero-arg stdcall verified by SysWOW64 ret 0 & Build 26340 disassembly. (ord=2273 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=0B)
 using TFnReleaseDwmHitTestWaiters = std::uintptr_t(CBNT_WINAPI*)();
@@ -16534,52 +16534,52 @@ using TFnRemoveInjectionDevice = std::uintptr_t(CBNT_WINAPI*)(HANDLE objectHandl
     return (*fn)(objectHandle);
 }
 /// @brief Dynamic wrapper for `RemoveMenu` (ord=2276 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnRemoveMenu = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags);
+using TFnRemoveMenu = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags);
 [[nodiscard]] inline std::expected<TFnRemoveMenu, LoadError> ResolveRemoveMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRemoveMenu>(s_cache, ModuleName, "RemoveMenu");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRemoveMenu(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeRemoveMenu(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags) noexcept
 {
     const auto fn = ResolveRemoveMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uPosition, uFlags);
+    return (*fn)(menu, item, lookupFlags);
 }
 /// @brief Dynamic wrapper for `RemovePropA` (ord=2277 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRemovePropA = HANDLE(CBNT_WINAPI*)(HWND hWnd, const char* string);
+using TFnRemovePropA = HANDLE(CBNT_WINAPI*)(HWND window, const char* propertyName);
 [[nodiscard]] inline std::expected<TFnRemovePropA, LoadError> ResolveRemovePropA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRemovePropA>(s_cache, ModuleName, "RemovePropA");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeRemovePropA(HWND hWnd, const char* string) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeRemovePropA(HWND window, const char* propertyName) noexcept
 {
     const auto fn = ResolveRemovePropA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string);
+    return (*fn)(window, propertyName);
 }
 /// @brief Dynamic wrapper for `RemovePropW` (ord=2278 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnRemovePropW = HANDLE(CBNT_WINAPI*)(HWND hWnd, const wchar_t* string);
+using TFnRemovePropW = HANDLE(CBNT_WINAPI*)(HWND window, const wchar_t* propertyName);
 [[nodiscard]] inline std::expected<TFnRemovePropW, LoadError> ResolveRemovePropW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnRemovePropW>(s_cache, ModuleName, "RemovePropW");
 }
-[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeRemovePropW(HWND hWnd, const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<HANDLE, LoadError> InvokeRemovePropW(HWND window, const wchar_t* propertyName) noexcept
 {
     const auto fn = ResolveRemovePropW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string);
+    return (*fn)(window, propertyName);
 }
 /// @brief Dynamic wrapper for `RemoveThreadTSFEventAwareness` (ord=2279 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnRemoveThreadTSFEventAwareness = std::uint32_t(CBNT_WINAPI*)(std::int32_t value);
@@ -16694,20 +16694,20 @@ using TFnReuseDDElParam = std::intptr_t(CBNT_WINAPI*)(std::intptr_t lParam, std:
     return (*fn)(lParam, msgIn, msgOut, uiLo, uiHi);
 }
 /// @brief Dynamic wrapper for `ScreenToClient` (ord=2284 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnScreenToClient = std::int32_t(CBNT_WINAPI*)(HWND hWnd, POINT* point);
+using TFnScreenToClient = std::int32_t(CBNT_WINAPI*)(HWND window, POINT* point);
 [[nodiscard]] inline std::expected<TFnScreenToClient, LoadError> ResolveScreenToClient() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnScreenToClient>(s_cache, ModuleName, "ScreenToClient");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScreenToClient(HWND hWnd, POINT* point) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeScreenToClient(HWND window, POINT* point) noexcept
 {
     const auto fn = ResolveScreenToClient();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, point);
+    return (*fn)(window, point);
 }
 /// @brief Dynamic wrapper for `ScrollChildren` (ord=2285 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=12B).
 using TFnScrollChildren = void(CBNT_WINAPI*)(HWND window, std::int32_t value, std::int32_t value2);
@@ -16775,36 +16775,36 @@ using TFnScrollWindowEx = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t dx,
     return (*fn)(hWnd, dx, dy, prcScroll, prcClip, hrgnUpdate, prcUpdate, flags);
 }
 /// @brief Dynamic wrapper for `SendDlgItemMessageA` (ord=2289 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnSendDlgItemMessageA = std::intptr_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam);
+using TFnSendDlgItemMessageA = LRESULT(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, std::uint32_t message, WPARAM wParam, LPARAM lParam);
 [[nodiscard]] inline std::expected<TFnSendDlgItemMessageA, LoadError> ResolveSendDlgItemMessageA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSendDlgItemMessageA>(s_cache, ModuleName, "SendDlgItemMessageA");
 }
-[[nodiscard]] inline std::expected<std::intptr_t, LoadError> InvokeSendDlgItemMessageA(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam) noexcept
+[[nodiscard]] inline std::expected<LRESULT, LoadError> InvokeSendDlgItemMessageA(HWND dialog, std::int32_t controlId, std::uint32_t message, WPARAM wParam, LPARAM lParam) noexcept
 {
     const auto fn = ResolveSendDlgItemMessageA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, msg, wParam, lParam);
+    return (*fn)(dialog, controlId, message, wParam, lParam);
 }
 /// @brief Dynamic wrapper for `SendDlgItemMessageW` (ord=2290 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnSendDlgItemMessageW = std::intptr_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam);
+using TFnSendDlgItemMessageW = LRESULT(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, std::uint32_t message, WPARAM wParam, LPARAM lParam);
 [[nodiscard]] inline std::expected<TFnSendDlgItemMessageW, LoadError> ResolveSendDlgItemMessageW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSendDlgItemMessageW>(s_cache, ModuleName, "SendDlgItemMessageW");
 }
-[[nodiscard]] inline std::expected<std::intptr_t, LoadError> InvokeSendDlgItemMessageW(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam) noexcept
+[[nodiscard]] inline std::expected<LRESULT, LoadError> InvokeSendDlgItemMessageW(HWND dialog, std::int32_t controlId, std::uint32_t message, WPARAM wParam, LPARAM lParam) noexcept
 {
     const auto fn = ResolveSendDlgItemMessageW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, msg, wParam, lParam);
+    return (*fn)(dialog, controlId, message, wParam, lParam);
 }
 /// @brief Dynamic wrapper for `SendIMEMessageExA` (ord=2291 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSendIMEMessageExA = std::intptr_t(CBNT_WINAPI*)(HWND hwnd, std::intptr_t aram);
@@ -16855,20 +16855,20 @@ using TFnSendInput = std::uint32_t(CBNT_WINAPI*)(std::uint32_t cInputs, INPUT* p
     return (*fn)(cInputs, pInputs, cbSize);
 }
 /// @brief Dynamic wrapper for `SendMessageA` (ord=2294 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSendMessageA = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam);
+using TFnSendMessageA = LRESULT(CBNT_WINAPI*)(HWND window, std::uint32_t message, WPARAM wParam, LPARAM lParam);
 [[nodiscard]] inline std::expected<TFnSendMessageA, LoadError> ResolveSendMessageA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSendMessageA>(s_cache, ModuleName, "SendMessageA");
 }
-[[nodiscard]] inline std::expected<std::intptr_t, LoadError> InvokeSendMessageA(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam) noexcept
+[[nodiscard]] inline std::expected<LRESULT, LoadError> InvokeSendMessageA(HWND window, std::uint32_t message, WPARAM wParam, LPARAM lParam) noexcept
 {
     const auto fn = ResolveSendMessageA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, msg, wParam, lParam);
+    return (*fn)(window, message, wParam, lParam);
 }
 /// @brief Dynamic wrapper for `SendMessageCallbackA` (ord=2295 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=24B).
 using TFnSendMessageCallbackA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam, void* resultCallBack, std::uintptr_t dwData);
@@ -16935,20 +16935,20 @@ using TFnSendMessageTimeoutW = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::uint3
     return (*fn)(hWnd, msg, wParam, lParam, fuFlags, uTimeout, result);
 }
 /// @brief Dynamic wrapper for `SendMessageW` (ord=2299 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSendMessageW = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam);
+using TFnSendMessageW = LRESULT(CBNT_WINAPI*)(HWND window, std::uint32_t message, WPARAM wParam, LPARAM lParam);
 [[nodiscard]] inline std::expected<TFnSendMessageW, LoadError> ResolveSendMessageW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSendMessageW>(s_cache, ModuleName, "SendMessageW");
 }
-[[nodiscard]] inline std::expected<std::intptr_t, LoadError> InvokeSendMessageW(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam) noexcept
+[[nodiscard]] inline std::expected<LRESULT, LoadError> InvokeSendMessageW(HWND window, std::uint32_t message, WPARAM wParam, LPARAM lParam) noexcept
 {
     const auto fn = ResolveSendMessageW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, msg, wParam, lParam);
+    return (*fn)(window, message, wParam, lParam);
 }
 /// @brief Dynamic wrapper for `SendNotifyMessageA` (ord=2300 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
 using TFnSendNotifyMessageA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam);
@@ -17127,20 +17127,20 @@ using TFnSetClassLongW = std::uint32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIn
     return (*fn)(hWnd, nIndex, dwNewLong);
 }
 /// @brief Dynamic wrapper for `SetClassWord` (ord=2310 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetClassWord = std::uint16_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex, std::uint16_t wNewWord);
+using TFnSetClassWord = std::uint16_t(CBNT_WINAPI*)(HWND window, std::int32_t byteOffset, std::uint16_t newWord);
 [[nodiscard]] inline std::expected<TFnSetClassWord, LoadError> ResolveSetClassWord() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetClassWord>(s_cache, ModuleName, "SetClassWord");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeSetClassWord(HWND hWnd, std::int32_t nIndex, std::uint16_t wNewWord) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeSetClassWord(HWND window, std::int32_t byteOffset, std::uint16_t newWord) noexcept
 {
     const auto fn = ResolveSetClassWord();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex, wNewWord);
+    return (*fn)(window, byteOffset, newWord);
 }
 /// @brief Dynamic wrapper for `SetClipboardData` (ord=2311 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSetClipboardData = HANDLE(CBNT_WINAPI*)(std::uint32_t uFormat, HANDLE hMem);
@@ -17384,52 +17384,52 @@ using TFnSetDisplayConfig = std::int32_t(CBNT_WINAPI*)(std::uint32_t numPathArra
     return (*fn)(numPathArrayElements, pathArray, numModeInfoArrayElements, modeInfoArray, flags);
 }
 /// @brief Dynamic wrapper for `SetDlgItemInt` (ord=2324 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetDlgItemInt = std::int32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t uValue, std::int32_t bSigned);
+using TFnSetDlgItemInt = std::int32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, std::uint32_t integerValue, std::int32_t signedValue);
 [[nodiscard]] inline std::expected<TFnSetDlgItemInt, LoadError> ResolveSetDlgItemInt() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetDlgItemInt>(s_cache, ModuleName, "SetDlgItemInt");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDlgItemInt(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t uValue, std::int32_t bSigned) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDlgItemInt(HWND dialog, std::int32_t controlId, std::uint32_t integerValue, std::int32_t signedValue) noexcept
 {
     const auto fn = ResolveSetDlgItemInt();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, uValue, bSigned);
+    return (*fn)(dialog, controlId, integerValue, signedValue);
 }
 /// @brief Dynamic wrapper for `SetDlgItemTextA` (ord=2325 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetDlgItemTextA = std::int32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, const char* string);
+using TFnSetDlgItemTextA = std::int32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, const char* newText);
 [[nodiscard]] inline std::expected<TFnSetDlgItemTextA, LoadError> ResolveSetDlgItemTextA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetDlgItemTextA>(s_cache, ModuleName, "SetDlgItemTextA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDlgItemTextA(HWND hDlg, std::int32_t nIDDlgItem, const char* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDlgItemTextA(HWND dialog, std::int32_t controlId, const char* newText) noexcept
 {
     const auto fn = ResolveSetDlgItemTextA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, string);
+    return (*fn)(dialog, controlId, newText);
 }
 /// @brief Dynamic wrapper for `SetDlgItemTextW` (ord=2326 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetDlgItemTextW = std::int32_t(CBNT_WINAPI*)(HWND hDlg, std::int32_t nIDDlgItem, const wchar_t* string);
+using TFnSetDlgItemTextW = std::int32_t(CBNT_WINAPI*)(HWND dialog, std::int32_t controlId, const wchar_t* newText);
 [[nodiscard]] inline std::expected<TFnSetDlgItemTextW, LoadError> ResolveSetDlgItemTextW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetDlgItemTextW>(s_cache, ModuleName, "SetDlgItemTextW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDlgItemTextW(HWND hDlg, std::int32_t nIDDlgItem, const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetDlgItemTextW(HWND dialog, std::int32_t controlId, const wchar_t* newText) noexcept
 {
     const auto fn = ResolveSetDlgItemTextW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDlg, nIDDlgItem, string);
+    return (*fn)(dialog, controlId, newText);
 }
 /// @brief Dynamic wrapper for `SetDoubleClickTime` (ord=2327 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnSetDoubleClickTime = std::int32_t(CBNT_WINAPI*)(std::uint32_t flags);
@@ -17593,20 +17593,20 @@ using TFnSetLastErrorEx = void(CBNT_WINAPI*)(std::uint32_t dwErrCode, std::uint3
     return {};
 }
 /// @brief Dynamic wrapper for `SetLayeredWindowAttributes` (ord=2337 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetLayeredWindowAttributes = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::uint32_t crKey, std::uint8_t bAlpha, std::uint32_t dwFlags);
+using TFnSetLayeredWindowAttributes = std::int32_t(CBNT_WINAPI*)(HWND window, COLORREF colorKey, BYTE opacity, std::uint32_t layerFlags);
 [[nodiscard]] inline std::expected<TFnSetLayeredWindowAttributes, LoadError> ResolveSetLayeredWindowAttributes() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetLayeredWindowAttributes>(s_cache, ModuleName, "SetLayeredWindowAttributes");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetLayeredWindowAttributes(HWND hwnd, std::uint32_t crKey, std::uint8_t bAlpha, std::uint32_t dwFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetLayeredWindowAttributes(HWND window, COLORREF colorKey, BYTE opacity, std::uint32_t layerFlags) noexcept
 {
     const auto fn = ResolveSetLayeredWindowAttributes();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, crKey, bAlpha, dwFlags);
+    return (*fn)(window, colorKey, opacity, layerFlags);
 }
 /// @brief Dynamic wrapper for `SetMagnificationDesktopColorEffect` (ord=2338 | minBuild=26100 | abi=decomp_oracle_verified | syswow64Ret=4B).
 using TFnSetMagnificationDesktopColorEffect = std::uintptr_t(CBNT_WINAPI*)(void* objectContext);
@@ -17737,68 +17737,68 @@ using TFnSetMaxTouchpadSensitivity = std::int32_t(CBNT_WINAPI*)(std::int32_t max
     return (*fn)(maxSensitivity);
 }
 /// @brief Dynamic wrapper for `SetMenu` (ord=2345 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetMenu = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HMENU hMenu);
+using TFnSetMenu = std::int32_t(CBNT_WINAPI*)(HWND window, HMENU menu);
 [[nodiscard]] inline std::expected<TFnSetMenu, LoadError> ResolveSetMenu() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetMenu>(s_cache, ModuleName, "SetMenu");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenu(HWND hWnd, HMENU hMenu) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenu(HWND window, HMENU menu) noexcept
 {
     const auto fn = ResolveSetMenu();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hMenu);
+    return (*fn)(window, menu);
 }
 /// @brief Dynamic wrapper for `SetMenuContextHelpId` (ord=2346 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetMenuContextHelpId = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t flags);
+using TFnSetMenuContextHelpId = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t helpId);
 [[nodiscard]] inline std::expected<TFnSetMenuContextHelpId, LoadError> ResolveSetMenuContextHelpId() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetMenuContextHelpId>(s_cache, ModuleName, "SetMenuContextHelpId");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuContextHelpId(HMENU menu, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuContextHelpId(HMENU menu, std::uint32_t helpId) noexcept
 {
     const auto fn = ResolveSetMenuContextHelpId();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(menu, flags);
+    return (*fn)(menu, helpId);
 }
 /// @brief Dynamic wrapper for `SetMenuDefaultItem` (ord=2347 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetMenuDefaultItem = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uItem, std::uint32_t fByPos);
+using TFnSetMenuDefaultItem = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::uint32_t byPosition);
 [[nodiscard]] inline std::expected<TFnSetMenuDefaultItem, LoadError> ResolveSetMenuDefaultItem() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetMenuDefaultItem>(s_cache, ModuleName, "SetMenuDefaultItem");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuDefaultItem(HMENU hMenu, std::uint32_t uItem, std::uint32_t fByPos) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuDefaultItem(HMENU menu, std::uint32_t item, std::uint32_t byPosition) noexcept
 {
     const auto fn = ResolveSetMenuDefaultItem();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hMenu, uItem, fByPos);
+    return (*fn)(menu, item, byPosition);
 }
 /// @brief Dynamic wrapper for `SetMenuInfo` (ord=2348 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetMenuInfo = std::int32_t(CBNT_WINAPI*)(HMENU menu, const void* inputBuffer);
+using TFnSetMenuInfo = std::int32_t(CBNT_WINAPI*)(HMENU menu, const MENUINFO* menuInfo);
 [[nodiscard]] inline std::expected<TFnSetMenuInfo, LoadError> ResolveSetMenuInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetMenuInfo>(s_cache, ModuleName, "SetMenuInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuInfo(HMENU menu, const void* inputBuffer) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuInfo(HMENU menu, const MENUINFO* menuInfo) noexcept
 {
     const auto fn = ResolveSetMenuInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(menu, inputBuffer);
+    return (*fn)(menu, menuInfo);
 }
 /// @brief Dynamic wrapper for `SetMenuItemBitmaps` (ord=2349 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnSetMenuItemBitmaps = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags, HBITMAP hBitmapUnchecked, HBITMAP hBitmapChecked);
@@ -17817,36 +17817,36 @@ using TFnSetMenuItemBitmaps = std::int32_t(CBNT_WINAPI*)(HMENU hMenu, std::uint3
     return (*fn)(hMenu, uPosition, uFlags, hBitmapUnchecked, hBitmapChecked);
 }
 /// @brief Dynamic wrapper for `SetMenuItemInfoA` (ord=2350 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetMenuItemInfoA = std::int32_t(CBNT_WINAPI*)(HMENU hmenu, std::uint32_t item, std::int32_t fByPositon, const MENUITEMINFOA* mii);
+using TFnSetMenuItemInfoA = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOA* itemInfo);
 [[nodiscard]] inline std::expected<TFnSetMenuItemInfoA, LoadError> ResolveSetMenuItemInfoA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetMenuItemInfoA>(s_cache, ModuleName, "SetMenuItemInfoA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuItemInfoA(HMENU hmenu, std::uint32_t item, std::int32_t fByPositon, const MENUITEMINFOA* mii) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuItemInfoA(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOA* itemInfo) noexcept
 {
     const auto fn = ResolveSetMenuItemInfoA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hmenu, item, fByPositon, mii);
+    return (*fn)(menu, item, byPosition, itemInfo);
 }
 /// @brief Dynamic wrapper for `SetMenuItemInfoW` (ord=2351 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetMenuItemInfoW = std::int32_t(CBNT_WINAPI*)(HMENU hmenu, std::uint32_t item, std::int32_t fByPositon, const MENUITEMINFOW* mii);
+using TFnSetMenuItemInfoW = std::int32_t(CBNT_WINAPI*)(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOW* itemInfo);
 [[nodiscard]] inline std::expected<TFnSetMenuItemInfoW, LoadError> ResolveSetMenuItemInfoW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetMenuItemInfoW>(s_cache, ModuleName, "SetMenuItemInfoW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuItemInfoW(HMENU hmenu, std::uint32_t item, std::int32_t fByPositon, const MENUITEMINFOW* mii) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetMenuItemInfoW(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOW* itemInfo) noexcept
 {
     const auto fn = ResolveSetMenuItemInfoW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hmenu, item, fByPositon, mii);
+    return (*fn)(menu, item, byPosition, itemInfo);
 }
 /// @brief Dynamic wrapper for `SetMessageExtraInfo` (ord=2352 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnSetMessageExtraInfo = std::intptr_t(CBNT_WINAPI*)(std::intptr_t lParam);
@@ -18073,36 +18073,36 @@ using TFnSetProgmanWindow = std::uint32_t(CBNT_WINAPI*)(HWND hwnd);
     return (*fn)(hwnd);
 }
 /// @brief Dynamic wrapper for `SetPropA` (ord=2366 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetPropA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const char* string, HANDLE hData);
+using TFnSetPropA = std::int32_t(CBNT_WINAPI*)(HWND window, const char* propertyName, HANDLE propertyValue);
 [[nodiscard]] inline std::expected<TFnSetPropA, LoadError> ResolveSetPropA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetPropA>(s_cache, ModuleName, "SetPropA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetPropA(HWND hWnd, const char* string, HANDLE hData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetPropA(HWND window, const char* propertyName, HANDLE propertyValue) noexcept
 {
     const auto fn = ResolveSetPropA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string, hData);
+    return (*fn)(window, propertyName, propertyValue);
 }
 /// @brief Dynamic wrapper for `SetPropW` (ord=2367 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetPropW = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const wchar_t* string, HANDLE hData);
+using TFnSetPropW = std::int32_t(CBNT_WINAPI*)(HWND window, const wchar_t* propertyName, HANDLE propertyValue);
 [[nodiscard]] inline std::expected<TFnSetPropW, LoadError> ResolveSetPropW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetPropW>(s_cache, ModuleName, "SetPropW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetPropW(HWND hWnd, const wchar_t* string, HANDLE hData) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetPropW(HWND window, const wchar_t* propertyName, HANDLE propertyValue) noexcept
 {
     const auto fn = ResolveSetPropW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string, hData);
+    return (*fn)(window, propertyName, propertyValue);
 }
 /// @brief Dynamic wrapper for `SetRect` (ord=2368 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
 using TFnSetRect = std::int32_t(CBNT_WINAPI*)(RECT* rect, std::int32_t xLeft, std::int32_t yTop, std::int32_t xRight, std::int32_t yBottom);
@@ -18137,52 +18137,52 @@ using TFnSetRectEmpty = std::int32_t(CBNT_WINAPI*)(RECT* rect);
     return (*fn)(rect);
 }
 /// @brief Dynamic wrapper for `SetScrollInfo` (ord=2370 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetScrollInfo = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::int32_t nBar, const SCROLLINFO* scrollInfo, std::int32_t redraw);
+using TFnSetScrollInfo = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t bar, const SCROLLINFO* scrollInfo, std::int32_t redraw);
 [[nodiscard]] inline std::expected<TFnSetScrollInfo, LoadError> ResolveSetScrollInfo() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetScrollInfo>(s_cache, ModuleName, "SetScrollInfo");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetScrollInfo(HWND hwnd, std::int32_t nBar, const SCROLLINFO* scrollInfo, std::int32_t redraw) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetScrollInfo(HWND window, std::int32_t bar, const SCROLLINFO* scrollInfo, std::int32_t redraw) noexcept
 {
     const auto fn = ResolveSetScrollInfo();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hwnd, nBar, scrollInfo, redraw);
+    return (*fn)(window, bar, scrollInfo, redraw);
 }
 /// @brief Dynamic wrapper for `SetScrollPos` (ord=2371 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=16B).
-using TFnSetScrollPos = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nBar, std::int32_t nPos, std::int32_t bRedraw);
+using TFnSetScrollPos = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t bar, std::int32_t scrollPosition, std::int32_t redraw);
 [[nodiscard]] inline std::expected<TFnSetScrollPos, LoadError> ResolveSetScrollPos() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetScrollPos>(s_cache, ModuleName, "SetScrollPos");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetScrollPos(HWND hWnd, std::int32_t nBar, std::int32_t nPos, std::int32_t bRedraw) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetScrollPos(HWND window, std::int32_t bar, std::int32_t scrollPosition, std::int32_t redraw) noexcept
 {
     const auto fn = ResolveSetScrollPos();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nBar, nPos, bRedraw);
+    return (*fn)(window, bar, scrollPosition, redraw);
 }
 /// @brief Dynamic wrapper for `SetScrollRange` (ord=2372 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=20B).
-using TFnSetScrollRange = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nBar, std::int32_t nMinPos, std::int32_t nMaxPos, std::int32_t bRedraw);
+using TFnSetScrollRange = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t bar, std::int32_t minimum, std::int32_t maximum, std::int32_t redraw);
 [[nodiscard]] inline std::expected<TFnSetScrollRange, LoadError> ResolveSetScrollRange() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetScrollRange>(s_cache, ModuleName, "SetScrollRange");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetScrollRange(HWND hWnd, std::int32_t nBar, std::int32_t nMinPos, std::int32_t nMaxPos, std::int32_t bRedraw) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetScrollRange(HWND window, std::int32_t bar, std::int32_t minimum, std::int32_t maximum, std::int32_t redraw) noexcept
 {
     const auto fn = ResolveSetScrollRange();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nBar, nMinPos, nMaxPos, bRedraw);
+    return (*fn)(window, bar, minimum, maximum, redraw);
 }
 /// @brief Dynamic wrapper for `SetShellChangeNotifyWindow` (ord=2373 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnSetShellChangeNotifyWindow = std::uint32_t(CBNT_WINAPI*)(HWND hwnd);
@@ -18537,20 +18537,20 @@ using TFnSetWindowCompositionTransition = std::int32_t(CBNT_WINAPI*)(HWND window
     return (*fn)(windowHandle, parameter, inputData, inputData2, length, parameter2, parameter3);
 }
 /// @brief Dynamic wrapper for `SetWindowContextHelpId` (ord=2393 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetWindowContextHelpId = std::int32_t(CBNT_WINAPI*)(HWND window, std::uint32_t flags);
+using TFnSetWindowContextHelpId = std::int32_t(CBNT_WINAPI*)(HWND window, std::uint32_t helpId);
 [[nodiscard]] inline std::expected<TFnSetWindowContextHelpId, LoadError> ResolveSetWindowContextHelpId() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowContextHelpId>(s_cache, ModuleName, "SetWindowContextHelpId");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowContextHelpId(HWND window, std::uint32_t flags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowContextHelpId(HWND window, std::uint32_t helpId) noexcept
 {
     const auto fn = ResolveSetWindowContextHelpId();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(window, flags);
+    return (*fn)(window, helpId);
 }
 /// @brief Dynamic wrapper for `SetWindowDisplayAffinity` (ord=2394 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSetWindowDisplayAffinity = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::uint32_t dwAffinity);
@@ -18585,20 +18585,20 @@ using TFnSetWindowFeedbackSetting = std::int32_t(CBNT_WINAPI*)(HWND hwnd, std::u
     return (*fn)(hwnd, feedback, dwFlags, size, configuration);
 }
 /// @brief Dynamic wrapper for `SetWindowLongA` (ord=2396 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetWindowLongA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex, std::int32_t dwNewLong);
+using TFnSetWindowLongA = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t attributeIndex, std::int32_t newValue);
 [[nodiscard]] inline std::expected<TFnSetWindowLongA, LoadError> ResolveSetWindowLongA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowLongA>(s_cache, ModuleName, "SetWindowLongA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowLongA(HWND hWnd, std::int32_t nIndex, std::int32_t dwNewLong) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowLongA(HWND window, std::int32_t attributeIndex, std::int32_t newValue) noexcept
 {
     const auto fn = ResolveSetWindowLongA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex, dwNewLong);
+    return (*fn)(window, attributeIndex, newValue);
 }
 /// @brief Dynamic wrapper for `SetWindowLongPtrA` (ord=2397 | minBuild=26100 | abi=sdk_header_no_wow).
 using TFnSetWindowLongPtrA = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex, std::intptr_t dwNewLong);
@@ -18633,20 +18633,20 @@ using TFnSetWindowLongPtrW = std::intptr_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t
     return (*fn)(hWnd, nIndex, dwNewLong);
 }
 /// @brief Dynamic wrapper for `SetWindowLongW` (ord=2399 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetWindowLongW = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex, std::int32_t dwNewLong);
+using TFnSetWindowLongW = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t attributeIndex, std::int32_t newValue);
 [[nodiscard]] inline std::expected<TFnSetWindowLongW, LoadError> ResolveSetWindowLongW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowLongW>(s_cache, ModuleName, "SetWindowLongW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowLongW(HWND hWnd, std::int32_t nIndex, std::int32_t dwNewLong) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowLongW(HWND window, std::int32_t attributeIndex, std::int32_t newValue) noexcept
 {
     const auto fn = ResolveSetWindowLongW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex, dwNewLong);
+    return (*fn)(window, attributeIndex, newValue);
 }
 /// @brief Direct thunk to win32u!NtUserSetWindowMessageCapability (exact x86_bytes=16). (ord=2673 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=16B)
 using TFnSetWindowMessageCapability = std::int32_t(CBNT_WINAPI*)(HWND windowHandle, std::uint32_t value, std::uintptr_t parameter, std::uintptr_t enabled);
@@ -18665,52 +18665,52 @@ using TFnSetWindowMessageCapability = std::int32_t(CBNT_WINAPI*)(HWND windowHand
     return (*fn)(windowHandle, value, parameter, enabled);
 }
 /// @brief Dynamic wrapper for `SetWindowPlacement` (ord=2400 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetWindowPlacement = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const WINDOWPLACEMENT* windowPlacement);
+using TFnSetWindowPlacement = std::int32_t(CBNT_WINAPI*)(HWND window, const WINDOWPLACEMENT* placement);
 [[nodiscard]] inline std::expected<TFnSetWindowPlacement, LoadError> ResolveSetWindowPlacement() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowPlacement>(s_cache, ModuleName, "SetWindowPlacement");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowPlacement(HWND hWnd, const WINDOWPLACEMENT* windowPlacement) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowPlacement(HWND window, const WINDOWPLACEMENT* placement) noexcept
 {
     const auto fn = ResolveSetWindowPlacement();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, windowPlacement);
+    return (*fn)(window, placement);
 }
 /// @brief Dynamic wrapper for `SetWindowPos` (ord=2401 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=28B).
-using TFnSetWindowPos = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HWND hWndInsertAfter, std::int32_t x, std::int32_t y, std::int32_t cx, std::int32_t cy, std::uint32_t uFlags);
+using TFnSetWindowPos = std::int32_t(CBNT_WINAPI*)(HWND window, HWND insertAfter, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, std::uint32_t positionFlags);
 [[nodiscard]] inline std::expected<TFnSetWindowPos, LoadError> ResolveSetWindowPos() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowPos>(s_cache, ModuleName, "SetWindowPos");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowPos(HWND hWnd, HWND hWndInsertAfter, std::int32_t x, std::int32_t y, std::int32_t cx, std::int32_t cy, std::uint32_t uFlags) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowPos(HWND window, HWND insertAfter, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, std::uint32_t positionFlags) noexcept
 {
     const auto fn = ResolveSetWindowPos();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hWndInsertAfter, x, y, cx, cy, uFlags);
+    return (*fn)(window, insertAfter, x, y, width, height, positionFlags);
 }
 /// @brief Dynamic wrapper for `SetWindowRgn` (ord=2402 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetWindowRgn = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HRGN hRgn, std::int32_t bRedraw);
+using TFnSetWindowRgn = std::int32_t(CBNT_WINAPI*)(HWND window, HRGN shape, std::int32_t redraw);
 [[nodiscard]] inline std::expected<TFnSetWindowRgn, LoadError> ResolveSetWindowRgn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowRgn>(s_cache, ModuleName, "SetWindowRgn");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowRgn(HWND hWnd, HRGN hRgn, std::int32_t bRedraw) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowRgn(HWND window, HRGN shape, std::int32_t redraw) noexcept
 {
     const auto fn = ResolveSetWindowRgn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hRgn, bRedraw);
+    return (*fn)(window, shape, redraw);
 }
 /// @brief Verified against wuser32.pdb S_PUB32 `_SetWindowRgnEx@12`. (ord=2403 | minBuild=26100 | abi=manual_oracle_verified | syswow64Ret=12B)
 using TFnSetWindowRgnEx = std::int32_t(CBNT_WINAPI*)(void* hwnd, void* hrgn, std::uint32_t flags);
@@ -18745,52 +18745,52 @@ using TFnSetWindowStationUser = std::int32_t(CBNT_WINAPI*)(HWINSTA windowStation
     return (*fn)(windowStationHandle, userLogonId, userSid, userSidLength);
 }
 /// @brief Dynamic wrapper for `SetWindowTextA` (ord=2405 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetWindowTextA = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const char* string);
+using TFnSetWindowTextA = std::int32_t(CBNT_WINAPI*)(HWND window, const char* newText);
 [[nodiscard]] inline std::expected<TFnSetWindowTextA, LoadError> ResolveSetWindowTextA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowTextA>(s_cache, ModuleName, "SetWindowTextA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowTextA(HWND hWnd, const char* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowTextA(HWND window, const char* newText) noexcept
 {
     const auto fn = ResolveSetWindowTextA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string);
+    return (*fn)(window, newText);
 }
 /// @brief Dynamic wrapper for `SetWindowTextW` (ord=2406 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnSetWindowTextW = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const wchar_t* string);
+using TFnSetWindowTextW = std::int32_t(CBNT_WINAPI*)(HWND window, const wchar_t* newText);
 [[nodiscard]] inline std::expected<TFnSetWindowTextW, LoadError> ResolveSetWindowTextW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowTextW>(s_cache, ModuleName, "SetWindowTextW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowTextW(HWND hWnd, const wchar_t* string) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeSetWindowTextW(HWND window, const wchar_t* newText) noexcept
 {
     const auto fn = ResolveSetWindowTextW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, string);
+    return (*fn)(window, newText);
 }
 /// @brief Dynamic wrapper for `SetWindowWord` (ord=2407 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnSetWindowWord = std::uint16_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t nIndex, std::uint16_t wNewWord);
+using TFnSetWindowWord = std::uint16_t(CBNT_WINAPI*)(HWND window, std::int32_t byteOffset, std::uint16_t newWord);
 [[nodiscard]] inline std::expected<TFnSetWindowWord, LoadError> ResolveSetWindowWord() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnSetWindowWord>(s_cache, ModuleName, "SetWindowWord");
 }
-[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeSetWindowWord(HWND hWnd, std::int32_t nIndex, std::uint16_t wNewWord) noexcept
+[[nodiscard]] inline std::expected<std::uint16_t, LoadError> InvokeSetWindowWord(HWND window, std::int32_t byteOffset, std::uint16_t newWord) noexcept
 {
     const auto fn = ResolveSetWindowWord();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, nIndex, wNewWord);
+    return (*fn)(window, byteOffset, newWord);
 }
 /// @brief Dynamic wrapper for `SetWindowsHookA` (ord=2408 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnSetWindowsHookA = HHOOK(CBNT_WINAPI*)(std::int32_t nFilterType, void* pfnFilterProc);
@@ -19033,20 +19033,20 @@ using TFnShowOwnedPopups = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t fS
     return (*fn)(hWnd, fShow);
 }
 /// @brief Dynamic wrapper for `ShowScrollBar` (ord=2417 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=12B).
-using TFnShowScrollBar = std::int32_t(CBNT_WINAPI*)(HWND hWnd, std::int32_t wBar, std::int32_t bShow);
+using TFnShowScrollBar = std::int32_t(CBNT_WINAPI*)(HWND window, std::int32_t bar, std::int32_t show);
 [[nodiscard]] inline std::expected<TFnShowScrollBar, LoadError> ResolveShowScrollBar() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnShowScrollBar>(s_cache, ModuleName, "ShowScrollBar");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeShowScrollBar(HWND hWnd, std::int32_t wBar, std::int32_t bShow) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeShowScrollBar(HWND window, std::int32_t bar, std::int32_t show) noexcept
 {
     const auto fn = ResolveShowScrollBar();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, wBar, bShow);
+    return (*fn)(window, bar, show);
 }
 /// @brief Dynamic wrapper for `ShowStartGlass` (ord=2418 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=4B).
 using TFnShowStartGlass = std::uint32_t(CBNT_WINAPI*)(std::uint32_t timeout);
@@ -19770,36 +19770,36 @@ using TFnUnpackDDElParam = std::int32_t(CBNT_WINAPI*)(std::uint32_t msg, std::in
     return (*fn)(msg, lParam, puiLo, puiHi);
 }
 /// @brief Dynamic wrapper for `UnregisterClassA` (ord=2461 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnUnregisterClassA = std::int32_t(CBNT_WINAPI*)(const char* className, HINSTANCE hInstance);
+using TFnUnregisterClassA = std::int32_t(CBNT_WINAPI*)(const char* className, HINSTANCE instance);
 [[nodiscard]] inline std::expected<TFnUnregisterClassA, LoadError> ResolveUnregisterClassA() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnUnregisterClassA>(s_cache, ModuleName, "UnregisterClassA");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUnregisterClassA(const char* className, HINSTANCE hInstance) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUnregisterClassA(const char* className, HINSTANCE instance) noexcept
 {
     const auto fn = ResolveUnregisterClassA();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(className, hInstance);
+    return (*fn)(className, instance);
 }
 /// @brief Dynamic wrapper for `UnregisterClassW` (ord=2462 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnUnregisterClassW = std::int32_t(CBNT_WINAPI*)(const wchar_t* className, HINSTANCE hInstance);
+using TFnUnregisterClassW = std::int32_t(CBNT_WINAPI*)(const wchar_t* className, HINSTANCE instance);
 [[nodiscard]] inline std::expected<TFnUnregisterClassW, LoadError> ResolveUnregisterClassW() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnUnregisterClassW>(s_cache, ModuleName, "UnregisterClassW");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUnregisterClassW(const wchar_t* className, HINSTANCE hInstance) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUnregisterClassW(const wchar_t* className, HINSTANCE instance) noexcept
 {
     const auto fn = ResolveUnregisterClassW();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(className, hInstance);
+    return (*fn)(className, instance);
 }
 /// @brief Dynamic wrapper for `UnregisterDeviceNotification` (ord=2463 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnUnregisterDeviceNotification = std::int32_t(CBNT_WINAPI*)(HDEVNOTIFY handle);
@@ -20026,20 +20026,20 @@ using TFnUpdatePerUserSystemParameters = std::uintptr_t(CBNT_WINAPI*)(std::uint3
     return (*fn)(flags);
 }
 /// @brief Dynamic wrapper for `UpdateWindow` (ord=2477 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnUpdateWindow = std::int32_t(CBNT_WINAPI*)(HWND hWnd);
+using TFnUpdateWindow = std::int32_t(CBNT_WINAPI*)(HWND window);
 [[nodiscard]] inline std::expected<TFnUpdateWindow, LoadError> ResolveUpdateWindow() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnUpdateWindow>(s_cache, ModuleName, "UpdateWindow");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUpdateWindow(HWND hWnd) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeUpdateWindow(HWND window) noexcept
 {
     const auto fn = ResolveUpdateWindow();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd);
+    return (*fn)(window);
 }
 /// @brief Direct thunk to win32u!NtUserUpdateWindowInputSinkHints (exact x86_bytes=8). (ord=2478 | minBuild=26100 | abi=cross_dll_oracle_verified | syswow64Ret=8B)
 using TFnUpdateWindowInputSinkHints = std::int32_t(CBNT_WINAPI*)(const void* windowHandle, void* outputBuffer);
@@ -20204,36 +20204,36 @@ using TFnVTagOutput = void(__cdecl*)();
     return {};
 }
 /// @brief Dynamic wrapper for `ValidateRect` (ord=2488 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnValidateRect = std::int32_t(CBNT_WINAPI*)(HWND hWnd, const RECT* rect);
+using TFnValidateRect = std::int32_t(CBNT_WINAPI*)(HWND window, const RECT* updateRect);
 [[nodiscard]] inline std::expected<TFnValidateRect, LoadError> ResolveValidateRect() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnValidateRect>(s_cache, ModuleName, "ValidateRect");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeValidateRect(HWND hWnd, const RECT* rect) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeValidateRect(HWND window, const RECT* updateRect) noexcept
 {
     const auto fn = ResolveValidateRect();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, rect);
+    return (*fn)(window, updateRect);
 }
 /// @brief Dynamic wrapper for `ValidateRgn` (ord=2489 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
-using TFnValidateRgn = std::int32_t(CBNT_WINAPI*)(HWND hWnd, HRGN hRgn);
+using TFnValidateRgn = std::int32_t(CBNT_WINAPI*)(HWND window, HRGN updateRegion);
 [[nodiscard]] inline std::expected<TFnValidateRgn, LoadError> ResolveValidateRgn() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnValidateRgn>(s_cache, ModuleName, "ValidateRgn");
 }
-[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeValidateRgn(HWND hWnd, HRGN hRgn) noexcept
+[[nodiscard]] inline std::expected<std::int32_t, LoadError> InvokeValidateRgn(HWND window, HRGN updateRegion) noexcept
 {
     const auto fn = ResolveValidateRgn();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hWnd, hRgn);
+    return (*fn)(window, updateRegion);
 }
 /// @brief Dynamic wrapper for `VkKeyScanA` (ord=2490 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
 using TFnVkKeyScanA = std::int16_t(CBNT_WINAPI*)(char ch);
@@ -20444,20 +20444,20 @@ using TFnWinHelpW = std::int32_t(CBNT_WINAPI*)(HWND hWndMain, const wchar_t* hel
     return (*fn)(hWndMain, help, uCommand, dwData);
 }
 /// @brief Dynamic wrapper for `WindowFromDC` (ord=2543 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=4B).
-using TFnWindowFromDC = HWND(CBNT_WINAPI*)(HDC hDC);
+using TFnWindowFromDC = HWND(CBNT_WINAPI*)(HDC deviceContext);
 [[nodiscard]] inline std::expected<TFnWindowFromDC, LoadError> ResolveWindowFromDC() noexcept
 {
     static std::atomic<void*> s_cache{ nullptr };
     return ResolveLayerExportCached<TFnWindowFromDC>(s_cache, ModuleName, "WindowFromDC");
 }
-[[nodiscard]] inline std::expected<HWND, LoadError> InvokeWindowFromDC(HDC hDC) noexcept
+[[nodiscard]] inline std::expected<HWND, LoadError> InvokeWindowFromDC(HDC deviceContext) noexcept
 {
     const auto fn = ResolveWindowFromDC();
     if (!fn)
     {
         return std::unexpected{ fn.error() };
     }
-    return (*fn)(hDC);
+    return (*fn)(deviceContext);
 }
 /// @brief Dynamic wrapper for `WindowFromPhysicalPoint` (ord=2547 | minBuild=26100 | abi=sdk_oracle_verified | syswow64Ret=8B).
 using TFnWindowFromPhysicalPoint = HWND(CBNT_WINAPI*)(POINT point);

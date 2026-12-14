@@ -1,7 +1,5 @@
 /// @file FuncMulti_User32_Part2.cpp
-/// @brief Dual-arch (x64 + Win32) multi-mode direct-invoke functional verification for `user32.dll`.
-///        Every parameterized export executes >= 2 distinct verified calling vectors directly through
-///        `CbNt::Layers::User32::Invoke*` with zero `reinterpret_cast`/`const_cast` and exact outcome checks.
+/// @brief Calibrated User32 calls on x64 and Win32. State transitions have separate owned fixtures.
 
 #include "Layers/User32Exports.h"
 #include "../../Common/OutcomeAssertions.h"
@@ -1363,10 +1361,6 @@ TEST(FuncMulti_User32_Part2, Group_08)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetMenuDefaultItem(arena.LayerArg<HMENU>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x579U, "SetMenuDefaultItem[null_zero]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetMenuInfo(arena.LayerArg<HMENU>(0U, 0U), arena.LayerArg<const void*>(1U, 0U)), 0x0ULL, false, 0x57U, "SetMenuInfo[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetMenuInfo(arena.LayerArg<HMENU>(0U, 24U), arena.LayerArg<const void*>(1U, 0U)), 0x0ULL, false, 0x57U, "SetMenuInfo[calib_invalid_handle_zero]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetMenuItemBitmaps(arena.LayerArg<HMENU>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<HBITMAP>(3U, 1U), arena.LayerArg<HBITMAP>(4U, 1U)), 0x0ULL, false, 0x57U, "SetMenuItemBitmaps[invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetMenuItemBitmaps(arena.LayerArg<HMENU>(0U, 0U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<HBITMAP>(3U, 0U), arena.LayerArg<HBITMAP>(4U, 0U)), 0x0ULL, false, 0x579U, "SetMenuItemBitmaps[null_zero]");
@@ -1398,10 +1392,6 @@ TEST(FuncMulti_User32_Part2, Group_08)
     ExpectCalibratedOutcome(API::InvokeSetPointerDeviceInputSpace(arena.LayerArg<HANDLE>(0U, 0U), arena.LayerArg<const void*>(1U, 0U), arena.LayerArg<const void*>(2U, 0U)), 0x0ULL, false, 0x57U, "SetPointerDeviceInputSpace[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetPointerDeviceInputSpace(arena.LayerArg<HANDLE>(0U, 1U), arena.LayerArg<const void*>(1U, 0U), arena.LayerArg<const void*>(2U, 0U)), 0x0ULL, false, 0x57U, "SetPointerDeviceInputSpace[calib_invalid_handle_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetProcessDefaultLayout(arena.LayerArg<std::uint32_t>(0U, 0U)), 0x1ULL, false, 0x0U, "SetProcessDefaultLayout[null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeSetProcessDefaultLayout(arena.LayerArg<std::uint32_t>(0U, 26U)), 0x1ULL, false, 0x0U, "SetProcessDefaultLayout[null_ptr_flag1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeSetProcessDpiAwarenessContext(arena.LayerArg<DPI_AWARENESS_CONTEXT>(0U, 0U)), 0x0ULL, false, 0x5U, "SetProcessDpiAwarenessContext[null_zero]");
     arena.PrepareCall();

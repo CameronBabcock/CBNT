@@ -123,7 +123,9 @@ int ChildWave4User32Global()
     if (!U32::InvokeSetProcessDPIAware().has_value()) return 1;
     if (!U32::InvokeSetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2).has_value()) return 2;
     if (!U32::InvokeSetProcessDpiAwarenessInternal(0U).has_value()) return 3;
-    if (!U32::InvokeSetProcessDefaultLayout(0U).has_value()) return 4;
+    if (U32::InvokeSetProcessDefaultLayout(0U).value() == FALSE) return 4;
+    std::uint32_t layout = LAYOUT_RTL;
+    if (U32::InvokeGetProcessDefaultLayout(&layout).value() == FALSE || layout != 0U) return 4;
     if (!U32::InvokeDisableProcessWindowsGhosting().has_value()) return 5;
     if (!U32::InvokeEnableMouseInPointer(0).has_value()) return 6;
     if (!U32::InvokeEnableOneCoreTransformMode().has_value()) return 7;

@@ -66,6 +66,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LayerCoexistenceAndAbiTests.cpp" />
+    <ClCompile Include="Functional\Func_Arguments_WindowControls.cpp" />
     <ClCompile Include="Functional\Func_Arguments_ComProxy.cpp" />
     <ClCompile Include="Functional\Func_Arguments_ComEvents.cpp" />
     <ClCompile Include="Functional\Func_Arguments_LocalRpc.cpp" />

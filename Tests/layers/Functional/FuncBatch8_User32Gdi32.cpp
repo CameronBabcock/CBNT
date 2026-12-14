@@ -74,7 +74,7 @@ TEST(Func_User32Gdi32, User32HeadlessWindowPropsMessagesRectMenuAccelIconAndText
         EXPECT_EQ(U32::InvokeIsWindowVisible(hwnd).value(), 0);
         EXPECT_NE(U32::InvokeIsWindowEnabled(hwnd).value(), 0);
 
-        std::uint32_t ownerPid = 0U;
+        DWORD ownerPid = 0U;
         EXPECT_EQ(U32::InvokeGetWindowThreadProcessId(hwnd, &ownerPid).value(), ::GetCurrentThreadId());
         EXPECT_EQ(ownerPid, ::GetCurrentProcessId());
         CbNt::Testing::ExpectPtrNull(U32::InvokeGetParent(hwnd), "InvokeGetParent");

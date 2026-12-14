@@ -1,7 +1,5 @@
 /// @file FuncMulti_User32_Part1.cpp
-/// @brief Dual-arch (x64 + Win32) multi-mode direct-invoke functional verification for `user32.dll`.
-///        Every parameterized export executes >= 2 distinct verified calling vectors directly through
-///        `CbNt::Layers::User32::Invoke*` with zero `reinterpret_cast`/`const_cast` and exact outcome checks.
+/// @brief Calibrated User32 calls on x64 and Win32. State transitions have separate owned fixtures.
 
 #include "Layers/User32Exports.h"
 #include "../../Common/OutcomeAssertions.h"
@@ -1088,10 +1086,6 @@ TEST(FuncMulti_User32_Part1, Group_06)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetFocus(), 0x0ULL, false, 0x0U, "GetFocus[calib_zero_arg_v2]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetGUIThreadInfo(arena.LayerArg<std::uint32_t>(0U, 26U), arena.LayerArg<void*>(1U, 2U)), 0x0ULL, false, 0x57U, "GetGUIThreadInfo[alt_flags_1]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetGUIThreadInfo(arena.LayerArg<std::uint32_t>(0U, 0U), arena.LayerArg<void*>(1U, 0U)), 0x0ULL, false, 0x3E6U, "GetGUIThreadInfo[calib_NullOrEmpty]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetGestureConfig(arena.LayerArg<HWND>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<std::uint32_t*>(3U, 3U), arena.LayerArg<GESTURECONFIG*>(4U, 0U), arena.LayerArg<std::uint32_t>(5U, 0U)), 0x0ULL, false, 0x578U, "GetGestureConfig[calib_InvalidHandle]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetGestureConfig(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U), arena.LayerArg<std::uint32_t*>(3U, 2U), arena.LayerArg<GESTURECONFIG*>(4U, 2U), arena.LayerArg<std::uint32_t>(5U, 0U)), 0x0ULL, false, 0x578U, "GetGestureConfig[calib_invalid_handle_scratch]");
@@ -1177,10 +1171,6 @@ TEST(FuncMulti_User32_Part1, Group_07)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetLastInputInfo(arena.LayerArg<LASTINPUTINFO*>(0U, 35U)), 0x0ULL, false, 0x57U, "GetLastInputInfo[calib_typed_sized32]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetLayeredWindowAttributes(arena.LayerArg<HWND>(0U, 1U), arena.LayerArg<std::uint32_t*>(1U, 3U), arena.LayerArg<std::uint8_t*>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 3U)), 0x0ULL, false, 0x578U, "GetLayeredWindowAttributes[calib_InvalidHandle]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetLayeredWindowAttributes(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<std::uint32_t*>(1U, 2U), arena.LayerArg<std::uint8_t*>(2U, 2U), arena.LayerArg<std::uint32_t*>(3U, 2U)), 0x0ULL, false, 0x578U, "GetLayeredWindowAttributes[calib_invalid_handle_scratch]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetListBoxInfo(arena.LayerArg<HWND>(0U, 1U)), 0x0ULL, false, 0x578U, "GetListBoxInfo[calib_InvalidHandle]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetListBoxInfo(arena.LayerArg<HWND>(0U, 24U)), 0x0ULL, false, 0x578U, "GetListBoxInfo[calib_invalid_handle_zero]");
@@ -1216,10 +1206,6 @@ TEST(FuncMulti_User32_Part1, Group_07)
     ExpectCalibratedOutcome(API::InvokeGetMenuDefaultItem(arena.LayerArg<HMENU>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0xFFFFFFFFULL, false, 0x579U, "GetMenuDefaultItem[calib_InvalidHandle]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetMenuDefaultItem(arena.LayerArg<HMENU>(0U, 24U), arena.LayerArg<std::uint32_t>(1U, 0U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0xFFFFFFFFULL, false, 0x579U, "GetMenuDefaultItem[calib_invalid_handle_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetMenuInfo(arena.LayerArg<HMENU>(0U, 1U), arena.LayerArg<void*>(1U, 0U)), 0x0ULL, false, 0x57U, "GetMenuInfo[calib_InvalidHandle]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetMenuInfo(arena.LayerArg<HMENU>(0U, 24U), arena.LayerArg<void*>(1U, 2U)), 0x0ULL, false, 0x57U, "GetMenuInfo[calib_invalid_handle_scratch]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetMenuItemID(arena.LayerArg<HMENU>(0U, 1U), arena.LayerArg<std::int32_t>(1U, 0U)), 0xFFFFFFFFULL, false, 0x579U, "GetMenuItemID[calib_InvalidHandle]");
     arena.PrepareCall();
@@ -1395,10 +1381,6 @@ TEST(FuncMulti_User32_Part1, Group_08)
     ExpectCalibratedOutcome(API::InvokeGetPriorityClipboardFormat(arena.LayerArg<std::uint32_t*>(0U, 2U), arena.LayerArg<std::int32_t>(1U, 26U)), 0x0ULL, false, 0x0U, "GetPriorityClipboardFormat[alt_flags_1]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetPriorityClipboardFormat(arena.LayerArg<std::uint32_t*>(0U, 0U), arena.LayerArg<std::int32_t>(1U, 0U)), 0x0ULL, false, 0x0U, "GetPriorityClipboardFormat[calib_null_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetProcessDefaultLayout(arena.LayerArg<std::uint32_t*>(0U, 3U)), 0x1ULL, false, 0x0U, "GetProcessDefaultLayout[calib_NullOrEmpty]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetProcessDefaultLayout(arena.LayerArg<std::uint32_t*>(0U, 0U)), 0x0ULL, false, 0x3E6U, "GetProcessDefaultLayout[calib_null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetProcessDpiAwarenessInternal(arena.LayerArg<std::uintptr_t>(0U, 0U), arena.LayerArg<std::int32_t*>(1U, 2U)), 0x1ULL, false, 0x0U, "GetProcessDpiAwarenessInternal[calib_scratch_zero_len]");
     arena.PrepareCall();
@@ -1655,10 +1637,6 @@ TEST(FuncMulti_User32_Part1, Group_09)
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetWindowModuleFileNameW(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<wchar_t*>(1U, 3U), arena.LayerArg<std::uint32_t>(2U, 0U)), 0x0ULL, false, 0x578U, "GetWindowModuleFileNameW[calib_invalid_handle_scratch]");
     arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetWindowPlacement(arena.LayerArg<HWND>(0U, 1U), arena.LayerArg<void*>(1U, 0U)), 0x0ULL, false, 0x578U, "GetWindowPlacement[calib_InvalidHandle]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetWindowPlacement(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<void*>(1U, 2U)), 0x0ULL, false, 0x578U, "GetWindowPlacement[calib_invalid_handle_scratch]");
-    arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetWindowProcessHandle(arena.LayerArg<HWND>(0U, 1U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x578U, "GetWindowProcessHandle[calib_InvalidHandle]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetWindowProcessHandle(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<std::uint32_t>(1U, 0U)), 0x0ULL, false, 0x578U, "GetWindowProcessHandle[calib_invalid_handle_zero]");
@@ -1690,10 +1668,6 @@ TEST(FuncMulti_User32_Part1, Group_09)
     ExpectCalibratedOutcome(API::InvokeGetWindowTextLengthW(arena.LayerArg<HWND>(0U, 1U)), 0x0ULL, false, 0x578U, "GetWindowTextLengthW[calib_InvalidHandle]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetWindowTextLengthW(arena.LayerArg<HWND>(0U, 24U)), 0x0ULL, false, 0x578U, "GetWindowTextLengthW[calib_invalid_handle_zero]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetWindowThreadProcessId(arena.LayerArg<HWND>(0U, 24U), arena.LayerArg<std::uint32_t*>(1U, 2U)), 0x0ULL, false, 0x578U, "GetWindowThreadProcessId[invalid_handle_scratch]");
-    arena.PrepareCall();
-    ExpectCalibratedOutcome(API::InvokeGetWindowThreadProcessId(arena.LayerArg<HWND>(0U, 0U), arena.LayerArg<std::uint32_t*>(1U, 0U)), 0x0ULL, false, 0x578U, "GetWindowThreadProcessId[null_zero]");
     arena.PrepareCall();
     ExpectCalibratedOutcome(API::InvokeGetWindowWord(arena.LayerArg<HWND>(0U, 1U), arena.LayerArg<std::int32_t>(1U, 0U)), 0x0ULL, false, 0x578U, "GetWindowWord[calib_InvalidHandle]");
     arena.PrepareCall();

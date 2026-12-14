@@ -3962,50 +3962,58 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1516` | **RVA:** `0x43140` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-appendmenua)
 
-Appends a new item to the end of the specified menu bar, drop-down menu, submenu, or shortcut menu. You can use this function to specify the content, appearance, and behavior of the menu item.
+Append a command, separator or submenu to the end of a menu. The flags determine whether the item value is a command ID or a popup handle and how to interpret the label. Returns nonzero on insertion and zero on failure. A successfully appended popup belongs to the containing menu.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two string commands and two popup labels retained their IDs or handles. A separator accepted null text. A deleted menu rejected another append. An unknown high bit did not prevent a string command from being appended.
+- **Internal Behavior / Modes:** string command; popup ownership; separator without text; destroyed menu; unknown bit with valid label.
 - **Direct Callees:** `ntdll!memset`, `user32!SetMenuItemInfoStruct`, `user32!ThunkedMenuItemInfo`
 - **Callers (23 across corpus):** `inetcomm!CBody::AppendAnchorItems`, `mfc140!CMFCDropDownListBox::AddString`, `mfc140!AfxMergeMenus`, `mfc140!CDockingManager::BuildPanesMenu`, `mfc140!CMiniDockFrameWnd::Create`, `mfc140!CMFCTasksPane::CreateMenu`
-- **Signature:** `std::int32_t CBNT_WINAPI AppendMenuA(HMENU hMenu, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem)`
+- **Signature:** `std::int32_t CBNT_WINAPI AppendMenuA(HMENU menu, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu bar, drop-down menu, submenu, or shortcut menu to be changed. |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the appearance and behavior of the new menu item. This parameter can be a combination of the following values. |
-| 2 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the new menu item or, if the uFlags parameter is set to MF_POPUP , a handle to the drop-down menu or submenu. |
-| 3 | `newItem` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `entryFlags` | `std::uint32_t` | `in` | `4/4B` | MF options selecting the entry representation, state and, where applicable, lookup method. |
+| 2 | `newIdOrPopup` | `UINT_PTR` | `in` | `8/4B` | Numeric command ID or, with MF_POPUP, a submenu handle represented at pointer width. |
+| 3 | `newLabel` | `const char*` | `in, opt` | `8/4B` | Text for an ordinary command. A separator takes null. Bitmap or owner-drawn modes use the flag-specific representation. Strings use ANSI bytes. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on insertion and zero on failure. A successfully appended popup belongs to the containing menu.
+- **Status and boundary behavior** Returns nonzero on insertion and zero on failure. A successfully appended popup belongs to the containing menu.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeAppendMenuA(nullptr, 0U, 0ULL, "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleAppendMenuA(HMENU emptyMenu)
+{
+    auto r = CbNt::Layers::User32::InvokeAppendMenuA(emptyMenu, MF_STRING, 501, "Red");
+    return r && *r && ::GetMenuItemID(emptyMenu, 0) == 501;
+}
 ```
 
 ### `user32!AppendMenuW`
 
 **Kind:** `Function` | **Ordinal:** `1517` | **RVA:** `0x43550` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-appendmenuw)
 
-Appends a new item to the end of the specified menu bar, drop-down menu, submenu, or shortcut menu. You can use this function to specify the content, appearance, and behavior of the menu item.
+Append a command, separator or submenu to the end of a menu. The flags determine whether the item value is a command ID or a popup handle and how to interpret the label. Returns nonzero on insertion and zero on failure. A successfully appended popup belongs to the containing menu.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two string commands and two popup labels retained their IDs or handles. A separator accepted null text. A deleted menu rejected another append. An unknown high bit did not prevent a string command from being appended.
+- **Internal Behavior / Modes:** string command; popup ownership; separator without text; destroyed menu; unknown bit with valid label.
 - **Direct Callees:** `ntdll!memset`, `user32!SetMenuItemInfoStruct`, `user32!ThunkedMenuItemInfo`
 - **Callers (109 across corpus):** `comctl32!sub_18003E6BC`, `compstui!sub_180004DAC`, `comuid!sub_1800375EC`, `comuid!sub_180041980`, `devmgr!CDeviceDetailsPage::OnContextMenu`, `devmgr!CDeviceEventsPage::OnContextMenu`
-- **Signature:** `std::int32_t CBNT_WINAPI AppendMenuW(HMENU hMenu, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem)`
+- **Signature:** `std::int32_t CBNT_WINAPI AppendMenuW(HMENU menu, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu bar, drop-down menu, submenu, or shortcut menu to be changed. |
-| 1 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the appearance and behavior of the new menu item. This parameter can be a combination of the following values. |
-| 2 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the new menu item or, if the uFlags parameter is set to MF_POPUP , a handle to the drop-down menu or submenu. |
-| 3 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `entryFlags` | `std::uint32_t` | `in` | `4/4B` | MF options selecting the entry representation, state and, where applicable, lookup method. |
+| 2 | `newIdOrPopup` | `UINT_PTR` | `in` | `8/4B` | Numeric command ID or, with MF_POPUP, a submenu handle represented at pointer width. |
+| 3 | `newLabel` | `const wchar_t*` | `in, opt` | `8/4B` | Text for an ordinary command. A separator takes null. Bitmap or owner-drawn modes use the flag-specific representation. Strings use UTF-16 code units. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on insertion and zero on failure. A successfully appended popup belongs to the containing menu.
+- **Status and boundary behavior** Returns nonzero on insertion and zero on failure. A successfully appended popup belongs to the containing menu.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeAppendMenuW(nullptr, 0U, 0ULL, L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleAppendMenuW(HMENU emptyMenu)
+{
+    auto r = CbNt::Layers::User32::InvokeAppendMenuW(emptyMenu, MF_STRING, 501, L"Red");
+    return r && *r && ::GetMenuItemID(emptyMenu, 0) == 501;
+}
 ```
 
 ### `user32!ApplyWindowAction`
@@ -4131,24 +4139,31 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1522` | **RVA:** `0x71CF0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-beginpaint)
 
-The BeginPaint function prepares the specified window for painting and fills a PAINTSTRUCT structure with information about the painting.
+Begin painting a window and fill PAINTSTRUCT with its device context and update bounds. Pair a successful call with EndPaint using the same window and record. Returns a device-context handle on success or null on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The handle matched PAINTSTRUCT.hdc and identified the test popup. The hidden station returned empty paint bounds before and after a second request. A destroyed window gave ERROR_INVALID_WINDOW_HANDLE.
+- **Internal Behavior / Modes:** after invalidation; empty update area; stale window.
 - **Direct Callees:** `win32u!NtUserBeginPaint`
 - **Syscall Reach:** `NtUserBeginPaint`
 - **Callers (249 across corpus):** `atl!ATL::CAxHostWindow::OnPaint`, `avicap32!sub_18000A000`, `chartv!sub_18001160C`, `cic!ATL::CComControlBase::OnPaint`, `cmdial32!sub_18001EB70`, `colorui!DevicesPage::BigNumberWindowProc`
-- **Signature:** `HDC CBNT_WINAPI BeginPaint(HWND hWnd, PAINTSTRUCT* paint)`
+- **Signature:** `HDC CBNT_WINAPI BeginPaint(HWND window, PAINTSTRUCT* paint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window to be repainted. |
-| 1 | `paint` | `PAINTSTRUCT*` | `out` | `8/4B` | Pointer to the PAINTSTRUCT structure that will receive painting information. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `paint` | `PAINTSTRUCT*` | `out` | `8/4B` | Receives the paint DC, erase state and bounds. Keep this record for EndPaint. |
 
-- **Returns:** If the function succeeds, the return value is the handle to a display device context for the specified window. If the function fails, the return value is NULL , indicating that no display device context is available.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a device-context handle on success or null on failure.
+- **Status and boundary behavior** The handle matched PAINTSTRUCT.hdc and identified the test popup. The hidden station returned empty paint bounds before and after a second request. A destroyed window gave ERROR_INVALID_WINDOW_HANDLE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeBeginPaint(nullptr, nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleBeginPaint(HWND window)
+{
+    PAINTSTRUCT paint{};
+    auto r = CbNt::Layers::User32::InvokeBeginPaint(window, &paint);
+    if (!r || !*r) return false;
+    const bool matched = *r == paint.hdc;
+    return ::EndPaint(window, &paint) && matched;
+}
 ```
 
 ### `user32!BlockInput`
@@ -5331,75 +5346,89 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1576` | **RVA:** `0x61A10` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-checkdlgbutton)
 
-Changes the check state of a button control. In `user32.dll`, it accepts 3 parameter(s) (`hDlg`, `nIDButton`, `uCheck`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Send a check state to the child button selected by its numeric ID. A three-state button can represent checked, unchecked and indeterminate values. Returns nonzero if the request was delivered or zero when the child is missing. Read back the state to check what the button accepted.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. All three standard states round-tripped. A three-state button clamped state 0x37 to BST_INDETERMINATE. A missing control returned false.
+- **Internal Behavior / Modes:** unchecked; checked; indeterminate; oversized state; missing ID.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!SendMessageW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (353 across corpus):** `admtmpl!CFilterDialog::InitDialog`, `appverifui!CreatePropControl`, `appverifui!RefreshBreakOptions`, `avifil32!DialogFunc`, `certmgr!sub_18008BC24`, `cliconfg!sub_180003C80`
-- **Signature:** `std::int32_t CBNT_WINAPI CheckDlgButton(HWND hDlg, std::int32_t nIDButton, std::uint32_t uCheck)`
+- **Signature:** `std::int32_t CBNT_WINAPI CheckDlgButton(HWND dialog, std::int32_t controlId, std::uint32_t checkState)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the button. |
-| 1 | `nIDButton` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the button to modify. |
-| 2 | `uCheck` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The check state of the button. This parameter can be one of the following values. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `checkState` | `std::uint32_t` | `in` | `4/4B` | BST_UNCHECKED, BST_CHECKED or BST_INDETERMINATE for a three-state button. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero if the request was delivered or zero when the child is missing. Read back the state to check what the button accepted.
+- **Status and boundary behavior** Returns nonzero if the request was delivered or zero when the child is missing. Read back the state to check what the button accepted.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCheckDlgButton(nullptr, 0, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleCheckDlgButton(HWND dialog)
+{
+    auto r = CbNt::Layers::User32::InvokeCheckDlgButton(dialog, 212, BST_CHECKED);
+    return r && *r && ::IsDlgButtonChecked(dialog, 212) == BST_CHECKED;
+}
 ```
 
 ### `user32!CheckMenuItem`
 
 **Kind:** `Function` | **Ordinal:** `1577` | **RVA:** `0x6B8E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-checkmenuitem)
 
-[ CheckMenuItem is available for use in the operating systems specified in the Requirements section. It may be altered or unavailable in subsequent versions. Instead, use SetMenuItemInfo . ] Sets the state of the specified menu item's check-mark attribute to either selected or clear.
+Set or clear the check mark on a menu entry. The flags specify the desired state and whether the item is addressed by command or position. Returns the previous check state or UINT_MAX on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Checking by ID returned MF_UNCHECKED. Clearing by position returned MF_CHECKED. The state query confirmed both transitions and a missing ID returned UINT_MAX. The unsupported high bit returned UINT_MAX and ERROR_INVALID_FLAGS without changing the command state.
+- **Internal Behavior / Modes:** check by ID; clear by position; absent item; unsupported flags on a live ID.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::CheckMenuItem`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!CheckMenuItemOld`
 - **Callers (91 across corpus):** `appverifui!UpdateMenu`, `comctl32!ShowHideMenuCtl`, `dskquoui!DetailsView::CreateListView`, `dskquoui!DetailsView::CreateToolBar`, `dskquoui!DetailsView::OnCmdViewShowFolder`, `dskquoui!DetailsView::OnCmdViewStatusBar`
-- **Signature:** `std::uint32_t CBNT_WINAPI CheckMenuItem(HMENU hMenu, std::uint32_t uIDCheckItem, std::uint32_t uCheck)`
+- **Signature:** `std::uint32_t CBNT_WINAPI CheckMenuItem(HMENU menu, std::uint32_t item, std::uint32_t checkFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu of interest. |
-| 1 | `uIDCheckItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item whose check-mark attribute is to be set, as determined by the uCheck parameter. |
-| 2 | `uCheck` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The flags that control the interpretation of the uIDCheckItem parameter and the state of the menu item's check-mark attribute. This parameter can be a combination of either MF_BYCOMMAND , or MF_BYPOSITION and MF_CHECKED or MF_UNCHECKED . |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `checkFlags` | `std::uint32_t` | `in` | `4/4B` | MF_CHECKED or MF_UNCHECKED combined with the command or position selector. |
 
-- **Returns:** Type: DWORD The return value specifies the previous state of the menu item (either MF_CHECKED or MF_UNCHECKED ). If the menu item does not exist, the return value is UINT_MAX.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the previous check state or UINT_MAX on failure.
+- **Status and boundary behavior** Checking by ID returned MF_UNCHECKED. Clearing by position returned MF_CHECKED. The state query confirmed both transitions and a missing ID returned UINT_MAX. The unsupported high bit returned UINT_MAX and ERROR_INVALID_FLAGS without changing the command state.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCheckMenuItem(nullptr, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleCheckMenuItem(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeCheckMenuItem(menu, 305, MF_CHECKED);
+    const auto state = ::GetMenuState(menu, 305, 0);
+    return r && *r == MF_UNCHECKED && state != UINT_MAX && (state & MF_CHECKED);
+}
 ```
 
 ### `user32!CheckMenuRadioItem`
 
 **Kind:** `Function` | **Ordinal:** `1578` | **RVA:** `0x6B950` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-checkmenuradioitem)
 
-Checks a specified menu item and makes it a radio item. At the same time, the function clears all other menu items in the associated group and clears the radio-item type flag for those items.
+Apply radio-style selection to one item in an inclusive range and clear the check marks on the other items. The flags select positions or command IDs. Returns nonzero on success or zero if the requested selection is outside the range.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A positional selection checked command 306. Selecting 308 by ID cleared 306. Position 99 failed for the range zero through two. An extra high bit did not prevent a valid positional change.
+- **Internal Behavior / Modes:** position range; identifier range; selection outside range; unknown bit with valid positions.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::CheckMenuRadioItem`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!CheckMenuRadioItemOld`
 - **Callers (42 across corpus):** `diagcpl!DcpContextMenu::Show`, `dsquery!sub_180017860`, `dsquery!sub_18001AE08`, `edgehtml!CMediaElement::PopulatePlayRateMenu`, `gpedit!sub_1800058E0`, `gpedit!sub_180007A60`
-- **Signature:** `std::int32_t CBNT_WINAPI CheckMenuRadioItem(HMENU hmenu, std::uint32_t first, std::uint32_t last, std::uint32_t check, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI CheckMenuRadioItem(HMENU menu, std::uint32_t firstItem, std::uint32_t lastItem, std::uint32_t selectedItem, std::uint32_t lookupFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the group of menu items. |
-| 1 | `first` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the first menu item in the group. |
-| 2 | `last` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the last menu item in the group. |
-| 3 | `check` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item to check. |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates the meaning of idFirst , idLast , and idCheck . If this parameter is MF_BYCOMMAND , the other parameters specify menu item identifiers. If it is MF_BYPOSITION , the other parameters specify the menu item positions. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `firstItem` | `std::uint32_t` | `in` | `4/4B` | Inclusive start of the radio group, in the addressing mode selected by lookupFlags. |
+| 2 | `lastItem` | `std::uint32_t` | `in` | `4/4B` | Inclusive end of the same group. |
+| 3 | `selectedItem` | `std::uint32_t` | `in` | `4/4B` | Group member to mark as selected, using the same addressing mode. |
+| 4 | `lookupFlags` | `std::uint32_t` | `in` | `4/4B` | MF_BYCOMMAND for an identifier or MF_BYPOSITION for an index. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero if the requested selection is outside the range.
+- **Status and boundary behavior** Returns nonzero on success or zero if the requested selection is outside the range.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCheckMenuRadioItem(nullptr, 0U, 0U, 0U, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleCheckMenuRadioItem(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeCheckMenuRadioItem(menu, 0, 2, 1, MF_BYPOSITION);
+    const auto state = ::GetMenuState(menu, 1, MF_BYPOSITION);
+    return r && *r && state != UINT_MAX && (state & MF_CHECKED);
+}
 ```
 
 ### `user32!CheckProcessForClipboardAccess`
@@ -5454,26 +5483,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1581` | **RVA:** `0x64C30` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-checkradiobutton)
 
-Adds a check mark to (checks) a specified radio button in a group and removes a check mark from (clears) all other radio buttons in the group.
+Select one radio button in an inclusive range of control IDs and clear the others in that range. Returns nonzero when the operation succeeds or zero on failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Selecting ID 210 and then 211 reversed the two BM_GETCHECK results. A destroyed parent rejected the operation.
+- **Internal Behavior / Modes:** select first; select second; expired parent.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!SendMessageW`
 - **Syscall Reach:** `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (131 across corpus):** `appverifui!RefreshBreakOptions`, `cliconfg!DialogFunc`, `cliconfg!sub_180003740`, `cliconfg!sub_180003C80`, `comdlg32!CPrintDialog::OnChildCommandMessage`, `comdlg32!CPrintDialog::OnChildInitDialog`
-- **Signature:** `std::int32_t CBNT_WINAPI CheckRadioButton(HWND hDlg, std::int32_t nIDFirstButton, std::int32_t nIDLastButton, std::int32_t nIDCheckButton)`
+- **Signature:** `std::int32_t CBNT_WINAPI CheckRadioButton(HWND dialog, std::int32_t firstButtonId, std::int32_t lastButtonId, std::int32_t selectedButtonId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the radio button. |
-| 1 | `nIDFirstButton` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the first radio button in the group. |
-| 2 | `nIDLastButton` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the last radio button in the group. |
-| 3 | `nIDCheckButton` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the radio button to select. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `firstButtonId` | `std::int32_t` | `in` | `4/4B` | First identifier in the inclusive group of button controls. |
+| 2 | `lastButtonId` | `std::int32_t` | `in` | `4/4B` | Last identifier in that group. |
+| 3 | `selectedButtonId` | `std::int32_t` | `in` | `4/4B` | Identifier to check while clearing the other buttons in the group. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero when the operation succeeds or zero on failure.
+- **Status and boundary behavior** Returns nonzero when the operation succeeds or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCheckRadioButton(nullptr, 0, 0, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleCheckRadioButton(HWND dialog)
+{
+    auto r = CbNt::Layers::User32::InvokeCheckRadioButton(dialog, 210, 211, 211);
+    return r && *r && ::IsDlgButtonChecked(dialog, 211) == BST_CHECKED;
+}
 ```
 
 ### `user32!CheckWindowThreadDesktop`
@@ -5504,49 +5537,57 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1583` | **RVA:** `0x54650` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-childwindowfrompoint)
 
-Determines which, if any, of the child windows belonging to a parent window contains the specified point. The search is restricted to immediate child windows. Grandchildren, and deeper descendant windows are not searched. To skip certain child windows, use the ChildWindowFromPointEx function.
+Find the immediate child containing a point expressed in its parent's client coordinates. The parent can be returned if no child covers an interior point. Returns a child or parent handle, or null for a point outside the parent.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The interior point identified the test child. Coordinates -7,-12 were outside the parent and produced null.
+- **Internal Behavior / Modes:** inside child; outside parent.
 - **Direct Callees:** `win32u!NtUserChildWindowFromPointEx`, `user32!ValidateHwnd`
 - **Syscall Reach:** `NtUserChildWindowFromPointEx`
 - **Callers (15 across corpus):** `comctl32!sub_1800439A8`, `comdlg32!AddNetButton`, `comdlg32!ColorDlgProc`, `dsquery!sub_1800094A0`, `edgehtml!CZoomFocalPoint::Analyze`, `gcdef!sub_180008F50`
-- **Signature:** `HWND CBNT_WINAPI ChildWindowFromPoint(HWND hWndParent, POINT point)`
+- **Signature:** `HWND CBNT_WINAPI ChildWindowFromPoint(HWND parent, POINT clientPoint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndParent` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the parent window. |
-| 1 | `point` | `POINT` | `in` | `8/8B` | Type: POINT A structure that defines the client coordinates, relative to hWndParent , of the point to be checked. |
+| 0 | `parent` | `HWND` | `in` | `8/4B` | Window whose child list is searched. |
+| 1 | `clientPoint` | `POINT` | `in` | `8/8B` | Location in the parent's client coordinates, passed by value. |
 
-- **Returns:** Type: HWND The return value is a handle to the child window that contains the point, even if the child window is hidden or disabled.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a child or parent handle, or null for a point outside the parent.
+- **Status and boundary behavior** Returns a child or parent handle, or null for a point outside the parent.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChildWindowFromPoint(nullptr, POINT{});
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleChildWindowFromPoint(HWND parent, HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeChildWindowFromPoint(parent, POINT{22, 37});
+    return r && *r == child;
+}
 ```
 
 ### `user32!ChildWindowFromPointEx`
 
 **Kind:** `Function` | **Ordinal:** `1584` | **RVA:** `0x71D80` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-childwindowfrompointex)
 
-Determines which, if any, of the child windows belonging to the specified parent window contains the specified point. The function can ignore invisible, disabled, and transparent child windows. The search is restricted to immediate child windows. Grandchildren and deeper descendants are not searched.
+Find a child covering a parent-relative point while applying skip flags for invisible, disabled or transparent children. Returns the selected child or the parent if no eligible child covers the point. An exterior point returns null.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. CWP_SKIPDISABLED bypassed a disabled button-sized child. CWP_SKIPINVISIBLE still found the styled child. An unknown high bit did not exclude the child on this build.
+- **Internal Behavior / Modes:** all children; skip disabled; skip invisible; outside parent; unknown bit.
 - **Direct Callees:** `win32u!NtUserChildWindowFromPointEx`
 - **Syscall Reach:** `NtUserChildWindowFromPointEx`
 - **Callers (19 across corpus):** `azroleui!sub_180004E94`, `certmgr!sub_18007BF10`, `compstui!sub_18000A4DC`, `duser!NcContainer::xdHandleMessage`, `edgehtml!CServer::PrepareActivationMessage`, `htui!sub_180002780`
-- **Signature:** `HWND CBNT_WINAPI ChildWindowFromPointEx(HWND hwnd, POINT pt, std::uint32_t flags)`
+- **Signature:** `HWND CBNT_WINAPI ChildWindowFromPointEx(HWND parent, POINT clientPoint, std::uint32_t skipFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the parent window. |
-| 1 | `pt` | `POINT` | `in` | `8/8B` | Type: POINT A structure that defines the client coordinates (relative to hwndParent ) of the point to be checked. |
-| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The child windows to be skipped. This parameter can be one or more of the following values. |
+| 0 | `parent` | `HWND` | `in` | `8/4B` | Window whose child list is searched. |
+| 1 | `clientPoint` | `POINT` | `in` | `8/8B` | Location in the parent's client coordinates, passed by value. |
+| 2 | `skipFlags` | `std::uint32_t` | `in` | `4/4B` | CWP_ALL or filters that bypass disabled, invisible or transparent children. |
 
-- **Returns:** Type: HWND The return value is a handle to the first child window that contains the point and meets the criteria specified by uFlags .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the selected child or the parent if no eligible child covers the point. An exterior point returns null.
+- **Status and boundary behavior** Returns the selected child or the parent if no eligible child covers the point. An exterior point returns null.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeChildWindowFromPointEx(nullptr, POINT{}, 0U);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleChildWindowFromPointEx(HWND parent, HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeChildWindowFromPointEx(parent, POINT{22, 37}, CWP_ALL);
+    return r && *r == child;
+}
 ```
 
 ### `user32!CliImmSetHotKey`
@@ -5598,24 +5639,29 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1587` | **RVA:** `0x6E1F0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-clienttoscreen)
 
-The ClientToScreen function converts the client-area coordinates of a specified point to screen coordinates.
+Translate a point from a window's client coordinates into screen coordinates. The point is modified in place. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The parent origin established the screen offset. A child point appeared at its window origin plus 8,23. A destroyed handle failed.
+- **Internal Behavior / Modes:** parent origin; child offset; expired target.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserGetThreadState`, `user32!HMValidateSharedHandle`, `user32!GetLogicalDpiFromMonitor`, `user32!_ClientToScreen`, `win32u!NtUserTransformPoint`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtUserTransformPoint`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (388 across corpus):** `aclui!DirectUI::DialogElementEx::DelayActivateBalloon`, `applicationframe!sub_18005B3E4`, `applicationframe!sub_18005B474`, `applicationframe!sub_18005B9A0`, `appverifui!DoContextMenu`, `appverifui!DoLogContextMenu`
-- **Signature:** `std::int32_t CBNT_WINAPI ClientToScreen(HWND hWnd, POINT* point)`
+- **Signature:** `std::int32_t CBNT_WINAPI ClientToScreen(HWND window, POINT* point)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose client area is used for the conversion. |
-| 1 | `point` | `POINT*` | `inout` | `8/4B` | A pointer to a POINT structure that contains the client coordinates to be converted. The new screen coordinates are copied into this structure if the function succeeds. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `point` | `POINT*` | `inout` | `8/4B` | Client point on entry, screen coordinates on return. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeClientToScreen(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleClientToScreen(HWND child)
+{
+    POINT pt{8, 23};
+    auto r = CbNt::Layers::User32::InvokeClientToScreen(child, &pt);
+    return r && *r && ::ScreenToClient(child, &pt) && pt.x == 8 && pt.y == 23;
+}
 ```
 
 ### `user32!ClipCursor`
@@ -6573,38 +6619,46 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1623` | **RVA:** `0x6B9E0` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createmenu)
 
-Creates a menu. The menu is initially empty, but it can be filled with menu items by using the InsertMenuItem , AppendMenu , and InsertMenu functions.
+Allocate an empty menu suitable for attachment to a window. Populate it with command items or submenus before use. Returns a new menu handle or null on allocation failure. Destroy an unattached menu when finished with it.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two live handles were distinct. The empty menu reported no items and accepted a pair of popups.
+- **Internal Behavior / Modes:** populate and attach an empty menu; allocate a distinct detached menu.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::CreateMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserCreateMenu`
 - **Syscall Reach:** `NtUserCreateMenu`
 - **Callers (48 across corpus):** `comuid!sub_1800375EC`, `comuid!sub_180041980`, `dsquery!sub_180014230`, `explorerframe!CShellBrowser::GetLegacyBarsMenu`, `ieframe!CDocObjectFrame::CreateMenu`, `ieframe!Menu_Replace`
 - **Signature:** `HMENU CBNT_WINAPI CreateMenu()`
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the newly created menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a new menu handle or null on allocation failure. Destroy an unattached menu when finished with it.
+- **Status and boundary behavior** Returns a new menu handle or null on allocation failure. Destroy an unattached menu when finished with it.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateMenu();
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleCreateMenu()
+{
+    auto r = CbNt::Layers::User32::InvokeCreateMenu();
+    return r && *r && ::DestroyMenu(*r);
+}
 ```
 
 ### `user32!CreatePopupMenu`
 
 **Kind:** `Function` | **Ordinal:** `1624` | **RVA:** `0x6BA30` | **CC:** `stdcall` | **x86 stack:** `0B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createpopupmenu)
 
-Creates a drop-down menu, submenu, or shortcut menu. The menu is initially empty. You can insert or append menu items by using the InsertMenuItem function. You can also use the InsertMenu function to insert menu items and the AppendMenu function to append menu items.
+Allocate an empty popup menu for a submenu or for separate tracking. The caller owns it until ownership transfers to a parent menu. Returns a menu handle or null on failure. Destroy the popup if it remains detached.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two separately allocated popups held distinct command IDs. Detaching one preserved it while deleting the other through its parent destroyed it.
+- **Internal Behavior / Modes:** delete the popup with command 501 through its parent; remove the popup with command 502 and destroy it separately.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::CreateMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserCreatePopupMenu`
 - **Syscall Reach:** `NtUserCreatePopupMenu`
 - **Callers (205 across corpus):** `appresolver!sub_180030C20`, `bthpancontexthandler!sub_1800101F0`, `cabview!Cab_MergeMenus`, `comctl32!sub_18003E6BC`, `comdlg32!CFileProtectionButton::OnDropDown`, `comdlg32!CToolbarMenu::OnMenu`
 - **Signature:** `HMENU CBNT_WINAPI CreatePopupMenu()`
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the newly created menu. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a menu handle or null on failure. Destroy the popup if it remains detached.
+- **Status and boundary behavior** Returns a menu handle or null on failure. Destroy the popup if it remains detached.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreatePopupMenu();
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleCreatePopupMenu()
+{
+    auto r = CbNt::Layers::User32::InvokeCreatePopupMenu();
+    return r && *r && ::DestroyMenu(*r);
+}
 ```
 
 ### `user32!CreateSyntheticPointerDevice`
@@ -6679,66 +6733,74 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1627` | **RVA:** `0x1C0A0` | **CC:** `stdcall` | **x86 stack:** `48B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createwindowexa)
 
-Creates an overlapped, pop-up, or child window with an extended window style; otherwise, this function is identical to the CreateWindow function. For more information about creating a window and for full descriptions of the other parameters of CreateWindowEx , see CreateWindow .
+Create a window of the specified class and style. For a child, the menu argument carries the control ID. The creation parameter is delivered to its window procedure. Returns the new window handle or null on failure. The creator must destroy the window on the owning thread.
 
-- **Internal Behavior / Modes:** Straight-line execution (~35 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Ordinary children and client-edge edits had the expected styles and identities. A missing class produced ERROR_CANNOT_FIND_WND_CLASS. A popup accepted null title, instance and parent.
+- **Internal Behavior / Modes:** child ID; client edge and creation data; unregistered class; untitled popup.
 - **Direct Callees:** `user32!CreateWindowInternal`
 - **Callers (29 across corpus):** `comctl32!CreateStatusWindow`, `d3d9!ProxyWindow::CreateProxyWindowImpl`, `ddraw!DD_SetCooperativeLevel`, `dxgi!ProxyWindow::CreateProxyWindowImpl`, `dxgi!FullscreenWatchdogThreadWorker`, `inetcomm!CAsyncConn::CreateWnd`
-- **Signature:** `HWND CBNT_WINAPI CreateWindowExA(std::uint32_t dwExStyle, const char* className, const char* windowName, std::uint32_t dwStyle, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, void* param)`
+- **Signature:** `HWND CBNT_WINAPI CreateWindowExA(std::uint32_t extendedStyle, const char* className, const char* windowTitle, std::uint32_t style, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, HWND parentOrOwner, HMENU menuOrChildId, HINSTANCE instance, LPVOID creationData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwExStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The extended window style of the window being created. For a list of possible values, see Extended Window Styles . |
-| 1 | `className` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR A null -terminated string or a class atom. If a null -terminated string, it specifies the window class name. |
-| 2 | `windowName` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The window name. If the window style specifies a title bar, the window title pointed to by lpWindowName is displayed in the title bar. |
-| 3 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The style of the window being created. This parameter can be a combination of the window style values , plus the control styles indicated in the Remarks section. |
-| 4 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The initial horizontal position of the window. For an overlapped or pop-up window, the x parameter is the initial x-coordinate of the window's upper-left corner, in screen coordinates. |
-| 5 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The initial vertical position of the window. For an overlapped or pop-up window, the y parameter is the initial y-coordinate of the window's upper-left corner, in screen coordinates. |
-| 6 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in device units, of the window. For overlapped windows, nWidth is the window's width, in screen coordinates, or CW_USEDEFAULT . |
-| 7 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in device units, of the window. For overlapped windows, nHeight is the window's height, in screen coordinates. If the nWidth parameter is set to CW_USEDEFAULT , the system ignores nHeight . |
-| 8 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent or owner window of the window being created. To create a child window or an owned window, supply a valid window handle. |
-| 9 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | Type: HMENU A handle to a menu, or specifies a child-window identifier, depending on the window style. |
-| 10 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the module to be associated with the window. |
-| 11 | `param` | `void*` | `in, opt` | `8/4B` | Type: LPVOID Pointer to a value to be passed to the window through the CREATESTRUCT structure ( lpCreateParams member) pointed to by the lParam param of the WM_CREATE message. |
+| 0 | `extendedStyle` | `std::uint32_t` | `in` | `4/4B` | WS_EX options for the new window, such as a recessed client edge. |
+| 1 | `className` | `const char*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use ANSI bytes. |
+| 2 | `windowTitle` | `const char*` | `in, opt` | `8/4B` | Initial caption or control text. A null pointer created an empty caption. Strings use ANSI bytes. |
+| 3 | `style` | `std::uint32_t` | `in` | `4/4B` | WS flags and any control-specific style bits for the new instance. |
+| 4 | `x` | `std::int32_t` | `in` | `4/4B` | Horizontal position in screen coordinates or the parent client's coordinate space for a child. |
+| 5 | `y` | `std::int32_t` | `in` | `4/4B` | Vertical position in screen coordinates or the parent client's coordinate space for a child. |
+| 6 | `width` | `std::int32_t` | `in` | `4/4B` | Requested width in pixels, including any nonclient frame. |
+| 7 | `height` | `std::int32_t` | `in` | `4/4B` | Requested height in pixels, including any nonclient frame. |
+| 8 | `parentOrOwner` | `HWND` | `in, opt` | `8/4B` | Parent for a child or owner for a top-level window. Null creates an unowned top-level window. |
+| 9 | `menuOrChildId` | `HMENU` | `in, opt` | `8/4B` | Menu for a top-level window or an integer identifier carried in the handle slot for a child. This argument may be omitted. |
+| 10 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Module instance associated with the window class. This argument may be omitted. |
+| 11 | `creationData` | `LPVOID` | `in, opt` | `8/4B` | Application-defined pointer passed through CREATESTRUCT.lpCreateParams to the procedure. This argument may be omitted. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the new window.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the new window handle or null on failure. The creator must destroy the window on the owning thread.
+- **Status and boundary behavior** Ordinary children and client-edge edits had the expected styles and identities. A missing class produced ERROR_CANNOT_FIND_WND_CLASS. A popup accepted null title, instance and parent.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateWindowExA(0U, "", "", 0U, 0, 0, 0, 0, nullptr, nullptr, nullptr, nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleCreateWindowExA(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeCreateWindowExA(0, "STATIC", "Result", WS_CHILD, 8, 8, 60, 24, parent, nullptr, ::GetModuleHandleW(nullptr), nullptr);
+    return r && *r && ::DestroyWindow(*r);
+}
 ```
 
 ### `user32!CreateWindowExW`
 
 **Kind:** `Function` | **Ordinal:** `1628` | **RVA:** `0x1C6B0` | **CC:** `stdcall` | **x86 stack:** `48B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createwindowexw)
 
-Creates an overlapped, pop-up, or child window with an extended window style; otherwise, this function is identical to the CreateWindow function. For more information about creating a window and for full descriptions of the other parameters of CreateWindowEx , see CreateWindow .
+Create a window of the specified class and style. For a child, the menu argument carries the control ID. The creation parameter is delivered to its window procedure. Returns the new window handle or null on failure. The creator must destroy the window on the owning thread.
 
-- **Internal Behavior / Modes:** Straight-line execution (~35 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Ordinary children and client-edge edits had the expected styles and identities. A missing class produced ERROR_CANNOT_FIND_WND_CLASS. A popup accepted null title, instance and parent.
+- **Internal Behavior / Modes:** child ID; client edge and creation data; unregistered class; untitled popup.
 - **Direct Callees:** `user32!CreateWindowInternal`
 - **Callers (610 across corpus):** `aclui!DirectUI::DialogElementEx::ActivateTooltip`, `aclui!CCheckList::AddItem`, `aclui!DirectUI::SortedCombobox::CreateHWND`, `admtmpl!IsolationAwareCreateWindowExW`, `apphlpdm!sub_180001ED4`, `appinstallerprompt.desktop!sub_180004C3C`
-- **Signature:** `HWND CBNT_WINAPI CreateWindowExW(std::uint32_t dwExStyle, const wchar_t* className, const wchar_t* windowName, std::uint32_t dwStyle, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, HWND hWndParent, HMENU hMenu, HINSTANCE hInstance, void* param)`
+- **Signature:** `HWND CBNT_WINAPI CreateWindowExW(std::uint32_t extendedStyle, const wchar_t* className, const wchar_t* windowTitle, std::uint32_t style, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, HWND parentOrOwner, HMENU menuOrChildId, HINSTANCE instance, LPVOID creationData)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `dwExStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The extended window style of the window being created. For a list of possible values, see Extended Window Styles . |
-| 1 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR A null -terminated string or a class atom. If a null -terminated string, it specifies the window class name. |
-| 2 | `windowName` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The window name. If the window style specifies a title bar, the window title pointed to by lpWindowName is displayed in the title bar. |
-| 3 | `dwStyle` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The style of the window being created. This parameter can be a combination of the window style values , plus the control styles indicated in the Remarks section. |
-| 4 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The initial horizontal position of the window. For an overlapped or pop-up window, the x parameter is the initial x-coordinate of the window's upper-left corner, in screen coordinates. |
-| 5 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The initial vertical position of the window. For an overlapped or pop-up window, the y parameter is the initial y-coordinate of the window's upper-left corner, in screen coordinates. |
-| 6 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The width, in device units, of the window. For overlapped windows, nWidth is the window's width, in screen coordinates, or CW_USEDEFAULT . |
-| 7 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The height, in device units, of the window. For overlapped windows, nHeight is the window's height, in screen coordinates. If the nWidth parameter is set to CW_USEDEFAULT , the system ignores nHeight . |
-| 8 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent or owner window of the window being created. To create a child window or an owned window, supply a valid window handle. |
-| 9 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | Type: HMENU A handle to a menu, or specifies a child-window identifier, depending on the window style. |
-| 10 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the module to be associated with the window. |
-| 11 | `param` | `void*` | `in, opt` | `8/4B` | Type: LPVOID Pointer to a value to be passed to the window through the CREATESTRUCT structure ( lpCreateParams member) pointed to by the lParam param of the WM_CREATE message. |
+| 0 | `extendedStyle` | `std::uint32_t` | `in` | `4/4B` | WS_EX options for the new window, such as a recessed client edge. |
+| 1 | `className` | `const wchar_t*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use UTF-16 code units. |
+| 2 | `windowTitle` | `const wchar_t*` | `in, opt` | `8/4B` | Initial caption or control text. A null pointer created an empty caption. Strings use UTF-16 code units. |
+| 3 | `style` | `std::uint32_t` | `in` | `4/4B` | WS flags and any control-specific style bits for the new instance. |
+| 4 | `x` | `std::int32_t` | `in` | `4/4B` | Horizontal position in screen coordinates or the parent client's coordinate space for a child. |
+| 5 | `y` | `std::int32_t` | `in` | `4/4B` | Vertical position in screen coordinates or the parent client's coordinate space for a child. |
+| 6 | `width` | `std::int32_t` | `in` | `4/4B` | Requested width in pixels, including any nonclient frame. |
+| 7 | `height` | `std::int32_t` | `in` | `4/4B` | Requested height in pixels, including any nonclient frame. |
+| 8 | `parentOrOwner` | `HWND` | `in, opt` | `8/4B` | Parent for a child or owner for a top-level window. Null creates an unowned top-level window. |
+| 9 | `menuOrChildId` | `HMENU` | `in, opt` | `8/4B` | Menu for a top-level window or an integer identifier carried in the handle slot for a child. This argument may be omitted. |
+| 10 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Module instance associated with the window class. This argument may be omitted. |
+| 11 | `creationData` | `LPVOID` | `in, opt` | `8/4B` | Application-defined pointer passed through CREATESTRUCT.lpCreateParams to the procedure. This argument may be omitted. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the new window.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** Returns the new window handle or null on failure. The creator must destroy the window on the owning thread.
+- **Status and boundary behavior** Ordinary children and client-edge edits had the expected styles and identities. A missing class produced ERROR_CANNOT_FIND_WND_CLASS. A popup accepted null title, instance and parent.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeCreateWindowExW(0U, L"", L"", 0U, 0, 0, 0, 0, nullptr, nullptr, nullptr, nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleCreateWindowExW(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeCreateWindowExW(0, L"STATIC", L"Result", WS_CHILD, 8, 8, 60, 24, parent, nullptr, ::GetModuleHandleW(nullptr), nullptr);
+    return r && *r && ::DestroyWindow(*r);
+}
 ```
 
 ### `user32!CreateWindowInBand`
@@ -8070,25 +8132,29 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1680` | **RVA:** `0xA2F20` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-deletemenu)
 
-Deletes an item from the specified menu. If the menu item opens a menu or submenu, this function destroys the handle to the menu or submenu and frees the memory used by the menu or submenu.
+Delete a menu entry selected by position or command identifier. Deleting a popup entry also destroys its submenu. Returns nonzero on deletion and zero when the item cannot be found.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Deleting the first popup invalidated its saved handle. The ID of a removed command was rejected. A separate command deletion reduced the menu count. The unsupported high flag returned ERROR_INVALID_FLAGS without deleting the existing item.
+- **Internal Behavior / Modes:** delete attached popup; unknown ID; delete command by ID; unknown flag on an existing ID.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::DeleteMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserDeleteMenu`
 - **Syscall Reach:** `NtUserDeleteMenu`
 - **Callers (253 across corpus):** `applicationframe!sub_18005F47C`, `cabview!Cab_MergeMenus`, `cmdial32!sub_18000FA20`, `comdlg32!CPrintDialog::CPrintDialog`, `comdlg32!CFileOpenSave::_InitOpenSaveDialog`, `comuid!sub_180041450`
-- **Signature:** `std::int32_t CBNT_WINAPI DeleteMenu(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI DeleteMenu(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be deleted, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uPosition parameter is interpreted. This parameter must be one of the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `lookupFlags` | `std::uint32_t` | `in` | `4/4B` | MF_BYCOMMAND for an identifier or MF_BYPOSITION for an index. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on deletion and zero when the item cannot be found.
+- **Status and boundary behavior** Deleting the first popup invalidated its saved handle. The ID of a removed command was rejected. A separate command deletion reduced the menu count. The unsupported high flag returned ERROR_INVALID_FLAGS without deleting the existing item.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDeleteMenu(nullptr, 0U, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleDeleteMenu(HMENU menu, HMENU removedPopup)
+{
+    auto r = CbNt::Layers::User32::InvokeDeleteMenu(menu, 0, MF_BYPOSITION);
+    return r && *r && !::IsMenu(removedPopup);
+}
 ```
 
 ### `user32!DeregisterShellHookWindow`
@@ -8231,23 +8297,27 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1687` | **RVA:** `0xA2FA0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-destroymenu)
 
-Destroys the specified menu and frees any memory that the menu occupies.
+Release a menu and any attached submenus. Use it for a menu whose ownership has not transferred to a window or another menu. Returns nonzero on success or zero on failure. A successful call ends the lifetime of the handle.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~16 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The detached popup and its former parent became invalid. Destroying the same popup twice returned zero on the second attempt.
+- **Internal Behavior / Modes:** release detached popup; repeat destruction; release parent.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::DestroyMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserDestroyMenu`
 - **Syscall Reach:** `NtUserDestroyMenu`
 - **Callers (517 across corpus):** `applicationframe!sub_18005EC18`, `applicationframe!sub_18005ECCC`, `applicationframe!sub_18005EF60`, `applicationframe!sub_18005F790`, `appresolver!sub_180030C20`, `appverifui!DoContextMenu`
-- **Signature:** `std::int32_t CBNT_WINAPI DestroyMenu(HMENU hMenu)`
+- **Signature:** `std::int32_t CBNT_WINAPI DestroyMenu(HMENU menu)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be destroyed. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero on failure. A successful call ends the lifetime of the handle.
+- **Status and boundary behavior** Returns nonzero on success or zero on failure. A successful call ends the lifetime of the handle.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDestroyMenu(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleDestroyMenu(HMENU detachedMenu)
+{
+    auto r = CbNt::Layers::User32::InvokeDestroyMenu(detachedMenu);
+    return r && *r && !::IsMenu(detachedMenu);
+}
 ```
 
 ### `user32!DestroyReasons`
@@ -8299,23 +8369,27 @@ if (auto res = CbNt::Layers::User32::InvokeDestroySyntheticPointerDevice(nullptr
 
 **Kind:** `Function` | **Ordinal:** `1690` | **RVA:** `0x71EF0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-destroywindow)
 
-Destroys the specified window. The function sends WM_DESTROY and WM_NCDESTROY messages to the window to deactivate it and remove the keyboard focus from it.
+Destroy a window created on the calling thread and release its associated window resources. Destroying a parent also disposes of its children. Returns nonzero on success or zero on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Both child handles ceased to identify windows. A second destruction of the first handle failed with ERROR_INVALID_WINDOW_HANDLE.
+- **Internal Behavior / Modes:** first live control; repeat destruction; second live control.
 - **Direct Callees:** `win32u!NtUserDestroyWindow`
 - **Syscall Reach:** `NtUserDestroyWindow`
 - **Callers (1,347 across corpus):** `accessibilitycpl!HubPage::~HubPage`, `aclui!CACEEditorRoot::~CACEEditorRoot`, `aclui!CCheckList::AddItem`, `aclui!DirectUI::DialogElementEx::OnDestroy`, `aclui!CCheckList::WindowProc`, `activationmanager!wil::details::unique_storage<wil::details::resource_`
-- **Signature:** `std::int32_t CBNT_WINAPI DestroyWindow(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI DestroyWindow(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be destroyed. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero on failure.
+- **Status and boundary behavior** Both child handles ceased to identify windows. A second destruction of the first handle failed with ERROR_INVALID_WINDOW_HANDLE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDestroyWindow(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleDestroyWindow(HWND ownedChild)
+{
+    auto r = CbNt::Layers::User32::InvokeDestroyWindow(ownedChild);
+    return r && *r && !::IsWindow(ownedChild);
+}
 ```
 
 ### `user32!DialogBoxIndirectParamA`
@@ -9157,23 +9231,27 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1724` | **RVA:** `0x6BA80` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-drawmenubar)
 
-Redraws the menu bar of the specified window. If the menu bar changes after the system has created the window, this function must be called to draw the changed menu bar.
+Request a redraw of the window menu bar after changing its items or attaching a new menu. Returns nonzero if the request succeeded or zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The call succeeded with an attached two-item menu and failed for a destroyed window. Menu-bar inspection confirmed the identity of the attached menu.
+- **Internal Behavior / Modes:** attached menu redraw; expired target.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::DrawMenuBar`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserDrawMenuBar`
 - **Syscall Reach:** `NtUserDrawMenuBar`
 - **Callers (22 across corpus):** `dsquery!sub_180006354`, `dsquery!sub_18000A1E0`, `gpedit!sub_180032840`, `mfc140!CMDIFrameWnd::OnIdleUpdateCmdUI`, `mfc140!CMDIChildWnd::OnMDIActivate`, `mfc140d!CWnd::DrawMenuBar`
-- **Signature:** `std::int32_t CBNT_WINAPI DrawMenuBar(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI DrawMenuBar(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose menu bar is to be redrawn. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero if the request succeeded or zero on failure.
+- **Status and boundary behavior** Returns nonzero if the request succeeded or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeDrawMenuBar(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleDrawMenuBar(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeDrawMenuBar(parent);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!DrawMenuBarTemp`
@@ -9625,24 +9703,29 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1741` | **RVA:** `0x6BAE0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablemenuitem)
 
-Enables, disables, or grays the specified menu item. In `user32.dll`, it accepts 3 parameter(s) (`hMenu`, `uIDEnableItem`, `uEnable`); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`; returns `std::int32_t`.
+Enable, disable or gray a menu item selected by identifier or position. The result describes the state before the change. Returns the previous enabled-state flags or minus one if lookup failed.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Graying a command returned its previously enabled state. Re-enabling by position returned the gray bit. A missing command yielded minus one. An unassigned high bit returned minus one with ERROR_INVALID_FLAGS and left the command enabled.
+- **Internal Behavior / Modes:** gray by ID; enable by position; unknown command; unsupported bit before valid disable.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::EnableMenuItem`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!EnableMenuItemOld`
 - **Callers (170 across corpus):** `applicationframe!sub_18005B9A0`, `appverifui!UpdateLogScreenMenu`, `appverifui!UpdateMenu`, `certmgr!sub_18007CC48`
-- **Signature:** `std::int32_t CBNT_WINAPI EnableMenuItem(HMENU hMenu, std::uint32_t uIDEnableItem, std::uint32_t uEnable)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnableMenuItem(HMENU menu, std::uint32_t item, std::uint32_t enableFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu. |
-| 1 | `uIDEnableItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be enabled, disabled, or grayed, as determined by the uEnable parameter. This parameter specifies an item in a menu bar, menu, or submenu. |
-| 2 | `uEnable` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uIDEnableItem parameter and indicate whether the menu item is enabled, disabled, or grayed. This parameter must be a combination of the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `enableFlags` | `std::uint32_t` | `in` | `4/4B` | Desired enabled, disabled or grayed state combined with the command or position selector. |
 
-- **Returns:** Type: BOOL The return value specifies the previous state of the menu item (it is either MF_DISABLED , MF_ENABLED , or MF_GRAYED ). If the menu item does not exist, the return value is -1.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the previous enabled-state flags or minus one if lookup failed.
+- **Status and boundary behavior** Graying a command returned its previously enabled state. Re-enabling by position returned the gray bit. A missing command yielded minus one. An unassigned high bit returned minus one with ERROR_INVALID_FLAGS and left the command enabled.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnableMenuItem(nullptr, 0U, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleEnableMenuItem(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeEnableMenuItem(menu, 305, MF_GRAYED);
+    const auto state = ::GetMenuState(menu, 305, 0);
+    return r && *r == 0 && state != UINT_MAX && (state & MF_GRAYED);
+}
 ```
 
 ### `user32!EnableMouseInPointer`
@@ -9712,25 +9795,29 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1745` | **RVA:** `0xC930` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablescrollbar)
 
-The EnableScrollBar function enables or disables one or both scroll bar arrows.
+Enable or disable the arrows of a standard scroll bar or a separate control. The bar selector and arrow mask determine which parts change. Returns nonzero if the requested change succeeds and zero on failure or when no change can be made.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Disabling both arrows disabled the control and re-enabling restored it. Disabling the vertical up arrow changed its accessibility state only. A stale handle and selector 0x58 failed. An unsupported arrow mask was rejected on the valid vertical bar.
+- **Internal Behavior / Modes:** disable control; restore control; disable one arrow; bad bar; stale handle; bad arrow mask.
 - **Direct Callees:** `user32!IsInsideUserApiHook`, `user32!_BeginIfHookedUserApiHook`, `user32!_EndUserApiHook`, `ntdll!RtlIsThreadWithinLoaderCallout`, `win32u!NtUserLoadUserApiHook`
 - **Syscall Reach:** `NtUserLoadUserApiHook`
 - **Callers (24 across corpus):** `comctl32!FlatSB_EnableScrollBar`, `comctl32!UninitializeFlatSB`, `comctl32!sub_1800298A4`, `inetcomm!CPhishingActionBar::WndProc`, `inetcomm!CPhishingActionBar::_OnSize`, `mfc140!CMFCRibbonPanel::ReposPalette`
-- **Signature:** `std::int32_t CBNT_WINAPI EnableScrollBar(HWND hWnd, std::uint32_t wSBflags, std::uint32_t wArrows)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnableScrollBar(HWND window, std::uint32_t bar, std::uint32_t arrowMask)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a window or a scroll bar control, depending on the value of the wSBflags parameter. |
-| 1 | `wSBflags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies the scroll bar type. This parameter can be one of the following values. |
-| 2 | `wArrows` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Specifies whether the scroll bar arrows are enabled or disabled and indicates which arrows are enabled or disabled. This parameter can be one of the following values. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::uint32_t` | `in` | `4/4B` | Standard bar or control selector. SB_BOTH targets both standard bars. |
+| 2 | `arrowMask` | `std::uint32_t` | `in` | `4/4B` | ESB selector for enabling both arrows or disabling one or both. |
 
-- **Returns:** Type: BOOL If the arrows are enabled or disabled as specified, the return value is nonzero. If the arrows are already in the requested state or an error occurs, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero if the requested change succeeds and zero on failure or when no change can be made.
+- **Status and boundary behavior** Returns nonzero if the requested change succeeds and zero on failure or when no change can be made.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnableScrollBar(nullptr, 0U, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleEnableScrollBar(HWND control)
+{
+    auto r = CbNt::Layers::User32::InvokeEnableScrollBar(control, SB_CTL, ESB_DISABLE_BOTH);
+    return r && *r && !::IsWindowEnabled(control);
+}
 ```
 
 ### `user32!EnableSessionForMMCSS`
@@ -9781,24 +9868,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1747` | **RVA:** `0x58960` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enablewindow)
 
-Enables or disables mouse and keyboard input to the specified window or control. When input is disabled, the window does not receive input such as mouse clicks and key presses. When input is enabled, the window receives all input.
+Enable or disable input to a window. The return value reports the previous disabled state, so it is not a success flag. Returns nonzero if the window was previously disabled and zero if it was enabled.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Disabling an enabled button returned zero. Re-enabling it returned nonzero. Both new states were verified independently. An expired handle returned zero.
+- **Internal Behavior / Modes:** disable enabled control; enable disabled control; expired control.
 - **Direct Callees:** `win32u!NtUserEnableWindow`
 - **Syscall Reach:** `NtUserEnableWindow`
 - **Callers (1,877 across corpus):** `aclui!CSecurityPage::DisplayError`, `aclui!CSecurityPage::DisplayIconAndMessage`, `aclui!CPermPage::DlgProc`, `aclui!CPermPage::EnablePrincipalControls`, `aclui!CPermPage::HideEmptyOrNullDaclWarningIfNeeded`, `aclui!CPermPage::InitDlg`
-- **Signature:** `std::int32_t CBNT_WINAPI EnableWindow(HWND hWnd, std::int32_t bEnable)`
+- **Signature:** `std::int32_t CBNT_WINAPI EnableWindow(HWND window, std::int32_t enable)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be enabled or disabled. |
-| 1 | `bEnable` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether to enable or disable the window. If this parameter is TRUE , the window is enabled. If the parameter is FALSE , the window is disabled. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `enable` | `std::int32_t` | `in` | `4/4B` | Nonzero enables input. Zero disables input. |
 
-- **Returns:** Type: BOOL If the window was previously disabled, the return value is nonzero. If the window was not previously disabled, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero if the window was previously disabled and zero if it was enabled.
+- **Status and boundary behavior** Returns nonzero if the window was previously disabled and zero if it was enabled.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEnableWindow(nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleEnableWindow(HWND disabledChild)
+{
+    auto r = CbNt::Layers::User32::InvokeEnableWindow(disabledChild, TRUE);
+    return r && *r && ::IsWindowEnabled(disabledChild);
+}
 ```
 
 ### `user32!EnableWindowShellWindowManagementBehavior`
@@ -9919,24 +10010,30 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1752` | **RVA:** `0x720D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-endpaint)
 
-The EndPaint function marks the end of painting in the specified window. This function is required for each call to the BeginPaint function, but only after painting is complete.
+Finish the painting operation begun by BeginPaint and release its device context. Supply the PAINTSTRUCT returned for that window without changing it. Returns nonzero for the completed paint transaction.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two separate begin and end pairs succeeded. The caller found no pending update after ending the first transaction on the noninteractive station.
+- **Internal Behavior / Modes:** finish paint after invalidation; finish empty paint.
 - **Direct Callees:** `win32u!NtUserEndPaint`
 - **Syscall Reach:** `NtUserEndPaint`
 - **Callers (260 across corpus):** `atl!ATL::CAxHostWindow::OnPaint`, `avicap32!sub_18000A000`, `chartv!sub_18001160C`, `cic!ATL::CComControlBase::OnPaint`, `cmdial32!sub_18001EB70`, `colorui!DevicesPage::BigNumberWindowProc`
-- **Signature:** `std::int32_t CBNT_WINAPI EndPaint(HWND hWnd, const PAINTSTRUCT* paint)`
+- **Signature:** `std::int32_t CBNT_WINAPI EndPaint(HWND window, const PAINTSTRUCT* paint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window that has been repainted. |
-| 1 | `paint` | `const PAINTSTRUCT*` | `in` | `8/4B` | Pointer to a PAINTSTRUCT structure that contains the painting information retrieved by BeginPaint . |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `paint` | `const PAINTSTRUCT*` | `in` | `8/4B` | Unmodified record returned by the matching BeginPaint call. |
 
-- **Returns:** The return value is always nonzero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero for the completed paint transaction.
+- **Status and boundary behavior** Returns nonzero for the completed paint transaction.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeEndPaint(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleEndPaint(HWND window)
+{
+    PAINTSTRUCT paint{};
+    if (!::BeginPaint(window, &paint)) return false;
+    auto r = CbNt::Layers::User32::InvokeEndPaint(window, &paint);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!EndTask`
@@ -10575,24 +10672,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1778` | **RVA:** `0x72100` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-excludeupdatergn)
 
-The ExcludeUpdateRgn function prevents drawing within invalid areas of a window by excluding an updated region in the window from a clipping region.
+Subtract the specified window's pending update area from the clipping region of a drawing context. This affects what subsequent drawing through that context can reach. Returns the resulting region complexity or ERROR if the operation fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The hidden client and clipped parent contexts both yielded NULLREGION. A null device context and an expired window each returned ERROR.
+- **Internal Behavior / Modes:** client context; clipped parent; null context; expired window.
 - **Direct Callees:** `win32u!NtUserExcludeUpdateRgn`
 - **Syscall Reach:** `NtUserExcludeUpdateRgn`
 - **Callers (2 across corpus):** `mfc140d!CDC::ExcludeUpdateRgn`, `mfc140ud!CDC::ExcludeUpdateRgn`
-- **Signature:** `std::int32_t CBNT_WINAPI ExcludeUpdateRgn(HDC hDC, HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI ExcludeUpdateRgn(HDC deviceContext, HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDC` | `HDC` | `in` | `8/4B` | Handle to the device context associated with the clipping region. |
-| 1 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window to update. |
+| 0 | `deviceContext` | `HDC` | `in` | `8/4B` | Handle of the drawing context to inspect or release. |
+| 1 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** The return value specifies the complexity of the excluded region; it can be any one of the following values.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the resulting region complexity or ERROR if the operation fails.
+- **Status and boundary behavior** Returns the resulting region complexity or ERROR if the operation fails.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeExcludeUpdateRgn(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleExcludeUpdateRgn(HWND window, HDC borrowedDC)
+{
+    auto r = CbNt::Layers::User32::InvokeExcludeUpdateRgn(borrowedDC, window);
+    return r && *r != ERROR;
+}
 ```
 
 ### `user32!ExitWindowsEx`
@@ -10670,51 +10771,59 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1782` | **RVA:** `0x577B0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-findwindowexa)
 
-Retrieves a handle to a window whose class name and window name match the specified strings. The function searches child windows, beginning with the one following the specified child window. This function does not perform a case-sensitive search.
+Search the immediate children of a parent in Z order. Start after the optional sibling and apply the supplied class and title filters. Returns the first matching handle or null if the search finds no match.
 
-- **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Looking for alpha returned the first child. Continuing with only a class selected the second. A title-only search found beta and a search after the last sibling returned null.
+- **Internal Behavior / Modes:** class and title; continue after sibling; title only; end of list.
 - **Direct Callees:** `ntdll!RtlFreeHeap`, `ntdll!RtlAllocateHeap`, `ntdll!RtlMultiByteToUnicodeN`, `win32u!NtUserFindWindowEx`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
-- **Signature:** `HWND CBNT_WINAPI FindWindowExA(HWND hWndParent, HWND hWndChildAfter, const char* text, const char* window)`
+- **Signature:** `HWND CBNT_WINAPI FindWindowExA(HWND parent, HWND afterChild, const char* className, const char* windowTitle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window whose child windows are to be searched. If hwndParent is NULL , the function uses the desktop window as the parent window. |
-| 1 | `hWndChildAfter` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to a child window. The search begins with the next child window in the Z order. |
-| 2 | `text` | `const char*` | `in, opt` | `8/4B` | Type: LPCSTR The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
-| 3 | `window` | `const char*` | `in, opt` | `8/4B` | Type: LPCSTR The window name (the window's title). If this parameter is NULL , all window names match. |
+| 0 | `parent` | `HWND` | `in, opt` | `8/4B` | Search this parent's immediate children. Null searches desktop children. |
+| 1 | `afterChild` | `HWND` | `in, opt` | `8/4B` | Start after this sibling in Z order, or use null to begin at the first child. |
+| 2 | `className` | `const char*` | `in, opt` | `8/4B` | Class name or atom to match. Null accepts any class. Strings use ANSI bytes. |
+| 3 | `windowTitle` | `const char*` | `in, opt` | `8/4B` | Caption to match. Null accepts any title. Strings use ANSI bytes. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the window that has the specified class and window names. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns the first matching handle or null if the search finds no match.
+- **Status and boundary behavior** Returns the first matching handle or null if the search finds no match.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeFindWindowExA(nullptr, nullptr, "", "");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleFindWindowExA(HWND parent, HWND expected)
+{
+    auto r = CbNt::Layers::User32::InvokeFindWindowExA(parent, nullptr, "STATIC", "alpha");
+    return r && *r == expected;
+}
 ```
 
 ### `user32!FindWindowExW`
 
 **Kind:** `Function` | **Ordinal:** `1783` | **RVA:** `0x42BA0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-findwindowexw)
 
-Retrieves a handle to a window whose class name and window name match the specified strings. The function searches child windows, beginning with the one following the specified child window. This function does not perform a case-sensitive search.
+Search the immediate children of a parent in Z order. Start after the optional sibling and apply the supplied class and title filters. Returns the first matching handle or null if the search finds no match.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~24 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Looking for alpha returned the first child. Continuing with only a class selected the second. A title-only search found beta and a search after the last sibling returned null.
+- **Internal Behavior / Modes:** class and title; continue after sibling; title only; end of list.
 - **Direct Callees:** `ntdll!RtlInitUnicodeString`, `win32u!NtUserFindWindowEx`
 - **Syscall Reach:** `NtUserFindWindowEx`
 - **Callers (89 across corpus):** `azroleui!sub_180031D2C`, `browserbroker!CBrowserBrokerInstance::BringIEToForeground`, `browserbroker!CBrowserBrokerInstance::LaunchIE`, `browserbroker!_QueueNavigationToFrame`, `certmgr!sub_1800B3558`, `cloudexperiencehost!sub_180059C80`
-- **Signature:** `HWND CBNT_WINAPI FindWindowExW(HWND hWndParent, HWND hWndChildAfter, const wchar_t* wideText, const wchar_t* window)`
+- **Signature:** `HWND CBNT_WINAPI FindWindowExW(HWND parent, HWND afterChild, const wchar_t* className, const wchar_t* windowTitle)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndParent` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window whose child windows are to be searched. If hwndParent is NULL , the function uses the desktop window as the parent window. |
-| 1 | `hWndChildAfter` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to a child window. The search begins with the next child window in the Z order. |
-| 2 | `wideText` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The class name or a class atom created by a previous call to the RegisterClass or RegisterClassEx function. |
-| 3 | `window` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The window name (the window's title). If this parameter is NULL , all window names match. |
+| 0 | `parent` | `HWND` | `in, opt` | `8/4B` | Search this parent's immediate children. Null searches desktop children. |
+| 1 | `afterChild` | `HWND` | `in, opt` | `8/4B` | Start after this sibling in Z order, or use null to begin at the first child. |
+| 2 | `className` | `const wchar_t*` | `in, opt` | `8/4B` | Class name or atom to match. Null accepts any class. Strings use UTF-16 code units. |
+| 3 | `windowTitle` | `const wchar_t*` | `in, opt` | `8/4B` | Caption to match. Null accepts any title. Strings use UTF-16 code units. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the window that has the specified class and window names. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_BUFFER_OVERFLOW`, `STATUS_NO_MEMORY`
+- **Returns:** Returns the first matching handle or null if the search finds no match.
+- **Status and boundary behavior** Returns the first matching handle or null if the search finds no match.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeFindWindowExW(nullptr, nullptr, L"", L"");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleFindWindowExW(HWND parent, HWND expected)
+{
+    auto r = CbNt::Layers::User32::InvokeFindWindowExW(parent, nullptr, L"STATIC", L"alpha");
+    return r && *r == expected;
+}
 ```
 
 ### `user32!FindWindowW`
@@ -10961,24 +11070,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1794` | **RVA:** `0x72150` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getancestor)
 
-Retrieves the handle to the ancestor of the specified window. In `user32.dll`, it accepts 2 parameter(s) (`hwnd`, `gaFlags`); transitions via `NtUserGetAncestor`; returns `HWND`.
+Follow the parent chain to the requested parent, root or root owner. The selector determines whether ownership is included. Returns the ancestor handle or null if lookup fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. GA_PARENT, GA_ROOT and GA_ROOTOWNER all reached the locally owned top-level window. Selector 0xF2 returned null.
+- **Internal Behavior / Modes:** parent; root; root owner; invalid selector.
 - **Direct Callees:** `win32u!NtUserGetAncestor`
 - **Syscall Reach:** `NtUserGetAncestor`
 - **Callers (515 across corpus):** `aclui!CAclDialogElement::EndDialog`, `aclui!CAdvancedDialogRoot::OpenElevatedEditor`, `authbrokerui!sub_180006238`, `bcastdvruserservice!Windows::Media::Capture::Internal::BroadcastManager:`, `bcastdvruserservice!Windows::Media::Capture::Internal::CaptureHelpers::G`
-- **Signature:** `HWND CBNT_WINAPI GetAncestor(HWND hwnd, std::uint32_t gaFlags)`
+- **Signature:** `HWND CBNT_WINAPI GetAncestor(HWND window, std::uint32_t ancestorKind)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose ancestor is to be retrieved. If this parameter is the desktop window, the function returns NULL . |
-| 1 | `gaFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The ancestor to be retrieved. This parameter can be one of the following values. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `ancestorKind` | `std::uint32_t` | `in` | `4/4B` | GA_PARENT, GA_ROOT or GA_ROOTOWNER to choose how far to walk. |
 
-- **Returns:** Type: HWND The return value is the handle to the ancestor window. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the ancestor handle or null if lookup fails.
+- **Status and boundary behavior** Returns the ancestor handle or null if lookup fails.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetAncestor(nullptr, 0U);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetAncestor(HWND child, HWND root)
+{
+    auto r = CbNt::Layers::User32::InvokeGetAncestor(child, GA_ROOT);
+    return r && *r == root;
+}
 ```
 
 ### `user32!GetAppCompatFlags`
@@ -11186,124 +11299,150 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1804` | **RVA:** `0x20AA0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclassinfoa)
 
-Retrieves information about a window class. Note The GetClassInfo function has been superseded by the GetClassInfoEx function. You can still use GetClassInfo , however, if you do not need information about the class small icon.
+Look up the WNDCLASS definition for a class name or atom. The module selects an application class and a null module can resolve a system class. Returns nonzero and fills the class record on success or zero when lookup fails.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Queries returned the registered procedure and class settings. A null module resolved BUTTON. After removal the same name produced ERROR_CLASS_DOES_NOT_EXIST.
+- **Internal Behavior / Modes:** instance-specific definition; system class; removed class.
 - **Direct Callees:** `ntdll!memset`, `user32!GetClassInfoExA`
 - **Syscall Reach:** `NtUserGetClassInfoEx`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (27 across corpus):** `ddraw!DD_SetCooperativeLevel`, `inetcomm!CFmtBar::AttachWin`, `inetcomm!CAsyncConn::CreateWnd`, `inetcomm!CAsyncHttp::CreateWnd`, `inetcomm!CHTTPMailTransport::CreateWnd`, `inetcomm!CInfoWindow::Init`
-- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoA(HINSTANCE hInstance, const char* className, WNDCLASSA* wndClass)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoA(HINSTANCE instance, const char* className, WNDCLASSA* classInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
-| 1 | `className` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
-| 2 | `wndClass` | `WNDCLASSA*` | `out` | `8/4B` | Type: LPWNDCLASS A pointer to a WNDCLASS structure that receives the information about the class. |
+| 0 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Instance defining a local class, or null for a system class. |
+| 1 | `className` | `const char*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use ANSI bytes. |
+| 2 | `classInfo` | `WNDCLASSA*` | `out` | `8/4B` | Receives the registered procedure, class styles and other class attributes. |
 
-- **Returns:** Type: BOOL If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Returns:** Returns nonzero and fills the class record on success or zero when lookup fails.
+- **Status and boundary behavior** Queries returned the registered procedure and class settings. A null module resolved BUTTON. After removal the same name produced ERROR_CLASS_DOES_NOT_EXIST.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClassInfoA(nullptr, "", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetClassInfoA()
+{
+    WNDCLASSA info{};
+    auto r = CbNt::Layers::User32::InvokeGetClassInfoA(nullptr, "BUTTON", &info);
+    return r && *r && info.lpfnWndProc;
+}
 ```
 
 ### `user32!GetClassInfoExA`
 
 **Kind:** `Function` | **Ordinal:** `1805` | **RVA:** `0x20B20` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclassinfoexa)
 
-Retrieves information about a window class, including a handle to the small icon associated with the window class. The GetClassInfo function does not retrieve a handle to the small icon.
+Look up a registered class and copy its extended definition into the size-tagged WNDCLASSEX destination. Supply the defining instance for a local class. Returns nonzero for a matching class or zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An extended application class and the system BUTTON class were both found. The application name failed with ERROR_CLASS_DOES_NOT_EXIST after unregistration.
+- **Internal Behavior / Modes:** extended class record; system class with null module; removed class.
 - **Direct Callees:** `user32!ClassNameToVersion`, `user32!RtlCaptureAnsiString`, `win32u!NtUserGetClassInfoEx`, `ntdll!RtlFreeHeap`, `user32!RegisterDefaultClass`, `kernelbase!FreeLibrary`, `user32!VersionRegisterClass`, `ntdll!RtlReleaseActivationContext`
 - **Syscall Reach:** `NtUserGetClassInfoEx`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (6 across corpus):** `atl!AtlModuleRegisterWndClassInfoA`, `inetcomm!CRichEdDoc::AttachWin`, `inetcomm!CSimpleHeader::ShowDW`, `mfc140!IsolationAwareGetClassInfoExA`, `mfc140d!IsolationAwareGetClassInfoExA`, `user32!GetClassInfoA`
-- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoExA(HINSTANCE hInstance, const char* text, WNDCLASSEXA* wndClassEx)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoExA(HINSTANCE instance, const char* className, WNDCLASSEXA* classInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
-| 1 | `text` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
-| 2 | `wndClassEx` | `WNDCLASSEXA*` | `out` | `8/4B` | Type: LPWNDCLASSEX A pointer to a WNDCLASSEX structure that receives the information about the class. |
+| 0 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Instance defining a local class, or null for a system class. |
+| 1 | `className` | `const char*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use ANSI bytes. |
+| 2 | `classInfo` | `WNDCLASSEXA*` | `out` | `8/4B` | Initialize cbSize. Receives the extended class record, including the small icon. |
 
-- **Returns:** Type: BOOL If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function does not find a matching class and successfully copy the data, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`
+- **Returns:** Returns nonzero for a matching class or zero on failure.
+- **Status and boundary behavior** An extended application class and the system BUTTON class were both found. The application name failed with ERROR_CLASS_DOES_NOT_EXIST after unregistration.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClassInfoExA(nullptr, "", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetClassInfoExA()
+{
+    WNDCLASSEXA info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetClassInfoExA(nullptr, "BUTTON", &info);
+    return r && *r && info.lpfnWndProc;
+}
 ```
 
 ### `user32!GetClassInfoExW`
 
 **Kind:** `Function` | **Ordinal:** `1806` | **RVA:** `0x1C380` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclassinfoexw)
 
-Retrieves information about a window class, including a handle to the small icon associated with the window class. The GetClassInfo function does not retrieve a handle to the small icon.
+Look up a registered class and copy its extended definition into the size-tagged WNDCLASSEX destination. Supply the defining instance for a local class. Returns nonzero for a matching class or zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An extended application class and the system BUTTON class were both found. The application name failed with ERROR_CLASS_DOES_NOT_EXIST after unregistration.
+- **Internal Behavior / Modes:** extended class record; system class with null module; removed class.
 - **Direct Callees:** `user32!ClassNameToVersion`, `ntdll!RtlInitUnicodeString`, `user32!RegisterDefaultClass`, `win32u!NtUserGetClassInfoEx`, `ntdll!RtlReleaseActivationContext`, `kernelbase!FreeLibrary`, `user32!VersionRegisterClass`
 - **Syscall Reach:** `NtUserGetClassInfoEx`, `NtQueryVirtualMemory`, `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (94 across corpus):** `atl!AtlAxWinInit`, `atl!AtlModuleRegisterWndClassInfoW`, `cic!ATL::AtlModuleRegisterWndClassInfoW`, `cmdial32!sub_180031710`, `comsnap!sub_18001326C`, `coremessaging!Microsoft::CoreUI::Dispatch::UserAdapter::NoContext_`
-- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoExW(HINSTANCE hInstance, const wchar_t* wideText, WNDCLASSEXW* wndClassEx)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoExW(HINSTANCE instance, const wchar_t* className, WNDCLASSEXW* classInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
-| 1 | `wideText` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
-| 2 | `wndClassEx` | `WNDCLASSEXW*` | `out` | `8/4B` | Type: LPWNDCLASSEX A pointer to a WNDCLASSEX structure that receives the information about the class. |
+| 0 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Instance defining a local class, or null for a system class. |
+| 1 | `className` | `const wchar_t*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use UTF-16 code units. |
+| 2 | `classInfo` | `WNDCLASSEXW*` | `out` | `8/4B` | Initialize cbSize. Receives the extended class record, including the small icon. |
 
-- **Returns:** Type: BOOL If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function does not find a matching class and successfully copy the data, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** Returns nonzero for a matching class or zero on failure.
+- **Status and boundary behavior** An extended application class and the system BUTTON class were both found. The application name failed with ERROR_CLASS_DOES_NOT_EXIST after unregistration.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClassInfoExW(nullptr, L"", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetClassInfoExW()
+{
+    WNDCLASSEXW info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetClassInfoExW(nullptr, L"BUTTON", &info);
+    return r && *r && info.lpfnWndProc;
+}
 ```
 
 ### `user32!GetClassInfoW`
 
 **Kind:** `Function` | **Ordinal:** `1807` | **RVA:** `0x1C300` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclassinfow)
 
-Retrieves information about a window class. Note The GetClassInfo function has been superseded by the GetClassInfoEx function. You can still use GetClassInfo , however, if you do not need information about the class small icon.
+Look up the WNDCLASS definition for a class name or atom. The module selects an application class and a null module can resolve a system class. Returns nonzero and fills the class record on success or zero when lookup fails.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Queries returned the registered procedure and class settings. A null module resolved BUTTON. After removal the same name produced ERROR_CLASS_DOES_NOT_EXIST.
+- **Internal Behavior / Modes:** instance-specific definition; system class; removed class.
 - **Direct Callees:** `ntdll!memset`, `user32!GetClassInfoExW`
 - **Syscall Reach:** `NtUserGetClassInfoEx`, `NtQueryVirtualMemory`, `NtClose`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`
 - **Callers (67 across corpus):** `avicap32!capCreateCaptureWindowW`, `comuid!sub_18004DE30`, `devmgr!CMachine::CreateNotifyWindow`, `evr!CEVRPowerMsgWindow::RegisterWindowClass`, `facecredentialprovider!sub_180016360`, `hotplug!sub_180004250`
-- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoW(HINSTANCE hInstance, const wchar_t* className, WNDCLASSW* wndClass)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClassInfoW(HINSTANCE instance, const wchar_t* className, WNDCLASSW* classInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the application that created the class. To retrieve information about classes defined by the system (such as buttons or list boxes), set this parameter to NULL . |
-| 1 | `className` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The class name. The name must be that of a preregistered class or a class registered by a previous call to the RegisterClass or RegisterClassEx function. |
-| 2 | `wndClass` | `WNDCLASSW*` | `out` | `8/4B` | Type: LPWNDCLASS A pointer to a WNDCLASS structure that receives the information about the class. |
+| 0 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Instance defining a local class, or null for a system class. |
+| 1 | `className` | `const wchar_t*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use UTF-16 code units. |
+| 2 | `classInfo` | `WNDCLASSW*` | `out` | `8/4B` | Receives the registered procedure, class styles and other class attributes. |
 
-- **Returns:** Type: BOOL If the function finds a matching class and successfully copies the data, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_BAD_EXE_FORMAT`, `ERROR_MOD_NOT_FOUND`, `ERROR_RETRY`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `ERROR_INVALID_PARAMETER`, `ERROR_PROC_NOT_FOUND`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_HANDLE`, `STATUS_HANDLE_NOT_CLOSABLE`, `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`
+- **Returns:** Returns nonzero and fills the class record on success or zero when lookup fails.
+- **Status and boundary behavior** Queries returned the registered procedure and class settings. A null module resolved BUTTON. After removal the same name produced ERROR_CLASS_DOES_NOT_EXIST.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClassInfoW(nullptr, L"", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetClassInfoW()
+{
+    WNDCLASSW info{};
+    auto r = CbNt::Layers::User32::InvokeGetClassInfoW(nullptr, L"BUTTON", &info);
+    return r && *r && info.lpfnWndProc;
+}
 ```
 
 ### `user32!GetClassLongA`
 
 **Kind:** `Function` | **Ordinal:** `1808` | **RVA:** `0x45BC0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclasslonga)
 
-Retrieves the specified 32-bit ( DWORD ) value from the WNDCLASSEX structure associated with the specified window. Note If you are retrieving a pointer or a handle, this function has been superseded by the GetClassLongPtr function. (Pointers and handles are 32 bits on 32-bit Windows and 64 bits on 64-bit Windows.)
+Read a 32-bit property of a window class using a GCL index or a byte offset into its extra class storage. Pointer-sized fields require the corresponding pointer-width API. Returns the selected value. Zero may be data or a failure indication.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. GCL_STYLE matched the registered redraw policy and GCL_CBCLSEXTRA reported eight bytes. Offset eight was outside that allocation and returned zero.
+- **Internal Behavior / Modes:** redraw style; extra byte count; offset beyond storage.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!_GetClassLong`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (5 across corpus):** `mfc140!_AfxCbtFilterHook`, `mfc140d!_AfxCbtFilterHook`, `mfc42!_AfxCbtFilterHook`, `riched20!CW32System::GetClassLong`, `uiribbon!sub_18012A4A0`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetClassLongA(HWND hWnd, std::int32_t nIndex)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetClassLongA(HWND window, std::int32_t attributeIndex)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `attributeIndex` | `std::int32_t` | `in` | `4/4B` | Negative attribute selector or a nonnegative byte offset into extra storage. |
 
-- **Returns:** Type: DWORD If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the selected value. Zero may be data or a failure indication.
+- **Status and boundary behavior** Returns the selected value. Zero may be data or a failure indication.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClassLongA(nullptr, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetClassLongA(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetClassLongA(child, GCL_CBCLSEXTRA);
+    return r && *r == 8;
+}
 ```
 
 ### `user32!GetClassLongPtrA`
@@ -11358,123 +11497,144 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1811` | **RVA:** `0x31650` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclasslongw)
 
-Retrieves the specified 32-bit ( DWORD ) value from the WNDCLASSEX structure associated with the specified window. Note If you are retrieving a pointer or a handle, this function has been superseded by the GetClassLongPtr function. (Pointers and handles are 32 bits on 32-bit Windows and 64 bits on 64-bit Windows.)
+Read a 32-bit property of a window class using a GCL index or a byte offset into its extra class storage. Pointer-sized fields require the corresponding pointer-width API. Returns the selected value. Zero may be data or a failure indication.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. GCL_STYLE matched the registered redraw policy and GCL_CBCLSEXTRA reported eight bytes. Offset eight was outside that allocation and returned zero.
+- **Internal Behavior / Modes:** redraw style; extra byte count; offset beyond storage.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`, `user32!_GetClassData`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (26 across corpus):** `dui70!DirectUI::HWNDHost::OnInput`, `explorerframe!_CountBrowserWindowCallback`, `gdiplus!GetCleanHdc`, `ieframe!DirectUI::HWNDHost::OnInput`, `mfc140ud!_AfxCbtFilterHook`, `mmcndmgr!MMCIsMTNodeValid`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetClassLongW(HWND hWnd, std::int32_t nIndex)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetClassLongW(HWND window, std::int32_t attributeIndex)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The value to be retrieved. To retrieve a value from the extra class memory, specify the positive, zero-based byte offset of the value to be retrieved. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `attributeIndex` | `std::int32_t` | `in` | `4/4B` | Negative attribute selector or a nonnegative byte offset into extra storage. |
 
-- **Returns:** Type: DWORD If the function succeeds, the return value is the requested value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_INDEX`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the selected value. Zero may be data or a failure indication.
+- **Status and boundary behavior** Returns the selected value. Zero may be data or a failure indication.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClassLongW(nullptr, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetClassLongW(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetClassLongW(child, GCL_CBCLSEXTRA);
+    return r && *r == 8;
+}
 ```
 
 ### `user32!GetClassNameA`
 
 **Kind:** `Function` | **Ordinal:** `1812` | **RVA:** `0x6E390` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclassnamea)
 
-Retrieves the name of the class to which the specified window belongs.
+Copy the window class name into a caller buffer. The character limit includes the terminating null and a short destination receives a prefix. Text uses ANSI bytes. Returns the copied length excluding the terminator or zero on failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The full local name matched its registration. Capacity four returned three and stored Loc with a terminator. An expired handle yielded zero.
+- **Internal Behavior / Modes:** full class name; prefix and terminator; expired window.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!AreUserModeMenusEnabled`, `kernel32!lstrlenAStub`, `ntdll!memmove`
 - **Callers (43 across corpus):** `dxgi!CDXGIFactory::CheckOcclusion`, `iedkcs32!sub_18001CDB0`, `inetcomm!CBaseDocObj::_GetNextIndex`, `mfc140!AfxCancelModes`, `mfc140!CMFCDynamicLayout::CorrectItem`, `mfc140!CWnd::GrayCtlColor`
-- **Signature:** `std::int32_t CBNT_WINAPI GetClassNameA(HWND hWnd, char* className, std::int32_t nMaxCount)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClassNameA(HWND window, char* classBuffer, std::int32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `className` | `char*` | `out` | `8/4B` | Type: LPTSTR The class name string. |
-| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length of the *lpClassName* buffer, in characters. The buffer must be large enough to include the terminating null character; otherwise, the class name string is truncated to nMaxCount-1 characters. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `classBuffer` | `char*` | `out` | `8/4B` | Caller-owned character array for the class name and its terminator. Strings use ANSI bytes. |
+| 2 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the copied length excluding the terminator or zero on failure.
+- **Status and boundary behavior** Returns the copied length excluding the terminator or zero on failure.
 ```cpp
-char classNameBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetClassNameA(nullptr, classNameBuf, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetClassNameA(HWND child)
+{
+    char name[256]{};
+    auto r = CbNt::Layers::User32::InvokeGetClassNameA(child, name, 256);
+    return r && *r > 0 && name[*r] == 0;
+}
 ```
 
 ### `user32!GetClassNameW`
 
 **Kind:** `Function` | **Ordinal:** `1813` | **RVA:** `0x429F0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclassnamew)
 
-Retrieves the name of the class to which the specified window belongs.
+Copy the window class name into a caller buffer. The character limit includes the terminating null and a short destination receives a prefix. Text uses UTF-16 code units. Returns the copied length excluding the terminator or zero on failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~12 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The full local name matched its registration. Capacity four returned three and stored Loc with a terminator. An expired handle yielded zero.
+- **Internal Behavior / Modes:** full class name; prefix and terminator; expired window.
 - **Direct Callees:** `win32u!NtUserGetClassName`
 - **Syscall Reach:** `NtUserGetClassName`
 - **Callers (380 across corpus):** `applicationframe!sub_18006DC78`, `applicationframe!sub_18006EA90`, `appresolver!pfnWinEventProc`, `atl!ATL::CAxHostWindow::CreateControlEx`, `authbrokerui!sub_180006238`, `cic!FindMMCView`
-- **Signature:** `std::int32_t CBNT_WINAPI GetClassNameW(HWND hWnd, wchar_t* className, std::int32_t nMaxCount)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClassNameW(HWND window, wchar_t* classBuffer, std::int32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `className` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The class name string. |
-| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The length of the *lpClassName* buffer, in characters. The buffer must be large enough to include the terminating null character; otherwise, the class name string is truncated to nMaxCount-1 characters. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `classBuffer` | `wchar_t*` | `out` | `8/4B` | Caller-owned character array for the class name and its terminator. Strings use UTF-16 code units. |
+| 2 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the copied length excluding the terminator or zero on failure.
+- **Status and boundary behavior** Returns the copied length excluding the terminator or zero on failure.
 ```cpp
-wchar_t classNameBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetClassNameW(nullptr, classNameBuf, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetClassNameW(HWND child)
+{
+    wchar_t name[256]{};
+    auto r = CbNt::Layers::User32::InvokeGetClassNameW(child, name, 256);
+    return r && *r > 0 && name[*r] == 0;
+}
 ```
 
 ### `user32!GetClassWord`
 
 **Kind:** `Function` | **Ordinal:** `1814` | **RVA:** `0x315A0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclassword)
 
-Retrieves the 16-bit ( WORD ) value at the specified offset into the extra class memory for the window class to which the specified window belongs.
+Fetch a 16-bit value from the class storage reserved at registration. The offset addresses the class record shared by instances. Returns the stored word or zero when the offset cannot be read.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two successive writes at offset zero were observed as 0x3C0A and 0x53AE. The offset equal to the eight-byte storage size returned zero.
+- **Internal Behavior / Modes:** read first word; read replacement; offset past end.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!_GetClassData`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (10 across corpus):** `explorerframe!CBrowserHost::SetVisible`, `explorerframe!CPersistExplorerFrame::_CalcWindowPlacement`, `explorerframe!CPersistExplorerFrame::_PlacementEnumWindowsProc`, `ieframe!CTabWindow::_BringTabToTop`, `ieframe!CPersistBrowserFrame::_CalcWindowPlacement`, `ieframe!CPersistBrowserFrame::_PlacementEnumWindowsProc`
-- **Signature:** `std::uint16_t CBNT_WINAPI GetClassWord(HWND hWnd, std::int32_t nIndex)`
+- **Signature:** `std::uint16_t CBNT_WINAPI GetClassWord(HWND window, std::int32_t byteOffset)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based byte offset of the value to be retrieved. Valid values are in the range zero through the number of bytes of class memory, minus two; for example, if you specified 10 or more bytes of extra class memory, a value of eight would be an... |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `byteOffset` | `std::int32_t` | `in` | `4/4B` | Byte offset in the class-wide storage allocated by cbClsExtra. |
 
-- **Returns:** Type: WORD If the function succeeds, the return value is the requested 16-bit value. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_INDEX`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the stored word or zero when the offset cannot be read.
+- **Status and boundary behavior** Returns the stored word or zero when the offset cannot be read.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClassWord(nullptr, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetClassWord(HWND childWithClassBytes)
+{
+    auto r = CbNt::Layers::User32::InvokeGetClassWord(childWithClassBytes, 0);
+    return r && *r == 0x3C0A;
+}
 ```
 
 ### `user32!GetClientRect`
 
 **Kind:** `Function` | **Ordinal:** `1815` | **RVA:** `0x59880` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getclientrect)
 
-Retrieves the coordinates of a window's client area. The client coordinates specify the upper-left and lower-right corners of the client area. Because client coordinates are relative to the upper-left corner of a window's client area, the coordinates of the upper-left corner are (0,0).
+Read the bounds of a window's client area. The origin is zero and the right and bottom edges give the client width and height. Returns nonzero and stores the rectangle, or zero if the query fails.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The unbordered child measured 96 by 57 and then 78 by 49. A destroyed handle returned zero with ERROR_INVALID_WINDOW_HANDLE.
+- **Internal Behavior / Modes:** first client size; resized client; expired window.
 - **Direct Callees:** `win32u!NtUserGetThreadState`, `user32!ValidateHwnd`, `user32!GetPrimaryMonitorRect`, `user32!HMValidateSharedHandle`, `user32!GetLogicalDpiFromMonitor`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (2,017 across corpus):** `aclui!CCheckList::AddItem`, `aclui!CCheckList::GetVisibleCount`, `aclui!CACLBloat::InitDlg`, `aclui!CPermPage::InitDlg`, `aclui!CAdvancedListPage2::InitListViewColumnWidths`, `aclui!CPermPage::InitializePrincipalsList`
-- **Signature:** `std::int32_t CBNT_WINAPI GetClientRect(HWND hWnd, RECT* rect)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetClientRect(HWND window, RECT* clientRect)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose client coordinates are to be retrieved. |
-| 1 | `rect` | `RECT*` | `out` | `8/4B` | Type: LPRECT A pointer to a RECT structure that receives the client coordinates. The left and top members are zero. The right and bottom members contain the width and height of the window. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `clientRect` | `RECT*` | `out` | `8/4B` | Receives a rectangle starting at 0,0 with exclusive right and bottom edges. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero and stores the rectangle, or zero if the query fails.
+- **Status and boundary behavior** The unbordered child measured 96 by 57 and then 78 by 49. A destroyed handle returned zero with ERROR_INVALID_WINDOW_HANDLE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetClientRect(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetClientRect(HWND child)
+{
+    RECT box{};
+    auto r = CbNt::Layers::User32::InvokeGetClientRect(child, &box);
+    return r && *r && box.left == 0 && box.top == 0 && box.right == 96;
+}
 ```
 
 ### `user32!GetClipCursor`
@@ -11685,24 +11845,30 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1824` | **RVA:** `0x721D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getcomboboxinfo)
 
-Retrieves information about the specified combo box. In `user32.dll`, it accepts 2 parameter(s) (`hwndCombo`, `pcbi`); transitions via `NtUserGetComboBoxInfo`; returns `std::int32_t`.
+Fill a COMBOBOXINFO record with the handles and geometry of a combo box, its list and the editable or display portion. Initialize cbSize before the call. Returns nonzero on success and zero if the size or control is invalid.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The two combo styles returned their own component handles. A malformed size and a list-box handle were rejected.
+- **Internal Behavior / Modes:** two combo styles; wrong structure size; wrong control type.
 - **Direct Callees:** `win32u!NtUserGetComboBoxInfo`
 - **Syscall Reach:** `NtUserGetComboBoxInfo`
 - **Callers (22 across corpus):** `autoplay!sub_180009710`, `comdlg32!CComboBoxExBase::GetEditText`, `comdlg32!CComboBoxExBase::SetEditText`, `comdlg32!CComboBoxExBase::_GetEdit`, `comdlg32!CComboBox::_IsTruncated`, `comdlg32!CComboBox::_SetToolTipPos`
-- **Signature:** `std::int32_t CBNT_WINAPI GetComboBoxInfo(HWND hwndCombo, COMBOBOXINFO* pcbi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetComboBoxInfo(HWND comboBox, COMBOBOXINFO* comboInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndCombo` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the combo box. |
-| 1 | `pcbi` | `COMBOBOXINFO*` | `out` | `8/4B` | Type: PCOMBOBOXINFO A pointer to a COMBOBOXINFO structure that receives the information. You must set COMBOBOXINFO.cbSize before calling this function. |
+| 0 | `comboBox` | `HWND` | `in` | `8/4B` | Handle of the combo control whose parts are requested. |
+| 1 | `comboInfo` | `COMBOBOXINFO*` | `inout` | `8/4B` | Set cbSize first. Receives the combo, item and list handles, rectangles and button state. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero if the size or control is invalid.
+- **Status and boundary behavior** Returns nonzero on success and zero if the size or control is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetComboBoxInfo(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetComboBoxInfo(HWND combo)
+{
+    COMBOBOXINFO info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetComboBoxInfo(combo, &info);
+    return r && *r && info.hwndCombo == combo;
+}
 ```
 
 ### `user32!GetCurrentInputMessageSource`
@@ -11841,48 +12007,60 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1830` | **RVA:** `0x48610` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdc)
 
-The GetDC function retrieves a handle to a device context (DC) for the client area of a specified window or for the entire screen.
+Acquire a drawing context for a window's client area. A null window selects the screen. Return common contexts to ReleaseDC on the acquiring thread. Returns a device-context handle on success or null on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~10 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The parent and child produced distinct live contexts whose owners matched WindowFromDC. A null argument produced a screen DC. An expired handle failed.
+- **Internal Behavior / Modes:** screen context; parent context; child context; expired window.
 - **Direct Callees:** `win32u!NtUserGetDC`
 - **Syscall Reach:** `NtUserGetDC`
 - **Callers (1,323 across corpus):** `aclui!CCheckList::DrawCheckFocusRect`, `aclui!CAdvancedSecurityDialog::OnInitDialog`, `aclui!CPermPage::OnSelChange`, `aclui!CDUIDialog<...>::ProcessWindowMessage`, `aclui!SHLogicalToPhysicalDPI`, `aclui!SHPhysicalToLogicalDPI`
-- **Signature:** `HDC CBNT_WINAPI GetDC(HWND hWnd)`
+- **Signature:** `HDC CBNT_WINAPI GetDC(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose DC is to be retrieved. If this value is NULL , GetDC retrieves the DC for the entire screen. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Window whose client context is needed, or null to request the entire screen. |
 
-- **Returns:** If the function succeeds, the return value is a handle to the DC for the specified window's client area. If the function fails, the return value is NULL .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a device-context handle on success or null on failure.
+- **Status and boundary behavior** Returns a device-context handle on success or null on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetDC(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetDC(HWND window)
+{
+    auto r = CbNt::Layers::User32::InvokeGetDC(window);
+    if (!r || !*r) return false;
+    const bool matched = ::WindowFromDC(*r) == window;
+    return ::ReleaseDC(window, *r) == 1 && matched;
+}
 ```
 
 ### `user32!GetDCEx`
 
 **Kind:** `Function` | **Ordinal:** `1831` | **RVA:** `0x72210` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdcex)
 
-The GetDCEx function retrieves a handle to a device context (DC) for the client area of a specified window or for the entire screen.
+Acquire a drawing context with explicit cache and clipping options. When DCX_INTERSECTRGN succeeds, ownership of the supplied region transfers to the system. Returns the context handle or null on failure. Release a common context with ReleaseDC.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A null window selected the screen. An unmodified child context and a clipped parent context mapped back to their windows. A destroyed window failed.
+- **Internal Behavior / Modes:** desktop context; cached child context; intersect clipping region; expired target.
 - **Direct Callees:** `win32u!NtUserGetDCEx`
 - **Syscall Reach:** `NtUserGetDCEx`
 - **Callers (22 across corpus):** `comctl32!sub_18004AD74`, `comctl32!sub_18007E638`, `dwmghost!sub_180006E80`, `edgehtml!CWindowDCTraits::Acquire`, `gdiplus!GetCleanHdc`, `mfc140!CDockContext::InitLoop`
-- **Signature:** `HDC CBNT_WINAPI GetDCEx(HWND hWnd, HRGN hrgnClip, std::uint32_t flags)`
+- **Signature:** `HDC CBNT_WINAPI GetDCEx(HWND window, HRGN clipRegion, std::uint32_t dcFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose DC is to be retrieved. If this value is NULL , GetDCEx retrieves the DC for the entire screen. |
-| 1 | `hrgnClip` | `HRGN` | `in` | `8/4B` | A clipping region that may be combined with the visible region of the DC. If the value of flags is DCX_INTERSECTRGN or DCX_EXCLUDERGN, then the operating system assumes ownership of the region and will automatically delete it when it is no longer needed. |
-| 2 | `flags` | `std::uint32_t` | `in` | `4/4B` | Specifies how the DC is created. This parameter can be one or more of the following values. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Window whose drawing area is selected by dcFlags. Null obtains a screen context. |
+| 1 | `clipRegion` | `HRGN` | `in, opt` | `8/4B` | Clipping region used by the intersection or exclusion flags. A successful transfer gives Windows ownership. This argument may be omitted. |
+| 2 | `dcFlags` | `std::uint32_t` | `in` | `4/4B` | DCX options for choosing the client or window area, clipping and cache behavior. |
 
-- **Returns:** If the function succeeds, the return value is the handle to the DC for the specified window. If the function fails, the return value is NULL . An invalid value for the hWnd parameter will cause the function to fail.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the context handle or null on failure. Release a common context with ReleaseDC.
+- **Status and boundary behavior** Returns the context handle or null on failure. Release a common context with ReleaseDC.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetDCEx(nullptr, nullptr, 0U);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetDCEx(HWND window)
+{
+    auto r = CbNt::Layers::User32::InvokeGetDCEx(window, nullptr, DCX_CACHE);
+    if (!r || !*r) return false;
+    const bool matched = ::WindowFromDC(*r) == window;
+    return ::ReleaseDC(window, *r) == 1 && matched;
+}
 ```
 
 ### `user32!GetDCompositionHwndBitmap`
@@ -12067,128 +12245,148 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1840` | **RVA:** `0x3FAD0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdlgctrlid)
 
-Retrieves the identifier of the specified control. In `user32.dll`, it accepts 1 parameter(s) (`hWnd`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Read the integer control identifier associated with a child window. The identifier belongs to its parent and need not be unique across different parents. Returns the control ID. A zero result can also signal failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The two controls reported 210 and 211. Reusing the first handle after destruction returned zero and ERROR_INVALID_WINDOW_HANDLE.
+- **Internal Behavior / Modes:** first ID; second ID; expired child.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `win32u!NtUserValidateHandleSecure`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (296 across corpus):** `aclui!CCheckList::GetColumnDescriptions`, `aclui!CCheckList::SubClassProc`, `aclui!CCheckList::WindowProc`, `azroleui!sub_180009CD0`, `certenrollui!NativePageHost::s_TrapSubclassProc`, `certmgr!sub_180003A60`
-- **Signature:** `std::int32_t CBNT_WINAPI GetDlgCtrlID(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetDlgCtrlID(HWND control)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the control. |
+| 0 | `control` | `HWND` | `in` | `8/4B` | Child control whose identifier or layout is being read. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the identifier of the control. If the function fails, the return value is zero. An invalid value for the hWnd parameter, for example, will cause the function to fail. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the control ID. A zero result can also signal failure.
+- **Status and boundary behavior** The two controls reported 210 and 211. Reusing the first handle after destruction returned zero and ERROR_INVALID_WINDOW_HANDLE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetDlgCtrlID(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetDlgCtrlID(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetDlgCtrlID(child);
+    return r && *r == 210;
+}
 ```
 
 ### `user32!GetDlgItem`
 
 **Kind:** `Function` | **Ordinal:** `1841` | **RVA:** `0x15B00` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdlgitem)
 
-Retrieves a handle to a control in the specified dialog box. In `user32.dll`, it accepts 2 parameter(s) (`hDlg`, `nIDDlgItem`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `HWND`.
+Find the child identified by a control number in the specified parent. The parent can be an ordinary window containing controls. Returns the borrowed child handle, or null when no matching control exists.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An absent ID reported ERROR_CONTROL_ID_NOT_FOUND. Updating GWL_ID changed which number resolved to the child.
+- **Internal Behavior / Modes:** two live children; missing ID; reassigned ID; null parent.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3,667 across corpus):** `aclui!AclBloatDialogProc`, `aclui!CCheckList::AddItem`, `aclui!CPermPage::BuildDacl`, `aclui!CPermPage::CommitCurrent`, `aclui!CSecurityPage::DisplayIconAndMessage`, `aclui!CPermPage::DlgProc`
-- **Signature:** `HWND CBNT_WINAPI GetDlgItem(HWND hDlg, std::int32_t nIDDlgItem)`
+- **Signature:** `HWND CBNT_WINAPI GetDlgItem(HWND dialog, std::int32_t controlId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control to be retrieved. |
+| 0 | `dialog` | `HWND` | `in, opt` | `8/4B` | Parent that owns the dialog controls. This argument may be omitted. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle of the specified control. If the function fails, the return value is NULL , indicating an invalid dialog box handle or a nonexistent control. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the borrowed child handle, or null when no matching control exists.
+- **Status and boundary behavior** An absent ID reported ERROR_CONTROL_ID_NOT_FOUND. Updating GWL_ID changed which number resolved to the child.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetDlgItem(nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetDlgItem(HWND parent, HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetDlgItem(parent, 210);
+    return r && *r == child;
+}
 ```
 
 ### `user32!GetDlgItemInt`
 
 **Kind:** `Function` | **Ordinal:** `1842` | **RVA:** `0x35AC0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdlgitemint)
 
-Translates the text of a specified control in a dialog box into an integer value.
+Parse decimal text from a child control. The signed selector allows a leading minus sign. The optional translation result distinguishes valid zero from a failed conversion. Returns the converted value as an unsigned integer, including the bit pattern of a signed result. Failure also returns zero.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The text -17 preserved its signed bit pattern. Zero set the translation indicator, while nonnumeric text and an absent ID cleared it.
+- **Internal Behavior / Modes:** negative signed text; unsigned with omitted indicator; valid zero; bad text; absent ID.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!GetWindowTextW`, `kernelbase!FoldStringW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (103 across corpus):** `avifil32!DialogFunc`, `cmdial32!sub_180018A30`, `comdlg32!CPrintDialog::HandleMessage`, `comdlg32!CPrintDialog::OnChildCommandMessage`, `comdlg32!ColorDlgProc`, `comdlg32!GetPointSizeInRange`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetDlgItemInt(HWND hDlg, std::int32_t nIDDlgItem, std::int32_t* translated, std::int32_t bSigned)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetDlgItemInt(HWND dialog, std::int32_t controlId, BOOL* translated, std::int32_t signedValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control of interest. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control whose text is to be translated. |
-| 2 | `translated` | `std::int32_t*` | `out, opt` | `8/4B` | Type: BOOL* Indicates success or failure ( TRUE indicates success, FALSE indicates failure). If this parameter is NULL , the function returns no information about success or failure. |
-| 3 | `bSigned` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the function should examine the text for a minus sign at the beginning and return a signed integer value if it finds one ( TRUE specifies this should be done, FALSE that it should not). |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `translated` | `BOOL*` | `out, opt` | `8/4B` | Receives nonzero for a valid conversion, distinguishing numeric zero from a failed parse. This argument may be omitted. |
+| 3 | `signedValue` | `std::int32_t` | `in` | `4/4B` | Nonzero selects signed decimal interpretation. Zero selects unsigned decimal. |
 
-- **Returns:** Type: UINT If the function succeeds, the variable pointed to by lpTranslated is set to TRUE , and the return value is the translated value of the control text.
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_DATA`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_MOD_NOT_FOUND`, `ERROR_OUTOFMEMORY`, `ERROR_PROC_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the converted value as an unsigned integer, including the bit pattern of a signed result. Failure also returns zero.
+- **Status and boundary behavior** Returns the converted value as an unsigned integer, including the bit pattern of a signed result. Failure also returns zero.
 ```cpp
-std::int32_t translatedVal{};
-const auto res = CbNt::Layers::User32::InvokeGetDlgItemInt(nullptr, 0, &translatedVal, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetDlgItemInt(HWND parent)
+{
+    BOOL ok{};
+    auto r = CbNt::Layers::User32::InvokeGetDlgItemInt(parent, 210, &ok, FALSE);
+    return r && ok && *r == 42;
+}
 ```
 
 ### `user32!GetDlgItemTextA`
 
 **Kind:** `Function` | **Ordinal:** `1843` | **RVA:** `0xB5EA0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdlgitemtexta)
 
-Retrieves the title or text associated with a control in a dialog box.
+Read text from the child selected by its parent and numeric control ID. The destination capacity includes the terminating null. Text uses ANSI bytes. Returns the copied length excluding the terminator. An absent child produces zero and a short destination truncates the text.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A six-character destination held alpha and its terminator. A three-character destination held al and a null without changing the following guard.
+- **Internal Behavior / Modes:** exact capacity; short destination with guard; opposite encoding write; missing control.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!GetWindowTextA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (13 across corpus):** `comdlg32!UpdateTextAndFlags`, `cryptui!NewOIDDialogProc`, `cryptuiwizard!DialogFunc`, `mfc140!CWnd::GetDlgItemTextA`, `mfc140d!CWnd::GetDlgItemTextA`, `mfc42!CWnd::GetDlgItemTextA`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetDlgItemTextA(HWND hDlg, std::int32_t nIDDlgItem, char* string, std::int32_t cchMax)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetDlgItemTextA(HWND dialog, std::int32_t controlId, char* textBuffer, std::int32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control whose title or text is to be retrieved. |
-| 2 | `string` | `char*` | `out` | `8/4B` | Type: LPTSTR The buffer to receive the title or text. |
-| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer pointed to by lpString . If the length of the string, including the null character, exceeds the limit, the string is truncated. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `textBuffer` | `char*` | `out` | `8/4B` | Storage for the copied text and the terminating null character. Strings use ANSI bytes. |
+| 3 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the copied length excluding the terminator. An absent child produces zero and a short destination truncates the text.
+- **Status and boundary behavior** Returns the copied length excluding the terminator. An absent child produces zero and a short destination truncates the text.
 ```cpp
-char stringBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetDlgItemTextA(nullptr, 0, stringBuf, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetDlgItemTextA(HWND parent)
+{
+    char value[6]{};
+    auto r = CbNt::Layers::User32::InvokeGetDlgItemTextA(parent, 210, value, 6);
+    return r && *r == 5 && value[5] == 0;
+}
 ```
 
 ### `user32!GetDlgItemTextW`
 
 **Kind:** `Function` | **Ordinal:** `1844` | **RVA:** `0x35890` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdlgitemtextw)
 
-Retrieves the title or text associated with a control in a dialog box.
+Read text from the child selected by its parent and numeric control ID. The destination capacity includes the terminating null. Text uses UTF-16 code units. Returns the copied length excluding the terminator. An absent child produces zero and a short destination truncates the text.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A six-character destination held alpha and its terminator. A three-character destination held al and a null without changing the following guard.
+- **Internal Behavior / Modes:** exact capacity; short destination with guard; opposite encoding write; missing control.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!GetWindowTextW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (205 across corpus):** `aclui!BadAclDialogProc`, `aclui!CPermPage::OnNotify`, `advpack!DirDlgProc`, `btpanui!CBluetoothPropertyPage::OnApply`, `bwcontexthandler!_BWPropsDlgProc`, `cmdial32!sub_1800094B4`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetDlgItemTextW(HWND hDlg, std::int32_t nIDDlgItem, wchar_t* string, std::int32_t cchMax)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetDlgItemTextW(HWND dialog, std::int32_t controlId, wchar_t* textBuffer, std::int32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control whose title or text is to be retrieved. |
-| 2 | `string` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer to receive the title or text. |
-| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied to the buffer pointed to by lpString . If the length of the string, including the null character, exceeds the limit, the string is truncated. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `textBuffer` | `wchar_t*` | `out` | `8/4B` | Storage for the copied text and the terminating null character. Strings use UTF-16 code units. |
+| 3 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the copied length excluding the terminator. An absent child produces zero and a short destination truncates the text.
+- **Status and boundary behavior** Returns the copied length excluding the terminator. An absent child produces zero and a short destination truncates the text.
 ```cpp
-wchar_t stringBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetDlgItemTextW(nullptr, 0, stringBuf, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetDlgItemTextW(HWND parent)
+{
+    wchar_t value[6]{};
+    auto r = CbNt::Layers::User32::InvokeGetDlgItemTextW(parent, 210, value, 6);
+    return r && *r == 5 && value[5] == 0;
+}
 ```
 
 ### `user32!GetDoubleClickTime`
@@ -12283,23 +12481,27 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1849` | **RVA:** `0x15A10` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdpiforwindow)
 
-Returns the dots per inch (dpi) value for the specified window. In `user32.dll`, it accepts 1 parameter(s) (`hwnd`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::uint32_t`.
+Read the effective logical dots per inch for a window. The result depends on the window's DPI-awareness context and its display. Returns the effective DPI or zero when the window handle is invalid.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The parent and child reported the same nonzero DPI. The expired child returned zero.
+- **Internal Behavior / Modes:** parent DPI; matching child DPI; destroyed window.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (105 across corpus):** `applicationframe!sub_18006FC34`, `comdlg32!AccessibilityHelpers::CalculateTextHeight`, `dui70!DirectUI::Combobox::GetContentSize`, `dwmapi!GetVisibleBorderThickness`, `explorerframe!AccessibilityHelpers::CalculateTextHeight`, `explorerframe!BandSizing::BandSizingHelper::CalculateTextHeight`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetDpiForWindow(HWND hwnd)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetDpiForWindow(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | The window that you want to get information about. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** The DPI for the window, which depends on the DPI_AWARENESS of the window. See the Remarks section for more information. An invalid *hwnd* value will result in a return value of 0.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the effective DPI or zero when the window handle is invalid.
+- **Status and boundary behavior** Returns the effective DPI or zero when the window handle is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetDpiForWindow(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetDpiForWindow(HWND parent, HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetDpiForWindow(child);
+    return r && *r != 0 && *r == ::GetDpiForWindow(parent);
+}
 ```
 
 ### `user32!GetDpiFromDpiAwarenessContext`
@@ -12386,24 +12588,30 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1854` | **RVA:** `0x72280` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getguithreadinfo)
 
-Retrieves information about the active window or a specified GUI thread.
+Retrieve focus, activation, mouse capture and other GUI state for a thread. Set GUITHREADINFO.cbSize and supply the thread ID or zero to select the foreground thread. Returns nonzero on success or zero on failure. A malformed structure size produced ERROR_INVALID_PARAMETER.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The current thread's active, focused and capture handles matched their separate queries. A one-byte cbSize failed with error 87 and an unknown thread ID failed.
+- **Internal Behavior / Modes:** current thread state; bad structure size; invalid thread.
 - **Direct Callees:** `win32u!NtUserGetGUIThreadInfo`
 - **Syscall Reach:** `NtUserGetGUIThreadInfo`
 - **Callers (70 across corpus):** `acgenral!NS_CorrectShellExecuteHWND::CorrectHWND`, `consentexperiencecommon!sub_180017650`, `devicesflowbroker!sub_180028B8C`, `dui70!NotifyAccessibilityEvent`, `edgehtml!KeyEventTranslator::EnsureLayout`, `edputil!EdpGetWindowFromThreadId`
-- **Signature:** `std::int32_t CBNT_WINAPI GetGUIThreadInfo(std::uint32_t idThread, void* pgui)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetGUIThreadInfo(std::uint32_t threadId, GUITHREADINFO* guiInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `idThread` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The identifier for the thread for which information is to be retrieved. To retrieve this value, use the GetWindowThreadProcessId function. If this parameter is 0 , the function returns information for the foreground thread. |
-| 1 | `pgui` | `void*` | `inout` | `8/4B` | Type: LPGUITHREADINFO A pointer to a GUITHREADINFO structure that receives information describing the thread. Note that you must set the cbSize member to sizeof(GUITHREADINFO) before calling this function. |
+| 0 | `threadId` | `std::uint32_t` | `in` | `4/4B` | GUI thread to inspect. Zero selects the thread associated with the foreground window. |
+| 1 | `guiInfo` | `GUITHREADINFO*` | `inout` | `8/4B` | Set cbSize first. Receives the activation, focus, capture, menu, move and caret fields. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero on failure. A malformed structure size produced ERROR_INVALID_PARAMETER.
+- **Status and boundary behavior** Returns nonzero on success or zero on failure. A malformed structure size produced ERROR_INVALID_PARAMETER.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetGUIThreadInfo(0U, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetGUIThreadInfo()
+{
+    GUITHREADINFO info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetGUIThreadInfo(::GetCurrentThreadId(), &info);
+    return r && *r && info.hwndFocus == ::GetFocus();
+}
 ```
 
 ### `user32!GetGestureConfig`
@@ -12901,23 +13109,27 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1876` | **RVA:** `0x4B1B0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getlastactivepopup)
 
-Determines which pop-up window owned by the specified window was most recently active.
+Find the most recently active popup owned by a window. When no owned popup qualifies, the input window can be returned. Returns the selected handle. An invalid input yielded null on the measured build.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A parent without a popup returned itself, as did the child. An expired handle returned null.
+- **Internal Behavior / Modes:** unowned parent; child with no popup; invalid handle.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (97 across corpus):** `comdlg32!UPDUtils::UnifiedPrintDialogHelper::WaitForProxyWind`, `ddraw!handleActivateApp`, `explorerframe!CExplorerFrame::SetVisible`, `explorerframe!CExplorerFrame::ShowPrecreatedWindow`, `ieframe!CBrowserApplicationState::FindParentHWND`, `ieframe!CTabWindowManager::HandleHalfTabRecoverOnCrash`
-- **Signature:** `HWND CBNT_WINAPI GetLastActivePopup(HWND hWnd)`
+- **Signature:** `HWND CBNT_WINAPI GetLastActivePopup(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the owner window. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: HWND The return value identifies the most recently active pop-up window. The return value is the same as the hWnd parameter, if any of the following conditions are met: The window identified by hWnd was most recently active.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the selected handle. An invalid input yielded null on the measured build.
+- **Status and boundary behavior** Returns the selected handle. An invalid input yielded null on the measured build.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetLastActivePopup(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetLastActivePopup(HWND noPopup)
+{
+    auto r = CbNt::Layers::User32::InvokeGetLastActivePopup(noPopup);
+    return r && *r == noPopup;
+}
 ```
 
 ### `user32!GetLastInputInfo`
@@ -12947,50 +13159,57 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1878` | **RVA:** `0x72320` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getlayeredwindowattributes)
 
-Retrieves the opacity and transparency color key of a layered window.
+Query the color key, opacity and active attribute flags of a layered window. Each output pointer can be omitted separately. Returns nonzero and fills the requested outputs on success or zero when attributes are unavailable.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. On the noninteractive station the ordinary window and a layered popup without a successful attribute update both returned false. Successful color and opacity readback still needs an interactive run.
+- **Internal Behavior / Modes:** ordinary window; opacity only with flags; color only; all outputs after failed setup.
 - **Direct Callees:** `win32u!NtUserGetLayeredWindowAttributes`
 - **Syscall Reach:** `NtUserGetLayeredWindowAttributes`
 - **Callers (6 across corpus):** `dxgi!IsWindowTransparent`, `edgehtml!CDXRenderTarget::BltToTargetDC`, `mshtml!CDXRenderTarget::BltToTargetDC`, `rdpsharercom!CWindowsComposerGfxSource::OnWindowMovedEnumWndProc`, `rdpsharercom!CWindowsComposerGfxSource::UpdateWindowTrackingState`, `taskbar!CApi::GetLayeredWindowAttributes`
-- **Signature:** `std::int32_t CBNT_WINAPI GetLayeredWindowAttributes(HWND hwnd, std::uint32_t* pcrKey, std::uint8_t* pbAlpha, std::uint32_t* pdwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetLayeredWindowAttributes(HWND window, COLORREF* colorKey, BYTE* opacity, DWORD* layerFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the layered window. A layered window is created by specifying WS_EX_LAYERED when creating the window with the CreateWindowEx function or by setting WS_EX_LAYERED using SetWindowLong after the window has been created. |
-| 1 | `pcrKey` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: COLORREF * A pointer to a COLORREF value that receives the transparency color key to be used when composing the layered window. All pixels painted by the window in this color will be transparent. This can be NULL if the argument is not needed. |
-| 2 | `pbAlpha` | `std::uint8_t*` | `out, opt` | `8/4B` | Type: BYTE* The Alpha value used to describe the opacity of the layered window. Similar to the SourceConstantAlpha member of the BLENDFUNCTION structure. |
-| 3 | `pdwFlags` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: DWORD* A layering flag. This parameter can be NULL if the value is not needed. The layering flag can be one or more of the following values. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `colorKey` | `COLORREF*` | `out, opt` | `8/4B` | Receives the transparent RGB value when color keying is in effect. This argument may be omitted. |
+| 2 | `opacity` | `BYTE*` | `out, opt` | `8/4B` | Receives the constant alpha byte used for opacity blending. This argument may be omitted. |
+| 3 | `layerFlags` | `DWORD*` | `out, opt` | `8/4B` | Receives the LWA bits describing which attributes are enabled. This argument may be omitted. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero and fills the requested outputs on success or zero when attributes are unavailable.
+- **Status and boundary behavior** Returns nonzero and fills the requested outputs on success or zero when attributes are unavailable.
 ```cpp
-std::uint32_t pcrKeyVal{};
-std::uint32_t pdwFlagsVal{};
-const auto res = CbNt::Layers::User32::InvokeGetLayeredWindowAttributes(nullptr, &pcrKeyVal, nullptr, &pdwFlagsVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetLayeredWindowAttributes(HWND layered)
+{
+    BYTE opacity{};
+    auto r = CbNt::Layers::User32::InvokeGetLayeredWindowAttributes(layered, nullptr, &opacity, nullptr);
+    return r && *r && opacity == 99;
+}
 ```
 
 ### `user32!GetListBoxInfo`
 
 **Kind:** `Function` | **Ordinal:** `1879` | **RVA:** `0x72330` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getlistboxinfo)
 
-Retrieves the number of items per column in a specified list box. In `user32.dll`, it accepts 1 parameter(s) (`hwnd`); transitions via `NtUserGetListBoxInfo`; returns `std::uint32_t`.
+Report the number of rows per column in a multiple-column list box. This value describes the layout of the control, independently of its item count. Returns the row count for a multicolumn list and zero for a single-column list or an invalid control type.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The row count agreed with the measured client height and item height. A single column and a combo box each returned zero.
+- **Internal Behavior / Modes:** single column; measured multicolumn layout; combo box handle.
 - **Direct Callees:** `win32u!NtUserGetListBoxInfo`
 - **Syscall Reach:** `NtUserGetListBoxInfo`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetListBoxInfo(HWND hwnd)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetListBoxInfo(HWND control)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the list box whose number of items per column is to be retrieved. |
+| 0 | `control` | `HWND` | `in` | `8/4B` | List-box handle whose rows per column are measured. |
 
-- **Returns:** Type: DWORD The return value is the number of items per column.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the row count for a multicolumn list and zero for a single-column list or an invalid control type.
+- **Status and boundary behavior** Returns the row count for a multicolumn list and zero for a single-column list or an invalid control type.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetListBoxInfo(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetListBoxInfo(HWND multiColumnList, UINT expectedRows)
+{
+    auto r = CbNt::Layers::User32::InvokeGetListBoxInfo(multiColumnList);
+    return r && *r == expectedRows;
+}
 ```
 
 ### `user32!GetMagnificationDesktopColorEffect`
@@ -13153,48 +13372,58 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1886` | **RVA:** `0x6BB50` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenu)
 
-Retrieves a handle to the menu assigned to the specified window. In `user32.dll`, it accepts 1 parameter(s) (`hWnd`); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`; returns `HMENU`.
+Find the menu associated with a top-level window. The caller borrows the returned handle and must distinguish an attached menu from the separate system menu. Returns the menu handle or null if no menu is attached or the window is invalid.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~19 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A new parent had no menu. Attachment returned the original menu handle and detachment restored null. A destroyed window also returned null.
+- **Internal Behavior / Modes:** unattached; attached; detached; expired window.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!GetMenuOld`
 - **Callers (91 across corpus):** `appverifui!MainDlgProc`, `certmgr!sub_18007CC84`, `certmgr!sub_18007D174`, `certmgr!sub_1800818B0`, `comctl32!sub_1800462F4`, `dskquoui!DetailsView::CreateListView`
-- **Signature:** `HMENU CBNT_WINAPI GetMenu(HWND hWnd)`
+- **Signature:** `HMENU CBNT_WINAPI GetMenu(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose menu handle is to be retrieved. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: HMENU The return value is a handle to the menu. If the specified window has no menu, the return value is NULL . If the window is a child window, the return value is undefined.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the menu handle or null if no menu is attached or the window is invalid.
+- **Status and boundary behavior** Returns the menu handle or null if no menu is attached or the window is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenu(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetMenu(HWND parent, HMENU attached)
+{
+    auto r = CbNt::Layers::User32::InvokeGetMenu(parent);
+    return r && *r == attached;
+}
 ```
 
 ### `user32!GetMenuBarInfo`
 
 **Kind:** `Function` | **Ordinal:** `1887` | **RVA:** `0xA30F0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenubarinfo)
 
-Retrieves information about the specified menu bar. In `user32.dll`, it accepts 4 parameter(s) (`hwnd`, `idObject`, `idItem`, `pmbi`); transitions via `NtUserGetMenuBarInfo`; returns `std::int32_t`.
+Retrieve a bar or item record for the selected menu object on a window. A zero item number selects the whole bar and positive numbers are one-based. Returns nonzero and fills MENUBARINFO on success or zero for a failed lookup.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The attached menu, its first item and a private system menu were identified. An out-of-range item, zero structure size and unsupported object ID were rejected.
+- **Internal Behavior / Modes:** bar; first item; system menu; unknown object; bad item; invalid size.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuBarInfo`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserGetMenuBarInfo`
 - **Syscall Reach:** `NtUserGetMenuBarInfo`
 - **Callers (8 across corpus):** `mfc140!CFrameWnd::GetMenuBarInfo`, `mfc140d!CFrameWnd::GetMenuBarInfo`, `mfc140u!CFrameWnd::GetMenuBarInfo`, `mfc140ud!CFrameWnd::GetMenuBarInfo`, `uiamanager!BasicHwndUtils::GetHwndCanMove`, `uiautomationcore!BasicHwndUtils::GetSystemMenuHandle`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuBarInfo(HWND hwnd, std::int32_t idObject, std::int32_t idItem, MENUBARINFO* pmbi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuBarInfo(HWND window, std::int32_t menuObject, std::int32_t barItem, MENUBARINFO* menuBarInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window (menu bar) whose information is to be retrieved. |
-| 1 | `idObject` | `std::int32_t` | `in` | `4/4B` | Type: LONG The menu object. This parameter can be one of the following values. |
-| 2 | `idItem` | `std::int32_t` | `in` | `4/4B` | Type: LONG The item for which to retrieve information. If this parameter is zero, the function retrieves information about the menu itself. If this parameter is 1, the function retrieves information about the first item on the menu, and so on. |
-| 3 | `pmbi` | `MENUBARINFO*` | `inout` | `8/4B` | Type: PMENUBARINFO A pointer to a MENUBARINFO structure that receives the information. Note that you must set the cbSize member to sizeof(MENUBARINFO) before calling this function. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `menuObject` | `std::int32_t` | `in` | `4/4B` | Accessible object selector such as OBJID_MENU for the bar or OBJID_SYSMENU for the system menu. |
+| 2 | `barItem` | `std::int32_t` | `in` | `4/4B` | Zero for the whole object or a one-based index for an individual menu-bar item. |
+| 3 | `menuBarInfo` | `MENUBARINFO*` | `inout` | `8/4B` | Set cbSize first. Receives the menu and window handles, screen bounds and focus state. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero and fills MENUBARINFO on success or zero for a failed lookup.
+- **Status and boundary behavior** Returns nonzero and fills MENUBARINFO on success or zero for a failed lookup.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuBarInfo(nullptr, 0, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuBarInfo(HWND parent, HMENU attached)
+{
+    MENUBARINFO info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetMenuBarInfo(parent, OBJID_MENU, 0, &info);
+    return r && *r && info.hMenu == attached;
+}
 ```
 
 ### `user32!GetMenuCheckMarkDimensions`
@@ -13220,9 +13449,10 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1889` | **RVA:** `0xA3220` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenucontexthelpid)
 
-Retrieves the Help context identifier associated with the specified menu.
+Read the context-help identifier stored on a menu. A zero identifier is valid when no help topic is assigned. Returns the stored ID or zero on a failed lookup.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A query observed 107 and a later query observed the reset to zero. A null handle also returned zero.
+- **Internal Behavior / Modes:** read assigned ID; read reset value; null handle.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::IsValidHandle`, `ntdll!RtlSetLastWin32Error`, `user32!Menus::ValidateHandleImpl`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!HMValidateHandleWithDescriptor`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2 across corpus):** `mfc140d!CMenu::GetMenuContextHelpId`, `mfc140ud!CMenu::GetMenuContextHelpId`
@@ -13230,259 +13460,312 @@ Retrieves the Help context identifier associated with the specified menu.
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `menu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu for which the Help context identifier is to be retrieved. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
 
-- **Returns:** Type: DWORD Returns the Help context identifier if the menu has one, or zero otherwise.
-- **Possible Error / Status Codes:** `ERROR_INVALID_MENU_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the stored ID or zero on a failed lookup.
+- **Status and boundary behavior** Returns the stored ID or zero on a failed lookup.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuContextHelpId(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetMenuContextHelpId(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeGetMenuContextHelpId(menu);
+    return r && *r == 107;
+}
 ```
 
 ### `user32!GetMenuDefaultItem`
 
 **Kind:** `Function` | **Ordinal:** `1890` | **RVA:** `0x6BBA0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenudefaultitem)
 
-Determines the default menu item on the specified menu. In `user32.dll`, it accepts 3 parameter(s) (`hMenu`, `fByPos`, `gmdiFlags`); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`; returns `std::uint32_t`.
+Identify the default menu entry. The selector requests an ID or a position and the search flags control treatment of disabled items and nested menus. Returns the selected ID or position, or UINT_MAX if no default was found.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An unset menu returned UINT_MAX. ID 306 mapped to position one. Changing the default by position made ID 308 the next result. GMDI_USEDISABLED included a grayed default that a zero mask omitted. A high bit did not change the position.
+- **Internal Behavior / Modes:** unset default; command ID; position with disabled items; popup search; disabled default excluded then included; unknown bit.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuDefaultItem`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!HMValidateHandleWithDescriptor`, `user32!_GetMenuDefaultItem`
 - **Callers (69 across corpus):** `appresolver!sub_180030C20`, `cryptext!CCryptPKO::QueryContextMenu`, `deviceelementsource!CExecuteItem::Execute`, `dsquery!sub_180017860`, `explorerframe!FileExplorerTelemetry::ContextMenuActionDetails::Com`, `explorerframe!CNscTree::DoClassicMenu`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetMenuDefaultItem(HMENU hMenu, std::uint32_t fByPos, std::uint32_t gmdiFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetMenuDefaultItem(HMENU menu, std::uint32_t returnPosition, std::uint32_t searchFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu for which to retrieve the default menu item. |
-| 1 | `fByPos` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates whether to retrieve the menu item's identifier or its position. If this parameter is FALSE , the identifier is returned. Otherwise, the position is returned. |
-| 2 | `gmdiFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the function should search for menu items. This parameter can be zero or more of the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `returnPosition` | `std::uint32_t` | `in` | `4/4B` | Nonzero returns a position. Zero returns a command ID. |
+| 2 | `searchFlags` | `std::uint32_t` | `in` | `4/4B` | GMDI options for including disabled entries or searching nested popups. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is the identifier or position of the menu item. If the function fails, the return value is -1. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the selected ID or position, or UINT_MAX if no default was found.
+- **Status and boundary behavior** Returns the selected ID or position, or UINT_MAX if no default was found.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuDefaultItem(nullptr, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetMenuDefaultItem(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeGetMenuDefaultItem(menu, FALSE, 0);
+    return r && *r == 306;
+}
 ```
 
 ### `user32!GetMenuInfo`
 
 **Kind:** `Function` | **Ordinal:** `1891` | **RVA:** `0x6BC20` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenuinfo)
 
-Retrieves information about a specified menu. In `user32.dll`, it accepts 2 parameter(s) (`menu`, `context`); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`; returns `std::int32_t`.
+Read the menu properties selected by the mask in an initialized MENUINFO record. The requested fields are written into the same record. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The data mask yielded 0x29A4 and the help mask yielded 551 from independent updates. A one-byte structure declaration was rejected. The mask 0x00100000 was rejected even with the correct record size.
+- **Internal Behavior / Modes:** application data; help ID; wrong size; unknown property mask.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuInfo`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!GetMenuInfoOld`
 - **Callers (26 across corpus):** `applicationframe!sub_18006D544`, `devicecenter!SHEnableMenuCheckMarkOrBmp`, `explorerframe!ImmersiveContextMenuHelper::RemoveOwnerDrawFromMenu`, `explorerframe!SHEnableMenuCheckMarkOrBmp`, `inputswitch!ImmersiveContextMenuHelper::RemoveOwnerDrawFromMenu`, `mmcndmgr!BuildContextMenu`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuInfo(HMENU menu, void* context)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuInfo(HMENU menu, MENUINFO* menuInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `menu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle on a menu. |
-| 1 | `context` | `void*` | `inout` | `8/4B` | Type: LPMENUINFO A pointer to a MENUINFO structure containing information for the menu. Note that you must set the cbSize member to sizeof(MENUINFO) before calling this function. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `menuInfo` | `MENUINFO*` | `inout` | `8/4B` | Set cbSize and fMask. Receives the requested menu data, style or help properties. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuInfo(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuInfo(HMENU menu)
+{
+    MENUINFO info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIM_HELPID;
+    auto r = CbNt::Layers::User32::InvokeGetMenuInfo(menu, &info);
+    return r && *r && info.dwContextHelpID == 551;
+}
 ```
 
 ### `user32!GetMenuItemCount`
 
 **Kind:** `Function` | **Ordinal:** `1892` | **RVA:** `0x6BC80` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenuitemcount)
 
-Determines the number of items in the specified menu. In `user32.dll`, it accepts 1 parameter(s) (`hMenu`); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`; returns `std::int32_t`.
+Count the immediate entries of a menu. A submenu occupies one position regardless of how many commands it contains. Returns the item count or minus one for a failed lookup.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An empty menu reported zero and a pair of submenus reported two. A destroyed handle and a null menu each returned minus one.
+- **Internal Behavior / Modes:** empty menu; two submenus; after removal; null and stale handles.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuItemCount`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!GetMenuItemCountOld`
 - **Callers (325 across corpus):** `cabview!Cab_MergeMenus`, `comctl32!MenuHelp`, `comdlg32!COpenDropDown::_PopulateDropDown`, `comsnap!sub_180014850`, `comuid!sub_180041450`, `comuid!sub_180041980`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemCount(HMENU hMenu)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemCount(HMENU menu)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | Type: HMENU A handle to the menu to be examined. |
+| 0 | `menu` | `HMENU` | `in, opt` | `8/4B` | Handle of the menu or popup containing the entries. This argument may be omitted. |
 
-- **Returns:** Type: int If the function succeeds, the return value specifies the number of items in the menu. If the function fails, the return value is -1. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the item count or minus one for a failed lookup.
+- **Status and boundary behavior** Returns the item count or minus one for a failed lookup.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuItemCount(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuItemCount(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeGetMenuItemCount(menu);
+    return r && *r == 2;
+}
 ```
 
 ### `user32!GetMenuItemID`
 
 **Kind:** `Function` | **Ordinal:** `1893` | **RVA:** `0x6BCD0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenuitemid)
 
-Retrieves the menu item identifier of a menu item located at the specified position in a menu.
+Read the command identifier at a zero-based position. A popup entry has a submenu instead of an ordinary command ID. Returns the command identifier or UINT_MAX for a submenu or an invalid position.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Child menu positions held IDs 501 and 502. The popup entry itself and an out-of-range position returned UINT_MAX.
+- **Internal Behavior / Modes:** command identifier; popup sentinel; past-end position; changed identifiers.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuItemID`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!GetMenuItemIDOld`
 - **Callers (118 across corpus):** `comctl32!MenuHelp`, `comuid!sub_180041980`, `cscui!CContextMenuOnContextMenuArray::HandleMenuMsg2`, `dsquery!sub_180014230`, `edgehtml!Tree::ElementNode::OnInitMenuPopup`, `explorerframe!CBandSiteMenu::HandleMenuMsg2`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetMenuItemID(HMENU hMenu, std::int32_t nPos)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetMenuItemID(HMENU menu, std::int32_t position)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the item whose identifier is to be retrieved. |
-| 1 | `nPos` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based relative position of the menu item whose identifier is to be retrieved. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `position` | `std::int32_t` | `in` | `4/4B` | Zero-based item position in the supplied menu. |
 
-- **Returns:** Type: UINT The return value is the identifier of the specified menu item. If the menu item identifier is NULL or if the specified item opens a submenu, the return value is -1.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the command identifier or UINT_MAX for a submenu or an invalid position.
+- **Status and boundary behavior** Returns the command identifier or UINT_MAX for a submenu or an invalid position.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuItemID(nullptr, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetMenuItemID(HMENU popup)
+{
+    auto r = CbNt::Layers::User32::InvokeGetMenuItemID(popup, 0);
+    return r && *r == 501;
+}
 ```
 
 ### `user32!GetMenuItemInfoA`
 
 **Kind:** `Function` | **Ordinal:** `1894` | **RVA:** `0x43310` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenuiteminfoa)
 
-Retrieves information about a menu item. In `user32.dll`, it accepts 4 parameter(s) (`hmenu`, `item`, `fByPosition`, `mii`); delegates to `ntdll!memset`, `user32!ValidateMENUITEMINFO`; returns `std::int32_t`.
+Retrieve selected fields of a menu entry by position or ID. For a string request, a null text pointer queries the length before the caller supplies storage. Returns nonzero for a successful query or zero on failure. The returned character count excludes the null terminator.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `fMask & 0x10`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Both encodings measured First as five and copied it into six characters. The data mask read the opposite encoding's writes. A malformed size failed. An ID and data query recovered both fields together. Combining MIIM_TYPE and MIIM_STRING was rejected.
+- **Internal Behavior / Modes:** size query; copy string; retrieve application data; bad structure size; ID and data together; incompatible type and string masks.
 - **Direct Callees:** `ntdll!memset`, `user32!ValidateMENUITEMINFO`, `user32!GetMenuItemInfoInternalA`
 - **Callers (19 across corpus):** `inetcomm!CAttMenu::FindItem`, `mfc140!CChevronOwnerDrawMenu::DrawItem`, `mfc140!CMFCWindowsManagerDialog::FillWindowList`, `mfc140!CMFCPopupMenuBar::ImportFromMenu`, `mfc140!CChevronOwnerDrawMenu::MeasureItem`, `mfc140!CMFCToolBarSystemMenuButton::OnDblClk`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemInfoA(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, MENUITEMINFOA* mii)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemInfoA(HMENU menu, std::uint32_t item, std::int32_t byPosition, MENUITEMINFOA* itemInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the menu item. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item to get information about. The meaning of this parameter depends on the value of fByPosition . |
-| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
-| 3 | `mii` | `MENUITEMINFOA*` | `inout` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that specifies the information to retrieve and receives information about the menu item. Note that you must set the cbSize member to sizeof(MENUITEMINFO) before calling this function. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `byPosition` | `std::int32_t` | `in` | `4/4B` | Nonzero treats the item as a zero-based position. Zero treats it as a command ID. |
+| 3 | `itemInfo` | `MENUITEMINFOA*` | `inout` | `8/4B` | Initialize size and mask. For strings, supply a buffer and capacity or a null pointer for a length query. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero for a successful query or zero on failure. The returned character count excludes the null terminator.
+- **Status and boundary behavior** Returns nonzero for a successful query or zero on failure. The returned character count excludes the null terminator.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuItemInfoA(nullptr, 0U, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuItemInfoA(HMENU menu)
+{
+    MENUITEMINFOA info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIIM_STRING;
+    auto r = CbNt::Layers::User32::InvokeGetMenuItemInfoA(menu, 801, FALSE, &info);
+    return r && *r && info.cch == 5;
+}
 ```
 
 ### `user32!GetMenuItemInfoW`
 
 **Kind:** `Function` | **Ordinal:** `1895` | **RVA:** `0x43820` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenuiteminfow)
 
-Retrieves information about a menu item. In `user32.dll`, it accepts 4 parameter(s) (`hmenu`, `item`, `fByPosition`, `mii`); delegates to `ntdll!memset`, `user32!ValidateMENUITEMINFO`; returns `std::int32_t`.
+Retrieve selected fields of a menu entry by position or ID. For a string request, a null text pointer queries the length before the caller supplies storage. Returns nonzero for a successful query or zero on failure. The returned character count excludes the null terminator.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `fMask & 0x10`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Both encodings measured First as five and copied it into six characters. The data mask read the opposite encoding's writes. A malformed size failed. An ID and data query recovered both fields together. Combining MIIM_TYPE and MIIM_STRING was rejected.
+- **Internal Behavior / Modes:** size query; copy string; retrieve application data; bad structure size; ID and data together; incompatible type and string masks.
 - **Direct Callees:** `ntdll!memset`, `user32!ValidateMENUITEMINFO`, `user32!GetMenuItemInfoInternalW`
 - **Callers (263 across corpus):** `applicationframe!sub_18006CCA8`, `applicationframe!sub_18006D0BC`, `applicationframe!sub_18006D280`, `applicationframe!sub_18006DA38`, `cabview!Cab_MergeMenus`, `comctl32!MenuHelp`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemInfoW(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, MENUITEMINFOW* mii)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemInfoW(HMENU menu, std::uint32_t item, std::int32_t byPosition, MENUITEMINFOW* itemInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the menu item. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item to get information about. The meaning of this parameter depends on the value of fByPosition . |
-| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
-| 3 | `mii` | `MENUITEMINFOW*` | `inout` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that specifies the information to retrieve and receives information about the menu item. Note that you must set the cbSize member to sizeof(MENUITEMINFO) before calling this function. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `byPosition` | `std::int32_t` | `in` | `4/4B` | Nonzero treats the item as a zero-based position. Zero treats it as a command ID. |
+| 3 | `itemInfo` | `MENUITEMINFOW*` | `inout` | `8/4B` | Initialize size and mask. For strings, supply a buffer and capacity or a null pointer for a length query. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero for a successful query or zero on failure. The returned character count excludes the null terminator.
+- **Status and boundary behavior** Returns nonzero for a successful query or zero on failure. The returned character count excludes the null terminator.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuItemInfoW(nullptr, 0U, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuItemInfoW(HMENU menu)
+{
+    MENUITEMINFOW info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIIM_STRING;
+    auto r = CbNt::Layers::User32::InvokeGetMenuItemInfoW(menu, 801, FALSE, &info);
+    return r && *r && info.cch == 5;
+}
 ```
 
 ### `user32!GetMenuItemRect`
 
 **Kind:** `Function` | **Ordinal:** `1896` | **RVA:** `0xA32B0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenuitemrect)
 
-Retrieves the bounding rectangle for the specified menu item. In `user32.dll`, it accepts 4 parameter(s) (`hWnd`, `hMenu`, `uItem`, `item`); transitions via `NtUserGetMenuItemRect`; returns `std::int32_t`.
+Obtain the screen-coordinate bounds of a menu item at a zero-based position. Supply the owning window for menu-bar items. Returns nonzero and stores the rectangle on success or zero when the item cannot be located.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Adjacent bar entries had nonempty, ordered rectangles. Position 99 failed both on a menu bar and on an unattached popup with a null window.
+- **Internal Behavior / Modes:** first rectangle; second rectangle; out-of-range position; omitted window.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuItemRect`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserGetMenuItemRect`
 - **Syscall Reach:** `NtUserGetMenuItemRect`
 - **Callers (3 across corpus):** `ieframe!CPopupTracker::_GetSuggestedActPreviewPosition`, `ieframe!ActivitiesUtils::s_GetMenuItemRectFromItemId`, `wmp!sub_1800C2A40`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemRect(HWND hWnd, HMENU hMenu, std::uint32_t uItem, RECT* item)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuItemRect(HWND window, HMENU menu, std::uint32_t position, RECT* itemRect)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window containing the menu. If this value is NULL and the hMenu parameter represents a popup menu, the function will find the menu window. |
-| 1 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to a menu. |
-| 2 | `uItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The zero-based position of the menu item. |
-| 3 | `item` | `RECT*` | `in` | `8/4B` | Type: UINT The zero-based position of the menu item. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Window containing the menu bar. A popup can be queried with a null owner. |
+| 1 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 2 | `position` | `std::uint32_t` | `in` | `4/4B` | Zero-based item position in the supplied menu. |
+| 3 | `itemRect` | `RECT*` | `out` | `8/4B` | Receives the item edges in screen coordinates. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero and stores the rectangle on success or zero when the item cannot be located.
+- **Status and boundary behavior** Returns nonzero and stores the rectangle on success or zero when the item cannot be located.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuItemRect(nullptr, nullptr, 0U, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuItemRect(HWND window, HMENU menu)
+{
+    RECT box{};
+    auto r = CbNt::Layers::User32::InvokeGetMenuItemRect(window, menu, 0, &box);
+    return r && *r && !::IsRectEmpty(&box);
+}
 ```
 
 ### `user32!GetMenuState`
 
 **Kind:** `Function` | **Ordinal:** `1897` | **RVA:** `0x6BD30` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenustate)
 
-Retrieves the menu flags associated with the specified menu item. If the menu item opens a submenu, this function also returns the number of items in the submenu.
+Read the state and type flags for a command or position. For popup entries the result also encodes the number of submenu items. Returns the encoded state or UINT_MAX on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The same entry reported its check mark by position and its cleared state by command. The gray bit followed disabling and a missing command returned UINT_MAX. The unsupported high bit returned UINT_MAX even for a live command. Check that sentinel before testing individual flag bits.
+- **Internal Behavior / Modes:** checked by position; cleared by ID; gray state; unknown ID; unknown lookup flags.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetMenuState`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!GetMenuStateOld`
 - **Callers (58 across corpus):** `comctl32!ShowHideMenuCtl`, `comuid!sub_180041450`, `comuid!sub_180041774`, `edgehtml!CDoc::InsertMenuExt`, `explorerframe!CTheater::Initialize`, `explorerframe!CBandSiteMenu::_CheckUnique`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetMenuState(HMENU hMenu, std::uint32_t uId, std::uint32_t uFlags)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetMenuState(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the menu item whose flags are to be retrieved. |
-| 1 | `uId` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item for which the menu flags are to be retrieved, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uId parameter is interpreted. This parameter can be one of the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `lookupFlags` | `std::uint32_t` | `in` | `4/4B` | MF_BYCOMMAND for an identifier or MF_BYPOSITION for an index. |
 
-- **Returns:** Type: UINT If the specified item does not exist, the return value is -1. If the menu item opens a submenu, the low-order byte of the return value contains the menu flags associated with the item, and the high-order byte contains the number of items in the submenu opened by the item.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the encoded state or UINT_MAX on failure.
+- **Status and boundary behavior** Returns the encoded state or UINT_MAX on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetMenuState(nullptr, 0U, 0U);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetMenuState(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeGetMenuState(menu, 305, MF_BYCOMMAND);
+    return r && *r != UINT_MAX && (*r & MF_CHECKED);
+}
 ```
 
 ### `user32!GetMenuStringA`
 
 **Kind:** `Function` | **Ordinal:** `1898` | **RVA:** `0x43280` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenustringa)
 
-Copies the text string of the specified menu item into the specified buffer. Note The GetMenuString function has been superseded. Use the GetMenuItemInfo function to retrieve the menu item text.
+Read the text of a command or position. Passing a null destination and a zero capacity queries the length. A populated destination must also hold a terminator. Text uses ANSI bytes. Returns the number of characters excluding the terminator or zero on failure. A short buffer receives a truncated label.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Both encodings measured Delta as five and copied it into six characters. Capacity three reduced Echo to Ec. An absent identifier returned zero. An unassigned high bit did not change the string selection. A missing command left ERROR_MENU_ITEM_NOT_FOUND in the ANSI case.
+- **Internal Behavior / Modes:** query length by ID; copy by position; truncate label; missing command; unknown bit with live entry.
 - **Direct Callees:** `ntdll!memset`, `user32!GetMenuItemInfoInternalA`
 - **Callers (11 across corpus):** `inetcomm!CFmtBar::OnWMCommand`, `mfc140!AfxMergeMenus`, `mfc140!AfxOleSetEditMenu`, `mfc140!CMenu::GetMenuStringA`, `mfc140d!AfxMergeMenus`, `mfc140d!CMenu::GetMenuStringA`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuStringA(HMENU hMenu, std::uint32_t uIDItem, char* string, std::int32_t cchMax, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuStringA(HMENU menu, std::uint32_t item, char* labelBuffer, std::int32_t capacity, std::uint32_t lookupFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu. |
-| 1 | `uIDItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be changed, as determined by the uFlag parameter. |
-| 2 | `string` | `char*` | `out, opt` | `8/4B` | Type: LPTSTR The buffer that receives the null-terminated string. If the string is as long or longer than lpString , the string is truncated and the terminating null character is added. If lpString is NULL , the function returns the length of the menu string. |
-| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied. If the string is longer than the maximum specified in the nMaxCount parameter, the extra characters are truncated. If nMaxCount is 0, the function returns the length of the menu string. |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uIDItem parameter is interpreted. This parameter must be one of the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `labelBuffer` | `char*` | `out, opt` | `8/4B` | Receives the label. Pass null with zero capacity to ask for the required text length. Strings use ANSI bytes. |
+| 3 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
+| 4 | `lookupFlags` | `std::uint32_t` | `in` | `4/4B` | MF_BYCOMMAND for an identifier or MF_BYPOSITION for an index. |
 
-- **Returns:** Type: int If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. If the specified item is not of type MIIM_STRING or MFT_STRING , then the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the number of characters excluding the terminator or zero on failure. A short buffer receives a truncated label.
+- **Status and boundary behavior** Both encodings measured Delta as five and copied it into six characters. Capacity three reduced Echo to Ec. An absent identifier returned zero. An unassigned high bit did not change the string selection. A missing command left ERROR_MENU_ITEM_NOT_FOUND in the ANSI case.
 ```cpp
-char stringBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetMenuStringA(nullptr, 0U, stringBuf, 0, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuStringA(HMENU menu)
+{
+    char text[6]{};
+    auto r = CbNt::Layers::User32::InvokeGetMenuStringA(menu, 305, text, 6, MF_BYCOMMAND);
+    return r && *r == 5 && text[5] == 0;
+}
 ```
 
 ### `user32!GetMenuStringW`
 
 **Kind:** `Function` | **Ordinal:** `1899` | **RVA:** `0x43700` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmenustringw)
 
-Copies the text string of the specified menu item into the specified buffer. Note The GetMenuString function has been superseded. Use the GetMenuItemInfo function to retrieve the menu item text.
+Read the text of a command or position. Passing a null destination and a zero capacity queries the length. A populated destination must also hold a terminator. Text uses UTF-16 code units. Returns the number of characters excluding the terminator or zero on failure. A short buffer receives a truncated label.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Both encodings measured Delta as five and copied it into six characters. Capacity three reduced Echo to Ec. An absent identifier returned zero. An unassigned high bit did not change the string selection. A missing command left ERROR_MENU_ITEM_NOT_FOUND in the ANSI case.
+- **Internal Behavior / Modes:** query length by ID; copy by position; truncate label; missing command; unknown bit with live entry.
 - **Direct Callees:** `ntdll!memset`, `user32!GetMenuItemInfoInternalW`
 - **Callers (39 across corpus):** `comuid!sub_180041CE0`, `cscui!CContextMenuOnContextMenuArray::QueryContextMenu`, `dsquery!sub_18000A7C8`, `dsquery!sub_18001DF78`, `explorerframe!FileExplorerTelemetry::ContextMenuActionDetails::Com`, `explorerframe!CContextMenuOnContextMenuArray::QueryContextMenu`
-- **Signature:** `std::int32_t CBNT_WINAPI GetMenuStringW(HMENU hMenu, std::uint32_t uIDItem, wchar_t* string, std::int32_t cchMax, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetMenuStringW(HMENU menu, std::uint32_t item, wchar_t* labelBuffer, std::int32_t capacity, std::uint32_t lookupFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu. |
-| 1 | `uIDItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be changed, as determined by the uFlag parameter. |
-| 2 | `string` | `wchar_t*` | `out, opt` | `8/4B` | Type: LPTSTR The buffer that receives the null-terminated string. If the string is as long or longer than lpString , the string is truncated and the terminating null character is added. If lpString is NULL , the function returns the length of the menu string. |
-| 3 | `cchMax` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum length, in characters, of the string to be copied. If the string is longer than the maximum specified in the nMaxCount parameter, the extra characters are truncated. If nMaxCount is 0, the function returns the length of the menu string. |
-| 4 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uIDItem parameter is interpreted. This parameter must be one of the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `labelBuffer` | `wchar_t*` | `out, opt` | `8/4B` | Receives the label. Pass null with zero capacity to ask for the required text length. Strings use UTF-16 code units. |
+| 3 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
+| 4 | `lookupFlags` | `std::uint32_t` | `in` | `4/4B` | MF_BYCOMMAND for an identifier or MF_BYPOSITION for an index. |
 
-- **Returns:** Type: int If the function succeeds, the return value specifies the number of characters copied to the buffer, not including the terminating null character. If the function fails, the return value is zero. If the specified item is not of type MIIM_STRING or MFT_STRING , then the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the number of characters excluding the terminator or zero on failure. A short buffer receives a truncated label.
+- **Status and boundary behavior** Both encodings measured Delta as five and copied it into six characters. Capacity three reduced Echo to Ec. An absent identifier returned zero. An unassigned high bit did not change the string selection. A missing command left ERROR_MENU_ITEM_NOT_FOUND in the ANSI case.
 ```cpp
-wchar_t stringBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetMenuStringW(nullptr, 0U, stringBuf, 0, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetMenuStringW(HMENU menu)
+{
+    wchar_t text[6]{};
+    auto r = CbNt::Layers::User32::InvokeGetMenuStringW(menu, 305, text, 6, MF_BYCOMMAND);
+    return r && *r == 5 && text[5] == 0;
+}
 ```
 
 ### `user32!GetMessageA`
@@ -13672,48 +13955,56 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1908` | **RVA:** `0x7A3B0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getnextdlggroupitem)
 
-Retrieves a handle to the first control in a group of controls that precedes (or follows) the specified control in a dialog box.
+Move forward or backward among controls in the same dialog group. WS_GROUP marks a group boundary. An omitted starting handle begins traversal at the group edge. Returns the selected handle or null for an invalid dialog.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Forward and reverse traversal linked the two radio buttons. On an empty parent, a null starting handle yielded the parent itself.
+- **Internal Behavior / Modes:** forward within group; reverse within group; no starting control; expired parent.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!_GetNextDlgGroupItem`
 - **Callers (10 across corpus):** `mfc140!CMFCButton::CheckNextPrevRadioButton`, `mfc140!COccManager::IsDialogMessageA`, `mfc140!CMFCButton::UncheckRadioButtonsInGroup`, `mfc140d!CWnd::GetNextDlgGroupItem`, `mfc140u!CMFCButton::CheckNextPrevRadioButton`, `mfc140u!COccManager::IsDialogMessageW`
-- **Signature:** `HWND CBNT_WINAPI GetNextDlgGroupItem(HWND hDlg, HWND hCtl, std::int32_t bPrevious)`
+- **Signature:** `HWND CBNT_WINAPI GetNextDlgGroupItem(HWND dialog, HWND startControl, std::int32_t previous)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box to be searched. |
-| 1 | `hCtl` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the control to be used as the starting point for the search. If this parameter is NULL , the function uses the last (or first) control in the dialog box as the starting point for the search. |
-| 2 | `bPrevious` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates how the function is to search the group of controls in the dialog box. If this parameter is TRUE , the function searches for the previous control in the group. If it is FALSE , the function searches for the next control in the group. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `startControl` | `HWND` | `in, opt` | `8/4B` | Existing child at which to start, or null to start at an edge of the traversal order. |
+| 2 | `previous` | `std::int32_t` | `in` | `4/4B` | Nonzero searches backward. Zero searches forward. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the previous (or next) control in the group of controls. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the selected handle or null for an invalid dialog.
+- **Status and boundary behavior** Returns the selected handle or null for an invalid dialog.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetNextDlgGroupItem(nullptr, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetNextDlgGroupItem(HWND dialog, HWND first, HWND second)
+{
+    auto r = CbNt::Layers::User32::InvokeGetNextDlgGroupItem(dialog, first, FALSE);
+    return r && *r == second;
+}
 ```
 
 ### `user32!GetNextDlgTabItem`
 
 **Kind:** `Function` | **Ordinal:** `1909` | **RVA:** `0x35340` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getnextdlgtabitem)
 
-Retrieves a handle to the first control that has the WS_TABSTOP style that precedes (or follows) the specified control.
+Find the next or previous control eligible for keyboard tab navigation. The child order and WS_TABSTOP determine the traversal. Returns the selected control or null on failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The second button followed the first and preceded the check box. A null starting handle selected the first tab stop. An expired parent yielded null.
+- **Internal Behavior / Modes:** forward tab; reverse tab; initial tab stop; expired dialog.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!_GetNextDlgTabItem`
 - **Callers (47 across corpus):** `certenrollui!NativePageHost::OnTabTrap`, `certenrollui!PageViewer::WndProc`, `comctl32!sub_180015678`, `comdlg32!CFileOpenSave::_IsNextTabStopExplorerBrowser`, `console!ColorTableControlProc`, `cryptui!ArrowCursorSubclassProc`
-- **Signature:** `HWND CBNT_WINAPI GetNextDlgTabItem(HWND hDlg, HWND hCtl, std::int32_t bPrevious)`
+- **Signature:** `HWND CBNT_WINAPI GetNextDlgTabItem(HWND dialog, HWND startControl, std::int32_t previous)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box to be searched. |
-| 1 | `hCtl` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the control to be used as the starting point for the search. If this parameter is NULL , the function fails. |
-| 2 | `bPrevious` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates how the function is to search the dialog box. If this parameter is TRUE , the function searches for the previous control in the dialog box. If this parameter is FALSE , the function searches for the next control in the dialog box. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `startControl` | `HWND` | `in, opt` | `8/4B` | Existing child at which to start, or null to start at an edge of the traversal order. |
+| 2 | `previous` | `std::int32_t` | `in` | `4/4B` | Nonzero searches backward. Zero searches forward. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is the window handle of the previous (or next) control that has the WS_TABSTOP style set. If the function fails, the return value is NULL . To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the selected control or null on failure.
+- **Status and boundary behavior** Returns the selected control or null on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetNextDlgTabItem(nullptr, nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetNextDlgTabItem(HWND dialog, HWND first, HWND second)
+{
+    auto r = CbNt::Layers::User32::InvokeGetNextDlgTabItem(dialog, second, TRUE);
+    return r && *r == first;
+}
 ```
 
 ### `user32!GetOpenClipboardWindow`
@@ -13739,23 +14030,27 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1911` | **RVA:** `0x265F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getparent)
 
-Retrieves a handle to the specified window's parent or owner. To retrieve a handle to a specified ancestor, use the GetAncestor function.
+Obtain the parent of a child window or the owner of a popup. Use GetAncestor with GA_PARENT when owner relationships must be excluded. Returns the related window handle or null if there is no such relationship or the handle is invalid.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The child resolved to its own parent. The unowned parent and a destroyed child both yielded null.
+- **Internal Behavior / Modes:** child to parent; unowned top level; expired handle.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `win32u!NtUserValidateHandleSecure`, `user32!ValidateHwnd`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2,776 across corpus):** `aclui!CCheckList::AddItem`, `aclui!CPermPage::AddPrincipalToList`, `aclui!CACEEditorRoot::EndDialog`, `aclui!CPermPage::EnumerateAcl`, `aclui!CCheckList::GetColumnDescriptions`, `aclui!CAdvancedDialogRoot::InitControls`
-- **Signature:** `HWND CBNT_WINAPI GetParent(HWND hWnd)`
+- **Signature:** `HWND CBNT_WINAPI GetParent(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose parent window handle is to be retrieved. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: HWND If the window is a child window, the return value is a handle to the parent window.
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the related window handle or null if there is no such relationship or the handle is invalid.
+- **Status and boundary behavior** Returns the related window handle or null if there is no such relationship or the handle is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetParent(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetParent(HWND child, HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeGetParent(child);
+    return r && *r == parent;
+}
 ```
 
 ### `user32!GetPhysicalCursorPos`
@@ -14629,48 +14924,56 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1941` | **RVA:** `0x2B460` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getpropa)
 
-Retrieves a data handle from the property list of the specified window. The character string identifies the handle to be retrieved. The string and handle must have been added to the property list by a previous call to the SetProp function.
+Look up a named property or atom in a window's property list. The value belongs to the application that supplied it. Returns the stored handle or null for an absent property. A stored null value is not distinguishable by this result alone.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The other encoding retrieved the exact pointer placed on the first child. The same name on another window returned null.
+- **Internal Behavior / Modes:** absent property; cross-encoding lookup; isolated sibling; stored null.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!InitializeUnicodeString`, `win32u!NtUserGetProp2`, `ntdll!RtlFreeAnsiString`, `win32u!NtUserGetProp`, `kernel32!GlobalFindAtomA`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `user32!GetCurrentThreadDesktopHwnd`, `user32!UserWindowPropMangerClassA::GetUserWindowProp`
 - **Syscall Reach:** `NtUserGetProp2`, `NtUserGetProp`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`
 - **Callers (20 across corpus):** `ieframe!SHRemoveDefaultDialogFont`, `ieframe!SHSetDefaultDialogFont`, `inetcomm!CFmtBar::ComboBoxSubProc`, `inetcomm!CFmtBar::EditSubProc`, `inetcomm!CAttMenu::ExtSubClassProc`, `inetcomm!CFmtBar::ToolbarSubProc`
-- **Signature:** `HANDLE CBNT_WINAPI GetPropA(HWND hWnd, const char* string)`
+- **Signature:** `HANDLE CBNT_WINAPI GetPropA(HWND window, const char* propertyName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be searched. |
-| 1 | `string` | `const char*` | `in` | `8/4B` | Type: LPCTSTR An atom that identifies a string. If this parameter is an atom, it must have been created by using the GlobalAddAtom function. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `propertyName` | `const char*` | `in` | `8/4B` | Null-terminated property name or integer atom identifying an entry on this window. Strings use ANSI bytes. |
 
-- **Returns:** Type: HANDLE If the property list contains the string, the return value is the associated data handle. Otherwise, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`
+- **Returns:** Returns the stored handle or null for an absent property. A stored null value is not distinguishable by this result alone.
+- **Status and boundary behavior** Returns the stored handle or null for an absent property. A stored null value is not distinguishable by this result alone.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPropA(nullptr, "");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetPropA(HWND window, HANDLE expected)
+{
+    auto r = CbNt::Layers::User32::InvokeGetPropA(window, "SampleTag");
+    return r && *r == expected;
+}
 ```
 
 ### `user32!GetPropW`
 
 **Kind:** `Function` | **Ordinal:** `1942` | **RVA:** `0x2B5B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getpropw)
 
-Retrieves a data handle from the property list of the specified window. The character string identifies the handle to be retrieved. The string and handle must have been added to the property list by a previous call to the SetProp function.
+Look up a named property or atom in a window's property list. The value belongs to the application that supplied it. Returns the stored handle or null for an absent property. A stored null value is not distinguishable by this result alone.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The other encoding retrieved the exact pointer placed on the first child. The same name on another window returned null.
+- **Internal Behavior / Modes:** absent property; cross-encoding lookup; isolated sibling; stored null.
 - **Direct Callees:** `win32u!NtUserGetProp`, `win32u!NtUserValidateHandleSecure`, `ntdll!RtlSetLastWin32Error`, `user32!InitializeUnicodeString`, `win32u!NtUserGetProp2`, `ntdll!RtlFreeAnsiString`, `kernel32!GlobalFindAtomW`, `win32u!NtUserMapDesktopObject`, `user32!GetCurrentThreadDesktopHwnd`, `user32!UserWindowPropMangerClassW::GetUserWindowProp`
 - **Syscall Reach:** `NtUserGetProp`, `NtUserValidateHandleSecure`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (692 across corpus):** `activationmanager!CallerIdentity::GetWeakWindowAppId`, `applicationframe!sub_18005F47C`, `applicationframe!sub_18006D174`, `applicationframe!sub_18006D280`, `applicationframe!sub_18006DC78`, `applicationframe!sub_18006EB70`
-- **Signature:** `HANDLE CBNT_WINAPI GetPropW(HWND hWnd, const wchar_t* string)`
+- **Signature:** `HANDLE CBNT_WINAPI GetPropW(HWND window, const wchar_t* propertyName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be searched. |
-| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR An atom that identifies a string. If this parameter is an atom, it must have been created by using the GlobalAddAtom function. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `propertyName` | `const wchar_t*` | `in` | `8/4B` | Null-terminated property name or integer atom identifying an entry on this window. Strings use UTF-16 code units. |
 
-- **Returns:** Type: HANDLE If the property list contains the string, the return value is the associated data handle. Otherwise, the return value is NULL .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_INVALID_PARAMETER`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`
+- **Returns:** Returns the stored handle or null for an absent property. A stored null value is not distinguishable by this result alone.
+- **Status and boundary behavior** Returns the stored handle or null for an absent property. A stored null value is not distinguishable by this result alone.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetPropW(nullptr, L"");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetPropW(HWND window, HANDLE expected)
+{
+    auto r = CbNt::Layers::User32::InvokeGetPropW(window, L"SampleTag");
+    return r && *r == expected;
+}
 ```
 
 ### `user32!GetQueueStatus`
@@ -14911,102 +15214,122 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1952` | **RVA:** `0x6CBF0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getscrollbarinfo)
 
-The GetScrollBarInfo function retrieves information about the specified scroll bar.
+Retrieve the on-screen bounds, thumb layout and accessibility states of a scroll bar. Identify the control or standard bar by its object ID. Returns nonzero and fills SCROLLBARINFO or zero when the size or selector is invalid.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The control had nonempty bounds. The disabled upper arrow appeared on the vertical bar only. A zero cbSize and an unsupported ID failed.
+- **Internal Behavior / Modes:** control object; vertical state; horizontal state; bad size; unsupported object.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!GetObjectIdString`, `user32!Scrollbar::GetFnidString`, `user32!WPP_SF_qsls`, `user32!MicrosoftTelemetryAssertTriggeredArgs`, `user32!GetRealWindowOwner`, `kernel32!GetCurrentProcessId`, `win32u!NtUserGetScrollBarInfo`, `user32!WPP_SF_q`, `user32!Scrollbar::GetScrollBarInfo`
 - **Syscall Reach:** `NtUserGetScrollBarInfo`
 - **Callers (8 across corpus):** `explorerframe!LineScroller::_UpdateScrollbarMetrics`, `ninput!CGenericPanner::_CheckIfOverScrollbar`, `ninput!CListViewPanner::_CheckIfOverScrollbar`, `uiamanager!BasicHwndUtils::IsScrollable`, `uiautomationcore!BasicHwndUtils::IsScrollable`, `uiautomationcore!HwndProxy::IsScrollable`
-- **Signature:** `std::int32_t CBNT_WINAPI GetScrollBarInfo(HWND hwnd, std::int32_t idObject, SCROLLBARINFO* psbi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetScrollBarInfo(HWND window, std::int32_t scrollObject, SCROLLBARINFO* barInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a window associated with the scroll bar whose information is to be retrieved. |
-| 1 | `idObject` | `std::int32_t` | `in` | `4/4B` | Type: LONG Specifies the scroll bar object. This parameter can be one of the following values. |
-| 2 | `psbi` | `SCROLLBARINFO*` | `out` | `8/4B` | Type: PSCROLLBARINFO Pointer to a SCROLLBARINFO structure to receive the information. Before calling GetScrollBarInfo , set the cbSize member to sizeof ( SCROLLBARINFO ). |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `scrollObject` | `std::int32_t` | `in` | `4/4B` | OBJID_CLIENT for the control or OBJID_VSCROLL or OBJID_HSCROLL for a standard bar. |
+| 2 | `barInfo` | `SCROLLBARINFO*` | `inout` | `8/4B` | Set cbSize first. Receives bounds, thumb positions and accessibility states of the bar components. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero and fills SCROLLBARINFO or zero when the size or selector is invalid.
+- **Status and boundary behavior** Returns nonzero and fills SCROLLBARINFO or zero when the size or selector is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetScrollBarInfo(nullptr, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetScrollBarInfo(HWND view)
+{
+    SCROLLBARINFO info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetScrollBarInfo(view, OBJID_VSCROLL, &info);
+    return r && *r && !::IsRectEmpty(&info.rcScrollBar);
+}
 ```
 
 ### `user32!GetScrollInfo`
 
 **Kind:** `Function` | **Ordinal:** `1953` | **RVA:** `0xC310` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getscrollinfo)
 
-The GetScrollInfo function retrieves the parameters of a scroll bar, including the minimum and maximum scrolling positions, the page size, and the position of the scroll box (thumb).
+Read selected range, page and position fields into a SCROLLINFO record. Initialize its size and request mask before querying. Returns nonzero if the requested information was read and zero on failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. SIF_ALL exposed the constrained vertical position. SIF_POS preserved unrequested range fields on the control. A one-byte cbSize and selector 0x58 failed. An unassigned high mask bit also caused the position query to fail.
+- **Internal Behavior / Modes:** all fields; position only; bad size; unsupported selector; unsupported mask bit.
 - **Direct Callees:** `user32!IsInsideUserApiHook`, `user32!_BeginIfHookedUserApiHook`, `user32!_EndUserApiHook`, `ntdll!RtlIsThreadWithinLoaderCallout`, `win32u!NtUserLoadUserApiHook`
 - **Syscall Reach:** `NtUserLoadUserApiHook`
 - **Callers (77 across corpus):** `aclui!CCheckList::GetTopIndex`, `aclui!CCheckList::MsgVScroll`, `aclui!CCheckList::WindowProc`, `appverifui!PropertyDlgProc`, `comctl32!FlatSB_GetScrollInfo`, `comctl32!InitializeFlatSB`
-- **Signature:** `std::int32_t CBNT_WINAPI GetScrollInfo(HWND hwnd, std::int32_t nBar, SCROLLINFO* scrollInfo)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetScrollInfo(HWND window, std::int32_t bar, SCROLLINFO* scrollInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a scroll bar control or a window with a standard scroll bar, depending on the value of the fnBar parameter. |
-| 1 | `nBar` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the type of scroll bar for which to retrieve parameters. This parameter can be one of the following values. |
-| 2 | `scrollInfo` | `SCROLLINFO*` | `inout` | `8/4B` | Type: LPSCROLLINFO Pointer to a SCROLLINFO structure. Before calling GetScrollInfo , set the cbSize member to sizeof ( SCROLLINFO ), and set the fMask member to specify the scroll bar parameters to retrieve. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::int32_t` | `in` | `4/4B` | SB_HORZ or SB_VERT for a standard bar, or SB_CTL for a scroll-bar control. |
+| 2 | `scrollInfo` | `SCROLLINFO*` | `inout` | `8/4B` | Set cbSize and fMask. Receives just the requested scroll range, page and positions. |
 
-- **Returns:** Type: BOOL If the function retrieved any values, the return value is nonzero. If the function does not retrieve any values, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero if the requested information was read and zero on failure.
+- **Status and boundary behavior** Returns nonzero if the requested information was read and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetScrollInfo(nullptr, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetScrollInfo(HWND view)
+{
+    SCROLLINFO info{};
+    info.cbSize = sizeof(info);
+    info.fMask = SIF_POS;
+    auto r = CbNt::Layers::User32::InvokeGetScrollInfo(view, SB_VERT, &info);
+    return r && *r && info.nPos == 56;
+}
 ```
 
 ### `user32!GetScrollPos`
 
 **Kind:** `Function` | **Ordinal:** `1954` | **RVA:** `0xA78F0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getscrollpos)
 
-The GetScrollPos function retrieves the current position of the scroll box (thumb) in the specified scroll bar.
+Read the thumb position of a control or one of the standard scroll bars. A page wider than one unit can lower the largest reachable position. Returns the current position or zero on failure. Zero can also be an ordinary position.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The control clamped to -40 and the horizontal bar to 65. The vertical readback followed a change to 13. Unsupported selectors and destroyed handles produced zero.
+- **Internal Behavior / Modes:** control minimum; horizontal maximum; vertical position; bad selector; expired handle.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!Scrollbar::GetFnidString`, `user32!GetScrollbarTypeString`, `user32!WPP_SF_qsls`, `user32!IsNonClientScrollBarCode`, `user32!MicrosoftTelemetryAssertTriggeredArgs`, `user32!GetRealWindowOwner`, `kernel32!GetCurrentProcessId`, `ntdll!RtlSetLastWin32Error`, `user32!WPP_SF_d`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (60 across corpus):** `comctl32!FlatSB_GetScrollPos`, `mfc140!DDX_Scroll`, `mfc140!CSplitterWnd::DoScroll`, `mfc140!CSplitterWnd::DoScrollBy`, `mfc140!CWnd::GetScrollPos`, `mfc140!CSplitterWnd::OnHScroll`
-- **Signature:** `std::int32_t CBNT_WINAPI GetScrollPos(HWND hWnd, std::int32_t nBar)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetScrollPos(HWND window, std::int32_t bar)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a scroll bar control or a window with a standard scroll bar, depending on the value of the nBar parameter. |
-| 1 | `nBar` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the scroll bar to be examined. This parameter can be one of the following values. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::int32_t` | `in` | `4/4B` | SB_HORZ or SB_VERT for a standard bar, or SB_CTL for a scroll-bar control. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the current position of the scroll box. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `ERROR_NO_SCROLLBARS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the current position or zero on failure. Zero can also be an ordinary position.
+- **Status and boundary behavior** Returns the current position or zero on failure. Zero can also be an ordinary position.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetScrollPos(nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetScrollPos(HWND control)
+{
+    auto r = CbNt::Layers::User32::InvokeGetScrollPos(control, SB_CTL);
+    return r && *r == 16;
+}
 ```
 
 ### `user32!GetScrollRange`
 
 **Kind:** `Function` | **Ordinal:** `1955` | **RVA:** `0xA7B70` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getscrollrange)
 
-The GetScrollRange function retrieves the current minimum and maximum scroll box (thumb) positions for the specified scroll bar. Note The GetScrollRange function is provided for compatibility only. New applications should use the GetScrollInfo function.
+Copy both inclusive endpoints of the selected scroll bar to caller-owned integers. Each standard bar and a separate scroll-bar control can have independent limits. Returns nonzero on success and zero when the selected range cannot be read.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The control retained -40 through 120. Horizontal and vertical bars reported distinct minima. An unsupported selector and an expired handle returned false.
+- **Internal Behavior / Modes:** control range; horizontal range; vertical range; unknown selector; expired handle.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!Scrollbar::GetFnidString`, `user32!GetScrollbarTypeString`, `user32!WPP_SF_qsls`, `user32!IsNonClientScrollBarCode`, `user32!MicrosoftTelemetryAssertTriggeredArgs`, `user32!GetRealWindowOwner`, `kernel32!GetCurrentProcessId`, `ntdll!RtlSetLastWin32Error`, `user32!WPP_SF_d`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (14 across corpus):** `comctl32!FlatSB_GetScrollRange`, `mfc140!CWnd::GetScrollRange`, `mfc140d!CScrollBar::GetScrollRange`, `mfc140d!CWnd::GetScrollRange`, `mfc140u!CWnd::GetScrollRange`, `mfc140ud!CScrollBar::GetScrollRange`
-- **Signature:** `std::int32_t CBNT_WINAPI GetScrollRange(HWND hWnd, std::int32_t nBar, std::int32_t* minPos, std::int32_t* maxPos)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetScrollRange(HWND window, std::int32_t bar, std::int32_t* minimum, std::int32_t* maximum)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a scroll bar control or a window with a standard scroll bar, depending on the value of the nBar parameter. |
-| 1 | `nBar` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the scroll bar from which the positions are retrieved. This parameter can be one of the following values. |
-| 2 | `minPos` | `std::int32_t*` | `out` | `8/4B` | Type: LPINT Pointer to the integer variable that receives the minimum position. |
-| 3 | `maxPos` | `std::int32_t*` | `out` | `8/4B` | Type: LPINT Pointer to the integer variable that receives the maximum position. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::int32_t` | `in` | `4/4B` | SB_HORZ or SB_VERT for a standard bar, or SB_CTL for a scroll-bar control. |
+| 2 | `minimum` | `std::int32_t*` | `out` | `8/4B` | Receives the inclusive lower limit of the selected bar. |
+| 3 | `maximum` | `std::int32_t*` | `out` | `8/4B` | Receives the inclusive upper limit of the selected bar. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_NO_SCROLLBARS`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero on success and zero when the selected range cannot be read.
+- **Status and boundary behavior** Returns nonzero on success and zero when the selected range cannot be read.
 ```cpp
-std::int32_t minPosVal{};
-std::int32_t maxPosVal{};
-const auto res = CbNt::Layers::User32::InvokeGetScrollRange(nullptr, 0, &minPosVal, &maxPosVal);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetScrollRange(HWND control)
+{
+    int lo{}, hi{};
+    auto r = CbNt::Layers::User32::InvokeGetScrollRange(control, SB_CTL, &lo, &hi);
+    return r && *r && lo == -40 && hi == 120;
+}
 ```
 
 ### `user32!GetSendMessageReceiver`
@@ -15073,23 +15396,27 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1959` | **RVA:** `0x6BDA0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsubmenu)
 
-Retrieves a handle to the drop-down menu or submenu activated by the specified menu item.
+Find the submenu attached to a zero-based position in a parent menu. The returned handle is borrowed while the entry remains attached. Returns the submenu handle or null if the position has no submenu.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Positions zero and one returned the original popup handles. Position two was beyond the two entries and returned null.
+- **Internal Behavior / Modes:** first popup; second popup; past last item.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetSubMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!GetSubMenuOld`
 - **Callers (287 across corpus):** `applicationframe!sub_18005F790`, `appverifui!DoContextMenu`, `appverifui!DoLogContextMenu`, `azroleui!sub_1800076D8`, `cabview!CCabItemMenu::QueryContextMenu`, `certmgr!sub_18007DD20`
-- **Signature:** `HMENU CBNT_WINAPI GetSubMenu(HMENU hMenu, std::int32_t nPos)`
+- **Signature:** `HMENU CBNT_WINAPI GetSubMenu(HMENU menu, std::int32_t position)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu. |
-| 1 | `nPos` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based relative position in the specified menu of an item that activates a drop-down menu or submenu. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `position` | `std::int32_t` | `in` | `4/4B` | Zero-based item position in the supplied menu. |
 
-- **Returns:** Type: HMENU If the function succeeds, the return value is a handle to the drop-down menu or submenu activated by the menu item. If the menu item does not activate a drop-down menu or submenu, the return value is NULL .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the submenu handle or null if the position has no submenu.
+- **Status and boundary behavior** Returns the submenu handle or null if the position has no submenu.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetSubMenu(nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetSubMenu(HMENU root, HMENU child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetSubMenu(root, 0);
+    return r && *r == child;
+}
 ```
 
 ### `user32!GetSysColor`
@@ -15162,24 +15489,28 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1963` | **RVA:** `0xA3340` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmenu)
 
-Enables the application to access the window menu (also known as the system menu or the control menu) for copying and modifying.
+Obtain the modifiable window menu or revert the current copy to the default system menu. The Boolean selector determines which operation occurs. Returns a borrowed menu handle for retrieval. Reversion returns null by design. An invalid target can also return null.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~18 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The retrieved copy passed IsMenu. Reversion returned null, as did an ordinary query against a destroyed window.
+- **Internal Behavior / Modes:** retrieve private menu; revert copy; expired target.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::GetSystemMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserGetSystemMenu`
 - **Syscall Reach:** `NtUserGetSystemMenu`
 - **Callers (80 across corpus):** `applicationframe!sub_18005B9A0`, `cmdial32!DialogFunc`, `cmdial32!sub_18000FA20`, `comctl32!ShowHideMenuCtl`, `comdlg32!CPrintDialog::CPrintDialog`, `comdlg32!CFileOpenSave::_InitOpenSaveDialog`
-- **Signature:** `HMENU CBNT_WINAPI GetSystemMenu(HWND hWnd, std::int32_t bRevert)`
+- **Signature:** `HMENU CBNT_WINAPI GetSystemMenu(HWND window, std::int32_t revert)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window that will own a copy of the window menu. |
-| 1 | `bRevert` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The action to be taken. If this parameter is FALSE , GetSystemMenu returns a handle to the copy of the window menu currently in use. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Window whose default or customized system menu is requested. |
+| 1 | `revert` | `std::int32_t` | `in` | `4/4B` | Nonzero discards the customized copy. Zero obtains the current window menu. |
 
-- **Returns:** Type: HMENU If the bRevert parameter is FALSE , the return value is a handle to a copy of the window menu. If the bRevert parameter is TRUE , the return value is NULL .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a borrowed menu handle for retrieval. Reversion returns null by design. An invalid target can also return null.
+- **Status and boundary behavior** Returns a borrowed menu handle for retrieval. Reversion returns null by design. An invalid target can also return null.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetSystemMenu(nullptr, 0);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetSystemMenu(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeGetSystemMenu(parent, FALSE);
+    return r && *r && ::IsMenu(*r);
+}
 ```
 
 ### `user32!GetSystemMetrics`
@@ -15367,24 +15698,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1972` | **RVA:** `0x724E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-gettitlebarinfo)
 
-Retrieves information about the specified title bar. In `user32.dll`, it accepts 2 parameter(s) (`hwnd`, `pti`); transitions via `NtUserGetTitleBarInfo`; returns `std::int32_t`.
+Read title-bar bounds and accessibility state for a window into a size-tagged TITLEBARINFO structure. Returns nonzero on success and zero if the request is invalid.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The captioned parent had a nonempty title rectangle. A zero cbSize and a destroyed handle each returned false.
+- **Internal Behavior / Modes:** caption rectangle; missing size; stale handle.
 - **Direct Callees:** `win32u!NtUserGetTitleBarInfo`
 - **Syscall Reach:** `NtUserGetTitleBarInfo`
 - **Callers (5 across corpus):** `dwmghost!sub_1800067B4`, `ieframe!GetCaptionHeight`, `ieframe!CClientCaption::IsSysMenuRegion`, `uiribbon!sub_18015CD10`, `uxtheme!NcCanClose`
-- **Signature:** `std::int32_t CBNT_WINAPI GetTitleBarInfo(HWND hwnd, TITLEBARINFO* pti)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetTitleBarInfo(HWND window, TITLEBARINFO* titleBarInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the title bar whose information is to be retrieved. |
-| 1 | `pti` | `TITLEBARINFO*` | `inout` | `8/4B` | Type: PTITLEBARINFO A pointer to a TITLEBARINFO structure to receive the information. Note that you must set the cbSize member to sizeof(TITLEBARINFO) before calling this function. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `titleBarInfo` | `TITLEBARINFO*` | `inout` | `8/4B` | Initialize cbSize. Receives the title bar's screen rectangle and accessibility state array. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero if the request is invalid.
+- **Status and boundary behavior** Returns nonzero on success and zero if the request is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetTitleBarInfo(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetTitleBarInfo(HWND parent)
+{
+    TITLEBARINFO info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetTitleBarInfo(parent, &info);
+    return r && *r && !::IsRectEmpty(&info.rcTitleBar);
+}
 ```
 
 ### `user32!GetTopLevelWindow`
@@ -15413,23 +15750,27 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1974` | **RVA:** `0x10810` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-gettopwindow)
 
-Examines the Z order of the child windows associated with the specified parent window and retrieves a handle to the child window at the top of the Z order.
+Find the first child of a parent in Z order. A null parent selects the top-level window list. Returns the first window handle or null if the list is empty or the parent is invalid.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The first button was the top child. A button without children and an expired parent both returned null.
+- **Internal Behavior / Modes:** first child; leaf control; expired parent.
 - **Direct Callees:** `user32!GetWindowWorker`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserValidateHandleSecure`, `user32!GetCurrentThreadDesktopWindow`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (57 across corpus):** `dskquoui!DetailsView::Finder::ConnectToolbarCombo`, `edgehtml!SendTridentOptionsChanged`, `iedkcs32!sub_18001CDB0`, `ieframe!SearchAllWindowsForTopMostIEWindow`, `ieframe!SearchAllWindowsForTopMostIEWindowx`, `ipsmsnap!sub_180042F20`
-- **Signature:** `HWND CBNT_WINAPI GetTopWindow(HWND hWnd)`
+- **Signature:** `HWND CBNT_WINAPI GetTopWindow(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the parent window whose child windows are to be examined. If this parameter is NULL , the function returns a handle to the window at the top of the Z order. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Parent of the child list, or null for the top-level list. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a handle to the child window at the top of the Z order. If the specified window has no child windows, the return value is NULL . To get extended error information, use the GetLastError function.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the first window handle or null if the list is empty or the parent is invalid.
+- **Status and boundary behavior** Returns the first window handle or null if the list is empty or the parent is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetTopWindow(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetTopWindow(HWND parent, HWND first)
+{
+    auto r = CbNt::Layers::User32::InvokeGetTopWindow(parent);
+    return r && *r == first;
+}
 ```
 
 ### `user32!GetTouchInputInfo`
@@ -15479,50 +15820,58 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1977` | **RVA:** `0x4B5F0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getupdaterect)
 
-The GetUpdateRect function retrieves the coordinates of the smallest rectangle that completely encloses the update region of the specified window. GetUpdateRect retrieves the rectangle in logical coordinates. If there is no update region, GetUpdateRect retrieves an empty rectangle (sets all coordinates to zero).
+Query the bounding rectangle of the invalid client area. The destination is optional, so the call can also test whether repainting is needed. Returns nonzero when there is an update region and zero when the region is empty. A zero result alone does not diagnose an invalid window.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A noninteractive window station kept the test window effectively hidden. Both null and populated queries reported no pending update, even after invalidation. An expired handle also gave zero.
+- **Internal Behavior / Modes:** no destination; read rectangle; invalidation on hidden station; expired window.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserGetUpdateRect`
 - **Syscall Reach:** `NtUserGetUpdateRect`
 - **Callers (29 across corpus):** `comctl32!sub_18001B790`, `comctl32!sub_180020BA0`, `comctl32!sub_180051488`, `compstui!sub_180015960`, `cryptui!ViewPageCRLGeneral`, `cryptui!ViewPageCTLGeneral`
-- **Signature:** `std::int32_t CBNT_WINAPI GetUpdateRect(HWND hWnd, RECT* rect, std::int32_t bErase)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetUpdateRect(HWND window, RECT* updateRect, std::int32_t erase)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window whose update region is to be retrieved. |
-| 1 | `rect` | `RECT*` | `out` | `8/4B` | Pointer to the RECT structure that receives the coordinates, in device units, of the enclosing rectangle. |
-| 2 | `bErase` | `std::int32_t` | `in` | `4/4B` | Specifies whether the background in the update region is to be erased. If this parameter is TRUE and the update region is not empty, GetUpdateRect sends a WM_ERASEBKGND message to the specified window to erase the background. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `updateRect` | `RECT*` | `out, opt` | `8/4B` | Receives the update bounds. Null asks only whether pending damage exists. |
+| 2 | `erase` | `std::int32_t` | `in` | `4/4B` | Nonzero requests background erasure for the affected update area. |
 
-- **Returns:** If the update region is not empty, the return value is nonzero. If there is no update region, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero when there is an update region and zero when the region is empty. A zero result alone does not diagnose an invalid window.
+- **Status and boundary behavior** Returns nonzero when there is an update region and zero when the region is empty. A zero result alone does not diagnose an invalid window.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetUpdateRect(nullptr, nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetUpdateRect(HWND cleanWindow)
+{
+    auto r = CbNt::Layers::User32::InvokeGetUpdateRect(cleanWindow, nullptr, FALSE);
+    return r && *r == FALSE;
+}
 ```
 
 ### `user32!GetUpdateRgn`
 
 **Kind:** `Function` | **Ordinal:** `1978` | **RVA:** `0x4F720` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getupdatergn)
 
-The GetUpdateRgn function retrieves the update region of a window by copying it into the specified region. The coordinates of the update region are relative to the upper-left corner of the window (that is, they are client coordinates).
+Copy the invalid part of the client area into an existing region object. The erase argument controls whether Windows requests background erasure. Returns the complexity of the copied region or ERROR on failure. NULLREGION denotes an empty update region.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The noninteractive station reported NULLREGION before and after a repaint request. A destroyed target returned ERROR. The caller released the destination region.
+- **Internal Behavior / Modes:** empty region; erase requested; after validation; destroyed target.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserGetUpdateRgn`, `ntdll!RtlSetLastWin32Error`, `gdi32!SetRectRgn`
 - **Syscall Reach:** `NtUserGetUpdateRgn`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (8 across corpus):** `comctl32!sub_18004AD74`, `comctl32!sub_180051488`, `dwmghost!sub_180006E80`, `edgehtml!CServer::SetObjectRects`, `mfc140d!CWnd::GetUpdateRgn`, `mfc140ud!CWnd::GetUpdateRgn`
-- **Signature:** `std::int32_t CBNT_WINAPI GetUpdateRgn(HWND hWnd, HRGN hRgn, std::int32_t bErase)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetUpdateRgn(HWND window, HRGN updateRegion, std::int32_t erase)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window with an update region that is to be retrieved. |
-| 1 | `hRgn` | `HRGN` | `in` | `8/4B` | Handle to the region to receive the update region. |
-| 2 | `bErase` | `std::int32_t` | `in` | `4/4B` | Specifies whether the window background should be erased and whether nonclient areas of child windows should be drawn. If this parameter is FALSE , no drawing is done. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `updateRegion` | `HRGN` | `in` | `8/4B` | Existing region object whose contents are replaced with a copy of the update region. |
+| 2 | `erase` | `std::int32_t` | `in` | `4/4B` | Nonzero requests background erasure for the affected update area. |
 
-- **Returns:** The return value indicates the complexity of the resulting region; it can be one of the following values.
-- **Possible Error / Status Codes:** `ERROR_INVALID_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the complexity of the copied region or ERROR on failure. NULLREGION denotes an empty update region.
+- **Status and boundary behavior** Returns the complexity of the copied region or ERROR on failure. NULLREGION denotes an empty update region.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetUpdateRgn(nullptr, nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetUpdateRgn(HWND cleanWindow, HRGN destination)
+{
+    auto r = CbNt::Layers::User32::InvokeGetUpdateRgn(cleanWindow, destination, FALSE);
+    return r && *r == NULLREGION;
+}
 ```
 
 ### `user32!GetUpdatedClipboardFormats`
@@ -15661,24 +16010,28 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1984` | **RVA:** `0x109F0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindow)
 
-Retrieves a handle to a window that has the specified relationship ( Z-Order or owner) to the specified window.
+Navigate from a window to a related child, owner or sibling according to the GW selector. Sibling traversal follows Z order. Returns the selected window handle or null when the relation does not exist or the command is invalid.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. GW_CHILD selected the first button. GW_HWNDNEXT and GW_HWNDPREV traversed the pair in opposite directions. Selector 0xFA returned null.
+- **Internal Behavior / Modes:** first child; next sibling; previous sibling; end of list; unsupported selector.
 - **Direct Callees:** `user32!GetWindowWorker`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserValidateHandleSecure`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (592 across corpus):** `aclui!CSecurityPage::DisplayError`, `aclui!CAdvancedSecurityDialog::HideACLUIOwnerWindow`, `aclui!CSecurityPage::InitNoReadControlPage`, `atl!ATL::CAxHostWindow::OnSetFocus`, `atl!ATL::AtlAxWindowProc`, `audiohandlers!EnumFunc`
-- **Signature:** `HWND CBNT_WINAPI GetWindow(HWND hWnd, std::uint32_t uCmd)`
+- **Signature:** `HWND CBNT_WINAPI GetWindow(HWND window, std::uint32_t relationship)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to a window. The window handle retrieved is relative to this window, based on the value of the uCmd parameter. |
-| 1 | `uCmd` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The relationship between the specified window and the window whose handle is to be retrieved. This parameter can be one of the following values. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `relationship` | `std::uint32_t` | `in` | `4/4B` | GW selector for a child, owner, first or last sibling, or adjacent sibling. |
 
-- **Returns:** Type: HWND If the function succeeds, the return value is a window handle. If no window exists with the specified relationship to the specified window, the return value is NULL . To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the selected window handle or null when the relation does not exist or the command is invalid.
+- **Status and boundary behavior** Returns the selected window handle or null when the relation does not exist or the command is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindow(nullptr, 0U);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleGetWindow(HWND first, HWND second)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindow(first, GW_HWNDNEXT);
+    return r && *r == second;
+}
 ```
 
 ### `user32!GetWindowBand`
@@ -15756,9 +16109,10 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1988` | **RVA:** `0xB43E0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowcontexthelpid)
 
-Retrieves the Help context identifier, if any, associated with the specified window.
+Read the context-help identifier stored on an individual window. Applications use the value to associate a help topic with that window. Returns the assigned identifier. Zero is also observed when no ID is assigned or the window is invalid.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The first child tracked 35 and 86 while the second retained zero. A destroyed handle returned zero.
+- **Internal Behavior / Modes:** unassigned; first ID; replacement; different child; expired window.
 - **Direct Callees:** `win32u!NtUserGetWindowContextHelpId`
 - **Syscall Reach:** `NtUserGetWindowContextHelpId`
 - **Callers (2 across corpus):** `mfc140d!CWnd::GetWindowContextHelpId`, `mfc140ud!CWnd::GetWindowContextHelpId`
@@ -15766,13 +16120,16 @@ Retrieves the Help context identifier, if any, associated with the specified win
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `window` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window for which the Help context identifier is to be retrieved. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: DWORD Returns the Help context identifier if the window has one, or zero otherwise.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the assigned identifier. Zero is also observed when no ID is assigned or the window is invalid.
+- **Status and boundary behavior** Returns the assigned identifier. Zero is also observed when no ID is assigned or the window is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowContextHelpId(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetWindowContextHelpId(HWND window)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindowContextHelpId(window);
+    return r && *r == 35;
+}
 ```
 
 ### `user32!GetWindowDC`
@@ -15900,48 +16257,58 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1994` | **RVA:** `0x6D470` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowinfo)
 
-Retrieves information about the specified window. In `user32.dll`, it accepts 2 parameter(s) (`hwnd`, `pwi`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Read the position, borders, class and style of a window into WINDOWINFO. Initialize cbSize before querying. Returns nonzero when the record is filled or zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The parent had a caption without WS_VISIBLE. The child carried the expected child and tab-stop bits and measured 160 by 84. The expired handle failed. A full backing object whose cbSize was set to one still received the child style and correct width.
+- **Internal Behavior / Modes:** parent styles; child dimensions and flags; destroyed window; short declared size on complete record.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `user32!ValidateHwnd`, `win32u!NtUserGetThreadState`, `win32u!NtUserTransformRect`, `user32!GetWindowBorders`, `user32!AreUserModeMenusEnabled`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (57 across corpus):** `d3d9!CSwapChain::PresentOverlay`, `d3d9!CSwapChain::UpdateFullscreenPresentInfo`, `d3d9!DdBlt`, `ddraw!DdBltInternal`, `ddraw!EnumDestChildWndProc`, `ddraw!EnumDestWndProc`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowInfo(HWND hwnd, WINDOWINFO* pwi)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowInfo(HWND window, WINDOWINFO* windowInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose information is to be retrieved. |
-| 1 | `pwi` | `WINDOWINFO*` | `inout` | `8/4B` | Type: PWINDOWINFO A pointer to a WINDOWINFO structure to receive the information. Note that you must set the cbSize member to sizeof(WINDOWINFO) before calling this function. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `windowInfo` | `WINDOWINFO*` | `inout` | `8/4B` | Initialize cbSize. Receives window and client rectangles, styles, borders and class information. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero when the record is filled or zero on failure.
+- **Status and boundary behavior** Returns nonzero when the record is filled or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowInfo(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowInfo(HWND child)
+{
+    WINDOWINFO info{};
+    info.cbSize = sizeof(info);
+    auto r = CbNt::Layers::User32::InvokeGetWindowInfo(child, &info);
+    return r && *r && (info.dwStyle & WS_CHILD);
+}
 ```
 
 ### `user32!GetWindowLongA`
 
 **Kind:** `Function` | **Ordinal:** `1995` | **RVA:** `0x19BA0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowlonga)
 
-Retrieves information about the specified window. The function also retrieves the 32-bit ( DWORD ) value at the specified offset into the extra window memory.
+Read a 32-bit attribute selected by a GWL index or a byte offset into extra instance storage. Use the pointer-width API for pointers. Returns the selected value. A zero result can represent data or an invalid index.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Reading through the other encoding recovered the extra value written at offset zero. GWL_ID matched the child identifier and offset eight returned zero.
+- **Internal Behavior / Modes:** extra data; control ID; offset beyond instance storage.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!_GetWindowLong`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (163 across corpus):** `comdlg32!GetAppType`, `d3d9!CSwapChain::ModifyWindowAttributes`, `d3d9!CSwapChain::RestoreWindowAttributes`, `d3d9!CSwapChain::SetCooperativeLevel`, `d3d9!ProxyWndProc`, `ddraw!DD_SetCooperativeLevel`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowLongA(HWND hWnd, std::int32_t nIndex)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowLongA(HWND window, std::int32_t attributeIndex)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus four; for example, if you specified 12 or more bytes of extra memory, a value of 8 would be an index to... |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `attributeIndex` | `std::int32_t` | `in` | `4/4B` | Negative attribute selector or a nonnegative byte offset into extra storage. |
 
-- **Returns:** Type: LONG If the function succeeds, the return value is the requested value. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the selected value. A zero result can represent data or an invalid index.
+- **Status and boundary behavior** Returns the selected value. A zero result can represent data or an invalid index.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowLongA(nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowLongA(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindowLongA(child, GWL_ID);
+    return r && *r == 210;
+}
 ```
 
 ### `user32!GetWindowLongPtrA`
@@ -15996,24 +16363,28 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `1998` | **RVA:** `0x190D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowlongw)
 
-Retrieves information about the specified window. The function also retrieves the 32-bit ( DWORD ) value at the specified offset into the extra window memory.
+Read a 32-bit attribute selected by a GWL index or a byte offset into extra instance storage. Use the pointer-width API for pointers. Returns the selected value. A zero result can represent data or an invalid index.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Reading through the other encoding recovered the extra value written at offset zero. GWL_ID matched the child identifier and offset eight returned zero.
+- **Internal Behavior / Modes:** extra data; control ID; offset beyond instance storage.
 - **Direct Callees:** `user32!_GetWindowLong`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserValidateHandleSecure`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (977 across corpus):** `abovelockapphost!sub_1800370A4`, `aclui!DirectUI::EditEx::GetReadOnly`, `aclui!CCheckList::WindowProc`, `admtmpl!CFilterDialog::InitializeFilterSupportedOn`, `applicationframe!sub_1800127C0`, `applicationframe!sub_180030110`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowLongW(HWND hWnd, std::int32_t nIndex)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowLongW(HWND window, std::int32_t attributeIndex)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be retrieved. Valid values are in the range zero through the number of bytes of extra window memory, minus four; for example, if you specified 12 or more bytes of extra memory, a value of 8 would be an index to... |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `attributeIndex` | `std::int32_t` | `in` | `4/4B` | Negative attribute selector or a nonnegative byte offset into extra storage. |
 
-- **Returns:** Type: LONG If the function succeeds, the return value is the requested value. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the selected value. A zero result can represent data or an invalid index.
+- **Status and boundary behavior** Returns the selected value. A zero result can represent data or an invalid index.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowLongW(nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowLongW(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindowLongW(child, GWL_ID);
+    return r && *r == 210;
+}
 ```
 
 ### `user32!GetWindowMinimizeRect`
@@ -16119,24 +16490,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2006` | **RVA:** `0x72580` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowplacement)
 
-Retrieves the show state and the restored, minimized, and maximized positions of the specified window.
+Read the show state and the positions Windows uses when it restores, minimizes or maximizes a window. Set WINDOWPLACEMENT.length before the query. Returns nonzero on success or zero when the placement cannot be obtained.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The original normal rectangle measured 480 by 320. Updating the hidden window yielded 475 by 311. A destroyed handle failed. A length field of one did not prevent retrieval into a complete backing object.
+- **Internal Behavior / Modes:** initial normal rectangle; read changed placement; invalid window; short declared length.
 - **Direct Callees:** `win32u!NtUserGetWindowPlacement`
 - **Syscall Reach:** `NtUserGetWindowPlacement`
 - **Callers (116 across corpus):** `aclui!CAdvancedSecurityDialog::HideACLUIOwnerWindow`, `applicationframe!common_mktime<__int64>`, `applicationframe!sub_18004E494`, `bcastdvruserservice!Windows::Media::Capture::Internal::BaseStateManager:`, `colorui!ColorWnd::PropSheetProc`, `comdlg32!CFileOpenSave::s_OpenSaveDlgProc`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowPlacement(HWND hWnd, void* windowPlacement)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowPlacement(HWND window, WINDOWPLACEMENT* placement)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `windowPlacement` | `void*` | `inout` | `8/4B` | Type: WINDOWPLACEMENT * A pointer to the WINDOWPLACEMENT structure that receives the show state and position information. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `placement` | `WINDOWPLACEMENT*` | `inout` | `8/4B` | Initialize length. The remaining fields describe the show command, saved positions and normal rectangle. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero when the placement cannot be obtained.
+- **Status and boundary behavior** Returns nonzero on success or zero when the placement cannot be obtained.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowPlacement(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowPlacement(HWND parent)
+{
+    WINDOWPLACEMENT saved{};
+    saved.length = sizeof(saved);
+    auto r = CbNt::Layers::User32::InvokeGetWindowPlacement(parent, &saved);
+    return r && *r && saved.showCmd == SW_SHOWNORMAL;
+}
 ```
 
 ### `user32!GetWindowProcessHandle`
@@ -16167,72 +16544,86 @@ if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2008` | **RVA:** `0x3CDD0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowrect)
 
-Retrieves the dimensions of the bounding rectangle of the specified window. The dimensions are given in screen coordinates that are relative to the upper-left corner of the screen.
+Read a window's bounding rectangle in screen coordinates, including nonclient areas. The right and bottom edges are exclusive. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The borderless child rectangle agreed with its parent-relative position and size before and after two SetWindowPos calls. An expired target returned false.
+- **Internal Behavior / Modes:** initial bounds; moved and resized bounds; invalid target.
 - **Direct Callees:** `win32u!NtUserGetThreadState`, `user32!ValidateHwnd`, `user32!GetPrimaryMonitorRect`, `win32u!NtUserTransformRect`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtUserTransformRect`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (2,290 across corpus):** `abovelockapphost!sub_1800313A0`, `aclui!CSecurityPage::DisplayIconAndMessage`, `aclui!CCheckList::DrawCheckFocusRect`, `aclui!CPermPage::InitDlg`, `aclui!CSecurityPage::InitNoReadControlPage`, `aclui!CDUIDialog<...>::OnInitDialog`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowRect(HWND hWnd, RECT* rect)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowRect(HWND window, RECT* screenRect)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `rect` | `RECT*` | `out` | `8/4B` | Type: LPRECT A pointer to a RECT structure that receives the screen coordinates of the upper-left and lower-right corners of the window. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `screenRect` | `RECT*` | `out` | `8/4B` | Receives the window's outer edges in screen coordinates. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowRect(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowRect(HWND child)
+{
+    RECT box{};
+    auto r = CbNt::Layers::User32::InvokeGetWindowRect(child, &box);
+    return r && *r && box.right - box.left == 96 && box.bottom - box.top == 57;
+}
 ```
 
 ### `user32!GetWindowRgn`
 
 **Kind:** `Function` | **Ordinal:** `2009` | **RVA:** `0x6DE20` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowrgn)
 
-The GetWindowRgn function obtains a copy of the window region of a window. The window region of a window is set by calling the SetWindowRgn function. The window region determines the area within the window where the system permits drawing. The system does not display any portion of a window that lies outside of the window region
+Copy a window's assigned shape into a region owned by the caller. The result describes the window shape independently of its pending repaint area. Returns a region complexity code or ERROR if the window has no assigned region or cannot be queried.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The initially absent region produced ERROR. After assignment the copy was SIMPLEREGION and matched the reference object. Clearing the shape restored ERROR.
+- **Internal Behavior / Modes:** no assigned shape; copy rectangle; after reset; destroyed handle.
 - **Direct Callees:** `user32!ValidateHwnd`, `gdi32!CombineRgn`, `win32u!NtUserGetThreadState`, `user32!_GetWindowRect`, `win32u!NtUserTransformRect`, `user32!UserScaleRgn`, `gdi32!OffsetRgn`, `gdi32!MirrorRgn`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtUserTransformRect`
 - **Callers (19 across corpus):** `comctl32!sub_180046ECC`, `comctl32!sub_18004AD74`, `mfc140!CSmartDockingStandaloneGuide::IsPtIn`, `mfc140d!CWnd::GetWindowRgn`, `mfc140u!CSmartDockingStandaloneGuide::IsPtIn`, `mfc140ud!CWnd::GetWindowRgn`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowRgn(HWND hWnd, HRGN hRgn)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowRgn(HWND window, HRGN shape)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window whose window region is to be obtained. |
-| 1 | `hRgn` | `HRGN` | `in` | `8/4B` | Handle to the region which will be modified to represent the window region. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `shape` | `HRGN` | `in` | `8/4B` | Caller-owned region that receives a copy of the current window shape. |
 
-- **Returns:** The return value specifies the type of the region that the function obtains. It can be one of the following values.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a region complexity code or ERROR if the window has no assigned region or cannot be queried.
+- **Status and boundary behavior** Returns a region complexity code or ERROR if the window has no assigned region or cannot be queried.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowRgn(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowRgn(HWND window, HRGN destination)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindowRgn(window, destination);
+    return r && *r == SIMPLEREGION;
+}
 ```
 
 ### `user32!GetWindowRgnBox`
 
 **Kind:** `Function` | **Ordinal:** `2011` | **RVA:** `0x6DFF0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowrgnbox)
 
-The GetWindowRgnBox function retrieves the dimensions of the tightest bounding rectangle for the window region of a window.
+Write the bounding rectangle of a window's assigned region in window-relative coordinates. The rectangle describes the shape rather than the client area. Returns the region complexity or ERROR when no region can be queried.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An assigned rectangle returned SIMPLEREGION with edges 5,6,90,62. Clearing the shape and using a destroyed handle each produced ERROR.
+- **Internal Behavior / Modes:** assigned bounds; after reset; destroyed window.
 - **Direct Callees:** `user32!ValidateHwnd`, `gdi32!GetRgnBox`, `win32u!NtUserGetThreadState`, `user32!_GetWindowRect`, `win32u!NtUserTransformRect`, `user32!OffsetRect`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtUserTransformRect`
 - **Callers (7 across corpus):** `dui70!DirectUI::HWNDHost::ApplySinkRegion`, `ieframe!DirectUI::HWNDHost::ApplySinkRegion`, `taskbar!TaskbarHost::TryCompleteTaskbarInitTest2`, `taskbar!TrayUI::_ClipWindow`, `twinui!CEdgeUiInput::_IsPointInWindow`, `twinui.pcshell!CStartExperienceManager::GetStartBox`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowRgnBox(HWND hWnd, RECT* rect)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowRgnBox(HWND window, RECT* bounds)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window. |
-| 1 | `rect` | `RECT*` | `out` | `8/4B` | Pointer to a RECT structure that receives the rectangle dimensions, in device units relative to the upper-left corner of the window. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `bounds` | `RECT*` | `out` | `8/4B` | Receives the smallest rectangle enclosing the window's shape. |
 
-- **Returns:** The return value specifies the type of the region that the function obtains. It can be one of the following values.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the region complexity or ERROR when no region can be queried.
+- **Status and boundary behavior** Returns the region complexity or ERROR when no region can be queried.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowRgnBox(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowRgnBox(HWND window)
+{
+    RECT box{};
+    auto r = CbNt::Layers::User32::InvokeGetWindowRgnBox(window, &box);
+    return r && *r == SIMPLEREGION && box.left == 5 && box.bottom == 62;
+}
 ```
 
 ### `user32!GetWindowRgnEx`
@@ -16263,144 +16654,168 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2013` | **RVA:** `0x49B70` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowtexta)
 
-Copies the text of the specified window's title bar (if it has one) into a buffer. If the specified window is a control, the text of the control is copied. However, GetWindowText cannot retrieve the text of a control in another application.
+Copy a caption or local control text into a character buffer. The capacity reserves space for a terminating null. Cross-process control text has additional restrictions. Text uses ANSI bytes. Returns the length copied, excluding the null. A one-character buffer cannot hold any nonempty text and returns zero.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The control returned bravo in both encodings. With capacity one, only the first character was overwritten with a terminator. A destroyed handle returned zero.
+- **Internal Behavior / Modes:** complete label; terminator-only destination; expired handle; rejected change preserved text.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!TestWindowProcess`, `user32!DefWindowProcWorker`, `user32!SendMessageWorker`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (70 across corpus):** `compstui!sub_180003B94`, `inetcomm!CFmtBar::Update`, `mfc140!AfxFieldText`, `mfc140!AfxSetWindowText`, `mfc140!AfxTextFloatFormat`, `mfc140!DDX_CBString`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextA(HWND hWnd, char* string, std::int32_t nMaxCount)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextA(HWND window, char* textBuffer, std::int32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control containing the text. |
-| 1 | `string` | `char*` | `out` | `8/4B` | Type: LPTSTR The buffer that will receive the text. If the string is as long or longer than the buffer, the string is truncated and terminated with a null character. |
-| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of characters to copy to the buffer, including the null character. If the text exceeds this limit, it is truncated. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `textBuffer` | `char*` | `out` | `8/4B` | Storage for the copied text and the terminating null character. Strings use ANSI bytes. |
+| 2 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the copied string, not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the length copied, excluding the null. A one-character buffer cannot hold any nonempty text and returns zero.
+- **Status and boundary behavior** Returns the length copied, excluding the null. A one-character buffer cannot hold any nonempty text and returns zero.
 ```cpp
-char stringBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetWindowTextA(nullptr, stringBuf, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowTextA(HWND edit)
+{
+    char value[6]{};
+    auto r = CbNt::Layers::User32::InvokeGetWindowTextA(edit, value, 6);
+    return r && *r == 5 && value[5] == 0;
+}
 ```
 
 ### `user32!GetWindowTextLengthA`
 
 **Kind:** `Function` | **Ordinal:** `2014` | **RVA:** `0x54C30` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowtextlengtha)
 
-Retrieves the length, in characters, of the specified window's title bar text (if the window has a title bar). If the specified window is a control, the function retrieves the length of the text within the control. However, GetWindowTextLength cannot retrieve the length of the text of an edit control in another application.
+Measure a window caption or the text of a control owned by this process. Leave one additional character for the terminating null when allocating a destination. Text uses ANSI bytes. Returns the character count excluding the terminator. Empty text and failure can both produce zero.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The ASCII label alpha measured five characters. Clearing the text and querying a destroyed handle both returned zero.
+- **Internal Behavior / Modes:** nonempty text; empty text; expired control.
 - **Direct Callees:** `user32!SendOrCallDefWindowProc`
 - **Callers (49 across corpus):** `mfc140!DDX_CBString`, `mfc140!DDX_FieldCBString`, `mfc140!DDX_FieldText`, `mfc140!DDX_Text`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextLengthA(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextLengthA(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the text.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the character count excluding the terminator. Empty text and failure can both produce zero.
+- **Status and boundary behavior** Returns the character count excluding the terminator. Empty text and failure can both produce zero.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowTextLengthA(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowTextLengthA(HWND edit)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindowTextLengthA(edit);
+    return r && *r == 5;
+}
 ```
 
 ### `user32!GetWindowTextLengthW`
 
 **Kind:** `Function` | **Ordinal:** `2015` | **RVA:** `0x15A70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowtextlengthw)
 
-Retrieves the length, in characters, of the specified window's title bar text (if the window has a title bar). If the specified window is a control, the function retrieves the length of the text within the control. However, GetWindowTextLength cannot retrieve the length of the text of an edit control in another application.
+Measure a window caption or the text of a control owned by this process. Leave one additional character for the terminating null when allocating a destination. Text uses UTF-16 code units. Returns the character count excluding the terminator. Empty text and failure can both produce zero.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The ASCII label alpha measured five characters. Clearing the text and querying a destroyed handle both returned zero.
+- **Internal Behavior / Modes:** nonempty text; empty text; expired control.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!TestWindowProcess`, `user32!DefWindowProcWorker`, `user32!SendMessageWorker`
 - **Callers (238 across corpus):** `atl!ATL::AtlAxWindowProc`, `cliconfg!sub_180009110`, `cmdial32!sub_1800100D8`, `cmdial32!sub_18001C6B0`, `cmdial32!sub_18001C8D0`, `cmdial32!sub_18002FE34`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextLengthW(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextLengthW(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the text.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the character count excluding the terminator. Empty text and failure can both produce zero.
+- **Status and boundary behavior** Returns the character count excluding the terminator. Empty text and failure can both produce zero.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowTextLengthW(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowTextLengthW(HWND edit)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindowTextLengthW(edit);
+    return r && *r == 5;
+}
 ```
 
 ### `user32!GetWindowTextW`
 
 **Kind:** `Function` | **Ordinal:** `2016` | **RVA:** `0x358E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowtextw)
 
-Copies the text of the specified window's title bar (if it has one) into a buffer. If the specified window is a control, the text of the control is copied. However, GetWindowText cannot retrieve the text of a control in another application.
+Copy a caption or local control text into a character buffer. The capacity reserves space for a terminating null. Cross-process control text has additional restrictions. Text uses UTF-16 code units. Returns the length copied, excluding the null. A one-character buffer cannot hold any nonempty text and returns zero.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The control returned bravo in both encodings. With capacity one, only the first character was overwritten with a terminator. A destroyed handle returned zero.
+- **Internal Behavior / Modes:** complete label; terminator-only destination; expired handle; rejected change preserved text.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!TestWindowProcess`, `user32!DefWindowProcWorker`, `user32!SendMessageWorker`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (575 across corpus):** `apmonui!ConfigPortDlg::HostAddressOk`, `apmonui!TInputChecker::OnUpdateAddress`, `appverifui!AVGetWindowText`, `appverifui!OpenBrowseDirectory`, `appverifui!PropertyDlgProc`, `appverifui!SaveProperty`
-- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextW(HWND hWnd, wchar_t* string, std::int32_t nMaxCount)`
+- **Signature:** `std::int32_t CBNT_WINAPI GetWindowTextW(HWND window, wchar_t* textBuffer, std::int32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control containing the text. |
-| 1 | `string` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR The buffer that will receive the text. If the string is as long or longer than the buffer, the string is truncated and terminated with a null character. |
-| 2 | `nMaxCount` | `std::int32_t` | `in` | `4/4B` | Type: int The maximum number of characters to copy to the buffer, including the null character. If the text exceeds this limit, it is truncated. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `textBuffer` | `wchar_t*` | `out` | `8/4B` | Storage for the copied text and the terminating null character. Strings use UTF-16 code units. |
+| 2 | `capacity` | `std::int32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the length, in characters, of the copied string, not including the terminating null character.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the length copied, excluding the null. A one-character buffer cannot hold any nonempty text and returns zero.
+- **Status and boundary behavior** Returns the length copied, excluding the null. A one-character buffer cannot hold any nonempty text and returns zero.
 ```cpp
-wchar_t stringBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeGetWindowTextW(nullptr, stringBuf, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleGetWindowTextW(HWND edit)
+{
+    wchar_t value[6]{};
+    auto r = CbNt::Layers::User32::InvokeGetWindowTextW(edit, value, 6);
+    return r && *r == 5 && value[5] == 0;
+}
 ```
 
 ### `user32!GetWindowThreadProcessId`
 
 **Kind:** `Function` | **Ordinal:** `2017` | **RVA:** `0x31240` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowthreadprocessid)
 
-Retrieves the identifier of the thread that created the specified window and, optionally, the identifier of the process that created the window.
+Identify the thread that created a window. If a process output is supplied, it receives the owning process ID. Returns the thread ID, or zero for an invalid window.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Both children belonged to the current thread and the process output matched the caller. A stale handle returned zero and ERROR_INVALID_WINDOW_HANDLE.
+- **Internal Behavior / Modes:** thread and process; omit process output; expired window.
 - **Direct Callees:** `kernel32!GetCurrentThreadId`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserValidateHandleSecure`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (987 across corpus):** `aboutsettingshandlers!EnumFunc`, `abovelockapphost!sub_18000A7FC`, `abovelockapphost!sub_18003A9C0`, `accessibilitycpl!GetShellProcessHandle`, `acgenral!NS_CorrectShellExecuteHWND::CorrectHWND`, `activationmanager!CallerIdentity::GetImmersiveAppIdFromWindow`
-- **Signature:** `std::uint32_t CBNT_WINAPI GetWindowThreadProcessId(HWND hWnd, std::uint32_t* processId)`
+- **Signature:** `std::uint32_t CBNT_WINAPI GetWindowThreadProcessId(HWND window, DWORD* processId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `processId` | `std::uint32_t*` | `out, opt` | `8/4B` | Type: LPDWORD A pointer to a variable that receives the process identifier. If this parameter is not NULL , GetWindowThreadProcessId copies the identifier of the process to the variable; otherwise, it does not. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `processId` | `DWORD*` | `out, opt` | `8/4B` | Receives the identifier of the process that owns the window. This argument may be omitted. |
 
-- **Returns:** Type: DWORD If the function succeeds, the return value is the identifier of the thread that created the window. If the window handle is invalid, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the thread ID, or zero for an invalid window.
+- **Status and boundary behavior** Both children belonged to the current thread and the process output matched the caller. A stale handle returned zero and ERROR_INVALID_WINDOW_HANDLE.
 ```cpp
-std::uint32_t processIdVal{};
-const auto res = CbNt::Layers::User32::InvokeGetWindowThreadProcessId(nullptr, &processIdVal);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetWindowThreadProcessId(HWND myWindow)
+{
+    DWORD pid{};
+    auto r = CbNt::Layers::User32::InvokeGetWindowThreadProcessId(myWindow, &pid);
+    return r && *r == ::GetCurrentThreadId() && pid == ::GetCurrentProcessId();
+}
 ```
 
 ### `user32!GetWindowWord`
 
-**Kind:** `Function` | **Ordinal:** `2018` | **RVA:** `0x5A9A0` | **CC:** `stdcall` | **x86 stack:** `8B`
+**Kind:** `Function` | **Ordinal:** `2018` | **RVA:** `0x5A9A0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowword)
 
-Retrieves window word within the Win32 USER subsystem; delegates to `user32!ValidateHwnd`, `user32!_GetWindowWord`, `user32!_GetWindowLong`.
+Read two bytes from the extra storage reserved for the specified window instance. Use a byte offset that leaves room for the whole word. Returns the word at that offset or zero on failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Offset two tracked values 0x3CAF and 0x6402 across writes. An offset at the end of storage returned zero.
+- **Internal Behavior / Modes:** read initial word; read changed word; outside instance storage.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!_GetWindowWord`, `user32!_GetWindowLong`
 - **Callers (2 across corpus):** `ole32!DestroyDdeSrvrWindow`, `oledlg!IconBoxWndProc`
-- **Signature:** `std::uint16_t CBNT_WINAPI GetWindowWord(HWND hWnd, std::int32_t nIndex)`
+- **Signature:** `std::uint16_t CBNT_WINAPI GetWindowWord(HWND window, std::int32_t byteOffset)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying index. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `byteOffset` | `std::int32_t` | `in` | `4/4B` | Byte offset into the allocated extra storage. Two bytes must fit at this position. |
 
-- **Returns:** Returns `std::uint16_t`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the word at that offset or zero on failure.
+- **Status and boundary behavior** Returns the word at that offset or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeGetWindowWord(nullptr, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleGetWindowWord(HWND childWithExtraBytes)
+{
+    auto r = CbNt::Layers::User32::InvokeGetWindowWord(childWithExtraBytes, 2);
+    return r && *r == 75;
+}
 ```
 
 ### `user32!GhostWindowFromHungWindow`
@@ -17216,102 +17631,126 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2051` | **RVA:** `0x42F80` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-insertmenua)
 
-Inserts a new menu item into a menu, moving other items down the menu. Note The InsertMenu function has been superseded by the InsertMenuItem function. You can still use InsertMenu , however, if you do not need any of the extended features of InsertMenuItem .
+Insert an entry before the position or command specified by the flags. A separator does not require a text label. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Insertion by position and by command produced the expected order of IDs. Null text worked for separators and an invalid menu rejected insertion. Adding an unassigned high bit still inserted the items in the requested positions.
+- **Internal Behavior / Modes:** insert before position; insert before command; separator with null label; invalid menu; unknown bit on insertion.
 - **Direct Callees:** `ntdll!memset`, `user32!SetMenuItemInfoStruct`, `user32!ThunkedMenuItemInfo`
 - **Callers (15 across corpus):** `mfc140!AfxMergeMenus`, `mfc140!AfxOleSetEditMenu`, `mfc140!COleDocObjectItem::OnInsertMenus`, `mfc140!CMFCTabCtrl::OnShowTabDocumentsMenu`, `mfc140!CRecentFileList::UpdateMenu`, `mfc140d!AfxMergeMenus`
-- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuA(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem)`
+- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuA(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item before which the new menu item is to be inserted, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the new menu item. |
-| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the new menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
-| 4 | `newItem` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag, as follows. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `entryFlags` | `std::uint32_t` | `in` | `4/4B` | MF options selecting the entry representation, state and, where applicable, lookup method. |
+| 3 | `newIdOrPopup` | `UINT_PTR` | `in` | `8/4B` | Numeric command ID or, with MF_POPUP, a submenu handle represented at pointer width. |
+| 4 | `newLabel` | `const char*` | `in, opt` | `8/4B` | Text for an ordinary command. A separator takes null. Bitmap or owner-drawn modes use the flag-specific representation. Strings use ANSI bytes. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInsertMenuA(nullptr, 0U, 0U, 0ULL, "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleInsertMenuA(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeInsertMenuA(menu, 0, MF_BYPOSITION, 301, "One");
+    return r && *r && ::GetMenuItemID(menu, 0) == 301;
+}
 ```
 
 ### `user32!InsertMenuItemA`
 
 **Kind:** `Function` | **Ordinal:** `2052` | **RVA:** `0x43020` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-insertmenuitema)
 
-Inserts a new menu item at the specified position in a menu. In `user32.dll`, it accepts 4 parameter(s) (`hmenu`, `item`, `fByPosition`, `mi`); delegates to `ntdll!memset`, `user32!ValidateMENUITEMINFO`; returns `std::int32_t`.
+Insert an entry described by MENUITEMINFO before a command or position. The mask determines which fields define the new entry. Returns nonzero on insertion and zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Using both selectors produced command order 801, 802, 804, 803. A one-byte cbSize failed before any valid entry was inserted by that call. Inserting with ID and data fields preserved both. Combining MIIM_TYPE with MIIM_STRING failed without adding entries.
+- **Internal Behavior / Modes:** insert by position; insert by ID; bad structure size; ID and data fields; incompatible type and string masks.
 - **Direct Callees:** `ntdll!memset`, `user32!ValidateMENUITEMINFO`, `user32!ThunkedMenuItemInfo`
 - **Callers (3 across corpus):** `inetcomm!CAttMenu::BuildMenu`, `mfc140!CFrameWnd::OnChevronPushed`, `mfc140d!CMenu::InsertMenuItemA`
-- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuItemA(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, const MENUITEMINFOA* mi)`
+- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuItemA(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOA* itemInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu in which the new menu item is inserted. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item before which to insert the new item. The meaning of this parameter depends on the value of fByPosition . |
-| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Controls the meaning of item . If this parameter is FALSE , item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
-| 3 | `mi` | `const MENUITEMINFOA*` | `in` | `8/4B` | Type: LPCMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the new menu item. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `byPosition` | `std::int32_t` | `in` | `4/4B` | Nonzero treats the item as a zero-based position. Zero treats it as a command ID. |
+| 3 | `itemInfo` | `const MENUITEMINFOA*` | `in` | `8/4B` | Size-tagged definition. The mask identifies the item fields to insert or change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on insertion and zero on failure.
+- **Status and boundary behavior** Returns nonzero on insertion and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInsertMenuItemA(nullptr, 0U, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleInsertMenuItemA(HMENU menu)
+{
+    MENUITEMINFOA info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIIM_ID;
+    info.wID = 801;
+    auto r = CbNt::Layers::User32::InvokeInsertMenuItemA(menu, 0, TRUE, &info);
+    return r && *r && ::GetMenuItemID(menu, 0) == 801;
+}
 ```
 
 ### `user32!InsertMenuItemW`
 
 **Kind:** `Function` | **Ordinal:** `2053` | **RVA:** `0x43790` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-insertmenuitemw)
 
-Inserts a new menu item at the specified position in a menu. In `user32.dll`, it accepts 4 parameter(s) (`hmenu`, `item`, `fByPosition`, `mi`); delegates to `ntdll!memset`, `user32!ValidateMENUITEMINFO`; returns `std::int32_t`.
+Insert an entry described by MENUITEMINFO before a command or position. The mask determines which fields define the new entry. Returns nonzero on insertion and zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Using both selectors produced command order 801, 802, 804, 803. A one-byte cbSize failed before any valid entry was inserted by that call. Inserting with ID and data fields preserved both. Combining MIIM_TYPE with MIIM_STRING failed without adding entries.
+- **Internal Behavior / Modes:** insert by position; insert by ID; bad structure size; ID and data fields; incompatible type and string masks.
 - **Direct Callees:** `ntdll!memset`, `user32!ValidateMENUITEMINFO`, `user32!ThunkedMenuItemInfo`
 - **Callers (122 across corpus):** `bthpancontexthandler!sub_18000EC60`, `bthpancontexthandler!sub_18000EF54`, `bthpancontexthandler!sub_18000F128`, `bthpancontexthandler!sub_18000F2FC`, `cabview!Cab_MergeMenus`, `comdlg32!CFileProtectionButton::AddMenuItem`
-- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuItemW(HMENU hmenu, std::uint32_t item, std::int32_t fByPosition, const MENUITEMINFOW* mi)`
+- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuItemW(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOW* itemInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu in which the new menu item is inserted. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item before which to insert the new item. The meaning of this parameter depends on the value of fByPosition . |
-| 2 | `fByPosition` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Controls the meaning of item . If this parameter is FALSE , item is a menu item identifier. Otherwise, it is a menu item position. See Accessing Menu Items Programmatically for more information. |
-| 3 | `mi` | `const MENUITEMINFOW*` | `in` | `8/4B` | Type: LPCMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the new menu item. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `byPosition` | `std::int32_t` | `in` | `4/4B` | Nonzero treats the item as a zero-based position. Zero treats it as a command ID. |
+| 3 | `itemInfo` | `const MENUITEMINFOW*` | `in` | `8/4B` | Size-tagged definition. The mask identifies the item fields to insert or change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on insertion and zero on failure.
+- **Status and boundary behavior** Returns nonzero on insertion and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInsertMenuItemW(nullptr, 0U, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleInsertMenuItemW(HMENU menu)
+{
+    MENUITEMINFOW info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIIM_ID;
+    info.wID = 801;
+    auto r = CbNt::Layers::User32::InvokeInsertMenuItemW(menu, 0, TRUE, &info);
+    return r && *r && ::GetMenuItemID(menu, 0) == 801;
+}
 ```
 
 ### `user32!InsertMenuW`
 
 **Kind:** `Function` | **Ordinal:** `2054` | **RVA:** `0x43420` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-insertmenuw)
 
-Inserts a new menu item into a menu, moving other items down the menu. Note The InsertMenu function has been superseded by the InsertMenuItem function. You can still use InsertMenu , however, if you do not need any of the extended features of InsertMenuItem .
+Insert an entry before the position or command specified by the flags. A separator does not require a text label. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Insertion by position and by command produced the expected order of IDs. Null text worked for separators and an invalid menu rejected insertion. Adding an unassigned high bit still inserted the items in the requested positions.
+- **Internal Behavior / Modes:** insert before position; insert before command; separator with null label; invalid menu; unknown bit on insertion.
 - **Direct Callees:** `ntdll!memset`, `user32!SetMenuItemInfoStruct`, `user32!ThunkedMenuItemInfo`
 - **Callers (98 across corpus):** `acppage!CCompatContextMenu::QueryContextMenu`, `appresolver!sub_180033310`, `cabview!Cab_MergeMenus`, `comsnap!sub_18001F290`, `comsnap!sub_18001F8F0`, `comuid!sub_180041450`
-- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuW(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem)`
+- **Signature:** `std::int32_t CBNT_WINAPI InsertMenuW(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item before which the new menu item is to be inserted, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the new menu item. |
-| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the new menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
-| 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The content of the new menu item. The interpretation of lpNewItem depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag, as follows. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `entryFlags` | `std::uint32_t` | `in` | `4/4B` | MF options selecting the entry representation, state and, where applicable, lookup method. |
+| 3 | `newIdOrPopup` | `UINT_PTR` | `in` | `8/4B` | Numeric command ID or, with MF_POPUP, a submenu handle represented at pointer width. |
+| 4 | `newLabel` | `const wchar_t*` | `in, opt` | `8/4B` | Text for an ordinary command. A separator takes null. Bitmap or owner-drawn modes use the flag-specific representation. Strings use UTF-16 code units. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInsertMenuW(nullptr, 0U, 0U, 0ULL, L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleInsertMenuW(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeInsertMenuW(menu, 0, MF_BYPOSITION, 301, L"One");
+    return r && *r && ::GetMenuItemID(menu, 0) == 301;
+}
 ```
 
 ### `user32!InternalGetWindowIcon`
@@ -17391,50 +17830,59 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2058` | **RVA:** `0x726E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-invalidaterect)
 
-The InvalidateRect function adds a rectangle to the specified window's update region. The update region represents the portion of the window's client area that must be redrawn.
+Request repainting of a client rectangle or of the whole client area when the rectangle is null. The erase argument controls background erasure on a subsequent paint. Returns a Boolean result. A successful request does not guarantee a visible window or a nonempty update region.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An effectively hidden popup accepted partial and full requests but retained an empty update region. A destroyed handle returned TRUE with ERROR_INVALID_WINDOW_HANDLE.
+- **Internal Behavior / Modes:** partial rectangle; whole window; expired handle.
 - **Direct Callees:** `win32u!NtUserInvalidateRect`
 - **Syscall Reach:** `NtUserInvalidateRect`
 - **Callers (1,255 across corpus):** `aclui!CCheckList::WindowProc`, `atl!ATL::CAxHostWindow::InvalidateRect`, `avicap32!StartAddress`, `avicap32!sub_180006DC4`, `avicap32!sub_1800070AC`, `avicap32!sub_1800073C4`
-- **Signature:** `std::int32_t CBNT_WINAPI InvalidateRect(HWND hWnd, const RECT* rect, std::int32_t bErase)`
+- **Signature:** `std::int32_t CBNT_WINAPI InvalidateRect(HWND window, const RECT* updateRect, std::int32_t erase)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose update region has changed. If this parameter is NULL , the system invalidates and redraws all windows, not just the windows for this application, and sends the WM_ERASEBKGND and WM_NCPAINT messages before the function returns. |
-| 1 | `rect` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure that contains the client coordinates of the rectangle to be added to the update region. If this parameter is NULL , the entire client area is added to the update region. |
-| 2 | `bErase` | `std::int32_t` | `in` | `4/4B` | Specifies whether the background within the update region is to be erased when the update region is processed. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Handle of the window on which this operation acts. This argument may be omitted. |
+| 1 | `updateRect` | `const RECT*` | `in, opt` | `8/4B` | Client-coordinate rectangle to affect. Null selects the full client area. |
+| 2 | `erase` | `std::int32_t` | `in` | `4/4B` | Nonzero requests background erasure for the affected update area. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a Boolean result. A successful request does not guarantee a visible window or a nonempty update region.
+- **Status and boundary behavior** An effectively hidden popup accepted partial and full requests but retained an empty update region. A destroyed handle returned TRUE with ERROR_INVALID_WINDOW_HANDLE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInvalidateRect(nullptr, nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleInvalidateRect(HWND ownedWindow)
+{
+    RECT patch{4, 7, 78, 63};
+    auto r = CbNt::Layers::User32::InvokeInvalidateRect(ownedWindow, &patch, FALSE);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!InvalidateRgn`
 
 **Kind:** `Function` | **Ordinal:** `2059` | **RVA:** `0x726F0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-invalidatergn)
 
-The InvalidateRgn function invalidates the client area within the specified region by adding it to the current update region of a window. The invalidated region, along with all other areas in the update region, is marked for painting when the next WM_PAINT message occurs.
+Add the supplied region to a window's pending repaint area. A null region requests the whole client area. The erase selector affects background handling. Returns nonzero for an accepted request or zero on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A noninteractive popup accepted a region and a whole-window request but had no visible damage to paint. A stale handle rejected the call.
+- **Internal Behavior / Modes:** caller-owned region; whole client area; invalid window.
 - **Direct Callees:** `win32u!NtUserInvalidateRgn`
 - **Syscall Reach:** `NtUserInvalidateRgn`
 - **Callers (27 across corpus):** `atl!ATL::CAxHostWindow::InvalidateRgn`, `comctl32!sub_180048180`, `edgehtml!CServer::SetObjectRects`, `mfc140!COleControl::InvalidateRgn`, `mfc140!COleControlSite::XOleIPSite::InvalidateRgn`, `mfc140d!CWnd::InvalidateRgn`
-- **Signature:** `std::int32_t CBNT_WINAPI InvalidateRgn(HWND hWnd, HRGN hRgn, std::int32_t bErase)`
+- **Signature:** `std::int32_t CBNT_WINAPI InvalidateRgn(HWND window, HRGN updateRegion, std::int32_t erase)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window with an update region that is to be modified. |
-| 1 | `hRgn` | `HRGN` | `in` | `8/4B` | A handle to the region to be added to the update region. The region is assumed to have client coordinates. If this parameter is NULL , the entire client area is added to the update region. |
-| 2 | `bErase` | `std::int32_t` | `in` | `4/4B` | Specifies whether the background within the update region should be erased when the update region is processed. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `updateRegion` | `HRGN` | `in, opt` | `8/4B` | Region in client coordinates. Null selects the entire client area when no rectangle is supplied. |
+| 2 | `erase` | `std::int32_t` | `in` | `4/4B` | Nonzero requests background erasure for the affected update area. |
 
-- **Returns:** The return value is always nonzero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero for an accepted request or zero on failure.
+- **Status and boundary behavior** Returns nonzero for an accepted request or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeInvalidateRgn(nullptr, nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleInvalidateRgn(HWND ownedWindow, HRGN patch)
+{
+    auto r = CbNt::Layers::User32::InvokeInvalidateRgn(ownedWindow, patch, FALSE);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!InvertRect`
@@ -17639,24 +18087,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2069` | **RVA:** `0x21140` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ischild)
 
-Determines whether a window is a child window or descendant window of a specified parent window. A child window is the direct descendant of a specified parent window if that parent window is in the chain of parent windows; the chain of parent windows leads from the original overlapped or pop-up window to the child window.
+Test whether the second window is a descendant of the first, including children nested through intermediate levels. Returns nonzero for a descendant and zero for unrelated windows, the same window or a destroyed child.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The parent contained its child. Swapping the handles, comparing the parent with itself and destroying the child each gave false.
+- **Internal Behavior / Modes:** direct descendant; reversed order; self; expired descendant.
 - **Direct Callees:** `ntdll!RtlSetLastWin32Error`, `win32u!NtUserValidateHandleSecure`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (347 across corpus):** `atl!ATL::CAxHostWindow::OnSetFocus`, `certenrollui!PageViewer::WndProc`, `cic!ATL::CComControlBase::InPlaceActivate`, `cic!ATL::CComControlBase::OnKillFocus`, `cic!ATL::CComControlBase::SetControlFocus`, `combase!CDllHost::STAWorkerLoop`
-- **Signature:** `std::int32_t CBNT_WINAPI IsChild(HWND hWndParent, HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsChild(HWND parent, HWND candidate)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndParent` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the parent window. |
-| 1 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `parent` | `HWND` | `in` | `8/4B` | Window whose child list is searched. |
+| 1 | `candidate` | `HWND` | `in` | `8/4B` | Window to test for descent from the specified parent. |
 
-- **Returns:** Type: BOOL If the window is a child or descendant window of the specified parent window, the return value is nonzero. If the window is not a child or descendant window of the specified parent window, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero for a descendant and zero for unrelated windows, the same window or a destroyed child.
+- **Status and boundary behavior** Returns nonzero for a descendant and zero for unrelated windows, the same window or a destroyed child.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsChild(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleIsChild(HWND parent, HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeIsChild(parent, child);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!IsClipboardFormatAvailable`
@@ -17758,24 +18210,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2074` | **RVA:** `0x61520` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-isdlgbuttonchecked)
 
-The IsDlgButtonChecked function determines whether a button control is checked or whether a three-state button control is checked, unchecked, or indeterminate.
+Read the current check state of a button selected by its parent and control ID. Returns BST_CHECKED, BST_UNCHECKED or BST_INDETERMINATE. Zero can also mean that the child was not found.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The three-state button reported each requested state. An absent child was indistinguishable from an unchecked button by return value alone.
+- **Internal Behavior / Modes:** all three states; unknown control; clamped input.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!SendMessageW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (479 across corpus):** `admtmpl!CFilterDialog::FilterDlgProc`, `appverifui!BreakConfigureDlgProc`, `appverifui!DebuggerReminderDlgProc`, `appverifui!PropertyDlgProc`, `appverifui!SaveProperty`, `appverifui!UpdateDlgItemStatus`
-- **Signature:** `std::uint32_t CBNT_WINAPI IsDlgButtonChecked(HWND hDlg, std::int32_t nIDButton)`
+- **Signature:** `std::uint32_t CBNT_WINAPI IsDlgButtonChecked(HWND dialog, std::int32_t controlId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the button control. |
-| 1 | `nIDButton` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the button control. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
 
-- **Returns:** Type: UINT The return value from a button created with the BS_AUTOCHECKBOX , BS_AUTORADIOBUTTON , BS_AUTO3STATE , BS_CHECKBOX , BS_RADIOBUTTON , or BS_3STATE styles can be one of the values in the following table. If the button has any other style, the return value is zero.
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns BST_CHECKED, BST_UNCHECKED or BST_INDETERMINATE. Zero can also mean that the child was not found.
+- **Status and boundary behavior** Returns BST_CHECKED, BST_UNCHECKED or BST_INDETERMINATE. Zero can also mean that the child was not found.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsDlgButtonChecked(nullptr, 0);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleIsDlgButtonChecked(HWND dialog)
+{
+    auto r = CbNt::Layers::User32::InvokeIsDlgButtonChecked(dialog, 212);
+    return r && *r == BST_CHECKED;
+}
 ```
 
 ### `user32!IsGUIThread`
@@ -17920,22 +18376,26 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2081` | **RVA:** `0x6BE00` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ismenu)
 
-Determines whether a handle is a menu handle. In `user32.dll`, it accepts 1 parameter(s) (`hMenu`); delegates to `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`; returns `std::int32_t`.
+Test whether a handle currently identifies a menu, including an attached submenu. Returns nonzero for a valid menu and zero for an invalid or destroyed menu.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~28 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Removing a popup kept it valid. Deleting a popup with its parent entry and explicitly destroying a detached menu both invalidated their handles.
+- **Internal Behavior / Modes:** live menu; detached submenu; deleted submenu; explicit destruction.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::ValidateHandleOrNull`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!HMValidateHandleWithDescriptor`
 - **Callers (129 across corpus):** `dsquery!sub_180013DAC`, `mfc140!CMFCToolBarMenuButton::CreateFromMenu`, `mfc140!CWnd::InitDynamicLayout`, `mfc140!CMFCPopupMenu::InitMenuBar`, `mfc140!CMFCToolBarsMenuPropertyPage::OnResetFrameMenu`, `mfc140!CFrameImpl::ProcessMouseClick`
-- **Signature:** `std::int32_t CBNT_WINAPI IsMenu(HMENU hMenu)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsMenu(HMENU menu)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to be tested. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
 
-- **Returns:** Type: BOOL If the handle is a menu handle, the return value is nonzero. If the handle is not a menu handle, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero for a valid menu and zero for an invalid or destroyed menu.
+- **Status and boundary behavior** Returns nonzero for a valid menu and zero for an invalid or destroyed menu.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsMenu(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleIsMenu(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeIsMenu(menu);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!IsMouseInPointerEnabled`
@@ -18217,23 +18677,27 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2094` | **RVA:** `0x128C0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-iswindow)
 
-Determines whether the specified window handle identifies an existing window.
+Check whether a handle currently refers to a window. This is a snapshot and cannot prevent reuse of the handle after the check. Returns nonzero for a live window and zero for an invalid or null handle.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Both new controls were recognized. The same handles failed the test after destruction.
+- **Internal Behavior / Modes:** two valid controls; after destruction; null handle.
 - **Direct Callees:** `win32u!NtUserValidateHandleSecure`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtUserValidateHandleSecure`, `NtUserMapDesktopObject`
 - **Callers (4,276 across corpus):** `acgenral!NS_CorrectShellExecuteHWND::CorrectHWND`, `advpack!FileSaveRestoreW`, `advpack!RunSetupCommandW`, `atl!ATL::CAxHostWindow::AttachControl`, `atl!ATL::CAxHostWindow::CreateControlEx`, `audiohandlers!sub_180061DA4`
-- **Signature:** `std::int32_t CBNT_WINAPI IsWindow(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsWindow(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Handle of the window on which this operation acts. This argument may be omitted. |
 
-- **Returns:** Type: BOOL If the window handle identifies an existing window, the return value is nonzero. If the window handle does not identify an existing window, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero for a live window and zero for an invalid or null handle.
+- **Status and boundary behavior** Returns nonzero for a live window and zero for an invalid or null handle.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsWindow(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleIsWindow(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeIsWindow(child);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!IsWindowArranged`
@@ -18285,23 +18749,27 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2096` | **RVA:** `0x17A30` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-iswindowenabled)
 
-Determines whether the specified window is enabled for mouse and keyboard input.
+Check whether a window permits mouse and keyboard input according to its enabled state. Returns nonzero when enabled and zero when disabled or the handle is invalid.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The control changed from enabled to disabled and back. A destroyed window returned false.
+- **Internal Behavior / Modes:** initial state; disabled; re-enabled; expired window.
 - **Direct Callees:** `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (347 across corpus):** `aclui!CCheckList::GetState`, `aclui!CPermPage::OnNotify`, `aclui!CPermPage::SetDacl`, `aclui!CCheckList::WindowProc`, `acppage!GetFlagState`, `acppage!HighDpiSessingsPageDlgProc`
-- **Signature:** `std::int32_t CBNT_WINAPI IsWindowEnabled(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsWindowEnabled(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: BOOL If the window is enabled, the return value is nonzero. If the window is not enabled, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero when enabled and zero when disabled or the handle is invalid.
+- **Status and boundary behavior** Returns nonzero when enabled and zero when disabled or the handle is invalid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsWindowEnabled(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleIsWindowEnabled(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeIsWindowEnabled(child);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!IsWindowInDestroy`
@@ -18352,45 +18820,53 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2099` | **RVA:** `0x15BB0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-iswindowunicode)
 
-Determines whether the specified window is a native Unicode window. In `user32.dll`, it accepts 1 parameter(s) (`hWnd`); delegates to `user32!ValidateHwnd`; returns `std::int32_t`.
+Determine whether the window was created with a Unicode class procedure. This identifies the message encoding expected by the window. Returns nonzero for a Unicode window and zero for an ANSI window or an invalid handle.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The two test classes reported opposite encodings. The expired window reported false.
+- **Internal Behavior / Modes:** ANSI class; Unicode class; expired handle.
 - **Direct Callees:** `user32!ValidateHwnd`
 - **Callers (54 across corpus):** `authext!CImpWndProc::s_WndProc`, `authui!CImpWndProc::s_WndProc`, `d3d9!GetWindowLongPtrDx`, `d3d9!CSwapChain::SetAppHWnd`, `d3d9!WindowProc`, `edgehtml!CDoc::PumpMessage`
-- **Signature:** `std::int32_t CBNT_WINAPI IsWindowUnicode(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsWindowUnicode(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: BOOL If the window is a native Unicode window, the return value is nonzero. If the window is not a native Unicode window, the return value is zero. The window is a native ANSI window.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero for a Unicode window and zero for an ANSI window or an invalid handle.
+- **Status and boundary behavior** Returns nonzero for a Unicode window and zero for an ANSI window or an invalid handle.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsWindowUnicode(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleIsWindowUnicode(HWND unicodeChild)
+{
+    auto r = CbNt::Layers::User32::InvokeIsWindowUnicode(unicodeChild);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!IsWindowVisible`
 
 **Kind:** `Function` | **Ordinal:** `2100` | **RVA:** `0x280B0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-iswindowvisible)
 
-Determines the visibility state of the specified window. In `user32.dll`, it accepts 1 parameter(s) (`hWnd`); transitions via `NtUserValidateHandleSecure`, `NtAlertThreadByThreadIdEx`; returns `std::int32_t`.
+Check the effective visible state of a window and its ancestors. A WS_VISIBLE bit on one child is insufficient if a parent or the window station is hidden. Returns nonzero for effective visibility and zero otherwise. This does not test whether another window covers the target.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The hidden parent suppressed its visible child. On the noninteractive window station a popup had WS_VISIBLE after a show request but the query still returned false. An expired window also yielded false.
+- **Internal Behavior / Modes:** hidden parent; visible-style child; expired handle; noninteractive popup.
 - **Direct Callees:** `win32u!NtUserValidateHandleSecure`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtUserValidateHandleSecure`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (824 across corpus):** `aclui!CPermPage::HideEmptyOrNullDaclWarningIfNeeded`, `appresolver!EnumFunc`, `appventsubsystems64!vshell_relaunch_hooks::ShowWindow`, `audiohandlers!EnumFunc`, `audiohandlers!sub_180061DA4`, `bcastdvruserservice!Windows::Media::Capture::Internal::CaptureHelpers::E`
-- **Signature:** `std::int32_t CBNT_WINAPI IsWindowVisible(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI IsWindowVisible(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to be tested. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** Type: BOOL If the specified window, its parent window, its parent's parent window, and so forth, have the WS_VISIBLE style, the return value is nonzero.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero for effective visibility and zero otherwise. This does not test whether another window covers the target.
+- **Status and boundary behavior** Returns nonzero for effective visibility and zero otherwise. This does not test whether another window covers the target.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeIsWindowVisible(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleIsWindowVisible(HWND hidden)
+{
+    auto r = CbNt::Layers::User32::InvokeIsWindowVisible(hidden);
+    return r && *r == FALSE;
+}
 ```
 
 ### `user32!IsWow64Message`
@@ -19531,26 +20007,31 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2149` | **RVA:** `0x16190` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-mapwindowpoints)
 
-The MapWindowPoints function converts (maps) a set of points from a coordinate space relative to one window to a coordinate space relative to another window.
+Translate an array of points between two client coordinate spaces. A null source or destination selects screen coordinates. The operation updates the supplied array. Returns a packed horizontal and vertical translation. Zero can also be a valid translation, so examine the converted points and error state.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A point moved by 15,24 from child to parent. Both corners matched the window rectangle on screen. Mapping the screen origin of the parent back yielded 0,0. A destroyed source returned zero.
+- **Internal Behavior / Modes:** child to parent; two points to screen; screen to parent; expired source.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!_MapWindowPoints`, `win32u!NtUserValidateHandleSecure`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserMapDesktopObject`
 - **Syscall Reach:** `NtUserValidateHandleSecure`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (851 across corpus):** `aclui!CSecurityPage::DisplayIconAndMessage`, `aclui!CCheckList::DrawCheckFocusRect`, `aclui!DirectUI::MultiSelect::GetPopupLocation`, `aclui!CPermPage::InitDlg`, `aclui!CSecurityPage::InitNoReadControlPage`, `aclui!CPermPage::OnSize`
-- **Signature:** `std::int32_t CBNT_WINAPI MapWindowPoints(HWND hWndFrom, HWND hWndTo, POINT* points, std::uint32_t cPoints)`
+- **Signature:** `std::int32_t CBNT_WINAPI MapWindowPoints(HWND sourceWindow, HWND destinationWindow, POINT* points, std::uint32_t pointCount)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWndFrom` | `HWND` | `in` | `8/4B` | A handle to the window from which points are converted. If this parameter is NULL or HWND_DESKTOP, the points are presumed to be in screen coordinates. |
-| 1 | `hWndTo` | `HWND` | `in` | `8/4B` | A handle to the window to which points are converted. If this parameter is NULL or HWND_DESKTOP, the points are converted to screen coordinates. |
-| 2 | `points` | `POINT*` | `inout` | `8/4B` | A pointer to an array of POINT structures that contain the set of points to be converted. The points are in device units. This parameter can also point to a RECT structure, in which case the cPoints parameter should be set to 2. |
-| 3 | `cPoints` | `std::uint32_t` | `in` | `4/4B` | The number of POINT structures in the array pointed to by the lpPoints parameter. |
+| 0 | `sourceWindow` | `HWND` | `in, opt` | `8/4B` | Client origin for the input coordinates. Null selects the screen. |
+| 1 | `destinationWindow` | `HWND` | `in, opt` | `8/4B` | Client origin for the translated coordinates. Null selects the screen. |
+| 2 | `points` | `POINT*` | `inout` | `8/4B` | Array of points rewritten in the destination space. Two points may represent a rectangle. |
+| 3 | `pointCount` | `std::uint32_t` | `in` | `4/4B` | Number of POINT records, not the size of the array in bytes. |
 
-- **Returns:** If the function succeeds, the low-order word of the return value is the number of pixels added to the horizontal coordinate of each source point in order to compute the horizontal coordinate of each destination point.
-- **Possible Error / Status Codes:** `ERROR_INVALID_WINDOW_HANDLE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns a packed horizontal and vertical translation. Zero can also be a valid translation, so examine the converted points and error state.
+- **Status and boundary behavior** Returns a packed horizontal and vertical translation. Zero can also be a valid translation, so examine the converted points and error state.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeMapWindowPoints(nullptr, nullptr, nullptr, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleMapWindowPoints(HWND child, HWND parent)
+{
+    POINT pt{7, 13};
+    auto r = CbNt::Layers::User32::InvokeMapWindowPoints(child, parent, &pt, 1);
+    return r && LOWORD(*r) == 15 && HIWORD(*r) == 24 && pt.x == 22 && pt.y == 37;
+}
 ```
 
 ### `user32!MenuItemFromPoint`
@@ -19869,52 +20350,60 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2162` | **RVA:** `0xB5F40` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-modifymenua)
 
-Changes an existing menu item. This function is used to specify the content, appearance, and behavior of the menu item. Note The ModifyMenu function has been superseded by the SetMenuItemInfo function. You can still use ModifyMenu , however, if you do not need any of the extended features of SetMenuItemInfo .
+Replace an existing entry selected by position or command ID. The new item value and label describe the replacement entry. Returns nonzero on success and zero for an item that cannot be modified.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The commands acquired new identifiers while preserving their positions. Missing ID 997 failed. Passing null for a string produced a separator. The high bit 0x80000000 was ignored when replacing ordinary text entries.
+- **Internal Behavior / Modes:** change by ID; change by position; missing command; null label; unsupported flag with valid command.
 - **Direct Callees:** `ntdll!memset`, `user32!SetMenuItemInfoStruct`, `user32!ThunkedMenuItemInfo`
 - **Callers (9 across corpus):** `mfc140!CContextMenuManager::AddMenu`, `mfc140!CMenuTearOffManager::SetupTearOffMenus`, `mfc140!CFrameImpl::SetupToolbarMenu`, `mfc140d!CMenu::ModifyMenuA`, `mfc42!CMenu::ModifyMenuA`
-- **Signature:** `std::int32_t CBNT_WINAPI ModifyMenuA(HMENU hMnu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const char* newItem)`
+- **Signature:** `std::int32_t CBNT_WINAPI ModifyMenuA(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const char* newLabel)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMnu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be changed, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the menu item. |
-| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the modified menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
-| 4 | `newItem` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The contents of the changed menu item. The interpretation of this parameter depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `entryFlags` | `std::uint32_t` | `in` | `4/4B` | MF options selecting the entry representation, state and, where applicable, lookup method. |
+| 3 | `newIdOrPopup` | `UINT_PTR` | `in` | `8/4B` | Numeric command ID or, with MF_POPUP, a submenu handle represented at pointer width. |
+| 4 | `newLabel` | `const char*` | `in, opt` | `8/4B` | Text for an ordinary command. A separator takes null. Bitmap or owner-drawn modes use the flag-specific representation. Strings use ANSI bytes. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero for an item that cannot be modified.
+- **Status and boundary behavior** Returns nonzero on success and zero for an item that cannot be modified.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeModifyMenuA(nullptr, 0U, 0U, 0ULL, "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleModifyMenuA(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeModifyMenuA(menu, 0, MF_BYPOSITION, 305, "Delta");
+    return r && *r && ::GetMenuItemID(menu, 0) == 305;
+}
 ```
 
 ### `user32!ModifyMenuW`
 
 **Kind:** `Function` | **Ordinal:** `2163` | **RVA:** `0x431E0` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-modifymenuw)
 
-Changes an existing menu item. This function is used to specify the content, appearance, and behavior of the menu item. Note The ModifyMenu function has been superseded by the SetMenuItemInfo function. You can still use ModifyMenu , however, if you do not need any of the extended features of SetMenuItemInfo .
+Replace an existing entry selected by position or command ID. The new item value and label describe the replacement entry. Returns nonzero on success and zero for an item that cannot be modified.
 
-- **Internal Behavior / Modes:** Straight-line execution (~11 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The commands acquired new identifiers while preserving their positions. Missing ID 997 failed. Passing null for a string produced a separator. The high bit 0x80000000 was ignored when replacing ordinary text entries.
+- **Internal Behavior / Modes:** change by ID; change by position; missing command; null label; unsupported flag with valid command.
 - **Direct Callees:** `ntdll!memset`, `user32!SetMenuItemInfoStruct`, `user32!ThunkedMenuItemInfo`
 - **Callers (13 across corpus):** `comuid!sub_180041450`, `mfc140u!CContextMenuManager::AddMenu`, `mfc140u!CMenuTearOffManager::SetupTearOffMenus`, `mfc140u!CFrameImpl::SetupToolbarMenu`, `mfc140ud!CMenu::ModifyMenuW`
-- **Signature:** `std::int32_t CBNT_WINAPI ModifyMenuW(HMENU hMnu, std::uint32_t uPosition, std::uint32_t uFlags, std::uintptr_t uIDNewItem, const wchar_t* newItem)`
+- **Signature:** `std::int32_t CBNT_WINAPI ModifyMenuW(HMENU menu, std::uint32_t item, std::uint32_t entryFlags, UINT_PTR newIdOrPopup, const wchar_t* newLabel)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMnu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be changed, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Controls the interpretation of the uPosition parameter and the content, appearance, and behavior of the menu item. |
-| 3 | `uIDNewItem` | `std::uintptr_t` | `in` | `8/4B` | Type: UINT_PTR The identifier of the modified menu item or, if the uFlags parameter has the MF_POPUP flag set, a handle to the drop-down menu or submenu. |
-| 4 | `newItem` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCTSTR The contents of the changed menu item. The interpretation of this parameter depends on whether the uFlags parameter includes the MF_BITMAP , MF_OWNERDRAW , or MF_STRING flag. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `entryFlags` | `std::uint32_t` | `in` | `4/4B` | MF options selecting the entry representation, state and, where applicable, lookup method. |
+| 3 | `newIdOrPopup` | `UINT_PTR` | `in` | `8/4B` | Numeric command ID or, with MF_POPUP, a submenu handle represented at pointer width. |
+| 4 | `newLabel` | `const wchar_t*` | `in, opt` | `8/4B` | Text for an ordinary command. A separator takes null. Bitmap or owner-drawn modes use the flag-specific representation. Strings use UTF-16 code units. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero for an item that cannot be modified.
+- **Status and boundary behavior** Returns nonzero on success and zero for an item that cannot be modified.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeModifyMenuW(nullptr, 0U, 0U, 0ULL, L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleModifyMenuW(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeModifyMenuW(menu, 0, MF_BYPOSITION, 305, L"Delta");
+    return r && *r && ::GetMenuItemID(menu, 0) == 305;
+}
 ```
 
 ### `user32!MonitorFromPoint`
@@ -19993,28 +20482,33 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2167` | **RVA:** `0x72860` | **CC:** `stdcall` | **x86 stack:** `24B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-movewindow)
 
-Changes the position and dimensions of the specified window. For a top-level window, the position and dimensions are relative to the upper-left corner of the screen. For a child window, they are relative to the upper-left corner of the parent window's client area.
+Move and resize a window. Child coordinates are relative to the parent's client origin. The repaint argument controls whether the window is repainted immediately. Returns nonzero when the move succeeds and zero if it fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A child moved to 15,24 with a 96 by 57 client area. A repainting move changed its size to 78 by 49. A destroyed child rejected the call.
+- **Internal Behavior / Modes:** move without repaint; resize with repaint; expired window.
 - **Direct Callees:** `win32u!NtUserMoveWindow`
 - **Syscall Reach:** `NtUserMoveWindow`
 - **Callers (236 across corpus):** `aclui!CCheckList::MsgSize`, `aclui!CCheckList::SetColumnWidth`, `cliconfg!sub_18000C080`, `cmdial32!sub_180006FD4`, `cmdial32!sub_18000FA20`, `comctl32!sub_1800241B0`
-- **Signature:** `std::int32_t CBNT_WINAPI MoveWindow(HWND hWnd, std::int32_t x, std::int32_t y, std::int32_t nWidth, std::int32_t nHeight, std::int32_t bRepaint)`
+- **Signature:** `std::int32_t CBNT_WINAPI MoveWindow(HWND window, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, std::int32_t repaint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The new position of the left side of the window. |
-| 2 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new position of the top of the window. |
-| 3 | `nWidth` | `std::int32_t` | `in` | `4/4B` | Type: int The new width of the window. |
-| 4 | `nHeight` | `std::int32_t` | `in` | `4/4B` | Type: int The new height of the window. |
-| 5 | `bRepaint` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the window is to be repainted. If this parameter is TRUE , the window receives a message. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `x` | `std::int32_t` | `in` | `4/4B` | Horizontal position in screen coordinates or the parent client's coordinate space for a child. |
+| 2 | `y` | `std::int32_t` | `in` | `4/4B` | Vertical position in screen coordinates or the parent client's coordinate space for a child. |
+| 3 | `width` | `std::int32_t` | `in` | `4/4B` | Requested width in pixels, including any nonclient frame. |
+| 4 | `height` | `std::int32_t` | `in` | `4/4B` | Requested height in pixels, including any nonclient frame. |
+| 5 | `repaint` | `std::int32_t` | `in` | `4/4B` | Nonzero requests repaint after changing the rectangle. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero when the move succeeds and zero if it fails.
+- **Status and boundary behavior** Returns nonzero when the move succeeds and zero if it fails.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeMoveWindow(nullptr, 0, 0, 0, 0, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleMoveWindow(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeMoveWindow(child, 15, 24, 96, 57, FALSE);
+    RECT box{};
+    return r && *r && ::GetWindowRect(child, &box) && box.right - box.left == 96;
+}
 ```
 
 ### `user32!MsgWaitForMultipleObjects`
@@ -21687,24 +22181,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2231` | **RVA:** `0x72AA0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-realchildwindowfrompoint)
 
-Retrieves a handle to the child window at the specified point. The search is restricted to immediate child windows; grandchildren and deeper descendant windows are not searched.
+Hit-test the immediate children of a window using client coordinates and the control's transparent-area behavior. Returns the matching child, the parent for an uncovered interior point, or null outside the parent.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A point inside the local child returned its handle. A point above and left of the parent produced null.
+- **Internal Behavior / Modes:** interior point; negative exterior coordinates.
 - **Direct Callees:** `win32u!NtUserRealChildWindowFromPoint`
 - **Syscall Reach:** `NtUserRealChildWindowFromPoint`
 - **Callers (5 across corpus):** `mfc140!CWnd::OnToolHitTest`, `mfc140d!_AfxTopChildWindowFromPoint`, `mfc140u!CWnd::OnToolHitTest`, `mfc140ud!_AfxTopChildWindowFromPoint`, `ole32!CDragOperation::UpdateTarget`
-- **Signature:** `HWND CBNT_WINAPI RealChildWindowFromPoint(HWND hwndParent, POINT ptParentClientCoords)`
+- **Signature:** `HWND CBNT_WINAPI RealChildWindowFromPoint(HWND parent, POINT clientPoint)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwndParent` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose child is to be retrieved. |
-| 1 | `ptParentClientCoords` | `POINT` | `in` | `8/8B` | Type: POINT A POINT structure that defines the client coordinates of the point to be checked. |
+| 0 | `parent` | `HWND` | `in` | `8/4B` | Window whose child list is searched. |
+| 1 | `clientPoint` | `POINT` | `in` | `8/8B` | Location in the parent's client coordinates, passed by value. |
 
-- **Returns:** Type: HWND The return value is a handle to the child window that contains the specified point.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the matching child, the parent for an uncovered interior point, or null outside the parent.
+- **Status and boundary behavior** Returns the matching child, the parent for an uncovered interior point, or null outside the parent.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRealChildWindowFromPoint(nullptr, POINT{});
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleRealChildWindowFromPoint(HWND parent, HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeRealChildWindowFromPoint(parent, POINT{22, 37});
+    return r && *r == child;
+}
 ```
 
 ### `user32!RealGetWindowClass`
@@ -21734,53 +22232,61 @@ if (res.has_value()) { /* consume *res */ }
 
 ### `user32!RealGetWindowClassA`
 
-**Kind:** `Function` | **Ordinal:** `2233` | **RVA:** `0x37570` | **CC:** `stdcall` | **x86 stack:** `12B`
+**Kind:** `Function` | **Ordinal:** `2233` | **RVA:** `0x37570` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-realgetwindowclassa)
 
-Executes Win32 USER subsystem `real get window class a` operation in `user32.dll` (ANSI narrow-character variant); delegates to `ntdll!RtlAllocateHeap`, `win32u!NtUserGetClassName`, `user32!WCSToMBEx`, `ntdll!RtlFreeHeap`; reaches syscall(s) `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`.
+Read the underlying class name of a window, including controls whose visible class is based on another class. The limit is expressed in characters. Text uses ANSI bytes. Returns the copied count excluding the terminator or zero on failure.
 
-- **Internal Behavior / Modes:** Dynamically allocates temporary or output heap memory; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. For ordinary registered classes the result matched GetClassName. Capacity four returned Loc and a terminator. An expired handle returned zero.
+- **Internal Behavior / Modes:** underlying class name; capacity four; destroyed window.
 - **Direct Callees:** `ntdll!RtlAllocateHeap`, `win32u!NtUserGetClassName`, `user32!WCSToMBEx`, `ntdll!RtlFreeHeap`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryInformationToken`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`, `NtSetInformationThread`
-- **Signature:** `std::uint32_t CBNT_WINAPI RealGetWindowClassA(HWND hwnd, char* ptszClassName, std::uint32_t cchClassNameMax)`
+- **Signature:** `std::uint32_t CBNT_WINAPI RealGetWindowClassA(HWND window, char* classBuffer, std::uint32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target hwnd. |
-| 1 | `ptszClassName` | `char*` | `in` | `8/4B` | Pointer to a writable narrow character buffer for ptsz class name. |
-| 2 | `cchClassNameMax` | `std::uint32_t` | `in` | `4/4B` | Count or size value (`std::uint32_t`) specifying the extent of class name max. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `classBuffer` | `char*` | `out` | `8/4B` | Caller-owned character array for the class name and its terminator. Strings use ANSI bytes. |
+| 2 | `capacity` | `std::uint32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Returns `std::uint32_t`.
-- **Possible Error / Status Codes:** `ERROR_INSUFFICIENT_BUFFER`, `ERROR_INVALID_FLAGS`, `ERROR_INVALID_PARAMETER`, `ERROR_NO_UNICODE_TRANSLATION`, `ERROR_BAD_LENGTH`, `ERROR_ACCESS_DENIED`, `ERROR_NOT_SUPPORTED`, `ERROR_OBJECT_NAME_EXISTS`, `STATUS_NO_MEMORY`, `STATUS_SUCCESS`, `STATUS_INVALID_CID`, `STATUS_ACCESS_DENIED`, `STATUS_INFO_LENGTH_MISMATCH`, `STATUS_INVALID_PARAMETER`, `STATUS_PRIVILEGE_NOT_HELD`, `STATUS_PROCESS_IS_TERMINATING`
+- **Returns:** Returns the copied count excluding the terminator or zero on failure.
+- **Status and boundary behavior** Returns the copied count excluding the terminator or zero on failure.
 ```cpp
-char ptszClassNameBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeRealGetWindowClassA(nullptr, ptszClassNameBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleRealGetWindowClassA(HWND child)
+{
+    char name[256]{};
+    auto r = CbNt::Layers::User32::InvokeRealGetWindowClassA(child, name, 256);
+    return r && *r > 0 && name[*r] == 0;
+}
 ```
 
 ### `user32!RealGetWindowClassW`
 
 **Kind:** `Function` | **Ordinal:** `2234` | **RVA:** `0x4E1C0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-realgetwindowclassw)
 
-Retrieves a string that specifies the window type. In `user32.dll`, it accepts 3 parameter(s) (`hwnd`, `ptszClassName`, `cchClassNameMax`); transitions via `NtUserGetClassName`; returns `std::uint32_t`.
+Read the underlying class name of a window, including controls whose visible class is based on another class. The limit is expressed in characters. Text uses UTF-16 code units. Returns the copied count excluding the terminator or zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~14 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. For ordinary registered classes the result matched GetClassName. Capacity four returned Loc and a terminator. An expired handle returned zero.
+- **Internal Behavior / Modes:** underlying class name; capacity four; destroyed window.
 - **Direct Callees:** `win32u!NtUserGetClassName`
 - **Syscall Reach:** `NtUserGetClassName`
 - **Callers (15 across corpus):** `dui70!IsIHMRunningInLogin`, `msctf!GetActiveThreadInfo`, `msctf!CicBridge::GetControlClassForBackingStore`, `msctf!CThreadInputMgr::GetFocusedControlNameAndType`, `msctf!IsImmEnabledWindowInModern`, `msctf!CThreadInputMgr::IsInputServiceEnabledWindow`
-- **Signature:** `std::uint32_t CBNT_WINAPI RealGetWindowClassW(HWND hwnd, wchar_t* ptszClassName, std::uint32_t cchClassNameMax)`
+- **Signature:** `std::uint32_t CBNT_WINAPI RealGetWindowClassW(HWND window, wchar_t* classBuffer, std::uint32_t capacity)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose type will be retrieved. |
-| 1 | `ptszClassName` | `wchar_t*` | `out` | `8/4B` | Type: LPTSTR A pointer to a string that receives the window type. |
-| 2 | `cchClassNameMax` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The length, in characters, of the buffer pointed to by the pszType parameter. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `classBuffer` | `wchar_t*` | `out` | `8/4B` | Caller-owned character array for the class name and its terminator. Strings use UTF-16 code units. |
+| 2 | `capacity` | `std::uint32_t` | `in` | `4/4B` | Destination capacity in characters, including the slot reserved for a terminator. |
 
-- **Returns:** Type: UINT If the function succeeds, the return value is the number of characters copied to the specified buffer. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the copied count excluding the terminator or zero on failure.
+- **Status and boundary behavior** Returns the copied count excluding the terminator or zero on failure.
 ```cpp
-wchar_t ptszClassNameBuf[64]{};
-const auto res = CbNt::Layers::User32::InvokeRealGetWindowClassW(nullptr, ptszClassNameBuf, 0U);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleRealGetWindowClassW(HWND child)
+{
+    wchar_t name[256]{};
+    auto r = CbNt::Layers::User32::InvokeRealGetWindowClassW(child, name, 256);
+    return r && *r > 0 && name[*r] == 0;
+}
 ```
 
 ### `user32!ReasonCodeNeedsBugID`
@@ -21853,26 +22359,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2238` | **RVA:** `0x72AB0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-redrawwindow)
 
-The RedrawWindow function updates the specified rectangle or region in a window's client area.
+Change a window's update state using a rectangle, a region or the whole client area. The flags select invalidation, validation and repaint behavior. Returns nonzero if the operation succeeds or zero on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The hidden popup accepted RDW_INVALIDATE with a rectangle and RDW_VALIDATE with a region. No update area became visible on the noninteractive station. A destroyed target failed.
+- **Internal Behavior / Modes:** invalidate rectangle; validate region; stale window.
 - **Direct Callees:** `win32u!NtUserRedrawWindow`
 - **Syscall Reach:** `NtUserRedrawWindow`
 - **Callers (668 across corpus):** `aclui!CDUIDialog<CACEEditorDialog,CACEEditorRoot>::OnSize`, `aclui!CDUIDialog<...>::OnSize`, `aclui!CDUIDialog<...>::ProcessWindowMessage`, `atl!ATL::CAxHostWindow::ActivateAx`, `atl!ATL::CAxHostWindow::AttachControl`, `atl!ATL::CAxHostWindow::CreateControlEx`
-- **Signature:** `std::int32_t CBNT_WINAPI RedrawWindow(HWND hWnd, const RECT* update, HRGN hrgnUpdate, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI RedrawWindow(HWND window, const RECT* updateRect, HRGN updateRegion, std::uint32_t redrawFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window to be redrawn. If this parameter is NULL , the desktop window is updated. |
-| 1 | `update` | `const RECT*` | `in` | `8/4B` | A pointer to a RECT structure containing the coordinates, in device units, of the update rectangle. This parameter is ignored if the hrgnUpdate parameter identifies a region. |
-| 2 | `hrgnUpdate` | `HRGN` | `in` | `8/4B` | A handle to the update region. If both the hrgnUpdate and lprcUpdate parameters are NULL , the entire client area is added to the update region. |
-| 3 | `flags` | `std::uint32_t` | `in` | `4/4B` | One or more redraw flags. This parameter can be used to invalidate or validate a window, control repainting, and control which windows are affected by RedrawWindow . |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Handle of the window on which this operation acts. This argument may be omitted. |
+| 1 | `updateRect` | `const RECT*` | `in, opt` | `8/4B` | Client rectangle used when no update region is supplied. Both can be null for the whole window. |
+| 2 | `updateRegion` | `HRGN` | `in, opt` | `8/4B` | Region in client coordinates. Null selects the entire client area when no rectangle is supplied. |
+| 3 | `redrawFlags` | `std::uint32_t` | `in` | `4/4B` | RDW options for validating, invalidating, erasing or immediately updating the target. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero if the operation succeeds or zero on failure.
+- **Status and boundary behavior** Returns nonzero if the operation succeeds or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRedrawWindow(nullptr, nullptr, nullptr, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleRedrawWindow(HWND ownedWindow, HRGN patch)
+{
+    auto r = CbNt::Layers::User32::InvokeRedrawWindow(ownedWindow, nullptr, patch, RDW_VALIDATE);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!RegisterBSDRWindow`
@@ -21903,90 +22413,106 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2240` | **RVA:** `0x1EE70` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerclassa)
 
-Registers a window class for subsequent use in calls to the CreateWindow or CreateWindowEx function. Note The RegisterClass function has been superseded by the RegisterClassEx function. You can still use RegisterClass , however, if you do not need to set the class small icon.
+Register a local window class from a WNDCLASS record. The name, module instance and procedure determine how subsequent windows are created and how their messages are interpreted. Returns a class atom on success or zero on failure. Destroy its windows before unregistering the class.
 
-- **Internal Behavior / Modes:** Straight-line execution (~28 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The initial registration returned a nonzero atom. Registering the same class again returned zero with ERROR_CLASS_ALREADY_EXISTS.
+- **Internal Behavior / Modes:** new class atom; duplicate registration.
 - **Direct Callees:** `ntdll!memset`, `user32!RegisterClassExWOWA`
 - **Callers (22 across corpus):** `d3d9!ProxyWindow::CreateProxyWindowImpl`, `ddraw!DD_SetCooperativeLevel`, `dxgi!ProxyWindow::CreateProxyWindowImpl`, `dxgi!FullscreenWatchdogThreadWorker`, `inetcomm!CFmtBar::AttachWin`, `inetcomm!CAsyncConn::CreateWnd`
-- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassA(const WNDCLASSA* wndClass)`
+- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassA(const WNDCLASSA* classDefinition)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wndClass` | `const WNDCLASSA*` | `in` | `8/4B` | Type: const WNDCLASS* A pointer to a WNDCLASS structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
+| 0 | `classDefinition` | `const WNDCLASSA*` | `in` | `8/4B` | Class description with the procedure, instance, class name, styles and extra storage sizes. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a class atom on success or zero on failure. Destroy its windows before unregistering the class.
+- **Status and boundary behavior** The initial registration returned a nonzero atom. Registering the same class again returned zero with ERROR_CLASS_ALREADY_EXISTS.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRegisterClassA(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleRegisterClassA(const WNDCLASSA& definition)
+{
+    auto r = CbNt::Layers::User32::InvokeRegisterClassA(&definition);
+    return r && *r && ::UnregisterClassA(definition.lpszClassName, definition.hInstance);
+}
 ```
 
 ### `user32!RegisterClassExA`
 
 **Kind:** `Function` | **Ordinal:** `2241` | **RVA:** `0x60940` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerclassexa)
 
-Registers a window class for subsequent use in calls to the CreateWindow or CreateWindowEx function.
+Register a window class using the size-tagged WNDCLASSEX record, which includes a separate small icon. The class remains associated with the registering instance. Returns a class atom, or zero on failure. Use UnregisterClass after destroying all instances.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An initialized record registered successfully and could be queried by name. Repeating it produced ERROR_CLASS_ALREADY_EXISTS.
+- **Internal Behavior / Modes:** register extended class; repeat identical record.
 - **Direct Callees:** `user32!RegisterClassExWOWA`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (3 across corpus):** `atl!AtlModuleRegisterWndClassInfoA`, `inetcomm!CRichEdDoc::AttachWin`, `inetcomm!CSimpleHeader::ShowDW`
-- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassExA(const WNDCLASSEXA* wndClassEx)`
+- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassExA(const WNDCLASSEXA* classDefinition)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wndClassEx` | `const WNDCLASSEXA*` | `in` | `8/4B` | Type: const WNDCLASSEX* A pointer to a WNDCLASSEX structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
+| 0 | `classDefinition` | `const WNDCLASSEXA*` | `in` | `8/4B` | Class description with the procedure, instance, class name, styles and extra storage sizes. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns a class atom, or zero on failure. Use UnregisterClass after destroying all instances.
+- **Status and boundary behavior** An initialized record registered successfully and could be queried by name. Repeating it produced ERROR_CLASS_ALREADY_EXISTS.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRegisterClassExA(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleRegisterClassExA(const WNDCLASSEXA& definition)
+{
+    auto r = CbNt::Layers::User32::InvokeRegisterClassExA(&definition);
+    return r && *r && ::UnregisterClassA(definition.lpszClassName, definition.hInstance);
+}
 ```
 
 ### `user32!RegisterClassExW`
 
 **Kind:** `Function` | **Ordinal:** `2242` | **RVA:** `0x1C670` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerclassexw)
 
-Registers a window class for subsequent use in calls to the CreateWindow or CreateWindowEx function.
+Register a window class using the size-tagged WNDCLASSEX record, which includes a separate small icon. The class remains associated with the registering instance. Returns a class atom, or zero on failure. Use UnregisterClass after destroying all instances.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. An initialized record registered successfully and could be queried by name. Repeating it produced ERROR_CLASS_ALREADY_EXISTS.
+- **Internal Behavior / Modes:** register extended class; repeat identical record.
 - **Direct Callees:** `user32!RegisterClassExWOWW`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (295 across corpus):** `appinstallerprompt.desktop!sub_180004C3C`, `applicationframe!sub_18001B090`, `applicationframe!sub_18003760C`, `applicationframe!sub_18005F140`, `atl!AtlAxWinInit`, `atl!AtlModuleRegisterWndClassInfoW`
-- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassExW(const WNDCLASSEXW* wndClassEx)`
+- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassExW(const WNDCLASSEXW* classDefinition)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wndClassEx` | `const WNDCLASSEXW*` | `in` | `8/4B` | Type: const WNDCLASSEX* A pointer to a WNDCLASSEX structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
+| 0 | `classDefinition` | `const WNDCLASSEXW*` | `in` | `8/4B` | Class description with the procedure, instance, class name, styles and extra storage sizes. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns a class atom, or zero on failure. Use UnregisterClass after destroying all instances.
+- **Status and boundary behavior** An initialized record registered successfully and could be queried by name. Repeating it produced ERROR_CLASS_ALREADY_EXISTS.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRegisterClassExW(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleRegisterClassExW(const WNDCLASSEXW& definition)
+{
+    auto r = CbNt::Layers::User32::InvokeRegisterClassExW(&definition);
+    return r && *r && ::UnregisterClassW(definition.lpszClassName, definition.hInstance);
+}
 ```
 
 ### `user32!RegisterClassW`
 
 **Kind:** `Function` | **Ordinal:** `2243` | **RVA:** `0x1C5F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-registerclassw)
 
-Registers a window class for subsequent use in calls to the CreateWindow or CreateWindowEx function. Note The RegisterClass function has been superseded by the RegisterClassEx function. You can still use RegisterClass , however, if you do not need to set the class small icon.
+Register a local window class from a WNDCLASS record. The name, module instance and procedure determine how subsequent windows are created and how their messages are interpreted. Returns a class atom on success or zero on failure. Destroy its windows before unregistering the class.
 
-- **Internal Behavior / Modes:** Straight-line execution (~28 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The initial registration returned a nonzero atom. Registering the same class again returned zero with ERROR_CLASS_ALREADY_EXISTS.
+- **Internal Behavior / Modes:** new class atom; duplicate registration.
 - **Direct Callees:** `ntdll!memset`, `user32!RegisterClassExWOWW`
 - **Callers (277 across corpus):** `aclui!RegisterCheckListWndClass`, `admtmpl!IsolationAwareRegisterClassW`, `apphlpdm!sub_180001ED4`, `avicap32!capCreateCaptureWindowW`, `bthavrcp!Microsoft::Bluetooth::Profiles::Avrcp::AvrcpCT::Make`, `colorui!DevicesPage::FlashText`
-- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassW(const WNDCLASSW* wndClass)`
+- **Signature:** `std::uint16_t CBNT_WINAPI RegisterClassW(const WNDCLASSW* classDefinition)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `wndClass` | `const WNDCLASSW*` | `in` | `8/4B` | Type: const WNDCLASS* A pointer to a WNDCLASS structure. You must fill the structure with the appropriate class attributes before passing it to the function. |
+| 0 | `classDefinition` | `const WNDCLASSW*` | `in` | `8/4B` | Class description with the procedure, instance, class name, styles and extra storage sizes. |
 
-- **Returns:** Type: ATOM If the function succeeds, the return value is a class atom that uniquely identifies the class being registered.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a class atom on success or zero on failure. Destroy its windows before unregistering the class.
+- **Status and boundary behavior** The initial registration returned a nonzero atom. Registering the same class again returned zero with ERROR_CLASS_ALREADY_EXISTS.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRegisterClassW(nullptr);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleRegisterClassW(const WNDCLASSW& definition)
+{
+    auto r = CbNt::Layers::User32::InvokeRegisterClassW(&definition);
+    return r && *r && ::UnregisterClassW(definition.lpszClassName, definition.hInstance);
+}
 ```
 
 ### `user32!RegisterClipboardFormatA`
@@ -22763,24 +23289,30 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2272` | **RVA:** `0x4780` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-releasedc)
 
-The ReleaseDC function releases a device context (DC), freeing it for use by other applications. The effect of the ReleaseDC function depends on the type of DC. It frees only common and window DCs. It has no effect on class or private DCs.
+Return a common drawing context to the system. Pass the same window used to acquire it, including null for a screen context. Returns one when the context was released or zero when it could not be released.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Each screen, parent and child context was released with result one. Passing a null DC returned zero.
+- **Internal Behavior / Modes:** release screen; release parent; release child; null DC.
 - **Direct Callees:** `gdi32!GdiReleaseDC`, `win32u!NtUserReleaseDC`
 - **Syscall Reach:** `NtUserReleaseDC`
 - **Callers (1,427 across corpus):** `aclui!CCheckList::DrawCheckFocusRect`, `aclui!CAdvancedSecurityDialog::OnInitDialog`, `aclui!CPermPage::OnSelChange`, `aclui!CDUIDialog<...>::ProcessWindowMessage`, `aclui!SHLogicalToPhysicalDPI`, `aclui!SHPhysicalToLogicalDPI`
-- **Signature:** `std::int32_t CBNT_WINAPI ReleaseDC(HWND hWnd, HDC hDC)`
+- **Signature:** `std::int32_t CBNT_WINAPI ReleaseDC(HWND window, HDC deviceContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose DC is to be released. |
-| 1 | `hDC` | `HDC` | `in` | `8/4B` | A handle to the DC to be released. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Original owner of the context, or null for a screen context. |
+| 1 | `deviceContext` | `HDC` | `in` | `8/4B` | Handle of the drawing context to inspect or release. |
 
-- **Returns:** The return value indicates whether the DC was released. If the DC was released, the return value is 1. If the DC was not released, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns one when the context was released or zero when it could not be released.
+- **Status and boundary behavior** Returns one when the context was released or zero when it could not be released.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeReleaseDC(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleReleaseDC(HWND window)
+{
+    auto dc = ::GetDC(window);
+    if (!dc) return false;
+    auto r = CbNt::Layers::User32::InvokeReleaseDC(window, dc);
+    return r && *r == 1;
+}
 ```
 
 ### `user32!ReleaseDwmHitTestWaiters`
@@ -22851,73 +23383,85 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2276` | **RVA:** `0xA3570` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-removemenu)
 
-Deletes a menu item or detaches a submenu from the specified menu. If the menu item opens a drop-down menu or submenu, RemoveMenu does not destroy the menu or its handle, allowing the menu to be reused. Before this function is called, the GetSubMenu function should retrieve a handle to the drop-down menu or submenu.
+Detach an entry by command ID or position without destroying a submenu associated with the entry. The caller must release a detached submenu when finished. Returns nonzero on removal and zero when no matching entry exists.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A nonexistent position failed. A removed popup remained valid and was destroyed separately. A command was also removed by ID. The unsupported high flag returned ERROR_INVALID_FLAGS and left the selected ID in place.
+- **Internal Behavior / Modes:** missing position; detach popup by position; remove command by ID; unknown flag on an existing position.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::RemoveMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserRemoveMenu`
 - **Syscall Reach:** `NtUserRemoveMenu`
 - **Callers (95 across corpus):** `applicationframe!sub_18005F47C`, `applicationframe!sub_18005F790`, `cabview!CCabItemMenu::QueryContextMenu`, `colorui!DevicesPage::OnProfileOptions`, `devicecenter!CDeviceCenterFolderInfoBar::CreateMenu`, `dxp!sub_180023E2C`
-- **Signature:** `std::int32_t CBNT_WINAPI RemoveMenu(HMENU hMenu, std::uint32_t uPosition, std::uint32_t uFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI RemoveMenu(HMENU menu, std::uint32_t item, std::uint32_t lookupFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to be changed. |
-| 1 | `uPosition` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The menu item to be deleted, as determined by the uFlags parameter. |
-| 2 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT Indicates how the uPosition parameter is interpreted. This parameter must be one of the following values. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `lookupFlags` | `std::uint32_t` | `in` | `4/4B` | MF_BYCOMMAND for an identifier or MF_BYPOSITION for an index. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on removal and zero when no matching entry exists.
+- **Status and boundary behavior** A nonexistent position failed. A removed popup remained valid and was destroyed separately. A command was also removed by ID. The unsupported high flag returned ERROR_INVALID_FLAGS and left the selected ID in place.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRemoveMenu(nullptr, 0U, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleRemoveMenu(HMENU menu, HMENU detachedPopup)
+{
+    auto r = CbNt::Layers::User32::InvokeRemoveMenu(menu, 0, MF_BYPOSITION);
+    return r && *r && ::IsMenu(detachedPopup);
+}
 ```
 
 ### `user32!RemovePropA`
 
 **Kind:** `Function` | **Ordinal:** `2277` | **RVA:** `0x568E0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-removepropa)
 
-Removes an entry from the property list of the specified window. The specified character string identifies the entry to be removed.
+Remove a property from the specified window without releasing the application-owned value. The string or atom must identify the same property used when it was set. Returns the old value or null if it was absent or null.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Removing the value yielded the exact stored pointer. A repeat through the other encoding returned null.
+- **Internal Behavior / Modes:** return saved pointer; already removed; stored null.
 - **Direct Callees:** `kernel32!GlobalFindAtomA`, `win32u!NtUserRemoveProp`, `user32!ValidateHwnd`, `user32!TestWindowProcess`, `user32!UserWindowPropMangerClassA::RemoveUserWindowProp`
 - **Syscall Reach:** `NtUserRemoveProp`
 - **Callers (8 across corpus):** `ieframe!SHRemoveDefaultDialogFont`, `inetcomm!CAttMenu::SubClassWindow`, `inetcomm!CFmtBar::WndProc`, `mfc140!CPropertySheet::PreTranslateMessage`, `mfc140!_AfxActivationWndProc`, `mfc140d!CPropertySheet::PreTranslateMessage`
-- **Signature:** `HANDLE CBNT_WINAPI RemovePropA(HWND hWnd, const char* string)`
+- **Signature:** `HANDLE CBNT_WINAPI RemovePropA(HWND window, const char* propertyName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be changed. |
-| 1 | `string` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated character string or an atom that identifies a string. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `propertyName` | `const char*` | `in` | `8/4B` | Null-terminated property name or integer atom identifying an entry on this window. Strings use ANSI bytes. |
 
-- **Returns:** Type: HANDLE The return value identifies the specified data. If the data cannot be found in the specified property list, the return value is NULL .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the old value or null if it was absent or null.
+- **Status and boundary behavior** Returns the old value or null if it was absent or null.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRemovePropA(nullptr, "");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleRemovePropA(HWND window, HANDLE expected)
+{
+    auto r = CbNt::Layers::User32::InvokeRemovePropA(window, "SampleTag");
+    return r && *r == expected;
+}
 ```
 
 ### `user32!RemovePropW`
 
 **Kind:** `Function` | **Ordinal:** `2278` | **RVA:** `0x46610` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-removepropw)
 
-Removes an entry from the property list of the specified window. The specified character string identifies the entry to be removed.
+Remove a property from the specified window without releasing the application-owned value. The string or atom must identify the same property used when it was set. Returns the old value or null if it was absent or null.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Removing the value yielded the exact stored pointer. A repeat through the other encoding returned null.
+- **Internal Behavior / Modes:** return saved pointer; already removed; stored null.
 - **Direct Callees:** `win32u!NtUserRemoveProp`, `user32!ValidateHwnd`, `kernel32!GlobalFindAtomW`, `user32!TestWindowProcess`, `user32!UserWindowPropMangerClassW::RemoveUserWindowProp`
 - **Syscall Reach:** `NtUserRemoveProp`
 - **Callers (274 across corpus):** `applicationframe!sub_18006D544`, `applicationframe!sub_18006DA38`, `authui!ChangeProp`, `bootux!ChangeProp`, `cliconfg!DialogFunc`, `comctl32!sub_1800269B4`
-- **Signature:** `HANDLE CBNT_WINAPI RemovePropW(HWND hWnd, const wchar_t* string)`
+- **Signature:** `HANDLE CBNT_WINAPI RemovePropW(HWND window, const wchar_t* propertyName)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list is to be changed. |
-| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated character string or an atom that identifies a string. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `propertyName` | `const wchar_t*` | `in` | `8/4B` | Null-terminated property name or integer atom identifying an entry on this window. Strings use UTF-16 code units. |
 
-- **Returns:** Type: HANDLE The return value identifies the specified data. If the data cannot be found in the specified property list, the return value is NULL .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the old value or null if it was absent or null.
+- **Status and boundary behavior** Returns the old value or null if it was absent or null.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeRemovePropW(nullptr, L"");
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleRemovePropW(HWND window, HANDLE expected)
+{
+    auto r = CbNt::Layers::User32::InvokeRemovePropW(window, L"SampleTag");
+    return r && *r == expected;
+}
 ```
 
 ### `user32!RemoveThreadTSFEventAwareness`
@@ -23091,24 +23635,28 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2284` | **RVA:** `0x6E480` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-screentoclient)
 
-The ScreenToClient function converts the screen coordinates of a specified point on the screen to client-area coordinates.
+Convert a screen position into the client coordinates of the specified window. Both coordinates are replaced in the caller's POINT record. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The parent conversion yielded 23,47. A child corner converted to 96,57. A destroyed destination was rejected.
+- **Internal Behavior / Modes:** parent offset; child corner; expired destination.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserGetThreadState`, `win32u!NtUserTransformPoint`, `user32!_ScreenToClient`, `user32!HMValidateSharedHandle`, `user32!GetLogicalDpiFromMonitor`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserGetThreadState`, `NtUserTransformPoint`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`
 - **Callers (563 across corpus):** `admtmpl!CFilterDialog::FilterDlgProc`, `applicationframe!sub_180013840`, `applicationframe!sub_18003A890`, `applicationframe!sub_18005B29C`, `appverifui!MainDlgProc`, `appverifui!ScreenToClientForRect`
-- **Signature:** `std::int32_t CBNT_WINAPI ScreenToClient(HWND hWnd, POINT* point)`
+- **Signature:** `std::int32_t CBNT_WINAPI ScreenToClient(HWND window, POINT* point)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose client area will be used for the conversion. |
-| 1 | `point` | `POINT*` | `in` | `8/4B` | A pointer to a POINT structure that specifies the screen coordinates to be converted. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `point` | `POINT*` | `inout` | `8/4B` | Screen point on entry, client coordinates on return. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Possible Error / Status Codes:** `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeScreenToClient(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleScreenToClient(HWND child, POINT screenOrigin)
+{
+    auto r = CbNt::Layers::User32::InvokeScreenToClient(child, &screenOrigin);
+    return r && *r && screenOrigin.x == 0 && screenOrigin.y == 0;
+}
 ```
 
 ### `user32!ScrollChildren`
@@ -23223,54 +23771,62 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2289` | **RVA:** `0x59120` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-senddlgitemmessagea)
 
-Sends a message to the specified control in a dialog box. In `user32.dll`, it accepts 5 parameter(s) (`hDlg`, `nIDDlgItem`, `msg`, `wParam` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::intptr_t`.
+Resolve a child by its numeric ID and deliver a synchronous message. The message defines the interpretation of both payload values and the result. Returns the child procedure's LRESULT. Zero may represent a valid result or failure to locate the child.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. BM_GETCHECK followed the radio selection and WM_GETTEXTLENGTH reported three characters. Sending to an unused ID returned zero. An unhandled application message with two nonzero payloads returned zero from a live control.
+- **Internal Behavior / Modes:** selected radio; cleared radio; text length; missing control; unhandled message on live control.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!SendMessageA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (81 across corpus):** `cmdial32!sub_180025478`, `cmdial32!sub_18002598C`, `cmdial32!sub_1800261DC`, `cmdial32!sub_18002647C`, `cmdial32!sub_180026F40`, `comdlg32!InitControlsWithFlags`
-- **Signature:** `std::intptr_t CBNT_WINAPI SendDlgItemMessageA(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam)`
+- **Signature:** `LRESULT CBNT_WINAPI SendDlgItemMessageA(HWND dialog, std::int32_t controlId, std::uint32_t message, WPARAM wParam, LPARAM lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control that receives the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `message` | `std::uint32_t` | `in` | `4/4B` | Message number that defines the payload layout and result. |
+| 3 | `wParam` | `WPARAM` | `in` | `8/4B` | First message-specific value, such as the zero-based list item for LB_GETTEXTLEN. |
+| 4 | `lParam` | `LPARAM` | `in` | `8/4B` | Second message-specific value. For LB_ADDSTRING it can point to the label during the call. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the child procedure's LRESULT. Zero may represent a valid result or failure to locate the child.
+- **Status and boundary behavior** Returns the child procedure's LRESULT. Zero may represent a valid result or failure to locate the child.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSendDlgItemMessageA(nullptr, 0, 0U, 0ULL, 0LL);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleSendDlgItemMessageA(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeSendDlgItemMessageA(parent, 210, BM_GETCHECK, 0, 0);
+    return r && *r == BST_CHECKED;
+}
 ```
 
 ### `user32!SendDlgItemMessageW`
 
 **Kind:** `Function` | **Ordinal:** `2290` | **RVA:** `0x4E610` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-senddlgitemmessagew)
 
-Sends a message to the specified control in a dialog box. In `user32.dll`, it accepts 5 parameter(s) (`hDlg`, `nIDDlgItem`, `msg`, `wParam` (+1 more)); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::intptr_t`.
+Resolve a child by its numeric ID and deliver a synchronous message. The message defines the interpretation of both payload values and the result. Returns the child procedure's LRESULT. Zero may represent a valid result or failure to locate the child.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. BM_GETCHECK followed the radio selection and WM_GETTEXTLENGTH reported three characters. Sending to an unused ID returned zero. An unhandled application message with two nonzero payloads returned zero from a live control.
+- **Internal Behavior / Modes:** selected radio; cleared radio; text length; missing control; unhandled message on live control.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!SendMessageW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (690 across corpus):** `aclui!AclBloatDialogProc`, `aclui!BadAclDialogProc`, `aclui!CACLBloat::InitDlg`, `aclui!CCheckList::WindowProc`, `acppage!ArmPageDlgProc`, `acppage!GetFlagState`
-- **Signature:** `std::intptr_t CBNT_WINAPI SendDlgItemMessageW(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam)`
+- **Signature:** `LRESULT CBNT_WINAPI SendDlgItemMessageW(HWND dialog, std::int32_t controlId, std::uint32_t message, WPARAM wParam, LPARAM lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The identifier of the control that receives the message. |
-| 2 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 3 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 4 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `message` | `std::uint32_t` | `in` | `4/4B` | Message number that defines the payload layout and result. |
+| 3 | `wParam` | `WPARAM` | `in` | `8/4B` | First message-specific value, such as the zero-based list item for LB_GETTEXTLEN. |
+| 4 | `lParam` | `LPARAM` | `in` | `8/4B` | Second message-specific value. For LB_ADDSTRING it can point to the label during the call. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing and depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the child procedure's LRESULT. Zero may represent a valid result or failure to locate the child.
+- **Status and boundary behavior** Returns the child procedure's LRESULT. Zero may represent a valid result or failure to locate the child.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSendDlgItemMessageW(nullptr, 0, 0U, 0ULL, 0LL);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleSendDlgItemMessageW(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeSendDlgItemMessageW(parent, 210, BM_GETCHECK, 0, 0);
+    return r && *r == BST_CHECKED;
+}
 ```
 
 ### `user32!SendIMEMessageExA`
@@ -23344,26 +23900,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2294` | **RVA:** `0x165B0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessagea)
 
-Sends the specified message to a window or windows. The SendMessage function calls the window procedure for the specified window and does not return until the window procedure has processed the message.
+Deliver a message synchronously to a target window and wait for its procedure to return. The message defines the ownership, encoding and interpretation of both payloads. Returns the message-specific LRESULT. A list-box operation can return LB_ERR for a nonexistent item.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `Msg & 0xFFFE0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The list received two strings with indices zero and one. Both message encodings reported two items and length six. Index two returned LB_ERR. A private message without a handler returned zero in both encodings.
+- **Internal Behavior / Modes:** add a string; read item count; measure item text; invalid item; unhandled application message.
 - **Direct Callees:** `user32!SendMessageInternal`, `ntdll!RtlSetLastWin32Error`, `user32!GetCurrentThreadDesktopHwnd`, `win32u!NtUserMessageCall`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (2,515 across corpus):** `cmdial32!sub_1800261DC`, `cryptui!AddCertToListView`, `cryptui!AddFromDS`, `cryptui!AddPolicyServerToList`, `cryptui!CACUIToolTip::AddTool`, `cryptui!CertMgrAdvancedProc`
-- **Signature:** `std::intptr_t CBNT_WINAPI SendMessageA(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam)`
+- **Signature:** `LRESULT CBNT_WINAPI SendMessageA(HWND window, std::uint32_t message, WPARAM wParam, LPARAM lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `message` | `std::uint32_t` | `in` | `4/4B` | Message number that defines the payload layout and result. |
+| 2 | `wParam` | `WPARAM` | `in` | `8/4B` | First message-specific value, such as the zero-based list item for LB_GETTEXTLEN. |
+| 3 | `lParam` | `LPARAM` | `in` | `8/4B` | Second message-specific value. For LB_ADDSTRING it can point to the label during the call. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing; it depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the message-specific LRESULT. A list-box operation can return LB_ERR for a nonexistent item.
+- **Status and boundary behavior** Returns the message-specific LRESULT. A list-box operation can return LB_ERR for a nonexistent item.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSendMessageA(nullptr, 0U, 0ULL, 0LL);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleSendMessageA(HWND listBox)
+{
+    auto r = CbNt::Layers::User32::InvokeSendMessageA(listBox, LB_GETCOUNT, 0, 0);
+    return r && *r == 2;
+}
 ```
 
 ### `user32!SendMessageCallbackA`
@@ -23484,26 +24044,30 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2299` | **RVA:** `0x16670` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessagew)
 
-Sends the specified message to a window or windows. The SendMessage function calls the window procedure for the specified window and does not return until the window procedure has processed the message.
+Deliver a message synchronously to a target window and wait for its procedure to return. The message defines the ownership, encoding and interpretation of both payloads. Returns the message-specific LRESULT. A list-box operation can return LB_ERR for a nonexistent item.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Checks flag/bitmask branch(es): `Msg & 0xFFFE0000`; Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The list received two strings with indices zero and one. Both message encodings reported two items and length six. Index two returned LB_ERR. A private message without a handler returned zero in both encodings.
+- **Internal Behavior / Modes:** add a string; read item count; measure item text; invalid item; unhandled application message.
 - **Direct Callees:** `user32!SendMessageInternal`, `win32u!NtUserMessageCall`, `user32!ValidateHwnd`, `ntdll!RtlSetLastWin32Error`, `win32u!NtUserGetThreadState`
 - **Syscall Reach:** `NtUserMessageCall`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (11,683 across corpus):** `aboutsettingshandlers!sub_180075E30`, `accessibilitycpl!AccessibilityCplCore::FillAndSetCombo`, `accessibilitycpl!AccessibilityCplCore::GetComboboxItem`, `accessibilitycpl!AccessibilityCplCore::GetValuefromCombo`, `accessibilitycpl!AccessibilityCplCore::SavePageFilterKeysSettings`, `accessibilitycpl!AccessibilityCplCore::SavePageMouseKeysSettings`
-- **Signature:** `std::intptr_t CBNT_WINAPI SendMessageW(HWND hWnd, std::uint32_t msg, std::uintptr_t wParam, std::intptr_t lParam)`
+- **Signature:** `LRESULT CBNT_WINAPI SendMessageW(HWND window, std::uint32_t message, WPARAM wParam, LPARAM lParam)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose window procedure will receive the message. |
-| 1 | `msg` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The message to be sent. For lists of the system-provided messages, see System-Defined Messages . |
-| 2 | `wParam` | `std::uintptr_t` | `in` | `8/4B` | Type: WPARAM Additional message-specific information. |
-| 3 | `lParam` | `std::intptr_t` | `in` | `8/4B` | Type: LPARAM Additional message-specific information. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `message` | `std::uint32_t` | `in` | `4/4B` | Message number that defines the payload layout and result. |
+| 2 | `wParam` | `WPARAM` | `in` | `8/4B` | First message-specific value, such as the zero-based list item for LB_GETTEXTLEN. |
+| 3 | `lParam` | `LPARAM` | `in` | `8/4B` | Second message-specific value. For LB_ADDSTRING it can point to the label during the call. |
 
-- **Returns:** Type: LRESULT The return value specifies the result of the message processing; it depends on the message sent.
-- **Possible Error / Status Codes:** `ERROR_INVALID_PARAMETER`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the message-specific LRESULT. A list-box operation can return LB_ERR for a nonexistent item.
+- **Status and boundary behavior** Returns the message-specific LRESULT. A list-box operation can return LB_ERR for a nonexistent item.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSendMessageW(nullptr, 0U, 0ULL, 0LL);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleSendMessageW(HWND listBox)
+{
+    auto r = CbNt::Layers::User32::InvokeSendMessageW(listBox, LB_GETCOUNT, 0, 0);
+    return r && *r == 2;
+}
 ```
 
 ### `user32!SendNotifyMessageA`
@@ -23779,24 +24343,28 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2310` | **RVA:** `0x72CD0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setclassword)
 
-Replaces the 16-bit ( WORD ) value at the specified offset into the extra class memory for the window class to which the specified window belongs. Note This function is provided only for compatibility with 16-bit versions of Windows. Applications should use the SetClassLong function.
+Write a 16-bit value at a byte offset in the extra storage shared by windows of this class. The entire word must fit inside cbClsExtra. Returns the previous word. Zero can be either the previous data or a failure result.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two writes at offset zero exposed the initial zero and then 0x3C0A. The second value was readable as 0x53AE. An offset past the allocation failed.
+- **Internal Behavior / Modes:** initial write; replace and read back; out-of-range word.
 - **Direct Callees:** `win32u!NtUserSetClassWord`
 - **Syscall Reach:** `NtUserSetClassWord`
-- **Signature:** `std::uint16_t CBNT_WINAPI SetClassWord(HWND hWnd, std::int32_t nIndex, std::uint16_t wNewWord)`
+- **Signature:** `std::uint16_t CBNT_WINAPI SetClassWord(HWND window, std::int32_t byteOffset, std::uint16_t newWord)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based byte offset of the value to be replaced. Valid values are in the range zero through the number of bytes of class memory minus two; for example, if you specified 10 or more bytes of extra class memory, a value of 8 would be an index to... |
-| 2 | `wNewWord` | `std::uint16_t` | `in` | `2/2B` | Type: WORD The replacement value. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `byteOffset` | `std::int32_t` | `in` | `4/4B` | Byte offset in the class-wide storage allocated by cbClsExtra. |
+| 2 | `newWord` | `std::uint16_t` | `in` | `4/4B` | Unsigned 16-bit replacement for the selected slot. |
 
-- **Returns:** Type: WORD If the function succeeds, the return value is the previous value of the specified 16-bit integer. If the value was not previously set, the return value is zero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the previous word. Zero can be either the previous data or a failure result.
+- **Status and boundary behavior** Returns the previous word. Zero can be either the previous data or a failure result.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetClassWord(nullptr, 0, 0U);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleSetClassWord(HWND ownedClassWithExtraBytes)
+{
+    auto r = CbNt::Layers::User32::InvokeSetClassWord(ownedClassWithExtraBytes, 0, 0x3C0A);
+    return r && *r == 0 && ::GetClassWord(ownedClassWithExtraBytes, 0) == 0x3C0A;
+}
 ```
 
 ### `user32!SetClipboardData`
@@ -24156,76 +24724,89 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2324` | **RVA:** `0x7A2E0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdlgitemint)
 
-Sets the text of a control in a dialog box to the string representation of a specified integer value.
+Format a 32-bit value as decimal text in the child selected by ID. Signed formatting interprets a high-bit value as a negative integer. Returns nonzero when the text was set and zero on failure.
 
-- **Internal Behavior / Modes:** Checks flag/bitmask branch(es): `uValue & 0x80000000`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Signed formatting produced -17. Unsigned formatting round-tripped 123456. A missing child returned false.
+- **Internal Behavior / Modes:** signed decimal; unsigned decimal; absent ID.
 - **Direct Callees:** `user32!CvtDec`, `user32!SetDlgItemTextW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (108 across corpus):** `avifil32!DialogFunc`, `cmdial32!sub_18001A820`, `comdlg32!CPrintDialog::InitCopiesAndCollate`, `comdlg32!CPrintDialog::OnChildInitDialog`, `comdlg32!CPrintDialog::OnCommandMessage`, `comdlg32!CPrintDialog::OnNotifyMessage`
-- **Signature:** `std::int32_t CBNT_WINAPI SetDlgItemInt(HWND hDlg, std::int32_t nIDDlgItem, std::uint32_t uValue, std::int32_t bSigned)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetDlgItemInt(HWND dialog, std::int32_t controlId, std::uint32_t integerValue, std::int32_t signedValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The control to be changed. |
-| 2 | `uValue` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The integer value used to generate the item text. |
-| 3 | `bSigned` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Indicates whether the uValue parameter is signed or unsigned. If this parameter is TRUE , uValue is signed. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `integerValue` | `std::uint32_t` | `in` | `4/4B` | Integer to format. Signed mode interprets its 32 bits as a signed value. |
+| 3 | `signedValue` | `std::int32_t` | `in` | `4/4B` | Nonzero selects signed decimal interpretation. Zero selects unsigned decimal. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero when the text was set and zero on failure.
+- **Status and boundary behavior** Returns nonzero when the text was set and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetDlgItemInt(nullptr, 0, 0U, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetDlgItemInt(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeSetDlgItemInt(parent, 210, 42, FALSE);
+    BOOL ok{};
+    return r && *r && ::GetDlgItemInt(parent, 210, &ok, FALSE) == 42 && ok;
+}
 ```
 
 ### `user32!SetDlgItemTextA`
 
 **Kind:** `Function` | **Ordinal:** `2325` | **RVA:** `0x615E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdlgitemtexta)
 
-Sets the title or text of a control in a dialog box. In `user32.dll`, it accepts 3 parameter(s) (`hDlg`, `nIDDlgItem`, `string`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Send new text to a control resolved by its parent and numeric ID. The target receives WM_SETTEXT and can update its displayed value. Text uses ANSI bytes. Returns nonzero for an accepted change or zero when the child cannot be found or the change fails.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Text set through one encoding was readable through the other. An unused control number returned false.
+- **Internal Behavior / Modes:** write a label; change numeric content; missing control.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!SetWindowTextA`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (20 across corpus):** `cmdial32!sub_1800352B4`, `comdlg32!InitControlsWithFlags`, `cryptdlg!ViewPageTrustCryptUI`, `cryptui!NewOIDDialogProc`, `cryptui!ViewPageSetPropertiesGeneral`, `mfc140!CWnd::SetDlgItemTextA`
-- **Signature:** `std::int32_t CBNT_WINAPI SetDlgItemTextA(HWND hDlg, std::int32_t nIDDlgItem, const char* string)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetDlgItemTextA(HWND dialog, std::int32_t controlId, const char* newText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The control with a title or text to be set. |
-| 2 | `string` | `const char*` | `in` | `8/4B` | Type: LPCTSTR The text to be copied to the control. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `newText` | `const char*` | `in` | `8/4B` | Null-terminated replacement text for the target. Strings use ANSI bytes. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero for an accepted change or zero when the child cannot be found or the change fails.
+- **Status and boundary behavior** Returns nonzero for an accepted change or zero when the child cannot be found or the change fails.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetDlgItemTextA(nullptr, 0, "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetDlgItemTextA(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeSetDlgItemTextA(parent, 210, "alpha");
+    return r && *r && ::GetWindowTextLengthW(::GetDlgItem(parent, 210)) == 5;
+}
 ```
 
 ### `user32!SetDlgItemTextW`
 
 **Kind:** `Function` | **Ordinal:** `2326` | **RVA:** `0x58230` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdlgitemtextw)
 
-Sets the title or text of a control in a dialog box. In `user32.dll`, it accepts 3 parameter(s) (`hDlg`, `nIDDlgItem`, `string`); transitions via `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`; returns `std::int32_t`.
+Send new text to a control resolved by its parent and numeric ID. The target receives WM_SETTEXT and can update its displayed value. Text uses UTF-16 code units. Returns nonzero for an accepted change or zero when the child cannot be found or the change fails.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Text set through one encoding was readable through the other. An unused control number returned false.
+- **Internal Behavior / Modes:** write a label; change numeric content; missing control.
 - **Direct Callees:** `user32!GetDlgItem`, `user32!SetWindowTextW`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (706 across corpus):** `aclui!AclBloatDialogProc`, `aclui!BadAclDialogProc`, `aclui!CSecurityPage::DisplayIconAndMessage`, `aclui!CACLBloat::InitDlg`, `aclui!CPermPage::InitDlg`, `acppage!ArmPageDlgProc`
-- **Signature:** `std::int32_t CBNT_WINAPI SetDlgItemTextW(HWND hDlg, std::int32_t nIDDlgItem, const wchar_t* string)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetDlgItemTextW(HWND dialog, std::int32_t controlId, const wchar_t* newText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDlg` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the dialog box that contains the control. |
-| 1 | `nIDDlgItem` | `std::int32_t` | `in` | `4/4B` | Type: int The control with a title or text to be set. |
-| 2 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR The text to be copied to the control. |
+| 0 | `dialog` | `HWND` | `in` | `8/4B` | Parent that owns the dialog controls. |
+| 1 | `controlId` | `std::int32_t` | `in` | `4/4B` | Integer identifying a child in this parent, not a window handle. |
+| 2 | `newText` | `const wchar_t*` | `in` | `8/4B` | Null-terminated replacement text for the target. Strings use UTF-16 code units. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_CONTROL_ID_NOT_FOUND`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero for an accepted change or zero when the child cannot be found or the change fails.
+- **Status and boundary behavior** Returns nonzero for an accepted change or zero when the child cannot be found or the change fails.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetDlgItemTextW(nullptr, 0, L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetDlgItemTextW(HWND parent)
+{
+    auto r = CbNt::Layers::User32::InvokeSetDlgItemTextW(parent, 210, L"alpha");
+    return r && *r && ::GetWindowTextLengthW(::GetDlgItem(parent, 210)) == 5;
+}
 ```
 
 ### `user32!SetDoubleClickTime`
@@ -24470,26 +25051,31 @@ if (auto res = CbNt::Layers::User32::InvokeSetLastErrorEx(0U, 0U); !res.has_valu
 
 **Kind:** `Function` | **Ordinal:** `2337` | **RVA:** `0x72E50` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setlayeredwindowattributes)
 
-Sets the opacity and transparency color key of a layered window. In `user32.dll`, it accepts 4 parameter(s) (`hwnd`, `crKey`, `bAlpha`, `dwFlags`); transitions via `NtUserSetLayeredWindowAttributes`; returns `std::int32_t`.
+Set a layered window's color key, constant opacity or both using the LWA flags. The target requires WS_EX_LAYERED and a compatible display environment. Returns nonzero if applied or zero on failure. An unsupported mask produced ERROR_INVALID_PARAMETER.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. On the noninteractive station both valid masks failed with ERROR_GEN_FAILURE. The ordinary popup also failed. The interactive branch still needs independent verification.
+- **Internal Behavior / Modes:** ordinary popup; opacity on service station; color key on service station; invalid mask.
 - **Direct Callees:** `win32u!NtUserSetLayeredWindowAttributes`
 - **Syscall Reach:** `NtUserSetLayeredWindowAttributes`
 - **Callers (89 across corpus):** `abovelockapphost!sub_1800370A4`, `applicationframe!sub_180057A60`, `console!ColorDlgProc`, `console!PreviewOpacity`, `dui70!DirectUI::TouchTooltip::InitializeWindow`, `edgehtml!CreateThreadAffinePopupMenuOwnerIfNeeded`
-- **Signature:** `std::int32_t CBNT_WINAPI SetLayeredWindowAttributes(HWND hwnd, std::uint32_t crKey, std::uint8_t bAlpha, std::uint32_t dwFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetLayeredWindowAttributes(HWND window, COLORREF colorKey, BYTE opacity, std::uint32_t layerFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the layered window. A layered window is created by specifying WS_EX_LAYERED when creating the window with the CreateWindowEx function or by setting WS_EX_LAYERED via SetWindowLong after the window has been created. |
-| 1 | `crKey` | `std::uint32_t` | `in` | `4/4B` | Type: COLORREF A COLORREF structure that specifies the transparency color key to be used when composing the layered window. All pixels painted by the window in this color will be transparent. To generate a COLORREF , use the RGB macro. |
-| 2 | `bAlpha` | `std::uint8_t` | `in` | `1/1B` | Type: BYTE Alpha value used to describe the opacity of the layered window. Similar to the SourceConstantAlpha member of the BLENDFUNCTION structure. When bAlpha is 0, the window is completely transparent. When bAlpha is 255, the window is opaque. |
-| 3 | `dwFlags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD An action to be taken. This parameter can be one or more of the following values. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `colorKey` | `COLORREF` | `in` | `4/4B` | COLORREF identifying the color to make transparent under LWA_COLORKEY. |
+| 2 | `opacity` | `BYTE` | `in` | `4/4B` | Constant alpha from zero for transparent through 255 for opaque, used with LWA_ALPHA. |
+| 3 | `layerFlags` | `std::uint32_t` | `in` | `4/4B` | LWA_ALPHA, LWA_COLORKEY or both to identify the attributes in effect. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero if applied or zero on failure. An unsupported mask produced ERROR_INVALID_PARAMETER.
+- **Status and boundary behavior** On the noninteractive station both valid masks failed with ERROR_GEN_FAILURE. The ordinary popup also failed. The interactive branch still needs independent verification.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetLayeredWindowAttributes(nullptr, 0U, 0U, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetLayeredWindowAttributes(HWND layered)
+{
+    auto r = CbNt::Layers::User32::InvokeSetLayeredWindowAttributes(layered, 0, 99, LWA_ALPHA);
+    BYTE opacity{};
+    return r && *r && ::GetLayeredWindowAttributes(layered, nullptr, &opacity, nullptr) && opacity == 99;
+}
 ```
 
 ### `user32!SetMagnificationDesktopColorEffect`
@@ -24687,97 +25273,117 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2345` | **RVA:** `0x6BE70` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setmenu)
 
-Assigns a new menu to the specified window. In `user32.dll`, it accepts 2 parameter(s) (`hWnd`, `hMenu`); transitions via `NtUserSetMenu`; returns `std::int32_t`.
+Replace or remove the menu of a window. Pass null to detach the current menu and retain responsibility for disposing of detached menus. Returns nonzero on success or zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~17 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The original menu handle round-tripped through GetMenu. Detaching it left the window without a menu. A stale window rejected attachment.
+- **Internal Behavior / Modes:** attach live menu; null detachment; invalid target.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::SetMenu`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserSetMenu`
 - **Syscall Reach:** `NtUserSetMenu`
 - **Callers (46 across corpus):** `appverifui!InitDialog`, `certmgr!sub_1800814C0`, `comctl32!ShowHideMenuCtl`, `dsquery!sub_180007E50`, `dsquery!sub_18000A1E0`, `ieframe!CAccessible::~CAccessible`
-- **Signature:** `std::int32_t CBNT_WINAPI SetMenu(HWND hWnd, HMENU hMenu)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetMenu(HWND window, HMENU menu)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window to which the menu is to be assigned. |
-| 1 | `hMenu` | `HMENU` | `in, opt` | `8/4B` | Type: HMENU A handle to the new menu. If this parameter is NULL , the window's current menu is removed. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `menu` | `HMENU` | `in, opt` | `8/4B` | Menu to attach. Passing null detaches the current menu. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero on failure.
+- **Status and boundary behavior** Returns nonzero on success or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetMenu(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetMenu(HWND windowWithoutMenu, HMENU ownedMenu)
+{
+    auto r = CbNt::Layers::User32::InvokeSetMenu(windowWithoutMenu, ownedMenu);
+    return r && *r && ::GetMenu(windowWithoutMenu) == ownedMenu;
+}
 ```
 
 ### `user32!SetMenuContextHelpId`
 
 **Kind:** `Function` | **Ordinal:** `2346` | **RVA:** `0xA35F0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setmenucontexthelpid)
 
-Associates a Help context identifier with a menu. In `user32.dll`, it accepts 2 parameter(s) (`menu`, `flags`); transitions via `NtUserSetMenuContextHelpId`; returns `std::int32_t`.
+Associate an application help topic with a menu. The identifier can be replaced or reset to zero. Returns nonzero on success and zero for a failed update.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The menu retained 107 and then zero. A null menu rejected a new help ID.
+- **Internal Behavior / Modes:** assign ID; clear ID; null menu.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::SetMenuContextHelpId`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserSetMenuContextHelpId`
 - **Syscall Reach:** `NtUserSetMenuContextHelpId`
 - **Callers (3 across corpus):** `mfc140d!CMenu::SetMenuContextHelpId`, `mfc140ud!CMenu::SetMenuContextHelpId`, `user32!MenuLoadChicagoTemplates`
-- **Signature:** `std::int32_t CBNT_WINAPI SetMenuContextHelpId(HMENU menu, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetMenuContextHelpId(HMENU menu, std::uint32_t helpId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `menu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu with which to associate the Help context identifier. |
-| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The help context identifier. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `helpId` | `std::uint32_t` | `in` | `4/4B` | Application-defined context-help topic number. Zero removes the association. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero for a failed update.
+- **Status and boundary behavior** Returns nonzero on success and zero for a failed update.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetMenuContextHelpId(nullptr, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetMenuContextHelpId(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeSetMenuContextHelpId(menu, 107);
+    return r && *r && ::GetMenuContextHelpId(menu) == 107;
+}
 ```
 
 ### `user32!SetMenuDefaultItem`
 
 **Kind:** `Function` | **Ordinal:** `2347` | **RVA:** `0xA3650` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setmenudefaultitem)
 
-Sets the default menu item for the specified menu. In `user32.dll`, it accepts 3 parameter(s) (`hMenu`, `uItem`, `fByPos`); transitions via `NtUserSetMenuDefaultItem`; returns `std::int32_t`.
+Make the command or zero-based position the default item in a menu. The Boolean selector chooses how to interpret the item number. Returns nonzero on success or zero if the requested entry is absent.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~15 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Selecting ID 306 and then position two moved the default to ID 308. Command 997 was rejected.
+- **Internal Behavior / Modes:** set by ID; set by position; missing ID.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::SetMenuDefaultItem`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `win32u!NtUserSetMenuDefaultItem`
 - **Syscall Reach:** `NtUserSetMenuDefaultItem`
 - **Callers (73 across corpus):** `cabview!CCabItemMenu::QueryContextMenu`, `comdlg32!CFileProtectionButton::OnDropDown`, `cryptext!CCryptPKO::QueryContextMenu`, `diagcpl!DcpContextMenu::Show`, `dskquoui!DetailsView::OnContextMenu`, `dsquery!sub_18001A7AC`
-- **Signature:** `std::int32_t CBNT_WINAPI SetMenuDefaultItem(HMENU hMenu, std::uint32_t uItem, std::uint32_t fByPos)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetMenuDefaultItem(HMENU menu, std::uint32_t item, std::uint32_t byPosition)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hMenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu to set the default item for. |
-| 1 | `uItem` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the new default menu item or -1 for no default item. The meaning of this parameter depends on the value of fByPos . |
-| 2 | `fByPos` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The meaning of uItem . If this parameter is FALSE , uItem is a menu item identifier. Otherwise, it is a menu item position. See About Menus for more information. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `byPosition` | `std::uint32_t` | `in` | `4/4B` | Nonzero treats the item as a zero-based position. Zero treats it as a command ID. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero if the requested entry is absent.
+- **Status and boundary behavior** Returns nonzero on success or zero if the requested entry is absent.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetMenuDefaultItem(nullptr, 0U, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetMenuDefaultItem(HMENU menu)
+{
+    auto r = CbNt::Layers::User32::InvokeSetMenuDefaultItem(menu, 306, FALSE);
+    return r && *r && ::GetMenuDefaultItem(menu, FALSE, 0) == 306;
+}
 ```
 
 ### `user32!SetMenuInfo`
 
 **Kind:** `Function` | **Ordinal:** `2348` | **RVA:** `0x6BEE0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setmenuinfo)
 
-Sets information for a specified menu. In `user32.dll`, it accepts 2 parameter(s) (`menu`, `inputBuffer`); transitions via `NtUserThunkedMenuInfo`; returns `std::int32_t`.
+Modify the properties selected by MENUINFO.fMask. Initialize cbSize and only populate the fields selected for update. Returns nonzero on success and zero when the request is rejected.
 
-- **Internal Behavior / Modes:** Executes 2 conditional branch(es) and 0 loop(s) across ~21 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Separate MIM_HELPID and MIM_MENUDATA writes preserved both 551 and 0x29A4. Setting cbSize to one failed. The update failed for the unassigned mask 0x00100000 with a full-size record.
+- **Internal Behavior / Modes:** help ID mask; application data mask; malformed size; unknown property mask.
 - **Direct Callees:** `user32!AreUserModeMenusEnabled`, `user32!Menus::MenuLifetimeGuard::MenuLifetimeGuard`, `user32!Menus::SetMenuInfo`, `user32!Menus::MenuLifetimeGuard::~MenuLifetimeGuard`, `user32!ValidateMENUINFO`, `win32u!NtUserThunkedMenuInfo`
 - **Syscall Reach:** `NtUserThunkedMenuInfo`
 - **Callers (38 across corpus):** `applicationframe!sub_18006D460`, `applicationframe!sub_18006D544`, `devicecenter!SHEnableMenuCheckMarkOrBmp`, `explorerframe!ImmersiveContextMenuHelper::OverrideBackgroundColor`, `explorerframe!ImmersiveContextMenuHelper::RemoveOwnerDrawFromMenu`, `explorerframe!SHEnableMenuCheckMarkOrBmp`
-- **Signature:** `std::int32_t CBNT_WINAPI SetMenuInfo(HMENU menu, const void* inputBuffer)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetMenuInfo(HMENU menu, const MENUINFO* menuInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `menu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to a menu. |
-| 1 | `inputBuffer` | `const void*` | `in` | `8/4B` | Type: LPCMENUINFO A pointer to a MENUINFO structure for the menu. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `menuInfo` | `const MENUINFO*` | `in` | `8/4B` | Set cbSize and choose menu properties with fMask before the call. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero when the request is rejected.
+- **Status and boundary behavior** Returns nonzero on success and zero when the request is rejected.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetMenuInfo(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetMenuInfo(HMENU menu)
+{
+    MENUINFO info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIM_HELPID;
+    info.dwContextHelpID = 551;
+    auto r = CbNt::Layers::User32::InvokeSetMenuInfo(menu, &info);
+    return r && *r && ::GetMenuContextHelpId(menu) == 551;
+}
 ```
 
 ### `user32!SetMenuItemBitmaps`
@@ -24810,50 +25416,66 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2350` | **RVA:** `0x430B0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setmenuiteminfoa)
 
-Changes information about a menu item. In `user32.dll`, it accepts 4 parameter(s) (`hmenu`, `item`, `fByPositon`, `mii`); delegates to `ntdll!memset`, `user32!ValidateMENUITEMINFO`; returns `std::int32_t`.
+Update selected fields of an existing menu entry without replacing the whole item. The Boolean selector chooses a position or a command ID. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. MIIM_DATA writes were recovered through the other encoding. MIIM_ID changed the two commands to 901 and 902. Both variants rejected a malformed size. A full-size record combining MIIM_TYPE and MIIM_STRING was rejected.
+- **Internal Behavior / Modes:** store application data; replace command ID; malformed size; incompatible type and string masks.
 - **Direct Callees:** `ntdll!memset`, `user32!ValidateMENUITEMINFO`, `user32!ThunkedMenuItemInfo`
 - **Callers (3 across corpus):** `mfc140!CCmdUI::SetText`, `mfc140d!CMenu::SetMenuItemInfoA`, `onecoreuapcommonproxystub!ReplaceOOPBitmaps`
-- **Signature:** `std::int32_t CBNT_WINAPI SetMenuItemInfoA(HMENU hmenu, std::uint32_t item, std::int32_t fByPositon, const MENUITEMINFOA* mii)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetMenuItemInfoA(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOA* itemInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the menu item. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item to change. The meaning of this parameter depends on the value of fByPositon . |
-| 2 | `fByPositon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See About Menus for more information. (_Note: this parameter is misspelled in the header; it should be used as shown here._) |
-| 3 | `mii` | `const MENUITEMINFOA*` | `in` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the menu item and specifies which menu item attributes to change. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `byPosition` | `std::int32_t` | `in` | `4/4B` | Nonzero treats the item as a zero-based position. Zero treats it as a command ID. |
+| 3 | `itemInfo` | `const MENUITEMINFOA*` | `in` | `8/4B` | Size-tagged definition. The mask identifies the item fields to insert or change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetMenuItemInfoA(nullptr, 0U, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetMenuItemInfoA(HMENU menu)
+{
+    MENUITEMINFOA info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIIM_ID;
+    info.wID = 901;
+    auto r = CbNt::Layers::User32::InvokeSetMenuItemInfoA(menu, 0, TRUE, &info);
+    return r && *r && ::GetMenuItemID(menu, 0) == 901;
+}
 ```
 
 ### `user32!SetMenuItemInfoW`
 
 **Kind:** `Function` | **Ordinal:** `2351` | **RVA:** `0x434C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setmenuiteminfow)
 
-Changes information about a menu item. In `user32.dll`, it accepts 4 parameter(s) (`hmenu`, `item`, `fByPositon`, `mii`); delegates to `ntdll!memset`, `user32!ValidateMENUITEMINFO`; returns `std::int32_t`.
+Update selected fields of an existing menu entry without replacing the whole item. The Boolean selector chooses a position or a command ID. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~13 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. MIIM_DATA writes were recovered through the other encoding. MIIM_ID changed the two commands to 901 and 902. Both variants rejected a malformed size. A full-size record combining MIIM_TYPE and MIIM_STRING was rejected.
+- **Internal Behavior / Modes:** store application data; replace command ID; malformed size; incompatible type and string masks.
 - **Direct Callees:** `ntdll!memset`, `user32!ValidateMENUITEMINFO`, `user32!ThunkedMenuItemInfo`
 - **Callers (106 across corpus):** `applicationframe!sub_18006CCA8`, `applicationframe!sub_18006DA38`, `cryptext!CCryptPKO::QueryContextMenu`, `cscui!CContextMenuRenameVerb::QueryContextMenu`, `devicecenter!CDeviceCenterFolder::CallBack`, `devicecenter!CDeviceCenterFolderInfoBar::CreateMenu`
-- **Signature:** `std::int32_t CBNT_WINAPI SetMenuItemInfoW(HMENU hmenu, std::uint32_t item, std::int32_t fByPositon, const MENUITEMINFOW* mii)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetMenuItemInfoW(HMENU menu, std::uint32_t item, std::int32_t byPosition, const MENUITEMINFOW* itemInfo)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hmenu` | `HMENU` | `in` | `8/4B` | Type: HMENU A handle to the menu that contains the menu item. |
-| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The identifier or position of the menu item to change. The meaning of this parameter depends on the value of fByPositon . |
-| 2 | `fByPositon` | `std::int32_t` | `in` | `4/4B` | Type: BOOL The meaning of Item . If this parameter is FALSE , Item is a menu item identifier. Otherwise, it is a menu item position. See About Menus for more information. (_Note: this parameter is misspelled in the header; it should be used as shown here._) |
-| 3 | `mii` | `const MENUITEMINFOW*` | `in` | `8/4B` | Type: LPMENUITEMINFO A pointer to a MENUITEMINFO structure that contains information about the menu item and specifies which menu item attributes to change. |
+| 0 | `menu` | `HMENU` | `in` | `8/4B` | Handle of the menu or popup containing the entries. |
+| 1 | `item` | `std::uint32_t` | `in` | `4/4B` | Entry to locate by command ID or by zero-based position, according to the selector. |
+| 2 | `byPosition` | `std::int32_t` | `in` | `4/4B` | Nonzero treats the item as a zero-based position. Zero treats it as a command ID. |
+| 3 | `itemInfo` | `const MENUITEMINFOW*` | `in` | `8/4B` | Size-tagged definition. The mask identifies the item fields to insert or change. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, use the GetLastError function.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetMenuItemInfoW(nullptr, 0U, 0, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetMenuItemInfoW(HMENU menu)
+{
+    MENUITEMINFOW info{};
+    info.cbSize = sizeof(info);
+    info.fMask = MIIM_ID;
+    info.wID = 901;
+    auto r = CbNt::Layers::User32::InvokeSetMenuItemInfoW(menu, 0, TRUE, &info);
+    return r && *r && ::GetMenuItemID(menu, 0) == 901;
+}
 ```
 
 ### `user32!SetMessageExtraInfo`
@@ -25180,50 +25802,58 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2366` | **RVA:** `0x2B0E0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setpropa)
 
-Adds a new entry or changes an existing entry in the property list of the specified window.
+Add or replace a handle-valued window property identified by a string or atom. The caller retains ownership of the data and should remove the entry during cleanup. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The two encodings shared a property name. Replacing the pointer changed the retrieved value. A null value was accepted and a destroyed target was rejected.
+- **Internal Behavior / Modes:** add or replace; null data; expired window.
 - **Direct Callees:** `user32!InitializeUnicodeString`, `win32u!NtUserSetProp2`, `ntdll!RtlFreeAnsiString`, `win32u!NtUserSetProp`, `kernel32!GlobalDeleteAtom`, `kernel32!GlobalAddAtomA`, `user32!ValidateHwnd`, `user32!TestWindowProcess`, `user32!UserWindowPropMangerClassA::SetUserWindowProp`, `ntdll!RtlNtStatusToDosError`
 - **Syscall Reach:** `NtUserSetProp2`, `NtUserSetProp`, `NtDeleteAtom`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`
 - **Callers (9 across corpus):** `ieframe!SHSetDefaultDialogFont`, `inetcomm!CFmtBar::OnNCCreate`, `inetcomm!CAttMenu::SubClassWindow`, `mfc140!CPropertySheet::Create`, `mfc140!_AfxCbtFilterHook`, `mfc140d!CPropertySheet::Create`
-- **Signature:** `std::int32_t CBNT_WINAPI SetPropA(HWND hWnd, const char* string, HANDLE hData)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetPropA(HWND window, const char* propertyName, HANDLE propertyValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list receives the new entry. |
-| 1 | `string` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string or an atom that identifies a string. If this parameter is an atom, it must be a global atom created by a previous call to the GlobalAddAtom function. |
-| 2 | `hData` | `HANDLE` | `in, opt` | `8/4B` | Type: HANDLE A handle to the data to be copied to the property list. The data handle can identify any value useful to the application. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `propertyName` | `const char*` | `in` | `8/4B` | Null-terminated property name or integer atom identifying an entry on this window. Strings use ANSI bytes. |
+| 2 | `propertyValue` | `HANDLE` | `in, opt` | `8/4B` | Application-owned data handle. Windows stores the value without copying its target. This argument may be omitted. |
 
-- **Returns:** Type: BOOL If the data handle and string are added to the property list, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_SUCCESS`
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetPropA(nullptr, "", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetPropA(HWND window, HANDLE value)
+{
+    auto r = CbNt::Layers::User32::InvokeSetPropA(window, "SampleTag", value);
+    return r && *r && ::RemovePropW(window, L"SampleTag") == value;
+}
 ```
 
 ### `user32!SetPropW`
 
 **Kind:** `Function` | **Ordinal:** `2367` | **RVA:** `0x2B2A0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setpropw)
 
-Adds a new entry or changes an existing entry in the property list of the specified window.
+Add or replace a handle-valued window property identified by a string or atom. The caller retains ownership of the data and should remove the entry during cleanup. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Maps `NTSTATUS` to Win32 error code via `RtlNtStatusToDosError`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The two encodings shared a property name. Replacing the pointer changed the retrieved value. A null value was accepted and a destroyed target was rejected.
+- **Internal Behavior / Modes:** add or replace; null data; expired window.
 - **Direct Callees:** `win32u!NtUserSetProp`, `user32!InitializeUnicodeString`, `win32u!NtUserSetProp2`, `ntdll!RtlFreeAnsiString`, `kernel32!GlobalDeleteAtom`, `kernel32!GlobalAddAtomW`, `ntdll!RtlNtStatusToDosError`, `ntdll!RtlSetLastWin32Error`, `user32!ValidateHwnd`, `user32!TestWindowProcess`
 - **Syscall Reach:** `NtUserSetProp`, `NtUserSetProp2`, `NtDeleteAtom`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`
 - **Callers (450 across corpus):** `abovelockapphost!sub_18003A490`, `activationmanager!CImmersiveWindowFactoryBase::SetAppWindow`, `applicationframe!sub_18001B090`, `applicationframe!sub_1800285B0`, `applicationframe!sub_18006CCA8`, `applicationframe!sub_18006D780`
-- **Signature:** `std::int32_t CBNT_WINAPI SetPropW(HWND hWnd, const wchar_t* string, HANDLE hData)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetPropW(HWND window, const wchar_t* propertyName, HANDLE propertyValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window whose property list receives the new entry. |
-| 1 | `string` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string or an atom that identifies a string. If this parameter is an atom, it must be a global atom created by a previous call to the GlobalAddAtom function. |
-| 2 | `hData` | `HANDLE` | `in, opt` | `8/4B` | Type: HANDLE A handle to the data to be copied to the property list. The data handle can identify any value useful to the application. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `propertyName` | `const wchar_t*` | `in` | `8/4B` | Null-terminated property name or integer atom identifying an entry on this window. Strings use UTF-16 code units. |
+| 2 | `propertyValue` | `HANDLE` | `in, opt` | `8/4B` | Application-owned data handle. Windows stores the value without copying its target. This argument may be omitted. |
 
-- **Returns:** Type: BOOL If the data handle and string are added to the property list, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_ACCESS_DENIED`, `ERROR_INVALID_PARAMETER`, `ERROR_INVALID_HANDLE`, `ERROR_WAS_LOCKED`, `ERROR_IO_PENDING`, `ERROR_MORE_DATA`, `ERROR_STACK_BUFFER_OVERRUN`, `ERROR_CALL_NOT_IMPLEMENTED`, `ERROR_NOT_OWNER`, `ERROR_NOT_SUPPORTED`, `ERROR_SUCCESS`
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetPropW(nullptr, L"", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetPropW(HWND window, HANDLE value)
+{
+    auto r = CbNt::Layers::User32::InvokeSetPropW(window, L"SampleTag", value);
+    return r && *r && ::RemovePropW(window, L"SampleTag") == value;
+}
 ```
 
 ### `user32!SetRect`
@@ -25276,79 +25906,93 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2370` | **RVA:** `0xC3C0` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setscrollinfo)
 
-The SetScrollInfo function sets the parameters of a scroll bar, including the minimum and maximum scrolling positions, the page size, and the position of the scroll box (thumb). The function also redraws the scroll bar, if requested.
+Apply the range, page size or position selected by SCROLLINFO.fMask. Windows constrains the thumb so the last page fits within the range. Returns the resulting thumb position. A zero result needs independent verification because it can also indicate failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. With a maximum of 65 and a page of 10 the position stopped at 56. A fully allocated record with cbSize set to one still applied SIF_POS and moved the thumb to 13. An invalid selector returned zero. SIF_POS combined with 0x40000000 still set the position to 42. The corresponding getter rejected the mask.
+- **Internal Behavior / Modes:** range page and position; control position only; short declared size; invalid selector; expired handle; unknown bit with a valid position.
 - **Direct Callees:** `user32!IsInsideUserApiHook`, `user32!_BeginIfHookedUserApiHook`, `user32!_EndUserApiHook`, `ntdll!RtlIsThreadWithinLoaderCallout`, `win32u!NtUserLoadUserApiHook`
 - **Syscall Reach:** `NtUserLoadUserApiHook`
 - **Callers (48 across corpus):** `aclui!CCheckList::AddItem`, `aclui!CCheckList::MsgSize`, `appverifui!PropertyDlgProc`, `comctl32!FlatSB_SetScrollInfo`, `comctl32!UninitializeFlatSB`, `comctl32!sub_18002A698`
-- **Signature:** `std::int32_t CBNT_WINAPI SetScrollInfo(HWND hwnd, std::int32_t nBar, const SCROLLINFO* scrollInfo, std::int32_t redraw)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetScrollInfo(HWND window, std::int32_t bar, const SCROLLINFO* scrollInfo, std::int32_t redraw)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hwnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a scroll bar control or a window with a standard scroll bar, depending on the value of the fnBar parameter. |
-| 1 | `nBar` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the type of scroll bar for which to set parameters. This parameter can be one of the following values. |
-| 2 | `scrollInfo` | `const SCROLLINFO*` | `in` | `8/4B` | Type: LPCSCROLLINFO Pointer to a SCROLLINFO structure. Before calling SetScrollInfo , set the cbSize member of the structure to sizeof ( SCROLLINFO ), set the fMask member to indicate the parameters to set, and specify the new parameter values in the... |
-| 3 | `redraw` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Specifies whether the scroll bar is redrawn to reflect the changes to the scroll bar. If this parameter is TRUE , the scroll bar is redrawn, otherwise, it is not redrawn. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::int32_t` | `in` | `4/4B` | SB_HORZ or SB_VERT for a standard bar, or SB_CTL for a scroll-bar control. |
+| 2 | `scrollInfo` | `const SCROLLINFO*` | `in` | `8/4B` | Record with cbSize, a SIF field mask and the selected range, page or position members. |
+| 3 | `redraw` | `std::int32_t` | `in` | `4/4B` | Nonzero requests that the changed state be redrawn. |
 
-- **Returns:** Type: int The return value is the current position of the scroll box.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the resulting thumb position. A zero result needs independent verification because it can also indicate failure.
+- **Status and boundary behavior** Returns the resulting thumb position. A zero result needs independent verification because it can also indicate failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetScrollInfo(nullptr, 0, nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetScrollInfo(HWND view)
+{
+    SCROLLINFO info{sizeof(SCROLLINFO), SIF_RANGE | SIF_PAGE | SIF_POS, 7, 65, 10, 65, 0};
+    auto r = CbNt::Layers::User32::InvokeSetScrollInfo(view, SB_VERT, &info, FALSE);
+    return r && *r == 56;
+}
 ```
 
 ### `user32!SetScrollPos`
 
 **Kind:** `Function` | **Ordinal:** `2371` | **RVA:** `0xA7E90` | **CC:** `stdcall` | **x86 stack:** `16B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setscrollpos)
 
-The SetScrollPos function sets the position of the scroll box (thumb) in the specified scroll bar and, if requested, redraws the scroll bar to reflect the new position of the scroll box. Note The SetScrollPos function is provided for backward compatibility. New applications should use the SetScrollInfo function.
+Move the thumb on a selected scroll bar and optionally request redraw. The new position is bounded by the range and effective page size. Returns the previous position. A zero return is ambiguous when the old position was zero.
 
-- **Internal Behavior / Modes:** Executes 1 conditional branch(es) and 0 loop(s) across ~27 decompiled lines.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Moving the control from 16 below its lower limit returned 16 and clamped it to -40. A horizontal request of 87 stopped at 65. An unsupported bar returned zero.
+- **Internal Behavior / Modes:** in-range update; below minimum; above maximum; invalid selector; expired handle.
 - **Direct Callees:** `user32!GetScrollbarTypeString`, `user32!WPP_SF_qsdl`, `user32!SetScrollInfo`
 - **Syscall Reach:** `NtUserLoadUserApiHook`
 - **Callers (76 across corpus):** `aclui!CCheckList::MsgVScroll`, `aclui!CCheckList::WindowProc`, `comctl32!FlatSB_SetScrollPos`, `comctl32!sub_180079DC8`, `comctl32!sub_180079ED0`, `htui!DialogFunc`
-- **Signature:** `std::int32_t CBNT_WINAPI SetScrollPos(HWND hWnd, std::int32_t nBar, std::int32_t nPos, std::int32_t bRedraw)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetScrollPos(HWND window, std::int32_t bar, std::int32_t scrollPosition, std::int32_t redraw)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a scroll bar control or a window with a standard scroll bar, depending on the value of the nBar parameter. |
-| 1 | `nBar` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the scroll bar to be set. This parameter can be one of the following values. |
-| 2 | `nPos` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the new position of the scroll box. The position must be within the scrolling range. For more information about the scrolling range, see the SetScrollRange function. |
-| 3 | `bRedraw` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Specifies whether the scroll bar is redrawn to reflect the new scroll box position. If this parameter is TRUE , the scroll bar is redrawn. If it is FALSE , the scroll bar is not redrawn. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::int32_t` | `in` | `4/4B` | SB_HORZ or SB_VERT for a standard bar, or SB_CTL for a scroll-bar control. |
+| 2 | `scrollPosition` | `std::int32_t` | `in` | `4/4B` | Requested thumb position before Windows constrains it to the effective range. |
+| 3 | `redraw` | `std::int32_t` | `in` | `4/4B` | Nonzero requests that the changed state be redrawn. |
 
-- **Returns:** Type: int If the function succeeds, the return value is the previous position of the scroll box. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the previous position. A zero return is ambiguous when the old position was zero.
+- **Status and boundary behavior** Returns the previous position. A zero return is ambiguous when the old position was zero.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetScrollPos(nullptr, 0, 0, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetScrollPos(HWND control)
+{
+    auto r = CbNt::Layers::User32::InvokeSetScrollPos(control, SB_CTL, 16, TRUE);
+    return r && *r == 0 && ::GetScrollPos(control, SB_CTL) == 16;
+}
 ```
 
 ### `user32!SetScrollRange`
 
 **Kind:** `Function` | **Ordinal:** `2372` | **RVA:** `0xA7F50` | **CC:** `stdcall` | **x86 stack:** `20B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setscrollrange)
 
-The SetScrollRange function sets the minimum and maximum scroll box positions for the specified scroll bar. Note The SetScrollRange function is provided for backward compatibility. New applications should use the SetScrollInfo function.
+Set the inclusive minimum and maximum of a scroll bar or scroll-bar control. The selector chooses the bar and the Boolean requests a redraw. Returns nonzero after submitting a valid range. A range wider than INT_MAX fails with ERROR_INVALID_SCROLLBAR_RANGE.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Separate control and horizontal ranges were preserved. Selector 0x58 returned true without modifying either standard bar. INT_MIN through INT_MAX returned false and error 1448.
+- **Internal Behavior / Modes:** negative minimum on control; horizontal range; unsupported selector; range overflow; expired window.
 - **Direct Callees:** `user32!GetScrollbarTypeString`, `user32!WPP_SF_qsddl`, `user32!ValidateHwnd`, `user32!WPP_SF_q`, `ntdll!RtlSetLastWin32Error`, `user32!WPP_SF_dd`, `user32!SetScrollInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`, `NtContinueEx`
 - **Callers (38 across corpus):** `comctl32!FlatSB_SetScrollRange`, `comctl32!sub_180070AE0`, `comctl32!sub_180076950`, `comctl32!sub_180079180`, `comctl32!sub_18007B410`, `htui!sub_1800053BC`
-- **Signature:** `std::int32_t CBNT_WINAPI SetScrollRange(HWND hWnd, std::int32_t nBar, std::int32_t nMinPos, std::int32_t nMaxPos, std::int32_t bRedraw)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetScrollRange(HWND window, std::int32_t bar, std::int32_t minimum, std::int32_t maximum, std::int32_t redraw)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a scroll bar control or a window with a standard scroll bar, depending on the value of the nBar parameter. |
-| 1 | `nBar` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the scroll bar to be set. This parameter can be one of the following values. |
-| 2 | `nMinPos` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the minimum scrolling position. |
-| 3 | `nMaxPos` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the maximum scrolling position. |
-| 4 | `bRedraw` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Specifies whether the scroll bar should be redrawn to reflect the change. If this parameter is TRUE , the scroll bar is redrawn. If it is FALSE , the scroll bar is not redrawn. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::int32_t` | `in` | `4/4B` | SB_HORZ or SB_VERT for a standard bar, or SB_CTL for a scroll-bar control. |
+| 2 | `minimum` | `std::int32_t` | `in` | `4/4B` | Inclusive lower limit of the selected bar. |
+| 3 | `maximum` | `std::int32_t` | `in` | `4/4B` | Inclusive upper limit of the selected bar. |
+| 4 | `redraw` | `std::int32_t` | `in` | `4/4B` | Nonzero requests that the changed state be redrawn. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `ERROR_INVALID_SCROLLBAR_RANGE`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns nonzero after submitting a valid range. A range wider than INT_MAX fails with ERROR_INVALID_SCROLLBAR_RANGE.
+- **Status and boundary behavior** Returns nonzero after submitting a valid range. A range wider than INT_MAX fails with ERROR_INVALID_SCROLLBAR_RANGE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetScrollRange(nullptr, 0, 0, 0, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetScrollRange(HWND control)
+{
+    auto r = CbNt::Layers::User32::InvokeSetScrollRange(control, SB_CTL, -40, 120, FALSE);
+    int lo{}, hi{};
+    return r && *r && ::GetScrollRange(control, SB_CTL, &lo, &hi) && lo == -40 && hi == 120;
+}
 ```
 
 ### `user32!SetShellChangeNotifyWindow`
@@ -25894,24 +26538,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2393` | **RVA:** `0xB47D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowcontexthelpid)
 
-Associates a Help context identifier with the specified window. In `user32.dll`, it accepts 2 parameter(s) (`window`, `flags`); transitions via `NtUserSetWindowContextHelpId`; returns `std::int32_t`.
+Assign a help topic identifier to a particular window. A subsequent assignment replaces the previous identifier without affecting sibling windows. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Two assignments were read back as 35 and 86 from the target only. A destroyed handle rejected the write.
+- **Internal Behavior / Modes:** set identifier; replace identifier; invalid target.
 - **Direct Callees:** `win32u!NtUserSetWindowContextHelpId`
 - **Syscall Reach:** `NtUserSetWindowContextHelpId`
 - **Callers (12 across corpus):** `htui!sub_180002780`, `mfc140!COccManager::CreateDlgControls`, `mfc140d!COccManager::CreateDlgControls`, `mfc140d!CWnd::SetWindowContextHelpId`, `mfc140u!COccManager::CreateDlgControls`, `mfc140ud!COccManager::CreateDlgControls`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowContextHelpId(HWND window, std::uint32_t flags)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowContextHelpId(HWND window, std::uint32_t helpId)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `window` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window with which to associate the Help context identifier. |
-| 1 | `flags` | `std::uint32_t` | `in` | `4/4B` | Type: DWORD The Help context identifier. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `helpId` | `std::uint32_t` | `in` | `4/4B` | Application-defined context-help topic number. Zero removes the association. |
 
-- **Returns:** Type: BOOL Returns nonzero if successful, or zero otherwise. To retrieve extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowContextHelpId(nullptr, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowContextHelpId(HWND window)
+{
+    auto r = CbNt::Layers::User32::InvokeSetWindowContextHelpId(window, 35);
+    return r && *r && ::GetWindowContextHelpId(window) == 35;
+}
 ```
 
 ### `user32!SetWindowDisplayAffinity`
@@ -25969,24 +26617,28 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2396` | **RVA:** `0x66770` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowlonga)
 
-Changes an attribute of the specified window. The function also sets the 32-bit (long) value at the specified offset into the extra window memory. Note This function has been superseded by the SetWindowLongPtr function. To write code that is compatible with both 32-bit and 64-bit versions of Windows, use the SetWindowLongPtr function.
+Replace a 32-bit window attribute or an extra-storage value. Changing GWL_ID changes the identifier that the parent uses to find the child. Returns the previous value or zero on failure. A zero previous value is also valid.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Writes at offset zero crossed between ANSI and wide calls. Reassigning GWL_ID changed GetDlgItem lookup. An offset at the end of the allocation returned zero.
+- **Internal Behavior / Modes:** replace extra value; change control ID; out-of-range offset.
 - **Direct Callees:** `user32!_SetWindowLong`
 - **Callers (41 across corpus):** `d3d9!CSwapChain::ModifyWindowAttributes`, `d3d9!CSwapChain::RestoreWindowAttributes`, `dxgi!CDXGISwapChain::CPrepWin32Sentinel::PrepWin32AndRetu`, `ieframe!SHSetWindowBits`, `mfc140!CMDIChildWnd::DestroyWindow`, `mfc140!COleControl::ExchangeStockProps`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowLongA(HWND hWnd, std::int32_t nIndex, std::int32_t dwNewLong)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowLongA(HWND window, std::int32_t attributeIndex, std::int32_t newValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of an integer. |
-| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `attributeIndex` | `std::int32_t` | `in` | `4/4B` | Negative attribute selector or a nonnegative byte offset into extra storage. |
+| 2 | `newValue` | `std::int32_t` | `in` | `4/4B` | Replacement 32-bit value for the selected field. |
 
-- **Returns:** Type: LONG If the function succeeds, the return value is the previous value of the specified 32-bit integer.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the previous value or zero on failure. A zero previous value is also valid.
+- **Status and boundary behavior** Returns the previous value or zero on failure. A zero previous value is also valid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowLongA(nullptr, 0, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowLongA(HWND ownedChild)
+{
+    auto r = CbNt::Layers::User32::InvokeSetWindowLongA(ownedChild, GWL_ID, 211);
+    return r && *r == 210 && ::GetDlgCtrlID(ownedChild) == 211;
+}
 ```
 
 ### `user32!SetWindowLongPtrA`
@@ -26041,25 +26693,29 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2399` | **RVA:** `0x43FC0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowlongw)
 
-Changes an attribute of the specified window. The function also sets the 32-bit (long) value at the specified offset into the extra window memory. Note This function has been superseded by the SetWindowLongPtr function. To write code that is compatible with both 32-bit and 64-bit versions of Windows, use the SetWindowLongPtr function.
+Replace a 32-bit window attribute or an extra-storage value. Changing GWL_ID changes the identifier that the parent uses to find the child. Returns the previous value or zero on failure. A zero previous value is also valid.
 
-- **Internal Behavior / Modes:** Reports failure details via thread-local `SetLastError` / `RtlSetLastWin32Error`; Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Writes at offset zero crossed between ANSI and wide calls. Reassigning GWL_ID changed GetDlgItem lookup. An offset at the end of the allocation returned zero.
+- **Internal Behavior / Modes:** replace extra value; change control ID; out-of-range offset.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserSetWindowLong`, `user32!_GETPTI`, `user32!PtiCurrent`, `user32!TestWindowProcess`, `ntdll!RtlSetLastWin32Error`
 - **Syscall Reach:** `NtUserSetWindowLong`, `NtAlertThreadByThreadIdEx`, `NtQueryVirtualMemory`, `NtSetInformationThread`, `NtTerminateProcess`, `NtWaitForAlertByThreadId`, `NtRaiseException`, `NtContinue`
 - **Callers (350 across corpus):** `abovelockapphost!sub_1800370A4`, `aclui!CPermPage::DlgProc`, `aclui!CCheckList::WindowProc`, `admtmpl!CFilterDialog::InitializeFilterSupportedOn`, `applicationframe!sub_180030110`, `applicationframe!sub_18006F6CC`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowLongW(HWND hWnd, std::int32_t nIndex, std::int32_t dwNewLong)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowLongW(HWND window, std::int32_t attributeIndex, std::int32_t newValue)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window and, indirectly, the class to which the window belongs. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Type: int The zero-based offset to the value to be set. Valid values are in the range zero through the number of bytes of extra window memory, minus the size of an integer. |
-| 2 | `dwNewLong` | `std::int32_t` | `in` | `4/4B` | Type: LONG The replacement value. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `attributeIndex` | `std::int32_t` | `in` | `4/4B` | Negative attribute selector or a nonnegative byte offset into extra storage. |
+| 2 | `newValue` | `std::int32_t` | `in` | `4/4B` | Replacement 32-bit value for the selected field. |
 
-- **Returns:** Type: LONG If the function succeeds, the return value is the previous value of the specified 32-bit integer.
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`, `STATUS_STACK_BUFFER_OVERRUN`, `STATUS_INVALID_PARAMETER`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`, `STATUS_NOT_SUPPORTED`
+- **Returns:** Returns the previous value or zero on failure. A zero previous value is also valid.
+- **Status and boundary behavior** Returns the previous value or zero on failure. A zero previous value is also valid.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowLongW(nullptr, 0, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowLongW(HWND ownedChild)
+{
+    auto r = CbNt::Layers::User32::InvokeSetWindowLongW(ownedChild, GWL_ID, 211);
+    return r && *r == 210 && ::GetDlgCtrlID(ownedChild) == 211;
+}
 ```
 
 ### `user32!SetWindowMessageCapability`
@@ -26091,78 +26747,96 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2400` | **RVA:** `0x72FA0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowplacement)
 
-Sets the show state and the restored, minimized, and maximized positions of the specified window.
+Apply the requested show command and saved positions from WINDOWPLACEMENT. The normal rectangle defines the restored window bounds. Returns nonzero if the requested placement is applied or zero on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. SW_HIDE preserved the hidden state while the normal rectangle changed to 475 by 311. The same request failed on a destroyed target. A complete input with length set to one was rejected without showing the window.
+- **Internal Behavior / Modes:** change hidden rectangle; expired target; invalid structure length.
 - **Direct Callees:** `win32u!NtUserSetWindowPlacement`
 - **Syscall Reach:** `NtUserSetWindowPlacement`
 - **Callers (39 across corpus):** `aclui!CAdvancedSecurityDialog::HideACLUIOwnerWindow`, `applicationframe!common_mktime<__int64>`, `applicationframe!sub_18004E494`, `colorui!ColorWnd::PropSheetProc`, `comdlg32!SetCopiesEditWidth`, `explorerframe!CExplorerFrame::MoveTabToNewWindow`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowPlacement(HWND hWnd, const WINDOWPLACEMENT* windowPlacement)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowPlacement(HWND window, const WINDOWPLACEMENT* placement)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `windowPlacement` | `const WINDOWPLACEMENT*` | `in` | `8/4B` | Type: const WINDOWPLACEMENT * A pointer to a WINDOWPLACEMENT structure that specifies the new show state and window positions. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `placement` | `const WINDOWPLACEMENT*` | `in` | `8/4B` | Initialize length. The remaining fields describe the show command, saved positions and normal rectangle. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero if the requested placement is applied or zero on failure.
+- **Status and boundary behavior** Returns nonzero if the requested placement is applied or zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowPlacement(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowPlacement(HWND ownedWindow, WINDOWPLACEMENT saved)
+{
+    saved.length = sizeof(saved);
+    saved.showCmd = SW_HIDE;
+    auto r = CbNt::Layers::User32::InvokeSetWindowPlacement(ownedWindow, &saved);
+    return r && *r && !::IsWindowVisible(ownedWindow);
+}
 ```
 
 ### `user32!SetWindowPos`
 
 **Kind:** `Function` | **Ordinal:** `2401` | **RVA:** `0x72FB0` | **CC:** `stdcall` | **x86 stack:** `28B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowpos)
 
-Changes the size, position, and Z order of a child, pop-up, or top-level window. These windows are ordered according to their appearance on the screen. The topmost window receives the highest rank and is the first window in the Z order.
+Change a window's position, size or Z order. The SWP flags select which fields to ignore and whether the operation may activate the window. Returns nonzero for an accepted operation and zero on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. SWP_NOSIZE moved the child while preserving its dimensions. SWP_NOMOVE changed the dimensions while preserving the new origin. A stale handle failed. An unknown flag produced ERROR_INVALID_FLAGS and preserved the old bounds. The supported request then set the new size and sibling order.
+- **Internal Behavior / Modes:** move only; size only; expired handle; show without activation; invalid position flags; reorder with a non-null sibling.
 - **Direct Callees:** `win32u!NtUserSetWindowPos`
 - **Syscall Reach:** `NtUserSetWindowPos`
 - **Callers (1,337 across corpus):** `abovelockapphost!sub_180027D50`, `aclui!DirectUI::DialogElementEx::ActivateTooltip`, `aclui!CCheckList::AddItem`, `aclui!CSecurityPage::DisplayIconAndMessage`, `aclui!CPermPage::InitDlg`, `aclui!CSecurityPage::InitNoReadControlPage`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowPos(HWND hWnd, HWND hWndInsertAfter, std::int32_t x, std::int32_t y, std::int32_t cx, std::int32_t cy, std::uint32_t uFlags)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowPos(HWND window, HWND insertAfter, std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height, std::uint32_t positionFlags)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window. |
-| 1 | `hWndInsertAfter` | `HWND` | `in, opt` | `8/4B` | Type: HWND A handle to the window to precede the positioned window in the Z order. This parameter must be a window handle or one of the following values. For more information about how this parameter is used, see the following Remarks section. |
-| 2 | `x` | `std::int32_t` | `in` | `4/4B` | Type: int The new position of the left side of the window, in client coordinates. |
-| 3 | `y` | `std::int32_t` | `in` | `4/4B` | Type: int The new position of the top of the window, in client coordinates. |
-| 4 | `cx` | `std::int32_t` | `in` | `4/4B` | Type: int The new width of the window, in pixels. |
-| 5 | `cy` | `std::int32_t` | `in` | `4/4B` | Type: int The new height of the window, in pixels. |
-| 6 | `uFlags` | `std::uint32_t` | `in` | `4/4B` | Type: UINT The window sizing and positioning flags. This parameter can be a combination of the following values. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `insertAfter` | `HWND` | `in, opt` | `8/4B` | Reference sibling or a special Z-order value. Ignored with SWP_NOZORDER. This argument may be omitted. |
+| 2 | `x` | `std::int32_t` | `in` | `4/4B` | Horizontal position in screen coordinates or the parent client's coordinate space for a child. |
+| 3 | `y` | `std::int32_t` | `in` | `4/4B` | Vertical position in screen coordinates or the parent client's coordinate space for a child. |
+| 4 | `width` | `std::int32_t` | `in` | `4/4B` | Requested width in pixels, including any nonclient frame. |
+| 5 | `height` | `std::int32_t` | `in` | `4/4B` | Requested height in pixels, including any nonclient frame. |
+| 6 | `positionFlags` | `std::uint32_t` | `in` | `4/4B` | SWP options controlling movement, resizing, Z order, activation and visibility. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_OBJECT_NAME_EXISTS`
+- **Returns:** Returns nonzero for an accepted operation and zero on failure.
+- **Status and boundary behavior** SWP_NOSIZE moved the child while preserving its dimensions. SWP_NOMOVE changed the dimensions while preserving the new origin. A stale handle failed. An unknown flag produced ERROR_INVALID_FLAGS and preserved the old bounds. The supported request then set the new size and sibling order.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowPos(nullptr, nullptr, 0, 0, 0, 0, 0U);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowPos(HWND child)
+{
+    auto r = CbNt::Layers::User32::InvokeSetWindowPos(child, nullptr, 30, 40, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!SetWindowRgn`
 
 **Kind:** `Function` | **Ordinal:** `2402` | **RVA:** `0xC070` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowrgn)
 
-The SetWindowRgn function sets the window region of a window. The window region determines the area within the window where the system permits drawing. The system does not display any portion of a window that lies outside of the window region
+Set the visible shape of a window or remove the restriction by passing null. Ownership of a supplied region transfers to Windows only on success. Returns nonzero when the region is applied and zero on failure. The caller retains a rejected region.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Assigning a rectangle changed the reported shape and bounds. A null region cleared the shape. A destroyed target rejected a caller-owned region.
+- **Internal Behavior / Modes:** transfer rectangle; remove shape and redraw; failed ownership transfer.
 - **Direct Callees:** `user32!IsInsideUserApiHook`, `user32!_BeginIfHookedUserApiHook`, `user32!_EndUserApiHook`, `ntdll!RtlIsThreadWithinLoaderCallout`, `win32u!NtUserLoadUserApiHook`
 - **Syscall Reach:** `NtUserLoadUserApiHook`
 - **Callers (149 across corpus):** `cic!ATL::CComControlBase::IOleInPlaceObject_SetObjectRec`, `colorui!DevicesPage::BigNumberWindowProc`, `comctl32!sub_180045638`, `comctl32!sub_180048180`, `comctl32!sub_18004BCB4`, `comctl32!sub_180053D58`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowRgn(HWND hWnd, HRGN hRgn, std::int32_t bRedraw)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowRgn(HWND window, HRGN shape, std::int32_t redraw)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | A handle to the window whose window region is to be set. |
-| 1 | `hRgn` | `HRGN` | `in` | `8/4B` | A handle to a region. The function sets the window region of the window to this region. If hRgn is NULL , the function sets the window region to NULL . |
-| 2 | `bRedraw` | `std::int32_t` | `in` | `4/4B` | Specifies whether the system redraws the window after setting the window region. If bRedraw is TRUE , the system does so; otherwise, it does not. Typically, you set bRedraw to TRUE if the window is visible. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `shape` | `HRGN` | `in, opt` | `8/4B` | Region in window-relative coordinates. A successful assignment transfers ownership. Null clears the shape. |
+| 2 | `redraw` | `std::int32_t` | `in` | `4/4B` | Nonzero requests that the changed state be redrawn. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero when the region is applied and zero on failure. The caller retains a rejected region.
+- **Status and boundary behavior** Returns nonzero when the region is applied and zero on failure. The caller retains a rejected region.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowRgn(nullptr, nullptr, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowRgn(HWND window)
+{
+    auto region = ::CreateRectRgn(5, 6, 90, 62);
+    if (!region) return false;
+    auto r = CbNt::Layers::User32::InvokeSetWindowRgn(window, region, FALSE);
+    if (r && *r) return true;
+    if (!::DeleteObject(region)) ::OutputDebugStringW(L"Region cleanup failed");
+    return false;
+}
 ```
 
 ### `user32!SetWindowRgnEx`
@@ -26219,71 +26893,85 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2405` | **RVA:** `0x59F30` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowtexta)
 
-Changes the text of the specified window's title bar (if it has one). If the specified window is a control, the text of the control is changed. However, SetWindowText cannot change the text of a control in another application.
+Send WM_SETTEXT to replace a local window caption or control value. A null text pointer clears the tested edit control. Text uses ANSI bytes. Returns a Boolean message outcome. A nonzero result alone does not prove that a stale handle identified a window.
 
-- **Internal Behavior / Modes:** Straight-line execution (~7 decompiled lines, zero internal branches).
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A window procedure returning minus one rejected the change and retained original. On a destroyed handle the wrapper returned TRUE with ERROR_INVALID_WINDOW_HANDLE. Both callers translated a nonnegative message result to TRUE.
+- **Documentation difference** A destroyed local handle left error 1400, but the call still reported success. A live window whose procedure explicitly returned -1 did produce FALSE. The result on a destroyed handle is a build observation, not a supported contract.
+- **Internal Behavior / Modes:** replace text; clear via null; negative message result; destroyed window.
 - **Direct Callees:** `user32!SendOrCallDefWindowProc`
 - **Callers (29 across corpus):** `comctl32!DialogFunc`, `mfc140!AfxSetWindowText`, `mfc140!CFrameImpl::LoadTearOffMenus`, `mfc140!CMFCToolBarComboBoxButton::OnChangeParentWnd`, `mfc140!CMFCToolBarEditBoxButton::OnChangeParentWnd`, `mfc140!CMFCPropertyGridProperty::OnEdit`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowTextA(HWND hWnd, const char* string)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowTextA(HWND window, const char* newText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control whose text is to be changed. |
-| 1 | `string` | `const char*` | `in, opt` | `8/4B` | Type: LPCTSTR The new title or control text. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `newText` | `const char*` | `in, opt` | `8/4B` | Null-terminated replacement text for the target. Strings use ANSI bytes. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a Boolean message outcome. A nonzero result alone does not prove that a stale handle identified a window.
+- **Status and boundary behavior** A window procedure returning minus one rejected the change and retained original. On a destroyed handle the wrapper returned TRUE with ERROR_INVALID_WINDOW_HANDLE. Both callers translated a nonnegative message result to TRUE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowTextA(nullptr, "");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowTextA(HWND edit)
+{
+    auto r = CbNt::Layers::User32::InvokeSetWindowTextA(edit, "bravo");
+    return r && *r && ::GetWindowTextLengthW(edit) == 5;
+}
 ```
 
 ### `user32!SetWindowTextW`
 
 **Kind:** `Function` | **Ordinal:** `2406` | **RVA:** `0x4B670` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowtextw)
 
-Changes the text of the specified window's title bar (if it has one). If the specified window is a control, the text of the control is changed. However, SetWindowText cannot change the text of a control in another application.
+Send WM_SETTEXT to replace a local window caption or control value. A null text pointer clears the tested edit control. Text uses UTF-16 code units. Returns a Boolean message outcome. A nonzero result alone does not prove that a stale handle identified a window.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A window procedure returning minus one rejected the change and retained original. On a destroyed handle the wrapper returned TRUE with ERROR_INVALID_WINDOW_HANDLE. Both callers translated a nonnegative message result to TRUE.
+- **Documentation difference** A destroyed local handle left error 1400, but the call still reported success. A live window whose procedure explicitly returned -1 did produce FALSE. The result on a destroyed handle is a build observation, not a supported contract.
+- **Internal Behavior / Modes:** replace text; clear via null; negative message result; destroyed window.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!TestWindowProcess`, `user32!DefWindowProcWorker`, `user32!SendMessageWorker`
 - **Callers (907 across corpus):** `aclui!AclBloatDialogProc`, `aclui!CACLBloat::InitDlg`, `aclui!CSecurityPage::InitNoReadControlPage`, `aclui!CSecurityPage::InitSplitModeIfNeeded`, `aclui!CACEEditorDialog::OnInitDialog`, `aclui!CAdvancedSecurityDialog::OnInitDialog`
-- **Signature:** `std::int32_t CBNT_WINAPI SetWindowTextW(HWND hWnd, const wchar_t* string)`
+- **Signature:** `std::int32_t CBNT_WINAPI SetWindowTextW(HWND window, const wchar_t* newText)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND A handle to the window or control whose text is to be changed. |
-| 1 | `string` | `const wchar_t*` | `in, opt` | `8/4B` | Type: LPCWSTR The new title or control text. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `newText` | `const wchar_t*` | `in, opt` | `8/4B` | Null-terminated replacement text for the target. Strings use UTF-16 code units. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns a Boolean message outcome. A nonzero result alone does not prove that a stale handle identified a window.
+- **Status and boundary behavior** A window procedure returning minus one rejected the change and retained original. On a destroyed handle the wrapper returned TRUE with ERROR_INVALID_WINDOW_HANDLE. Both callers translated a nonnegative message result to TRUE.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowTextW(nullptr, L"");
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleSetWindowTextW(HWND edit)
+{
+    auto r = CbNt::Layers::User32::InvokeSetWindowTextW(edit, L"bravo");
+    return r && *r && ::GetWindowTextLengthW(edit) == 5;
+}
 ```
 
 ### `user32!SetWindowWord`
 
 **Kind:** `Function` | **Ordinal:** `2407` | **RVA:** `0x72FD0` | **CC:** `stdcall` | **x86 stack:** `12B`
 
-Executes Security Reference Monitor `t window word` operation in `user32.dll`; delegates to `win32u!NtUserSetWindowWord`; reaches syscall(s) `NtUserSetWindowWord`.
+Replace a 16-bit slot in the extra bytes of this particular window. A nonnegative index is a byte offset into the cbWndExtra allocation. Returns the previous word. An invalid offset also yields zero.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. At offset two the first write returned zero and its replacement returned 0x3CAF. Reading back yielded 0x6402. Offset eight was rejected.
+- **Internal Behavior / Modes:** initial word; replace word; past-end offset.
 - **Direct Callees:** `win32u!NtUserSetWindowWord`
 - **Syscall Reach:** `NtUserSetWindowWord`
 - **Callers (2 across corpus):** `ole32!CDDEServer::Create`, `oledlg!IconBoxWndProc`
-- **Signature:** `std::uint16_t CBNT_WINAPI SetWindowWord(HWND hWnd, std::int32_t nIndex, std::uint16_t wNewWord)`
+- **Signature:** `std::uint16_t CBNT_WINAPI SetWindowWord(HWND window, std::int32_t byteOffset, std::uint16_t newWord)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle (`HWND`) identifying the target wnd. |
-| 1 | `nIndex` | `std::int32_t` | `in` | `4/4B` | Value parameter (`std::int32_t`) specifying index. |
-| 2 | `wNewWord` | `std::uint16_t` | `in` | `2/2B` | Value parameter (`std::uint16_t`) specifying new word. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `byteOffset` | `std::int32_t` | `in` | `4/4B` | Byte offset into the allocated extra storage. Two bytes must fit at this position. |
+| 2 | `newWord` | `std::uint16_t` | `in` | `4/4B` | Unsigned 16-bit replacement for the selected slot. |
 
-- **Returns:** Returns `std::uint16_t`.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the previous word. An invalid offset also yields zero.
+- **Status and boundary behavior** Returns the previous word. An invalid offset also yields zero.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeSetWindowWord(nullptr, 0, 0U);
-if (res.has_value()) { /* consume *res */ }
+bool ExampleSetWindowWord(HWND ownedChildWithExtraBytes)
+{
+    auto r = CbNt::Layers::User32::InvokeSetWindowWord(ownedChildWithExtraBytes, 2, 75);
+    return r && *r == 0 && ::GetWindowWord(ownedChildWithExtraBytes, 2) == 75;
+}
 ```
 
 ### `user32!SetWindowsHookA`
@@ -26661,25 +27349,29 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2417` | **RVA:** `0xA80B0` | **CC:** `stdcall` | **x86 stack:** `12B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-showscrollbar)
 
-The ShowScrollBar function shows or hides the specified scroll bar. In `user32.dll`, it accepts 3 parameter(s) (`hWnd`, `wBar`, `bShow`); transitions via `NtUserShowWindow`, `NtUserShowScrollBar`; returns `std::int32_t`.
+Show or hide a selected standard scroll bar or a stand-alone scroll-bar control. SB_BOTH addresses both standard bars together. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Hiding both bars cleared both style bits. Showing only the vertical bar restored WS_VSCROLL without WS_HSCROLL. An unsupported selector and a stale handle failed.
+- **Internal Behavior / Modes:** hide both; show vertical; invalid bar; invalid window.
 - **Direct Callees:** `user32!ValidateHwnd`, `user32!WPP_SF_q`, `user32!Scrollbar::GetFnidString`, `user32!GetScrollbarTypeString`, `user32!WPP_SF_qslsl`, `user32!IsNonClientScrollBarCode`, `user32!MicrosoftTelemetryAssertTriggeredArgs`, `user32!GetRealWindowOwner`, `kernel32!GetCurrentProcessId`, `user32!VerifyScrollBarCode`
 - **Syscall Reach:** `NtUserShowWindow`, `NtUserShowScrollBar`
 - **Callers (38 across corpus):** `aclui!CCheckList::WindowProc`, `appverifui!PropertyDlgProc`, `comctl32!FlatSB_ShowScrollBar`, `comctl32!sub_180055320`, `ieframe!CAutoComplete::_UpdateScrollbar`, `inetcomm!CPhishingActionBar::_OnSize`
-- **Signature:** `std::int32_t CBNT_WINAPI ShowScrollBar(HWND hWnd, std::int32_t wBar, std::int32_t bShow)`
+- **Signature:** `std::int32_t CBNT_WINAPI ShowScrollBar(HWND window, std::int32_t bar, std::int32_t show)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Type: HWND Handle to a scroll bar control or a window with a standard scroll bar, depending on the value of the wBar parameter. |
-| 1 | `wBar` | `std::int32_t` | `in` | `4/4B` | Type: int Specifies the scroll bar(s) to be shown or hidden. This parameter can be one of the following values. |
-| 2 | `bShow` | `std::int32_t` | `in` | `4/4B` | Type: BOOL Specifies whether the scroll bar is shown or hidden. If this parameter is TRUE , the scroll bar is shown; otherwise, it is hidden. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of a scroll-bar control or the window containing a standard bar. |
+| 1 | `bar` | `std::int32_t` | `in` | `4/4B` | SB_CTL for a control or SB_HORZ, SB_VERT or SB_BOTH for standard bars. |
+| 2 | `show` | `std::int32_t` | `in` | `4/4B` | Nonzero makes the selected bars visible. Zero hides them. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the function fails, the return value is zero. To get extended error information, call GetLastError .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeShowScrollBar(nullptr, 0, 0);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleShowScrollBar(HWND view)
+{
+    auto r = CbNt::Layers::User32::InvokeShowScrollBar(view, SB_VERT, TRUE);
+    return r && *r && (::GetWindowLongW(view, GWL_STYLE) & WS_VSCROLL);
+}
 ```
 
 ### `user32!ShowStartGlass`
@@ -27786,48 +28478,56 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2461` | **RVA:** `0x1E6C0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-unregisterclassa)
 
-Unregisters a window class, freeing the memory required for the class.
+Remove a class identified by name or atom from the registering module. All windows of that class must already have been destroyed. Returns nonzero on removal and zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A live child prevented removal with ERROR_CLASS_HAS_WINDOWS. The ordinary and extended definitions could be removed after cleanup and no longer resolved by name.
+- **Internal Behavior / Modes:** class still in use; remove ordinary class; remove extended class.
 - **Direct Callees:** `user32!ClassNameToVersion`, `user32!RtlCaptureAnsiString`, `win32u!NtUserUnregisterClass`, `ntdll!RtlFreeHeap`, `ntdll!RtlReleaseActivationContext`
 - **Syscall Reach:** `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (202 across corpus):** `aadwamextension!ATL::AtlWinModuleTerm`, `accessibilitycpl!ATL::AtlWinModuleTerm`, `aclui!ATL::`dynamic atexit destructor for '_AtlWinModule''`, `adprovider!ATL::CAtlWinModule::~CAtlWinModule`, `apds!sub_1800128AC`, `appidpolicyengineapi!sub_180007CFC`
-- **Signature:** `std::int32_t CBNT_WINAPI UnregisterClassA(const char* className, HINSTANCE hInstance)`
+- **Signature:** `std::int32_t CBNT_WINAPI UnregisterClassA(const char* className, HINSTANCE instance)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const char*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string or a class atom. If lpClassName is a string, it specifies the window class name. |
-| 1 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the module that created the class. |
+| 0 | `className` | `const char*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use ANSI bytes. |
+| 1 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Module instance associated with the window class. This argument may be omitted. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the class could not be found or if a window still exists that was created with the class, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns nonzero on removal and zero on failure.
+- **Status and boundary behavior** A live child prevented removal with ERROR_CLASS_HAS_WINDOWS. The ordinary and extended definitions could be removed after cleanup and no longer resolved by name.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeUnregisterClassA("", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleUnregisterClassA(HINSTANCE instance, const char* className)
+{
+    auto r = CbNt::Layers::User32::InvokeUnregisterClassA(className, instance);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!UnregisterClassW`
 
 **Kind:** `Function` | **Ordinal:** `2462` | **RVA:** `0x1D4D0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-unregisterclassw)
 
-Unregisters a window class, freeing the memory required for the class.
+Remove a class identified by name or atom from the registering module. All windows of that class must already have been destroyed. Returns nonzero on removal and zero on failure.
 
-- **Internal Behavior / Modes:** Accesses per-thread `TEB` state (`NtCurrentTeb()`); Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. A live child prevented removal with ERROR_CLASS_HAS_WINDOWS. The ordinary and extended definitions could be removed after cleanup and no longer resolved by name.
+- **Internal Behavior / Modes:** class still in use; remove ordinary class; remove extended class.
 - **Direct Callees:** `user32!ClassNameToVersion`, `ntdll!RtlInitUnicodeString`, `win32u!NtUserUnregisterClass`, `ntdll!RtlFreeHeap`, `ntdll!RtlReleaseActivationContext`
 - **Syscall Reach:** `NtUserUnregisterClass`, `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinueEx`, `NtFreeVirtualMemory`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`
 - **Callers (222 across corpus):** `aclui!DllMain`, `apphlpdm!sub_180002CE4`, `atl!DllMain`, `avicap32!dllmain_raw`, `bthavrcp!Microsoft::Bluetooth::Profiles::Avrcp::AvrcpCT::Clea`, `cmdial32!sub_180023410`
-- **Signature:** `std::int32_t CBNT_WINAPI UnregisterClassW(const wchar_t* className, HINSTANCE hInstance)`
+- **Signature:** `std::int32_t CBNT_WINAPI UnregisterClassW(const wchar_t* className, HINSTANCE instance)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `className` | `const wchar_t*` | `in` | `8/4B` | Type: LPCTSTR A null-terminated string or a class atom. If lpClassName is a string, it specifies the window class name. |
-| 1 | `hInstance` | `HINSTANCE` | `in, opt` | `8/4B` | Type: HINSTANCE A handle to the instance of the module that created the class. |
+| 0 | `className` | `const wchar_t*` | `in` | `8/4B` | Class name or registered class atom used for the lookup. Strings use UTF-16 code units. |
+| 1 | `instance` | `HINSTANCE` | `in, opt` | `8/4B` | Module instance associated with the window class. This argument may be omitted. |
 
-- **Returns:** Type: BOOL If the function succeeds, the return value is nonzero. If the class could not be found or if a window still exists that was created with the class, the return value is zero. To get extended error information, call GetLastError .
-- **Possible Error / Status Codes:** `STATUS_INVALID_PARAMETER`, `STATUS_RETURN_ADDRESS_HIJACK_ATTEMPT`, `STATUS_NOT_SUPPORTED`, `STATUS_NOT_IMPLEMENTED`, `STATUS_RESOURCE_NOT_OWNED`, `STATUS_THREAD_IS_TERMINATING`, `STATUS_SUCCESS`, `STATUS_ACCESS_DENIED`
+- **Returns:** Returns nonzero on removal and zero on failure.
+- **Status and boundary behavior** A live child prevented removal with ERROR_CLASS_HAS_WINDOWS. The ordinary and extended definitions could be removed after cleanup and no longer resolved by name.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeUnregisterClassW(L"", nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleUnregisterClassW(HINSTANCE instance, const wchar_t* className)
+{
+    auto r = CbNt::Layers::User32::InvokeUnregisterClassW(className, instance);
+    return r && *r != FALSE;
+}
 ```
 
 ### `user32!UnregisterDeviceNotification`
@@ -28158,23 +28858,27 @@ if (res.has_value()) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2477` | **RVA:** `0x12A80` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-updatewindow)
 
-The UpdateWindow function updates the client area of the specified window by sending a WM_PAINT message to the window if the window's update region is not empty.
+Request immediate processing of an existing update region by the window procedure. If there is no invalid area there is nothing to paint. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Validates nullable/required pointer parameter(s) before body execution.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The hidden popup accepted calls with no prior damage and following a rectangle request. The update area remained empty. A stale handle yielded false.
+- **Internal Behavior / Modes:** empty area; after invalidation; expired target.
 - **Direct Callees:** `user32!ValidateHwnd`, `win32u!NtUserUpdateWindow`
 - **Syscall Reach:** `NtUserUpdateWindow`
 - **Callers (707 across corpus):** `advpack!BackupFiles`, `advpack!RestoreFiles`, `appverifui!PropertyDlgProc`, `avicap32!StartAddress`, `avicap32!sub_180006DC4`, `avicap32!sub_1800070AC`
-- **Signature:** `std::int32_t CBNT_WINAPI UpdateWindow(HWND hWnd)`
+- **Signature:** `std::int32_t CBNT_WINAPI UpdateWindow(HWND window)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window to be updated. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeUpdateWindow(nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleUpdateWindow(HWND window)
+{
+    auto r = CbNt::Layers::User32::InvokeUpdateWindow(window);
+    return r && *r && !::GetUpdateRect(window, nullptr, FALSE);
+}
 ```
 
 ### `user32!UpdateWindowInputSinkHints`
@@ -28407,48 +29111,56 @@ if (auto res = CbNt::Layers::User32::InvokeVTagOutput(); !res.has_value()) { /* 
 
 **Kind:** `Function` | **Ordinal:** `2488` | **RVA:** `0x731B0` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-validaterect)
 
-The ValidateRect function validates the client area within a rectangle by removing the rectangle from the update region of the specified window.
+Remove a rectangle from a window's update area without drawing. Passing null as the rectangle validates the entire client area. Returns nonzero on success or zero if validation fails.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The hidden window accepted both a partial rectangle and a null rectangle. Its update area remained empty. An expired window returned zero.
+- **Internal Behavior / Modes:** specific rectangle; whole client area; stale handle.
 - **Direct Callees:** `win32u!NtUserValidateRect`
 - **Syscall Reach:** `NtUserValidateRect`
 - **Callers (45 across corpus):** `comctl32!sub_18004AD74`, `comctl32!sub_180071454`, `comdlg32!ColorDlgProc`, `edgehtml!COmWindowProxy::SwitchMarkup`, `explorerframe!CInplaceRename::_PaintComposition`, `ieframe!CTabBand::s_TabCursorWndProc`
-- **Signature:** `std::int32_t CBNT_WINAPI ValidateRect(HWND hWnd, const RECT* rect)`
+- **Signature:** `std::int32_t CBNT_WINAPI ValidateRect(HWND window, const RECT* updateRect)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window whose update region is to be modified. If this parameter is NULL , the system invalidates and redraws all windows and sends the WM_ERASEBKGND and WM_NCPAINT messages to the window procedure before the function returns. |
-| 1 | `rect` | `const RECT*` | `in` | `8/4B` | Pointer to a RECT structure that contains the client coordinates of the rectangle to be removed from the update region. If this parameter is NULL , the entire client area is removed. |
+| 0 | `window` | `HWND` | `in, opt` | `8/4B` | Handle of the window on which this operation acts. This argument may be omitted. |
+| 1 | `updateRect` | `const RECT*` | `in, opt` | `8/4B` | Client-coordinate rectangle to affect. Null selects the full client area. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success or zero if validation fails.
+- **Status and boundary behavior** Returns nonzero on success or zero if validation fails.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeValidateRect(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleValidateRect(HWND ownedWindow)
+{
+    auto r = CbNt::Layers::User32::InvokeValidateRect(ownedWindow, nullptr);
+    return r && *r && !::GetUpdateRect(ownedWindow, nullptr, FALSE);
+}
 ```
 
 ### `user32!ValidateRgn`
 
 **Kind:** `Function` | **Ordinal:** `2489` | **RVA:** `0x5CA30` | **CC:** `stdcall` | **x86 stack:** `8B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-validatergn)
 
-The ValidateRgn function validates the client area within a region by removing the region from the current update region of the specified window.
+Remove a region from a window's pending update area. Use a null region to validate all of the client area without painting it. Returns nonzero on success and zero on failure.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. Explicit and null regions were accepted for a hidden popup. The update area stayed empty. An expired window returned zero.
+- **Internal Behavior / Modes:** caller region; entire window; invalid window.
 - **Direct Callees:** `win32u!NtUserValidateRgn`
 - **Syscall Reach:** `NtUserValidateRgn`
 - **Callers (5 across corpus):** `edgehtml!CServer::SetObjectRects`, `mfc140d!CWnd::ValidateRgn`, `mfc140ud!CWnd::ValidateRgn`, `mshtml!CPaintHandler::BeginPaint`, `mshtml!CServer::SetObjectRects`
-- **Signature:** `std::int32_t CBNT_WINAPI ValidateRgn(HWND hWnd, HRGN hRgn)`
+- **Signature:** `std::int32_t CBNT_WINAPI ValidateRgn(HWND window, HRGN updateRegion)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hWnd` | `HWND` | `in` | `8/4B` | Handle to the window whose update region is to be modified. |
-| 1 | `hRgn` | `HRGN` | `in` | `8/4B` | Handle to a region that defines the area to be removed from the update region. If this parameter is NULL , the entire client area is removed. |
+| 0 | `window` | `HWND` | `in` | `8/4B` | Handle of the window on which this operation acts. |
+| 1 | `updateRegion` | `HRGN` | `in, opt` | `8/4B` | Region in client coordinates. Null selects the entire client area when no rectangle is supplied. |
 
-- **Returns:** If the function succeeds, the return value is nonzero. If the function fails, the return value is zero.
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns nonzero on success and zero on failure.
+- **Status and boundary behavior** Returns nonzero on success and zero on failure.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeValidateRgn(nullptr, nullptr);
-if (res.has_value() && (*res != 0)) { /* consume *res */ }
+bool ExampleValidateRgn(HWND ownedWindow)
+{
+    auto r = CbNt::Layers::User32::InvokeValidateRgn(ownedWindow, nullptr);
+    return r && *r && !::GetUpdateRect(ownedWindow, nullptr, FALSE);
+}
 ```
 
 ### `user32!VkKeyScanA`
@@ -28750,23 +29462,27 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 **Kind:** `Function` | **Ordinal:** `2543` | **RVA:** `0x731F0` | **CC:** `stdcall` | **x86 stack:** `4B` | [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-windowfromdc)
 
-The WindowFromDC function returns a handle to the window associated with the specified display device context (DC). Output functions that use the specified device context draw into this window.
+Retrieve the window associated with a drawing context without transferring ownership of the window or context. Returns the corresponding window handle or null when no association is available.
 
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Observed behavior:** Build 26340.10032 on x64 and Win32. The parent and child device contexts mapped back to their respective windows. A null context returned null.
+- **Internal Behavior / Modes:** parent owner; child owner; null DC.
 - **Direct Callees:** `win32u!NtUserWindowFromDC`
 - **Syscall Reach:** `NtUserWindowFromDC`
 - **Callers (51 across corpus):** `applicationframe!sub_18006EB70`, `autoplay!sub_18000A0F0`, `cic!CMMCCtrl::OnDraw`, `duser!DCBmpBuffer::BeginDraw`, `dxp!sub_180028E70`, `edgehtml!CDoc::OnEraseBkgnd`
-- **Signature:** `HWND CBNT_WINAPI WindowFromDC(HDC hDC)`
+- **Signature:** `HWND CBNT_WINAPI WindowFromDC(HDC deviceContext)`
 
 | # | Parameter | Type | Dir | Size (x64/x86) | Description |
 | ---: | :--- | :--- | :---: | :---: | :--- |
-| 0 | `hDC` | `HDC` | `in` | `8/4B` | Handle to the device context from which a handle to the associated window is to be retrieved. |
+| 0 | `deviceContext` | `HDC` | `in` | `8/4B` | Handle of the drawing context to inspect or release. |
 
-- **Returns:** The return value is a handle to the window associated with the specified DC. If no window is associated with the specified DC, the return value is NULL .
-- **Status and boundary behavior** Propagates return/error status from invoked callee(s).
+- **Returns:** Returns the corresponding window handle or null when no association is available.
+- **Status and boundary behavior** Returns the corresponding window handle or null when no association is available.
 ```cpp
-const auto res = CbNt::Layers::User32::InvokeWindowFromDC(nullptr);
-if (res.has_value() && (*res != nullptr)) { /* consume *res */ }
+bool ExampleWindowFromDC(HWND window, HDC borrowedDC)
+{
+    auto r = CbNt::Layers::User32::InvokeWindowFromDC(borrowedDC);
+    return r && *r == window;
+}
 ```
 
 ### `user32!WindowFromPhysicalPoint`

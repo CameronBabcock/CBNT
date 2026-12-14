@@ -1,8 +1,5 @@
 /// @file FuncMulti_Wave4_KernelBase_Part1.cpp
-/// @brief Production-grade C++23 RAII and child-isolated multi-mode functional verification
-///        closing 100% of the 281 Wave 4 `kernelbase.dll` Part 1 (A..P) gap exports on
-///        Windows 11 (Build 26100 & 26340) and Windows Server 2022/2025 CI (x64 & Win32 WoW64,
-///        Admin & Standard User, Session 0 & Session 1, UTC & local TZ, Full Page Heap clean).
+/// @brief Owned KernelBase resources and child-process checks for the first set of Wave 4 calls.
 
 #include <gtest/gtest.h>
 
@@ -2133,6 +2130,25 @@ TEST(FuncMulti_Wave4_KernelBase_Part1, PathStringsNlsTimeAndSystemQueries)
 // ============================================================================
 TEST(FuncMulti_Wave4_KernelBase_Part1, FileSystemDirectoriesMappingAndFind)
 {
+    // The first system file copy initializes process-lifetime handles on a
+    // fresh worker. Exercise that path with a real, verified SDK copy before
+    // measuring the fixture. The guarded operations below must still balance.
+    {
+        Fix::ScopedTempDir setup(L"cbnt_kb_copy_setup");
+        ASSERT_TRUE(setup.Valid());
+        Fix::ScopedTempFile input(setup, L"source.bin", std::string_view{ "Copy setup" });
+        Fix::ScopedTempFile destination(setup, L"copied.bin", std::string_view{ "Old" });
+        ASSERT_TRUE(input.Valid());
+        ASSERT_TRUE(destination.Valid());
+        const std::vector<std::uint8_t> expected{ 'C', 'o', 'p', 'y', ' ', 's', 'e', 't', 'u', 'p' };
+        ASSERT_NE(::CopyFileW(input.Path().c_str(), destination.Path().c_str(), FALSE), FALSE);
+        ASSERT_EQ(destination.ReadAllBytes(), expected);
+
+        Fix::ScopedHandleLeakGuard repeatedCopy;
+        ASSERT_NE(::CopyFileW(input.Path().c_str(), destination.Path().c_str(), FALSE), FALSE);
+        ASSERT_EQ(destination.ReadAllBytes(), expected);
+        EXPECT_LE(repeatedCopy.DeltaHandles(), 0);
+    }
     Fix::ScopedHandleLeakGuard leakGuard;
 
     {

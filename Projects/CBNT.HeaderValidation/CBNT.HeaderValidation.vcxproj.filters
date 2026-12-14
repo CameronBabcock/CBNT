@@ -282,6 +282,9 @@
     <ClCompile Include="GeneratedChecks\Validate_user32_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>
+    <ClCompile Include="GeneratedChecks\Validate_User32Examples.cpp">
+      <Filter>Source Files\GeneratedChecks</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedChecks\Validate_win32u_h.cpp">
       <Filter>Source Files\GeneratedChecks</Filter>
     </ClCompile>

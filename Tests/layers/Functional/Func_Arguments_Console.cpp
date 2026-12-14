@@ -994,24 +994,68 @@ void ConsoleGeometry()
     EXPECT_EQ(before.dwMaximumWindowSize.X, (std::min)(before.dwSize.X, largest->X));
     EXPECT_EQ(before.dwMaximumWindowSize.Y, (std::min)(before.dwSize.Y, largest->Y));
 
-    SMALL_RECT flipped{ 1, 0, 0, 0 };
-    ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(h, TRUE, &flipped), FALSE, ERROR_INVALID_PARAMETER));
-    const SMALL_RECT original = before.srWindow;
-    if (before.dwSize.Y <= original.Bottom + 1)
+    // Use an inactive buffer. The active console host can follow its cursor
+    // or resize its viewport independently of this child.
+    Fix::ScopedWinHandle viewport(::CreateConsoleScreenBuffer(
+        GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+        nullptr, CONSOLE_TEXTMODE_BUFFER, nullptr));
+    ASSERT_TRUE(viewport.Valid());
+    const auto view = viewport.Get();
+    CONSOLE_SCREEN_BUFFER_INFO initial{};
+    ASSERT_NE(::GetConsoleScreenBufferInfo(view, &initial), FALSE);
+    if (initial.dwSize.Y <= initial.srWindow.Bottom + 1)
     {
-        const COORD resized{ before.dwSize.X, static_cast<SHORT>(before.dwSize.Y + 2) };
-        ASSERT_TRUE(Returned(C::SetConsoleScreenBufferSize(h, resized), TRUE));
+        ASSERT_LT(initial.dwSize.Y, 32766);
+        const COORD resized{ initial.dwSize.X, static_cast<SHORT>(initial.dwSize.Y + 2) };
+        ASSERT_TRUE(Returned(C::SetConsoleScreenBufferSize(view, resized), TRUE));
+        ASSERT_NE(::GetConsoleScreenBufferInfo(view, &initial), FALSE);
     }
-    const SMALL_RECT shift{ 0, 1, 0, 1 };
-    ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(h, FALSE, &shift), TRUE));
+    const SMALL_RECT original = initial.srWindow;
+    ASSERT_LT(original.Top, original.Bottom);
+    ASSERT_LT(original.Bottom + 1, initial.dwSize.Y);
+    const COORD cursor{ original.Left, static_cast<SHORT>(original.Top + 1) };
+    ASSERT_NE(::SetConsoleCursorPosition(view, cursor), FALSE);
+    SMALL_RECT flipped{ 1, 0, 0, 0 };
+    ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(view, TRUE, &flipped), FALSE, ERROR_INVALID_PARAMETER));
+
+    const auto compare = [](const SMALL_RECT& actual, const SMALL_RECT& expected)
+    {
+        EXPECT_EQ(actual.Left, expected.Left);
+        EXPECT_EQ(actual.Right, expected.Right);
+        EXPECT_EQ(actual.Top, expected.Top);
+        EXPECT_EQ(actual.Bottom, expected.Bottom);
+    };
+    // Test the SDK entry independently, restore, then make the same relative
+    // request through the export being checked. Preserve exact geometry even
+    // for a host which accepts the scroll but pins its viewport.
+    constexpr SMALL_RECT shift{ 0, 1, 0, 1 };
+    CONSOLE_SCREEN_BUFFER_INFO referenceMove{};
+    ASSERT_NE(::SetConsoleWindowInfo(view, FALSE, &shift), FALSE);
+    ASSERT_NE(::GetConsoleScreenBufferInfo(view, &referenceMove), FALSE);
+    if (referenceMove.srWindow.Top == original.Top)
+    {
+        compare(referenceMove.srWindow, original);
+    }
+    else
+    {
+        const SMALL_RECT translated{ original.Left, static_cast<SHORT>(original.Top + 1),
+                                     original.Right, static_cast<SHORT>(original.Bottom + 1) };
+        compare(referenceMove.srWindow, translated);
+    }
+    ASSERT_NE(::SetConsoleWindowInfo(view, TRUE, &original), FALSE);
+    CONSOLE_SCREEN_BUFFER_INFO restored{};
+    ASSERT_NE(::GetConsoleScreenBufferInfo(view, &restored), FALSE);
+    compare(restored.srWindow, original);
+
+    ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(view, FALSE, &shift), TRUE));
     CONSOLE_SCREEN_BUFFER_INFO moved{};
-    ASSERT_TRUE(Returned(C::GetConsoleScreenBufferInfo(h, &moved), TRUE));
-    EXPECT_EQ(moved.srWindow.Top, original.Top + 1);
-    EXPECT_EQ(moved.srWindow.Bottom, original.Bottom + 1);
-    ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(h, TRUE, &original), TRUE));
-    ASSERT_TRUE(Returned(C::GetConsoleScreenBufferInfo(h, &moved), TRUE));
-    EXPECT_EQ(moved.srWindow.Top, original.Top);
-    EXPECT_EQ(moved.srWindow.Bottom, original.Bottom);
+    ASSERT_TRUE(Returned(C::GetConsoleScreenBufferInfo(view, &moved), TRUE));
+    compare(moved.srWindow, referenceMove.srWindow);
+    EXPECT_EQ(moved.dwSize.X, initial.dwSize.X);
+    EXPECT_EQ(moved.dwSize.Y, initial.dwSize.Y);
+    ASSERT_TRUE(Returned(C::SetConsoleWindowInfo(view, TRUE, &original), TRUE));
+    ASSERT_TRUE(Returned(C::GetConsoleScreenBufferInfo(view, &moved), TRUE));
+    compare(moved.srWindow, original);
 
     CONSOLE_SCREEN_BUFFER_INFOEX edit{};
     ASSERT_TRUE(Returned(C::SetConsoleScreenBufferInfoEx(h, &edit), FALSE, ERROR_INVALID_PARAMETER));

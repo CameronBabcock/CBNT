@@ -178,6 +178,7 @@
     <ClCompile Include="GeneratedChecks\Validate_Layers_WindowsLayers_h.cpp" />
     <ClCompile Include="GeneratedChecks\Validate_Layers_Ws2_32Exports_h.cpp" />
     <ClCompile Include="GeneratedChecks\Validate_CBNT_LegacyDigest_h.cpp" />
+    <ClCompile Include="GeneratedChecks\Validate_User32Examples.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
