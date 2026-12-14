@@ -2421,7 +2421,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [ ] | `SymFromToken` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 15, 44 |  |
 | [ ] | `SymFromTokenW` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 15, 44 |  |
 | [ ] | `SymFunctionTableAccess` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 15, 44 |  |
-| [ ] | `SymFunctionTableAccess64` | functional_review_pending | 43 | 43 | 443 | 0 | no | no | no | no | no | 27 |  |
+| [ ] | `SymFunctionTableAccess64` | functional_review_pending | 43 | 43 | 450 | 0 | no | no | no | no | no | 27 |  |
 | [ ] | `SymFunctionTableAccess64AccessRoutines` | functional_review_pending | 3 | 1 | 2 | 0 | no | no | no | no | no | 27, 44 |  |
 | [ ] | `SymGetDiaSession` | live_calibrated_verified | 2 | 0 | 0 | 0 | no | no | no | no | no | 44 |  |
 | [ ] | `SymGetDiaSource` | live_calibrated_verified | 2 | 0 | 0 | 0 | no | no | no | no | no | 44 |  |
@@ -2448,7 +2448,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [ ] | `SymGetLinePrevEx` | functional_review_pending | 3 | 1 | 0 | 0 | no | no | no | no | no | 15, 44 |  |
 | [ ] | `SymGetLinePrevW64` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 27, 44 |  |
 | [ ] | `SymGetModuleBase` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 15, 44 |  |
-| [ ] | `SymGetModuleBase64` | functional_review_pending | 15 | 15 | 606 | 0 | no | no | no | no | no | 11, 27 |  |
+| [ ] | `SymGetModuleBase64` | functional_review_pending | 15 | 15 | 605 | 0 | no | no | no | no | no | 11, 27 |  |
 | [ ] | `SymGetModuleInfo` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 15, 44 |  |
 | [ ] | `SymGetModuleInfo64` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 11, 44 |  |
 | [ ] | `SymGetModuleInfoW` | functional_review_pending | 2 | 1 | 1 | 0 | no | no | no | no | no | 15, 44 |  |
@@ -4357,8 +4357,8 @@ The call columns count actual entries after successful resolution. The mode colu
 | [ ] | `ExitVDM` | functional_review_pending | 3 | 3 | 3 | 0 | no | no | no | no | no | 24, 42 |  |
 | [ ] | `ExpandEnvironmentStringsA` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 29, 48 |  |
 | [ ] | `ExpandEnvironmentStringsW` | functional_review_pending | 2 | 2 | 2 | 0 | no | no | no | no | no | 5, 29 |  |
-| [x] | `ExpungeConsoleCommandHistoryA` | child_isolated_verified | 4 | 2 | 2 | 2 | yes | no | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
-| [x] | `ExpungeConsoleCommandHistoryW` | child_isolated_verified | 4 | 2 | 2 | 2 | yes | no | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
+| [x] | `ExpungeConsoleCommandHistoryA` | child_isolated_verified | 7 | 5 | 5 | 3 | yes | no | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
+| [x] | `ExpungeConsoleCommandHistoryW` | child_isolated_verified | 7 | 5 | 5 | 3 | yes | no | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
 | [ ] | `FatalAppExitA` | functional_review_pending | 2 | 2 | 2 | 0 | no | no | no | no | no | 24, 72 |  |
 | [ ] | `FatalAppExitW` | functional_review_pending | 2 | 2 | 2 | 0 | no | no | no | no | no | 24, 72 |  |
 | [ ] | `FatalExit` | functional_review_pending | 2 | 2 | 2 | 0 | no | no | no | no | no | 29, 72 |  |
@@ -4495,10 +4495,10 @@ The call columns count actual entries after successful resolution. The mode colu
 | [x] | `GetConsoleAliasesW` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | yes | no | no | 48, 83 | layers/Func_Arguments_Console.Aliases |
 | [x] | `GetConsoleCP` | child_isolated_verified | 8 | 8 | 8 | 4 | yes | yes | no | no | no | 24, 42, 73, 83 | layers/Func_Arguments_Console.State |
 | [ ] | `GetConsoleCharType` | live_multimode_verified | 2 | 0 | 0 | 0 | no | no | no | no | no | 48 |  |
-| [x] | `GetConsoleCommandHistoryA` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | yes | no | no | 48, 83 | layers/Func_Arguments_Console.History |
-| [x] | `GetConsoleCommandHistoryLengthA` | child_isolated_verified | 9 | 7 | 7 | 4 | yes | yes | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
-| [x] | `GetConsoleCommandHistoryLengthW` | child_isolated_verified | 9 | 7 | 7 | 4 | yes | yes | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
-| [x] | `GetConsoleCommandHistoryW` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | yes | no | no | 48, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryA` | child_isolated_verified | 8 | 6 | 6 | 5 | yes | yes | yes | no | no | 48, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryLengthA` | child_isolated_verified | 12 | 10 | 10 | 4 | yes | yes | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryLengthW` | child_isolated_verified | 12 | 10 | 10 | 4 | yes | yes | no | no | no | 48, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryW` | child_isolated_verified | 8 | 6 | 6 | 5 | yes | yes | yes | no | no | 48, 83 | layers/Func_Arguments_Console.History |
 | [x] | `GetConsoleCursorInfo` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | no | no | no | 48, 83 | layers/Func_Arguments_Console.Screen |
 | [ ] | `GetConsoleCursorMode` | live_multimode_verified | 2 | 0 | 0 | 0 | no | no | no | no | no | 48 |  |
 | [x] | `GetConsoleDisplayMode` | child_isolated_verified | 4 | 2 | 2 | 2 | yes | yes | no | no | no | 48, 83 | layers/Func_Arguments_Console.State |
@@ -6045,8 +6045,8 @@ The call columns count actual entries after successful resolution. The mode colu
 | [ ] | `ExitThread` | functional_review_pending | 2 | 2 | 2 | 0 | no | no | no | no | no | 25, 74 |  |
 | [ ] | `ExpandEnvironmentStringsA` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 30, 50 |  |
 | [ ] | `ExpandEnvironmentStringsW` | functional_review_pending | 3 | 3 | 3 | 0 | no | no | no | no | no | 5, 30, 98 |  |
-| [x] | `ExpungeConsoleCommandHistoryA` | child_isolated_verified | 4 | 2 | 2 | 2 | yes | no | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
-| [x] | `ExpungeConsoleCommandHistoryW` | child_isolated_verified | 4 | 2 | 2 | 2 | yes | no | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
+| [x] | `ExpungeConsoleCommandHistoryA` | child_isolated_verified | 7 | 5 | 5 | 3 | yes | no | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
+| [x] | `ExpungeConsoleCommandHistoryW` | child_isolated_verified | 7 | 5 | 5 | 3 | yes | no | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
 | [x] | `ExtensionProgIdExists` | roundtrip_raii_verified | 7 | 5 | 5 | 4 | no | no | no | no | no | 25, 50, 93 | kernelbase!ExtensionProgIdExists. Build 26340 ignores the legacy input slots and returns E_NOTIMPL. |
 | [ ] | `FatalAppExitA` | functional_review_pending | 2 | 2 | 2 | 0 | no | no | no | no | no | 25, 74 |  |
 | [ ] | `FatalAppExitW` | functional_review_pending | 2 | 2 | 2 | 0 | no | no | no | no | no | 25, 74 |  |
@@ -6163,10 +6163,10 @@ The call columns count actual entries after successful resolution. The mode colu
 | [x] | `GetConsoleAliasesLengthW` | child_isolated_verified | 6 | 4 | 4 | 4 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.Aliases |
 | [x] | `GetConsoleAliasesW` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | yes | no | no | 50, 83 | layers/Func_Arguments_Console.Aliases |
 | [x] | `GetConsoleCP` | child_isolated_verified | 7 | 7 | 7 | 4 | yes | yes | no | no | no | 25, 42, 83 | layers/Func_Arguments_Console.State |
-| [x] | `GetConsoleCommandHistoryA` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | yes | no | no | 50, 83 | layers/Func_Arguments_Console.History |
-| [x] | `GetConsoleCommandHistoryLengthA` | child_isolated_verified | 9 | 7 | 7 | 4 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
-| [x] | `GetConsoleCommandHistoryLengthW` | child_isolated_verified | 9 | 7 | 7 | 4 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
-| [x] | `GetConsoleCommandHistoryW` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | yes | no | no | 50, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryA` | child_isolated_verified | 8 | 6 | 6 | 5 | yes | yes | yes | no | no | 50, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryLengthA` | child_isolated_verified | 12 | 10 | 10 | 4 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryLengthW` | child_isolated_verified | 12 | 10 | 10 | 4 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.History |
+| [x] | `GetConsoleCommandHistoryW` | child_isolated_verified | 8 | 6 | 6 | 5 | yes | yes | yes | no | no | 50, 83 | layers/Func_Arguments_Console.History |
 | [x] | `GetConsoleCursorInfo` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.Screen |
 | [x] | `GetConsoleDisplayMode` | child_isolated_verified | 4 | 2 | 2 | 2 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.State |
 | [x] | `GetConsoleFontSize` | child_isolated_verified | 5 | 3 | 3 | 3 | yes | yes | no | no | no | 50, 83 | layers/Func_Arguments_Console.Geometry |
@@ -16238,7 +16238,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [ ] | `CallMsgFilter` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 23, 65 |  |
 | [ ] | `CallMsgFilterA` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 23, 65 |  |
 | [ ] | `CallMsgFilterW` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 23, 65 |  |
-| [ ] | `CallNextHookEx` | functional_review_pending | 43 | 9 | 9 | 0 | no | no | no | no | no | 42, 57, 60, 65, 66 |  |
+| [ ] | `CallNextHookEx` | functional_review_pending | 41 | 9 | 9 | 0 | no | no | no | no | no | 42, 57, 60, 65, 66 |  |
 | [ ] | `CallWindowProcA` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 28, 65 |  |
 | [ ] | `CallWindowProcW` | functional_review_pending | 3 | 1 | 1 | 0 | no | no | no | no | no | 28, 65 |  |
 | [ ] | `CancelShutdown` | functional_review_pending | 1 | 1 | 1 | 0 | no | no | no | no | no | 23 |  |

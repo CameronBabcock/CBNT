@@ -9938,7 +9938,7 @@ if (res.has_value()) { /* consume *res */ }
 Clears the stored commands for one executable in the attached console. The call returns no status. A follow-up history-length query distinguishes a cleared list from a still-populated one.
 
 - **Observed behavior:** Build 26340, x64 and Win32. Naming a different executable preserved abc. Clearing the current program removed the entire saved line.
-- **Internal Behavior / Modes:** remove unrelated history; remove current history; Delegates to kernelbase!ExpungeConsoleCommandHistoryA on this build.
+- **Internal Behavior / Modes:** remove unrelated history; remove current history; clear between duplicate policies; Delegates to kernelbase!ExpungeConsoleCommandHistoryA on this build.
 - **Direct Callees:** `kernelbase!ExpungeConsoleCommandHistoryA`
 - **Signature:** `void CBNT_WINAPI ExpungeConsoleCommandHistoryA(char* exeName)`
 
@@ -9962,7 +9962,7 @@ return result;
 Clears the stored commands for one executable in the attached console. The call returns no status. A follow-up history-length query distinguishes a cleared list from a still-populated one.
 
 - **Observed behavior:** Build 26340, x64 and Win32. Naming a different executable preserved abc. Clearing the current program removed the entire saved line.
-- **Internal Behavior / Modes:** remove unrelated history; remove current history; Delegates to kernelbase!ExpungeConsoleCommandHistoryW on this build.
+- **Internal Behavior / Modes:** remove unrelated history; remove current history; clear between duplicate policies; Delegates to kernelbase!ExpungeConsoleCommandHistoryW on this build.
 - **Direct Callees:** `kernelbase!ExpungeConsoleCommandHistoryW`
 - **Signature:** `void CBNT_WINAPI ExpungeConsoleCommandHistoryW(wchar_t* exeName)`
 
@@ -13396,7 +13396,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Copies the named executable's saved commands into a caller-owned byte buffer. Each command ends in a null instead of a line break. Query GetConsoleCommandHistoryLength before copying.
 
 - **Observed behavior:** Build 26340, x64 and Win32. The line abc followed by Enter yielded 4 bytes with one terminator. A two-byte destination failed with error 111. A detached process received error 6.
-- **Internal Behavior / Modes:** detached; undersized history; sized history; Delegates to kernelbase!GetConsoleCommandHistoryA on this build.
+- **Internal Behavior / Modes:** detached; undersized history; sized history; preserve separated repeats; collapse separated repeats; Delegates to kernelbase!GetConsoleCommandHistoryA on this build.
 - **Direct Callees:** `kernelbase!GetConsoleCommandHistoryA`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetConsoleCommandHistoryA(char* commands, std::uint32_t commandBufferLength, char* exeName)`
 
@@ -13467,7 +13467,7 @@ return result;
 Copies the named executable's saved commands into a caller-owned byte buffer. Each command ends in a null instead of a line break. Query GetConsoleCommandHistoryLength before copying.
 
 - **Observed behavior:** Build 26340, x64 and Win32. The line abc followed by Enter yielded 8 bytes with one terminator. A two-byte destination failed with error 111. A detached process received error 6.
-- **Internal Behavior / Modes:** detached; undersized history; sized history; Delegates to kernelbase!GetConsoleCommandHistoryW on this build.
+- **Internal Behavior / Modes:** detached; undersized history; sized history; preserve separated repeats; collapse separated repeats; Delegates to kernelbase!GetConsoleCommandHistoryW on this build.
 - **Direct Callees:** `kernelbase!GetConsoleCommandHistoryW`
 - **Signature:** `std::uint32_t CBNT_WINAPI GetConsoleCommandHistoryW(wchar_t* commands, std::uint32_t commandBufferLength, wchar_t* exeName)`
 
@@ -13592,7 +13592,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Looks up the pixel width and height of a character cell for a console font index. Obtain the index from the screen buffer's font query before using it.
 
-- **Observed behavior:** Build 26340, x64 and Win32. Both font queries supplied indices that gave positive dimensions. The current font matched the basic query. Index 0xFFFFFFFF returned (0, 0) with error 87.
+- **Observed behavior:** Build 26340, x64 and Win32. Both font indices gave the same dimensions as the SDK call. The current font also matched the basic query. Index 0xFFFFFFFF returned (0, 0) with error 87.
 - **Internal Behavior / Modes:** index from current window; index from maximum window; invalid index; Delegates to kernelbase!GetConsoleFontSize on this build.
 - **Direct Callees:** `kernelbase!GetConsoleFontSize`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
@@ -13645,6 +13645,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 Reads command-history capacity, buffer count and duplicate handling for the attached console. Initialize cbSize before querying. A zero size was rejected with ERROR_INVALID_PARAMETER.
 
 - **Observed behavior:** Build 26340, x64 and Win32. After setting seven commands per buffer and three buffers, reads reported both counts and the selected duplicate policy. Detaching caused error 6.
+- **Observed behavior:** On Windows Server 2025 build 26100, Win32 returned inconsistent dwFlags values, including 45 with both policies. The capacity fields were stable. Read back a sequence with a separated repeat to check whether duplicate suppression took effect.
 - **Internal Behavior / Modes:** detached; duplicates enabled; duplicates suppressed; unchanged after rejected flags; bad size; Delegates to kernelbase!GetConsoleHistoryInfo on this build.
 - **Direct Callees:** `kernelbase!GetConsoleHistoryInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`
@@ -33358,7 +33359,7 @@ if (res.has_value() && (*res != 0)) { /* consume *res */ }
 
 Configures command history for the attached console. The structure selects the number and capacity of history buffers. HISTORY_NO_DUP_FLAG prevents repeated commands from occupying separate entries.
 
-- **Observed behavior:** Build 26340, x64 and Win32. Settings of seven commands and three buffers survived a rejected high flag bit. Both that bit and zero cbSize returned error 87. Two identical lines with duplicate suppression left one record.
+- **Observed behavior:** Build 26340, x64 and Win32. Settings of seven commands and three buffers survived a rejected high flag bit. Both that bit and zero cbSize returned error 87. Entering abc, def, abc kept all three lines with flags cleared. With duplicate suppression, only def and the most recent abc remained.
 - **Internal Behavior / Modes:** detached; plain history; suppress duplicates; unknown flags; zero size; Delegates to kernelbase!SetConsoleHistoryInfo on this build.
 - **Direct Callees:** `kernelbase!SetConsoleHistoryInfo`
 - **Syscall Reach:** `NtAlertThreadByThreadIdEx`, `NtAllocateVirtualMemory`, `NtContinue`, `NtContinueEx`, `NtProtectVirtualMemory`, `NtQueryDebugFilterState`, `NtQueryPerformanceCounter`, `NtQueryVirtualMemory`

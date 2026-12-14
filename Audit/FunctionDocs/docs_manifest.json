@@ -92,9 +92,9 @@
       "params": 5969,
       "msdn_backed": 1401,
       "json_gz": "layers/kernelbase_docs.json.gz",
-      "json_gz_bytes": 633015,
+      "json_gz_bytes": 633205,
       "md": "layers/kernelbase.md",
-      "md_bytes": 4612425
+      "md_bytes": 4612943
     },
     "sechost": {
       "count": 246,
@@ -110,9 +110,9 @@
       "params": 4931,
       "msdn_backed": 1270,
       "json_gz": "layers/kernel32_docs.json.gz",
-      "json_gz_bytes": 494248,
+      "json_gz_bytes": 494432,
       "md": "layers/kernel32.md",
-      "md_bytes": 3772664
+      "md_bytes": 3773182
     },
     "advapi32": {
       "count": 854,

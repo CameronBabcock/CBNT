@@ -6,6 +6,7 @@
 #include <Layers/KernelBaseExports.h>
 #include <Layers/Kernel32Exports.h>
 #include <TestFixtures.h>
+#include <TestHelpers.h>
 #include <Windows.h>
 
 #include <algorithm>
@@ -443,7 +444,48 @@ void ConsoleHistory()
         ASSERT_TRUE(Returned(C::GetConsoleHistoryInfo(&current), TRUE));
         EXPECT_EQ(current.HistoryBufferSize, 7U);
         EXPECT_EQ(current.NumberOfHistoryBuffers, 3U);
-        EXPECT_EQ(current.dwFlags, flags);
+        // On build 26100 the returned byte can contain unrelated bits,
+        // including a set low bit with duplicate suppression disabled.
+        // Verify the observable policy on every host, including that build.
+        if (Fix::GetVerifiedWindowsBuildNumber() != 26100U)
+        {
+            EXPECT_EQ(current.dwFlags, flags);
+        }
+        for (const auto initial : { L'a', L'd', L'a' })
+        {
+            auto events = CommandKeys();
+            for (std::size_t i = 0; i < 3; ++i)
+            {
+                auto& event = events[i].Event.KeyEvent;
+                event.uChar.UnicodeChar = static_cast<wchar_t>(initial + i);
+                event.wVirtualKeyCode = static_cast<WORD>(initial - L'a' + L'A' + i);
+            }
+            DWORD done = 0;
+            ASSERT_NE(::FlushConsoleInputBuffer(handle), FALSE);
+            ASSERT_NE(::WriteConsoleInputW(handle, events.data(), 4U, &done), FALSE);
+            ASSERT_EQ(done, 4U);
+            std::array<wchar_t, 8> line{};
+            ASSERT_NE(::ReadConsoleW(handle, line.data(), 8U, &done, nullptr), FALSE);
+            ASSERT_EQ(done, 5U);
+            EXPECT_EQ(std::wstring_view(line.data(), done), initial == L'a' ? L"abc\r\n" : L"def\r\n");
+        }
+        // A consecutive repeat can be coalesced independently. The intervening
+        // line distinguishes a move-to-end policy from keeping both copies.
+        const bool suppress = flags == HISTORY_NO_DUP_FLAG;
+        const auto wantedA = suppress ? std::string_view("def\0abc\0", 8) : std::string_view("abc\0def\0abc\0", 12);
+        const auto wantedW = suppress ? std::wstring_view(L"def\0abc\0", 8) : std::wstring_view(L"abc\0def\0abc\0", 12);
+        narrow.fill('!');
+        wide.fill(L'!');
+        ASSERT_TRUE(Returned(C::GetConsoleCommandHistoryA(narrow.data(), 16U, exe), wantedA.size()));
+        ASSERT_TRUE(Returned(C::GetConsoleCommandHistoryW(wide.data(), 32U, exeW), 2U * wantedW.size()));
+        EXPECT_EQ(std::string_view(narrow.data(), wantedA.size()), wantedA);
+        EXPECT_EQ(std::wstring_view(wide.data(), wantedW.size()), wantedW);
+        EXPECT_EQ(narrow[wantedA.size()], '!');
+        EXPECT_EQ(wide[wantedW.size()], L'!');
+        ASSERT_TRUE(C::ExpungeConsoleCommandHistoryA(exe));
+        ASSERT_TRUE(Returned(C::GetConsoleCommandHistoryLengthW(exeW), 0U));
+        ASSERT_TRUE(C::ExpungeConsoleCommandHistoryW(exeW));
+        ASSERT_TRUE(Returned(C::GetConsoleCommandHistoryLengthA(exe), 0U));
     };
     ASSERT_TRUE(Returned(C::SetConsoleHistoryInfo(&history), TRUE));
     ASSERT_NO_FATAL_FAILURE(verifyHistory(0U));
@@ -904,12 +946,36 @@ void ConsoleGeometry()
         EXPECT_EQ(current.nFont, extended.nFont);
         EXPECT_EQ(current.dwFontSize.X, extended.dwFontSize.X);
         EXPECT_EQ(current.dwFontSize.Y, extended.dwFontSize.Y);
+        // Compare the size lookup with the SDK result for exactly this buffer
+        // and index. A fixed positive minimum is not a portable font oracle.
+        ::SetLastError(ERROR_SUCCESS);
+        const auto reference = ::GetConsoleFontSize(h, current.nFont);
+        const auto referenceError = ::GetLastError();
+        ::SetLastError(ERROR_SUCCESS);
         const auto size = C::GetConsoleFontSize(h, current.nFont);
-        ASSERT_TRUE(size && size->X > 0 && size->Y > 0);
-        if (!maximum)
+        const auto cellError = ::GetLastError();
+        ASSERT_TRUE(size && size->X == reference.X && size->Y == reference.Y)
+            << "reference " << reference.X << ", " << reference.Y << " at index " << current.nFont;
+        if (reference.X == 0 && reference.Y == 0 && referenceError != ERROR_SUCCESS)
         {
-            EXPECT_EQ(size->X, current.dwFontSize.X);
-            EXPECT_EQ(size->Y, current.dwFontSize.Y);
+            EXPECT_EQ(cellError, referenceError);
+            EXPECT_EQ(referenceError, ERROR_INVALID_PARAMETER) << "index " << current.nFont;
+        }
+        else
+        {
+            EXPECT_GE(size->X, 0);
+            EXPECT_GE(size->Y, 0);
+            if (size->X == 0 && size->Y == 0)
+            {
+                EXPECT_EQ(cellError, ERROR_SUCCESS);
+                EXPECT_EQ(referenceError, ERROR_SUCCESS);
+                EXPECT_EQ(current.nFont, extended.nFont);
+            }
+            if (!maximum)
+            {
+                EXPECT_EQ(size->X, current.dwFontSize.X);
+                EXPECT_EQ(size->Y, current.dwFontSize.Y);
+            }
         }
     }
     const auto missing = C::GetConsoleFontSize(h, 0xFFFFFFFFU);
