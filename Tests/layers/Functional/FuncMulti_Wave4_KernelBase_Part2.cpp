@@ -343,7 +343,7 @@ public:
     {
         if (m_key != nullptr)
         {
-            ::RegCloseKey(m_key);
+            EXPECT_EQ(::RegCloseKey(m_key), ERROR_SUCCESS);
         }
         m_key = next;
     }
@@ -3358,7 +3358,7 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, FileIoScatterGatherLockingDirAndReplaceRa
 // ============================================================================
 // Parent Test 5: Volatile Registry Values, Security, Flush, & MUI Cache RAII (9)
 // ============================================================================
-TEST(FuncMulti_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
+static void CheckVolatileRegistryState()
 {
     // Establish the predefined HKCU mapping before measuring volatile keys.
     // The caller-owned open must close successfully, including on a cold run.
@@ -3368,11 +3368,13 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
         ASSERT_NE(software, nullptr);
         ASSERT_EQ(::RegCloseKey(software), ERROR_SUCCESS);
     }
+    std::wstring ownedPath;
     Fix::ScopedHandleLeakGuard handleGuard;
     {
         const HKEY kBad = BadHkey();
         Fix::ScopedVolatileRegKey regKey(L"w4_kb_p2_reg");
         ASSERT_TRUE(regKey.Valid());
+        ownedPath = regKey.SubKeyPath();
 
         // 1. RegFlushKey (need 2)
         ExpectWin32Ok(KB::InvokeRegFlushKey(regKey.Get()), "RegFlushKey[volatile]");
@@ -3541,7 +3543,31 @@ TEST(FuncMulti_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
             EXPECT_EQ(std::wstring_view(verify2.data()), L"CbNtMuiCache2");
         }
     }
+    // Confirm that both the key and its subkeys were removed by the owner.
+    ASSERT_FALSE(ownedPath.empty());
+    ScopedRegKeyHandle deleted;
+    ASSERT_EQ(::RegOpenKeyExW(HKEY_CURRENT_USER, ownedPath.c_str(), 0U, KEY_QUERY_VALUE, deleted.Put()),
+              ERROR_FILE_NOT_FOUND);
+    EXPECT_EQ(deleted.Get(), nullptr);
     EXPECT_LE(handleGuard.DeltaHandles(), 0);
+}
+
+static int VolatileRegistryWorker()
+{
+    CheckVolatileRegistryState();
+    return ::testing::Test::HasFailure() ? 121 : 0;
+}
+
+static const Fix::ChildSpecRegistrar kRegistryState("w4_kb_p2_registry_state", &VolatileRegistryWorker);
+
+TEST(FuncMulti_Wave4_KernelBase_Part2, RegistryVolatileValuesSecurityAndMuiRaii)
+{
+    // The leak guard counts the entire process. Keep handles opened by other
+    // suites' asynchronous work outside this test's accounting interval.
+    const auto res = Fix::RunSelfChildProbe("w4_kb_p2_registry_state", 20000U);
+    ASSERT_TRUE(res.launched) << res.launchError;
+    ASSERT_FALSE(res.timedOut);
+    EXPECT_EQ(res.exitCode, 0U) << res.output;
 }
 
 // ============================================================================
