@@ -672,8 +672,8 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         EXPECT_EQ(fields[3], 0x0EU);
     }
 
-    // D. All 39 Build-26100 retired win32u tombstones: verify every one resolves to the exact
-    //    shared RaiseFailFastException tombstone stub, AND prove live fast-fail in --child-exec!
+    // D. Compare retired exports with the shared stub. Some names still have a
+    // dedicated entry on Server 2025. The 26100.6584 image predates one of them.
     const auto refStub = ResolveNtUserIsQueueAttached();
     ASSERT_TRUE(refStub.has_value());
     ASSERT_NE(*refStub, nullptr);
@@ -682,11 +682,14 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     std::memcpy(stubPrologue.data(), std::bit_cast<const void*>(refAddr), stubPrologue.size());
     EXPECT_NE(stubPrologue[0], 0U); // Real executable code bytes (48 83 ec 28 ... on x64)
 
-    auto verifyTombstone = [&](const auto& resolved, const char* name, bool allowMissingOn26100 = false)
+    const auto build = QueryLiveOsBuildInfo().buildNumber;
+    auto verifyTombstone = [&](const auto& resolved, const char* name)
     {
+        const std::string_view symbol{ name };
+        const bool jobEntryOnServer = build == 26100U && symbol == "NtUserGrantJobUIRestrictionException";
         if (!resolved.has_value())
         {
-            EXPECT_TRUE(allowMissingOn26100 && resolved.error().code == NativeErrorCode::ExportNotFound) << name;
+            EXPECT_TRUE(jobEntryOnServer && resolved.error().code == NativeErrorCode::ExportNotFound) << name;
             return;
         }
         ASSERT_NE(*resolved, nullptr) << name;
@@ -695,10 +698,9 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
         std::memcpy(bytes.data(), std::bit_cast<const void*>(addr), bytes.size());
         const bool isFailFastStub = (bytes == stubPrologue);
         const bool isLiveSyscall = (bytes[0] == 0x4CU && bytes[1] == 0x8BU && bytes[2] == 0xD1U && bytes[3] == 0xB8U);
-        const std::string_view symbol{ name };
-        const auto build = QueryLiveOsBuildInfo().buildNumber;
-        if (build == 26100U && (symbol == "NtUserDeferredDesktopRotation" || symbol == "NtUserGetAltTabInfo"
-            || symbol == "NtUserPromotePrimaryPointerToDrag" || symbol == "NtUserQuerySendMessage"))
+        if ((jobEntryOnServer && addr != refAddr)
+            || (build == 26100U && (symbol == "NtUserDeferredDesktopRotation" || symbol == "NtUserGetAltTabInfo"
+                || symbol == "NtUserPromotePrimaryPointerToDrag" || symbol == "NtUserQuerySendMessage")))
         {
             EXPECT_TRUE(isLiveSyscall) << name;
         }
@@ -735,7 +737,7 @@ TEST(Func_Cap2_Wave4, Win32uGdiUserSyscallsDataAndTombstones)
     verifyTombstone(ResolveNtUserGetInternalWindowPos(), "NtUserGetInternalWindowPos");
     verifyTombstone(ResolveNtUserGetPrecisionTouchPadConfiguration(), "NtUserGetPrecisionTouchPadConfiguration");
     verifyTombstone(ResolveNtUserGetSuppressedWindowActions(), "NtUserGetSuppressedWindowActions");
-    verifyTombstone(ResolveNtUserGrantJobUIRestrictionException(), "NtUserGrantJobUIRestrictionException", true);
+    verifyTombstone(ResolveNtUserGrantJobUIRestrictionException(), "NtUserGrantJobUIRestrictionException");
     verifyTombstone(ResolveNtUserInitTask(), "NtUserInitTask");
     verifyTombstone(ResolveNtUserInitializePointerDeviceInjection(), "NtUserInitializePointerDeviceInjection");
     verifyTombstone(ResolveNtUserInitializePointerDeviceInjectionEx(), "NtUserInitializePointerDeviceInjectionEx");

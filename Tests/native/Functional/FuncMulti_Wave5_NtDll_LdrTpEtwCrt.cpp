@@ -1220,12 +1220,26 @@ int ChildW5NtLtDbgCsrEtw()
     return tr.ExitCode();
 }
 
+// The contract concerns the calling thread. Process shutdown can also
+// wait for unrelated runtime workers in a freshly launched child.
+DWORD WINAPI LocalBreakinExitProbe(void*) noexcept
+{
+    const auto result = NT::InvokeDbgUiRemoteBreakin(0U);
+    return result ? 77U : 78U;
+}
+
 int ChildW5NtLtDbgBreakin()
 {
     ::SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
-    const auto r = NT::InvokeDbgUiRemoteBreakin(0U);
-    static_cast<void>(r);
-    return 77;
+    Fix::ScopedWinHandle thread(::CreateThread(nullptr, 0, &LocalBreakinExitProbe, nullptr, 0, nullptr));
+    if (!thread.Valid())
+        return 71;
+    if (::WaitForSingleObject(thread.Get(), 5000U) != WAIT_OBJECT_0)
+        return 72;
+    DWORD exitCode = STILL_ACTIVE;
+    if (!::GetExitCodeThread(thread.Get(), &exitCode))
+        return 73;
+    return exitCode == 0U ? 0 : 74;
 }
 
 const Fix::ChildSpecRegistrar g_regW5NtLtLdrGlobal("w5_nt_lt_ldr_global", &ChildW5NtLtLdrGlobal);
