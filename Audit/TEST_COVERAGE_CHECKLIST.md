@@ -21,7 +21,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | kernel32 | 1685 | 192 | 1493 | 13 | 189 | 162 | 57 | 60 | 63 |
 | kernelbase | 2030 | 377 | 1653 | 7 | 369 | 282 | 75 | 64 | 77 |
 | ncrypt | 156 | 10 | 146 | 6 | 10 | 10 | 0 | 5 | 0 |
-| ntdll | 2476 | 109 | 2367 | 47 | 96 | 44 | 11 | 10 | 9 |
+| ntdll | 2476 | 111 | 2365 | 47 | 98 | 44 | 11 | 10 | 9 |
 | ole32 | 557 | 60 | 497 | 0 | 60 | 60 | 0 | 0 | 0 |
 | rpcrt4 | 554 | 15 | 539 | 3 | 15 | 2 | 0 | 0 | 0 |
 | sechost | 241 | 0 | 241 | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -32,7 +32,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | win32u | 1524 | 46 | 1478 | 31 | 1 | 0 | 0 | 0 | 0 |
 | winhttp | 91 | 0 | 91 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ws2_32 | 196 | 0 | 196 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Total | 18417 | 1713 | 16704 | 425 | 1525 | 980 | 206 | 219 | 212 |
+| Total | 18417 | 1715 | 16702 | 425 | 1527 | 980 | 206 | 219 | 212 |
 
 ## Source files
 
@@ -8555,7 +8555,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [ ] | `NtWriteFileGather` | functional_review_pending | 2 | 2 | 0 | 0 | no | no | no | no | no | 115 |  |
 | [ ] | `NtWriteRequestData` | live_multimode_verified | 2 | 0 | 0 | 0 | no | no | no | no | no | 108 |  |
 | [ ] | `NtWriteVirtualMemory` | functional_review_pending | 2 | 2 | 0 | 0 | no | no | no | no | no | 106, 127 |  |
-| [ ] | `NtYieldExecution` | functional_review_pending | 1 | 1 | 0 | 0 | no | no | no | no | no | 101 |  |
+| [x] | `NtYieldExecution` | roundtrip_raii_verified | 5 | 5 | 0 | 2 | yes | no | no | no | no | 101, 122 | native/Func_Arguments_RtlScheduling.YieldExecution |
 | [ ] | `NtdllDefWindowProc_A` | functional_review_pending | 2 | 2 | 0 | 0 | no | no | no | no | no | 115 |  |
 | [ ] | `NtdllDefWindowProc_W` | functional_review_pending | 2 | 2 | 0 | 0 | no | no | no | no | no | 115 |  |
 | [ ] | `NtdllDialogWndProc_A` | functional_review_pending | 3 | 3 | 0 | 0 | no | no | no | no | no | 104, 115 |  |
@@ -10207,7 +10207,7 @@ The call columns count actual entries after successful resolution. The mode colu
 | [ ] | `ZwWriteFileGather` | functional_review_pending | 2 | 2 | 0 | 0 | no | no | no | no | no | 115 |  |
 | [ ] | `ZwWriteRequestData` | live_multimode_verified | 2 | 0 | 0 | 0 | no | no | no | no | no | 108 |  |
 | [ ] | `ZwWriteVirtualMemory` | functional_review_pending | 3 | 3 | 0 | 0 | no | no | no | no | no | 106, 115 |  |
-| [ ] | `ZwYieldExecution` | functional_review_pending | 1 | 1 | 0 | 0 | no | no | no | no | no | 101 |  |
+| [x] | `ZwYieldExecution` | roundtrip_raii_verified | 5 | 5 | 0 | 2 | yes | no | no | no | no | 101, 122 | native/Func_Arguments_RtlScheduling.YieldExecution |
 | [ ] | `__C_specific_handler` | functional_review_pending | 2 | 2 | 0 | 0 | no | no | no | no | no | 104, 110 |  |
 | [~] | `__chkstk` | hard_barrier_verified | 0 | 0 | 0 | 0 | no | no | no | no | no |  | Non-C-ABI compiler stack-probe helper (RAX byte count input). |
 | [ ] | `__isascii` | functional_review_pending | 3 | 3 | 0 | 0 | no | no | no | no | no | 100, 110 |  |

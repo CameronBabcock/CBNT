@@ -2,6 +2,7 @@
 /// @brief Strict-RAII fixture lifecycle and table-driven test executors for `PerFunction_*` and `Deep_*`.
 
 #include "NativeTestHarness.h"
+#include "YieldStatus.h"
 #include <Native/NtSyscallNumbers.h>
 #include "../Common/TestAutoUpdate.h"
 
@@ -1749,7 +1750,13 @@ void ExecutePerFunctionCheck(const PerFunctionDescriptor& desc)
         desc.extraLit,
         desc.argTokens);
 
-    if (desc.detRet != 0U && desc.retWidth != TestReturnWidth::Void && actual != desc.expectedRet)
+    if (IsYieldRequest(desc.name))
+    {
+        EXPECT_TRUE(IsYieldOutcome(actual)) << desc.name << " returned " << std::hex << actual;
+        return;
+    }
+    if (desc.detRet != 0U && desc.retWidth != TestReturnWidth::Void
+        && actual != desc.expectedRet)
     {
         RecordNativeDetectedDiff(NativeDetectedDiff{
             .kind = "per_function",
@@ -1866,7 +1873,13 @@ void ExecuteBoundsCheck(const BoundsDescriptor& desc)
         desc.extraLit,
         desc.argTokens);
 
-    if (desc.detRet != 0U && desc.retWidth != TestReturnWidth::Void && actual != desc.expectedRet)
+    if (IsYieldRequest(desc.funcName))
+    {
+        EXPECT_TRUE(IsYieldOutcome(actual)) << desc.funcName << " returned " << std::hex << actual;
+        return;
+    }
+    if (desc.detRet != 0U && desc.retWidth != TestReturnWidth::Void
+        && actual != desc.expectedRet)
     {
         RecordNativeDetectedDiff(NativeDetectedDiff{
             .kind = "bounds",

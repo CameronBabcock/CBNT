@@ -1,6 +1,7 @@
 /// @file Func_Arguments_RtlScheduling.cpp
 /// @brief UMS retirement, per-thread memory locks and owned notification subscriptions.
 #include <gtest/gtest.h>
+#include "../YieldStatus.h"
 #include "Native/WindowsNative.h"
 #include "SubsystemFixtures.h"
 #include "TestFixtures.h"
@@ -21,6 +22,49 @@ namespace Fix = CbNt::Testing;
 constexpr NT::NtStatus kUnsupported = static_cast<NT::NtStatus>(0xC00000BBU);
 constexpr NT::NtStatus kNotLocked = static_cast<NT::NtStatus>(0xC000002AU);
 constexpr NT::NtStatus kBadParameter = static_cast<NT::NtStatus>(0xC000000DU);
+
+TEST(Func_Arguments_RtlScheduling, YieldExecution)
+{
+    namespace Check = CbNt::Native::Tests;
+    const auto exercise = []()
+    {
+        const auto before = ::GetCurrentThreadId();
+        ::SetLastError(0x54321U);
+        const auto nt = NT::InvokeNtYieldExecution().value();
+        const auto ntError = ::GetLastError();
+        EXPECT_TRUE(Check::IsYieldOutcome(static_cast<std::uint32_t>(nt))) << nt;
+        EXPECT_EQ(ntError, 0x54321U);
+        EXPECT_EQ(::GetCurrentThreadId(), before);
+
+        ::SetLastError(0x12345U);
+        const auto zw = NT::InvokeZwYieldExecution().value();
+        const auto zwError = ::GetLastError();
+        EXPECT_TRUE(Check::IsYieldOutcome(static_cast<std::uint32_t>(zw))) << zw;
+        EXPECT_EQ(zwError, 0x12345U);
+        EXPECT_EQ(::GetCurrentThreadId(), before);
+    };
+
+    // The scheduler can choose differently on every call, even between
+    // the two aliases or when a runnable peer exists on another processor.
+    const auto saved = ::GetLastError();
+    ASSERT_NE(NT::ResolveNtYieldExecution().value(), nullptr);
+    ASSERT_NE(NT::ResolveZwYieldExecution().value(), nullptr);
+    exercise();
+    exercise();
+    std::atomic<bool> ready{};
+    {
+        std::jthread peer([&ready](std::stop_token stop)
+        {
+            ready.store(true, std::memory_order_release);
+            ready.notify_one();
+            while (!stop.stop_requested()) std::this_thread::yield();
+        });
+        ready.wait(false, std::memory_order_acquire);
+        exercise();
+        exercise();
+    }
+    ::SetLastError(saved);
+}
 
 TEST(Func_Arguments_RtlScheduling, RetiredUmsStatusAndOutput)
 {

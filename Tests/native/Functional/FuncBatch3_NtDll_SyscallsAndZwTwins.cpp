@@ -5,6 +5,7 @@
 ///        and child-isolated NtTerminateProcess / ZwTerminateProcess.
 
 #include <gtest/gtest.h>
+#include "../YieldStatus.h"
 #include "../Common/OutcomeAssertions.h"
 
 #include "../Common/TestFixtures.h"
@@ -284,8 +285,8 @@ TEST(Func_NtDll_SyscallsAndZwTwins, SyncObjectsIocpJobsTokensSystemAtomsAndRegis
         delay.QuadPart = -1000LL;
         EXPECT_TRUE(IsNtSuccess(InvokeNtDelayExecution(0U, &delay).value()));
         EXPECT_TRUE(IsNtSuccess(InvokeZwDelayExecution(0U, &delay).value()));
-        CbNt::Testing::ExpectNtOk(InvokeNtYieldExecution(), "InvokeNtYieldExecution");
-        CbNt::Testing::ExpectNtOk(InvokeZwYieldExecution(), "InvokeZwYieldExecution");
+        EXPECT_TRUE(IsYieldOutcome(static_cast<std::uint32_t>(InvokeNtYieldExecution().value())));
+        EXPECT_TRUE(IsYieldOutcome(static_cast<std::uint32_t>(InvokeZwYieldExecution().value())));
     }
 
     // 2. IOCP, Jobs, Tokens, LUID, SystemInfo, Time, QPC, Atoms (Nt + Zw twins)

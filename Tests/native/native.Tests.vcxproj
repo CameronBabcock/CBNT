@@ -85,6 +85,7 @@
   <!-- END MODULE CUSTOM -->
   <ItemGroup>
     <ClInclude Include="NativeTestHarness.h" />
+    <ClInclude Include="YieldStatus.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CoexistenceAndAbiTests.cpp" />

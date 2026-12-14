@@ -4050,40 +4050,40 @@ if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
 
 **Kind:** `NtSyscall` | **SSN:** `0x46` | **Ordinal:** `693` | **RVA:** `0x166CE0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtYieldExecution`
 
-Yields execution within the NT executive; delegates to `ntoskrnl!KeYieldExecution`.
+Offers the current thread's processor time to another ready thread. The caller supplies no arguments. Returns STATUS_SUCCESS (0) after a yield or STATUS_NO_YIELD_PERFORMED (0x40000024) when the scheduler has no thread to run.
 
+- **Observed behavior:** On build 26340 the selected status can vary between consecutive executions. The fixture checks the caller's thread ID and last-error value after each call.
 - **Boundary Transition:** Transitions to kernel-mode handler `ntoskrnl!NtYieldExecution` (`0x3469B0`, SSN `0x46`). Executes `mov r10, rcx; mov eax, 0x46; test byte ptr [0x7FFE0308], 1; jne int2e` — takes the fast direct `syscall` instruction when `KUSER_SHARED_DATA.SystemCall` (`0x7FFE0308`) bit 0 is `0` (`IA32_LSTAR` -> `ntoskrnl!KiSystemCall64`), and takes the legacy `int 0x2e` software interrupt when bit 0 is `1` (IDT `0x2E` -> `ntoskrnl!KiSystemService`). (`KiArgumentTable`: `0` stack args / `0B` beyond `RCX/RDX/R8/R9`.) Under WoW64 (32-bit x86), routes via `ntdll!Wow64SystemServiceCall` -> `wow64cpu!TurboDispatchJumpAddressEnd` -> `wow64!whNtYieldExecution` (`0B` total x86 stdcall stack).
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Repeat on the original thread with no fixture worker.; Repeat after a second thread signals readiness. Its processor placement is unconstrained..
 - **Direct Callees:** `ntoskrnl!KeYieldExecution`
 - **Syscall Reach:** `ntdll!NtYieldExecution`
 - **Callers (63 across corpus):** `actionqueue!Windows::Rtl::CRtlOneShotTypeDescriptionInit<...>::C`, `actionqueue!Windows::Rtl::CRtlObjectTypeDescription<...>::Create`, `actionqueue!RtlCreateMicrodom`, `capauthz!sub_18001C550`, `capauthz!sub_18001C6F4`, `capauthz!sub_18001C898`
 - **Signature:** `NTSTATUS NTAPI NtYieldExecution()`
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
+- **Returns:** Returns STATUS_SUCCESS (0) after a yield or STATUS_NO_YIELD_PERFORMED (0x40000024) when the scheduler has no thread to run.
+- **Status and boundary behavior** Both listed results have nonnegative NTSTATUS values. Neither is a Win32 last-error code.
 ```cpp
-const auto res = CbNt::Native::InvokeNtYieldExecution();
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto status = CbNt::Native::InvokeNtYieldExecution().value();
 ```
 
 ### `ntdll!ZwYieldExecution`
 
 **Kind:** `ZwSyscallAlias` | **SSN:** `0x46` | **Ordinal:** `2345` | **RVA:** `0x166CE0` | **CC:** `stdcall` | **x86 stack:** `0B` | **Kernel Handler:** `ntoskrnl!NtYieldExecution`
 
-User-mode `Zw*` syscall alias identical in ABI and entry bytes to `ntdll!NtYieldExecution` (SSN `0x46`): Yields execution within the NT executive; delegates to `ntoskrnl!KeYieldExecution`. *(In user mode, `ntdll!ZwYieldExecution` and `ntdll!NtYieldExecution` both enter the kernel with `PreviousMode = UserMode`; only inside Ring 0 `ntoskrnl.exe` does `Zw*` set `PreviousMode = KernelMode`.)*
+The Zw entry uses the same service as NtYieldExecution. Offers the current thread's processor time to another ready thread. The caller supplies no arguments. Returns STATUS_SUCCESS (0) after a yield or STATUS_NO_YIELD_PERFORMED (0x40000024) when the scheduler has no thread to run.
 
+- **Observed behavior:** On build 26340 the selected status can vary between consecutive executions. The fixture checks the caller's thread ID and last-error value after each call.
 - **Boundary Transition:** Transitions to kernel-mode handler `ntoskrnl!NtYieldExecution` (`0x3469B0`, SSN `0x46`). Executes `mov r10, rcx; mov eax, 0x46; test byte ptr [0x7FFE0308], 1; jne int2e` — takes the fast direct `syscall` instruction when `KUSER_SHARED_DATA.SystemCall` (`0x7FFE0308`) bit 0 is `0` (`IA32_LSTAR` -> `ntoskrnl!KiSystemCall64`), and takes the legacy `int 0x2e` software interrupt when bit 0 is `1` (IDT `0x2E` -> `ntoskrnl!KiSystemService`). (`KiArgumentTable`: `0` stack args / `0B` beyond `RCX/RDX/R8/R9`.) Under WoW64 (32-bit x86), routes via `ntdll!Wow64SystemServiceCall` -> `wow64cpu!TurboDispatchJumpAddressEnd` -> `wow64!whNtYieldExecution` (`0B` total x86 stdcall stack).
-- **Internal Behavior / Modes:** Thin forwarding/tail-call wrapper delegating directly to inner implementation.
+- **Internal Behavior / Modes:** Repeat on the original thread with no fixture worker.; Repeat after a second thread signals readiness. Its processor placement is unconstrained..
 - **Direct Callees:** `ntoskrnl!KeYieldExecution`
 - **Syscall Reach:** `ntdll!NtYieldExecution`
 - **Callers (63 across corpus):** `actionqueue!Windows::Rtl::CRtlOneShotTypeDescriptionInit<...>::C`, `actionqueue!Windows::Rtl::CRtlObjectTypeDescription<...>::Create`, `actionqueue!RtlCreateMicrodom`, `capauthz!sub_18001C550`, `capauthz!sub_18001C6F4`, `capauthz!sub_18001C898`
 - **Signature:** `NTSTATUS NTAPI ZwYieldExecution()`
 
-- **Returns:** `NTSTATUS` (`0` = `STATUS_SUCCESS`; test with `CbNt::Native::IsNtSuccess(st)`, severity `< 0` indicates failure).
-- **Possible Error / Status Codes:** `STATUS_SUCCESS`, `STATUS_INVALID_PARAMETER`, `STATUS_NO_YIELD_PERFORMED`
+- **Returns:** Returns STATUS_SUCCESS (0) after a yield or STATUS_NO_YIELD_PERFORMED (0x40000024) when the scheduler has no thread to run.
+- **Status and boundary behavior** Both listed results have nonnegative NTSTATUS values. Neither is a Win32 last-error code.
 ```cpp
-const auto res = CbNt::Native::InvokeZwYieldExecution();
-if (res.has_value() && (CbNt::Native::IsNtSuccess(*res))) { /* consume *res */ }
+const auto status = CbNt::Native::InvokeZwYieldExecution().value();
 ```
 
 ### `ntdll!NtAddAtom`

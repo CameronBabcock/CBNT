@@ -208,7 +208,7 @@
       "L3_sdk_ast": 6745,
       "L4_pdb_tpi": 574,
       "L5_probe_invariants": 3805,
-      "L6_live_gtest": 1713
+      "L6_live_gtest": 1715
     },
     "compile_time_sdk_ast_static_asserts": 6750,
     "compile_time_ucrt_ast_static_asserts": 451,
@@ -233,16 +233,16 @@
     "accounted_pct": 100.0,
     "tier_counts": {
       "child_isolated_verified": 290,
-      "functional_review_pending": 13900,
+      "functional_review_pending": 13898,
       "hard_barrier_verified": 425,
       "live_calibrated_verified": 595,
       "live_multimode_verified": 2209,
-      "roundtrip_raii_verified": 1423
+      "roundtrip_raii_verified": 1425
     },
     "unique_live_invoked_exports": 18417,
     "functional_suite_observations": 15613,
-    "reviewed_exports": 1713,
-    "review_pending": 16704,
+    "reviewed_exports": 1715,
+    "review_pending": 16702,
     "hard_barrier_total": 425,
     "tier2_only_total": 2804,
     "single_mode_parameterized_total": 15856,
@@ -251,16 +251,16 @@
       "flags_enum_matrix_verified": 219,
       "negative_boundary_verified": 980,
       "optional_param_verified": 212,
-      "positive_verified": 1525
+      "positive_verified": 1527
     },
     "flow_coverage_totals": {
       "data_content": 27,
       "hard_barrier": 425,
-      "positive": 518,
+      "positive": 520,
       "positive_and_negative": 980,
       "retired_status": 143,
       "terminal_status": 45,
-      "unproved": 16704
+      "unproved": 16702
     }
   },
   "retail_pe_sha256": {

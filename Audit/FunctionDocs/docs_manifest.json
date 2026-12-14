@@ -47,9 +47,9 @@
       "params": 4064,
       "msdn_backed": 236,
       "json_gz": "nt_syscalls_docs.json.gz",
-      "json_gz_bytes": 259078,
+      "json_gz_bytes": 259479,
       "md": "nt_syscalls.md",
-      "md_bytes": 3285521
+      "md_bytes": 3285956
     },
     "win32u": {
       "count": 1555,
